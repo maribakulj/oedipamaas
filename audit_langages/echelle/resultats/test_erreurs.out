@@ -1,0 +1,23 @@
+== Turtle
+literal(lang(fr,'caf� invalide'))
+literal(lang(fr,ok))
+ERROR: [Thread main] Stream <stream>(0x55843135e080):6:1 Syntax error: End of statement expected
+literal(lang(fr,'sans point final'))
+Warning: [Thread main] <stream>(0x55843135e080):7:1: Illegal UTF-8 continuation
+RES	error_count	2
+RES	message	error syntax_error('End of statement expected')	1
+RES	message	warning io_warning/2	1
+RES	exemple_message	error syntax_error('End of statement expected')	Stream <stream>(0x55843135e080):6:1 Syntax error: End of statement expected
+RES	exemple_message	warning io_warning/2	<stream>(0x55843135e080):7:1: Illegal UTF-8 continuation
+RES	messages_total	2
+== N-Triples
+Warning: [Thread main] <stream>(0x556ec4f370c0):2:1: Illegal UTF-8 continuation
+literal('caf�')
+Warning: [Thread main] Stream <stream>(0x556ec4f370c0):2:1 Syntax error: subject expected
+literal(ok)
+RES	error_count	1
+RES	message	warning io_warning/2	1
+RES	message	warning syntax_error('subject expected')	1
+RES	exemple_message	warning io_warning/2	<stream>(0x556ec4f370c0):2:1: Illegal UTF-8 continuation
+RES	exemple_message	warning syntax_error('subject expected')	Stream <stream>(0x556ec4f370c0):2:1 Syntax error: subject expected
+RES	messages_total	2

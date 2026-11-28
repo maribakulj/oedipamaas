@@ -1,0 +1,13 @@
+triplets_lus=21782722
+enregistrements_retenus=7061252
+retenus_kind(entree)=4041829
+retenus_kind(sens)=2132916
+retenus_kind(trad_en)=834842
+retenus_kind(trad_en_sens)=51659
+retenus_kind(version)=6
+entrees_anonymes=66534
+sens_anonymes=0
+traductions_en_vues=195676
+erreurs_syntaxe=0
+erreurs_utf8=0
+reel_s=246.1

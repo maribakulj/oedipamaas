@@ -1,0 +1,50 @@
+{
+ "role": "rapports du 28/11 : audit des licences et analyse de l'intégration du noyau (copies de /home/user/donnees, sans contenu de ressource tierce)",
+ "fichiers": [
+  {
+   "chemin": "rapports_28_11/audit_licences/RAPPORT.md",
+   "taille": 30492,
+   "sha256": "bd27bd1339aaa01f31d9d91d6942763fabc96311a15ea47cdce1a8fc7fd5bf9e"
+  },
+  {
+   "chemin": "rapports_28_11/audit_licences/inventaire_licences.py",
+   "taille": 8442,
+   "sha256": "99f09c425954f4f027ced0ea6843a6430ecf019acde90fceeb3af9897a1cb5e3"
+  },
+  {
+   "chemin": "rapports_28_11/audit_licences/inventaire_membres_tar.tsv",
+   "taille": 29,
+   "sha256": "180ad8f93db0ead1e5bebf0470efda3293f559dc1ecdb4a5ee3098745dbc8dee"
+  },
+  {
+   "chemin": "rapports_28_11/audit_licences/joconde_droits.py",
+   "taille": 2904,
+   "sha256": "e7c8f5e3e0e365fcae4efadb1f3df1d7ca144edece6052773baff20a8935d238"
+  },
+  {
+   "chemin": "rapports_28_11/audit_licences/joconde_droits.tsv",
+   "taille": 1150,
+   "sha256": "bef776d1c1252c187e5eaef8235878737729a6afbebe28dbaa679a34dc5447c9"
+  },
+  {
+   "chemin": "rapports_28_11/audit_licences/resume_par_dossier.py",
+   "taille": 958,
+   "sha256": "2ed45e9a98b55aeb31152ecec30c47fa00325d6c60380df368965b2a295d65bc"
+  },
+  {
+   "chemin": "rapports_28_11/audit_licences/verifier_derivations.py",
+   "taille": 12058,
+   "sha256": "c42d0bde4880938b221bc4c3d4bdb214b9f72fb2e287d37b8615127bc70b74a6"
+  },
+  {
+   "chemin": "rapports_28_11/integration_noyau/ANALYSE.md",
+   "taille": 47581,
+   "sha256": "14814cba0553154e10ce7a82c3578229f3b78ac732b79fd00feebff588289b53"
+  },
+  {
+   "chemin": "rapports_28_11/EXCLUS.tsv",
+   "taille": 6432,
+   "sha256": "95af91867ad1cc5a348ed96cd5a4ce7596ebfc4c9611bca781175e2cd3b7c407"
+  }
+ ]
+}

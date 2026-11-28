@@ -1,0 +1,10 @@
+triplets_lus=20428008
+enregistrements_retenus=585312
+retenus_kind(concept)=59413
+retenus_kind(hierarchie)=128504
+retenus_kind(identifiant)=59413
+retenus_kind(libelle)=337982
+literalForm_autre_langue=310756
+literalForm_sans_langue=329
+termes_sans_lien=0
+reel_s=41.1

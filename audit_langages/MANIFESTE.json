@@ -130,6 +130,311 @@
    "chemin": "RETIRES.tsv",
    "taille": 5806,
    "sha256": "433f0f1af239130b471d2920a8b0ed54cda9a13fd01a1254b6eb1c232b7e8b8e"
+  },
+  {
+   "chemin": "robustesse/RAPPORT.md",
+   "taille": 26571,
+   "sha256": "acb3396dd7ab61232078f56bc2e00a61ef5ce77dde32c0680de2a1939c793cab"
+  },
+  {
+   "chemin": "robustesse/lib.sh",
+   "taille": 3271,
+   "sha256": "56fa4341dac92dae2d1b2114a6c77aa46a41ce3c0dcc806a0a1c654ff7adad44"
+  },
+  {
+   "chemin": "robustesse/modif.py",
+   "taille": 1999,
+   "sha256": "e98bfbed2fb193ca8a09250a9da8d6d287779a88973d17b7cdb6ddf7fbacbcc5"
+  },
+  {
+   "chemin": "robustesse/p1_inv7_versions.sh",
+   "taille": 2415,
+   "sha256": "b2d664a73c4ba19d9f6da21e6c0dc01295bc5781f3a1f0049723e23b434e4826"
+  },
+  {
+   "chemin": "robustesse/p2_inv8_exhaustivite.sh",
+   "taille": 3054,
+   "sha256": "4db6152e090920b36f13a2bbf5e8f16126dcbf8664b1c0932e453a719138b7ff"
+  },
+  {
+   "chemin": "robustesse/p3_empreintes.sh",
+   "taille": 3659,
+   "sha256": "56c230434e435ad0bc7cf7d948720113f28d12c9e1c56d1e5e21696d76b466cf"
+  },
+  {
+   "chemin": "robustesse/p4_separateurs.sh",
+   "taille": 3629,
+   "sha256": "842881aefcfe4ebf11e2e867faab1ebf7204370403a5775db4ddbad25a629834"
+  },
+  {
+   "chemin": "robustesse/p5_provenance.sh",
+   "taille": 3183,
+   "sha256": "b23b6625488743a4d7b319bd59d9ac5d3fae39b1cd56cc29d4fb58cf4823a88c"
+  },
+  {
+   "chemin": "robustesse/p6_arite.sh",
+   "taille": 2006,
+   "sha256": "8175a31787b8ada5cce216aa10ae3091944fd35297cbda58286658e53ebe3e67"
+  },
+  {
+   "chemin": "robustesse/p7_mal_formees.sh",
+   "taille": 5630,
+   "sha256": "d7cfceeceb8251ca10b4fbb51f34631a7ed48bf6d67355e5bf189d5d946d72b2"
+  },
+  {
+   "chemin": "robustesse/p8_dedoublonnage.sh",
+   "taille": 2668,
+   "sha256": "c48cf6b7ea031cc9cbcbac5dfb71ab739eb9d51d601debb47ea83b399c1c3d02"
+  },
+  {
+   "chemin": "robustesse/p9_m01.sh",
+   "taille": 2528,
+   "sha256": "30eddb106ef40bdbe9b0ea273fe1281ab2234c82f4a5f9554206527eff2eaef7"
+  },
+  {
+   "chemin": "robustesse/rejouer_robustesse.sh",
+   "taille": 914,
+   "sha256": "6c42e337631f16412988ee0d875b76e6dc971b688bde97ca68fac80fb09b30fd"
+  },
+  {
+   "chemin": "echelle/RAPPORT.md",
+   "taille": 19562,
+   "sha256": "eea03b99e002302c94eaadb47082fcd714305ec67c474db2a387c621d48f849d"
+  },
+  {
+   "chemin": "echelle/aat_charge.pl",
+   "taille": 5742,
+   "sha256": "fb25377f753511bc2a15119474d4755dba1ea3597dfc3faa0646e9fa2eadf932"
+  },
+  {
+   "chemin": "echelle/aat_def.pl",
+   "taille": 1317,
+   "sha256": "38c5a3a1f2486063201687537f6e4524fb44cb42c37a357ac9c319c691dd71f1"
+  },
+  {
+   "chemin": "echelle/aat_flux.pl",
+   "taille": 5350,
+   "sha256": "e1d4142733d71f1ffa7c4c7bec8fd0e7d1aea25a2257562171bae8e982b301a9"
+  },
+  {
+   "chemin": "echelle/chrono_proc.py",
+   "taille": 883,
+   "sha256": "39bc2ac4e8ebbf14623276a7a12e703ec45c706f1c6f4b63b6cbe71965ffb3e0"
+  },
+  {
+   "chemin": "echelle/commun.pl",
+   "taille": 6906,
+   "sha256": "e0f8673ba7264b50894d1550717010c62c396dd29244c8eb1546743760587c13"
+  },
+  {
+   "chemin": "echelle/dbnary_charge.pl",
+   "taille": 6902,
+   "sha256": "f81c688814d0b46b255cd07b45efe643f50fe810c007ba3246ad8b33b86e784e"
+  },
+  {
+   "chemin": "echelle/dbnary_def.pl",
+   "taille": 3706,
+   "sha256": "be38529d3d1c4d70ae4d93f8cc479a849507835e9bdf866f0349ed1ce6644715"
+  },
+  {
+   "chemin": "echelle/dbnary_flux.pl",
+   "taille": 5639,
+   "sha256": "d9da01689bc13e2366815ce6ea9b0dfa70b02e54e729d984ceee3f602080ddb5"
+  },
+  {
+   "chemin": "echelle/mesure.sh",
+   "taille": 462,
+   "sha256": "74aa6458426fa7c0ebe096ef69c428a7c201537c0ad73dbb094d1e0b4bbb0ddf"
+  },
+  {
+   "chemin": "echelle/rejouer.sh",
+   "taille": 3992,
+   "sha256": "781d51ff1950716dfbe368abe79db5f78fbb02584748933e591a23ef5b186b57"
+  },
+  {
+   "chemin": "echelle/test_erreurs.sh",
+   "taille": 1412,
+   "sha256": "c25574d7fee41792b44aabb5b842c1a5c6e9c375356d5a060c9128859b3c2553"
+  },
+  {
+   "chemin": "echelle/verif_aat.py",
+   "taille": 5978,
+   "sha256": "096e107d3018da18d20f912152046c0a537b4383594a26f4df04fd7cb999cf03"
+  },
+  {
+   "chemin": "echelle/verif_dbnary.py",
+   "taille": 12938,
+   "sha256": "3f9f6c8def4abfc574d83971c644618f452d15810d1444ea0779a44fcfd177cf"
+  },
+  {
+   "chemin": "echelle/resultats/aat_charge_cible.err",
+   "taille": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "chemin": "echelle/resultats/aat_charge_cible.out",
+   "taille": 1877,
+   "sha256": "04f23224309a2e45f7eac60208756dd6590eb63d52dddd79ec6c2b8b62d311a2"
+  },
+  {
+   "chemin": "echelle/resultats/aat_charge_cible.time",
+   "taille": 93,
+   "sha256": "6ec919dcb1d8cd1fbd044622fd32afb15e9ae9c89d5a8ed25aebab2f2cb65b53"
+  },
+  {
+   "chemin": "echelle/resultats/aat_charge_tous.err",
+   "taille": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "chemin": "echelle/resultats/aat_charge_tous.out",
+   "taille": 4110,
+   "sha256": "96c7d66e490743dc34164ae84cb8730c4acb8324cb1e97dbc0e42441c3c0fa24"
+  },
+  {
+   "chemin": "echelle/resultats/aat_charge_tous.time",
+   "taille": 95,
+   "sha256": "dfb1a3774e23c8b302838edf819b90c00e51390cadf0f814a00524ad15f10968"
+  },
+  {
+   "chemin": "echelle/resultats/aat_flux_extraire.err",
+   "taille": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "chemin": "echelle/resultats/aat_flux_extraire.out",
+   "taille": 927,
+   "sha256": "ef09fc34b38bd9aae3239b88d2e2132e0bd8f4ee74415e188203e0ac42783243"
+  },
+  {
+   "chemin": "echelle/resultats/aat_flux_extraire.time",
+   "taille": 91,
+   "sha256": "bbec10b9cc25e053f126005d550e6b15d0465cedb502663ed8f1297b71cadf8d"
+  },
+  {
+   "chemin": "echelle/resultats/aat_flux_parse.err",
+   "taille": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "chemin": "echelle/resultats/aat_flux_parse.out",
+   "taille": 899,
+   "sha256": "fc040489a02ee63efe733e9d9b841f10b4d5ac39ecf70b7ac0d234fa31541483"
+  },
+  {
+   "chemin": "echelle/resultats/aat_flux_parse.time",
+   "taille": 90,
+   "sha256": "4db1ba036c09632617328fa989adfba316fcdce225b8a54f0fafc6670a13365b"
+  },
+  {
+   "chemin": "echelle/resultats/aat_flux_parse_tous.err",
+   "taille": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "chemin": "echelle/resultats/aat_flux_parse_tous.out",
+   "taille": 2805,
+   "sha256": "188f6eccffd18e95f1f859c7a9c8dca0b379c25bcec344c9c4bc66269fcbf450"
+  },
+  {
+   "chemin": "echelle/resultats/aat_flux_parse_tous.time",
+   "taille": 90,
+   "sha256": "05f96a05e3d722a7fa572647e161d7cadad49ae4cf8b62c60e41da1a85d795c1"
+  },
+  {
+   "chemin": "echelle/resultats/aat_verif_python.txt",
+   "taille": 264,
+   "sha256": "5bb6816af23ed47e351212da122c7ebbd7661a6ad53c571ef9f5b603f003d16f"
+  },
+  {
+   "chemin": "echelle/resultats/aat_verif_python_tous19.txt",
+   "taille": 265,
+   "sha256": "ac9e0189f464bce768d23adc0dd4887ac4845d49116d65593d30364a9300969b"
+  },
+  {
+   "chemin": "echelle/resultats/dbnary_charge_6fichiers.err",
+   "taille": 17050,
+   "sha256": "840104fb5cb54ae21dcd7414c1ff4a7e2c784f8ffa69924a42cd0f460acd0ce7"
+  },
+  {
+   "chemin": "echelle/resultats/dbnary_charge_6fichiers.time",
+   "taille": 98,
+   "sha256": "c9671b8691dcc53b3b23eb86763fde8ec81016ebbf80b4d4f17be9b7a0ea8e57"
+  },
+  {
+   "chemin": "echelle/resultats/dbnary_charge_fr.err",
+   "taille": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "chemin": "echelle/resultats/dbnary_charge_fr.time",
+   "taille": 95,
+   "sha256": "63dcb4dc2fd93eaf01c534a008d7a65f2699a49dcacdeca85e843cd0cee30628"
+  },
+  {
+   "chemin": "echelle/resultats/dbnary_flux_extraire.err",
+   "taille": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "chemin": "echelle/resultats/dbnary_flux_extraire.time",
+   "taille": 93,
+   "sha256": "745cda1ad60e9dacc3096ec473e6c970180198aa1d4b3d97a048cc0a6fc70a36"
+  },
+  {
+   "chemin": "echelle/resultats/dbnary_flux_parse.err",
+   "taille": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "chemin": "echelle/resultats/dbnary_flux_parse.time",
+   "taille": 91,
+   "sha256": "99cdd84db51bff168ea0b07f2a9310b08da86bb18040d166224b4520db4eea4e"
+  },
+  {
+   "chemin": "echelle/resultats/dbnary_flux_parse_en.err",
+   "taille": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "chemin": "echelle/resultats/dbnary_flux_parse_en.time",
+   "taille": 92,
+   "sha256": "b937aa39883cfc0a36a34653fb1deda5bfd22156589cc792af05534a596bca8b"
+  },
+  {
+   "chemin": "echelle/resultats/dbnary_flux_parse_lime_seul.err",
+   "taille": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "chemin": "echelle/resultats/dbnary_flux_parse_lime_seul.time",
+   "taille": 89,
+   "sha256": "b4f20b88ab7aadd6e1d7d8f4adc6f84a87959937abbdc487931e2696a9032e0c"
+  },
+  {
+   "chemin": "echelle/resultats/dbnary_flux_parse_ontolex_seul.err",
+   "taille": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "chemin": "echelle/resultats/dbnary_flux_parse_ontolex_seul.time",
+   "taille": 90,
+   "sha256": "f132a7d3de3d475813ab7af61f3420b751ac0abf04913a11279171076a2c58cd"
+  },
+  {
+   "chemin": "echelle/resultats/dbnary_verif_python.txt",
+   "taille": 308,
+   "sha256": "afef4551c1918fb2cc987f122460617617f98c940acb404e4a278f45defbaa68"
+  },
+  {
+   "chemin": "echelle/resultats/empreintes_membres_aat_cibles.txt",
+   "taille": 268,
+   "sha256": "fd93a892b01af753d43ba452250e13487d48bb4d5ef9e52c5278ce1941b3a6f0"
+  },
+  {
+   "chemin": "echelle/resultats/test_erreurs.out",
+   "taille": 1227,
+   "sha256": "6fe498587b41e047fae74b1add81ee31d3e1b2c809e8dfd46839eea6bbff0736"
   }
  ],
  "mis_a_jour": "2026-11-28"

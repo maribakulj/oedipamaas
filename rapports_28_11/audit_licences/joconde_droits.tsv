@@ -1,0 +1,18 @@
+fichier	concepts	schemes	images	droits_scheme	droits_concept	droits_image_total	image_wikidata_rest	image_wikidata	image_autre	hotes_images
+th284.ttl	3896	1	0	CC-BY-SA	0	0	0	0	0	
+th285.ttl	32895	1	0	CC-BY-SA	0	0	0	0	0	
+th286.ttl	1790	1	0	CC-BY-SA	0	0	0	0	0	
+th287.ttl	349	1	0	CC-BY-SA	0	0	0	0	0	
+th288.ttl	267	1	0	CC-BY-SA	0	0	0	0	0	
+th289.ttl	876	1	1	CC-BY-SA	0	1	0	0	1	s3.eu-west-3.amazonaws.com:1
+th290.ttl	6659	1	131	CC-BY-SA	0	124	1	0	123	pop-perf-assets.s3.gra.io.cloud.ovh.net:55;s3.eu-west-3.amazonaws.com:38;www.photo.rmn.fr:21;images.grandpalaisrmn.fr:3
+th291.ttl	2766	1	0	CC-BY-SA	0	0	0	0	0	
+th292.ttl	2994	1	0	CC-BY-SA	0	0	0	0	0	
+th294.ttl	152	1	0	CC-BY-SA	0	0	0	0	0	
+th295.ttl	470	1	0	CC-BY-SA	0	0	0	0	0	
+th298.ttl	150	1	0	CC-BY-SA	0	0	0	0	0	
+th302.ttl	244	1	0	(aucun)	0	0	0	0	0	
+th304.ttl	1261	1	0	CC-BY-SA	0	0	0	0	0	
+th305.ttl	45203	1	2199	(aucun)	0	2194	2187	1	6	commons.wikimedia.org:2187;upload.wikimedia.org:8;s3.eu-west-3.amazonaws.com:2;www.babelio.com:1
+th306.ttl	2691	1	1	(aucun)	0	1	0	0	1	upload.wikimedia.org:1
+TOTAL	autre=131	concepts=102663	droits_concept=0	droits_image_total=2320	images=2332	schemes=16	wd=1	wd_rest=2188
