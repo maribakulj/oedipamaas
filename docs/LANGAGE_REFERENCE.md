@@ -660,6 +660,30 @@ les vérifient (`tests/test_semantique_reference_29_11.py`).
 - **Le côté négatif d'ER_H** obéit à la même règle. ER_H demande une réfutation globale sous H₂. Sinon la classe est
   E_H, et la réfutation locale sous H₂ reste attachée à sa σ et à ses conditions.
 - **`refutation_fermee`** devient le témoin du cas (a) ; le cas (b) a son propre témoin, `fermeture_declaree`.
+- **La reconnaissance du cas (b)** (précision du 29/11, sur l'escalade de l'implémentation). Une quantification énoncée
+  `Q(R, S)` de l'auteur ferme le domaine d'une variable X de la condition nécessaire si ces trois conditions sont
+  remplies :
+  - **la quantification ferme :** Q est `seul`, `exactement n`, `tous` ou `aucun autre`. `au moins n` ne ferme rien ;
+  - **elle vise la variable :** le type de sa restriction R entraîne le type que la condition nécessaire impose à X,
+    selon l'ordre ⊑ : R ⊑ T(X). Elle porte sur la même situation, et sur le même contexte, que la substitution réfutée ;
+  - **le domaine est connu :** la description identifie tous les éléments de R dans cette situation. C'est un référent
+    pour `seul` ; n référents distincts (`distinct`, ou des types incompatibles) pour `exactement n` ; et, pour `tous`
+    et `aucun autre`, les référents que la description nomme comme tels. Sinon, le domaine n'est pas connu, et rien
+    n'est fermé.
+
+  La réfutation est alors globale si chaque élément du domaine est réfuté, chacun par une réfutation certifiée. Les
+  hypothèses de ces réfutations se réunissent, sous la règle de compatibilité de D2. Un `exactement 3` avec deux
+  éléments connus ne ferme rien.
+- **Les choix de l'implémentation, confirmés :**
+  - une ligne dont la seule réfutation est locale et certifiée tombe sur N, et non sur NC⁻. NC⁻ reste « fausse sans
+    certification négative » ;
+  - la contraposition des règles de K (RS 7) et l'union des types niés (RS 13) transmettent une négation de la liste
+    D4. Elles ne sont pas des fondements nouveaux ;
+  - D2 (ii) s'applique à toute réunion de deux ensembles non vides. Un ensemble déjà incompatible avec la base, à lui
+    seul, rend la réunion incompatible ;
+  - une distinction documentaire est pertinente, au sens de D4, quand elle oppose la clé d'un individu que demande la
+    requête à celle du référent que la description identifie. C'est le cas par construction quand elle sert une
+    réfutation : `distinction()` reste inchangée.
 
 **D2, L22 validé dans son principe, et la compatibilité des hypothèses réunies.**
 - Les appuis positifs et négatifs, leurs substitutions et leurs conditions respectives sont tous conservés.
