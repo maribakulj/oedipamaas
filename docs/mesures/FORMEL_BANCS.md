@@ -1,5 +1,11 @@
 # Les représentations formelles des cas de base, contre la référence adjugée (28/11)
 
+**Note du 29/11 :** cette mesure a été faite avec l'interpréteur du 28/11, avant les décisions de la propriétaire du
+29/11 (`docs/LANGAGE_REFERENCE.md`, § 3.13). Avec ces décisions, une réfutation locale ne donne plus `ecartee`, et
+l'ancrage n'est plus un fondement négatif : les huit écarts du § 2.1, et une partie des statuts calculés, changent. La
+mesure est gardée telle qu'elle a été faite. Elle sera refaite avec l'interpréteur révisé, après la réadjudication des
+références touchées par ces décisions.
+
 **Ce qui est mesuré :** le statut que l'interpréteur de référence (`semantique_reference/`) calcule sur une
 représentation formelle de chaque cas de base, au niveau (a), comparé au statut de référence adjugé par la double
 annotation. Les deux jugements sont indépendants :
