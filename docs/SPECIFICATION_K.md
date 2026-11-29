@@ -1,4 +1,4 @@
-# La spécification de K, la base de connaissances fédérée (version 0.1, 28/11, provisoire)
+# La spécification de K, la base de connaissances fédérée (version 0.2, 29/11)
 
 **Ce que c'est.** Le contrat unique, neutre et versionné de K, décidé par la propriétaire le 28/11
 (`docs/ARCHITECTURE_LANGAGES.md`, § 4). Toute implémentation s'y conforme et cite la version de la spécification
@@ -97,6 +97,42 @@ Une relation a :
 **Les espèces ne se mélangent pas.** L'antonymie de WordNet est une relation `typique` d'opposition proposée. Ce n'est
 jamais une `incompatibilite` (`docs/INTERPRETATIONS_ADMISSIBLES.md`, § 6.1).
 
+**Une attestation documentaire n'est pas une implication logique** (décision de la propriétaire du 29/11). Ce qu'une
+ressource dit d'une relation, et ce que cette relation permet de déduire, sont deux choses distinctes.
+- `skos:broader`, la hiérarchie d'Iconclass, l'hyperonymie de WordNet et l'inclusion logique ne sont pas
+  interchangeables.
+- Une relation lue dans une ressource garde son espèce d'origine :
+  - `hierarchie_documentaire` pour `skos:broader`, `gvp:broader*` et les hiérarchies des thésaurus et d'Iconclass ;
+  - `hyperonymie` pour WordNet ;
+  - et ainsi de suite.
+- **Elle n'entre dans l'ordre ⊑ du noyau (`inclusion`) que par une règle de passage déclarée.** Cette règle est
+  versionnée et justifiée, et elle a ses contre-exemples. Par exemple : « l'hyperonymie nominale de WordNet 3.0, hors
+  instances, vaut inclusion dans K1 ». Une hiérarchie documentaire n'y passe jamais sans une telle règle.
+- **La règle de passage est elle-même une connaissance qualifiée** (§ 3), et le fait compilé cite la règle qui l'a fait
+  passer.
+
+**Le contrat de K s'aligne sur les constructions du langage de référence** (`docs/LANGAGE_REFERENCE.md`, § 1.10) :
+
+| espèce de K | construction du langage | remarque |
+|---|---|---|
+| `inclusion` (après règle de passage) | `inclusion` | l'ordre ⊑ |
+| `hyperonymie`, `hierarchie_documentaire` | aucune, tant qu'aucune règle de passage ne l'admet | attestation documentaire seulement |
+| `partie` | `partie` | aucune règle de transfert en version 1 |
+| `alias`, `distinction` | `alias`, `distinction` | portent sur des identifiants d'individus (§ 4), jamais sur des clés |
+| `incompatibilite` | `incompatibilite`, indexée (porteur, moment, contexte) | un appui négatif attesté |
+| `typique`, opposition | `typique`, `antonymie`, `opposition_typique` | une hypothèse, ou rien ; jamais une déduction |
+| `restriction_de_selection` | `restriction_de_selection` | dans son domaine de validité |
+| `regle_conditionnelle` | `regle` : `implication`, `condition_suffisante`, `condition_necessaire`, `consequence_conditionnelle` | les prémisses et la conclusion sont des structures du langage ; la contraposition seulement là où le langage la permet |
+| `definition` | `definition` (suffisante, nécessaire, statuts) | les conditions nécessaires et suffisantes, chacune avec son statut |
+| `lexicalisation`, `alignement_concept` | `sens` (K:sens), `equivalence` (après règle de passage) | un alignement est `proposée` par défaut |
+
+Chaque fait compilé porte sa provenance (§ 2.2) et, s'il ne fonde qu'une hypothèse, la nature de cette hypothèse
+(`connaissance_non_attestee`, ou `connaissance_contestee` pour une relation contestée, § 3.3).
+
+**Les espaces d'identifiants propres sont gardés.** Les concepts de DBnary, de l'AAT et de Joconde restent dans leur
+espace (`dbnary:`, `aat:`, `joconde:`). Ils ne sont pas projetés systématiquement sur WordNet. Un alignement vers
+WordNet est une relation à part, proposée, qui ne remplace pas le concept d'origine.
+
 ### 2.5 L'origine d'une connaissance : un postulat de référence ou une ressource externe
 
 La propriétaire a demandé de distinguer ces deux origines le 28/11. Chaque relation de K a une `origine` :
@@ -108,6 +144,11 @@ La propriétaire a demandé de distinguer ces deux origines le 28/11. Chaque rel
   - sa justification ;
   - la version de la sémantique de référence qui l'admet ;
   - les cas qui l'emploient.
+  - **ses contre-exemples :** au moins un cas où il ne doit pas s'appliquer, vérifié par un test (`LANGAGE_REFERENCE.md`,
+    § 3.13, D5).
+
+  Ce n'est jamais une correction ad hoc d'un banc : un postulat vaut pour tout son domaine. L'origine
+  `postulat_reference` est validée par la propriétaire (29/11).
 
   Elle n'est **pas** `attestée` au sens du § 3 : ce statut est réservé à ce qu'une ressource ou une relecture nommée
   établit.
@@ -156,10 +197,20 @@ règle déclarée et versionnée. Il ne se stocke pas à la place des jugements.
 1. sans jugement, le statut est `proposée` si la relation vient d'une méthode automatique, `attestée` si elle est une
    lecture d'une ressource éditoriale (§ 3.1) ;
 2. avec des jugements de même périmètre qui s'accordent, le statut est le leur ;
-3. avec des jugements de même périmètre qui se contredisent (`attestée` et `rejetée`), la relation est **contestée**.
-   Ce n'est pas un quatrième statut, mais un état du calcul. Pour le noyau, elle compte comme `proposée` : elle ne
-   fonde qu'une hypothèse. La contradiction est rapportée ;
+3. avec des jugements de même périmètre qui se contredisent (`attestée` et `rejetée`), la relation est **contestée**
+   (validé par la propriétaire le 29/11). Ce n'est pas un quatrième statut, mais un état du calcul. Une relation
+   contestée :
+   - **ne fonde qu'une hypothèse,** de nature `connaissance_contestee` ;
+   - **ne sert jamais à éliminer une interprétation,** ni à certifier une conclusion inconditionnelle ;
+   - **reste identifiable** dans les preuves, les traces et la sortie, avec les jugements qui la contredisent ;
 4. un jugement d'un autre périmètre ne s'applique pas.
+
+**L'adjudication d'une relation contestée** est un jugement de plus, qui ne remplace rien :
+- **il porte la méthode `adjudication`,** l'adjudicateur nommé, les jugements qu'il départage (cités par leur empreinte),
+  sa justification et sa date ;
+- **la règle du statut effectif** donne à l'adjudication la préséance sur les jugements qu'elle cite, et sur eux seuls. Un
+  jugement postérieur qui la contredit rouvre la contestation ;
+- **l'historique reste complet** (INV-J1) : les jugements contredits restent lisibles et cités.
 
 ### 3.4 Ce que le noyau reçoit
 
@@ -181,7 +232,13 @@ des **clés**, chacune pour un usage, et n'efface aucune distinction sémantique
 | `cle_recherche` | trouver une entrée à partir d'un mot du texte | NFC, puis pliage de casse complet (Unicode CaseFolding, statut C et F), puis NFC ; toute suite de caractères `White_Space` (dont U+00A0) réduite à une espace U+0020 ; aucun retrait de diacritique ; pas de NFKC, qui confondrait des distinctions typographiques et documentaires | la casse, les variantes d'espace |
 | `cle_vote` | compter les voix sur un même couple (forme, concept) | la `cle_recherche` | la même chose ; une confusion qui changerait un vote est rapportée (INV-N2) |
 | identifiant conceptuel | désigner un concept | l'identifiant de la ressource (§ 2.3), jamais une chaîne normalisée | rien |
+| identifiant d'individu | désigner un individu documenté (alias, distinction) | l'identifiant d'une ressource documentaire, ou un identifiant de K déclaré avec sa source | rien |
 
+- **Une égalité de clés n'est jamais une preuve d'identité** (décision du 29/11). « Pâris » et « Paris » ont la même
+  `cle_recherche` et sont deux individus. `alias` et `distinction` portent sur des identifiants d'individus, et la clé ne
+  sert qu'à trouver des candidats.
+- **La normalisation historique (`normaliser_nom`) reste figée pour T1/T2.** Les index du nouveau moteur sont reconstruits
+  avec ces clés, et versionnés.
 - **Une collision est rapportée, pas fusionnée.** Deux formes d'origine différentes de même clé sont deux entrées, liées
   par leur clé commune (INV-N1).
 - **Une forme suspecte est signalée, pas corrigée.** Un caractère de contrôle C1 (U+0080 à U+009F) dans une forme
@@ -256,6 +313,24 @@ dérivées de celle-ci.
   `forme_suspecte` (INV-N3). La forme est gardée telle quelle, échappée par la quotation.
 - **Une forme d'origine vide, ou faite seulement d'espaces,** est une violation primaire (INV-E2). Elle n'est jamais une
   entrée vide.
+- **Les termes Prolog relus sont vérifiés.** Le lecteur d'un fichier de K n'accepte qu'une liste déclarée de foncteurs, avec
+  leur arité et le type de leurs arguments. Il refuse toute directive, tout terme hors de la liste et tout opérateur non
+  déclaré (code 2). Il lit avec `read_term` et des options sûres, sans `consult`.
+- **Les écritures sont atomiques.** Une sortie s'écrit dans un fichier temporaire du même dossier, est relue et vérifiée,
+  puis renommée. Une sortie à moitié écrite n'existe jamais sous son nom final.
+- **L'empreinte de ce qui est effectivement utilisé.** Le manifeste d'un K construit contient l'empreinte de chaque
+  fichier lu, celle de l'ensemble des jugements utilisés, celle de la configuration effective (règles de passage, règle
+  du statut effectif, K nommé, options), et celle du code du constructeur.
+- **Le traitement par flux a ses jointures et ses index.** Une jointure entre deux sources lues par flux (une traduction
+  vers son sens, une entrée vers son alignement) se fait par des fichiers intermédiaires triés et une fusion triée, ou
+  par un index disque déclaré. On ne charge pas le graphe. Chaque index a son empreinte et sa version.
+- **Les nœuds RDF anonymes ne sont pas supprimés sans examen de leur rôle.** Un nœud anonyme qui porte une relation
+  réifiée (`vartrans:lexicalRel`, un sens imbriqué) peut avoir un rôle sémantique. Pour chaque motif de nœud anonyme,
+  le lecteur en déclare le rôle :
+  - soit il le représente, avec un identifiant dérivé stable : l'empreinte de son contenu et de son nœud parent ;
+  - soit il le rapporte comme hors de l'extraction, avec la raison et le décompte.
+
+  Un motif non déclaré est une erreur.
 - **Le constructeur relit ce qu'il a écrit.** Avant de livrer, il vérifie l'aller-retour : la relecture redonne les mêmes
   termes.
 - **Les codes de sortie sont distincts :**
@@ -297,12 +372,33 @@ dérivées de celle-ci.
 **Les tests d'une implémentation** reprennent les reproductions du rapport comme tests de non-régression, avec les
 attendus de cette spécification.
 
-## 7. Ce qui reste ouvert
+## 7. La première implémentation verticale
+
+Elle est validée par la propriétaire le 29/11. **Une chaîne complète sur un ensemble limité, mais représentatif, avant
+toute importation générale :**
+1. **importer,** par flux, des extraits déclarés de quatre sources :
+   - WordNet 3.0 : un sous-arbre, avec l'hyperonymie ;
+   - WOLF : les lexicalisations françaises de ce sous-arbre ;
+   - DBnary français : les entrées et les traductions de ces lemmes ;
+   - l'AAT : une facette proche, dans son espace propre, avec `broader` comme hiérarchie documentaire ;
+2. **transformer :** les clés, les alignements par pivot (proposés) et le vote ;
+3. **valider :** tous les invariants du § 6, avec les mutants du rapport de robustesse comme tests ;
+4. **qualifier :** quelques jugements écrits à la main (une attestation, un rejet, une contestation, puis son
+   adjudication), et quelques postulats de référence avec leurs contre-exemples ;
+5. **compiler :** un module de faits avec son manifeste et ses empreintes, une règle de passage (hyperonymie vers
+   inclusion), et l'interface `K:sens/3`, `K:sous/2`, `K:inclus/2`, `K:cle_de_nom/2`, `K:alias/2`,
+   `K:distincts_documentes/3`, `K:version/1` (`NOYAU.md`, § 2) ;
+6. **consommer :** le noyau, par `codage.pl`, code des descriptions de test avec ce K et le distingue du K historique.
+   Le test de bout en bout vérifie :
+   - qu'une connaissance proposée ou contestée ne fonde qu'une hypothèse, visible dans la preuve ;
+   - qu'une hiérarchie documentaire seule n'établit rien ;
+   - qu'une égalité de clés ne crée aucun alias.
+
+## 8. Ce qui reste ouvert
 
 1. ~~Les invariants du pilote~~ : traités au § 6 (28/11).
-2. **La règle du statut effectif** (§ 3.3), et en particulier le traitement d'une relation contestée. C'est à confirmer
-   par la propriétaire.
-3. **La lecture du § 2.5** sur les postulats de référence, à confirmer par la propriétaire.
+2. ~~La règle du statut effectif~~ : l'état contesté est validé le 29/11 (§ 3.3).
+3. ~~La lecture du § 2.5~~ : validée le 29/11.
 4. **Les périmètres :** leur vocabulaire (langue, domaine, contexte) reste à fixer sur les premiers cas réels.
 5. **Le format concret du module compilé et de son manifeste.** Il suivra l'interface du noyau. La mesure du 28/11 sur
    DBnary et l'AAT complets (`/home/user/donnees/audit_langages/echelle/RAPPORT.md`) en fixe déjà les contraintes :
