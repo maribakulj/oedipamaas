@@ -11,6 +11,7 @@ Il n'importe rien de oedipamaas/ ni de tests/oracle/.
 from __future__ import annotations
 
 import itertools
+from contextlib import contextmanager
 from dataclasses import dataclass, field, replace
 from typing import Optional
 
@@ -126,6 +127,32 @@ def contraintes_du_cas(cas: Cas) -> list:
     return list(cas.description.contraintes) + list(cas.definition.contraintes) + contraintes_derivees(cas)
 
 
+def ancrage_incoherent(cas: Cas, i: dict) -> Optional[tuple]:
+    """§ 3.3, RS 6, tel que le précise § 3.13, D3 : « une éventualité n'a qu'un ancrage par rapport au moment de sa
+    situation » est une contrainte de cohérence des interprétations. Elle exclut une interprétation qui donnerait deux
+    ancrages à une même éventualité (une classe de coréférence, dans un même contexte, dans une branche des alternatives
+    de l'auteur) : deux appuis positifs d'ancrage de valeurs différentes, de l'auteur, sans hypothèse. Elle ne fonde
+    aucun appui négatif (D3 ; D4) : un ancrage affirmé n'en réfute un autre que par une négation explicite ou une
+    incompatibilité attestée. Rend (éventualité, valeurs) pour une incohérence, None sinon."""
+    D = cas.description
+    valeurs = {a.contenu.valeur for a in D.assertions if isinstance(a.contenu, Atome) and a.contenu.pred == "ancrage"
+               and a.qualification.polarite == "pos"}
+    if len(valeurs) < 2:  # pas deux valeurs écrites : rien à trouver (les règles de K peuvent en dériver ; non traité)
+        return None
+    Ri = resoudre_description(D, i)
+    for w in branches_de(Ri):
+        base = Base(Ri, cas.connaissances, w)
+        par_eventualite = {}
+        for f in base.faits.get("ancrage", []):
+            if f.fond.hyps or not de_l_auteur(f.fond):
+                continue
+            par_eventualite.setdefault((base.classe(f.atome.args[0]), f.ctx), set()).add(f.atome.valeur)
+        for (classe, _), vals in par_eventualite.items():
+            if len(vals) > 1:
+                return (min(classe), tuple(sorted(vals)))
+    return None
+
+
 def cle_preference(i: dict, preferences) -> tuple:
     """L'ordre des préférences (étude § 4.4) : il n'ordonne que l'examen et l'affichage, jamais I (T19)."""
     cle = []
@@ -140,11 +167,13 @@ def cle_preference(i: dict, preferences) -> tuple:
 
 
 def interpretations_admissibles(cas: Cas, points=None, contraintes=None) -> list:
-    """I = { i ∈ Ω : i ne viole aucune contrainte dure } (étude § 3.4, T1). Ordonné par les préférences, puis par
-    l'ordre de Ω ; l'ensemble ne dépend d'aucune préférence."""
+    """I = { i ∈ Ω : i ne viole aucune contrainte dure } (étude § 3.4, T1), moins les interprétations qui donneraient
+    deux ancrages à une même éventualité (RS 6, § 3.13, D3 : une contrainte de cohérence). Ordonné par les préférences,
+    puis par l'ordre de Ω ; l'ensemble ne dépend d'aucune préférence."""
     pts = points_du_cas(cas) if points is None else points
     cs = contraintes_du_cas(cas) if contraintes is None else contraintes
     I = [i for i in omega(pts) if not any(viole(i, c) for c in cs)]
+    I = [i for i in I if ancrage_incoherent(cas, i) is None]  # § 3.13, D3 : RS 6, une contrainte de cohérence
     prefs = list(cas.description.preferences) + list(cas.definition.preferences)
     rang = {id(i): n for n, i in enumerate(I)}
     return sorted(I, key=lambda i: (cle_preference(i, prefs), rang[id(i)]))
@@ -283,15 +312,122 @@ def minimiser(options) -> list:
     return out[:MAX_OPTIONS]
 
 
-def produit(a: list, b: list) -> list:
-    return minimiser([x | y for x in a for y in b])
-
-
 AUTEUR = "auteur"
 
 
 def de_l_auteur(o: Fond) -> bool:
     return o.enonciateurs <= {AUTEUR}
+
+
+# ==============================================================================================================
+# § 3.13, D2 : la compatibilité des hypothèses réunies
+# ==============================================================================================================
+
+
+@dataclass(frozen=True)
+class Ecart:
+    """§ 3.13, D2 : une réunion d'hypothèses écartée parce qu'incompatible, avec le critère ((i), (ii) ou (iii)), son
+    détail et l'endroit où elle a été écartée. L'écart est consigné, jamais silencieux."""
+    hypotheses: frozenset
+    critere: str
+    detail: str
+    lieu: str = ""
+
+
+_JOURNAUX: list = []  # la pile des journaux d'écarts ouverts (voir `journaliser`)
+
+
+@contextmanager
+def journaliser():
+    """Ouvre un journal : les écarts consignés pendant le bloc y sont recueillis (sans doublon)."""
+    liste: list = []
+    _JOURNAUX.append(liste)
+    try:
+        yield liste
+    finally:
+        _JOURNAUX.pop()
+
+
+def consigner(e: Ecart):
+    if _JOURNAUX and e not in _JOURNAUX[-1]:
+        _JOURNAUX[-1].append(e)
+
+
+def _donnees_hypothese(a: Assertion) -> tuple:
+    """(occurrence, valeur, suppose) de l'hypothèse qu'est une assertion supposée (§ 3.13, D2). `suppose` : l'assertion
+    atomique supposée, positive, ou sa négation (une proposition niée d'un seul atome, sans variable locale), sous la
+    forme (polarité, prédicat, arguments, type, valeur, contexte). L'ancrage est le seul prédicat à valeur unique du
+    langage (RS 6) : une assertion supposée d'ancrage donne une valeur à l'occurrence `ancrage(e)` (critère (i))."""
+    c, q = a.contenu, a.qualification
+    if isinstance(c, Atome) and q.polarite == "pos":
+        at, pol = c, "pos"
+    elif isinstance(c, Proposition) and q.polarite == "neg" and not c.locales and len(c.atomes) == 1:
+        at, pol = c.atomes[0], "neg"
+    else:
+        return None, None, None
+    sup = (pol, at.pred, tuple(at.args), at.type, at.valeur, q.contexte)
+    if at.pred == "ancrage" and pol == "pos":
+        return f"ancrage({at.args[0]})", at.valeur, sup
+    return None, None, sup
+
+
+def raison_incompatibilite(H, incompatibles=(), test_ii=None) -> Optional[tuple]:
+    """§ 3.13, D2 : (critère, détail) si la réunion H est incompatible, None sinon. Une réunion est incompatible si :
+    (i) deux hypothèses donnent deux valeurs différentes à un même point ou à une même occurrence ;
+    (ii) les assertions qu'elles supposent, ajoutées à la base, rendent contradictoire (valeur B) un atome supposé :
+         H contient un des ensembles `incompatibles` de la base (`Base.incompatibles`) ;
+    (iii) elles supposent l'une une assertion, l'autre sa négation.
+    `test_ii(H)`, s'il est donné, teste le critère (ii) sur la base augmentée de toutes les assertions supposées de la
+    réunion (`incompatibilite_sur_base_augmentee`) : il voit une contradiction entre des hypothèses de deux branches."""
+    avec_occurrence = [h for h in H if h.occurrence is not None]
+    if len(avec_occurrence) > 1:
+        vues = {}
+        for h in sorted(avec_occurrence, key=str):
+            if h.occurrence in vues and vues[h.occurrence] != h.valeur:
+                return "i", f"{h.occurrence} = {vues[h.occurrence]} et {h.valeur}"
+            vues[h.occurrence] = h.valeur
+    sup = {h.suppose for h in H if h.suppose is not None}
+    if len(sup) > 1:
+        for t in sorted(sup, key=str):
+            if t[0] == "pos" and ("neg",) + t[1:] in sup:
+                return "iii", f"{t[1]}{t[2]} supposé, et sa négation"
+    for g in incompatibles:
+        if g <= H:
+            return "ii", "un atome supposé devient contradictoire : " + ", ".join(sorted(str(h) for h in g))
+    if test_ii is not None:
+        g = test_ii(H)
+        if g is not None:
+            return "ii", "un atome supposé devient contradictoire, sur la base augmentée de la réunion : " + \
+                ", ".join(sorted(str(h) for h in g))
+    return None
+
+
+def reunion_compatible(H, incompatibles=(), lieu: str = "", test_ii=None) -> bool:
+    """§ 3.13, D2 : vrai si la réunion H est admise ; sinon l'écart est consigné (`consigner`) et le résultat est faux."""
+    r = raison_incompatibilite(H, incompatibles, test_ii)
+    if r is None:
+        return True
+    consigner(Ecart(frozenset(H), r[0], r[1], lieu))
+    return False
+
+
+def produit(a: list, b: list, base=None) -> list:
+    """Le produit de deux listes de fondements. § 3.13, D2 : tout ensemble d'hypothèses retenu doit être compatible,
+    qu'il soit seul ou qu'il résulte d'une réunion, même si l'un des ensembles réunis contient l'autre : un ensemble
+    incompatible est écarté et consigné. Les critères (i) et (iii) se lisent sur les hypothèses seules ; le critère (ii)
+    se lit sur la base (`Base.incompatibles`), une fois la base construite."""
+    out = []
+    inc = None
+    for x in a:
+        for y in b:
+            f = x | y
+            if f.hyps:
+                if inc is None:
+                    inc = base.incompatibles() if base is not None and base._pret and not base._en_calcul else ()
+                if not reunion_compatible(f.hyps, inc, "produit des appuis"):
+                    continue
+            out.append(f)
+    return minimiser(out)
 
 
 # ==============================================================================================================
@@ -313,8 +449,9 @@ class Fait:
 @dataclass(frozen=True)
 class Niee:
     """Une proposition niée : ¬∃ locales. ∧ atomes, dans un contexte, avec ses fondements. Toute négation du langage
-    s'y ramène (§ 3.3, RS 6) : une assertion négative, « aucun », la contraposition d'une règle de K, une
-    incompatibilité indexée, l'exclusivité de l'ancrage et de la situation."""
+    s'y ramène (§ 3.3) : une assertion négative, « aucun », la contraposition d'une règle de K, une incompatibilité
+    indexée. Ces origines sont les seules (§ 3.13, D4) : l'exclusivité de l'ancrage (RS 6) n'en est plus une (D3), et
+    la situation n'en a jamais été une (RS 5)."""
     locales: tuple  # noms
     atomes: tuple
     ctx: Optional[str]
@@ -355,10 +492,18 @@ def _repr(classe) -> str:
 class Base:
     """§ 3.3 : le modèle de Belnap de la description résolue ρ(D, i), dans la branche w de ses alternatives, clos
     par K et par les propriétés du langage. Il porte, par contexte, des faits positifs et des propositions niées,
-    chacun avec ses fondements."""
+    chacun avec ses fondements.
 
-    def __init__(self, D: Description, K: Connaissances, w: dict):
-        self.D, self.K, self.ordre = D, K, ordre(K)
+    § 3.13, D4 : les propositions niées (les appuis négatifs) n'ont que ces sources, et aucune autre ; aucune ne vient du
+    silence. (1) Une négation explicite de l'auteur (`_construire`, une assertion négative). (2) Une implication négative
+    attestée : une incompatibilité contextualisée (`_rs_incompatibilites`, RS 9), ou une distinction documentaire ou
+    dite (`distinction`, `distinct`). (3) Une quantification énoncée (`_construire`, RS 4 « aucun » ;
+    `_rs_quantifications`, RS 10 « tous », « tous sauf », « seul »). Les négations dérivées (la contraposition d'une règle
+    de K, RS 7 ; l'union des types niés, RS 13) sont rattachées à ces sources : elles transmettent une négation qui
+    en vient. L'exclusivité de l'ancrage (RS 6) en était une et a été retirée (D3)."""
+
+    def __init__(self, D: Description, K: Connaissances, w: dict, supposees=()):
+        self.D, self.K, self.ordre, self.w = D, K, ordre(K), w
         self.contextes = {c.id: c for c in D.contextes}
         dans_alt = {x: (al.id, n) for al in D.alternatives for n, b in enumerate(al.branches) for x in b}
         self.assertions = {a.id: a for a in D.assertions
@@ -400,15 +545,27 @@ class Base:
         self.niees: list = []
         self._cles_niees = set()
         self.enonces: list = []
-        self._construire()
-        self._cloturer()
+        self._incompatibles: Optional[tuple] = None
+        self._pret = False
+        self._en_calcul = False
+        # § 3.13, D2 : les écarts produits pendant la construction et la clôture ne sont pas perdus : ils sont gardés ici
+        # et repris dans le journal de la branche (`evaluer_branche`)
+        with journaliser() as ecarts_construction:
+            self._construire()
+            self._ajouter_supposees(supposees)
+            self._cloturer()
+        self.ecarts_construction = tuple(ecarts_construction)
+        for e in self.ecarts_construction:  # et, si un journal est ouvert autour, dans celui-ci aussi
+            consigner(e)
+        self._pret = True
 
     # --- les fondements -------------------------------------------------------------------------------------
     def _fond_propre(self, a: Assertion) -> Fond:
         q = a.qualification
         hyps = frozenset()
         if q.modalite == "supposee":
-            hyps = frozenset({Hypothese(q.nature, q.contenu or a.id)})
+            occ, val, sup = _donnees_hypothese(a)
+            hyps = frozenset({Hypothese(q.nature, q.contenu or a.id, occ, val, sup)})
         return Fond(frozenset({q.enonciateur}), frozenset({a.id}), frozenset(), hyps)
 
     def _fond_de(self, a: Assertion, ids) -> Optional[Fond]:
@@ -437,6 +594,85 @@ class Base:
 
     def sorte_classe(self, c) -> str:
         return self.referents[_repr(c)].sorte
+
+    def _ajouter_supposees(self, hyps):
+        """§ 3.13, D2 (ii) : ajoute à la base les assertions que supposent des hypothèses (venues d'une autre branche),
+        chacune sous son hypothèse, si elle n'y est pas déjà et si ses référents sont présents."""
+        for h in hyps:
+            if h.suppose is None:
+                continue
+            pol, pred, args, type_, valeur, ctx = h.suppose
+            if any(isinstance(x, str) and x not in self.intro for x in args):
+                continue
+            atome = Atome(pred, tuple(args), type=type_, valeur=valeur)
+            if pol == "pos" and any(f.ctx == (None if pred in PREDS_SANS_CONTEXTE else ctx) and f.atome == atome and
+                                    h in f.fond.hyps for f in self.faits.get(pred, [])):
+                continue
+            f = Fond(hyps=frozenset({h}))
+            for x in args:
+                if isinstance(x, str):
+                    f = f | self.intro[x]
+            if pol == "pos":
+                self.ajouter_fait(Fait(atome, None if pred in PREDS_SANS_CONTEXTE else ctx, f))
+            else:
+                self.ajouter_niee(Niee((), (atome,), ctx, f))
+
+    def _assertion_deja_contredite(self, aid: str) -> bool:
+        """Une assertion négative (« s n'est pas à la fois A et B ») que la base contredit déjà sans hypothèse : une
+        instance de ses atomes est appuyée sans hypothèse. Une contradiction de la description, non des hypothèses
+        (§ 3.13, D2 (ii), seconde revue) : ce qui s'en déduit n'est pas compté comme ajouté par un ensemble."""
+        memo = self.__dict__.setdefault("_contredites", {})
+        if aid not in memo:
+            a = self.assertions.get(aid)
+            memo[aid] = bool(a is not None and a.qualification.polarite == "neg" and
+                             a.qualification.modalite != "supposee" and isinstance(a.contenu, Proposition) and
+                             any(not o.hyps for (_, os) in solutions_selection(
+                                 self, tuple(a.contenu.atomes), {}, a.qualification.contexte, {}) for o in os))
+        return memo[aid]
+
+    def incompatibles(self) -> tuple:
+        """§ 3.13, D2 (ii), dans sa portée exacte : les ensembles minimaux d'hypothèses qui, ajoutés à la base, rendent
+        contradictoire (valeur B) un atome OU une proposition niée qui ne l'était pas dans la base sans hypothèse.
+        - Un atome : pour chaque fait, chaque réfutation de son atome (RS 13) donne l'ensemble des hypothèses du fait et
+          de la réfutation.
+        - Une proposition niée de plusieurs atomes (« s n'est pas à la fois A et B ») : chaque instance de ses atomes
+          appuyée par des faits donne l'ensemble des hypothèses de la proposition et de ces faits.
+        Une contradiction déjà présente sans hypothèse (l'atome ou la proposition a un appui des deux signes sans
+        hypothèse) ne rend aucun ensemble incompatible : elle est une contradiction de la description, rapportée à part
+        (valeur B), et n'est pas comptée ici. Calculé à la demande."""
+        if self._incompatibles is None:
+            out = set()
+            self._en_calcul = True
+            try:
+                with journaliser() as ecarts_calcul:
+                    for pred, fs in list(self.faits.items()):
+                        if pred in PREDS_SANS_CONTEXTE:
+                            continue
+                        for f in fs:
+                            refs = refutations_selection(self, (f.atome,), {}, f.ctx)
+                            if any(not o.hyps for o in refs) and any(not o.hyps for o in appuis(self, f.atome, {}, f.ctx)):
+                                continue  # l'atome est déjà B sans hypothèse : ce n'est pas une incompatibilité d'hypothèses
+                            for o in refs:
+                                if any(self._assertion_deja_contredite(b) for b in o.bases):
+                                    continue  # cette réfutation vient d'une négation déjà contredite sans hypothèse
+                                H = f.fond.hyps | o.hyps
+                                if H:
+                                    out.add(H)
+                    for n in list(self.niees):
+                        if len(n.atomes) < 2:
+                            continue  # le cas d'un atome est celui des faits, ci-dessus
+                        hs = {n.fond.hyps | o.hyps for (_, os) in solutions_selection(self, tuple(n.atomes), {}, n.ctx, {})
+                              for o in os}
+                        if frozenset() in hs:
+                            continue  # déjà contredite sans hypothèse
+                        out.update(h for h in hs if h)
+            finally:
+                self._en_calcul = False
+            for e in ecarts_calcul:  # D2 : les écarts du calcul sont consignés dans le journal ouvert, s'il y en a un
+                consigner(e)
+            self._incompatibles = tuple(sorted((h for h in out if not any(g < h for g in out)),
+                                               key=lambda h: (len(h), sorted(map(str, h)))))
+        return self._incompatibles
 
     # --- l'ajout ---------------------------------------------------------------------------------------------
     def ajouter_fait(self, f: Fait) -> bool:
@@ -492,11 +728,12 @@ class Base:
             if rid in self.intro and r.situation is not None:
                 self.ajouter_fait(Fait(Atome("dans", (rid, r.situation)), None, self.intro[rid]))
 
-    # --- la clôture (RS 6 à RS 10) ---------------------------------------------------------------------------
+    # --- la clôture (RS 7 à RS 10) ---------------------------------------------------------------------------
+    # § 3.13, D3 : RS 6 (l'exclusivité de l'ancrage) n'est plus une règle de la clôture : elle ne fonde plus d'appui
+    # négatif. Elle reste une contrainte de cohérence des interprétations (`ancrage_incoherent`).
     def _cloturer(self):
         for _ in range(12):
             change = False
-            change |= self._rs_langage()
             change |= self._rs_regles()
             change |= self._rs_typiques()
             change |= self._rs_incompatibilites()
@@ -506,20 +743,6 @@ class Base:
 
     def _contextes_actifs(self):
         return sorted({f.ctx for fs in self.faits.values() for f in fs if f.ctx is not None} | {RACINE})
-
-    def _rs_langage(self) -> bool:
-        """RS 6 : une éventualité n'a qu'un ancrage par rapport au moment de sa situation (étude § 6.2 : « une
-        incompatibilité du langage », non une connaissance de K). L'appartenance à une situation, elle, n'est pas un
-        fondement négatif : l'étude (§ 6.3, « et seulement cela ») ne l'y range pas ; une version antérieure de cet
-        interpréteur l'avait fait, et le test de pi-003 l'a montré (§ 7 du document)."""
-        change = False
-        from .syntaxe import ANCRAGES
-        for f in list(self.faits.get("ancrage", [])):
-            for autre in ANCRAGES:
-                if autre != f.atome.valeur:
-                    change |= self.ajouter_niee(Niee((), (Atome("ancrage", f.atome.args, valeur=autre),), f.ctx,
-                                                     f.fond))
-        return change
 
     def _fond_k(self, e, nature_defaut="connaissance_non_attestee", contenu=None) -> Fond:
         hyps = frozenset()
@@ -550,7 +773,10 @@ class Base:
     def _rs_regles(self) -> bool:
         """RS 7 : une règle de K transmet le vrai de la prémisse à la conclusion ; sauf une conséquence
         conditionnelle, elle transmet aussi le faux de la conclusion à la prémisse (la contraposition ; étude § 6.3,
-        point 5 ; docs/FONDEMENTS_SEMANTIQUES.md § 3.3)."""
+        point 5 ; docs/FONDEMENTS_SEMANTIQUES.md § 3.3).
+        LIMITE DE COMPLÉTUDE (revue du 29/11, M1), non étendue : la contraposition se fait classe par classe, pour chaque
+        liaison τ des variables communes dont la conclusion est réfutée. Une négation globale de la conclusion (« aucune
+        personne ») ne devient pas la négation globale de la prémisse (« aucun saint ») : la classe reste N, jamais R."""
         change = False
         for (r, fk, contrapose) in self._regles_effectives():
             sortes = dict(r.variables)
@@ -1018,13 +1244,13 @@ def solutions_selection(base: Base, S: tuple, sigma0: dict, ctx, sortes: dict) -
         reste = tuple(g for g in restants if g is not f)
         if isinstance(f, Atome):
             for (s2, o) in liaisons_positives(base, f, sigma, ctx, sortes):
-                no = produit(opts, o)
+                no = produit(opts, o, base)
                 if no:
                     rec(reste, s2, no)
         else:
             o = options_pos_feuille(base, f, sigma, ctx, sortes)
             if o:
-                rec(reste, sigma, produit(opts, o))
+                rec(reste, sigma, produit(opts, o, base))
     rec(tuple(S), dict(sigma0), [VIDE])
     return out
 
@@ -1050,7 +1276,7 @@ def options_pos(base: Base, F, sigma: dict, ctx, sortes: dict) -> list:
                 o = appuis(base, f, sigma, ctx)
             else:
                 o = options_pos_feuille(base, f, sigma, ctx, sortes)
-            combos = produit(combos, o)
+            combos = produit(combos, o, base)
             if not combos:
                 break
         out.extend(combos)
@@ -1062,7 +1288,7 @@ def options_neg(base: Base, F, sigma: dict, ctx, sortes: dict) -> list:
     combos = [VIDE]
     for S in selections(F):
         o = refutations_selection(base, S, sigma, ctx, sortes)
-        combos = produit(combos, o)
+        combos = produit(combos, o, base)
         if not combos:
             return []
     return combos
@@ -1399,13 +1625,13 @@ def _distincts_deux_a_deux(base, classes_opts, n) -> list:
         fd = [VIDE]
         ok = True
         for (c, os) in combo:
-            fd = produit(fd, os)
+            fd = produit(fd, os, base)
         for (a, _), (b, _) in itertools.combinations(combo, 2):
             d = distinction(base, a, b)
             if not d:
                 ok = False
                 break
-            fd = produit(fd, d)
+            fd = produit(fd, d, base)
         if ok:
             out.extend(fd)
     return minimiser(out)
@@ -1520,7 +1746,7 @@ def compte_neg(base: Base, f: Compte, sigma: dict, ctx, sortes: dict) -> list:
             s2 = dict(sigma)
             s2[x] = c
             neg = options_neg(base, f.portee, s2, ctx, sortes)
-            out.extend(produit(os, neg))
+            out.extend(produit(os, neg, base))
     if f.quant == "seul":
         ms = [sigma.get(m.nom) for m in f.membres]
         if all(m is not None for m in ms):
@@ -1529,7 +1755,7 @@ def compte_neg(base: Base, f: Compte, sigma: dict, ctx, sortes: dict) -> list:
                     continue
                 acc = os
                 for m in ms:
-                    acc = produit(acc, distinction(base, c, m))
+                    acc = produit(acc, distinction(base, c, m), base)
                 out.extend(acc)
     return minimiser(out)
 
@@ -1543,6 +1769,17 @@ def compte_neg(base: Base, f: Compte, sigma: dict, ctx, sortes: dict) -> list:
 STATUTS_LOCAUX = ("E", "E_H", "R", "R_H", "ER_H", "B", "NC+", "NC-", "N", "?")
 STATUTS_PLUS = ("E", "E_H", "ER_H")   # I⁺ de la déf. 10 (L22 : ER_H y est, avec E et E_H)
 STATUTS_MOINS = ("R", "R_H", "ER_H")  # I⁻ de la déf. 10 (L22 : ER_H y est, avec R et R_H)
+
+
+@dataclass(frozen=True)
+class RefutationLocale:
+    """§ 3.13, D1 : une réfutation locale, c'est-à-dire d'une substitution σ qui lie une variable de la condition
+    nécessaire à un référent. Elle dit « cette définition est fausse pour ces référents » ; en monde ouvert, réfuter
+    tous les référents connus ne suffit pas. Elle garde sa σ, ses fondements (énonciateurs, assertions, entrées de K) et
+    ses hypothèses. Elle ne fait ni R, ni R_H, ni le côté négatif d'ER_H."""
+    sigma: tuple
+    fondements: Fond
+    hypotheses: frozenset
 
 
 @dataclass(frozen=True)
@@ -1562,6 +1799,14 @@ class Ligne:
     solution: bool
     preuves_plus: tuple = ()
     preuves_moins: tuple = ()
+    # § 3.13, D1 : parmi les certifications négatives (c_moins), celles d'une réfutation globale (cas (a) : σ|var(F_n)
+    # vide) ; les autres, les réfutations locales, sont gardées avec leur σ, leurs fondements et leurs hypothèses.
+    c_moins_globale: tuple = ()
+    refutations_locales: tuple = ()
+    # § 3.13, D2 : « D⁺ dit qu'une dérivation existe ; C⁺ dit qu'elle est certifiée » : une dérivation existe, même sous
+    # hypothèses ou d'une source citée ; la sortie dit les deux, séparément.
+    derivable_plus: bool = False
+    derivable_moins: bool = False
 
     @property
     def valeur(self) -> str:
@@ -1601,17 +1846,43 @@ def _hyps_signe(Dl: Definition, signe: str) -> Fond:
     return VIDE
 
 
-def ligne(base: Base, Dl: Definition, sigma: dict, ctx, sortes: dict, solution: bool) -> Ligne:
+def _retenir(base: Base, fonds: list, lieu: str) -> list:
+    """§ 3.13, D2 : ne garde que les fondements dont l'ensemble d'hypothèses est compatible (critères (i) à (iii), le
+    critère (ii) sur la base) ; les autres sont écartés et consignés."""
+    inc = None
+    out = []
+    for o in fonds:
+        if o.hyps:
+            if inc is None:
+                inc = base.incompatibles()
+            if not reunion_compatible(o.hyps, inc, lieu):
+                continue
+        out.append(o)
+    return out
+
+
+def appuis_negatifs_globaux(base: Base, Dl: Definition, ctx, sortes: dict) -> list:
+    """§ 3.13, D1 (a) : les appuis négatifs de la condition nécessaire sous σ vide (une proposition négative qui couvre le
+    domaine de la requête : « aucun ange »). Ils valent pour toute substitution (lemme 1, monotonie)."""
+    hn = _hyps_signe(Dl, "-")
+    return _retenir(base, [o | hn for o in options_neg(base, Dl.necessaire, {}, ctx, sortes)], "réfutation globale")
+
+
+def ligne(base: Base, Dl: Definition, sigma: dict, ctx, sortes: dict, solution: bool, neg_globaux=None) -> Ligne:
     """Les valeurs et les certifications d'une substitution (déf. 1, déf. 2, révisées au § 3.6) :
     val = (D⁺(suffisante, σ), D⁻(nécessaire, σ)) ;
     C⁺ sous H : une solution dont un arbre positif n'a que des appuis de l'auteur, de prémisses non niées, sous H,
       et aucun appui négatif de la définition sous σ et H ;
     C⁻ sous H : un arbre négatif dont les fondements sont de l'auteur (ou du texte, ou de K), sous H, et aucun
-      appui positif de la définition sous σ et H."""
+      appui positif de la définition sous σ et H.
+    § 3.13, D1 : parmi les C⁻, ceux d'une réfutation globale (σ|var(F_n) vide, cas (a)) font les statuts R, R_H et le côté
+    négatif d'ER_H ; les autres, locaux, sont gardés dans `refutations_locales`. `neg_globaux` : les appuis négatifs
+    sous σ vide, calculés une fois par branche (`appuis_negatifs_globaux`)."""
     vn = libres(Dl.necessaire)
     hp, hn = _hyps_signe(Dl, "+"), _hyps_signe(Dl, "-")
-    pos = [o | hp for o in options_pos(base, Dl.suffisante, sigma, ctx, sortes)]
-    neg = [o | hn for o in options_neg(base, Dl.necessaire, {k: v for k, v in sigma.items() if k in vn}, ctx, sortes)]
+    sn = {k: v for k, v in sigma.items() if k in vn}
+    pos = _retenir(base, [o | hp for o in options_pos(base, Dl.suffisante, sigma, ctx, sortes)], "appui positif")
+    neg = _retenir(base, [o | hn for o in options_neg(base, Dl.necessaire, sn, ctx, sortes)], "appui négatif")
     d_plus = any(not o.hyps for o in pos)
     d_moins = any(not o.hyps for o in neg)
     c_plus = []
@@ -1623,6 +1894,13 @@ def ligne(base: Base, Dl: Definition, sigma: dict, ctx, sortes: dict, solution: 
     for o in neg:
         if de_l_auteur(o) and not any(p.hyps <= o.hyps for p in pos):
             c_moins.append(o)
+    if sn:  # une substitution qui lie une variable de F_n : seule une réfutation sous σ vide est globale
+        if neg_globaux is None:
+            neg_globaux = appuis_negatifs_globaux(base, Dl, ctx, sortes)
+        c_moins_globale = [o for o in neg_globaux if de_l_auteur(o) and not any(p.hyps <= o.hyps for p in pos)]
+        locales = [o for o in c_moins if not any(g.hyps <= o.hyps for g in c_moins_globale)]
+    else:
+        c_moins_globale, locales = c_moins, []
 
     def mini_h(os):
         hs = list(dict.fromkeys(o.hyps for o in os))
@@ -1637,8 +1915,11 @@ def ligne(base: Base, Dl: Definition, sigma: dict, ctx, sortes: dict, solution: 
                     any(not o.hyps and o.enonciateurs <= {e} for o in neg):
                 interne = True
         contradiction = "interne" if interne else "documentaire"
-    return Ligne(_sigma_cle(sigma), d_plus, d_moins, mini_h(c_plus), mini_h(c_moins), ep, en, contradiction,
-                 solution, tuple(c_plus[:3]), tuple(c_moins[:3]))
+    cle_sigma = _sigma_cle(sigma)
+    refs_locales = tuple(RefutationLocale(cle_sigma, replace(o, hyps=frozenset()), o.hyps) for o in locales)
+    return Ligne(cle_sigma, d_plus, d_moins, mini_h(c_plus), mini_h(c_moins), ep, en, contradiction,
+                 solution, tuple(c_plus[:3]), tuple(c_moins[:3]), mini_h(c_moins_globale), refs_locales,
+                 bool(pos), bool(neg))
 
 
 @dataclass(frozen=True)
@@ -1649,40 +1930,76 @@ class ResultatBranche:
     hyps_plus: tuple = ()   # ensembles minimaux d'hypothèses (E_H ; ER_H : la famille de CP, § 3.7 L22)
     hyps_moins: tuple = ()  # (R_H ; ER_H : la famille des C⁻, § 3.7 L22)
     complet: bool = True
+    # § 3.13, D1 : les réfutations locales de la branche, avec leur σ, leurs fondements et leurs hypothèses
+    refutations_locales: tuple = ()
+    # § 3.13, D2 : les ensembles d'hypothèses incompatibles de la base de la branche (critère (ii)), et les réunions
+    # écartées pendant son évaluation
+    incompatibles: tuple = ()
+    ecarts: tuple = ()
+    # § 3.13, D1 (b) : les réfutations globales par fermeture déclarée du domaine trouvées dans la branche
+    fermetures: tuple = ()
+    # § 3.13, D2 (ii) : (description résolue, K, branche w) pour refaire la base de la branche augmentée des hypothèses
+    # d'une autre branche (`incompatibilite_sur_base_augmentee`)
+    origine: Optional[tuple] = field(default=None, compare=False)
 
 
-def statut_local(lignes) -> tuple:
+def statut_local(lignes, incompatibles=(), fermees=()) -> tuple:
     """Le statut local (déf. 5, NOYAU § 4.4 étendu ; § 3.7) : une solution certifiée sans hypothèse (E), sous des
     hypothèses non lexicales (E_H), une substitution contradictoire (B), une vraie non certifiable (NC+), une
-    réfutation certifiée sans hypothèse (R), sous hypothèses (R_H), une fausse non certifiable (NC−), rien (N).
+    réfutation globale certifiée sans hypothèse (R), sous hypothèses (R_H), une fausse non certifiable (NC−), rien (N).
     Rend (statut, hypothèses minimales du signe). Pour ER_H (§ 3.7, L22) le second terme est le couple de deux
-    familles (hyps_plus, hyps_moins)."""
+    familles (hyps_plus, hyps_moins).
+
+    § 3.13, D1 : R, R_H et le côté négatif d'ER_H ne s'obtiennent que par une réfutation globale certifiée (les
+    `c_moins_globale` des lignes : cas (a), σ vide ; `fermees` : les ensembles d'hypothèses des certifications du cas (b),
+    la fermeture déclarée du domaine). Une classe qui n'a que des réfutations locales prend le statut que lui donnent
+    ses autres lignes ; ses réfutations locales sont gardées (`Ligne.refutations_locales`).
+    § 3.13, D2 : les réunions de la famille négative d'ER_H sont écartées si elles sont incompatibles
+    (`incompatibles` : le critère (ii), `Base.incompatibles`) ; si toutes le sont, ce côté ne vaut pas."""
     def mini(hs):
         hs = list(dict.fromkeys(hs))
         return tuple(sorted((h for h in hs if not any(g < h for g in hs)), key=lambda h: (len(h), sorted(map(str, h)))))
+    # § 3.13, D2 : tout ensemble d'hypothèses retenu est compatible, un ensemble unique de C⁺ ou de C⁻ comme une réunion
+    inc = []
+
+    def compatible_seul(h):
+        if not h:
+            return True
+        if not inc:
+            inc.append(incompatibles() if callable(incompatibles) else incompatibles)
+        return reunion_compatible(h, inc[0], "ensemble retenu par le statut local")
+    lignes = [replace(l, c_plus=tuple(h for h in l.c_plus if compatible_seul(h)),
+                      c_moins_globale=tuple(h for h in l.c_moins_globale if compatible_seul(h))) for l in lignes]
+    fermees = [h for h in fermees if compatible_seul(h)]
     cp = [h for l in lignes for h in l.c_plus]
     if any(not h for h in cp):
         return "E", ()
     # § 3.7, L22. Une ligne doublement conditionnelle est certifiée positive (C⁺ ≠ ∅, sans ∅ puisque ∅ ∉ CP) et
     # C⁻ ≠ ∅. Si une ligne certifiée positive a un C⁻ vide, la solution n'est contestée par rien : E_H, sans changement.
-    if any(l.c_plus and not l.c_moins for l in lignes):
+    # § 3.13, D1 : ce C⁻ est celui d'une réfutation globale ; une réfutation locale ne conteste pas la solution.
+    if any(l.c_plus and not (l.c_moins_globale or fermees) for l in lignes):
         return "E_H", mini(cp)
     if cp:
         # toute ligne certifiée positive est doublement conditionnelle : ER_H, deux familles d'ensembles minimaux
         # hyps_moins : les réunions minimales d'un ensemble de C⁻ par ligne certifiée positive (le produit du
         # consensus, § 3.8) ; les C⁻ des lignes sans D⁺ n'y entrent pas (ils restent dans les réfutations citées, L6)
-        hm = _unions([l.c_moins for l in lignes if l.c_plus])
-        return "ER_H", (mini(cp), tuple(sorted(hm, key=lambda h: (len(h), sorted(map(str, h))))))
+        hm = _unions([tuple(l.c_moins_globale) + tuple(fermees) for l in lignes if l.c_plus], incompatibles,
+                     "famille négative d'ER_H")
+        if hm:
+            return "ER_H", (mini(cp), tuple(sorted(hm, key=lambda h: (len(h), sorted(map(str, h))))))
+        return "E_H", mini(cp)  # § 3.13, D2 : toutes les réunions du côté négatif sont écartées, ce côté ne vaut pas
     if any(l.d_plus and l.d_moins for l in lignes):
         return "B", ()
     if any(l.d_plus for l in lignes):
         return "NC+", ()
-    cm = [h for l in lignes if not l.d_plus for h in l.c_moins]
+    cm = [h for l in lignes if not l.d_plus for h in l.c_moins_globale] + list(fermees)
     if any(not h for h in cm):
         return "R", ()
     if cm:
         return "R_H", mini(cm)
-    if any(l.d_moins for l in lignes):
+    # une fausse non certifiable : fausse (D⁻) sans aucune certification négative. Une réfutation locale certifiée
+    # (§ 3.13, D1) n'est pas « non certifiable » : elle ne fait pas de NC-, elle est gardée à part.
+    if any(l.d_moins and not l.c_moins for l in lignes):
         return "NC-", ()
     return "N", ()
 
@@ -1698,7 +2015,8 @@ def retenues(lignes) -> tuple:
                 out.append(l)
         return out
     certifiees = [l for l in lignes if l.c_plus]
-    refutees = minimales([l for l in lignes if l.c_moins and not l.d_plus])  # y compris sous hypothèses (R_H)
+    # y compris sous hypothèses (R_H) et les réfutations locales (§ 3.13, D1 : gardées, sans faire le statut)
+    refutees = minimales([l for l in lignes if l.c_moins and not l.d_plus])
     b = minimales([l for l in lignes if l.d_plus and l.d_moins])
     f = minimales([l for l in lignes if l.d_moins and not l.d_plus])
     v = minimales([l for l in lignes if l.d_plus and not l.d_moins and not l.c_plus])
@@ -1706,19 +2024,233 @@ def retenues(lignes) -> tuple:
     return tuple(sorted(out, key=lambda l: (str(l.sigma), l.valeur)))
 
 
+def refutations_locales_de(lignes) -> tuple:
+    """§ 3.13, D1 : les réfutations locales de toutes les lignes sans appui positif, celles dont la σ est minimale
+    (une réfutation sous une σ plus petite et des hypothèses incluses vaut pour la plus grande)."""
+    items = [r for l in lignes if not l.d_plus for r in l.refutations_locales]
+    out = [r for r in items if not any(m is not r and set(m.sigma) < set(r.sigma) and
+                                       all(dict(r.sigma).get(k) == v for k, v in m.sigma) and
+                                       m.hypotheses <= r.hypotheses for m in items)]
+    out = list(dict.fromkeys(out))
+    return tuple(sorted(out, key=lambda r: (str(r.sigma), sorted(map(str, r.hypotheses)))))
+
+
+@dataclass(frozen=True)
+class Fermeture:
+    """§ 3.13, D1 (b) : une réfutation globale par fermeture déclarée du domaine : les hypothèses réunies (règle D2) des
+    réfutations certifiées de chaque élément du domaine clos, les σ de ces éléments, la quantification qui ferme
+    (son genre et les assertions qui la disent)."""
+    hypotheses: frozenset
+    sigmas: tuple
+    quantification: str
+    assertions: tuple
+
+
+def _renommer(a: Atome, y: str, X: str) -> Atome:
+    return replace(a, args=tuple(Var(X) if t == Var(y) else t for t in a.args))
+
+
+def _ctx_atome(b: Atome, ctx):
+    """Le contexte où un atome de F_n est évalué : le sien s'il le nomme, celui d'évaluation sinon (None : aucun)."""
+    if b.pred in PREDS_SANS_CONTEXTE:
+        return None
+    return ctx if b.contexte is None else b.contexte
+
+
+def _atome_entraine(base: Base, alpha: Atome, atomes: tuple, ctx_q=None, ctx=None) -> Optional[frozenset]:
+    """§ 3.13, D1 (b), « elle couvre la variable » : ce que F_n exige de X entraîne l'atome `alpha` : pour un type ou une
+    propriété, la conjonction des types de F_n sur les mêmes arguments est ⊑ celui de alpha (T(X) ⊑ R) ; pour un autre
+    atome, F_n le contient tel quel. Seuls comptent les atomes de F_n évalués dans le contexte `ctx_q` de la quantification
+    (`_ctx_atome`). Rend les hypothèses de K que l'entraînement demande, ou None. Dans le doute (une règle de K qui
+    donnerait l'atome, par exemple), None : rien n'est fermé."""
+    atomes = tuple(b for b in atomes if _ctx_atome(b, ctx) == (None if b.pred in PREDS_SANS_CONTEXTE else ctx_q))
+    if alpha.pred in PREDS_TYPES:
+        ts = [b.type for b in atomes if b.pred == alpha.pred and b.args == alpha.args and b.type is not None]
+        if not ts or alpha.type is None:
+            return None
+        r = base.ordre.sous(ts[0] if len(ts) == 1 else Conjonction(tuple(ts)), alpha.type)
+        return None if r is None else _hyps_k(r)
+    for b in atomes:
+        if (b.pred, b.args, b.valeur, b.type, b.contexte) == (alpha.pred, alpha.args, alpha.valeur, alpha.type,
+                                                              alpha.contexte):
+            return frozenset()
+    return None
+
+
+def _distinction_etendue(base: Base, ctx, c1, c2) -> list:
+    """Les fondements d'une distinction entre deux classes : `distinction` (dite ou documentaire), ou des types
+    incompatibles attestés (une incompatibilité de forme `type` dont chaque classe a un type sous un des deux côtés)."""
+    out = list(distinction(base, c1, c2))
+    for inc in base.K.entrees:
+        if not (isinstance(inc, Incompatibilite) and inc.statut == "attestee" and inc.forme == "type"):
+            continue
+        for f1 in base.faits.get("type", []):
+            if f1.ctx != ctx or base.classe(f1.atome.args[0]) != c1:
+                continue
+            for f2 in base.faits.get("type", []):
+                if f2.ctx != ctx or base.classe(f2.atome.args[0]) != c2:
+                    continue
+                for (x, y) in ((inc.a, inc.b), (inc.b, inc.a)):
+                    r1, r2 = base.ordre.sous(f1.atome.type, Concept(x)), base.ordre.sous(f2.atome.type, Concept(y))
+                    if r1 is not None and r2 is not None:
+                        out.append(f1.fond | f2.fond | Fond(k=frozenset({inc.id}), hyps=_hyps_k(r1) | _hyps_k(r2)))
+    return minimiser(out)
+
+
+def _domaine_clos(base: Base, en: Enonce, ctx, y: str, X: str, alphas: tuple) -> Optional[tuple]:
+    """§ 3.13, D1 (b), « le domaine est connu » : (classes, fondements des identifications) de l'ensemble que `en` clôt
+    (les éléments qui satisfont R et S : `alphas`), ou None si la description ne les identifie pas tous. `seul` : ses
+    seuls ; `aucun autre` : les référents écartés par `distinct` ; `tous` ne ferme jamais rien (le langage ne donne pas de
+    sens à l'énumération de ses membres : RS 10 ne nie R ∧ S hors d'eux que pour `seul` et `tous_sauf`) ;
+    `exactement n` : n classes établies distinctes, dites ou de types incompatibles attestés."""
+    q = en.q
+    if q.quant in ("seul", "aucun"):  # `tous` ne ferme jamais rien (§ 3.13, D1 (b), seconde revue)
+        if q.quant == "aucun":  # « aucun autre » : aucun y. R(y) ∧ S(y) ∧ distinct(y, e), e dans le domaine
+            noms = [t for a in q.restriction if a.pred == "distinct" for t in a.args if t != Var(y)]
+            if not noms or any(not isinstance(t, str) for t in noms):
+                return None
+        else:
+            noms = list(q.membres)
+        classes = [base.classe(m) for m in noms]
+        if not classes or any(c is None for c in classes):
+            return None
+        return tuple(dict.fromkeys(classes)), [VIDE]
+    if q.quant != "exactement":
+        return None
+    classes, fonds = [], [VIDE]
+    for c in base._domaine(q, en.ctx):
+        os = [o for (_, os_) in solutions_selection(base, tuple(alphas), {y: c}, en.ctx, {y: q.variable[1]})
+              for o in os_]
+        if os:
+            classes.append(c)
+            fonds = produit(fonds, minimiser(os), base)
+    if len(classes) != q.n or not fonds:
+        return None
+    for a, b in itertools.combinations(classes, 2):
+        d = _distinction_etendue(base, en.ctx, a, b)
+        if not d:
+            return None
+        fonds = produit(fonds, d, base)
+    return tuple(classes), fonds
+
+
+def fermetures_declarees(base: Base, Dl: Definition, ctx, sortes: dict, lignes, neg_globaux=None) -> list:
+    """§ 3.13, D1 (b), la reconnaissance de la fermeture déclarée (précision corrigée après la revue de sûreté). Le
+    principe : une fermeture n'est reconnue que si tout candidat possible pour X appartient au domaine clos. Une
+    quantification énoncée de l'auteur Q(R, S) ferme le domaine d'une variable X de la condition nécessaire si :
+    - elle clôt : Q est `seul`, `exactement n` ou `aucun autre`, et clôt l'ensemble des éléments qui satisfont R ET S ;
+      `au_moins n` ne clôt rien, et `tous` ne ferme jamais rien, même s'il énumère ses membres ;
+    - elle couvre la variable : T(X) ⊑ R (et non l'inverse), et chaque atome de R et de S est un atome de F_n ou en
+      découle (`_atome_entraine`) ;
+    - elle couvre le contexte : elle est dite dans le contexte de chacun des atomes de F_n qui portent sur X ;
+    - elle couvre la situation : si F_n confine X à une situation (un atome dans(X, s)), la quantification porte sur celle-
+      là ; sinon elle doit couvrir toutes les situations de la description ; le contexte est le même ;
+    - le domaine est connu (`_domaine_clos`).
+    La réfutation est alors globale si chaque élément (chaque combinaison, si F_n a plusieurs variables, chacune fermée) est
+    réfuté par une réfutation certifiée ; leurs hypothèses se réunissent sous D2 (`_unions`), celles de la quantification,
+    de l'entraînement et de l'identification du domaine s'y ajoutent. Dans le doute, rien n'est fermé : F_n non
+    conjonctive, variable non fermée (une situation, par exemple), règle de K nécessaire à l'entraînement.
+    Limite : le témoin `uniforme_moins` de Syn est faux pour une classe R obtenue par fermeture (b), parce que les σ des
+    éléments du domaine clos diffèrent (déf. 7) ; il ne l'est pas pour (a)."""
+    if not base.enonces:
+        return []
+    vn = sorted(libres(Dl.necessaire))
+    atomes = _atomes_conjonctifs(Dl.necessaire)
+    if not vn or atomes is None:
+        return []
+    situations = {r.id for r in base.referents.values() if r.sorte == "situation"}
+    par_variable = []
+    for X in vn:
+        if sortes.get(X) not in ("individu", "collection", "entite"):
+            return []
+        confinement = {b.args[1] for b in atomes if b.pred == "dans" and b.args and b.args[0] == Var(X)
+                       and isinstance(b.args[1], str)}
+        options = []
+        for en in base.enonces:
+            q = en.q
+            if q.quant not in ("seul", "exactement", "aucun"):
+                continue
+            y = q.variable[0]
+            alphas = tuple(_renommer(a, y, X) for a in tuple(q.restriction) + tuple(q.portee) if a.pred != "distinct")
+            if not alphas or any(isinstance(t, Var) and t != Var(X) for a in alphas for t in a.args):
+                continue
+            hyps_ent, ok = frozenset(), True
+            for a in alphas:  # elle couvre la variable : F_n entraîne R et S
+                h = _atome_entraine(base, a, atomes, en.ctx, ctx)
+                if h is None:
+                    ok = False
+                    break
+                hyps_ent |= h
+            if not ok:
+                continue
+            if any(_ctx_atome(b, ctx) not in (None, en.ctx) for b in atomes if Var(X) in b.args):
+                continue  # elle couvre le contexte de chacun des atomes de F_n sur X
+            if confinement:  # elle couvre la situation
+                if q.situation is None or {q.situation} != confinement:
+                    continue
+            elif q.situation is not None and not all(
+                    r.situation == q.situation for r in base.referents.values() if r.sorte in ("individu", "collection")):
+                continue
+            d = _domaine_clos(base, en, ctx, y, X, tuple(_renommer(a, X, y) for a in alphas))
+            if d is None or not de_l_auteur(en.fond):
+                continue
+            classes, fonds = d
+            classes = [c for c in classes if compatible(sortes.get(X), base.sorte_classe(c))]
+            if classes:
+                options.append((en, classes, [frozenset(en.fond.hyps | hyps_ent | f.hyps) for f in fonds]))
+        if not options:
+            return []
+        par_variable.append(options)
+    if neg_globaux is None:
+        neg_globaux = appuis_negatifs_globaux(base, Dl, ctx, sortes)
+    out = []
+    for choix in itertools.islice(itertools.product(*par_variable), 50):
+        domaines = [c for (_, c, _) in choix]
+        familles = [tuple(hs) for (_, _, hs) in choix]
+        combos = list(itertools.islice(itertools.product(*domaines), 500))
+        refutes, sigmas = [], []
+        for valeurs in combos:
+            sigma = dict(zip(vn, valeurs))
+            l = ligne(base, Dl, sigma, ctx, sortes, solution=False, neg_globaux=neg_globaux)
+            if not l.c_moins:
+                refutes = None
+                break
+            refutes.append(tuple(l.c_moins))
+            sigmas.append(l.sigma)
+        if not refutes:
+            continue
+        hs = _unions(refutes + familles, base.incompatibles, "fermeture déclarée")
+        if hs:
+            noms = "+".join(sorted({en.q.quant for (en, _, _) in choix}))
+            ids = tuple(sorted({b for (en, _, _) in choix for b in en.fond.bases}))
+            out.extend(Fermeture(h, tuple(sigmas), noms, ids) for h in hs)
+    return out
+
+
 def evaluer_branche(base: Base, Dl: Definition, ctx, budget: Budget) -> ResultatBranche:
     """Le résultat sous (i, w), dans le contexte ctx (déf. 5). La recherche : les arbres positifs de la condition
     suffisante, les réfutations minimales de la condition nécessaire, et leurs réunions ; chacune est ensuite
     évaluée par définition (ligne). C'est complet : D⁺ et D⁻ ne font que croître quand σ lie plus de variables.
     Le budget (étude § 3.7 (f)) : interrompu, le résultat est E si une solution certifiée sans hypothèse a été
-    trouvée, R si aucune substitution n'a d'appui positif et qu'une réfutation certifiée a été trouvée, ? sinon."""
+    trouvée, R si aucune substitution n'a d'appui positif et qu'une réfutation globale certifiée (§ 3.13, D1) a été
+    trouvée, ? sinon. Les écarts de réunions d'hypothèses (§ 3.13, D2) sont consignés dans le résultat."""
+    with journaliser() as ecarts:
+        for e in base.ecarts_construction:  # D2 : les écarts de la construction de la base
+            consigner(e)
+        r = _evaluer_branche(base, Dl, ctx, budget)
+    return replace(r, ecarts=tuple(ecarts), origine=(base.D, base.K, base.w))
+
+
+def _evaluer_branche(base: Base, Dl: Definition, ctx, budget: Budget) -> ResultatBranche:
     sortes = dict(Dl.variables)
     sortes.update(sortes_de(Dl.suffisante))
     sortes.update(sortes_de(Dl.necessaire))
     lignes = []
     vus = set()
     phase_positive_complete = False
+    neg_globaux = None
     try:
+        neg_globaux = appuis_negatifs_globaux(base, Dl, ctx, sortes)
         positives = []
         for (s, _) in solutions(base, Dl.suffisante, {}, ctx, sortes):
             s = {k: v for k, v in s.items() if k in libres(Dl.suffisante)}
@@ -1727,7 +2259,7 @@ def evaluer_branche(base: Base, Dl: Definition, ctx, budget: Budget) -> Resultat
                 continue
             vus.add(cle)
             budget.depenser()
-            l = ligne(base, Dl, s, ctx, sortes, solution=True)
+            l = ligne(base, Dl, s, ctx, sortes, solution=True, neg_globaux=neg_globaux)
             lignes.append(l)
             positives.append(s)
         phase_positive_complete = True
@@ -1745,18 +2277,27 @@ def evaluer_branche(base: Base, Dl: Definition, ctx, budget: Budget) -> Resultat
                 continue
             vus.add(cle)
             budget.depenser()
-            lignes.append(ligne(base, Dl, s, ctx, sortes, solution=False))
+            lignes.append(ligne(base, Dl, s, ctx, sortes, solution=False, neg_globaux=neg_globaux))
     except BudgetEpuise:
-        st, hs = statut_local(lignes)
+        ferm = fermetures_declarees(base, Dl, ctx, sortes, lignes, neg_globaux)
+        st, hs = statut_local(lignes, (), [f.hypotheses for f in ferm])
+        loc = refutations_locales_de(lignes)
         if st == "E":
-            return ResultatBranche("E", retenues(lignes), (), (), complet=False)
+            return ResultatBranche("E", retenues(lignes), (), (), complet=False, refutations_locales=loc)
         if phase_positive_complete and not any(l.d_plus for l in lignes) and st == "R":
-            return ResultatBranche("R", retenues(lignes), (), (), complet=False)
-        return ResultatBranche("?", retenues(lignes), (), (), complet=False)
-    st, hs = statut_local(lignes)
+            return ResultatBranche("R", retenues(lignes), (), (), complet=False, refutations_locales=loc,
+                                   fermetures=tuple(ferm))
+        return ResultatBranche("?", retenues(lignes), (), (), complet=False, refutations_locales=loc)
+    ferm = fermetures_declarees(base, Dl, ctx, sortes, lignes, neg_globaux)
+    st, hs = statut_local(lignes, base.incompatibles, [f.hypotheses for f in ferm])
+    loc = refutations_locales_de(lignes)
+    # § 3.13, D2 (ii) : les ensembles incompatibles de la base, pour les réunions du consensus des branches (ils ne se
+    # calculent que pour un statut qui porte des hypothèses)
+    inc = base.incompatibles() if st in ("E_H", "R_H", "ER_H") else ()
     if st == "ER_H":  # § 3.7, L22 : le résultat garde les deux familles
-        return ResultatBranche(st, retenues(lignes), hs[0], hs[1], True)
-    return ResultatBranche(st, retenues(lignes), hs if st == "E_H" else (), hs if st == "R_H" else (), True)
+        return ResultatBranche(st, retenues(lignes), hs[0], hs[1], True, loc, inc, fermetures=tuple(ferm))
+    return ResultatBranche(st, retenues(lignes), hs if st == "E_H" else (), hs if st == "R_H" else (), True, loc, inc,
+                           fermetures=tuple(ferm))
 
 
 @dataclass(frozen=True)
@@ -1770,6 +2311,18 @@ class ResultatLocal:
     # § 3.7, L22 : les deux familles d'un ER_H (vides pour les autres statuts) ; `hypotheses` en est alors la réunion
     hyps_plus: tuple = ()
     hyps_moins: tuple = ()
+    # § 3.13, D2 : les réunions d'hypothèses écartées au consensus des branches
+    ecarts_consensus: tuple = ()
+
+    @property
+    def refutations_locales(self) -> tuple:
+        """§ 3.13, D1 : les réfutations locales de chaque branche, [(indice de branche, RefutationLocale)]."""
+        return tuple((k, r) for k, b in enumerate(self.branches) for r in b.refutations_locales)
+
+    @property
+    def ecarts(self) -> tuple:
+        """§ 3.13, D2 : les réunions d'hypothèses écartées (dans les branches, puis au consensus)."""
+        return tuple(dict.fromkeys(tuple(e for b in self.branches for e in b.ecarts) + tuple(self.ecarts_consensus)))
 
     def cle(self) -> tuple:
         """Ce qui fait la classe (déf. 6, lue au § 3.9) : le statut, les hypothèses, et les lignes gardées, les
@@ -1777,26 +2330,75 @@ class ResultatLocal:
         def resume(l: Ligne):
             sig = tuple((k, tuple(sorted(v)) if isinstance(v, frozenset) else v) for k, v in l.sigma)
             return (sig, l.valeur, tuple(sorted(tuple(sorted(map(str, h))) for h in l.c_plus)),
-                    tuple(sorted(tuple(sorted(map(str, h))) for h in l.c_moins)))
+                    tuple(sorted(tuple(sorted(map(str, h))) for h in l.c_moins)),
+                    tuple(sorted(tuple(sorted(map(str, h))) for h in l.c_moins_globale)))
         familles = ((tuple(tuple(sorted(map(str, h))) for h in self.hyps_plus),
                      tuple(tuple(sorted(map(str, h))) for h in self.hyps_moins)) if self.statut == "ER_H" else ())
         return (self.statut, tuple(tuple(sorted(map(str, h))) for h in self.hypotheses),
                 tuple(tuple(sorted(resume(l) for l in b.lignes)) for b in self.branches), self.complet) + familles
 
 
-def _unions(listes):
-    """Les réunions d'un ensemble par liste (les hypothèses réunies d'une branche à l'autre, § 3.8), minimales."""
+def _unions(listes, incompatibles=(), lieu: str = "", test_ii=None):
+    """Les réunions d'un ensemble par liste (les hypothèses réunies d'une branche à l'autre, § 3.8), minimales.
+    § 3.13, D2 : une réunion n'est admise que si elle est compatible (critères (i) à (iii), `raison_incompatibilite`) ;
+    une réunion incompatible est écartée, et l'écart est consigné. Si toutes sont écartées, le résultat est vide : le
+    côté ne vaut pas. `incompatibles` : les ensembles du critère (ii), ou une fonction qui les rend (calcul différé).
+    Tout ensemble retenu est vérifié (§ 3.13, choix confirmés), qu'il soit seul ou qu'il résulte d'une réunion, même
+    si l'un des ensembles réunis contient l'autre. La base augmentée (`test_ii`) ne sert qu'aux vraies réunions."""
+    inc = None
     acc = [frozenset()]
     for l in listes:
-        acc = list(dict.fromkeys(a | h for a in acc for h in l))
+        suite = []
+        for a in acc:
+            for h in l:
+                u = a | h
+                if u in suite:
+                    continue
+                if u:  # D2 : tout ensemble retenu est vérifié, seul ou réuni, même emboîté dans l'autre
+                    if inc is None:
+                        inc = incompatibles() if callable(incompatibles) else incompatibles
+                    if not reunion_compatible(u, inc, lieu, test_ii if a and h else None):
+                        continue
+                suite.append(u)
+        acc = suite
     return tuple(h for h in acc if not any(g < h for g in acc))
+
+
+def incompatibilite_sur_base_augmentee(rs: list):
+    """§ 3.13, D2 (ii), pour une réunion d'hypothèses de plusieurs branches : le test se fait sur la base de chaque
+    branche augmentée de TOUTES les assertions supposées de la réunion (celles des autres branches comprises). Rend une
+    fonction H ↦ (un ensemble incompatible contenu dans H, ou None). Une approximation par branche (les ensembles
+    `incompatibles` de chaque base) ne voit pas qu'une hypothèse de la branche 1 et une de la branche 2 se contredisent."""
+    origines = [r.origine for r in rs if r.origine is not None]
+    memo = {}
+
+    def test(H):
+        if H in memo:
+            return memo[H]
+        res = None
+        supposees = tuple(sorted((h for h in H if h.suppose is not None), key=str))
+        if supposees:
+            for (D, K, w) in origines:
+                for g in Base(D, K, w, supposees=supposees).incompatibles():
+                    if g <= H:
+                        res = g
+                        break
+                if res is not None:
+                    break
+        memo[H] = res
+        return res
+    return test
 
 
 def combiner_branches(rs: list) -> tuple:
     """Une alternative de l'auteur se traite par cas (§ 3.8, extension signalée au § 3.12) : sous i, la valeur est
     le consensus des branches (ce qui vaut dans toutes : D⁺ si chaque branche a D⁺, D⁻ si chacune a D⁻), certifiée
     d'un signe si chaque branche l'est. Une branche n'est jamais une hypothèse à choisir. Rend (statut, hyps) ;
-    pour ER_H, hyps est le couple (hyps_plus, hyps_moins) (§ 3.7, L22)."""
+    pour ER_H, hyps est le couple (hyps_plus, hyps_moins) (§ 3.7, L22).
+    § 3.13, D2 : les hypothèses réunies d'une branche à l'autre doivent être compatibles (`_unions`) ; une réunion
+    incompatible est écartée et l'écart consigné (`journaliser`). Si toutes les réunions d'un côté sont écartées, ce côté
+    ne vaut pas : un E_H (resp. R_H) dont toutes les réunions sont écartées est NC+ (resp. NC-), une branche ER_H dont un
+    côté n'a plus de réunion perd ce côté."""
     if len(rs) == 1:
         r = rs[0]
         if r.statut == "ER_H":
@@ -1804,6 +2406,15 @@ def combiner_branches(rs: list) -> tuple:
         return r.statut, (r.hyps_plus or r.hyps_moins)
     if any(r.statut == "?" for r in rs):
         return "?", ()
+    # § 3.13, D2 : les réunions d'hypothèses d'une branche à l'autre ne sont admises que si elles sont compatibles ; le
+    # critère (ii) lit les ensembles incompatibles des bases des branches. Si toutes les réunions d'un côté sont
+    # écartées, ce côté ne vaut pas (la valeur reste celle de chaque branche : le signe n'est plus certifié).
+    inc = tuple(dict.fromkeys(g for r in rs for g in r.incompatibles))
+
+    test_ii = incompatibilite_sur_base_augmentee(rs)
+
+    def reunir(familles):
+        return _unions(familles, inc, "consensus des branches", test_ii)
     # § 3.7, L22, signe par signe : le côté positif vaut si toutes les branches sont dans {E, E_H, ER_H}, le côté
     # négatif si elles sont toutes dans {R, R_H, ER_H} ; ses ensembles sont les réunions minimales d'un ensemble du
     # signe par branche (∅ pour E, R). Les deux côtés valent seulement si toutes les branches sont ER_H : ER_H. Un
@@ -1811,12 +2422,15 @@ def combiner_branches(rs: list) -> tuple:
     if any(r.statut == "ER_H" for r in rs):
         plus_vaut = all(r.statut in STATUTS_PLUS for r in rs)
         moins_vaut = all(r.statut in STATUTS_MOINS for r in rs)
+        hp = reunir([r.hyps_plus or (frozenset(),) for r in rs]) if plus_vaut else ()
+        hm = reunir([r.hyps_moins or (frozenset(),) for r in rs]) if moins_vaut else ()
+        plus_vaut, moins_vaut = bool(hp), bool(hm)
         if plus_vaut and moins_vaut:
-            return "ER_H", (_unions([r.hyps_plus for r in rs]), _unions([r.hyps_moins for r in rs]))
+            return "ER_H", (hp, hm)
         if plus_vaut:
-            return "E_H", _unions([r.hyps_plus or (frozenset(),) for r in rs])
+            return "E_H", hp
         if moins_vaut:
-            return "R_H", _unions([r.hyps_moins or (frozenset(),) for r in rs])
+            return "R_H", hm
     sts = ["B" if r.statut == "ER_H" else r.statut for r in rs]
     dp = all(t in ("E", "E_H", "NC+", "B") for t in sts)
     dm = all(t in ("R", "R_H", "NC-", "B") for t in sts)
@@ -1824,13 +2438,15 @@ def combiner_branches(rs: list) -> tuple:
         if all(r.statut == "E" for r in rs):
             return "E", ()
         if all(r.statut in ("E", "E_H") for r in rs):
-            return "E_H", _unions([r.hyps_plus or (frozenset(),) for r in rs])
+            u = reunir([r.hyps_plus or (frozenset(),) for r in rs])
+            return ("E_H", u) if u else ("NC+", ())  # D2 : toutes les réunions écartées, le signe n'est pas certifié
         return "NC+", ()
     if dm and not dp:
         if all(r.statut == "R" for r in rs):
             return "R", ()
         if all(r.statut in ("R", "R_H") for r in rs):
-            return "R_H", _unions([r.hyps_moins or (frozenset(),) for r in rs])
+            u = reunir([r.hyps_moins or (frozenset(),) for r in rs])
+            return ("R_H", u) if u else ("NC-", ())
         return "NC-", ()
     if dp and dm:
         return "B", ()
@@ -1865,14 +2481,15 @@ def resultats_sous_i(cas: Cas, i: dict, budget: Budget, contextes=None) -> dict:
                 rs.append(evaluer_branche(b, Dl, ctx, budget))
             except BudgetEpuise:
                 rs.append(ResultatBranche("?", (), complet=False))
-        st, hs = combiner_branches(rs)
+        with journaliser() as ecarts:
+            st, hs = combiner_branches(rs)
         complet = all(r.complet for r in rs)
         if st == "ER_H":  # § 3.7, L22 : les deux familles ; `hypotheses` en est la réunion, pour la lecture par nature
             hp, hm = hs
             out[ctx] = ResultatLocal(st, tuple(dict.fromkeys(tuple(hp) + tuple(hm))), tuple(rs), complet,
-                                     tuple(hp), tuple(hm))
+                                     tuple(hp), tuple(hm), tuple(ecarts))
         else:
-            out[ctx] = ResultatLocal(st, tuple(hs), tuple(rs), complet)
+            out[ctx] = ResultatLocal(st, tuple(hs), tuple(rs), complet, ecarts_consensus=tuple(ecarts))
     return out
 
 
@@ -1898,6 +2515,12 @@ class Classe:
     def temoin(self) -> dict:
         return self.interpretations[0]
 
+    @property
+    def refutations_locales(self) -> tuple:
+        """§ 3.13, D1 : les réfutations locales de la classe, [(indice de branche, RefutationLocale)] : avec leur σ,
+        leurs fondements et leurs hypothèses. Elles ne font pas le statut de la classe."""
+        return self.resultat.refutations_locales
+
 
 @dataclass
 class Profil:
@@ -1912,6 +2535,11 @@ class Profil:
     def statuts(self) -> list:
         """Le statut local de chaque interprétation (la suite des I^λ)."""
         return [c.statut for c in self.classes for _ in c.interpretations]
+
+    def refutations_locales(self) -> list:
+        """§ 3.13, D1 : les réfutations locales de toutes les classes, [(indice de classe, indice de branche,
+        RefutationLocale)]."""
+        return [(k, b, r) for k, c in enumerate(self.classes) for (b, r) in c.refutations_locales]
 
 
 def dans_cylindre(i: dict, h: dict) -> bool:
@@ -2086,7 +2714,8 @@ def _cas_certifies(profil: Profil, signe: str) -> list:
         for b in c.resultat.branches:
             sols = []
             for l in b.lignes:
-                if (signe == "+" and l.c_plus) or (signe == "-" and l.c_moins and not l.d_plus):
+                # § 3.13, D1 : le signe négatif d'une classe est celui d'une réfutation globale
+                if (signe == "+" and l.c_plus) or (signe == "-" and l.c_moins_globale and not l.d_plus):
                     sols.append({k: v for k, v in l.sigma})
             out.append(sols)
     return out
@@ -2094,7 +2723,10 @@ def _cas_certifies(profil: Profil, signe: str) -> list:
 
 def uniforme(profil: Profil, signe: str = "+") -> bool:
     """Une conclusion d'un signe est uniforme (déf. 7) si une même substitution, au sens des mentions, est
-    certifiée dans chaque classe et chaque branche de ce signe (∃σ∀i) ; par cas sinon (∀i∃σ_i)."""
+    certifiée dans chaque classe et chaque branche de ce signe (∃σ∀i) ; par cas sinon (∀i∃σ_i).
+    LIMITE (revue du 29/11) : `uniforme_moins` est faux pour une classe R obtenue par fermeture déclarée (§ 3.13, D1 (b)),
+    parce que les σ des éléments du domaine clos diffèrent et qu'aucune ligne ne porte la réfutation globale ; il est
+    vrai pour une réfutation de σ vide (cas (a))."""
     cas = _cas_certifies(profil, signe)
     if not cas or any(not sols for sols in cas):
         return False
@@ -2181,8 +2813,17 @@ class StatutSynthetique:
     uniforme_moins: bool = False
     temoins: list = field(default_factory=list)
     contexte: str = RACINE
-    refutations: list = field(default_factory=list)  # [(indice de classe, σ)] des classes R, R_H
-    refutation_fermee: bool = False  # chaque classe R, R_H a une réfutation certifiée de σ vide (« aucun »)
+    refutations: list = field(default_factory=list)  # [(indice de classe, σ)] des réfutations globales des classes R, R_H
+    # § 3.13, D1 : le témoin du cas (a) : chaque classe R, R_H a une réfutation certifiée de σ vide (« aucun ange »)
+    refutation_fermee: bool = False
+    # § 3.13, D1 : le témoin du cas (b) : chaque classe R, R_H a une réfutation globale par fermeture déclarée du domaine
+    # (`seul`, `exactement n`, `tous`, `aucun autre` ; voir `fermetures_declarees`).
+    fermeture_declaree: bool = False
+    # § 3.13, D1 : les réfutations locales de toutes les classes, [(indice de classe, indice de branche,
+    # RefutationLocale)] : avec leur σ, leurs fondements et leurs hypothèses. Elles ne changent pas le nom du statut.
+    refutations_locales: list = field(default_factory=list)
+    # § 3.13, D2 : les réunions d'hypothèses écartées, [(indice de classe, Ecart)]
+    ecarts: list = field(default_factory=list)
 
     @property
     def niveaux(self) -> tuple:
@@ -2208,18 +2849,28 @@ def syn(profil: Profil) -> StatutSynthetique:
                 hyps.append((k, h))
     temoins = [c.temoin for c in profil.classes if c.statut in STATUTS_PLUS + STATUTS_MOINS] \
         if ligne_ in (3, 6, 9) else []
-    # § 3.12 : la déf. 10 ne distingue pas une réfutation fermée (« aucun ange » : σ vide) d'une réfutation « pour
-    # ces référents » (NOYAU § 4.4), qui peut porter sur un référent qu'aucun autre atome ne retient. On les cite.
-    refs, fermees = [], []
+    # § 3.13, D1 : une réfutation est globale (cas (a) : « aucun ange », σ vide) ou locale. Seules les globales font R,
+    # R_H, le côté négatif d'ER_H ; elles sont citées ici, avec le témoin `refutation_fermee`. Les locales (σ qui lie un
+    # référent) sont gardées dans `refutations_locales`, pour toutes les classes ; elles n'entrent pas dans le nom.
+    refs, fermees, declarees, locales, ecarts = [], [], [], [], []
     for k, c in enumerate(profil.classes):
+        for (b, r) in c.resultat.refutations_locales:
+            locales.append((k, b, r))
+        for e in c.resultat.ecarts:
+            ecarts.append((k, e))
         if c.statut not in STATUTS_MOINS:  # L22 : ER_H compte comme R_H
             continue
-        sig = [dict(l.sigma) for b in c.resultat.branches for l in b.lignes if l.c_moins and not l.d_plus]
+        sig = [dict(l.sigma) for b in c.resultat.branches for l in b.lignes if l.c_moins_globale and not l.d_plus]
         refs.extend((k, x) for x in sig)
         fermees.append(any(not x for x in sig))
+        # § 3.13, D1 (b) : la classe doit son côté négatif à une fermeture déclarée (chaque élément du domaine clos est
+        # cité avec sa σ) ; une classe qui a aussi une réfutation de σ vide a les deux témoins
+        ferm = [f for b in c.resultat.branches for f in b.fermetures]
+        refs.extend((k, dict(sg)) for f in ferm for sg in f.sigmas)
+        declarees.append(bool(ferm))
     return StatutSynthetique(nom, ligne_, s, rb["+"][1], rb["-"][1], hyps,
                              uniforme(profil, "+"), uniforme(profil, "-"), temoins, profil.contexte, refs,
-                             bool(fermees) and all(fermees))
+                             bool(fermees) and all(fermees), bool(declarees) and all(declarees), locales, ecarts)
 
 
 DUAL_LOCAL = {"E": "R", "R": "E", "E_H": "R_H", "R_H": "E_H", "ER_H": "ER_H", "NC+": "NC-", "NC-": "NC+", "B": "B", "N": "N", "?": "?"}

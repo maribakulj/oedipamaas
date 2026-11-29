@@ -348,9 +348,26 @@ def test_T11_revele_divergent_peut_devenir_contradictoire():
     inconnue) : les classes des deux signes disparaissent, une classe B reste."""
     assert I.syn_statuts(["E", "R", "B"])[0] == "divergent"
     assert I.syn_statuts(["B"])[0] == "contradictoire"
-    c = exemple_divergent(avec_b=True)
+    # 29/11 § 3.13 D1 (révision (a), l'intention est gardée) : le profil divergent de l'exemple est construit avec une
+    # réfutation globale du cadre du spectateur (« personne n'est à droite de personne », σ vide, cas (a)). Avec la
+    # réfutation locale d'origine (j, v), la lecture du spectateur n'est plus R mais N : voir la version (b) plus bas.
+    c = exemple_divergent(avec_b=True, globale=True)
     ev = I.evaluer(c)
     assert ev.principal.nom == "divergent"
+    c2 = replace(c, description=replace(c.description, contraintes=(exclusion("x", "cadre", ["intrinseque",
+                                                                                              "spectateur"], "t"),)))
+    assert I.evaluer(c2).principal.nom == "contradictoire"
+
+
+def test_T11_avec_refutation_locale_le_profil_n_est_pas_divergent():
+    """29/11 § 3.13 D1 (révision (b) : le même cas qu'avant le 29/11, avec son nouvel attendu). La lecture du spectateur
+    ne réfute que pour j et v (σ lie X et Y) : une réfutation locale, jamais R. Le profil {N, E, B} n'a pas de classe de
+    signe négatif : il n'est pas divergent ; la lecture intrinsèque établit sur un cylindre (déf. 10, ligne 6 :
+    etablie_sous_hypotheses), et la classe B reste. Restreint au seul cadre mixte : contradictoire."""
+    c = exemple_divergent(avec_b=True)
+    ev = I.evaluer(c)
+    assert sorted(ev.profils[RACINE].statuts()) == ["B", "E", "N"]
+    assert ev.principal.nom == "etablie_sous_hypotheses"
     c2 = replace(c, description=replace(c.description, contraintes=(exclusion("x", "cadre", ["intrinseque",
                                                                                               "spectateur"], "t"),)))
     assert I.evaluer(c2).principal.nom == "contradictoire"
@@ -895,9 +912,17 @@ def test_antonymie_et_opposition_typique_ne_nient_rien():
                                                                          propriete(V("X"), "mort")))
     for e in (Antonymie("ant", "vivant", "mort", Source("WordNet !")),
               OppositionTypique("opp", "vivant", "mort", Source("t"))):
-        assert I.evaluer(Cas("c", D, Q, Connaissances("k", (e,)))).principal.nom == "inconnue"
+        s = I.evaluer(Cas("c", D, Q, Connaissances("k", (e,)))).principal
+        assert s.nom == "inconnue"
+        assert not s.refutations_locales and not s.refutations  # 29/11 § 3.13 D4 : aucun appui négatif, même local
     inc = Incompatibilite("inc", "vivant", "mort", "propriete", ("porteur", "contexte"), source=Source("attestée"))
-    assert I.evaluer(Cas("c", D, Q, Connaissances("k", (inc,)))).principal.nom == "ecartee"
+    s = I.evaluer(Cas("c", D, Q, Connaissances("k", (inc,)))).principal
+    # 29/11 § 3.13 D1 (révision (b)) : l'incompatibilité attestée reste un appui négatif (D4 : implication négative
+    # attestée), mais il ne porte que sur le référent k (σ lie X) : une réfutation locale, qui ne fait plus `ecartee`.
+    # Le statut est celui des autres lignes (N : inconnue) et la réfutation est gardée, avec son fondement.
+    assert s.nom == "inconnue" and not s.refutations
+    (_, _, r), = s.refutations_locales
+    assert dict(r.sigma) == {"X": frozenset({"k"})} and "inc" in r.fondements.k
 
 
 def test_syntaxe_concrete_aller_retour():
@@ -987,9 +1012,23 @@ def test_lion_aile_dans_les_deux_sens():
     refs = [Referent("e", "individu", introduit_par="a1")]
     D1 = [Assertion("a1", type_("e", "lion")),
           Assertion("a2", Proposition((), (propriete("e", "aile"),)), Qualification(polarite="neg"))]
+    # 29/11 § 3.13 D1 (révision (b)) : « un lion, sans ailes » nie « aile » pour e seulement : une réfutation locale (σ
+    # lie X). Q_sys n'est plus écartée : N (inconnue), la réfutation locale est gardée ; Q_ref reste établie. Le négatif
+    # que le comparateur ne licencie pas n'est donc pas même rapporté : aucune erreur e⁻_der.
+    ps = I.evaluer(cas_simple(D1, refs, sys_))
+    pr = I.evaluer(cas_simple(D1, refs, ref))
+    assert ps.principal.nom == "inconnue" and pr.principal.nom == "etablie"
+    assert not ps.principal.refutations and len(ps.principal.refutations_locales) == 1
+    assert I.mesures(ps.profils[RACINE].statuts(), pr.profils[RACINE].statuts())["e-_der"] == 0
+    # 29/11 § 3.13 D1 (révision (a), l'intention du test est gardée) : « un lion, et aucun être n'a d'ailes » est une
+    # proposition négative qui couvre le domaine (σ vide, cas (a)) : Q_sys est écartée, Q_ref établie, comme avant.
+    D1 = [Assertion("a1", type_("e", "lion")),
+          Assertion("a2", Proposition((("y", "individu"),), (propriete(V("y"), "aile"),)),
+                    Qualification(polarite="neg"))]
     ps = I.evaluer(cas_simple(D1, refs, sys_))
     pr = I.evaluer(cas_simple(D1, refs, ref))
     assert ps.principal.nom == "ecartee" and pr.principal.nom == "etablie"
+    assert ps.principal.refutations and not ps.principal.refutations_locales
     sm, sr = ps.profils[RACINE].statuts(), pr.profils[RACINE].statuts()
     assert I.mesures(sm, sr)["e-_der"] == 1  # le comparateur muté, qui licencie le négatif, est détecté
     rapporte = [I.restreindre(s, I.signes_licencies(v1.verdict, v2.verdict)) for s in sm]
@@ -1155,14 +1194,32 @@ def test_co018_alternative_union_et_conjonction():
     conj = [Assertion("a", type_("f", Conjonction((Concept("oc:moine"), Concept("oc:ermite")))))]
     assert I.evaluer(cas_simple(conj, refs, qm)).principal.nom == "etablie"
     # la négation : nier l'union nie chacun de ses membres ; nier chacun des membres nie l'union
+    # 29/11 § 3.13 D1 (révision (a), l'intention est gardée) : la négation est une proposition négative qui couvre le
+    # domaine (« aucun être n'est moine ou moniale » : σ vide, cas (a)) ; la négation se transmet aux membres de
+    # l'union (RS 13, D4) et la définition est écartée.
+    qmm = Definition("mm", variables=(("X", "individu"),), suffisante=type_(X, moine_ou))
+    nie_u = [Assertion("a", type_("f", "oc:figure")),
+             Assertion("n", Proposition((("y", "individu"),), (type_(V("y"), moine_ou),)),
+                       Qualification(polarite="neg"))]
+    assert I.evaluer(cas_simple(nie_u, refs, qm)).principal.nom == "ecartee"
+    nie_m = [Assertion("a", type_("f", "oc:figure")),
+             Assertion("n1", Proposition((("y", "individu"),), (type_(V("y"), "oc:moine"),)),
+                       Qualification(polarite="neg")),
+             Assertion("n2", Proposition((("y", "individu"),), (type_(V("y"), "oc:moniale"),)),
+                       Qualification(polarite="neg"))]
+    assert I.evaluer(cas_simple(nie_m, refs, qmm)).principal.nom == "ecartee"
+    # 29/11 § 3.13 D1 (révision (b)) : la négation de f seul (la construction d'origine) est une réfutation locale (σ lie
+    # X) : la définition n'est plus écartée, elle est inconnue (N), et la réfutation locale est gardée (D4 : la
+    # négation explicite de l'auteur est un appui négatif).
     nie_u = [Assertion("a", type_("f", "oc:figure")),
              Assertion("n", Proposition((), (type_("f", moine_ou),)), Qualification(polarite="neg"))]
-    assert I.evaluer(cas_simple(nie_u, refs, qm)).principal.nom == "ecartee"
     nie_m = [Assertion("a", type_("f", "oc:figure")),
              Assertion("n1", Proposition((), (type_("f", "oc:moine"),)), Qualification(polarite="neg")),
              Assertion("n2", Proposition((), (type_("f", "oc:moniale"),)), Qualification(polarite="neg"))]
-    qmm = Definition("mm", variables=(("X", "individu"),), suffisante=type_(X, moine_ou))
-    assert I.evaluer(cas_simple(nie_m, refs, qmm)).principal.nom == "ecartee"
+    for nie, q in ((nie_u, qm), (nie_m, qmm)):
+        s = I.evaluer(cas_simple(nie, refs, q)).principal
+        assert s.nom == "inconnue" and not s.refutations and s.refutations_locales
+        assert all(dict(r.sigma) == {"X": frozenset({"f"})} for _, _, r in s.refutations_locales)
 
 
 def exemple_pi003(identite="supposee", sens_ouverts=False):
@@ -1244,14 +1301,26 @@ def test_pi003_natures_conservees():
     assert I.mesures(st, st, lecture, hs)["n_perdue"] == 1
 
 
-def exemple_divergent(avec_b=False):
+def exemple_divergent(avec_b=False, globale=False):
     """ep-009 schématisé (étude § 3.7 (c), exemple 3) : un point de cadre de référence ; la lecture intrinsèque
-    établit, celle du spectateur écarte (l'incompatibilité attestée d'un ordre et de son inverse)."""
+    établit, celle du spectateur écarte (l'incompatibilité attestée d'un ordre et de son inverse).
+
+    `globale=False` : la construction d'origine, où la lecture du spectateur dit « j est à gauche de v ».
+    `globale=True` : la lecture du spectateur dit « personne n'est à droite de personne »."""
+    # 29/11 § 3.13 D1 : sous le cadre du spectateur, « j est à gauche de v » ne réfute que pour les référents j et v :
+    # une réfutation locale (σ lie X et Y), qui ne fait plus la classe R. Pour garder un profil divergent (la lecture du
+    # spectateur écarte), `globale=True` la remplace par une proposition négative qui couvre le domaine de la requête
+    # (une réfutation de σ vide, cas (a)).
     gi, gs = Garde((("cadre", ("intrinseque",)),)), Garde((("cadre", ("spectateur",)),))
     refs = [Referent("j", "individu", introduit_par="ij"), Referent("v", "individu", introduit_par="iv")]
+    if globale:
+        rs = Assertion("rs", Proposition((("x", "individu"), ("y", "individu")),
+                                         (relation("oc:droite_de", V("x"), V("y")),)),
+                       Qualification(polarite="neg"), garde=gs)
+    else:
+        rs = Assertion("rs", relation("oc:gauche_de", "j", "v"), garde=gs)
     A = [Assertion("ij", type_("j", "oc:jean")), Assertion("iv", type_("v", "oc:vierge")),
-         Assertion("ri", relation("oc:droite_de", "j", "v"), garde=gi),
-         Assertion("rs", relation("oc:gauche_de", "j", "v"), garde=gs)]
+         Assertion("ri", relation("oc:droite_de", "j", "v"), garde=gi), rs]
     pts = [Point("cadre", "D", "cadre_de_reference", ("intrinseque", "spectateur") + (("mixte",) if avec_b else ()))]
     if avec_b:
         gm = Garde((("cadre", ("mixte",)),))
@@ -1270,7 +1339,9 @@ def test_profil_divergent_et_contradiction_interne():
     """Étude § 3.7 (c) : un profil divergent garde les deux preuves ; une contradiction DANS une interprétation
     (B) n'est pas une divergence ENTRE interprétations ; une contradiction entre l'auteur et une source citée est
     documentaire."""
-    ev = I.evaluer(exemple_divergent())
+    # 29/11 § 3.13 D1 (révision (a)) : le cadre du spectateur écarte par une réfutation globale (σ vide) ; avec la
+    # réfutation locale d'origine, la classe serait N (test suivant, version (b)).
+    ev = I.evaluer(exemple_divergent(globale=True))
     s = ev.principal
     assert s.nom == "divergent" and s.niveaux == (2, 2)
     assert s.couverture_plus == [{"cadre": ("intrinseque",)}] and s.couverture_moins == [{"cadre": ("spectateur",)}]
@@ -1288,6 +1359,25 @@ def test_profil_divergent_et_contradiction_interne():
                      Qualification(polarite="neg", enonciateur="cite:catalogue"))]
     l = I.evaluer(cas_simple(doc, refs, Q)).profils[RACINE].classes[0].resultat.branches[0].lignes[0]
     assert l.valeur == "B" and l.contradiction == "documentaire"
+
+
+def test_profil_avec_refutation_locale_n_est_pas_divergent():
+    """29/11 § 3.13 D1 (révision (b) : le même cas qu'avant le 29/11, avec son nouvel attendu). La lecture du spectateur
+    (« j est à gauche de v », incompatible avec « j est à droite de v ») réfute pour j et v seulement : une réfutation
+    locale, qui ne fait ni R ni le signe négatif d'un profil. Le profil est {N (spectateur), E (intrinsèque)} : établie
+    sur un cylindre, `etablie_sous_hypotheses` (déf. 10, ligne 6), de couverture le cadre intrinsèque ; la réfutation
+    locale est gardée, avec sa σ, dans `refutations_locales`."""
+    ev = I.evaluer(exemple_divergent())
+    s = ev.principal
+    assert sorted(ev.profils[RACINE].statuts()) == ["E", "N"]
+    assert s.nom == "etablie_sous_hypotheses" and s.niveaux == (2, 0)
+    assert s.couverture_plus == [{"cadre": ("intrinseque",)}] and s.couverture_moins == []
+    assert len(s.temoins) == 1
+    assert not s.refutations and not s.refutation_fermee  # aucune réfutation globale
+    (k, b, r), = s.refutations_locales
+    assert ev.profils[RACINE].classes[k].statut == "N"
+    assert dict(r.sigma) == {"X": frozenset({"j"}), "Y": frozenset({"v"})}
+    assert "ordre" in r.fondements.k  # le fondement : l'incompatibilité attestée de K
 
 
 def exemple_definition_structuree():
@@ -1308,10 +1398,23 @@ def test_conditions_necessaires_et_suffisantes_structurees():
     assert formation.verifier(c) == []
     s = I.evaluer(c).principal
     assert s.nom == "etablie_sous_hypotheses" and [h.nature for _, h in s.hypotheses] == ["abduction"]
+    # 29/11 § 3.13 D1 (révision (a), l'intention est gardée : la nécessité établie réfute sans hypothèse) : la négation
+    # de « saint » couvre le domaine (« aucun être n'est saint » : σ vide, cas (a)) ; la définition est écartée.
+    D = replace(c.description, assertions=(Assertion("a", type_("s", "oc:figure")),
+                                           Assertion("n", Proposition((("y", "individu"),),
+                                                                      (type_(V("y"), "oc:saint"),)),
+                                                     Qualification(polarite="neg"))))
+    assert I.evaluer(replace(c, description=D)).principal.nom == "ecartee"
+    # 29/11 § 3.13 D1 (révision (b)) : la négation de s seul (la construction d'origine) est une réfutation locale : la
+    # nécessité établie réfute « pour s » sans hypothèse, ce qui ne fait plus `ecartee` : inconnue (N), la réfutation
+    # locale gardée, avec son σ (X = s) et sans hypothèse.
     D = replace(c.description, assertions=(Assertion("a", type_("s", "oc:figure")),
                                            Assertion("n", Proposition((), (type_("s", "oc:saint"),)),
                                                      Qualification(polarite="neg"))))
-    assert I.evaluer(replace(c, description=D)).principal.nom == "ecartee"
+    s = I.evaluer(replace(c, description=D)).principal
+    assert s.nom == "inconnue" and not s.refutations
+    (_, _, r), = s.refutations_locales
+    assert dict(r.sigma) == {"X": frozenset({"s"})} and not r.hypotheses
 
 
 def test_quantifications_enoncees_et_de_requete():
@@ -1385,17 +1488,27 @@ def test_incompatibilite_indexee_par_le_moment():
                    for cl in p.classes for b in cl.resultat.branches for l in b.lignes)
     assert not refutation_par_l_incompatibilite(cas("en_cours"))
     assert refutation_par_l_incompatibilite(cas("anterieure"))
-    assert I.evaluer(cas("anterieure")).principal.nom == "ecartee"
+    # 29/11 § 3.13 D1 (révision (b)) : l'appui négatif de l'incompatibilité indexée par le moment (D4 : implication
+    # négative attestée, indexée par le porteur, le moment et le contexte) porte sur le porteur m (σ lie Z) : une
+    # réfutation locale, jamais `ecartee`. Le statut est N (inconnue) ; la réfutation locale est gardée sous le même
+    # moment et absente sous un autre.
+    s = I.evaluer(cas("anterieure")).principal
+    assert s.nom == "inconnue" and not s.refutations
+    assert s.refutations_locales and all(dict(r.sigma).get("Z") == frozenset({"m"}) and "inc" in r.fondements.k
+                                         for _, _, r in s.refutations_locales)
+    s = I.evaluer(cas("en_cours")).principal
+    assert s.nom == "inconnue" and not s.refutations and not s.refutations_locales
 
 
 def test_revele_refutation_pour_des_referents():
     """Ce que l'interpréteur a révélé (§ 7) : le statut local R est l'« écartée pour ces référents » de NOYAU
     § 4.4 (déf. 5), et la déf. 10 en fait `ecartee` pour la notation (ℓ⁻ = 3), sans distinguer une réfutation
     fermée (σ vide : « aucun ange ») d'une réfutation qui porte sur un référent qu'aucun autre atome ne retient.
-    Ici, « vêtu maintenant » et « nu, antérieur » : l'incompatibilité ne s'applique pas (autre moment), mais
-    l'exclusivité de l'ancrage réfute « S = l'état vêtu » pour l'atome ancrage(S, antérieure) ; rien d'autre n'étant
-    dit, Syn = ecartee. Le jugement de référence serait inconnue. L'interpréteur suit la version 1.1 à la lettre et
-    le signale par l'attribut refutation_fermee = False et la liste des réfutations citées."""
+    Ici, « vêtu maintenant » et « nu, antérieur ».
+
+    29/11 : D1 sépare désormais la réfutation locale (qui ne fait plus `ecartee`) de la globale ; D3 retire à
+    l'exclusivité des ancrages (RS 6) son rôle de fondement négatif. Le test garde sa question (une réfutation qui
+    porte sur un référent, non fermée, n'est pas l'« aucun ange » du cas fermé) sous les deux nouvelles lectures."""
     K = Connaissances("k", ())
     refs = [Referent("s0", "situation"), Referent("m", "individu", RACINE, "s0", "im"),
             Referent("v", "etat", RACINE, "s0", "iv")]
@@ -1405,9 +1518,20 @@ def test_revele_refutation_pour_des_referents():
     Q = Definition("nu", variables=(("Z", "individu"), ("S", "etat")),
                    suffisante=et(type_(V("Z"), "oc:mendiant"), type_(S, "oc:nu"), role(S, "porteur", V("Z")),
                                  ancrage(S, "anterieure")))
+    # 29/11 § 3.13 D3 (révision (b)) : « vêtu, en cours » n'établit pas « antérieur » : ne pas établir n'est pas réfuter.
+    # L'exclusivité de l'ancrage (RS 6) ne fonde plus aucun appui négatif : le statut est N (inconnue), sans aucune
+    # réfutation, locale ou globale. (Avant le 29/11, `ecartee`, par la seule exclusivité.)
     s = I.evaluer(Cas("c", Description("d", referents=tuple(refs), assertions=tuple(A)), Q, K)).principal
-    assert s.nom == "ecartee" and not s.refutation_fermee
-    assert all(x.get("S") == frozenset({"v"}) for _, x in s.refutations)
+    assert s.nom == "inconnue" and not s.refutation_fermee
+    assert not s.refutations and not s.refutations_locales
+    # 29/11 § 3.13 D1, D3 (révision (b), l'intention est gardée : une réfutation qui porte sur un référent, non
+    # fermée) : la négation explicite de l'auteur (« l'état vêtu n'a pas été antérieur ») est un appui négatif de D3 et
+    # D4 ; il porte sur le référent v : une réfutation locale, gardée, qui ne fait pas `ecartee` et n'est pas fermée.
+    A2 = A + [Assertion("nv", Proposition((), (ancrage("v", "anterieure"),)), Qualification(polarite="neg"))]
+    s = I.evaluer(Cas("c", Description("d", referents=tuple(refs), assertions=tuple(A2)), Q, K)).principal
+    assert s.nom == "inconnue" and not s.refutation_fermee and not s.refutations
+    assert s.refutations_locales and all(dict(r.sigma).get("S") == frozenset({"v"})
+                                         for _, _, r in s.refutations_locales)
     # une réfutation fermée, elle, est signalée comme telle (mn-004 au niveau (a))
     c = exemple_mn004_b()
     a = replace(c, description=replace(c.description, contraintes=(exclusion("ctx", "d1", ["oc:personne_sainte",

@@ -176,7 +176,7 @@ dans ⊥, pas même ⊥ (§ 3.4, S1).
 
 - **Les atomes** (G 8) : `type` et `propriete` (typés), `role` (une éventualité, un participant, un rôle ; `porteur` est
   le rôle d'un état), `relation` (typée par un concept de relation : partie, possession, position, représentation…),
-  `nom` (une clé de nom propre), `ancrage` (en cours, antérieure, imminente, hors du temps figuré : ONT § 2), `dans`,
+  `nom` (une clé de nom propre), `ancrage` (`en_cours`, `projete`, `accompli`, `hors_du_temps` ; § 3.13, D3), `dans`,
   `succede`, `nombre`, et les trois identités (§ 1.7).
 - **La qualification** (G 9) : la polarité, la modalité, l'énonciateur, le contexte. `affirme` appuie ; `possible`
   n'appuie rien ; `supposee` appuie **sous une hypothèse**, dont la nature est donnée (§ 1.11). Une assertion
@@ -593,14 +593,14 @@ révélés par un test qui échouait.
 - **L5, « la même au sens des mentions » n'est pas transitive** (avoir une mention commune). La déf. 6 groupe pourtant
   les classes par cette relation. Le langage groupe par l'égalité des classes de mentions, et réserve la mention
   commune à l'uniformité (déf. 7).
-- **L6, la déf. 10 ne distingue pas une réfutation fermée d'une réfutation « pour ces référents ».** Le statut local R
+- **L6 (tranché le 29/11, § 3.13, D1), la déf. 10 ne distingue pas une réfutation fermée d'une réfutation « pour ces référents ».** Le statut local R
   est l'`ecartee` de NOYAU § 4.4, « écartée pour ces référents » ; la déf. 10 en fait `ecartee` pour la notation (ℓ⁻ = 3),
   même quand la réfutation porte sur un référent qu'aucun autre atome de la requête ne retient. Le langage suit la
   lettre de l'étude, et l'attribut `refutation_fermee` et la liste des réfutations citées le disent (§ 7, R5).
 - **L7, une nature manque à la déf. 4.** L'étude (§ 2.1) dit qu'un statut st_K(i) peut demander « une connaissance non
   attestée », et NOTATION § 5 qu'une entrée non attestée « ne fonde qu'une hypothèse » ; la déf. 4 n'a pas cette nature.
   Le langage ajoute `connaissance_non_attestee`, distincte de toutes les autres.
-- **L8, l'exclusivité de l'ancrage** est « une incompatibilité du langage » au § 6.2, et une « convention d'évaluation »
+- **L8 (tranché le 29/11, § 3.13, D3), l'exclusivité de l'ancrage** est « une incompatibilité du langage » au § 6.2, et une « convention d'évaluation »
   non tranchée au § 8.4 (décision 26). Le langage la tient pour une propriété du langage (RS 6) ; la décision reste à la
   propriétaire.
 - **L9, les alternatives de l'auteur.** L'étude (§ 3.4) en fait des cas de la preuve, mais ses déf. 1 et 5 ne donnent
@@ -636,6 +636,124 @@ révélés par un test qui échouait.
   (ee-019 : « while ») ne s'évalue pas « dans une situation s ». Le langage indexe le modèle par le contexte, et fait de la
   situation une variable de la substitution (`dans`, `succede`) : le résultat dit la situation de chaque solution, et une
   définition qui ne nomme aucune situation n'en contraint aucune (décision 14, la situation implicite).
+
+### 3.13 Les décisions de la propriétaire du 29/11 (L6, L22, l'ancrage, les appuis négatifs, les postulats)
+
+Elles remplacent les lectures provisoires de L6, L8 et L22 (§ 3.12 et § 3.7). L'implémentation les suit, et les tests
+les vérifient (`tests/test_semantique_reference_29_11.py`).
+
+**D1, L6 tranché : une réfutation locale n'est jamais une réfutation globale.**
+- **Une réfutation est locale** quand elle porte sur une substitution σ qui lie une variable de la condition nécessaire à
+  un référent. Elle dit « cette définition est fausse pour ces référents ». En monde ouvert, réfuter tous les référents
+  connus ne suffit pas.
+- **Une réfutation est globale** dans deux cas, et dans ces deux cas seulement :
+  - **(a)** elle vient d'une proposition négative qui couvre le domaine de la requête, c'est-à-dire d'une réfutation de
+    σ vide. Par exemple : « aucun ange », ou ¬∃ couvrant toute la condition nécessaire ;
+  - **(b)** la description affirme explicitement la **fermeture** du domaine des variables de la condition nécessaire,
+    par une quantification énoncée qui le clôt (`seul`, `exactement n`, `tous`, `aucun autre`), et chaque élément de ce
+    domaine clos est réfuté. La convention de la situation unique, ou le silence du texte, n'est pas une fermeture.
+- **Le statut local R, ou R_H,** ne s'obtient que par une réfutation globale certifiée, sans hypothèse ou sous
+  hypothèses. Une classe qui n'a que des réfutations locales prend le statut que lui donnent ses autres lignes, N par
+  exemple. **Ses réfutations locales sont gardées,** avec leur σ, leurs fondements et leurs hypothèses, dans
+  `refutations_locales`. Le profil, les traces et la sortie les montrent ; elles n'entrent pas dans le statut
+  synthétique.
+- **Le côté négatif d'ER_H** obéit à la même règle. ER_H demande une réfutation globale sous H₂. Sinon la classe est
+  E_H, et la réfutation locale sous H₂ reste attachée à sa σ et à ses conditions.
+- **`refutation_fermee`** devient le témoin du cas (a) ; le cas (b) a son propre témoin, `fermeture_declaree`.
+- **La reconnaissance du cas (b)** (précision du 29/11, corrigée le même jour après la revue de sûreté, qui a trouvé des
+  fermetures reconnues à tort par la première rédaction). Le principe est celui de D1 : une fermeture n'est reconnue que
+  si **tout candidat possible pour X** appartient au domaine clos. Une quantification énoncée de l'auteur,
+  `Q(R, S)`, ferme le domaine d'une variable X de la condition nécessaire si ces quatre conditions sont remplies :
+  - **ce qu'elle clôt.** Q est `seul`, `exactement n` ou `aucun autre`. Elle clôt l'ensemble des éléments qui
+    satisfont **à la fois sa restriction R et sa portée S**. « Exactement deux anges sont assis » clôt les anges assis,
+    non les anges. `au moins n` ne clôt rien. **`tous` ne ferme jamais rien,** même s'il énumère ses membres : le
+    langage ne donne pas de sens à cette énumération (RS 10 ne nie R ∧ S hors des membres que pour `seul` et `tous_sauf`),
+    et la seconde revue de sûreté a montré qu'elle fermait à tort un domaine ;
+  - **elle couvre la variable.** Ce que la condition nécessaire exige de X entraîne R et S : T(X) ⊑ R, et S(X) est l'un
+    des atomes de F_n, ou en découle par K. « Seul p est un lion » ne ferme pas les félins, et « seul p est un moine
+    assis » ne ferme pas les moines ;
+  - **elle couvre le contexte.** La quantification est dite dans le contexte de chacun des atomes de F_n qui portent
+    sur X, et non seulement dans le contexte d'évaluation ;
+  - **elle couvre la situation.** Si F_n confine X à une situation, la quantification porte sur celle-là, dans le même
+    contexte. Si F_n ne confine pas X, la quantification doit couvrir toutes les situations de la description ; une
+    quantification limitée à s1 ne ferme pas un domaine qui s'étend à s2 ;
+  - **le domaine est connu.** La description identifie tous les éléments de l'ensemble clos : un pour `seul`, n
+    distincts pour `exactement n`. Leur distinction vient de `distinct` ou de types incompatibles attestés.
+
+  La réfutation est alors globale si chaque élément est réfuté par une réfutation certifiée. Les hypothèses de ces
+  réfutations se réunissent sous la règle de compatibilité de D2. **Dans le doute, rien n'est fermé :** une fermeture
+  manquée ne fait que laisser N, une fermeture reconnue à tort donne un F faux.
+- **Les choix de l'implémentation, confirmés :**
+  - une ligne dont la seule réfutation est locale et certifiée tombe sur N, et non sur NC⁻. NC⁻ reste « fausse sans
+    certification négative » ;
+  - la contraposition des règles de K (RS 7) et l'union des types niés (RS 13) transmettent une négation de la liste
+    D4. Elles ne sont pas des fondements nouveaux ;
+  - **la portée exacte de D2 (ii)** (seconde revue de sûreté) : un ensemble d'hypothèses est incompatible si la base
+    augmentée de ses assertions supposées rend contradictoire (valeur B) un atome **ou une proposition niée** qui ne
+    l'était pas dans la base sans hypothèse. Une contradiction déjà présente sans hypothèse ne rend aucun ensemble
+    incompatible : elle est rapportée à part, comme contradiction de la description ;
+  - D2 (ii) s'applique à **tout ensemble d'hypothèses retenu**, qu'il soit seul ou qu'il résulte d'une réunion, même si
+    l'un des ensembles réunis contient l'autre. Un ensemble incompatible avec la base, à lui seul, est écarté ;
+  - **l'identité d'une hypothèse** est le triplet (nature, contenu, assertion supposée). Deux hypothèses de même nature
+    et de même contenu qui supposent deux assertions différentes sont deux hypothèses distinctes ;
+  - **les anciennes valeurs d'ancrage** se relisent ainsi : `imminente` comme `projete`, parce que l'événement est visé
+    et non commencé ; `antérieure` comme `accompli` ; `hors_temps` comme `hors_du_temps`. Les tableaux des §§ 1.6 et
+    suivants donnent désormais les nouvelles valeurs ;
+  - une distinction documentaire est pertinente, au sens de D4, quand elle oppose la clé d'un individu que demande la
+    requête à celle du référent que la description identifie. C'est le cas par construction quand elle sert une
+    réfutation : `distinction()` reste inchangée.
+
+**D2, L22 validé dans son principe, et la compatibilité des hypothèses réunies.**
+- Les appuis positifs et négatifs, leurs substitutions et leurs conditions respectives sont tous conservés.
+- **Une réunion d'ensembles d'hypothèses n'est admise que si elle est compatible.** C'est le cas des `_unions` du
+  consensus des branches, de la famille négative d'ER_H, et de tout produit d'hypothèses. Une réunion est incompatible
+  si l'une de ces trois conditions est remplie :
+  - **(i)** deux hypothèses donnent deux valeurs différentes à un même point ou à une même occurrence, par exemple deux
+    sens d'une même occurrence ;
+  - **(ii)** les assertions qu'elles supposent, ajoutées à la base, rendent contradictoire (valeur B) un atome supposé ;
+  - **(iii)** elles supposent l'une une assertion, l'autre sa négation.
+
+  Une réunion incompatible est écartée, et l'écart est consigné. Si toutes les réunions d'un côté sont écartées, ce côté
+  ne vaut pas.
+- **La certification de bout en bout se distingue de la présence d'une dérivation.** D⁺ dit qu'une dérivation existe ;
+  C⁺ dit qu'elle est certifiée (déf. 2) ; la sortie dit les deux, séparément, pour chaque solution. Un test vérifie
+  qu'une dérivation non certifiable n'est jamais rapportée comme certifiée.
+
+**D3, l'ancrage et l'imminence (L8 tranché).**
+- **Trois choses à distinguer :**
+  - l'**action préparatoire**, une éventualité à part entière, comme lever le couteau ;
+  - l'**événement projeté**, visé et non commencé ;
+  - l'**événement effectivement commencé**, en cours.
+
+  Une action en préparation n'est pas l'événement lui-même. Les valeurs d'ancrage sont `en_cours` (commencé),
+  `projete`, `accompli` et `hors_du_temps`. La préparation est une autre éventualité, liée à l'événement projeté.
+- **Ne pas établir n'est pas réfuter.** Une définition qui demande un événement en cours, face à un événement seulement
+  projeté ou préparé, est **N**, jamais F.
+- **L'exclusivité des ancrages (RS 6) cesse d'être un fondement négatif.** Un ancrage affirmé n'en réfute un autre que
+  par une négation explicite (« n'a pas encore commencé ») ou une incompatibilité attestée (D4). RS 6 reste une
+  contrainte de cohérence des interprétations : il exclut une interprétation qui donnerait deux ancrages à une même
+  éventualité. Il ne fonde plus un appui négatif sur la définition.
+
+**D4, les fondements d'un appui négatif.** Un appui négatif vient de l'une de ces sources, et d'aucune autre :
+- une **négation explicite** de l'auteur ;
+- une **implication négative attestée**, c'est-à-dire :
+  - une incompatibilité contextualisée, indexée par le porteur, le moment et le contexte (§ 1.10) ;
+  - ou une **distinction documentaire réellement pertinente**, celle qui porte sur les individus que la requête demande
+    (`distinct`, `distinction`) ;
+- une **quantification énoncée,** dans les conditions de D1.
+
+**Il ne vient jamais du silence.** Cette liste résout la contradiction entre le guide d'annotation (§ 3) et l'étude
+(§ 6.3). Le guide est aligné sur elle.
+
+**D5, les postulats de référence.** Un postulat de signification (`postulat_reference`, `SPECIFICATION_K.md`, § 2.5)
+peut valoir au niveau (a) sans attestation externe. Il doit être :
+- **déclaré,** avec son énoncé ;
+- **justifié ;**
+- **versionné,** avec la version de la sémantique qui l'admet ;
+- **soumis à des contre-exemples :** chaque postulat a au moins un cas de test où il ne doit pas s'appliquer.
+
+Ce n'est jamais une correction ad hoc d'un banc. Un postulat introduit pour un cas doit valoir pour tous ceux de son
+domaine, et ses contre-exemples le vérifient.
 
 ## 4. La syntaxe concrète JSON (`nr-1`)
 
