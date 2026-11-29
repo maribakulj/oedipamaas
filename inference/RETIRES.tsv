@@ -1,0 +1,3 @@
+# Fichiers retirés du haut de la branche faute de licence vérifiée. Script de génération (absent du haut, présent dans l'historique au commit dfce5aa) : outils/inference/morphosemantique.py
+chemin	taille	sha256	raison
+inference/morphosemantique.pl	492104	aeef40ab19344b5ec860f6f83623e506a5a869521085bbcf26456d5dbda27bc7	ressource_tierce_licence_a_verifier
