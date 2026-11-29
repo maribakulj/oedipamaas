@@ -95,6 +95,21 @@ chaque classe, on donne :
 
 Jamais l'absence d'une mention.
 
+**Les précisions de la propriétaire (29/11),** qui alignent ce guide sur `docs/LANGAGE_REFERENCE.md`, § 3.13 :
+- **Une implication négative attestée** fonde aussi un F : une incompatibilité contextualisée (porteur, moment,
+  contexte), ou une **distinction documentaire réellement pertinente**, celle qui porte sur les individus que la
+  définition demande ;
+- **une réfutation locale ne réfute pas la définition.** Une réfutation qui ne porte que sur certains référents n'est
+  jamais un F de la définition en monde ouvert. Le F demande l'un des deux :
+  - une proposition négative qui couvre le domaine (« aucun ange ») ;
+  - une fermeture du domaine explicitement dite (« seul », « exactement deux », « aucun autre »), avec chaque élément
+    réfuté.
+
+  Sinon la valeur est N, et la réfutation locale est notée dans la justification ;
+- **l'imminence :** l'action préparatoire, l'événement projeté et l'événement commencé sont trois choses distinctes.
+  Une définition qui demande l'événement en cours, face à un événement seulement préparé ou projeté, vaut N, jamais F.
+  Ne pas établir n'est pas réfuter.
+
 **`contexte`** :
 - `principal` : la figuration de l'œuvre ;
 - un chemin : par exemple `principal > vision de saint Jean` ou `principal > tableau figuré au mur`.

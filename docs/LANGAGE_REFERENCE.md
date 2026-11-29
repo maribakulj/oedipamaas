@@ -593,14 +593,14 @@ révélés par un test qui échouait.
 - **L5, « la même au sens des mentions » n'est pas transitive** (avoir une mention commune). La déf. 6 groupe pourtant
   les classes par cette relation. Le langage groupe par l'égalité des classes de mentions, et réserve la mention
   commune à l'uniformité (déf. 7).
-- **L6, la déf. 10 ne distingue pas une réfutation fermée d'une réfutation « pour ces référents ».** Le statut local R
+- **L6 (tranché le 29/11, § 3.13, D1), la déf. 10 ne distingue pas une réfutation fermée d'une réfutation « pour ces référents ».** Le statut local R
   est l'`ecartee` de NOYAU § 4.4, « écartée pour ces référents » ; la déf. 10 en fait `ecartee` pour la notation (ℓ⁻ = 3),
   même quand la réfutation porte sur un référent qu'aucun autre atome de la requête ne retient. Le langage suit la
   lettre de l'étude, et l'attribut `refutation_fermee` et la liste des réfutations citées le disent (§ 7, R5).
 - **L7, une nature manque à la déf. 4.** L'étude (§ 2.1) dit qu'un statut st_K(i) peut demander « une connaissance non
   attestée », et NOTATION § 5 qu'une entrée non attestée « ne fonde qu'une hypothèse » ; la déf. 4 n'a pas cette nature.
   Le langage ajoute `connaissance_non_attestee`, distincte de toutes les autres.
-- **L8, l'exclusivité de l'ancrage** est « une incompatibilité du langage » au § 6.2, et une « convention d'évaluation »
+- **L8 (tranché le 29/11, § 3.13, D3), l'exclusivité de l'ancrage** est « une incompatibilité du langage » au § 6.2, et une « convention d'évaluation »
   non tranchée au § 8.4 (décision 26). Le langage la tient pour une propriété du langage (RS 6) ; la décision reste à la
   propriétaire.
 - **L9, les alternatives de l'auteur.** L'étude (§ 3.4) en fait des cas de la preuve, mais ses déf. 1 et 5 ne donnent
@@ -636,6 +636,82 @@ révélés par un test qui échouait.
   (ee-019 : « while ») ne s'évalue pas « dans une situation s ». Le langage indexe le modèle par le contexte, et fait de la
   situation une variable de la substitution (`dans`, `succede`) : le résultat dit la situation de chaque solution, et une
   définition qui ne nomme aucune situation n'en contraint aucune (décision 14, la situation implicite).
+
+### 3.13 Les décisions de la propriétaire du 29/11 (L6, L22, l'ancrage, les appuis négatifs, les postulats)
+
+Elles remplacent les lectures provisoires de L6, L8 et L22 (§ 3.12 et § 3.7). L'implémentation les suit, et les tests
+les vérifient (`tests/test_semantique_reference_29_11.py`).
+
+**D1, L6 tranché : une réfutation locale n'est jamais une réfutation globale.**
+- **Une réfutation est locale** quand elle porte sur une substitution σ qui lie une variable de la condition nécessaire à
+  un référent. Elle dit « cette définition est fausse pour ces référents ». En monde ouvert, réfuter tous les référents
+  connus ne suffit pas.
+- **Une réfutation est globale** dans deux cas, et dans ces deux cas seulement :
+  - **(a)** elle vient d'une proposition négative qui couvre le domaine de la requête, c'est-à-dire d'une réfutation de
+    σ vide. Par exemple : « aucun ange », ou ¬∃ couvrant toute la condition nécessaire ;
+  - **(b)** la description affirme explicitement la **fermeture** du domaine des variables de la condition nécessaire,
+    par une quantification énoncée qui le clôt (`seul`, `exactement n`, `tous`, `aucun autre`), et chaque élément de ce
+    domaine clos est réfuté. La convention de la situation unique, ou le silence du texte, n'est pas une fermeture.
+- **Le statut local R, ou R_H,** ne s'obtient que par une réfutation globale certifiée, sans hypothèse ou sous
+  hypothèses. Une classe qui n'a que des réfutations locales prend le statut que lui donnent ses autres lignes, N par
+  exemple. **Ses réfutations locales sont gardées,** avec leur σ, leurs fondements et leurs hypothèses, dans
+  `refutations_locales`. Le profil, les traces et la sortie les montrent ; elles n'entrent pas dans le statut
+  synthétique.
+- **Le côté négatif d'ER_H** obéit à la même règle. ER_H demande une réfutation globale sous H₂. Sinon la classe est
+  E_H, et la réfutation locale sous H₂ reste attachée à sa σ et à ses conditions.
+- **`refutation_fermee`** devient le témoin du cas (a) ; le cas (b) a son propre témoin, `fermeture_declaree`.
+
+**D2, L22 validé dans son principe, et la compatibilité des hypothèses réunies.**
+- Les appuis positifs et négatifs, leurs substitutions et leurs conditions respectives sont tous conservés.
+- **Une réunion d'ensembles d'hypothèses n'est admise que si elle est compatible.** C'est le cas des `_unions` du
+  consensus des branches, de la famille négative d'ER_H, et de tout produit d'hypothèses. Une réunion est incompatible
+  si l'une de ces trois conditions est remplie :
+  - **(i)** deux hypothèses donnent deux valeurs différentes à un même point ou à une même occurrence, par exemple deux
+    sens d'une même occurrence ;
+  - **(ii)** les assertions qu'elles supposent, ajoutées à la base, rendent contradictoire (valeur B) un atome supposé ;
+  - **(iii)** elles supposent l'une une assertion, l'autre sa négation.
+
+  Une réunion incompatible est écartée, et l'écart est consigné. Si toutes les réunions d'un côté sont écartées, ce côté
+  ne vaut pas.
+- **La certification de bout en bout se distingue de la présence d'une dérivation.** D⁺ dit qu'une dérivation existe ;
+  C⁺ dit qu'elle est certifiée (déf. 2) ; la sortie dit les deux, séparément, pour chaque solution. Un test vérifie
+  qu'une dérivation non certifiable n'est jamais rapportée comme certifiée.
+
+**D3, l'ancrage et l'imminence (L8 tranché).**
+- **Trois choses à distinguer :**
+  - l'**action préparatoire**, une éventualité à part entière, comme lever le couteau ;
+  - l'**événement projeté**, visé et non commencé ;
+  - l'**événement effectivement commencé**, en cours.
+
+  Une action en préparation n'est pas l'événement lui-même. Les valeurs d'ancrage sont `en_cours` (commencé),
+  `projete`, `accompli` et `hors_du_temps`. La préparation est une autre éventualité, liée à l'événement projeté.
+- **Ne pas établir n'est pas réfuter.** Une définition qui demande un événement en cours, face à un événement seulement
+  projeté ou préparé, est **N**, jamais F.
+- **L'exclusivité des ancrages (RS 6) cesse d'être un fondement négatif.** Un ancrage affirmé n'en réfute un autre que
+  par une négation explicite (« n'a pas encore commencé ») ou une incompatibilité attestée (D4). RS 6 reste une
+  contrainte de cohérence des interprétations : il exclut une interprétation qui donnerait deux ancrages à une même
+  éventualité. Il ne fonde plus un appui négatif sur la définition.
+
+**D4, les fondements d'un appui négatif.** Un appui négatif vient de l'une de ces sources, et d'aucune autre :
+- une **négation explicite** de l'auteur ;
+- une **implication négative attestée**, c'est-à-dire :
+  - une incompatibilité contextualisée, indexée par le porteur, le moment et le contexte (§ 1.10) ;
+  - ou une **distinction documentaire réellement pertinente**, celle qui porte sur les individus que la requête demande
+    (`distinct`, `distinction`) ;
+- une **quantification énoncée,** dans les conditions de D1.
+
+**Il ne vient jamais du silence.** Cette liste résout la contradiction entre le guide d'annotation (§ 3) et l'étude
+(§ 6.3). Le guide est aligné sur elle.
+
+**D5, les postulats de référence.** Un postulat de signification (`postulat_reference`, `SPECIFICATION_K.md`, § 2.5)
+peut valoir au niveau (a) sans attestation externe. Il doit être :
+- **déclaré,** avec son énoncé ;
+- **justifié ;**
+- **versionné,** avec la version de la sémantique qui l'admet ;
+- **soumis à des contre-exemples :** chaque postulat a au moins un cas de test où il ne doit pas s'appliquer.
+
+Ce n'est jamais une correction ad hoc d'un banc. Un postulat introduit pour un cas doit valoir pour tous ceux de son
+domaine, et ses contre-exemples le vérifient.
 
 ## 4. La syntaxe concrète JSON (`nr-1`)
 
