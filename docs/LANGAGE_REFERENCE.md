@@ -666,11 +666,14 @@ les vérifient (`tests/test_semantique_reference_29_11.py`).
   `Q(R, S)`, ferme le domaine d'une variable X de la condition nécessaire si ces quatre conditions sont remplies :
   - **ce qu'elle clôt.** Q est `seul`, `exactement n` ou `aucun autre`. Elle clôt l'ensemble des éléments qui
     satisfont **à la fois sa restriction R et sa portée S**. « Exactement deux anges sont assis » clôt les anges assis,
-    non les anges. `au moins n` ne clôt rien. `tous R sont S` ne clôt pas l'ensemble des R, et ne ferme donc rien, sauf
-    s'il énumère ses membres ;
+    non les anges. `au moins n` ne clôt rien. **`tous` ne ferme jamais rien,** même s'il énumère ses membres : le
+    langage ne donne pas de sens à cette énumération (RS 10 ne nie R ∧ S hors des membres que pour `seul` et `tous_sauf`),
+    et la seconde revue de sûreté a montré qu'elle fermait à tort un domaine ;
   - **elle couvre la variable.** Ce que la condition nécessaire exige de X entraîne R et S : T(X) ⊑ R, et S(X) est l'un
     des atomes de F_n, ou en découle par K. « Seul p est un lion » ne ferme pas les félins, et « seul p est un moine
     assis » ne ferme pas les moines ;
+  - **elle couvre le contexte.** La quantification est dite dans le contexte de chacun des atomes de F_n qui portent
+    sur X, et non seulement dans le contexte d'évaluation ;
   - **elle couvre la situation.** Si F_n confine X à une situation, la quantification porte sur celle-là, dans le même
     contexte. Si F_n ne confine pas X, la quantification doit couvrir toutes les situations de la description ; une
     quantification limitée à s1 ne ferme pas un domaine qui s'étend à s2 ;
@@ -685,6 +688,10 @@ les vérifient (`tests/test_semantique_reference_29_11.py`).
     certification négative » ;
   - la contraposition des règles de K (RS 7) et l'union des types niés (RS 13) transmettent une négation de la liste
     D4. Elles ne sont pas des fondements nouveaux ;
+  - **la portée exacte de D2 (ii)** (seconde revue de sûreté) : un ensemble d'hypothèses est incompatible si la base
+    augmentée de ses assertions supposées rend contradictoire (valeur B) un atome **ou une proposition niée** qui ne
+    l'était pas dans la base sans hypothèse. Une contradiction déjà présente sans hypothèse ne rend aucun ensemble
+    incompatible : elle est rapportée à part, comme contradiction de la description ;
   - D2 (ii) s'applique à **tout ensemble d'hypothèses retenu**, qu'il soit seul ou qu'il résulte d'une réunion, même si
     l'un des ensembles réunis contient l'autre. Un ensemble incompatible avec la base, à lui seul, est écarté ;
   - **l'identité d'une hypothèse** est le triplet (nature, contenu, assertion supposée). Deux hypothèses de même nature
