@@ -23,6 +23,6 @@ permet la loi.
 - **aucune suite de douze mots ou plus** commune avec les notices de musées échantillonnées.
 
 **Les fichiers retirés du haut de la branche** pour une licence à vérifier sont listés, avec leurs empreintes, dans
-`audit_langages/RETIRES.tsv`. Ils restent dans l'historique.
+`audit_langages/RETIRES.tsv` et `inference/RETIRES.tsv`. Ils restent dans l'historique.
 
 **Retrait du 29/11** : `inference/morphosemantique.pl` a été retiré du haut de la branche le 29/11, faute de licence vérifiée ; il reste dans l'historique. Il est listé dans `inference/RETIRES.tsv`.

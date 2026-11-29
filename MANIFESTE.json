@@ -2141,13 +2141,6 @@
    "sha256": "140479586fdeca41231a013de07253d1a313eeca2a91c605727b1a04281120a3",
    "role": "l'expérience contrôlée des couches (outils/inference/experience.pl)",
    "statut": "outil"
-  },
-  {
-   "chemin": "inference/morphosemantique.pl",
-   "taille": 492104,
-   "sha256": "aeef40ab19344b5ec860f6f83623e506a5a869521085bbcf26456d5dbda27bc7",
-   "role": "les liens morphosémantiques de WordNet 3.0 en faits Prolog (outils/inference/morphosemantique.py)",
-   "statut": "outil"
   }
  ]
 }
