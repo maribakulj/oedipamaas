@@ -29,7 +29,7 @@ Version 1, 28/11/2026. Document de mesure : il ne décide rien. Il prolonge `doc
 6. **Erreurs corrélées.** Les ressources qui alignent par **pivot anglais** partagent leurs erreurs. DBnary brut propose 61 % des erreurs de WOLF, et l'AAT pivot 76 % des siennes. Les erreurs communes à toutes les ressources (« salamandre » → *poker*, « pierre » → *stone*, l'unité de poids) viennent d'un mot anglais présent dans le synset lui-même. À l'inverse, **WoNeF F-score et DBnary filtré ne reprennent presque aucune erreur de WOLF** : 6 % et 3,6 % de ses erreurs, contre 47 % et 35 % de ses couples corrects. Le **vote** hiérarchise bien sans attester : 58 % d'erreurs avec une seule famille de ressources, 21 % avec deux, **10 % avec trois** (§ 7).
 7. **Couverture des sens utiles** (30 occurrences en contexte). Le sens demandé existe dans WordNet pour 28 occurrences. WOLF le propose dans **22 cas** (79 % de 28), avec une médiane de 4 sens concurrents. L'union des ressources alignées le propose dans 24 cas, et l'union de toutes les ressources couvre 26 occurrences sur 30. Les vocabulaires patrimoniaux apportent ce qui n'est pas dans WordNet (« colophon ») ou mal aligné (« tardif », « satirique ») (§ 8).
 8. **Familles lexicales.** Les mesures sont données par fichier lexicographique de WordNet (§ 9). Les patrimoniaux sont forts sur `noun.artifact`, `noun.substance`, `noun.plant` et `noun.animal`, et nuls sur les verbes. Le bruit de WOLF se concentre sur les verbes (`verb.social`, `verb.contact`, `verb.change`), sur `noun.person` et sur `noun.plant`.
-9. **Licences** (§ 10). La licence de WoNeF est **discordante** : CC BY-SA 3.0 FR sur le site, LGPL-LR dans l'article. La licence du PDF Garnier reste à confirmer : c'est la numérisation d'un ouvrage édité par Le Léopard d'Or en 1984. Les autres licences sont vérifiées : Joconde (Licence ouverte), Iconclass (CC0), AAT (ODC-By 1.0), DBnary (CC BY-SA 4.0).
+9. **Licences** (§ 10). La licence de WoNeF est **discordante** : CC BY-SA 3.0 FR sur le site, LGPL-LR dans l'article. La licence du PDF Garnier reste à confirmer : c'est la numérisation d'un ouvrage édité par Le Léopard d'Or en 1984. La licence des **listes Joconde** est **en litige** : Licence ouverte annoncée par le ministère, mais `dcterms:rights "CC-BY-SA"` déclaré par 13 des 16 listes ; demande au ministère en cours (audit du 29/11/2026). Les autres licences sont vérifiées : Iconclass (CC0), AAT (ODC-By 1.0), DBnary (CC BY-SA 4.0).
 
 ---
 
@@ -41,7 +41,7 @@ Toutes les ressources ont été téléchargées le 28/11/2026, chacune dans un r
 |---|---|---|---|---|---|
 | **WoNeF** | `wonef/` | `https://wonef.fr/data/wonef-{precision,fscore,coverage}-0.1.xml.bz2` (redirigé vers `wonef.pradet.me`) | 0.1, fichiers datés du 03/07/2013 | **discordante** : CC BY-SA 3.0 FR (page d'accueil du site, vérifié) ; LGPL-LR (article GWC 2014, cité par l'étude) | precision `f631e05a603d0403`, fscore `6f69ab14ee839a55`, coverage `98237b799decce25` |
 | **DBnary** | `dbnary/` | `https://kaiko.getalp.org/static/ontolex/latest/{fr,en}_dbnary_*.ttl.bz2` | dump Wiktionnaire fr du 01/11/2026 (fichiers du 11/11) ; en : fichiers du 12/11 | données CC BY-SA 4.0, extracteurs MIT (page about-dbnary, vérifié) | fr ontolex `405ede1470335cc5` (118 Mo), en ontolex `33aec6c4d133f9a5` (221 Mo), fr enhancement `d0918cfb7e55e44e` |
-| **Listes Joconde** (16) | `joconde_vocabulaires/` | `https://opentheso.huma-num.fr/api/all/theso?id=thNNN&format=turtle` (th284 à th306) | export du jour : ces listes vivent et sont enrichies au fil des versements | Licence ouverte Etalab (page « Télécharger les vocabulaires scientifiques », vérifié) | th290 DENO `1632c68647f5a529`, th291 TECH `0b4fa2e1775c9e6e`, th285 REPR `39836a71018afb70` (empreintes des 16 dans le manifeste) |
+| **Listes Joconde** (16) | `joconde_vocabulaires/` | `https://opentheso.huma-num.fr/api/all/theso?id=thNNN&format=turtle` (th284 à th306) | export du jour : ces listes vivent et sont enrichies au fil des versements | **en litige** : Licence ouverte Etalab (page « Télécharger les vocabulaires scientifiques ») ou `CC-BY-SA` (`dcterms:rights` de 13 listes) ; demande en cours, voir § 10 | th290 DENO `1632c68647f5a529`, th291 TECH `0b4fa2e1775c9e6e`, th285 REPR `39836a71018afb70` (empreintes des 16 dans le manifeste) |
 | **Garnier** | `garnier/` | 25 PDF de `https://www.culture.gouv.fr/mc/content/download/…` (liste dans `liste_urls.txt`) | ouvrage de 1984 (Le Léopard d'Or), PDF mis en ligne le 04/06/2020 | **à confirmer** (§ 10) | Index `86f2a3a24981dc01`, Introduction `68f45a0c6c28a974` ; PDF intégral **partiel** `20ea77d26f78090f` |
 | **Iconclass** | `iconclass/` | `https://raw.githubusercontent.com/iconclass/data/0595358b…/` (`txt/fr`, `txt/en`, `kw/fr`, `notations.txt`, `LICENSE`) | commit `0595358b0e6e1635f254124ca37db49091102614`, égal au HEAD distant le 28/11 et identique au clone local | CC0 1.0 (fichier `LICENSE`, vérifié (local)) | `txt_fr_0_1.txt` `41be763f5d7586d6` |
 | **AAT** | `aat/` | `http://aatdownloads.getty.edu/VocabData/explicit.zip` | LOD explicite, Last-Modified 17/10/2026 | ODC-By 1.0 (page du Download Center et `dcterms:license` de chaque concept, vérifié (local)) | `8330c9f3015d068a` (139 Mo) |
@@ -241,7 +241,7 @@ La valeur d'Iconclass (30 notations par mot-clé) ne compte pas des sens mais de
 Le tirage a été fait par `echantillon.py tirer`, avec la graine 20261128.
 - **Lemmes** : 46, tirés parmi les types Joconde de fréquence ≥ 2 qui ont au moins une proposition. Stratification par catégorie (20 noms, 10 verbes, 8 adjectifs, 4 adverbes, 4 noms propres) et par tranche de fréquence (≥ 20, 5–19, 2–4).
 - **Couples jugés** : pour chaque lemme, l'union des couples proposés par WOLF, WoNeF P, F et C, DBnary filtré et AAT pivot, avec 40 couples au plus par lemme. S'y ajoutent au plus 8 couples proposés **seulement** par DBnary brut. Total : **629 couples**. Les taux sont pondérés par l'inverse du taux de tirage.
-- **Cotes** (jugé, `jugements/alignements.tsv`) : **O** = le mot français peut exprimer ce concept ; **~** = douteux, marginal ou relevant d'une forme voisine ; **X** = parasite. Comme dans l'étude, la cote juge le **couple hors contexte** ; le contexte est l'objet du § 8.
+- **Cotes** (jugé, `jugements/alignements_cotes.tsv`, indexées par le rang de la fiche ; tableau complet reconstitué par `reconstitution.py`) : **O** = le mot français peut exprimer ce concept ; **~** = douteux, marginal ou relevant d'une forme voisine ; **X** = parasite. Comme dans l'étude, la cote juge le **couple hors contexte** ; le contexte est l'objet du § 8.
 
 ### 6.2 Précision par ressource
 
@@ -460,11 +460,13 @@ Une correction conçue sur le lot A serait mesurée sur le lot B, et réciproque
 | WOLF (OMW 1.4) | CeCILL-C | vérifié (local), étude | libre | couche séparable ; ses modifications restent sous CeCILL-C |
 | **WoNeF 0.1** | **CC BY-SA 3.0 FR (site) / LGPL-LR (article)** | vérifié (site), vérifié dans l'étude (article) ; **discordance** | libre | à traiter comme CC BY-SA, la plus contraignante, jusqu'à clarification écrite ; couche séparée, partage à l'identique |
 | DBnary (Wiktionnaire) | CC BY-SA 4.0 (données) ; MIT (extracteurs) | vérifié (page about-dbnary) | libre | couche séparée sous CC BY-SA ; attribution au Wiktionnaire |
-| Listes Joconde (16) | Licence ouverte Etalab | vérifié (page du ministère) ; l'export Turtle ne porte aucun triplet de licence | libre | attribution (« Service des musées de France ») ; compatible avec une diffusion libre |
+| Listes Joconde (16) | **en litige** : Licence ouverte Etalab (page du ministère, fiche data.gouv.fr) ou `CC-BY-SA` (`dcterms:rights` de 13 listes sur 16) | page du ministère vérifiée ; **l'export Turtle déclare `dcterms:rights "CC-BY-SA"` sur 13 des 16 listes** (champ libre, sans version ni URL, en contradiction avec la Licence ouverte annoncée par le ministère) ; **non tranché**, demande au ministère en cours (audit du 29/11/2026) | libre | à traiter comme CC BY-SA, sans redistribution de liste ni de partie, tant que le ministère n'a pas répondu ; attribution (« Service des musées de France ») |
 | **Garnier, PDF** | site : « sauf mention contraire, contenus sous licence etalab-2.0 » ; mais **le PDF numérise un ouvrage publié en 1984 par Le Léopard d'Or**, sans mention de licence dans les pages lues | **à confirmer** | lecture seulement | ne rien redistribuer du PDF avant confirmation ; utiliser th285 (Licence ouverte) |
-| Garnier, liste th285 | Licence ouverte Etalab (c'est l'une des 16 listes) | vérifié | libre | comme Joconde |
+| Garnier, liste th285 | Licence ouverte Etalab (c'est l'une des 16 listes) ; **th285 fait partie des 13 listes qui déclarent `dcterms:rights "CC-BY-SA"`** | **en litige**, comme les autres listes Joconde | libre | comme les listes Joconde |
 | Iconclass | CC0 1.0 | vérifié (local) | libre | sans condition |
 | AAT | ODC-By 1.0 | vérifié (local) | libre | attribution au J. Paul Getty Trust et aux contributeurs cités |
+
+**Correction du 29/11/2026 (audit des licences).** La version précédente de ce tableau écrivait que « l'export Turtle ne porte aucun triplet de licence ». C'est inexact : 13 des 16 listes (th284 à th292, th294, th295, th298, th304) déclarent `dcterms:rights "CC-BY-SA"` sur leur `ConceptScheme`. Les trois autres (th302, th305, th306) n'ont pas de déclaration de ce type ; aucune liste n'en porte par concept. C'est un champ libre, saisi à la main dans Opentheso, sans version ni URL de licence, qui **contredit** la Licence ouverte annoncée par la page du ministère de la Culture et la fiche data.gouv.fr. Aucune source ne dit laquelle fait foi : la question est **non tranchée** et une demande au ministère est **en cours**. Sources : `INVENTAIRE_29_11.md` (R8, § 6) et `RAPPORT.md` (Partie 1, § 1.1 à 1.3) de l'audit des licences du 29/11/2026 (`/home/user/donnees/audit_licences/`, hors dépôt). Les chiffres de ce document ne changent pas. En conséquence, les jugements n'embarquent plus aucun libellé de liste Joconde (`outils/ressources/jugements/NOTICE.md`).
 
 **Conséquence.** Trois licences demandent un **partage à l'identique** : WoNeF sous sa licence de site, DBnary et, s'il était un jour utilisé, ConceptNet. Il faut donc, dès la conception de l'interface K (§ 11), que chaque fait sache **de quelle couche de licence il dépend**. Un couple qui ne serait attesté que par un vote WoNeF + DBnary relèverait de CC BY-SA.
 
@@ -571,13 +573,17 @@ python3 -I outils/ressources/echantillon.py depouiller  # echantillon_resultats.
 python3 -I outils/ressources/echantillon.py absents     # bruit de lemmatisation (40 types)
 python3 -I outils/ressources/contexte.py tirer          # fiche_contexte.txt (30 occurrences)
 python3 -I outils/ressources/contexte.py depouiller     # contexte_resultats.json
+python3 -I outils/ressources/reconstitution.py tout       # tableaux complets des jugements, vérifiés par empreinte (sorties sous reconstitution_jugements/)
 ```
 
 | Fichier | Contenu |
 |---|---|
 | `commun.py` | lecture de WordNet 3.0 (WNDB), normalisation, index de recherche |
-| `jugements/alignements.tsv` | 629 couples cotés O / ~ / X (jugé) |
-| `jugements/contexte.tsv` | 30 sens utiles (jugé) |
+| `jugements/alignements_cotes.tsv` | 629 cotes O / ~ / X (jugé), indexées par le rang de la fiche et l'empreinte de la clé ; aucun couple (lemme, synset) |
+| `jugements/contexte.tsv` | 30 sens utiles (jugé) ; les 8 libellés de listes Joconde et leurs libellés parents cités en commentaire sont remplacés par `{{thNNN:concept}}` |
+| `jugements/empreintes_ressources.json` | SHA-256 des ressources sources, des intermédiaires et des tableaux complets |
+| `jugements/NOTICE.md` | source et licence de chaque fichier de `jugements/` |
+| `reconstitution.py` | recompose les tableaux complets en local à partir de `/home/user/donnees/ressources/` et les vérifie contre les empreintes |
 | `jugements/joconde_expressions.tsv` | 160 expressions T / N / C / A (jugé) |
 | `jugements/absents_wolf.tsv` | 40 absents M / L / F / E (jugé) |
 

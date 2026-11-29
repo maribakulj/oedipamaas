@@ -13,7 +13,10 @@ from collections import defaultdict
 DONNEES = "/home/user/donnees"
 RESSOURCES = os.path.join(DONNEES, "ressources")
 WN_DICT = os.path.join(DONNEES, "WordNet-3.0", "dict")
-SORTIE = os.path.join(DONNEES, "mesure_ressources_lexicales")
+# MESURE_SORTIE redirige toutes les sorties (reconstitution des jugements dans un
+# répertoire de travail, sans toucher aux sorties de référence) ; sans elle, le
+# répertoire de la mesure du 28/11/2026.
+SORTIE = os.environ.get("MESURE_SORTIE") or os.path.join(DONNEES, "mesure_ressources_lexicales")
 LEXIQUES = os.path.join(SORTIE, "lexiques")
 
 # Ressources alignées sur WordNet 3.0 (cible = synset "XXXXXXXX-p")

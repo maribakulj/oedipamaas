@@ -14,7 +14,10 @@ on en tire 40 (poids = taille/40). Les couples proposés seulement par DBnary
 brut sont tirés à part : au plus 8 par lemme (poids = taille/8).
 Cotes (jugement d'agent, un seul annotateur, pas une validation) :
   O correct ; ~ douteux ou marginal ; X parasite.
-Les jugements sont saisis dans outils/ressources/jugements/alignements.tsv.
+Les cotes sont saisies dans outils/ressources/jugements/alignements_cotes.tsv,
+indexées par le rang de la fiche (et l'empreinte de la clé), non par le couple
+(lemme, synset), qui vient de ressources tierces (audit des licences du 29/11/2026) ;
+reconstitution.py recompose le tableau complet (lemme, catégorie, synset, cote).
 """
 import json
 import os
@@ -25,10 +28,10 @@ from itertools import combinations
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from commun import SORTIE, Index, WordNet  # noqa: E402
+from reconstitution import jugements_alignements  # noqa: E402
 
 GRAINE = 20261128
 ICI = os.path.dirname(os.path.abspath(__file__))
-JUG = os.path.join(ICI, "jugements", "alignements.tsv")
 FICHE = os.path.join(SORTIE, "fiche_alignements.tsv")
 JUGEES = ["wolf", "wonef_p", "wonef_f", "wonef_c", "dbnary_filtre", "aat_pivot"]
 TOUTES = JUGEES + ["dbnary_brut"]
@@ -104,12 +107,8 @@ def depouiller():
     for l in open(FICHE, encoding="utf-8").read().splitlines()[1:]:
         c = l.split("\t")
         fiche[(c[0], c[1], c[2])] = c
-    jug = {}
-    for l in open(JUG, encoding="utf-8"):
-        if l.startswith("#") or not l.strip():
-            continue
-        c = l.rstrip("\n").split("\t")
-        jug[(c[0], c[1], c[2])] = c[3]
+    # cotes d'agent rattachées aux couples de la fiche par leur rang, clé vérifiée par empreinte
+    jug = jugements_alignements(FICHE)
     manque = [k for k in fiche if k not in jug]
     if manque:
         print("non jugés :", len(manque), manque[:5], file=sys.stderr)

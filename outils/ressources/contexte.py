@@ -11,7 +11,9 @@ Pour chaque occurrence, l'agent note le sens que demande le contexte :
     ressource ne le propose), ou « - » s'il n'en existe pas ;
   - les ressources patrimoniales dont un concept correspond à ce sens.
 Jugements : outils/ressources/jugements/contexte.tsv
-(colonnes : n, lemme, synset_utile, patrimoniaux_corrects, commentaire).
+(colonnes : n, lemme, synset_utile, patrimoniaux_corrects, commentaire). Les libellés
+de listes Joconde cités en commentaire y sont remplacés par {{thNNN:concept}}
+(audit des licences du 29/11/2026) ; lire_contexte() les rétablit depuis les listes locales.
 Un sens est « utile » s'il est celui que le contexte demande. Jugement d'agent.
 """
 import json
@@ -25,10 +27,10 @@ from collections import defaultdict
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from commun import SORTIE, RESSOURCES, Index, WordNet, RES_WN, RES_PAT  # noqa: E402
 from mesurer import garder, lire_corpus  # noqa: E402
+from reconstitution import lire_contexte  # noqa: E402
 
 GRAINE = 20261128
 ICI = os.path.dirname(os.path.abspath(__file__))
-JUG = os.path.join(ICI, "jugements", "contexte.tsv")
 FICHE = os.path.join(SORTIE, "fiche_contexte.txt")
 QUOTAS = {"NOUN": 14, "VERB": 7, "ADJ": 5, "ADV": 2, "PROPN": 2}
 
@@ -118,12 +120,7 @@ def tirer():
 def depouiller():
     wn = WordNet()
     rows = json.load(open(os.path.join(SORTIE, "plan_contexte.json"), encoding="utf-8"))
-    jug = {}
-    for l in open(JUG, encoding="utf-8"):
-        if l.startswith("#") or not l.strip():
-            continue
-        c = l.rstrip("\n").split("\t")
-        jug[int(c[0])] = c
+    jug = lire_contexte()
     res = {"occurrences": len(rows), "sens_utile_absent_de_wordnet": 0, "par_ressource": {}, "detail": []}
     cpt = defaultdict(int)
     lexn = defaultdict(lambda: defaultdict(int))
