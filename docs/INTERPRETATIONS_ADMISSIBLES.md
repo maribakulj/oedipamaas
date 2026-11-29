@@ -469,7 +469,7 @@ le mot.
 | portée | une négation, une modalité, un quantificateur | les ordres de portée | D, Δ | « perhaps » dans une coordination (décision 39) |
 | lecture d'un pluriel | un groupe sujet d'un prédicat | collective, distributive | D, Δ | « Two angels crown her » (rq-010) ; « offrent un présent » (rq-011) |
 | cadre de référence | « à droite », « devant » | intrinsèque (de X), spectateur, image | D, Δ | ep-009 |
-| ancrage temporel | une éventualité | en cours, antérieure, imminente, hors du temps figuré | D, Δ | « about to strike » (ee-009) ; « s'apprête à » (décision 26) |
+| ancrage temporel | une éventualité | en cours, projetée, accomplie, hors du temps figuré (29/11 : LANGAGE_REFERENCE § 3.13, D3 ; la préparation est une autre éventualité) | D, Δ | « about to strike » (ee-009) ; « s'apprête à » (décision 26) |
 | contexte | une assertion dont le chemin n'est pas fixé | les chemins candidats | D | « selon X » (décision 16) ; « un ange de marbre » (décisions 13, 31) |
 | identité | deux figures ; un nom partiel | même individu ou non ; les individus documentés | D | « saint Martin » deux fois (pi-003) ; « St John » (pi-014) |
 | forme du libellé | une liste, un pluriel | liste d'exemples ou liste fermée ; au moins un, au moins deux | Δ | « e.g. lute, viol » ; « instruments » (co-019) |

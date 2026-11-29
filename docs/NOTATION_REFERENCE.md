@@ -99,7 +99,7 @@ sens explicitement admissibles. L'identité du lemme ne démontre pas l'identit�
 
 **Les atomes** (`"atome"`) : `type`, `propriete`, `relation` (avec `type`) ; `role` (avec `valeur` : agent, patient,
 theme, destinataire, instrument, lieu, porteur, co_agent) ; `nom` (`valeur` : la clé) ; `ancrage` (`valeur` :
-en_cours, anterieure, imminente, hors_temps) ; `nombre` (`valeur`) ; `dans`, `succede` ; `meme`, `distinct`,
+en_cours, projete, accompli, hors_du_temps ; les anciennes valeurs anterieure, imminente, hors_temps se relisent : LANGAGE_REFERENCE § 3.13) ; `nombre` (`valeur`) ; `dans`, `succede` ; `meme`, `distinct`,
 `meme_individu`. Un référent est introduit par son assertion `type`.
 
 **La qualification** (par défaut : `pos`, `affirme`, `auteur`, `principal`) : `polarite`, `modalite` (`affirme`,

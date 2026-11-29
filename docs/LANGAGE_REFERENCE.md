@@ -176,7 +176,7 @@ dans ⊥, pas même ⊥ (§ 3.4, S1).
 
 - **Les atomes** (G 8) : `type` et `propriete` (typés), `role` (une éventualité, un participant, un rôle ; `porteur` est
   le rôle d'un état), `relation` (typée par un concept de relation : partie, possession, position, représentation…),
-  `nom` (une clé de nom propre), `ancrage` (en cours, antérieure, imminente, hors du temps figuré : ONT § 2), `dans`,
+  `nom` (une clé de nom propre), `ancrage` (`en_cours`, `projete`, `accompli`, `hors_du_temps` ; § 3.13, D3), `dans`,
   `succede`, `nombre`, et les trois identités (§ 1.7).
 - **La qualification** (G 9) : la polarité, la modalité, l'énonciateur, le contexte. `affirme` appuie ; `possible`
   n'appuie rien ; `supposee` appuie **sous une hypothèse**, dont la nature est donnée (§ 1.11). Une assertion
@@ -664,8 +664,10 @@ les vérifient (`tests/test_semantique_reference_29_11.py`).
   `Q(R, S)` de l'auteur ferme le domaine d'une variable X de la condition nécessaire si ces trois conditions sont
   remplies :
   - **la quantification ferme :** Q est `seul`, `exactement n`, `tous` ou `aucun autre`. `au moins n` ne ferme rien ;
-  - **elle vise la variable :** le type de sa restriction R entraîne le type que la condition nécessaire impose à X,
-    selon l'ordre ⊑ : R ⊑ T(X). Elle porte sur la même situation, et sur le même contexte, que la substitution réfutée ;
+  - **elle vise la variable :** tout candidat pour X est un élément de R, c'est-à-dire que le type que la condition
+    nécessaire impose à X entraîne celui de la restriction, selon l'ordre ⊑ : **T(X) ⊑ R**. La première rédaction disait
+    R ⊑ T(X) ; c'était faux, et la revue l'a montré : « exactement deux moines » ne ferme pas le domaine des « saints
+    hommes ». Elle porte sur la même situation, et sur le même contexte, que la substitution réfutée ;
   - **le domaine est connu :** la description identifie tous les éléments de R dans cette situation. C'est un référent
     pour `seul` ; n référents distincts (`distinct`, ou des types incompatibles) pour `exactement n` ; et, pour `tous`
     et `aucun autre`, les référents que la description nomme comme tels. Sinon, le domaine n'est pas connu, et rien
@@ -679,8 +681,13 @@ les vérifient (`tests/test_semantique_reference_29_11.py`).
     certification négative » ;
   - la contraposition des règles de K (RS 7) et l'union des types niés (RS 13) transmettent une négation de la liste
     D4. Elles ne sont pas des fondements nouveaux ;
-  - D2 (ii) s'applique à toute réunion de deux ensembles non vides. Un ensemble déjà incompatible avec la base, à lui
-    seul, rend la réunion incompatible ;
+  - D2 (ii) s'applique à **tout ensemble d'hypothèses retenu**, qu'il soit seul ou qu'il résulte d'une réunion, même si
+    l'un des ensembles réunis contient l'autre. Un ensemble incompatible avec la base, à lui seul, est écarté ;
+  - **l'identité d'une hypothèse** est le triplet (nature, contenu, assertion supposée). Deux hypothèses de même nature
+    et de même contenu qui supposent deux assertions différentes sont deux hypothèses distinctes ;
+  - **les anciennes valeurs d'ancrage** se relisent ainsi : `imminente` comme `projete`, parce que l'événement est visé
+    et non commencé ; `antérieure` comme `accompli` ; `hors_temps` comme `hors_du_temps`. Les tableaux des §§ 1.6 et
+    suivants donnent désormais les nouvelles valeurs ;
   - une distinction documentaire est pertinente, au sens de D4, quand elle oppose la clé d'un individu que demande la
     requête à celle du référent que la description identifie. C'est le cas par construction quand elle sert une
     réfutation : `distinction()` reste inchangée.
