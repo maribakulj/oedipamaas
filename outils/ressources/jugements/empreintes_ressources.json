@@ -1,0 +1,107 @@
+{
+ "graine": 20261128,
+ "note": "SHA-256 des ressources lues, des fichiers intermédiaires de la mesure du 28/11/2026 et des deux tableaux complets que reconstitution.py recompose. Aucun contenu de ressource n'est enregistré.",
+ "sources": {
+  "ressources": {
+   "aat/explicit.zip": "8330c9f3015d068a9d3fafc504d3711e76b952824dbedbeb8119955f46a764e5",
+   "dbnary/en_dbnary_enhancement.ttl.bz2": "aeeb66f4b0cf1d188b3b0935d9edbfd49f3017aa5678ad020b2446be6df40c0a",
+   "dbnary/en_dbnary_ontolex.ttl.bz2": "33aec6c4d133f9a57ad2de4d8c21c9139bfa9df744d67bb4687a0323b53f4244",
+   "dbnary/fr_dbnary_enhancement.ttl.bz2": "d0918cfb7e55e44e57cdf292708dad74a5c65c98011cbe1e603bd86b91892df2",
+   "dbnary/fr_dbnary_lime.ttl.bz2": "d8a7a058ca65c42f9d864e3274243f64a3e5ed5259c7a7163558993b0bb9af8b",
+   "dbnary/fr_dbnary_ontolex.ttl.bz2": "405ede1470335cc53c623604e98a015c80b6e06b6a5fb5c7429d1368cbe31278",
+   "dbnary/fr_dbnary_statistics.ttl.bz2": "8e0c79ac1477513905ef7b64daef09529a50dec18705a3e4f51e42e6cdf4ce55",
+   "iconclass/LICENSE": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+   "iconclass/README.md": "3eba3fdcce07c3fd901c003661767669f2f7233bf8ed7997a8478e424413e9e8",
+   "iconclass/kw/fr/kw_fr_0_1.txt": "d58f2e3f15622277534cd4c9ece4fe364964e980d7aff4f012241584ed93d4c0",
+   "iconclass/kw/fr/kw_fr_2_3.txt": "a094e4aa5afeb3187e4cf8747543f2c98d6617513b9be5eeefef4228dfd6f196",
+   "iconclass/kw/fr/kw_fr_4.txt": "ebb8a50ef49e705462baa9ccbdd0e3d3f2fbd65458abf74cbce6992355025234",
+   "iconclass/kw/fr/kw_fr_5_6_7_8.txt": "971fa22d966b4f11882cd9eeb5c0b81a897a58ee501c772130e72f05f67b835d",
+   "iconclass/kw/fr/kw_fr_9.txt": "8e69d4f58dd7d13218bbba8c3529da2b873f5ee359855b8b27555ce303b5b3c6",
+   "iconclass/kw/fr/kw_fr_keys.txt": "8a9fc9bd0ff050b79ded9fc55fea362cd1f7fdb6fd298e922f2eb28eca9b0f7b",
+   "iconclass/kw/fr/kw_fr_refs.txt": "9bbd548dee6da41b1fac653e9e7e862f7036932543cea62d5c7c4be7886112ee",
+   "iconclass/notations.txt": "465e5e0ed1ebac0aa2137ee74a86d2be61da6429e57eb5c621ae14d79d1fd0e3",
+   "iconclass/txt/en/txt_en_0_1.txt": "09c5275b6bfc683356f5f6b2fe04284a49605bac55000fb6ec9341b21f179eea",
+   "iconclass/txt/en/txt_en_2_3.txt": "065a76a0857f5580cdab3a6df358c3cbe202d4f4a6415ecb0910dba40311d47c",
+   "iconclass/txt/en/txt_en_4.txt": "bc656d05373026011bdbfe0baf62e88001dd62954854b06683e5da7c745e72c9",
+   "iconclass/txt/en/txt_en_5_6_7_8.txt": "dc8b282082acf58df1590886c44f9bbccf9256de4dab29c7f07dc640619c5edb",
+   "iconclass/txt/en/txt_en_9.txt": "f7e3bde1ae2ed93d107a46b650feea2f6abc82d98db91d18e533d7d0efb100db",
+   "iconclass/txt/en/txt_en_keys.txt": "709ef9465b09bb2ecea13f45612fd51ebb3a60e6d2ae4cbbc26fc324f19610f1",
+   "iconclass/txt/en/txt_en_shakespeare.txt": "745a2cbd66d25c1d2681dfae8198531baf8639f3f54b50540b40230161ffe19e",
+   "iconclass/txt/fr/txt_fr_0_1.txt": "41be763f5d7586d6a2d730cf9d21033908108e15f96ec2cf633d6f6acf70920d",
+   "iconclass/txt/fr/txt_fr_2_3.txt": "a841dbe942b3248e704bb2d87a179e07207b1ba0cb84ae07b8c136744be37c0e",
+   "iconclass/txt/fr/txt_fr_4.txt": "a095a82dbdeb304d715459a967beae21d2e91b1dce50595cc62e0aaeefa8ad30",
+   "iconclass/txt/fr/txt_fr_5_6_7_8.txt": "37e04979965410545b685d41e670954187c1110f2ee6f3cc0abe2d6030be57a9",
+   "iconclass/txt/fr/txt_fr_9.txt": "e0581547b27d14255b554fbe980f9d6445c0f8c7d3b98da2d9914124fa100d33",
+   "iconclass/txt/fr/txt_fr_keys.txt": "eac7d89f7762506e8492729a980ebff2d2cef2857da2c56d24c7e5cee510e4e3",
+   "joconde_vocabulaires/th284.ttl": "4b80dba5f5e8e56506bbfc22b4a7479ef9538736eca5b4905ccba10887bee328",
+   "joconde_vocabulaires/th285.ttl": "39836a71018afb70770712404f61755f9c4401a573ffc7f77652b52250bfdf4c",
+   "joconde_vocabulaires/th286.ttl": "f8a4efc9b72114e898734896b7d6e01004d4777815bb1d1894976a81fe378fab",
+   "joconde_vocabulaires/th287.ttl": "8b566a59b5fceadef36d7f78b4789049c99f4c1bd39ee003c1bbd7e37c5fe674",
+   "joconde_vocabulaires/th288.ttl": "30415a6143dcca209dff1e8386177ceaab9cd37f51e57de5f11dc27eb36422dd",
+   "joconde_vocabulaires/th289.ttl": "4b1e465cb9de8eeb13a4d0b9bb342ea16fb8fff7bdb5433ea86cc49402144ea5",
+   "joconde_vocabulaires/th290.ttl": "1632c68647f5a52948bd2a55c471c88be5b6c0ffcbcacc4f405234632fb6899b",
+   "joconde_vocabulaires/th291.ttl": "0b4fa2e1775c9e6eb5d19ef1c8ff18278a92c80103fb8ab543d30ed4123256a6",
+   "joconde_vocabulaires/th292.ttl": "763941d8495967ee3c11ecc8650df8822fc4856b880c79b4a41649b34a1bf215",
+   "joconde_vocabulaires/th294.ttl": "8c5c9bc7f450b2e367e84e8aa92575d5f1c8b89dcd6826224cf6dcd534516ce7",
+   "joconde_vocabulaires/th295.ttl": "fe5130b5c92de15067a42ec70074c630969b1ac3220dde95ad3cfc3b00835502",
+   "joconde_vocabulaires/th298.ttl": "e5db9cb72dcb3281e3b0ba90611d81ac952d082995b88f7c395c12c7933a063a",
+   "joconde_vocabulaires/th302.ttl": "91afadec097c52b7c874ba2ed3a444597940661f110498600fcaddb305d68061",
+   "joconde_vocabulaires/th304.ttl": "99b358c449b7f5785103e9f8217f057c3073bb2d77a1ecf45317aaccbc935cc1",
+   "joconde_vocabulaires/th305.ttl": "b1ae120c19b7b112b7c698cbed3d95715519a73264575a8a260cff2d4028b733",
+   "joconde_vocabulaires/th306.ttl": "04c6c072ed7dd47bf443dd5c134aab349838911023236329b56bdfb2c5e67e00",
+   "omw/omw-1.4/fra/LICENSE": "3cc8a6f74249a041a4ae4ce708bdfeff8fa7e9cd0b97ef7d3fab139087f73e51",
+   "omw/omw-1.4/fra/wn-data-fra.tab": "0e6a4761389f6bcf30872a477e5a6c00d6f4f1e5fc73b58d8bd7be68699dc648",
+   "wonef/wonef-coverage-0.1.xml.bz2": "98237b799decce252da126915b9d218cb74b4e6ce884e7b08da3dd6ba32af597",
+   "wonef/wonef-fscore-0.1.xml.bz2": "6f69ab14ee839a5557eda223382b6ceb8e6a0e508c236fd8429b47875bde9293",
+   "wonef/wonef-precision-0.1.xml.bz2": "f631e05a603d0403e43e6817759db3ba66e6db24c601b0fe84dd946dde458678"
+  },
+  "wordnet": {
+   "adj.exc": "8824cc24bbedd797b9702316b27f07cd4c2b76b629539f0a1276f03926758016",
+   "adv.exc": "e7291461b629abfe63301bbe1998cee09fd575ed7107abd7ea9763adb05bf0a8",
+   "data.adj": "f24b635368be441501c9b8001e9271fd3b30b203f00d91e332979e6f8fe35646",
+   "data.adv": "e66dbbda0e0359e41b7f225bff71dd0c263dc7c66c1b61abc9ba334973d92979",
+   "data.noun": "489f145e0f68877c0be5bd0eb4117adaaac52f38f6204eb8d85dbe2158b614cc",
+   "data.verb": "7fff397e93b4fb152fdaee116747cf1c40d7badedccb4b63f5503e8e962d9102",
+   "index.adj": "42f58dda2c7cff66eb8fa55ba62e0a873a9b3f43c878e8201108f5dab6dcff28",
+   "index.adv": "6f5465ed5758fe9c8a2f7ec17b1300f3aa875756c70ff7cba162f7e71bcf88ea",
+   "index.noun": "a490d99d93d017bf4822fe2f0ffa51fd73911ce271dc7535fade21f8814b5a04",
+   "index.sense": "68b3a468cddfd8e92134b9b0624339a02a1b837159243c297c5f138a3d618392",
+   "index.verb": "c7c79b558d787f1e31c6f8b3eeadb8fcbb26a64545ecc1241e21d9b61f95ee8e",
+   "lexnames": "4767e2a1c6e68c1a93aa6b7c4ef7ebe9a815b50d7d5aac2788696f2cf3633bf1",
+   "noun.exc": "2b5d675c380b39ecf595af9fa9d4e7feb1d58c643b0bff08c40ed5bfe41fab7a",
+   "verb.exc": "dbbcf9a601b2d77e934e413b91d90e88ec7f933a8b77cfc00602a923b891b42c"
+  },
+  "corpus": {
+   "corpus/joconde_stanza.jsonl": "899b97325bf359809414512767566d52a33745f728fd27b6ee5f5149c144627e"
+  }
+ },
+ "intermediaires": {
+  "joconde_types.tsv": "7c2974b1cb38332fd72513b3438215dd127644e400fd0877429329c05af8ca47",
+  "fiche_alignements.tsv": "e85457e5b59278e0211e15828014af7e675ff8ffa4334d522c6f9f5eac3e8c11"
+ },
+ "intermediaires_ordre_libre": {
+  "lexiques/aat_fr.tsv": "8f28ecce9913f26712d7273cacb9adf87f75bbe1df4e217d27f9cfcb2d1cdd06",
+  "lexiques/aat_pivot.tsv": "3bd6dedfadf418c402edf4596319e57138b403f8d53793faa6ca9fb232fdfd22",
+  "lexiques/dbnary_brut.tsv": "9d665db97df76072fb71f6af9d0455c80d97159ab42d2b7b75c62ec3df7e75e1",
+  "lexiques/dbnary_filtre.tsv": "d08fe968d0f716d48062e22178b1c56260167b2508ae6e059537e87649e7a3ff",
+  "lexiques/dbnary_lex.tsv": "c1ce1ae93d51cc27dfa5f4293a9d4c97eaf1f811e9cb6c2f3bd7924f1fc4ffe4",
+  "lexiques/dbnary_trad.tsv": "f22b1264a66c69ba853c3f0e1e07ebc9a9e3ec7b30c97b21bedfab5e78955689",
+  "lexiques/garnier_th285.tsv": "9ecbfd7fca8b3c8eabebed0455a46323698592d5b053de53db648c491c8b6f64",
+  "lexiques/iconclass_kw.tsv": "a192210ac7c240743e3407d1f4f6a19a7cfb7b030c1668e7a4323fa8ae33c961",
+  "lexiques/joconde_listes.tsv": "539268fa563e44203df656531ee23a10ff9e7df9d5c4ea3b6cb457fafd8a04c7",
+  "lexiques/wolf.tsv": "a842476dcc3e3157799139e122c9f4343ba840d71a5cf1e135a6134d5fa3cdab",
+  "lexiques/wonef_c.tsv": "7e5743f048bd2c29f884de6394b1bd815cddaf5d75d0dbabadcbfc5a0949d474",
+  "lexiques/wonef_f.tsv": "67b1359555be6e9347513921aa81c7c7a317e52e380cad3da5b41fb580135510",
+  "lexiques/wonef_p.tsv": "d148aee45c37093c391a71882d2bf637f60047b958a00ca8fe14cf865736efdf"
+ },
+ "tableaux_complets": {
+  "alignements.tsv": {
+   "lignes": 631,
+   "sha256": "ae1a11cd1ceeb99d1e360fa7ee1d3e105b4b78474284bb8835a1d98214935395"
+  },
+  "contexte.tsv": {
+   "lignes": 32,
+   "sha256": "617d83c4776ec9f4027f5a6565f4ce1da9f757aebc6f8686ca2c17ad69342fa5"
+  }
+ }
+}
