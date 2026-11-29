@@ -1,4 +1,4 @@
-# L'intégration du noyau dans la commande publique : la spécification (version 0.1, 28/11, proposition)
+# L'intégration du noyau dans la commande publique : la spécification (version 0.2, 29/11)
 
 **La décision de la propriétaire (28/11).** La coexistence de deux raisonneurs actifs est un défaut architectural
 prioritaire. Elle a fixé ce qui suit :
@@ -116,6 +116,60 @@ défaut 9.**
 | **E8** | les corrections propres à T1/T2 (lieu, récit biblique, titre de saint, ordres) ne sont pas reprises | elles relèvent de la compilation des requêtes ou de K. Les écarts sont mesurés contre la baseline (§ 5) |
 | **E9** | le champ `qualification` est obligatoire | le noyau n'est pas qualifié pour la production |
 | **E10** | `versions.reglages` porte tout réglage qui change la sortie, dont `OEDIPAMAAS_REFONTE`. Le chemin de Stanza devient une option ou une variable documentée, jamais une valeur codée en dur | la reproductibilité |
+
+**Les décisions de la propriétaire du 29/11 :**
+- l'étape 1 est validée, et l'étape 2 autorisée ;
+- la liste unique `codes` et la séparation des réfutations sont validées ;
+- le protocole distingue quatre dimensions, et garde les hypothèses, les preuves, la portée des réfutations et la
+  complétude ;
+- les raisons de non-établissement ont un schéma ;
+- l'ancien chemin reste une baseline historique explicite. Le noyau devient la voie principale expérimentale, sans se
+  dire qualifié pour la production ;
+- un test de bout en bout tourne sur la vraie base, et les coûts sont mesurés par phase.
+
+**Les quatre dimensions d'un code**, qui ne se confondent jamais :
+
+| champ | dimension | valeurs |
+|---|---|---|
+| `satisfaction` | **la satisfaction logique** (le noyau) | `statut` du noyau tel quel (`etabli`, `etablissable`, `candidat`, `conditionnel`…) ; pour chaque preuve, la valeur de Belnap, `derivation` (D⁺ et D⁻) et `certification` (C⁺ et C⁻), séparées |
+| `compilation` | **la qualité de compilation** de la requête de la notation | `compilee`, `partielle` ou `non_prise_en_charge`, avec les raisons du compilateur ; une requête partielle ne peut rien établir de connexe |
+| `qualification` | **la qualification scientifique** du chemin qui a produit le résultat | au niveau du document : `noyau-0.3, non qualifié pour la production` ; la version de K et ses statuts de qualification utilisés ; au niveau du code, les connaissances `proposée` ou `contestée` qui fondent ses hypothèses |
+| `exploitabilite` | **l'exploitabilité documentaire** : peut-on retenir ce code pour une notice ? | `exploitable` (booléen) et la `raison`. Un `conditionnel`, un code sous une hypothèse non attestée ou contestée, une compilation partielle ou un document incomplet ne sont jamais exploitables automatiquement |
+
+**Les raisons de non-établissement** (`raisons_non_etablissement`), une liste par code.
+
+```json
+{"code": "appui_manquant", "disponible": true, "detail": {"atomes": ["…"]}}
+{"code": "modalite", "disponible": false, "detail": "non fournie par le noyau 0.3"}
+```
+
+- **Les raisons que le noyau fournit,** restituées telles quelles :
+  - `sans_suffisante` (aucune condition suffisante satisfaite) ;
+  - `appui_manquant`, avec les atomes sans appui ;
+  - `hypothese_requise`, avec la nature et le contenu des hypothèses ;
+  - `contradiction` (une substitution B) ;
+  - `non_certifiable`, avec l'appui négatif connu ;
+  - `refutation_locale`, avec σ et fondements (`LANGAGE_REFERENCE.md`, § 3.13, D1) ;
+  - `budget_interrompu` ;
+  - `compilation_partielle`.
+- **Les raisons que T1/T2 donnait et que le noyau ne fournit pas** sont signalées avec `"disponible": false` : `modalite`,
+  `alternative`, `portee` et `ambigu`.
+- **Aucune raison n'est reconstruite** par un nouveau raisonneur heuristique, ni dans la commande, ni dans un client.
+
+**Les coûts, par phase,** dans `couts_ms` pour chaque document et en agrégat dans le manifeste du lot :
+- `lecture` : l'analyseur et le lecteur C7 ;
+- `compilation` : les requêtes ;
+- `indexation` : celle du document par le noyau ;
+- `raisonnement` : la satisfaction ;
+- `verification` : le vérificateur des preuves ;
+- `chargement` : une fois par processus, rapporté à part.
+
+**Les deux chemins :**
+- le noyau est la voie par défaut, `"raisonneur": "noyau-0.3"` ;
+- `--raisonneur historique-t1t2` donne l'ancienne sortie, enveloppée dans le protocole, avec
+  `"raisonneur": "historique-t1t2"` et `"qualification": "baseline historique"`. Ses trois listes y restent dans un
+  champ `historique` : elles ne se mélangent pas à `codes` ;
+- la normalisation historique des noms reste celle de T1/T2 sur ce chemin.
 
 **Le protocole est versionné en semver.** Un champ ajouté fait monter la version mineure ; un changement de forme ou de
 sens, la version majeure. La version 1.0 est la première ; l'ancienne sortie n'avait pas de version.
