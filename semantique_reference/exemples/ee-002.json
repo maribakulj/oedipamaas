@@ -2997,14 +2997,14 @@
    "comparaison": {
     "niveau": "a",
     "attendu": "egal",
-    "remarque": "deux réfutations : le don est antérieur (exclusivité de l'ancrage) ; le mendiant est vêtu au moment figuré (l'incompatibilité indexée vêtu / nu)"
+    "remarque": "29/11 : réfutation locale gardée (D1) ; l'antériorité n'est plus un fondement négatif (D3). Avant : deux réfutations : le don est antérieur (exclusivité de l'ancrage) ; le mendiant est vêtu au moment figuré (l'incompatibilité indexée vêtu / nu)"
    },
    "reference_adjugee": {
-    "statut_reference": "ecartee",
+    "statut_reference": "inconnue",
     "profil": [
      {
       "classe": {},
-      "valeur": "F",
+      "valeur": "N",
       "contexte": "principal",
       "enonciateur": "auteur",
       "hypotheses": []
@@ -3012,8 +3012,22 @@
     ],
     "points": [],
     "satisfactions_contextuelles": [],
-    "source": "accord",
-    "raison": "Accord de A et B sur le statut et les valeurs ; profil de A."
+    "source": "readjudication_29_11",
+    "raison": "Réadjudiqué par l'orchestrateur le 29/11, en application des décisions de la propriétaire (LANGAGE_REFERENCE § 3.13) : la réfutation ne porte que sur le mendiant décrit, elle est locale (D1) ; l'antériorité du don ne réfute pas un don en cours (D3). Sans fermeture du domaine, la valeur est N. L'ancien jugement d'accord de A et B est gardé dans historique.",
+    "historique": {
+     "statut_reference": "ecartee",
+     "profil": [
+      {
+       "classe": {},
+       "valeur": "F",
+       "contexte": "principal",
+       "enonciateur": "auteur",
+       "hypotheses": []
+      }
+     ],
+     "remplace_le": "2026-11-29",
+     "raison": "Accord de A et B sur le statut et les valeurs ; profil de A."
+    }
    }
   },
   {
@@ -3517,14 +3531,14 @@
    "comparaison": {
     "niveau": "a",
     "attendu": "egal",
-    "remarque": "« n'est pas nu » : une proposition niée, au moment figuré ; elle réfute la sélection entière (D41 levé), pour le mendiant"
+    "remarque": "29/11 : réfutation locale gardée (D1). Avant : « n'est pas nu » : une proposition niée, au moment figuré ; elle réfute la sélection entière (D41 levé), pour le mendiant"
    },
    "reference_adjugee": {
-    "statut_reference": "ecartee",
+    "statut_reference": "inconnue",
     "profil": [
      {
       "classe": {},
-      "valeur": "F",
+      "valeur": "N",
       "contexte": "principal",
       "enonciateur": "auteur",
       "hypotheses": []
@@ -3532,8 +3546,22 @@
     ],
     "points": [],
     "satisfactions_contextuelles": [],
-    "source": "accord",
-    "raison": "Accord de A et B sur le statut et les valeurs ; profil de A."
+    "source": "readjudication_29_11",
+    "raison": "Réadjudiqué par l'orchestrateur le 29/11, en application des décisions de la propriétaire (LANGAGE_REFERENCE § 3.13) : la réfutation ne porte que sur le mendiant décrit, elle est locale (D1) ; l'antériorité du don ne réfute pas un don en cours (D3). Sans fermeture du domaine, la valeur est N. L'ancien jugement d'accord de A et B est gardé dans historique.",
+    "historique": {
+     "statut_reference": "ecartee",
+     "profil": [
+      {
+       "classe": {},
+       "valeur": "F",
+       "contexte": "principal",
+       "enonciateur": "auteur",
+       "hypotheses": []
+      }
+     ],
+     "remplace_le": "2026-11-29",
+     "raison": "Accord de A et B sur le statut et les valeurs ; profil de A."
+    }
    }
   }
  ]

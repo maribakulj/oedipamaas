@@ -8,6 +8,7 @@ Ce module n'importe rien du projet (ni oedipamaas/, ni tests/oracle/) : il est �
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+from functools import total_ordering
 from typing import Optional
 
 # --------------------------------------------------------------------------------------------------------------
@@ -30,7 +31,18 @@ RACINE = "principal"
 # § 1.6 Les qualifications (G 9)
 POLARITES = ("pos", "neg")
 MODALITES = ("affirme", "possible", "supposee")
-ANCRAGES = ("en_cours", "anterieure", "imminente", "hors_temps")
+# § 3.13, D3 : les valeurs d'ancrage sont `en_cours` (l'événement a commencé), `projete` (visé, non commencé),
+# `accompli` et `hors_du_temps`. Une action préparatoire n'est pas l'événement : c'est une autre éventualité, liée à
+# l'événement projeté. Les anciennes valeurs restent lues, et sont lues comme suit (§ 3.13, D3) : `imminente` est lue
+# comme `projete`, `anterieure` (ou `antérieure`) comme `accompli`, `hors_temps` comme `hors_du_temps`.
+ANCRAGES = ("en_cours", "projete", "accompli", "hors_du_temps")
+ANCRAGES_ANCIENS = {"imminente": "projete", "anterieure": "accompli", "antérieure": "accompli",
+                    "hors_temps": "hors_du_temps"}
+
+
+def lire_ancrage(valeur):
+    """§ 3.13, D3 : la valeur d'ancrage d'aujourd'hui pour une valeur d'aujourd'hui ou une ancienne (sinon inchangée)."""
+    return ANCRAGES_ANCIENS.get(valeur, valeur) if isinstance(valeur, str) else valeur
 
 # § 1.11 Les natures d'hypothèses (définition 4 de docs/INTERPRETATIONS_ADMISSIBLES.md, et une extension signalée :
 # `connaissance_non_attestee`, que le § 2.1 de cette étude nomme sans la mettre dans la définition 4).
@@ -128,6 +140,12 @@ class Atome:
     type: object = None
     valeur: object = None
     contexte: object = None
+
+    def __post_init__(self):
+        # § 3.13, D3 : une ancienne valeur d'ancrage est lue comme sa valeur d'aujourd'hui (imminente : projete ;
+        # anterieure : accompli ; hors_temps : hors_du_temps).
+        if self.pred == "ancrage":
+            object.__setattr__(self, "valeur", lire_ancrage(self.valeur))
 
 
 # --------------------------------------------------------------------------------------------------------------
@@ -568,11 +586,34 @@ class Connaissances:
 # § 1.11 Les hypothèses (G 22) et § 1.12 le cas (G 23)
 # --------------------------------------------------------------------------------------------------------------
 
-@dataclass(frozen=True, order=True)
+@total_ordering
+@dataclass(frozen=True)
 class Hypothese:
-    """G 22. Une hypothèse : (nature, contenu). Sa nature est fixée quand elle naît ; rien ne la change."""
+    """G 22. Une hypothèse. Sa nature est fixée quand elle naît ; rien ne la change.
+
+    § 3.13 (choix confirmés) : l'identité d'une hypothèse est le triplet (nature, contenu, assertion supposée) : deux
+    hypothèses de même nature et de même contenu qui supposent deux assertions différentes sont deux hypothèses
+    distinctes. L'ordre est celui de ce triplet (l'assertion supposée, écrite).
+
+    § 3.13, D2 : pour décider si une réunion d'hypothèses est compatible, une hypothèse dit ce qu'elle suppose et ce
+    qu'elle donne :
+    - `suppose` : l'assertion atomique qu'elle suppose, (polarité, prédicat, arguments, type, valeur, contexte)
+      (critères (ii) et (iii)). Vide pour une hypothèse qui ne suppose pas d'assertion (connaissance, abduction) ;
+    - `occurrence`, `valeur` : le point ou l'occurrence à qui l'hypothèse donne une valeur (critère (i)). Ils se lisent
+      sur l'assertion supposée : ils ne comptent pas dans l'identité."""
     nature: str
     contenu: str
+    occurrence: Optional[str] = field(default=None, compare=False)
+    valeur: object = field(default=None, compare=False)
+    suppose: Optional[tuple] = None
+
+    def _cle(self) -> tuple:
+        return (str(self.nature), str(self.contenu), "" if self.suppose is None else repr(self.suppose))
+
+    def __lt__(self, autre) -> bool:
+        if not isinstance(autre, Hypothese):
+            return NotImplemented
+        return self._cle() < autre._cle()
 
 
 @dataclass(frozen=True)

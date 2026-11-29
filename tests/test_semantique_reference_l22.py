@@ -7,6 +7,20 @@ ré-applique à la main la déf. 2 (C⁺, C⁻) et l'ordre du § 3.7 sur un mod�
 
 Variables d'environnement : SEMREF_L22_N (cas tirés), SEMREF_L22_GRAINE (graine des tirages).
 
+Révision du 29/11 (docs/LANGAGE_REFERENCE.md, § 3.13, D1 à D4). Les décisions de la propriétaire ont changé le côté négatif
+d'ER_H : « ER_H demande une réfutation globale sous H₂ ; sinon la classe est E_H, et la réfutation locale sous H₂ reste
+attachée à sa σ et à ses conditions ». Une réfutation de σ = {X : s}, par une assertion qui ne porte que sur s (un
+type(s, B) incompatible avec A), est locale (D1) : elle ne fait plus R, R_H ni le côté négatif d'ER_H. Chaque test dont
+l'attendu en dépendait est revu, un par un, de l'une des deux façons :
+ - (a) le test garde son intention : la construction rend la réfutation globale. Dans `cas_figures`, l'assertion du
+   côté négatif d'une figure n'est plus type(s, B) mais « aucun être n'est de type but » (¬∃y type(y, but), de domaine la
+   requête : cas (a) de D1, une réfutation de σ vide), affirmée ou supposée. L'attendu (ER_H, R, R_H, …) reste ;
+ - (b) l'intention est périmée : la construction d'origine est gardée (`negatifs="locaux"`), avec l'attendu que
+   donne D1 (E_H au lieu d'ER_H, N au lieu de R et de R_H, la réfutation locale gardée dans `refutations_locales`).
+Chaque modification porte un commentaire « 29/11 § 3.13 Dn : ». La fermeture déclarée (D1 (b), `seul`, `exactement n`,
+`tous`, `aucun autre`) n'est éprouvée ici que pour retrouver l'attendu d'un test (`cas_figures_fermees`) ; elle l'est en
+détail par tests/test_semantique_reference_29_11.py.
+
 Doutes de lecture (marqués « DOUTE » dans le texte) :
  - D1 (résolu par l'orchestrateur) : hyps_moins est l'ensemble des réunions minimales d'un ensemble de C⁻ par ligne
    certifiée positive ; une réfutation d'une autre substitution n'y entre pas.
@@ -65,19 +79,39 @@ def _assertion(ident, figure, concept, etat, nature, contenu):
     return a
 
 
+def _negation_globale(ident, concept, etat, nature, contenu):
+    """29/11 § 3.13 D1 (a) : « aucun être n'est de type `concept` » (¬∃y type(y, concept)) : une proposition négative qui
+    couvre le domaine de la requête, donc une réfutation de σ vide, globale. Affirmée ou supposée (etat comme ci-dessus)."""
+    q = {"polarite": "neg"}
+    if etat == "sup":
+        q.update({"modalite": "supposee", "nature": nature, "contenu": contenu})
+    return {"id": ident, "qualification": q,
+            "contenu": {"non": {"locales": [["y", "individu"]],
+                                "atomes": [{"pred": "type", "args": ["?y"], "type": concept}]}}}
+
+
 def cas_figures(figures, but="A", alternatives=None, hors_alternative=None, supplementaires=(), K=K_INCOMPATIBLES,
-                identifiant="l22"):
+                identifiant="l22", negatifs="globaux"):
     """Un cas à une définition « type(X, but) » et une figure par élément de `figures` : (etat_A, etat_B), chacun
-    parmi 'none', 'aff', 'sup'. Chaque hypothèse supposée a un contenu à elle (h_A<k>, h_B<k>)."""
+    parmi 'none', 'aff', 'sup'. Chaque hypothèse supposée a un contenu à elle (h_A<k>, h_B<k>).
+
+    `negatifs` (29/11 § 3.13 D1) : l'assertion de la figure qui ne porte pas sur `but` (B quand but = A, A sinon) est
+      - "globaux" (la construction du 29/11, révision (a)) : « aucun être n'est de type but » (σ vide : une réfutation
+        globale), de la nature et du contenu qu'avait l'assertion locale ;
+      - "locaux" (la construction d'origine, révision (b)) : type(s, l'autre concept), incompatible avec but dans K, qui
+        ne réfute que pour la figure s : une réfutation locale (σ lie X)."""
     refs, asser = [], []
     for k, (ea, eb) in enumerate(figures):
         s = f"s{k}"
         refs.append({"id": s, "sorte": "individu", "introduit_par": f"i_{s}"})
         asser.append({"id": f"i_{s}", "contenu": {"atome": {"pred": "type", "args": [s], "type": "figure"}}})
-        if ea != "none":
-            asser.append(_assertion(f"{s}_A", s, "A", ea, NATURE_A, f"h_A{k}"))
-        if eb != "none":
-            asser.append(_assertion(f"{s}_B", s, "B", eb, NATURE_B, f"h_B{k}"))
+        for (etat, concept, nature, contenu) in ((ea, "A", NATURE_A, f"h_A{k}"), (eb, "B", NATURE_B, f"h_B{k}")):
+            if etat == "none":
+                continue
+            if concept != but and negatifs == "globaux":
+                asser.append(_negation_globale(f"{s}_{concept}", but, etat, nature, contenu))
+            else:
+                asser.append(_assertion(f"{s}_{concept}", s, concept, etat, nature, contenu))
     asser.extend(supplementaires)
     d = {"id": "d", "langue": "fr", "texte": "", "contextes": [{"id": RACINE, "sorte": "figuration"}],
          "referents": refs, "assertions": asser}
@@ -103,6 +137,12 @@ def natures(famille):
     return sorted(tuple(sorted(h.nature for h in H)) for H in famille)
 
 
+def contenus(famille):
+    """Une famille d'ensembles d'hypothèses, réduite aux contenus (triée) : [(contenu, …), …]. Chaque hypothèse des
+    figures a un contenu à elle (h_A<k>, h_B<k>) : la famille est alors lue exactement."""
+    return sorted(tuple(sorted(h.contenu for h in H)) for H in famille)
+
+
 # =============================================================================================================
 # L'oracle des figures : la déf. 2 et l'ordre du § 3.7, appliqués à la main
 # =============================================================================================================
@@ -113,50 +153,73 @@ NOM_SYN_UNE_CLASSE = {"E": "etablie", "E_H": "etablie_sous_hypotheses", "R": "ec
 
 
 def attendu_figures(figures, but="A"):
-    """Le statut local attendu (§ 3.6, § 3.7) et les natures des deux familles, pour des figures indépendantes.
-    Pour une figure : le côté positif est le concept `but`, le côté négatif son incompatible (RS 9).
-      - D⁺ sans hypothèse : le positif est affirmé ; D⁻ sans hypothèse : le négatif est affirmé.
-      - C⁺ : une solution (le positif existe) dont l'unique appui est sous H (∅ si affirmé), sans appui négatif sous H :
-        un négatif affirmé (sous ∅ ⊆ H) l'exclut ; un négatif supposé, d'une autre hypothèse, ne l'exclut pas.
-      - C⁻ : l'appui négatif sous H' (∅ si affirmé), sans appui positif sous H' : un positif affirmé l'exclut ;
+    """Le statut local attendu (§ 3.6, § 3.7, § 3.13 D1) et les familles d'hypothèses (leurs contenus), pour des figures
+    dont le côté négatif est GLOBAL (`cas_figures(..., negatifs="globaux")`).
+
+    Chaque figure k porte, côté positif, type(s_k, but) (affirmé, supposé sous h_<but><k>, ou absent) et, côté négatif,
+    « aucun être n'est de type but » (affirmé, supposé sous h_<autre><k>, ou absent). Une réfutation globale vaut pour
+    toute substitution (σ vide, D1 (a), lemme 1) : elle est un C⁻ de chaque ligne.
+      - D⁺ sans hypothèse : le positif est affirmé ; D⁻ sans hypothèse : une négation globale est affirmée.
+      - C⁺ d'une figure : une solution (le positif existe) dont l'unique appui est sous H (∅ si affirmé), sans appui
+        négatif sous H : une négation globale affirmée (∅ ⊆ H) l'exclut ; une négation supposée, d'une autre hypothèse, ne
+        l'exclut pas.
+      - C⁻ (globale) : l'appui négatif sous H' (∅ si affirmé), sans appui positif sous H' : un positif affirmé l'exclut ;
         un positif supposé, d'une autre hypothèse, ne l'exclut pas.
-    Puis l'ordre du § 3.7 (E, E_H, ER_H, B, NC+, R, R_H, NC-, N)."""
-    nat_pos, nat_neg = (NATURE_A, NATURE_B) if but == "A" else (NATURE_B, NATURE_A)
-    lignes = []
-    for ea, eb in figures:
+    Puis l'ordre du § 3.7 (E, E_H, ER_H, B, NC+, R, R_H, NC-, N). Les lignes certifiées positives ont toutes le même C⁻ :
+    les hypothèses des négations supposées ; hyps_moins en est les réunions minimales d'un C⁻ par ligne, soit chaque
+    négation supposée, seule."""
+    autre = "B" if but == "A" else "A"
+    positifs = [(k, f[0] if but == "A" else f[1]) for k, f in enumerate(figures)]
+    negatifs = [(k, f[1] if but == "A" else f[0]) for k, f in enumerate(figures)]
+    positifs = [(k, e) for k, e in positifs if e != "none"]
+    nie_aff = any(e == "aff" for _, e in negatifs)
+    nie_sup = [(f"h_{autre}{k}",) for k, e in negatifs if e == "sup"]
+    cp = [] if nie_aff else [() if e == "aff" else (f"h_{but}{k}",) for k, e in positifs]
+    if () in cp:
+        return "E", [], []
+    if cp:
+        if not nie_sup:
+            return "E_H", sorted(cp), []
+        return "ER_H", sorted(cp), sorted(nie_sup)
+    if nie_aff and any(e == "aff" for _, e in positifs):
+        return "B", [], []
+    if nie_aff:
+        return "R", [], []
+    if nie_sup:
+        return "R_H", [], sorted(nie_sup)
+    return "N", [], []
+
+
+def attendu_figures_locales(figures, but="A"):
+    """29/11 § 3.13 D1 (révision (b)) : le statut local attendu pour les figures de la construction d'origine
+    (`negatifs="locaux"` : le côté négatif d'une figure est type(s_k, autre), qui ne réfute que pour s_k : une
+    réfutation LOCALE). Aucune réfutation locale ne fait R, R_H, ni le côté négatif d'ER_H : une classe qui n'a que des
+    réfutations locales prend le statut de ses autres lignes (E, E_H, B, NC+, sinon N, jamais NC⁻ : une réfutation locale
+    certifiée est tout de même certifiée). Rend (statut, hyps_plus, figures dont la réfutation locale est gardée) :
+    elle est gardée pour toute figure dont le côté négatif existe et dont le positif n'est pas affirmé."""
+    autre = "B" if but == "A" else "A"
+    lignes, gardees = [], set()
+    for k, (ea, eb) in enumerate(figures):
         pos, neg = (ea, eb) if but == "A" else (eb, ea)
+        if pos == "none" and neg == "none":
+            continue
         d_plus, d_moins = pos == "aff", neg == "aff"
         c_plus = []
         if pos != "none" and neg != "aff":
-            c_plus = [() if pos == "aff" else (nat_pos,)]
-        c_moins = []
+            c_plus = [() if pos == "aff" else (f"h_{but}{k}",)]
         if neg != "none" and pos != "aff":
-            c_moins = [() if neg == "aff" else (nat_neg,)]
-        if pos == "none" and neg == "none":
-            continue
-        lignes.append(dict(d_plus=d_plus, d_moins=d_moins, c_plus=c_plus, c_moins=c_moins))
+            gardees.add(k)
+        lignes.append(dict(d_plus=d_plus, d_moins=d_moins, c_plus=c_plus))
     cp = [h for l in lignes for h in l["c_plus"]]
     if any(h == () for h in cp):
-        return "E", [], []
-    if cp:
-        if any(l["c_plus"] and not l["c_moins"] for l in lignes):
-            return "E_H", sorted(cp), []
-        # hyps_moins : une réunion d'un ensemble de C⁻ par ligne certifiée positive (§ 3.7, L22) ; ici chaque ligne
-        # certifiée positive n'a qu'un C⁻, de la nature du négatif : un seul ensemble, de m hypothèses
-        m = sum(1 for l in lignes if l["c_plus"])
-        return "ER_H", sorted(cp), [tuple([nat_neg] * m)]
+        return "E", [], gardees
+    if cp:  # aucune réfutation globale : aucune ligne certifiée positive n'est doublement conditionnelle
+        return "E_H", sorted(cp), gardees
     if any(l["d_plus"] and l["d_moins"] for l in lignes):
-        return "B", [], []
+        return "B", [], gardees
     if any(l["d_plus"] for l in lignes):
-        return "NC+", [], []
-    cm = [h for l in lignes if not l["d_plus"] for h in l["c_moins"]]
-    if any(h == () for h in cm):
-        return "R", [], []
-    if cm:
-        return "R_H", [], sorted(cm)
-    if any(l["d_moins"] for l in lignes):
-        return "NC-", [], []
-    return "N", [], []
+        return "NC+", [], gardees
+    return "N", [], gardees
 
 
 ETATS = ["none", "aff", "sup"]
@@ -164,22 +227,54 @@ FIGURES_NON_VIDES = [(a, b) for a in ETATS for b in ETATS if (a, b) != ("none", 
 
 
 def verifier_figures(figures, but="A"):
+    """Les figures à côté négatif global (29/11 § 3.13 D1 (a)), contre `attendu_figures`."""
     c = cas_figures(figures, but=but)
     ev, cl, rl = evaluer_cas(c)
     st, hp, hm = attendu_figures(figures, but)
     assert rl.statut == st, (figures, but, rl.statut, st)
     b = rl.branches[0]
     assert b.statut == st == cl.statut
-    if st == "ER_H":
-        assert natures(b.hyps_plus) == [h for h in hp] and natures(b.hyps_moins) == [h for h in hm], (figures, but)
+    if st in ("ER_H", "E_H"):
+        assert contenus(b.hyps_plus) == hp, (figures, but, contenus(b.hyps_plus), hp)
+    if st in ("ER_H", "R_H"):
+        assert contenus(b.hyps_moins) == hm, (figures, but, contenus(b.hyps_moins), hm)
     if st == "E_H":
-        assert natures(b.hyps_plus) == hp and not b.hyps_moins, (figures, but)
+        assert not b.hyps_moins
     if st == "R_H":
-        assert natures(b.hyps_moins) == hm and not b.hyps_plus, (figures, but)
+        assert not b.hyps_plus
     if st in ("E", "R", "B", "NC+", "NC-", "N"):
         assert not b.hyps_plus and not b.hyps_moins
     if st in NOM_SYN_UNE_CLASSE:
         assert ev.principal.nom == NOM_SYN_UNE_CLASSE[st], (figures, ev.principal.nom)
+    return rl
+
+
+def figures_citees(ev):
+    """Les figures dont une réfutation locale est gardée (`refutations_locales` du statut synthétique, § 3.13 D1)."""
+    out = set()
+    for (_, _, r) in ev.principal.refutations_locales:
+        (x,) = dict(r.sigma)["X"]
+        out.add(int(x[1:]))
+    return out
+
+
+def verifier_figures_locales(figures, but="A"):
+    """29/11 § 3.13 D1 (révision (b)) : la construction d'origine (côté négatif local), contre `attendu_figures_locales`."""
+    c = cas_figures(figures, but=but, negatifs="locaux")
+    ev, cl, rl = evaluer_cas(c)
+    st, hp, gardees = attendu_figures_locales(figures, but)
+    assert rl.statut == st, (figures, but, rl.statut, st)
+    b = rl.branches[0]
+    assert b.statut == st == cl.statut
+    assert not b.hyps_moins  # jamais de famille négative : aucune réfutation globale
+    if st == "E_H":
+        assert contenus(b.hyps_plus) == hp, (figures, but)
+    else:
+        assert not b.hyps_plus
+    if st in NOM_SYN_UNE_CLASSE:
+        assert ev.principal.nom == NOM_SYN_UNE_CLASSE[st], (figures, but, ev.principal.nom)
+    assert not ev.principal.refutations  # aucune réfutation globale citée
+    assert figures_citees(ev) == gardees, (figures, but, figures_citees(ev), gardees)
     return rl
 
 
@@ -188,10 +283,14 @@ def verifier_figures(figures, but="A"):
 # =============================================================================================================
 
 def test_exemple_minimal_statut_local_ER_H():
-    """§ 3.7, L22 : D a deux assertions supposées sur la même figure, type(s, A) [identification_iconographique] et
-    type(s, B) [connaissance_typique] ; A et B incompatibles dans K ; Δ demande type(X, A). Une seule substitution,
-    certifiée positive sous H₁ et négative sous H₂ : statut local ER_H, hyps_plus de nature
-    identification_iconographique, hyps_moins de nature connaissance_typique."""
+    """§ 3.7, L22 : D a deux assertions supposées sur la même figure, type(s, A) [identification_iconographique] et une
+    assertion de nature connaissance_typique qui réfute A ; Δ demande type(X, A). Une seule substitution, certifiée
+    positive sous H₁ et négative sous H₂ : statut local ER_H, hyps_plus de nature identification_iconographique,
+    hyps_moins de nature connaissance_typique.
+
+    29/11 § 3.13 D1 (révision (a), l'intention est gardée : éprouver ER_H) : la réfutation sous H₂ est GLOBALE (« aucun
+    être n'est de type A », supposé, σ vide, cas (a)) ; avec la réfutation locale d'origine (type(s, B), incompatible), la
+    classe est E_H (test suivant, version (b))."""
     c = cas_figures([("sup", "sup")])
     ev, cl, rl = evaluer_cas(c)
     assert cl.statut == rl.statut == "ER_H"
@@ -206,12 +305,41 @@ def test_exemple_minimal_statut_local_ER_H():
     # la ligne gardée : une substitution certifiée de chaque signe, sans appui sans hypothèse
     (ligne,) = [l for l in b.lignes if l.c_plus]
     assert ligne.c_plus and ligne.c_moins and all(ligne.c_plus) and all(ligne.c_moins)
+    # 29/11 § 3.13 D1 : la réfutation de cette ligne est globale ; elle n'est pas gardée comme réfutation locale
+    assert ligne.c_moins_globale and all(ligne.c_moins_globale) and not ligne.refutations_locales
+    assert not ev.principal.refutations_locales and ev.principal.refutation_fermee  # le témoin du cas (a)
     assert ligne.valeur == "N"  # sans hypothèse, la valeur est (0, 0) ; V sous H₁, F sous H₂, B sous H₁ ∪ H₂
+
+
+def test_exemple_minimal_refutation_locale_donne_E_H():
+    """29/11 § 3.13 D1 (révision (b) : la construction d'origine de l'exemple minimal, avec son nouvel attendu). Les deux
+    assertions supposées sont type(s, A) [H₁] et type(s, B) [H₂], A et B incompatibles : la réfutation sous H₂ porte
+    sur σ = {X : s}, qui lie la variable de la condition nécessaire : elle est locale. « Le côté négatif d'ER_H obéit à la
+    même règle : sinon la classe est E_H, et la réfutation locale sous H₂ reste attachée à sa σ et à ses conditions. »
+    Statut local E_H (hyps_plus sous H₁, aucune famille négative) ; la réfutation locale est gardée avec sa σ, son
+    fondement et son hypothèse H₂ ; le statut synthétique est celui d'un E_H seul."""
+    c = cas_figures([("sup", "sup")], negatifs="locaux")
+    ev, cl, rl = evaluer_cas(c)
+    assert cl.statut == rl.statut == "E_H"
+    b = rl.branches[0]
+    assert natures(b.hyps_plus) == [(NATURE_A,)] and not b.hyps_moins and not rl.hyps_moins
+    # la réfutation locale est une ligne gardée, certifiée sous H₂, qui n'est pas globale
+    (ligne,) = [l for l in b.lignes if l.c_plus]
+    assert ligne.c_moins and not ligne.c_moins_globale
+    (_, _, r), = ev.principal.refutations_locales
+    assert dict(r.sigma) == {"X": frozenset({"s0"})}
+    assert [h.nature for h in r.hypotheses] == [NATURE_B] and {h.contenu for h in r.hypotheses} == {"h_B0"}
+    assert "s0_B" in r.fondements.bases
+    assert not ev.principal.refutations and not ev.principal.refutation_fermee
+    assert ev.principal.nom == "etablie_sous_hypotheses" and ev.principal.niveaux == (2, 0)
 
 
 def test_exemple_minimal_statut_synthetique_divergent_2_2():
     """§ 3.7, L22 et § 3.10 : un profil qui contient ER_H tombe sur la ligne « des classes V et des classes F » :
-    divergent, (ℓ⁺, ℓ⁻) = (2, 2)."""
+    divergent, (ℓ⁺, ℓ⁻) = (2, 2).
+
+    29/11 § 3.13 D1 (révision (a)) : l'exemple minimal à réfutation globale ; le même exemple à réfutation locale
+    n'est plus divergent (`test_exemple_minimal_refutation_locale_donne_E_H`)."""
     ev, cl, rl = evaluer_cas(cas_figures([("sup", "sup")]))
     s = ev.principal
     assert s.nom == "divergent" and s.niveaux == (2, 2)
@@ -221,12 +349,28 @@ def test_exemple_minimal_statut_synthetique_divergent_2_2():
 
 def test_exemple_minimal_negatifs():
     """Les exemples négatifs du minimal : une seule des deux assertions supposées ne donne pas ER_H (E_H : rien ne
-    conteste la solution ; R_H : aucune solution) ; la même hypothèse des deux côtés ne certifie rien ; et la
+    conteste la solution ; R_H : aucune solution) ; deux hypothèses de même nature et de même contenu, sur A et sur B (29/11 § 3.13 : deux hypothèses distinctes), donnent E_H ; et la
     permutation du but échange les deux familles."""
+    # 29/11 § 3.13 D1 (révision (a)) : le côté négatif de ces figures est global (« aucun être n'est de type A »), donc
+    # R_H quand il est seul, comme avant le 29/11.
     assert verifier_figures([("sup", "none")]).statut == "E_H"
     assert verifier_figures([("none", "sup")]).statut == "R_H"
+    # 29/11 § 3.13 D1 (révision (b)) : avec la réfutation locale d'origine (type(s, B)), la figure sans positif n'est plus
+    # R_H : la réfutation locale ne fait pas R_H, elle est gardée (N) ; la figure sans négatif reste E_H.
+    assert verifier_figures_locales([("sup", "none")]).statut == "E_H"
+    assert verifier_figures_locales([("none", "sup")]).statut == "N"
+    assert verifier_figures_locales([("none", "aff")]).statut == "N"  # (R avant le 29/11)
     # même hypothèse (nature et contenu) des deux côtés : chaque appui négatif (positif) est sous la même H, donc
     # C⁺ et C⁻ sont vides (« F_n n'a aucun appui négatif sous σ et H ») ; sans hypothèse, la valeur est (0, 0)
+    # 29/11 § 3.13 (choix confirmés) : « l'identité d'une hypothèse est le triplet (nature, contenu, assertion supposée) ».
+    # Les deux assertions ci-dessous ont la même nature et le même contenu mais supposent A et B : ce sont deux
+    # hypothèses distinctes. L'attendu d'origine (N) supposait une seule hypothèse des deux côtés ; il est périmé.
+    # Révision (b) : la construction est gardée ; la ligne de s0 est certifiée positive sous H_A (l'appui négatif sous H_B,
+    # autre hypothèse, ne l'exclut pas) et sa réfutation sous H_B est locale (D1) : E_H, la réfutation locale gardée.
+    # Révision (a) non possible : le langage n'a pas d'hypothèse qui garde deux assertions (une hypothèse naît d'une seule
+    # assertion supposée, § 1.11, G 22 ; une garde est une condition sur des points, non une hypothèse), donc « une même
+    # hypothèse des deux côtés » ne s'écrit plus. D2 (ii) (la base contradictoire sous H) est éprouvé par
+    # tests/test_semantique_reference_29_11.py.
     mem = {"modalite": "supposee", "nature": NATURE_A, "contenu": "meme"}
     refs = [{"id": "s0", "sorte": "individu", "introduit_par": "i_s0"}]
     asser = [{"id": "i_s0", "contenu": {"atome": {"pred": "type", "args": ["s0"], "type": "figure"}}},
@@ -237,7 +381,14 @@ def test_exemple_minimal_negatifs():
                     "definition": {"id": "q", "variables": [["X", "individu"]],
                                    "suffisante": {"pred": "type", "args": ["?X"], "type": "A"}}})
     ev, cl, rl = evaluer_cas(c)
-    assert rl.statut == "N" and ev.principal.nom == "inconnue"
+    assert rl.statut == "E_H" and ev.principal.nom == "etablie_sous_hypotheses"
+    b = rl.branches[0]
+    assert contenus(b.hyps_plus) == [("meme",)] and not b.hyps_moins
+    (_, _, r), = ev.principal.refutations_locales
+    assert dict(r.sigma) == {"X": frozenset({"s0"})} and "x_B" in r.fondements.bases
+    (h_plus,) = next(iter(b.hyps_plus))
+    (h_moins,) = r.hypotheses
+    assert (h_plus.nature, h_plus.contenu) == (h_moins.nature, h_moins.contenu) and h_plus != h_moins  # le triplet
 
 
 def test_exemple_minimal_dual_les_familles_sont_echangees():
@@ -249,6 +400,12 @@ def test_exemple_minimal_dual_les_familles_sont_echangees():
     b = rl.branches[0]
     assert natures(b.hyps_plus) == [(NATURE_B,)]
     assert natures(b.hyps_moins) == [(NATURE_A,)]
+    # 29/11 § 3.13 D1 (révision (a)) : le côté négatif est global dans les deux sens (« aucun être n'est de type B »).
+    # Révision (b), la construction d'origine (réfutation locale) : E_H dans les deux sens, aucune famille négative, et
+    # la réfutation locale (sous l'autre hypothèse) gardée ; le dual de E_H est R_H, qui n'est plus atteint ici.
+    for but, nat_plus in (("A", "h_A0"), ("B", "h_B0")):
+        rl = verifier_figures_locales([("sup", "sup")], but)
+        assert rl.statut == "E_H" and contenus(rl.branches[0].hyps_plus) == [(nat_plus,)]
 
 
 # =============================================================================================================
@@ -258,17 +415,37 @@ def test_exemple_minimal_dual_les_familles_sont_echangees():
 def test_autre_substitution_positive_sous_hypothese_reste_E_H():
     """§ 3.7, L22 point 2 : une seconde figure certifiée A sous une identification, sans réfutation (C⁻ vide). Une
     solution non contestée suffit à la conclusion existentielle ; la réfutation qui porte sur une autre substitution
-    n'y retire rien : E_H, sans changement (hyps_plus : les deux hypothèses, hyps_moins vide)."""
-    c = cas_figures([("sup", "sup"), ("sup", "none")])
+    n'y retire rien : E_H, sans changement (hyps_plus : les deux hypothèses, hyps_moins vide).
+
+    29/11 § 3.13 D1 : attendu inchangé, construction d'origine gardée (`negatifs="locaux"`) : la réfutation de la
+    première figure porte sur σ = {X : s0} seulement ; elle est locale, elle ne conteste pas la solution de la seconde
+    figure, et elle n'est plus une réfutation de la première au sens d'ER_H (E_H). Avec une réfutation globale (« aucun
+    être n'est de type A »), elle conteste toute substitution : voir la révision (a), plus bas."""
+    c = cas_figures([("sup", "sup"), ("sup", "none")], negatifs="locaux")
     ev, cl, rl = evaluer_cas(c)
     assert rl.statut == "E_H"
     b = rl.branches[0]
     assert natures(b.hyps_plus) == [(NATURE_A,), (NATURE_A,)]  # CP : les deux figures
     assert not b.hyps_moins
     assert ev.principal.nom == "etablie_sous_hypotheses" and ev.principal.niveaux == (2, 0)
-    # la ligne de la seconde figure est certifiée positive, sans C⁻ ; celle de la première est doublement conditionnelle
+    # la ligne de la seconde figure est certifiée positive, sans C⁻ ; celle de la première a une réfutation (locale)
     cert = [l for l in b.lignes if l.c_plus]
     assert len(cert) == 2 and sorted(bool(l.c_moins) for l in cert) == [False, True]
+    assert not any(l.c_moins_globale for l in cert)  # 29/11 D1 : aucune n'est globale : la première n'est pas ER_H
+    assert figures_citees(ev) == {0}
+
+
+def test_autre_substitution_positive_sous_hypothese_avec_refutation_globale_donne_ER_H():
+    """29/11 § 3.13 D1 (révision (a) du test précédent, la question inverse). Une réfutation globale (σ vide : « aucun être
+    n'est de type A », supposée sous H₂) conteste toute substitution, y compris la solution de la seconde figure :
+    aucune solution n'est plus non contestée, et la classe est ER_H, avec hyps_plus les deux hypothèses positives et
+    hyps_moins {H₂}. (Avant le 29/11, la réfutation d'une seule figure laissait l'autre solution non contestée.)"""
+    ev, cl, rl = evaluer_cas(cas_figures([("sup", "sup"), ("sup", "none")]))
+    b = rl.branches[0]
+    assert rl.statut == "ER_H"
+    assert contenus(b.hyps_plus) == [("h_A0",), ("h_A1",)] and contenus(b.hyps_moins) == [("h_B0",)]
+    cert = [l for l in b.lignes if l.c_plus]
+    assert len(cert) == 2 and all(l.c_moins_globale for l in cert)
 
 
 def test_solution_certifiee_sans_hypothese_reste_E():
@@ -287,13 +464,27 @@ def test_solution_certifiee_sans_hypothese_reste_E():
 
 @pytest.mark.parametrize("but", ["A", "B"])
 def test_figures_isolees(but):
-    """Les neuf états d'une figure (hors le vide) : le statut local et les familles attendus par le § 3.7."""
+    """Les neuf états d'une figure (hors le vide) : le statut local et les familles attendus par le § 3.7.
+    29/11 § 3.13 D1 (révision (a)) : le côté négatif de la figure est global (voir `attendu_figures`)."""
     for f in FIGURES_NON_VIDES:
         verifier_figures([f], but)
 
 
+@pytest.mark.parametrize("but", ["A", "B"])
+def test_figures_isolees_refutation_locale(but):
+    """29/11 § 3.13 D1 (révision (b) : les neuf états d'une figure, construction d'origine, nouvel attendu). La réfutation
+    de la figure (type(s, autre concept)) est locale : jamais R, R_H ni ER_H ; E_H quand le positif est certifié
+    (contesté ou non), N quand il n'y a que la réfutation locale, B, E comme avant."""
+    vus = set()
+    for f in FIGURES_NON_VIDES:
+        vus.add(verifier_figures_locales([f], but).statut)
+    assert vus == {"E", "E_H", "B", "N"}, vus
+
+
 def test_deux_figures_toutes_combinaisons():
-    """Deux figures indépendantes, toutes les combinaisons (ordre sans importance) : l'ordre du § 3.7."""
+    """Deux figures indépendantes, toutes les combinaisons (ordre sans importance) : l'ordre du § 3.7.
+    29/11 § 3.13 D1 (révision (a)) : le côté négatif de chaque figure est global (voir `attendu_figures`) ; une négation
+    globale vaut pour les deux figures."""
     vus = {}
     for f, g in itertools.combinations_with_replacement(FIGURES_NON_VIDES, 2):
         rl = verifier_figures([f, g])
@@ -302,12 +493,32 @@ def test_deux_figures_toutes_combinaisons():
     assert {"E", "E_H", "ER_H", "R", "R_H", "B"} <= set(vus), vus
 
 
+def test_deux_figures_toutes_combinaisons_refutation_locale():
+    """29/11 § 3.13 D1 (révision (b) : toutes les combinaisons de deux figures, construction d'origine, nouvel attendu) :
+    les réfutations locales ne font ni R, ni R_H, ni ER_H ; elles sont gardées pour chaque figure réfutée."""
+    vus = {}
+    for f, g in itertools.combinations_with_replacement(FIGURES_NON_VIDES, 2):
+        rl = verifier_figures_locales([f, g])
+        vus[rl.statut] = vus.get(rl.statut, 0) + 1
+    assert set(vus) == {"E", "E_H", "B", "N"}, vus
+
+
 def test_figures_tirees_trois():
+    """29/11 § 3.13 D1 (révision (a)) : côté négatif global ; la version (b) suit (`..._refutation_locale`)."""
     rng = random.Random(GRAINE)
     for _ in range(max(10, N // 2)):
         n = rng.randint(3, 4)
         fig = [rng.choice(FIGURES_NON_VIDES) for _ in range(n)]
         verifier_figures(fig, rng.choice(["A", "B"]))
+
+
+def test_figures_tirees_trois_refutation_locale():
+    """29/11 § 3.13 D1 (révision (b)) : les mêmes tirages (même graine), construction d'origine, nouvel attendu."""
+    rng = random.Random(GRAINE)
+    for _ in range(max(10, N // 2)):
+        n = rng.randint(3, 4)
+        fig = [rng.choice(FIGURES_NON_VIDES) for _ in range(n)]
+        verifier_figures_locales(fig, rng.choice(["A", "B"]))
 
 
 def test_ordre_des_figures_sans_effet():
@@ -323,28 +534,121 @@ def test_ordre_des_figures_sans_effet():
 
 
 def test_hyps_moins_deux_figures_positives_contestees_sous_H2_et_H3():
-    """§ 3.7, L22 (hyps_moins) : deux figures certifiées positives, l'une contestée sous H2, l'autre sous H3 : les
-    réunions minimales d'un C⁻ par ligne donnent un seul ensemble {H2, H3} (sous lui, tout candidat positif est
-    réfuté) ; hyps_plus garde les deux hypothèses positives séparées."""
+    """§ 3.7, L22 (hyps_moins) : deux figures certifiées positives, contestées sous H2 et sous H3 : hyps_moins est formé
+    des réunions minimales d'un C⁻ par ligne certifiée positive ; hyps_plus garde les deux hypothèses positives séparées.
+
+    29/11 § 3.13 D1 (révision (a), l'intention est gardée : la famille négative est celle des réunions minimales) : une
+    réfutation globale (« aucun être n'est de type A », sous H2, sous H3) vaut pour chaque ligne : le C⁻ de chacune des
+    deux lignes est {{H2}, {H3}}. Les réunions d'un C⁻ par ligne sont {H2}, {H3} et {H2, H3} ; les minimales : {H2} et
+    {H3}, deux ensembles et non plus un seul ensemble {H2, H3}. (L'ensemble {H2, H3} venait de deux réfutations locales,
+    une par ligne ; il se retrouve par la fermeture déclarée du domaine, D1 (b) : test suivant.)"""
     _, _, rl = evaluer_cas(cas_figures([("sup", "sup"), ("sup", "sup")]))
     b = rl.branches[0]
     assert rl.statut == "ER_H"
     assert natures(b.hyps_plus) == [(NATURE_A,), (NATURE_A,)]
-    assert natures(b.hyps_moins) == [(NATURE_B, NATURE_B)]
-    assert {h.contenu for H in b.hyps_moins for h in H} == {"h_B0", "h_B1"}
-    assert natures(rl.hyps_moins) == [(NATURE_B, NATURE_B)]  # DOUTE D3 validé
+    assert contenus(b.hyps_plus) == [("h_A0",), ("h_A1",)]
+    assert natures(b.hyps_moins) == [(NATURE_B,), (NATURE_B,)]
+    assert contenus(b.hyps_moins) == [("h_B0",), ("h_B1",)]
+    assert contenus(rl.hyps_moins) == [("h_B0",), ("h_B1",)]
+    # les deux lignes certifiées positives ont le même C⁻ (une réfutation globale vaut pour toute substitution)
+    lignes = [l for l in b.lignes if l.c_plus]
+    assert len(lignes) == 2 and contenus(lignes[0].c_moins_globale) == contenus(lignes[1].c_moins_globale) \
+        == [("h_B0",), ("h_B1",)]
+
+
+def test_hyps_moins_deux_figures_refutations_locales_donnent_E_H():
+    """29/11 § 3.13 D1 (révision (b) : la construction d'origine du test précédent, avec son nouvel attendu). Deux figures
+    certifiées positives, chacune contestée par une réfutation locale (sous H2 pour s0, sous H3 pour s1) : aucune
+    n'est globale, la classe est E_H (hyps_plus : les deux hypothèses positives), sans famille négative ; les deux
+    réfutations locales sont gardées, chacune avec sa σ et son hypothèse. (L'ensemble {H2, H3} d'avant le 29/11 se
+    retrouve seulement par la fermeture déclarée du domaine, D1 (b) : test suivant.)"""
+    ev, _, rl = evaluer_cas(cas_figures([("sup", "sup"), ("sup", "sup")], negatifs="locaux"))
+    b = rl.branches[0]
+    assert rl.statut == "E_H" and contenus(b.hyps_plus) == [("h_A0",), ("h_A1",)]
+    assert not b.hyps_moins and not rl.hyps_moins
+    loc = {(dict(r.sigma)["X"], tuple(sorted(h.contenu for h in r.hypotheses))) for _, _, r in ev.principal.refutations_locales}
+    assert loc == {(frozenset({"s0"}), ("h_B0",)), (frozenset({"s1"}), ("h_B1",))}
+
+
+K_PROPRIETES = {"version": "K-L22", "entrees": [
+    {"entree": "incompatibilite", "id": "inc_AB", "a": "A", "b": "B", "forme": "propriete",
+     "indexation": ["porteur", "contexte"], "source": {"ressource": "test L22"}, "statut": "attestee"}]}
+
+
+def cas_figures_fermees(n=2, enonce=True, refutees=(0, 1)):
+    """Deux figures s0 et s1, distinctes (type figure, affirmé) ; chacune a la propriété A supposée sous h_A<k> et, si k est
+    dans `refutees`, la propriété B supposée sous h_B<k> (A et B incompatibles dans K : une réfutation LOCALE de σ = {X : s_k}).
+    Δ : une figure qui a la propriété A (type(X, figure) ∧ propriete(X, A)). `enonce` : « exactement n figures » (D1 (b) :
+    une quantification énoncée qui clôt le domaine de X, dont la restriction `figure` est celle de la condition nécessaire)."""
+    refs = [{"id": f"s{k}", "sorte": "individu", "introduit_par": f"i_s{k}"} for k in range(2)]
+    asser = [{"id": f"i_s{k}", "contenu": {"atome": {"pred": "type", "args": [f"s{k}"], "type": "figure"}}}
+             for k in range(2)]
+    asser.append({"id": "d01", "contenu": {"atome": {"pred": "distinct", "args": ["s0", "s1"]}}})
+
+    def sup(i, fig, concept, nature, contenu):
+        return {"id": i, "contenu": {"atome": {"pred": "propriete", "args": [fig], "type": concept}},
+                "qualification": {"modalite": "supposee", "nature": nature, "contenu": contenu}}
+    for k in range(2):
+        asser.append(sup(f"A{k}", f"s{k}", "A", NATURE_A, f"h_A{k}"))
+        if k in refutees:
+            asser.append(sup(f"B{k}", f"s{k}", "B", NATURE_B, f"h_B{k}"))
+    if enonce:
+        asser.append({"id": "ex", "contenu": {"quantification": {
+            "quant": "exactement", "n": n, "variable": ["z", "individu"],
+            "restriction": [{"pred": "type", "args": ["?z"], "type": "figure"}]}}})
+    return J.lire_cas({
+        "notation": "nr-1", "id": "l22-fermees", "connaissances": K_PROPRIETES,
+        "description": {"id": "d", "contextes": [{"id": RACINE, "sorte": "figuration"}], "referents": refs,
+                        "assertions": asser},
+        "definition": {"id": "q", "variables": [["X", "individu"]],
+                       "suffisante": {"et": [{"pred": "type", "args": ["?X"], "type": "figure"},
+                                             {"pred": "propriete", "args": ["?X"], "type": "A"}]}}})
+
+
+def test_hyps_moins_deux_figures_fermeture_declaree_reunit_H2_et_H3():
+    """29/11 § 3.13 D1 (b), révision (a) de `test_hyps_moins_deux_figures_positives_contestees_sous_H2_et_H3` par la
+    fermeture déclarée du domaine (l'attendu d'origine est retrouvé). « Exactement deux figures », les deux connues et
+    distinctes, chacune réfutée localement (sous H2 pour s0, sous H3 pour s1) : la réfutation est globale, sous la réunion
+    {H2, H3} (règle de compatibilité de D2 : deux propriétés B de deux figures n'ont rien d'incompatible). Chaque ligne
+    certifiée positive (sous H_A0, sous H_A1) est contestée sous {H2, H3} : ER_H, hyps_plus les deux hypothèses positives
+    séparées, hyps_moins un seul ensemble {H2, H3} ; le témoin est `fermeture_declaree`, non `refutation_fermee`.
+    Négatifs : sans l'énoncé, ou si un élément du domaine n'est pas réfuté, ou si « exactement trois » n'a que deux éléments
+    connus, rien n'est fermé : E_H, les réfutations locales gardées (« exactement n » avec n éléments connus : D1 (b))."""
+    ev, _, rl = evaluer_cas(cas_figures_fermees())
+    b = rl.branches[0]
+    assert rl.statut == "ER_H"
+    assert contenus(b.hyps_plus) == [("h_A0",), ("h_A1",)] and contenus(b.hyps_moins) == [("h_B0", "h_B1")]
+    assert ev.principal.nom == "divergent" and ev.principal.fermeture_declaree and not ev.principal.refutation_fermee
+    for kw in ({"enonce": False}, {"refutees": (0,)}, {"n": 3}):
+        ev, _, rl = evaluer_cas(cas_figures_fermees(**kw))
+        assert rl.statut == "E_H" and not rl.branches[0].hyps_moins, kw
+        assert not ev.principal.fermeture_declaree and ev.principal.refutations_locales, kw
 
 
 def test_hyps_moins_une_refutation_d_une_autre_substitution_n_y_entre_pas():
     """§ 3.7, L22 (hyps_moins) : une figure B affirmée sans hypothèse (A absent) est réfutée sans hypothèse, mais elle
     ne porte pas sur une substitution certifiée positive : ∅ n'entre pas dans hyps_moins, qui reste {H2} ; la
-    réfutation reste une ligne gardée (réfutation citée)."""
+    réfutation reste une ligne gardée (réfutation citée).
+
+    29/11 § 3.13 D1 (révision (b), l'intention est périmée pour une réfutation globale) : une réfutation globale (σ vide)
+    porte sur toute substitution, donc aussi sur la substitution certifiée ; seule une réfutation LOCALE d'une autre
+    substitution n'entre pas dans le statut, et elle n'entre alors dans aucune famille : la figure ER_H d'avant est
+    E_H, hyps_moins vide, et la réfutation de l'autre substitution est gardée avec la sienne, dans `refutations_locales`.
+    Révision (a) : avec une négation globale affirmée, elle réfute la figure certifiée (R, jamais ER_H) ; supposée, elle
+    entre dans hyps_moins, comme toute réfutation globale."""
     for autres in ([("none", "aff")], [("none", "aff"), ("none", "sup")]):
-        _, _, rl = evaluer_cas(cas_figures([("sup", "sup")] + autres))
+        fig = [("sup", "sup")] + autres
+        ev, _, rl = evaluer_cas(cas_figures(fig, negatifs="locaux"))
         b = rl.branches[0]
-        assert rl.statut == "ER_H" and natures(b.hyps_plus) == [(NATURE_A,)]
-        assert natures(b.hyps_moins) == [(NATURE_B,)], autres
+        assert rl.statut == "E_H" and contenus(b.hyps_plus) == [("h_A0",)] and not b.hyps_moins, autres
+        assert figures_citees(ev) == set(range(len(fig)))  # s0 (sous H2), s1 (sans hypothèse), s2 (sous H3 si présent)
         assert any(l.c_moins and not l.d_plus and not l.c_plus for l in b.lignes)  # la réfutation citée
+    # (a) une négation globale supposée, d'une autre « figure », réfute aussi la figure certifiée : elle entre dans hyps_moins
+    _, _, rl = evaluer_cas(cas_figures([("sup", "sup"), ("none", "sup")]))
+    assert rl.statut == "ER_H" and contenus(rl.hyps_moins) == [("h_B0",), ("h_B1",)]
+    # (a) une négation globale affirmée la réfute sans hypothèse : R, plus de certification positive
+    _, _, rl = evaluer_cas(cas_figures([("sup", "sup"), ("none", "aff")]))
+    assert rl.statut == "R" and not rl.branches[0].hyps_plus and not rl.branches[0].hyps_moins
 
 
 # =============================================================================================================
@@ -552,8 +856,10 @@ def _alternatives(branche1, branche2):
 
 A1 = {"id": "a1", "contenu": {"atome": {"pred": "type", "args": ["s0"], "type": "A"}},
       "qualification": {"modalite": "supposee", "nature": NATURE_A, "contenu": "h1"}}
-A2 = {"id": "a2", "contenu": {"atome": {"pred": "type", "args": ["s0"], "type": "B"}},
-      "qualification": {"modalite": "supposee", "nature": NATURE_B, "contenu": "h2"}}
+# 29/11 § 3.13 D1 (révision (a)) : l'assertion de nature connaissance_typique qui réfute A est globale (« aucun être n'est
+# de type A », supposée), et non plus type(s0, B), dont la réfutation de σ = {X : s0} serait locale : sans elle, une
+# branche « A1, A2 » serait E_H, non ER_H. La branche « R » (a3, plus bas) est de même une négation globale affirmée.
+A2 = _negation_globale("a2", "A", "sup", NATURE_B, "h2")
 
 
 def _cas_alternative(autre_branche):
@@ -575,7 +881,7 @@ def test_consensus_cas_ER_H_et_E_donne_E_H():
 
 def test_consensus_cas_ER_H_et_R_donne_R_H():
     """§ 3.7, L22, sur un cas : branches {ER_H, R} : R_H, sous la famille négative de la branche ER_H."""
-    a3 = {"id": "a3", "contenu": {"atome": {"pred": "type", "args": ["s0"], "type": "B"}}}
+    a3 = _negation_globale("a3", "A", "aff", None, None)  # 29/11 § 3.13 D1 (a) : une négation globale affirmée
     ev, cl, rl = evaluer_cas(_cas_alternative([a3]))
     assert [b.statut for b in rl.branches] == ["ER_H", "R"]
     assert rl.statut == "R_H" and natures(rl.hypotheses) == [(NATURE_B,)]
@@ -586,7 +892,7 @@ def test_consensus_cas_ER_H_et_B_compte_comme_B():
     """§ 3.7, L22, sur un cas : branches {ER_H, B} (la seconde affirme A et B) : aucun côté ne vaut, ER_H compte
     comme B : le résultat de {B, B}, B."""
     a3 = {"id": "a3", "contenu": {"atome": {"pred": "type", "args": ["s0"], "type": "A"}}}
-    a4 = {"id": "a4", "contenu": {"atome": {"pred": "type", "args": ["s0"], "type": "B"}}}
+    a4 = _negation_globale("a4", "A", "aff", None, None)  # 29/11 § 3.13 D1 (a) : « aucun A » affirmé : B avec a3
     _, _, rl = evaluer_cas(_cas_alternative([a3, a4]))
     assert [b.statut for b in rl.branches] == ["ER_H", "B"] and rl.statut == "B"
 
@@ -607,6 +913,9 @@ def test_consensus_cas_deux_branches_ER_H_aux_hypotheses_differentes():
     """§ 3.7, L22 (D2 résolu), sur un cas où les deux lectures diffèrent : chaque branche porte ses deux assertions
     supposées, d'autres hypothèses ; le consensus réunit {h1} et {h1'} en un ensemble, {h2} et {h2'} en un autre."""
     def sup(i, concept, nature, contenu):
+        # 29/11 § 3.13 D1 (révision (a)) : le côté négatif (concept B) est « aucun A » supposé, une réfutation globale
+        if concept == "B":
+            return _negation_globale(i, "A", "sup", nature, contenu)
         return {"id": i, "contenu": {"atome": {"pred": "type", "args": ["s0"], "type": concept}},
                 "qualification": {"modalite": "supposee", "nature": nature, "contenu": contenu}}
     asser = [sup("b1A", "A", NATURE_A, "h1"), sup("b1B", "B", NATURE_B, "h2"),
@@ -617,6 +926,24 @@ def test_consensus_cas_deux_branches_ER_H_aux_hypotheses_differentes():
     assert [b.statut for b in rl.branches] == ["ER_H", "ER_H"] and rl.statut == "ER_H"
     assert [sorted(h.contenu for h in H) for H in rl.hyps_plus] == [["h1", "h1p"]]
     assert [sorted(h.contenu for h in H) for H in rl.hyps_moins] == [["h2", "h2p"]]
+
+
+def test_consensus_cas_refutations_locales_donnent_E_H_et_N():
+    """29/11 § 3.13 D1 (révision (b) : les cas du consensus à réfutation locale, construction d'origine type(s0, B), nouvel
+    attendu). La branche « A1 supposé, type(s0, B) supposé » est E_H, non ER_H (la réfutation est locale) ; {E_H, E} donne
+    E_H (les ensembles positifs réunis) ; la branche « type(s0, B) affirmé » n'a qu'une réfutation locale : N, et
+    {E_H, N} donne N (le positif ne vaut pas dans chaque branche)."""
+    a2 = {"id": "a2", "contenu": {"atome": {"pred": "type", "args": ["s0"], "type": "B"}},
+          "qualification": {"modalite": "supposee", "nature": NATURE_B, "contenu": "h2"}}
+    a3 = {"id": "a3", "contenu": {"atome": {"pred": "type", "args": ["s0"], "type": "A"}}}
+    c = cas_figures([("none", "none")], supplementaires=[A1, a2, a3], alternatives=_alternatives(["a1", "a2"], ["a3"]))
+    ev, cl, rl = evaluer_cas(c)
+    assert [b.statut for b in rl.branches] == ["E_H", "E"] and rl.statut == "E_H"
+    assert contenus(rl.hypotheses) == [("h1",)] and not getattr(rl, "hyps_moins", ())
+    a3 = {"id": "a3", "contenu": {"atome": {"pred": "type", "args": ["s0"], "type": "B"}}}
+    c = cas_figures([("none", "none")], supplementaires=[A1, a2, a3], alternatives=_alternatives(["a1", "a2"], ["a3"]))
+    ev, cl, rl = evaluer_cas(c)
+    assert [b.statut for b in rl.branches] == ["E_H", "N"] and rl.statut == "N"
 
 
 # =============================================================================================================
@@ -664,11 +991,14 @@ def test_restriction_des_signes_ER_H():
 
 def test_L22b_description_nie_A_sans_hypothese_une_hypothese_donne_A():
     """§ 3.7, L22b : une ligne certifiée positive sous H n'a jamais d'appui négatif connu sans hypothèse (C⁺ : « F_n n'a
-    aucun appui négatif sous σ et H », ∅ ⊆ H). La description nie A sans hypothèse (« s n'est pas un A », affirmé) ;
-    une hypothèse donnerait A (type(s, A) supposé). C⁺ est vide ; la réfutation est certifiée sans hypothèse (C⁻ = {∅},
-    aucun appui positif sans hypothèse) : le statut est R, ni E_H, ni ER_H."""
-    asser = [{"id": "nie", "contenu": {"non": {"atomes": [{"pred": "type", "args": ["s0"], "type": "A"}]}},
-              "qualification": {"polarite": "neg"}},
+    aucun appui négatif sous σ et H », ∅ ⊆ H). La description nie A sans hypothèse ; une hypothèse donnerait A
+    (type(s, A) supposé). C⁺ est vide ; la réfutation est certifiée sans hypothèse (C⁻ = {∅}, aucun appui positif sans
+    hypothèse) : le statut est R, ni E_H, ni ER_H.
+
+    29/11 § 3.13 D1 (révision (a), l'intention est gardée) : la négation affirmée est globale (« aucun être n'est de type
+    A » : σ vide, cas (a)) ; avec « s n'est pas un A » (la construction d'origine, locale), le statut est N (version (b),
+    plus bas)."""
+    asser = [_negation_globale("nie", "A", "aff", None, None),
              {"id": "hyp", "contenu": {"atome": {"pred": "type", "args": ["s0"], "type": "A"}},
               "qualification": {"modalite": "supposee", "nature": NATURE_A, "contenu": "h1"}}]
     ev, cl, rl = evaluer_cas(cas_figures([("none", "none")], supplementaires=asser))
@@ -678,11 +1008,32 @@ def test_L22b_description_nie_A_sans_hypothese_une_hypothese_donne_A():
         assert not l.c_plus  # aucune ligne certifiée positive
 
 
+def test_L22b_description_nie_A_localement_une_hypothese_donne_A():
+    """29/11 § 3.13 D1 (révision (b) : la construction d'origine de L22b, « s n'est pas un A » affirmé, avec son nouvel
+    attendu). Même résultat sur C⁺ (vide : l'appui négatif sans hypothèse l'exclut ; ni E_H, ni ER_H). La réfutation est
+    certifiée sans hypothèse, mais locale (σ lie X) : elle ne fait pas R. Statut N (inconnue) ; la réfutation locale
+    est gardée, sans hypothèse."""
+    asser = [{"id": "nie", "contenu": {"non": {"atomes": [{"pred": "type", "args": ["s0"], "type": "A"}]}},
+              "qualification": {"polarite": "neg"}},
+             {"id": "hyp", "contenu": {"atome": {"pred": "type", "args": ["s0"], "type": "A"}},
+              "qualification": {"modalite": "supposee", "nature": NATURE_A, "contenu": "h1"}}]
+    ev, cl, rl = evaluer_cas(cas_figures([("none", "none")], supplementaires=asser))
+    assert rl.statut not in ("E_H", "ER_H", "E")
+    assert rl.statut == "N" and ev.principal.nom == "inconnue"
+    for l in rl.branches[0].lignes:
+        assert not l.c_plus
+    (_, _, r), = ev.principal.refutations_locales
+    assert dict(r.sigma) == {"X": frozenset({"s0"})} and not r.hypotheses and "nie" in r.fondements.bases
+
+
 def test_L22b_par_incompatibilite_affirmee():
-    """§ 3.7, L22b, même cas par l'incompatibilité de K : type(s, B) affirmé nie type(s, A) sans hypothèse (RS 9) ;
-    type(s, A) supposé ne donne pas E_H. Statut R."""
+    """§ 3.7, L22b, même cas par la négation affirmée de K (RS 9) : A supposé ne donne pas E_H. Statut R.
+    29/11 § 3.13 D1 (révision (a)) : la négation est globale (« aucun A » affirmé) ; (b) : avec type(s, B) affirmé,
+    incompatible avec A dans K (la construction d'origine), la réfutation est locale : N, ni E_H, ni R."""
     rl = verifier_figures([("sup", "aff")])
     assert rl.statut == "R" and not rl.branches[0].hyps_plus
+    rl = verifier_figures_locales([("sup", "aff")])
+    assert rl.statut == "N" and not rl.branches[0].hyps_plus
 
 
 def test_L22b_inverse_positif_sans_hypothese_negatif_sous_H():
@@ -738,10 +1089,16 @@ def propriete_statut_sur_lignes(cas):
                     if not b.complet or b.statut == "?":
                         continue
                     cp = [h for l in b.lignes for h in l.c_plus]
+                    # 29/11 § 3.13 D1 : « ER_H demande une réfutation globale sous H₂ » : le C⁻ d'une ligne est celui de ses
+                    # réfutations globales : de σ vide (`c_moins_globale`, cas (a)) et celles d'une fermeture déclarée du
+                    # domaine (`b.fermetures`, cas (b), qui valent pour toute ligne) ; une réfutation locale n'y est pas
+                    # (elle est gardée à part). DOUTE : ces deux noms sont ceux de l'implémentation.
+                    fermees = tuple(f.hypotheses for f in b.fermetures)
+                    globales = {id(l): tuple(l.c_moins_globale) + fermees for l in b.lignes}
                     if any(not h for h in cp):
                         attendu = "E"
                     elif cp:
-                        attendu = "E_H" if any(l.c_plus and not l.c_moins for l in b.lignes) else "ER_H"
+                        attendu = "E_H" if any(l.c_plus and not globales[id(l)] for l in b.lignes) else "ER_H"
                     else:
                         attendu = None
                     if attendu is None:
@@ -753,8 +1110,11 @@ def propriete_statut_sur_lignes(cas):
                     if attendu == "ER_H":
                         n_er += 1
                         assert b.hyps_moins
+                        # 29/11 § 3.13 D1 : une réfutation locale n'entre dans aucune famille (`c_moins_globale` seul)
+                        for l in b.lignes:
+                            assert all(r.hypotheses not in globales[id(l)] for r in l.refutations_locales)
                         # hyps_moins : les réunions minimales d'un C⁻ par ligne certifiée positive
-                        choix = itertools.product(*[l.c_moins for l in b.lignes if l.c_plus])
+                        choix = itertools.product(*[globales[id(l)] for l in b.lignes if l.c_plus])
                         assert set(b.hyps_moins) == set(minimaux([frozenset().union(*ch) for ch in choix]))
     return n_er
 
@@ -772,14 +1132,18 @@ def test_statut_lu_sur_les_lignes_gardees_cas_tires():
 # différentes sur des individus, deux concepts incompatibles dans K, et une définition type(X, a)
 # =============================================================================================================
 
-def cas_dirige(rng):
+def cas_dirige(rng, negatifs="globaux"):
     """Un cas bien formé de tirer_cas, dont on remplace la définition par type(X, a), à qui l'on ajoute, pour un à trois
-    individus de D, type(r, a) supposé [identification_iconographique] et, presque toujours, type(r, b) supposé
-    [connaissance_typique], avec a et b incompatibles dans K (le reste du tirage : contextes, points, gardes, négations,
-    alternatives, hiérarchie de K, est gardé : il bruite le cas)."""
+    individus de D, type(r, a) supposé [identification_iconographique] et, presque toujours, une assertion supposée de
+    nature connaissance_typique qui réfute a, avec a et b incompatibles dans K (le reste du tirage : contextes, points,
+    gardes, négations, alternatives, hiérarchie de K, est gardé : il bruite le cas).
+
+    29/11 § 3.13 D1 : `negatifs="globaux"` (révision (a)) : l'assertion qui réfute a est « aucun être n'est de type a »
+    (supposée), une réfutation globale ; `negatifs="locaux"` (révision (b), la construction d'origine) : type(r, b)
+    supposé, dont la réfutation de σ = {X : r} est locale. Le tirage du hasard est le même dans les deux cas."""
     from dataclasses import replace
     from semantique_reference.syntaxe import (Assertion, Cas, Connaissances, Definition, Incompatibilite,
-                                              Qualification, Source, V, type_)
+                                              Proposition, Qualification, Source, V, type_)
     from semantique_reference_gen import CONCEPTS
     c = tirer_cas(rng)
     D = c.description
@@ -793,33 +1157,60 @@ def cas_dirige(rng):
         ajouts.append(Assertion(f"dirA{k}", type_(r, a),
                                 Qualification("pos", "supposee", "auteur", RACINE, NATURE_A, f"hA{k}")))
         if rng.random() < 0.85:
-            ajouts.append(Assertion(f"dirB{k}", type_(r, b),
-                                    Qualification("pos", "supposee", "auteur", RACINE, NATURE_B, f"hB{k}")))
+            if negatifs == "globaux":
+                ajouts.append(Assertion(f"dirB{k}", Proposition((("y", "individu"),), (type_(V("y"), a),)),
+                                        Qualification("neg", "supposee", "auteur", RACINE, NATURE_B, f"hB{k}")))
+            else:
+                ajouts.append(Assertion(f"dirB{k}", type_(r, b),
+                                        Qualification("pos", "supposee", "auteur", RACINE, NATURE_B, f"hB{k}")))
     D = replace(D, assertions=D.assertions + tuple(ajouts))
     Dl = Definition("qdir", variables=(("X", "individu"),), suffisante=type_(V("X"), a))
     return Cas("dirige", D, Dl, K)
 
 
-def cas_diriges(n, graine):
+def cas_diriges(n, graine, negatifs="globaux"):
     rng = random.Random(graine)
     out = []
     while len(out) < n:
-        c = cas_dirige(rng)
+        c = cas_dirige(rng, negatifs)
         assert formation.verifier(c) == [], [str(d) for d in formation.verifier(c)]
         out.append(c)
     return out
 
 
 def test_proportion_ER_H_des_cas_diriges():
-    """Le générateur dirigé exerce ER_H : au moins un cas sur cinq a une branche ER_H (la proportion est rapportée)."""
+    """Le générateur dirigé exerce ER_H : au moins un cas sur cinq a une branche ER_H (la proportion est rapportée).
+    29/11 § 3.13 D1 (révision (a)) : la réfutation des cas dirigés est globale (« aucun être n'est de type a »)."""
     cas = cas_diriges(N, GRAINE)
     avec = sum(1 for c in cas if any("ER_H" in p.statuts() for p in I.profils(c).values()))
     print(f"cas dirigés avec une classe ER_H : {avec}/{len(cas)}")
     assert avec * 5 >= len(cas), (avec, len(cas))
 
 
+def test_proportion_ER_H_des_cas_diriges_refutation_locale():
+    """29/11 § 3.13 D1 (révision (b) : les cas dirigés d'origine, type(r, b) supposé, avec leur nouvel attendu) : la
+    réfutation de chaque individu est locale : son hypothèse n'entre dans aucune famille négative, elle est gardée comme
+    réfutation locale ; et la même propriété d'ensemble que pour les cas globaux (le statut lu sur les lignes) tient."""
+    cas = cas_diriges(N, GRAINE, "locaux")
+    # le bruit du tirage peut porter une réfutation globale (« aucun être n'est de type a », ou une fermeture déclarée) :
+    # un ER_H reste alors possible, mais jamais par les réfutations locales de type(r, b) : leurs hypothèses (hB<k>) ne
+    # sont dans aucune famille négative, et elles sont gardées comme réfutations locales
+    propriete_statut_sur_lignes(cas)
+    locales = 0
+    for c in cas:
+        for p in I.profils(c).values():
+            for cl in p.classes:
+                for b in cl.resultat.branches:
+                    assert not any(h.contenu.startswith("hB") for H in b.hyps_moins for h in H), c.id
+                    locales += sum(1 for l in b.lignes for r in l.refutations_locales
+                                   if any(h.contenu.startswith("hB") for h in r.hypotheses))
+    assert locales > 0
+
+
 def test_statut_lu_sur_les_lignes_gardees_cas_diriges():
-    """§ 3.7, L22, sur les cas dirigés (voir `propriete_statut_sur_lignes`) ; et le générateur atteint ER_H."""
+    """§ 3.7, L22, sur les cas dirigés (voir `propriete_statut_sur_lignes`) ; et le générateur atteint ER_H.
+    29/11 § 3.13 D1 (révision (a)) : les cas dirigés ont une réfutation globale ; sans elle (cas locaux d'origine, test
+    précédent), aucun ER_H n'est atteint."""
     n_er = propriete_statut_sur_lignes(cas_diriges(N, GRAINE + 3))
     print(f"branches ER_H dans les cas dirigés : {n_er}")
     assert n_er > 0
@@ -846,9 +1237,17 @@ def test_attributs_de_syn_sur_les_cas_diriges():
             if s.ligne == 3:
                 assert s.temoins == [cl.temoin for cl in p.classes
                                      if cl.statut in {"E", "E_H", "R", "R_H", "ER_H"}], c.id
+            # 29/11 § 3.13 D1 : les réfutations citées sont globales (`c_moins_globale`) ; les locales sont gardées à part
             cites = [(k, dict(l.sigma)) for k, cl in enumerate(p.classes) if cl.statut in {"R", "R_H", "ER_H"}
-                     for b in cl.resultat.branches for l in b.lignes if l.c_moins and not l.d_plus]
-            assert s.refutations == cites, c.id
+                     for b in cl.resultat.branches for l in b.lignes if l.c_moins_globale and not l.d_plus]
+            # D1 (b) : le bruit du tirage peut déclarer une fermeture ; elle ajoute les réfutations de ses éléments, d'une
+            # classe qui en déclare une (`fermetures`). Toute réfutation globale de σ vide ou d'une ligne y est citée.
+            avec_fermeture = {k for k, cl in enumerate(p.classes) if any(b.fermetures for b in cl.resultat.branches)}
+            restantes = list(s.refutations)
+            for x in cites:
+                assert x in restantes, (c.id, x)
+                restantes.remove(x)
+            assert all(k in avec_fermeture for k, _ in restantes), c.id
     assert vus > 0
 
 
@@ -888,16 +1287,25 @@ def _sup(ident, figure, concept, nature, contenu, garde):
             "qualification": {"modalite": "supposee", "nature": nature, "contenu": contenu}, "garde": garde}
 
 
-def cas_gardes(specs, figures=1):
+def cas_gardes(specs, figures=1, negatifs="globaux"):
     """Un point p de D (v1, v2) ; pour chaque (figure, valeur, contenu_A, contenu_B), les deux assertions supposées de la
-    figure, gardées par p = valeur : sous cette valeur la figure est ER_H, sous l'autre elle ne porte rien (N)."""
+    figure, gardées par p = valeur : sous cette valeur la figure est ER_H, sous l'autre elle ne porte rien (N).
+
+    29/11 § 3.13 D1 : `negatifs="globaux"` (révision (a)) : l'assertion de nature connaissance_typique est « aucun être n'est
+    de type A » (une réfutation globale, σ vide) ; `negatifs="locaux"` (révision (b), la construction d'origine) :
+    type(s_k, B), dont la réfutation de σ = {X : s_k} est locale, et la figure est E_H sous la valeur gardée."""
     refs = [{"id": f"s{k}", "sorte": "individu", "introduit_par": f"i_s{k}"} for k in range(figures)]
     asser = [{"id": f"i_s{k}", "contenu": {"atome": {"pred": "type", "args": [f"s{k}"], "type": "figure"}}}
              for k in range(figures)]
     for (k, val, ha, hb) in specs:
         g = {"p": [val]}
         asser.append(_sup(f"A_{k}_{val}", f"s{k}", "A", NATURE_A, ha, g))
-        asser.append(_sup(f"B_{k}_{val}", f"s{k}", "B", NATURE_B, hb, g))
+        if negatifs == "globaux":
+            neg = _negation_globale(f"B_{k}_{val}", "A", "sup", NATURE_B, hb)
+            neg["garde"] = g
+            asser.append(neg)
+        else:
+            asser.append(_sup(f"B_{k}_{val}", f"s{k}", "B", NATURE_B, hb, g))
     d = {"id": "d", "contextes": [{"id": RACINE, "sorte": "figuration"}], "referents": refs, "assertions": asser,
          "points": [{"id": "p", "cote": "D", "dimension": "structure", "domaine": ["v1", "v2"]}]}
     return J.lire_cas({"notation": "nr-1", "id": "gardes", "description": d, "connaissances": K_INCOMPATIBLES,
@@ -941,19 +1349,27 @@ def test_syn_temoins_d_un_profil_divergent_avec_ER_H():
 
 
 def test_syn_refutations_citees_d_une_classe_ER_H():
-    """§ 3.7, L22 et L6 : une classe ER_H est certifiée négativement : sa réfutation (la substitution X = la figure) est
-    citée avec l'indice de sa classe ; une réfutation qui porte sur une autre substitution (une seconde figure B
-    affirmée, A absent) reste citée, au titre de L6 ; aucune n'est fermée (σ non vide)."""
+    """§ 3.7, L22 et L6 : une classe ER_H est certifiée négativement : sa réfutation est citée avec l'indice de sa classe ;
+    une réfutation qui porte sur une autre substitution reste citée, au titre de L6.
+
+    29/11 § 3.13 D1 (révisions (a) et (b)) : la réfutation d'une classe ER_H est GLOBALE (cas (a)) : elle est citée avec le
+    témoin `refutation_fermee`, et sa σ est vide (la ligne de σ vide) ; la substitution X = la figure, réfutée aussi
+    (sous la même hypothèse), est citée de même. La réfutation LOCALE d'une autre substitution (une seconde figure B
+    affirmée, A absent) n'est plus citée avec les réfutations : elle est gardée dans `refutations_locales`, et la classe,
+    qui n'a plus de réfutation globale, est E_H."""
     _, p, s = evaluer_gardes(cas_gardes([(0, "v1", "h1", "h2")]))
-    assert [(k, sorted(sg)) for k, sg in s.refutations] == [(0, ["X"])]
-    assert not s.refutation_fermee
-    c = cas_figures([("sup", "sup"), ("none", "aff")])  # une figure ER_H, une réfutation d'une autre substitution
+    assert {k for k, _ in s.refutations} == {0}
+    assert {tuple(sorted(sg)) for _, sg in s.refutations} == {(), ("X",)}  # σ vide (cas (a)) et X = la figure
+    assert s.refutation_fermee and not s.refutations_locales
+    # (b) la construction d'origine : réfutation locale de la figure (sous H₂) et d'une autre substitution (sans hypothèse)
+    c = cas_figures([("sup", "sup"), ("none", "aff")], negatifs="locaux")
     ev, cl, rl = evaluer_cas(c)
-    assert rl.statut == "ER_H"
-    ref = ev.principal.refutations
-    assert len(ref) == 2 and {k for k, _ in ref} == {0}
-    assert {tuple(sorted((v, tuple(sorted(x)) if isinstance(x, frozenset) else x) for v, x in sg.items()))
-            for _, sg in ref} == {(("X", ("s0",)),), (("X", ("s1",)),)}
+    assert rl.statut == "E_H"
+    assert not ev.principal.refutations and not ev.principal.refutation_fermee
+    loc = {(dict(r.sigma)["X"], tuple(sorted(h.contenu for h in r.hypotheses)))
+           for _, _, r in ev.principal.refutations_locales}
+    assert loc == {(frozenset({"s0"}), ("h_B0",)), (frozenset({"s1"}), ())}
+    assert {k for k, _, _ in ev.principal.refutations_locales} == {0}
 
 
 def test_syn_uniformite_d_un_profil_ER_H():
@@ -965,7 +1381,19 @@ def test_syn_uniformite_d_un_profil_ER_H():
     _, _, s = evaluer_gardes(cas_gardes([(0, "v1", "h1", "h2"), (0, "v2", "h1b", "h2b")]))
     assert s.uniforme_plus and s.uniforme_moins
     _, _, s = evaluer_gardes(cas_gardes([(0, "v1", "h1", "h2"), (1, "v2", "h1b", "h2b")], figures=2))
+    # 29/11 § 3.13 D1 (révision (b) de l'attendu du côté négatif, la construction restant celle du test) : deux figures
+    # différentes ne sont pas uniformes du signe + (par cas). Mais la réfutation de chaque classe est GLOBALE (σ vide,
+    # cas (a)) : la même substitution, σ vide, est certifiée négativement dans chaque classe : la conclusion négative
+    # est uniforme (∃σ∀i). Avant le 29/11, chaque réfutation portait sur sa figure (σ différentes) : non uniforme.
+    assert not s.uniforme_plus and s.uniforme_moins
+    # 29/11 § 3.13 D1 (révision (b), la construction d'origine : réfutation locale de chaque figure) : les classes sont
+    # E_H (aucune classe de signe négatif) ; deux figures différentes ne sont pas uniformes du signe +, et il n'y a pas de
+    # conclusion négative à dire uniforme.
+    _, p, s = evaluer_gardes(cas_gardes([(0, "v1", "h1", "h2"), (1, "v2", "h1b", "h2b")], figures=2, negatifs="locaux"))
+    assert sorted(p.statuts()) == ["E_H", "E_H"] and s.nom == "etablie_sous_hypotheses"
     assert not s.uniforme_plus and not s.uniforme_moins
+    _, p, s = evaluer_gardes(cas_gardes([(0, "v1", "h1", "h2"), (0, "v2", "h1b", "h2b")], negatifs="locaux"))
+    assert s.uniforme_plus and not s.uniforme_moins  # la même figure : uniforme du signe + ; aucun signe négatif
 
 
 def test_deux_classes_ER_H_aux_familles_differentes_restent_deux():
@@ -1003,9 +1431,12 @@ def test_cle_d_un_resultat_ER_H_distingue_les_familles():
 def test_budget_ER_H_interrompu_donne_inconnu():
     """§ 3.7, règle du budget et L3 : une classe interrompue est E si une solution certifiée sans hypothèse a été trouvée,
     R sous la condition de la règle, « ? » sinon ; ER_H, comme E_H, certifie sous hypothèses : interrompu, il est « ? »
-    (NOYAU § 4.5 : on ne conclut pas « sous hypothèses » après une interruption). Les trois substitutions du cas (deux
-    figures ER_H, une réfutation d'une troisième) coûtent trois unités : avec deux, le calcul est interrompu après
-    avoir lu ER_H sur les deux premières."""
+    (NOYAU § 4.5 : on ne conclut pas « sous hypothèses » après une interruption).
+
+    29/11 § 3.13 D1 (révision (a)) : le cas a deux figures certifiées positives et trois négations globales supposées ; les
+    substitutions à évaluer sont les deux figures et la substitution vide (la réfutation globale est une réfutation de σ
+    vide, D1 (a)) : trois unités ; avec deux, le calcul est interrompu avant d'avoir lu la réfutation globale, donc avant
+    d'avoir lu ER_H. Le même budget interrompt E_H en « ? » (L3) : cas à réfutation locale, d'origine (attendu inchangé)."""
     c = cas_figures([("sup", "sup"), ("sup", "sup"), ("none", "sup")])
     complet = I.evaluer(c)
     assert complet.profils[RACINE].statuts() == ["ER_H"] and complet.principal.nom == "divergent"
@@ -1016,9 +1447,16 @@ def test_budget_ER_H_interrompu_donne_inconnu():
         assert cl.resultat.branches[0].statut == "?" and not cl.resultat.branches[0].hyps_plus
         assert ev.principal.nom == "incomplet"
     # le même budget interrompt E_H en « ? » (L3)
-    cE = cas_figures([("sup", "none"), ("sup", "none"), ("none", "sup")])
+    # 29/11 § 3.13 D1 : la construction d'origine (réfutation locale de la troisième figure) ; avec une réfutation globale,
+    # la classe serait ER_H, non E_H
+    cE = cas_figures([("sup", "none"), ("sup", "none"), ("none", "sup")], negatifs="locaux")
     assert I.evaluer(cE).profils[RACINE].statuts() == ["E_H"]
     assert I.evaluer(cE, budget=2).profils[RACINE].statuts() == ["?"]
+    # 29/11 § 3.13 D1 (révision (b)) : le premier cas, à réfutations locales, est E_H : interrompu, « ? » de même
+    cL = cas_figures([("sup", "sup"), ("sup", "sup"), ("none", "sup")], negatifs="locaux")
+    assert I.evaluer(cL).profils[RACINE].statuts() == ["E_H"]
+    for budget in (1, 2):
+        assert I.evaluer(cL, budget=budget).profils[RACINE].statuts() == ["?"], budget
     # un budget suffisant ne change rien
     assert I.evaluer(c, budget=3).profils[RACINE].statuts() == ["ER_H"]
 
