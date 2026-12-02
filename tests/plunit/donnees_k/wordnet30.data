@@ -1,0 +1,6 @@
+  1 Echantillon synthetique pour les tests des invariants de K. Il est invente : aucune entree n'est copiee d'une ressource reelle.
+  2 Format du fichier data.noun de WordNet : offset, lex_filenum, ss_type, w_cnt, mots, p_cnt, pointeurs, glose.
+90000001 03 n 01 zorgon 0 002 ~ 90000002 n 0000 ~ 90000004 n 0000 | racine inventee du sous-arbre d'essai
+90000002 03 n 02 flibber 0 flob 0 002 @ 90000001 n 0000 ~ 90000003 n 0000 | enfant invente, premiere branche
+90000003 03 n 01 glorp 0 001 @ 90000002 n 0000 | petit-enfant invente
+90000004 03 n 01 quibble 0 001 @ 90000001 n 0000 | enfant invente, seconde branche

@@ -1,0 +1,218 @@
+:- encoding(utf8).
+/*  Le format de K (docs/SPECIFICATION_K.md, § 6.3, INV-C2) : la liste des foncteurs admis, leur arité et le type de
+    leurs arguments, pour chacun des fichiers de K (k.pl, manifeste.pl, violations.pl) et de la configuration.
+
+    Tous les textes sont des atomes ; les nombres sont des entiers. Aucune chaîne, aucune variable, aucun opérateur :
+    les termes s'écrivent en forme canonique (`ignore_ops`), avec quotation, un terme par ligne, et se relisent avec
+    `read_term` dans un module sans opérateur (lire_k.pl).
+
+    Les types : atom, entier, texte (atome non vide), liste(T), paire(T1, T2) (écrite -(a,b)), un de(Ts), et un terme
+    composé `f(T1, ..., Tn)` dont le foncteur et les types d'arguments sont donnés.  */
+:- module(k_format, [ schema/3,              % +Fichier, ?Foncteur/Arite, ?TypesArguments
+                      fichier_k/2,           % ?Nom, ?Fichier
+                      terme_valide/3,        % +Fichier, +Terme, -Erreur
+                      ecrire_terme/2,        % +Flux, +Terme
+                      terme_canonique/2,     % +Terme, -Atome
+                      empreinte_terme/2,     % +Terme, -Sha256Hex
+                      ordre_k/2              % +Terme, -Cle d'ordre (déterminisme de l'écriture)
+                    ]).
+:- discontiguous type/2, schema/3.
+:- use_module(library(lists)).
+:- use_module(library(apply)).
+:- use_module(library(crypto)).
+
+fichier_k(k, 'k.pl').
+fichier_k(manifeste, 'manifeste.pl').
+fichier_k(violations, 'violations.pl').
+fichier_k(config, 'config').
+fichier_k(jugements, 'jugements').
+
+% --- les types composés partagés -------------------------------------------------------------------------------------
+% e(Ressource, Version, IdOrigine) : référence à une entrée (son identité, § 2.2)
+% prov(IdFichier, Localisation, IdOrigine) ; Localisation : ligne(N) | noeud(Iri) | bloc(Iri) | membre(Nom, N)
+% kv : paire clé-valeur d'un attribut (écrite -(K,V)) ; V : atome, entier ou liste d'atomes
+% Méthode : lecture | alignement_automatique(Regle) | vote | redaction
+% Origine : ressource_externe | postulat_reference
+% Source d'un jugement : personne(Nom) | ressource(Id)
+
+type(atom, T) :- atom(T).
+type(entier, T) :- integer(T).
+type(texte, T) :- atom(T), T \== ''.
+type(liste(Ty), T) :- is_list(T), forall(member(X, T), type(Ty, X)).
+type(paire(A, B), -(X, Y)) :- type(A, X), type(B, Y).
+type(un_de(Ts), T) :- member(Ty, Ts), type(Ty, T), !.
+type(valeur, T) :- ( atom(T) ; integer(T) ), !.
+type(valeur, T) :- is_list(T), forall(member(X, T), ( atom(X) ; integer(X) )).
+type(kv, T) :- type(paire(texte, valeur), T).
+type(attrs, T) :- type(liste(kv), T).
+type(eref, e(R, V, I)) :- type(texte, R), type(atom, V), type(atom, I).
+type(prov, prov(F, L, I)) :- type(texte, F), type(loc, L), type(atom, I).
+type(loc, ligne(N)) :- integer(N).
+type(loc, noeud(I)) :- atom(I).
+type(loc, bloc(I)) :- atom(I).
+type(loc, membre(M, N)) :- atom(M), integer(N).
+type(loc, rien).
+type(methode, lecture).
+type(methode, alignement_automatique(R)) :- type(texte, R).
+type(methode, vote).
+type(methode, redaction).
+type(methode_j, M) :- atom(M).
+type(espece_i, alias).
+type(espece_i, distinction).
+type(origine, ressource_externe).
+type(origine, postulat_reference).
+% une source vide ou anonyme est lisible (INV-Q1 : c'est une violation, et le jugement n'est pas recevable) ; un terme mal typé est
+% une erreur de lecture (code 2)
+type(source_j, personne(N)) :- atom(N).
+type(source_j, ressource(N)) :- atom(N).
+type(statut, S) :- memberchk(S, [proposee, attestee, rejetee]).
+type(espece, E) :- memberchk(E, [lexicalisation, inclusion, partie, alias, distinction, incompatibilite,
+                                 restriction_de_selection, typique, alignement_concept,
+                                 hyperonymie, instance, hierarchie_documentaire]).
+type(terme, T) :- nonvar(T), ground(T), donnee(T).
+
+donnee(T) :- atom(T), !.
+donnee(T) :- integer(T), !.
+donnee(T) :- is_list(T), !, forall(member(X, T), donnee(X)).
+donnee(T) :- compound(T), \+ string(T), T =.. [_|As], forall(member(A, As), donnee(A)).
+
+% --- les schémas : k.pl ----------------------------------------------------------------------------------------------
+% ressource(Id, Version, Licence, Famille, Source, Date)
+schema(k, ressource/6, [texte, atom, atom, texte, atom, atom]).
+% licence(Ressource, Texte, Attribution, PartageIdentique, Redistribution)
+schema(k, licence/5, [texte, atom, atom, atom, atom]).
+% fichier(IdFichier, Ressource, Nom, Sha256, Octets)
+schema(k, fichier/5, [texte, atom, texte, texte, entier]).
+% entree(Ressource, Version, IdOrigine, FormeOrigine, Provenance, Attributs)
+schema(k, entree/6, [atom, atom, atom, atom, prov, attrs]).
+% concept(Id, Ressource, Version, Provenance, Attributs)
+schema(k, concept/5, [texte, atom, atom, prov, attrs]).
+% cle(Ressource, Version, IdOrigine, CleRecherche, CleVote)
+schema(k, cle/5, [atom, atom, atom, atom, atom]).
+% relation(Id, Espece, Arguments, Methode, Origine, Provenance)
+schema(k, relation/6, [texte, espece, liste(un_de([eref, atom, entier])), methode, origine, prov]).
+% alignement(Id, Ressource, VersionSource, IdOrigineEntree, Pivot, VersionPivot, Cible, Methode, Statut, Via)
+schema(k, alignement/10, [texte, atom, atom, atom, atom, atom, atom, methode, statut, liste(atom)]).
+% vote(Id, CleVote, Concept, Entrees, Familles, Statut)
+schema(k, vote/6, [texte, atom, atom, liste(eref), liste(atom), statut]).
+% jugement(Id, Relation, Statut, Source, Methode, Perimetre, Version, Date, Justification, Cites)
+schema(k, jugement/10, [texte, atom, statut, source_j, methode_j, atom, atom, atom, atom, liste(atom)]).
+% postulat(Id, Enonce, Justification, VersionSemantique, Cas, ContreExemples)
+schema(k, postulat/6, [texte, atom, atom, atom, liste(atom), liste(atom)]).
+% individu(Id, Source, Noms)
+schema(k, individu/3, [texte, atom, liste(atom)]).
+% regle_passage(Id, Version, Enonce, Justification, De, Vers, ContreExemples)
+schema(k, regle_passage/7, [texte, atom, atom, atom, atom, atom, liste(atom)]).
+% regle_statut(Id, Version, Enonce)
+schema(k, regle_statut/3, [texte, atom, atom]).
+% k_nomme(Nom, Ressources, StatutsAdmis, Postulats, Perimetre, Mode)
+schema(k, k_nomme/6, [texte, liste(atom), liste(atom), liste(atom), atom, atom]).
+% qualification(Relation, StatutEffectif, Etat, JugementsEffectifs, JugementsNonAppliques)
+schema(k, qualification/5, [texte, statut, un_de([atom]), liste(atom), liste(atom)]).
+% les faits compilés (K4) :
+% lexicalisation_k(Concept, Categorie, CleRecherche, Forme, Langue, Relation, Provenance) ; la langue est gardée (§ 7.1, règle 5)
+schema(k, lexicalisation_k/7, [texte, atom, atom, atom, atom, texte, prov]).
+% inclusion_k(Source, Cible, RegleDePassage, Relation, Provenance)
+schema(k, inclusion_k/5, [texte, texte, texte, texte, prov]).
+% hierarchie_documentaire_k(Enfant, Parent, Relation, Provenance)
+schema(k, hierarchie_documentaire_k/4, [texte, texte, texte, prov]).
+% mot_retenu_k(Categorie, CleRecherche, SensAttestes, SensNonAttestes) : un mot dont l'inventaire de sens n'est pas tout attesté
+% (§ 7.1, règle 2) : aucun sens visible du noyau ; fait de qualification seulement
+schema(k, mot_retenu_k/4, [atom, atom, liste(texte), liste(texte)]).
+% sans_appui_k(Relation, Espece, Arguments, Statut, Etat, Nature)  Nature : connaissance_non_attestee | connaissance_contestee | rejet
+schema(k, sans_appui_k/6, [texte, espece, liste(un_de([eref, atom, entier])), statut, atom, atom]).
+% alias_k(Cle1, Cle2, Source, Relation, Provenance), distincts_k(Cle1, Cle2, Source, Relation, Provenance)
+schema(k, alias_k/5, [atom, atom, atom, texte, prov]).
+schema(k, distincts_k/5, [atom, atom, atom, texte, prov]).
+% distinction_individus_k(Id1, Id2, Source, Relation, Provenance) : la distinction sur identifiants (sans clé)
+schema(k, distinction_individus_k/5, [texte, texte, atom, texte, prov]).
+% cle_ambigue_k(Cle, Individus, Causes) : une clé ambiguë (aucun alias ni distinction sur les clés) ; Causes : individus_de_k (plusieurs
+% individus de K la portent) | lemme(Ressource) (c'est aussi la clé du noyau d'une forme d'origine de cette ressource, § 7.1 règle 4)
+schema(k, cle_ambigue_k/3, [atom, liste(texte), liste(un_de([atom, causeL]))]).
+type(causeL, lemme(R)) :- atom(R).
+% individu_k(Id, Noms, Cles)
+schema(k, individu_k/3, [texte, liste(atom), liste(atom)]).
+% lemme_k(Concept, Categorie, Forme) : le lemme d'un concept pour `sous` (lexicalisation attestée) – voir lexicalisation_k
+% --- jugements.pl : l'historique des jugements, en ajout seul, hors de k.pl (une migration du format de k.pl ne le perd pas) ----
+schema(historique, jugement/10, [texte, atom, statut, source_j, methode_j, atom, atom, atom, atom, liste(atom)]).
+% --- manifeste.pl ----------------------------------------------------------------------------------------------------
+schema(manifeste, version_specification/1, [atom]).
+schema(manifeste, version_constructeur/1, [atom]).
+schema(manifeste, k_nomme/6, [texte, liste(atom), liste(atom), liste(atom), atom, atom]).
+schema(manifeste, mode/1, [atom]).
+% signalement(Regle, Compte) : le compte des signalements de données par règle (ID3 : les occurrences au-delà de la première)
+schema(manifeste, signalement/2, [atom, entier]).
+schema(manifeste, usage/1, [atom]).
+% violations(Primaires, Derivees, Signalements) : le compte que le chargeur confronte à violations.pl
+schema(manifeste, violations/3, [entier, entier, entier]).
+schema(manifeste, ressource/6, [texte, atom, atom, texte, atom, atom]).
+schema(manifeste, licence/5, [texte, atom, atom, atom, atom]).
+schema(manifeste, fichier/5, [texte, atom, texte, texte, entier]).
+schema(manifeste, index/4, [texte, atom, texte, entier]).
+schema(manifeste, regle_statut/3, [texte, atom, atom]).
+schema(manifeste, regle_passage/7, [texte, atom, atom, atom, atom, atom, liste(atom)]).
+schema(manifeste, empreinte_jugements/1, [texte]).
+schema(manifeste, empreinte_configuration/1, [texte]).
+schema(manifeste, empreinte_code/1, [texte]).
+schema(manifeste, empreinte_k/1, [texte]).
+schema(manifeste, sortie/3, [texte, texte, entier]).
+schema(manifeste, anomalie/3, [texte, atom, atom]).
+schema(manifeste, perimetre/1, [atom]).
+schema(manifeste, comptes/2, [atom, entier]).
+schema(manifeste, hors_extraction/4, [texte, atom, atom, entier]).
+schema(manifeste, obligation/2, [texte, atom]).
+% --- violations.pl ---------------------------------------------------------------------------------------------------
+% violation(Regle, Nature, Objet, Detail) ; Nature : primaire | derivee(Regle0, Objet0)
+schema(violations, violation/4, [atom, un_de([atom, derivee_t]), terme, terme]).
+type(derivee_t, derivee(R, O)) :- atom(R), type(terme, O).
+% --- la configuration ------------------------------------------------------------------------------------------------
+schema(config, config/2, [atom, terme]).
+schema(config, jugement/10, [texte, terme, statut, source_j, methode_j, atom, atom, atom, atom, liste(atom)]).
+schema(config, postulat/6, [texte, atom, atom, atom, liste(atom), liste(atom)]).
+schema(config, individu/3, [texte, atom, liste(atom)]).
+schema(config, relation_individus/5, [texte, espece_i, texte, texte, atom]).
+schema(config, regle_passage/7, [texte, atom, atom, atom, atom, atom, liste(atom)]).
+schema(config, regle_statut/3, [texte, atom, atom]).
+schema(config, k_nomme/6, [texte, liste(atom), liste(atom), liste(atom), atom, atom]).
+schema(config, ressource/6, [texte, atom, atom, texte, atom, atom]).
+schema(config, licence/5, [texte, atom, atom, atom, atom]).
+% jugements écrits à la main, lus à part
+schema(jugements, jugement/10, [texte, terme, statut, source_j, methode_j, atom, atom, atom, atom, liste(atom)]).
+
+%!  terme_valide(+Fichier, +Terme, -Erreur)
+%   Erreur = [] si le terme est admis (foncteur/arité déclarés, types respectés), sinon la raison.
+terme_valide(Fichier, T, Err) :-
+    (   var(T) -> Err = variable
+    ;   \+ callable(T) -> Err = non_appelable(T)
+    ;   functor(T, N, A),
+        (   schema(Fichier, N/A, Types)
+        ->  T =.. [_|Args],
+            (   nth1(I, Args, Arg), nth1(I, Types, Ty), \+ type_ok(Ty, Arg)
+            ->  Err = argument_invalide(N/A, I, Ty, Arg)
+            ;   Err = []
+            )
+        ;   Err = terme_inattendu(N/A)
+        )
+    ).
+type_ok(Ty, Arg) :- catch(type(Ty, Arg), _, fail), !.
+
+% --- l'écriture canonique ---------------------------------------------------------------------------------------------
+options_ecriture([quoted(true), ignore_ops(true), max_depth(0), spacing(standard), character_escapes(true)]).
+
+ecrire_terme(S, T) :- options_ecriture(O), write_term(S, T, O), write(S, '.'), nl(S).
+terme_canonique(T, A) :-
+    options_ecriture(O), with_output_to(atom(A), write_term(T, O)).
+empreinte_terme(T, Hex) :-
+    terme_canonique(T, A), crypto_data_hash(A, Hex, [algorithm(sha256), encoding(utf8)]).
+
+% l'ordre d'écriture : par schéma puis ordre standard
+ordre_k(T, N-T) :- functor(T, F, A), findall(F/A, schema(k, F/A, _), L0), ( nth1(N, L0, F/A) -> true ; N = 9999 ).
+
+% --- les intermédiaires des jointures par tri et fusion (lignes `clé TAB terme`) ---------------------------------------
+schema(interm, ent/5, [atom, atom, atom, atom, liste(atom)]).     % entrée DBnary retenue : iri, étiquette, catégorie, catégorie dbnary, sens
+schema(interm, trad/4, [atom, atom, atom, atom]).                 % traduction : iri, entrée traduite, forme écrite, langue
+schema(interm, tr_lien/3, [atom, atom, atom]).                    % traduction retenue : iri, entrée, forme
+schema(interm, tr_sens/1, [atom]).                                % le sens que lie l'enrichissement
+schema(interm, aat_lien/3, [atom, atom, atom]).                   % terme AAT -> concept, genre du lien
+schema(interm, aat_lit/3, [atom, atom, atom]).                    % terme AAT : forme littérale, langue
+schema(k, mode_k/1, [atom]).

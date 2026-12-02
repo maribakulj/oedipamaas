@@ -1,0 +1,4 @@
+@prefix dbnary: <http://kaiko.getalp.org/dbnary#> .
+@prefix dbn-fra: <http://kaiko.getalp.org/dbnary/fra/> .
+
+dbn-fra:__tr_eng_1_machin__nom__1 dbnary:isTranslationOf dbn-fra:__ws_1_machin__nom__1 .
