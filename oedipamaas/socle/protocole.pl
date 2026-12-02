@@ -221,7 +221,7 @@ racine(D, E) :- is_dict(D), enfant('', D, interruption, nul_ou(c_interruption), 
 racine(D, E) :- is_dict(D), enfant('', D, erreur, c_erreur, E).
 racine(D, E) :- is_dict(D), enfant('', D, codes, sauf_erreur(D, c_codes(D)), E).
 racine(D, E) :- is_dict(D), enfant('', D, ecartes, sauf_erreur(D, c_ecartes(D)), E).
-racine(D, E) :- is_dict(D), enfant('', D, diagnostic, c_diagnostic, E).
+racine(D, E) :- is_dict(D), enfant('', D, diagnostic, c_diagnostic(D), E).
 racine(D, E) :- is_dict(D), enfant('', D, couts_ms, sauf_erreur(D, c_couts(D)), E).
 racine(D, E) :- is_dict(D), enfant('', D, historique, c_historique(D), E).
 racine(D, E) :- is_dict(D), \+ get_dict(historique, D, _), absence_d_historique(D, E).
@@ -249,8 +249,8 @@ c_complet(D, Ch, X, E) :-
 
 c_qualification(D, Ch, X, E) :-
     (   \+ ( string(X), X \== "" ) -> err(Ch, "chaîne non vide attendue (E9)", E)
-    ;   get_dict(raisonneur, D, "historique-t1t2"), X \== "baseline historique"
-    ->  err(Ch, "le chemin historique porte « baseline historique »", E)
+    ;   get_dict(raisonneur, D, "historique-t1t2"), \+ sub_string(X, 0, _, _, "baseline historique")
+    ->  err(Ch, "le chemin historique porte « baseline historique », puis ses limites déclarées", E)
     ;   get_dict(raisonneur, D, "noyau-0.3"), \+ sub_string(X, _, _, _, "non qualifié pour la production")
     ->  err(Ch, "le noyau se dit « non qualifié pour la production »", E)
     ).
@@ -271,7 +271,8 @@ versions_noyau(D, Ch, X, E) :-
 % les réglages : le délai, le budget et la garde sont toujours donnés ; la garde vaut 2 * delai_ms + 5000 (4e précision) ;
 % les autres réglages qui changent la sortie (E10) sont facultatifs
 c_reglages(Ch, R, E) :-
-    objet(Ch, R, [refonte, genre_par_defaut, surete, budget, delai_ms, garde_ms], [ancrage, sans_sens, sens_en], E).
+    objet(Ch, R, [refonte, genre_par_defaut, surete, budget, delai_ms, garde_ms, delai_doux], [ancrage, sans_sens, sens_en], E).
+c_reglages(Ch, R, E) :- enfant(Ch, R, delai_doux, c_delai_doux, E).
 c_reglages(Ch, R, E) :- enfant(Ch, R, refonte, t_bool, E).
 c_reglages(Ch, R, E) :- enfant(Ch, R, genre_par_defaut, genre_ch, E).
 c_reglages(Ch, R, E) :- enfant(Ch, R, surete, t_liste_chaines, E).
@@ -286,6 +287,8 @@ c_reglages(Ch, R, E) :- enfant(Ch, R, ancrage, t_chaine, E).
 c_reglages(Ch, R, E) :- enfant(Ch, R, sans_sens, t_bool, E).
 c_reglages(Ch, R, E) :- enfant(Ch, R, sens_en, t_chaine, E).
 genre_ch(Ch, X, E) :- genres(Gs), t_vocabulaire(Gs, Ch, X, E).
+% le délai doux : l'enveloppe de satisfaction:resoudre_une/5 (noyau), ou aucun (la baseline : interruption dure)
+c_delai_doux(Ch, X, E) :- t_vocabulaire_chaines(["enveloppe_resoudre_une", "aucun"], Ch, X, E).
 
 c_interruption(Ch, X, E) :-
     (   objet(Ch, X, [cause, phase], [], E)
@@ -301,14 +304,23 @@ c_erreur(Ch, X, E) :-
     ;   enfant(Ch, X, code, c_code_erreur, E)
     ;   enfant(Ch, X, champ, t_chaine_ou_nul, E)
     ;   enfant(Ch, X, message, t_chaine, E)
+    ;   noeud(X, code, "delai_depasse"), noeud(X, champ, Cp), Cp \== null,
+        sous(Ch, champ, Cc), err(Cc, "pour delai_depasse, le champ de l'erreur est nul", E)
     ).
 c_code_erreur(Ch, X, E) :- codes_d_erreur(Cs), t_vocabulaire(Cs, Ch, X, E).
 
-c_diagnostic(Ch, X, E) :-
+c_diagnostic(D, Ch, X, E) :-
     X \== null,
     (   objet(Ch, X, [sans_suffisante], [], E)
-    ;   enfant(Ch, X, sans_suffisante, t_liste_chaines, E)
+    ;   enfant(Ch, X, sans_suffisante, sans_suffisante_ou_nul(D), E)
     ).
+% ce qu'un document interrompu n'a pas pu calculer est null, et non [] (5e précision)
+sans_suffisante_ou_nul(D, Ch, X, E) :-
+    (   X == null -> ( \+ interrompu(D) -> err(Ch, "null seulement dans un document interrompu", E) ; fail )
+    ;   X == [], interrompu(D) -> err(Ch, "un document interrompu n'a pas pu calculer sans_suffisante : null, et non [] (5e précision)", E)
+    ;   t_liste_chaines(Ch, X, E)
+    ).
+interrompu(D) :- noeud(D, interruption, I), I \== null.
 
 c_couts(D, Ch, X, E) :-
     phases_couts(Ps),
@@ -339,6 +351,8 @@ c_codes(D, Ch, X, E) :-
     ;   get_dict(erreur, D, Er), Er \== null, X \== [] -> err(Ch, "un document en erreur n'a aucun code", E)
     ;   get_dict(raisonneur, D, "historique-t1t2"), X \== [] -> err(Ch, "le chemin historique laisse codes vide", E)
     ;   nth1(I, X, C), sous(Ch, I, Ci), un_code(Ci, C, E)
+    ;   nth1(I, X, C), noeud(C, notation, N), nth1(J, X, C2), J < I, noeud(C2, notation, N),
+        sous(Ch, I, Ci), sous(Ci, notation, Cn), err(Cn, "un code apparaît une seule fois par document (E6)", E)
     ).
 
 un_code(Ch, C, E) :- objet(Ch, C, [notation, satisfaction, compilation, qualification, exploitabilite, hypotheses, complet,
@@ -360,7 +374,8 @@ c_satisfaction(Ch, S, E) :- enfant(Ch, S, necessaire, nul_ou(t_bool), E).
 c_satisfaction(Ch, S, E) :- enfant(Ch, S, preuves, t_liste(c_preuve), E).
 c_statut(Ch, X, E) :- statuts_noyau(Ss), t_vocabulaire(Ss, Ch, X, E).
 
-c_preuve(Ch, P, E) :- objet(Ch, P, [referents, belnap, derivation, certification, hypotheses, terme], [], E).
+c_preuve(Ch, P, E) :- objet(Ch, P, [referents, belnap, derivation, certification, verificateur, hypotheses, terme], [], E).
+c_preuve(Ch, P, E) :- enfant(Ch, P, verificateur, c_verdict, E).
 c_preuve(Ch, P, E) :- enfant(Ch, P, referents, c_referents, E).
 c_preuve(Ch, P, E) :- enfant(Ch, P, belnap, c_belnap, E).
 c_preuve(Ch, P, E) :- enfant(Ch, P, derivation, c_signes, E).
@@ -376,6 +391,16 @@ c_preuve(Ch, P, E) :-
     ->  Motif = "une certification positive vraie suppose la valeur de Belnap V"
     ),
     sous(Ch, 'certification/positive', C), err(C, Motif, E).
+% le verdict du vérificateur de la preuve (5e précision) : certification.positive vrai exige « accepte » ; une preuve rejetée
+% a C+ faux ; une preuve de code n'est jamais une réfutation (C- vrai : L6)
+c_preuve(Ch, P, E) :-
+    noeud(P, certification, Ce), noeud(Ce, positive, true), noeud(P, verificateur, V), V \== "accepte",
+    sous(Ch, 'certification/positive', C), err(C, "une certification positive vraie exige verificateur: accepte", E).
+c_preuve(Ch, P, E) :-
+    noeud(P, certification, Ce), noeud(Ce, negative, true),
+    sous(Ch, 'certification/negative', C),
+    err(C, "une réfutation va dans ecartes, jamais dans les preuves d'un code (L6)", E).
+c_verdict(Ch, X, E) :- t_vocabulaire_chaines(["accepte", "rejete", "non_verifie"], Ch, X, E).
 c_belnap(Ch, X, E) :- belnap(Bs), t_vocabulaire_chaines(Bs, Ch, X, E).
 c_signes(Ch, X, E) :-
     (   objet(Ch, X, [positive, negative], [], E)
@@ -432,7 +457,8 @@ c_detail(_, false, Det, Ch, E) :- \+ ( string(Det), Det \== "" ), err(Ch, "une r
 % --- Les réfutations -----------------------------------------------------------------------------------------------------
 
 c_ecartes(D, Ch, X, E) :-
-    (   X == null -> fail
+    (   X == null -> ( get_dict(erreur, D, null), \+ interrompu(D) -> err(Ch, "null seulement dans un document interrompu", E) ; fail )
+    ;   X == [], interrompu(D), get_dict(erreur, D, null) -> err(Ch, "un document interrompu n'a pas pu calculer ecartes : null, et non [] (5e précision)", E)
     ;   \+ is_list(X) -> err(Ch, "liste attendue", E)
     ;   get_dict(erreur, D, Er), Er \== null, X \== [] -> err(Ch, "un document en erreur n'a aucune réfutation", E)
     ;   get_dict(raisonneur, D, "historique-t1t2"), X \== [] -> err(Ch, "le chemin historique n'a pas de réfutation", E)
@@ -440,9 +466,12 @@ c_ecartes(D, Ch, X, E) :-
     ).
 un_ecarte(Ch, X, E) :- objet(Ch, X, [notation, portee, referents, fondements], [], E).
 un_ecarte(Ch, X, E) :- enfant(Ch, X, notation, t_chaine, E).
-un_ecarte(Ch, X, E) :- enfant(Ch, X, portee, t_chaine, E).          % la portée n'est jamais vide (D31)
+un_ecarte(Ch, X, E) :- enfant(Ch, X, portee, c_portee, E).          % la portée n'est jamais vide (D31)
 un_ecarte(Ch, X, E) :- enfant(Ch, X, referents, c_referents, E).
 un_ecarte(Ch, X, E) :- enfant(Ch, X, fondements, t_liste_chaines_non_vide, E).   % chaque réfutation a ses fondements
+
+% avec le noyau 0.3, la portée d'une réfutation est la substitution : il n'a pas de réfutation de la notation (D31)
+c_portee(Ch, X, E) :- X \== "substitution", err(Ch, "la portée d'une réfutation vaut « substitution » avec le noyau 0.3", E).
 
 % --- La cohérence ------------------------------------------------------------------------------------------------------------
 
@@ -488,6 +517,10 @@ coherence_statut(Ch, C, S, E) :-
     preuves_du(C, Ps), liste_de(C, hypotheses, Hs), statuts_avec_preuves(Sp),
     (   S \== etabli, memberchk(S, Sp), Ps == []
     ->  sous(Ch, 'satisfaction/preuves', P), err(P, "un code de ce statut a au moins une preuve", E)
+    ;   S == rejete_par_le_verificateur,
+        \+ ( member(Pr, Ps), noeud(Pr, verificateur, V), V \== "accepte" )
+    ->  sous(Ch, 'satisfaction/statut', P),
+        err(P, "un code rejeté par le vérificateur a une preuve dont le verdict n'est pas « accepte »", E)
     ;   memberchk(S, [conditionnel, conditionnel_par_derivation]), Hs == []
     ->  sous(Ch, 'satisfaction/statut', P), err(P, "un code conditionnel a des hypothèses", E)
     ;   memberchk(S, [conditionnel, conditionnel_par_derivation]),

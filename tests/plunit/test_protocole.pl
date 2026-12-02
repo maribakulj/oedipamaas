@@ -408,10 +408,24 @@ test(delai_interrompu_garde_ses_codes) :-
         [ _{code: "budget_interrompu", disponible: true, detail: _{delai_ms: 1}}, HypReq | T ], D4, D),
     valide(D, Es), assertion(Es == []).
 
-test(interrompu_pendant_la_lecture_a_zero_code) :-             % limite : « une liste codes vide et complet faux »
-    doc_conforme(D0), maj([complet], false, D0, D1), maj([codes], [], D1, D2), maj([ecartes], [], D2, D3),
-    maj([interruption], _{cause: "delai", phase: "lecture"}, D3, D),
+% 4e précision : interrompu pendant la lecture, `codes` vaut [] ; 5e précision : `ecartes` et `diagnostic.sans_suffisante`, non
+% calculés, valent null (et non [])
+doc_interrompu_en_lecture(Doc) :-
+    doc_conforme(D0), maj([complet], false, D0, D1), maj([codes], [], D1, D2), maj([ecartes], null, D2, D3),
+    maj([diagnostic], _{sans_suffisante: null}, D3, D4),
+    maj([interruption], _{cause: "delai", phase: "lecture"}, D4, Doc).
+
+test(interrompu_pendant_la_lecture_a_zero_code) :-
+    doc_interrompu_en_lecture(D), get_dict(codes, D, Cs), assertion(Cs == []),
     valide(D, Es), assertion(Es == []).
+
+test(interrompu_pendant_la_lecture_avec_ecartes_vide_est_refuse) :-
+    doc_interrompu_en_lecture(D0), maj([ecartes], [], D0, D),
+    refuse(D, Es), assertion(nomme(Es, [ecartes])).
+
+test(interrompu_pendant_la_lecture_avec_sans_suffisante_vide_est_refuse) :-
+    doc_interrompu_en_lecture(D0), maj([diagnostic], _{sans_suffisante: []}, D0, D),
+    refuse(D, Es), assertion(nomme(Es, [diagnostic, sans_suffisante])).
 
 test(interruption_toutes_les_phases, [forall(member(P, ["lecture", "compilation", "satisfaction", "verification", "traduction"]))]) :-
     doc_interrompu(D0), maj([interruption, phase], P, D0, D), valide(D, Es), assertion(Es == []).
@@ -459,6 +473,34 @@ test(connaissances_listes_sont_acceptees_hors_noyau_0_3) :-    % limite : seul �
     doc_conforme(D0), maj([codes, 1, qualification, connaissances_non_attestees], ["a"], D0, D1),
     maj([codes, 1, qualification, connaissances_contestees], ["b"], D1, D),
     valide(D, Es), assertion(Es == []).
+
+% 5e précision : `necessaire` a trois valeurs ; chaque preuve porte le verdict du vérificateur
+test(verificateur_toutes_les_valeurs, [forall(member(V, ["accepte", "rejete", "non_verifie"]))]) :-
+    % `rejete` et `non_verifie` : C+ faux (seul `accepte` permet C+ vrai)
+    muter(maj([codes, 1, satisfaction, preuves, 0, verificateur], V), D), valide(D, Es), assertion(Es == []).
+
+test(preuve_rejetee_restituee_avec_son_verdict) :-
+    doc_conforme(D0), code_rejete(C), maj([codes, 0], C, D0, D),
+    get_dict(codes, D, [C0|_]), get_dict(satisfaction, C0, S0), get_dict(preuves, S0, [P|_]),
+    get_dict(verificateur, P, V), assertion(V == "rejete"),
+    get_dict(certification, P, Ce), get_dict(positive, Ce, Pos), assertion(Pos == false),
+    valide(D, Es), assertion(Es == []).
+
+test(portee_substitution_est_acceptee) :-
+    doc_conforme(D), get_dict(ecartes, D, [E]), get_dict(portee, E, P), assertion(P == "substitution"),
+    valide(D, Es), assertion(Es == []).
+
+test(document_interrompu_a_null_pour_les_listes_non_calculees) :-
+    doc_interrompu(D0), get_dict(ecartes, D0, Ec), assertion(Ec == null),
+    maj([diagnostic], _{sans_suffisante: null}, D0, D), valide(D, Es), assertion(Es == []).
+
+test(delai_depasse_a_un_champ_nul) :-
+    doc_erreur_code(delai_depasse, D), get_dict(erreur, D, E), get_dict(champ, E, Ch), assertion(Ch == null),
+    valide(D, Es), assertion(Es == []).
+
+test(delai_doux_declare) :-
+    doc_conforme(D), get_dict(versions, D, V), get_dict(reglages, V, R), get_dict(delai_doux, R, X),
+    assertion(X == "enveloppe_resoudre_une"), valide(D, Es), assertion(Es == []).
 
 :- end_tests(precisions_acceptees).
 
@@ -613,6 +655,64 @@ test(conditionnel_sans_hypotheses_mais_avec_la_raison) :-      % le mutant : la 
     maj([codes, 1, satisfaction, preuves, 0, hypotheses], [], D0, D),
     refuse(D, Es), assertion(nomme_un_de(Es, [[codes, 1, hypotheses], [codes, 1, satisfaction, statut]])).
 
+% 5e précision
+test(verificateur_absent) :-
+    muter(sup([codes, 1, satisfaction, preuves, 0, verificateur]), D),
+    refuse(D, Es), assertion(nomme(Es, [codes, 1, satisfaction, preuves, 0, verificateur])).
+
+test(verificateur_hors_vocabulaire, [forall(member(V, ["ok", "accepté", "", "inconnu"]))]) :-
+    muter(maj([codes, 1, satisfaction, preuves, 0, verificateur], V), D),
+    refuse(D, Es), assertion(nomme(Es, [codes, 1, satisfaction, preuves, 0, verificateur])).
+
+test(certification_vraie_sans_verdict_accepte, [forall(member(V, ["rejete", "non_verifie"]))]) :-
+    muter(maj([codes, 0, satisfaction, preuves, 0, verificateur], V), D),        % la preuve du premier code a C+ vrai
+    refuse(D, Es),
+    assertion(nomme_un_de(Es, [[codes, 0, satisfaction, preuves, 0, verificateur],
+                               [codes, 0, satisfaction, preuves, 0, certification, positive]])).
+
+test(preuve_c_moins_vraie_dans_un_code) :-                     % L6 : une réfutation va dans ecartes, jamais dans les preuves d'un code
+    muter(maj([codes, 1, satisfaction, preuves, 0, certification, negative], true), D),
+    refuse(D, Es),
+    assertion(nomme_un_de(Es, [[codes, 1, satisfaction, preuves, 0, certification, negative], [codes, 1, satisfaction, preuves]])).
+
+test(portee_de_ecartes_autre_que_substitution, [forall(member(P, ["notation", "oeuvre", "globale"]))]) :-
+    muter(maj([ecartes, 0, portee], P), D), refuse(D, Es), assertion(nomme(Es, [ecartes, 0, portee])).
+
+test(un_code_en_double) :-                                     % E6 : une seule fois par document
+    doc_conforme(D0), get_dict(codes, D0, [C1|Reste]),
+    maj([codes], [C1, C1|Reste], D0, D),
+    refuse(D, Es), assertion(nomme_un_de(Es, [[codes, 1, notation], [codes, 0, notation], [codes]])).
+
+test(un_code_en_double_meme_notation_autres_champs) :-         % limite : seule la notation se répète
+    muter(maj([codes, 1, notation], "25F23(LION)"), D),
+    refuse(D, Es), assertion(nomme_un_de(Es, [[codes, 1, notation], [codes, 0, notation], [codes]])).
+
+test(delai_depasse_avec_un_champ_non_nul) :-
+    doc_erreur_code(delai_depasse, D0), maj([erreur, champ], "id", D0, D),
+    refuse(D, Es), assertion(nomme(Es, [erreur, champ])).
+
+test(interrompu_avec_ecartes_vide_au_lieu_de_null) :-          % « null, et non [] » pour ce qu'il n'a pas pu calculer
+    doc_interrompu(D0), maj([ecartes], [], D0, D), refuse(D, Es), assertion(nomme(Es, [ecartes])).
+
+test(interrompu_avec_sans_suffisante_vide) :-
+    doc_interrompu(D0), maj([diagnostic], _{sans_suffisante: []}, D0, D),
+    refuse(D, Es), assertion(nomme(Es, [diagnostic, sans_suffisante])).
+
+test(ecartes_null_dans_un_document_complet) :-                 % null dit « non calculé » : contradictoire avec un document complet
+    muter(maj([ecartes], null), D), refuse(D, Es), assertion(nomme(Es, [ecartes])).
+
+test(delai_doux_absent) :-
+    muter(sup([versions, reglages, delai_doux]), D),
+    refuse(D, Es), assertion(nomme(Es, [versions, reglages, delai_doux])).
+
+test(delai_doux_autre_que_l_enveloppe) :-
+    muter(maj([versions, reglages, delai_doux], "temps_s"), D),
+    refuse(D, Es), assertion(nomme(Es, [versions, reglages, delai_doux])).
+
+test(necessaire_texte_du_noyau) :-                             % trois valeurs : true, false, null ; pas le statut du noyau en texte
+    muter(maj([codes, 1, satisfaction, necessaire], "incomplet"), D),
+    refuse(D, Es), assertion(nomme(Es, [codes, 1, satisfaction, necessaire])).
+
 :- end_tests(precisions_refusees).
 
 
@@ -697,6 +797,19 @@ test(les_hypotheses_d_une_preuve_rejetee_sont_restituees) :-
     lire(P2, [hypotheses], Hs2), assertion(length(Hs2, 1)),
     Hs2 = [H], lire(H, [nature], Nat), assertion(Nat == "sens_suppose"),
     lire(J, [hypotheses], Hc), assertion(length(Hc, 1)).
+
+test(un_code_rejete_a_une_preuve_rejetee_avec_c_plus_faux) :-
+    % 5e précision : chaque preuve porte son verdict ; C+ vrai exige `accepte` ; une preuve rejetée a C+ faux et reste
+    % restituée. Le code est rejeté : au moins une de ses preuves ne l'est pas `accepte`.
+    notation_d_essai(N), terme_rejete(N, T), traduit(T, J, _),
+    lire(J, [satisfaction, preuves], Ps),
+    forall(member(P, Ps),
+           ( lire(P, [verificateur], V), assertion(memberchk(V, ["accepte", "rejete", "non_verifie"])),
+             lire(P, [certification, positive], CP),
+             (   CP == true -> assertion(V == "accepte") ; true ),
+             (   V == "accepte" -> true ; assertion(CP == false) ),
+             lire(P, [certification, negative], CN), assertion(CN == false) )),
+    assertion(( member(P, Ps), lire(P, [verificateur], V), V \== "accepte" )).
 
 test(un_code_rejete_n_est_pas_exploitable) :-
     notation_d_essai(N), terme_rejete(N, T), traduit(T, J, _),

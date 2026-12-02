@@ -21,6 +21,7 @@ OEDIPAMAAS_MODELES) ; sinon il est sauté, comme les tests plunit de bout en bou
 un lot par chemin, lancé une fois pour tout le module."""
 import json
 import os
+import re
 import shutil
 import subprocess
 import tarfile
@@ -206,6 +207,8 @@ def test_raisonneur_noyau_et_qualification(sorties):
         assert l["raisonneur"] == "noyau-0.3"
         assert isinstance(l["qualification"], str) and l["qualification"].strip()
         assert "non qualifié pour la production" in l["qualification"], l["qualification"]
+        # 5e précision : « `qualification` signale la limite de `ecartes` du noyau 0.3 »
+        assert re.search(r"[eé]cartes", l["qualification"]), l["qualification"]
 
 
 def test_le_noyau_n_affirme_aucune_famille_justifiee(sorties):
@@ -234,6 +237,8 @@ def test_versions_et_reglages(sorties):
         # 4e précision : « delai_ms vaut 30 000 et le budget 300 000 appuis par requête » ; garde = 2 delai_ms + 5 000
         r = v["reglages"]
         assert r["budget"] == 300000 and r["delai_ms"] == 30000 and r["garde_ms"] == 65000, r
+        # 5e précision : `versions.reglages` déclare le délai doux par enveloppe
+        assert r["delai_doux"] == "enveloppe_resoudre_une", r
 
 
 # --- les quatre dimensions ----------------------------------------------------------------------------------------
@@ -435,7 +440,10 @@ def test_historique_est_une_baseline_identifiee(sorties):
     "baseline historique"`, avec les trois listes dans `historique`, sans mélange avec `codes`."""
     for l in sorties["historique"][1]:
         assert l["raisonneur"] == "historique-t1t2"
-        assert l["qualification"] == "baseline historique"
+        # 5e précision : « ce défaut est déclaré dans `qualification` de la baseline » (elle avale l'interruption à un endroit
+        # localisé) : la qualification commence par « baseline historique » et dit ce défaut
+        assert l["qualification"].startswith("baseline historique"), l["qualification"]
+        assert "interruption" in l["qualification"].lower() or "délai" in l["qualification"].lower(), l["qualification"]
         assert l["protocole"] == "1.0"
         assert set(l["historique"]) >= {"etablis", "candidats", "contredits"}, l["historique"]
         anciens = {x["code"] for k in ("etablis", "candidats", "contredits") for x in l["historique"][k]}
@@ -659,6 +667,10 @@ def test_delai_court_donne_un_document_incomplet_qui_garde_ce_qu_il_a_calcule(de
                 assert l["codes"] == [], l["document"]
         else:
             assert l["erreur"]["code"] == "delai_depasse" and not l.get("codes"), l["erreur"]
+            assert l["erreur"]["champ"] is None, l["erreur"]            # 5e précision : `champ` nul pour un délai dépassé
+        if l["erreur"] is None:
+            # 5e précision : un document interrompu a `null`, et non `[]`, pour les listes qu'il n'a pas pu calculer
+            assert l["ecartes"] is None, (l["document"], l["ecartes"])
 
 
 def test_delai_court_est_compte_dans_le_manifeste(delais):
@@ -681,6 +693,7 @@ def test_la_baseline_obeit_au_delai(delais):
         else:
             assert l["erreur"]["code"] == "delai_depasse" and l["complet"] is False and not l.get("codes"), l
             assert l["interruption"]["cause"] == "delai", l
+            assert l["erreur"]["champ"] is None, l["erreur"]
 
 
 def test_delai_depasse_sur_la_baseline(long_document):
@@ -691,6 +704,7 @@ def test_delai_depasse_sur_la_baseline(long_document):
     l = lignes[0]
     assert l["erreur"] is not None and l["erreur"]["code"] == "delai_depasse", l.get("erreur")
     assert l["complet"] is False and not l.get("codes") and l["raisonneur"] == "historique-t1t2"
+    assert l["erreur"]["champ"] is None, l["erreur"]
     assert manif["incomplets"] == 1 and manif["erreurs"] == 1, manif
 
 
@@ -802,6 +816,16 @@ def test_chaque_preuve_garde_ses_hypotheses_et_le_code_leur_reunion(sorties):
         for p in preuves:
             if p["certification"]["positive"]:
                 assert p["derivation"]["positive"] is True and p["belnap"] == "V", (d, c["notation"], p)
+            # 5e précision : le verdict du vérificateur par preuve ; C+ vrai exige `accepte` ; une preuve rejetée a C+ faux ;
+            # aucune preuve C- dans les preuves d'un code (L6 : une réfutation va dans `ecartes`)
+            assert p["verificateur"] in ("accepte", "rejete", "non_verifie"), (d, c["notation"], p)
+            if p["certification"]["positive"]:
+                assert p["verificateur"] == "accepte", (d, c["notation"], p)
+            if p["verificateur"] != "accepte":
+                assert p["certification"]["positive"] is False, (d, c["notation"], p)
+            assert p["certification"]["negative"] is False, (d, c["notation"], p)
+        if statut(c) == "rejete_par_le_verificateur":
+            assert any(p["verificateur"] != "accepte" for p in preuves), (d, c["notation"])
         if statut(c) == "conditionnel":
             assert c["hypotheses"] and all(p["certification"]["positive"] is False for p in preuves), (d, c["notation"])
         if statut(c) == "etabli":
@@ -809,14 +833,21 @@ def test_chaque_preuve_garde_ses_hypotheses_et_le_code_leur_reunion(sorties):
 
 
 def test_la_satisfaction_porte_necessaire(sorties):
-    """4e précision : `satisfaction.necessaire` est un booléen (la condition nécessaire est satisfaite), ou `null` quand la
-    requête n'a pas de condition nécessaire (sans objet). Il n'est jamais `false` pour une requête sans condition."""
+    """5e précision : `satisfaction.necessaire` vaut `true` (établie, avec ou sans hypothèses), `false` (non établie au terme
+    d'un calcul complet), ou `null` (pas de condition nécessaire, ou calcul `incomplet`)."""
     tous = codes_de(sorties)
     assert tous
     for d, c in tous:
         assert c["satisfaction"]["necessaire"] in (True, False, None), (d, c["notation"], c["satisfaction"])
-    # le champ est bien exercé : au moins une valeur booléenne dans le lot
-    assert any(isinstance(c["satisfaction"]["necessaire"], bool) or c["satisfaction"]["necessaire"] is None for _, c in tous)
+
+
+def test_un_code_n_apparait_qu_une_fois_par_document(sorties):
+    """5e précision (E6) : un code apparaît une seule fois par document."""
+    for nom in ("noyau", "budget", "budget_defaut"):
+        for l in sorties[nom][1]:
+            notations = [c["notation"] for c in l["codes"]]
+            assert len(notations) == len(set(notations)), (nom, l["document"],
+                                                            [n for n in set(notations) if notations.count(n) > 1])
 
 
 def test_la_phase_compilation_est_mesuree(sorties):
@@ -865,3 +896,80 @@ def test_texte_unique_code_de_sortie_et_sortie_conforme(sorties):
     l = json.loads(p.stdout)
     assert l["erreur"] is None and l["raisonneur"] == "noyau-0.3" and l["protocole"] == "1.0"
     assert valider_lignes(sorties["dossier"], "texte_unique", [l]) == [[]]
+
+
+# --- 5e précision : les contre-exemples de la contre-revue ------------------------------------------------------------
+
+TEXTE_11G = ("Saint Jérôme est assis dans son étude, un lion couché à ses pieds. Sur la table, un crâne et un livre ouvert. "
+             "Un ange joue du luth. Il n'y a pas de cheval. Un homme tue un dragon avec une lance.")
+TEXTE_BASELINE_COURT = "Saint Jérôme dans son étude, avec un lion, un crâne et un sablier. Par la fenêtre, un paysage avec une ville."
+
+
+@pytest.fixture(scope="module")
+def contre_exemples(tmp_path_factory):
+    d = tmp_path_factory.mktemp("contre")
+    doc = {"texte": TEXTE_11G, "langue": "fr", "options": {"diagnostic": True}}
+    noyau = lot(d, "noyau_6000", [{**doc, "id": "d6000", "options": {**doc["options"], "delai_ms": 6000}},
+                                   {**doc, "id": "complet", "options": {**doc["options"], "delai_ms": 300000}}],
+                timeout=900)
+    bases = [{"id": f"t_d{x}", "texte": TEXTE_BASELINE_COURT, "langue": "fr", "options": {"delai_ms": x}} for x in (5, 20, 50)]
+    bases.append({"id": "t_sans", "texte": TEXTE_BASELINE_COURT, "langue": "fr"})
+    hist = lot(d, "baseline_delais", bases, "--raisonneur", "historique-t1t2", timeout=300)
+    for nom, r in (("noyau", noyau), ("historique", hist)):
+        assert r[0].returncode == 0, f"{nom} : code {r[0].returncode}\n{r[0].stdout}\n{r[0].stderr}"
+    return {"noyau": noyau, "historique": hist, "dossier": d}
+
+
+def test_necessaire_d_un_code_interrompu_n_est_jamais_faux(contre_exemples):
+    """5e précision : `necessaire` est `false` seulement au terme d'un calcul complet ; un calcul interrompu ne donne jamais
+    `false` (D32). Le document à 6 000 ms interrompt la satisfaction ; dans le calcul complet, les codes dont la nécessaire est
+    vraie (11G) doivent rester `true` ou `null`, jamais `false`."""
+    _, (court, ref), _ = contre_exemples["noyau"]
+    assert ref["complet"] is True and ref["interruption"] is None, "le calcul de référence (300 s) n'a pas fini : " + str(ref["interruption"])
+    if court["complet"] is True:
+        pytest.skip("le document à 6 000 ms n'a pas été interrompu sur cette machine : la propriété n'est pas exercée")
+    if not court["codes"]:
+        pytest.skip(f"le document à 6 000 ms est interrompu avant la satisfaction ({court['interruption']}) : "
+                    "la propriété n'est pas exercée")
+    vrai_en_ref = {c["notation"] for c in ref["codes"] if c["satisfaction"]["necessaire"] is True}
+    assert vrai_en_ref, "aucune nécessaire vraie dans le calcul complet : le cas n'est pas exercé"
+    faux = [c["notation"] for c in court["codes"] if c["notation"] in vrai_en_ref and c["satisfaction"]["necessaire"] is False]
+    assert faux == [], faux
+    # un code dont le calcul est interrompu (`complet: false` à cause du délai) ne dit jamais `false` sur une nécessaire vraie
+    assert all(c["satisfaction"]["necessaire"] in (True, None) for c in court["codes"] if c["notation"] in vrai_en_ref)
+
+
+def test_le_document_interrompu_a_null_pour_les_listes_non_calculees(contre_exemples):
+    """5e précision : un document interrompu a `null`, et non `[]`, pour toute liste qu'il n'a pas pu calculer
+    (`ecartes`, `diagnostic.sans_suffisante`) ; un document complet garde des listes."""
+    _, (court, ref), _ = contre_exemples["noyau"]
+    assert isinstance(ref["ecartes"], list) and isinstance(ref["diagnostic"]["sans_suffisante"], list)
+    if court["complet"] is True:
+        pytest.skip("le document à 6 000 ms n'a pas été interrompu sur cette machine")
+    assert court["ecartes"] is None, court["ecartes"]
+    assert court["diagnostic"] is None or court["diagnostic"]["sans_suffisante"] is None, court["diagnostic"]
+
+
+def test_le_document_interrompu_et_le_complet_sont_conformes(contre_exemples):
+    _, lignes, _ = contre_exemples["noyau"]
+    assert valider_lignes(contre_exemples["dossier"], "noyau_6000", lignes) == [[] for _ in lignes]
+
+
+def test_la_baseline_controle_le_delai_apres_coup(contre_exemples):
+    """5e précision : « le délai de la baseline se contrôle aussi après coup, dans la commande : si le temps écoulé dépasse
+    `delai_ms`, le document est `delai_depasse`, sans codes ». T1/T2 prend 84 à 173 ms de raisonnement sur ce texte : des
+    délais de 5, 20 et 50 ms sont dépassés ; sans délai explicite (30 000 ms) le document est complet."""
+    _, lignes, manif = contre_exemples["historique"]
+    par_id = {l["document"]: l for l in lignes}
+    for i in ("t_d5", "t_d20", "t_d50"):
+        l = par_id[i]
+        assert l["erreur"] is not None and l["erreur"]["code"] == "delai_depasse", (i, l.get("erreur"))
+        assert l["erreur"]["champ"] is None and l["complet"] is False and not l.get("codes"), (i, l)
+    l = par_id["t_sans"]
+    assert l["erreur"] is None and l["complet"] is True and l["historique"]["etablis"], l
+    assert manif["incomplets"] == 3 and manif["erreurs"] == 3, manif
+
+
+def test_les_documents_de_la_baseline_en_retard_sont_conformes(contre_exemples):
+    _, lignes, _ = contre_exemples["historique"]
+    assert valider_lignes(contre_exemples["dossier"], "baseline_delais", lignes) == [[] for _ in lignes]

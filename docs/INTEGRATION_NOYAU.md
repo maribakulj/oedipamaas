@@ -237,6 +237,9 @@ défaut 9.**
   - **Chaque preuve porte le verdict du vérificateur :** `verificateur` vaut `accepte`, `rejete` ou `non_verifie`.
     - `certification.positive: true` exige `verificateur: accepte`.
     - Une preuve rejetée a `certification.positive: false`, et elle reste restituée avec son verdict.
+    - Un code `rejete_par_le_verificateur` a au moins une preuve dont le verdict n'est pas `accepte`. Le verdict est noté
+      par une enveloppe autour de `verificateur:verifier/5`, qui ne change aucun résultat : la revue de sûreté l'a vérifié
+      sur 1 283 codes, empreintes comprises. Il n'est jamais déduit du statut.
   - **Les preuves d'un code** sont celles de sa dérivation positive. Une réfutation pour une substitution va dans `ecartes`,
     jamais dans les `preuves` d'un code (L6) : un code dont une preuve a `certification.negative: true` est non conforme.
   - **Dans `ecartes`,** la portée vaut `substitution` avec le noyau 0.3. Le noyau n'a pas de réfutation de la notation

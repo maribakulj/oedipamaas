@@ -372,7 +372,21 @@ installer_mesures :-
            ( atom_concat(mesure_, Phase, Id),
              phase_du_cout(Phase, PhaseCour),
              wrap_predicate(M:H, Id, W, oedipamaas:mesure_phase(Phase, PhaseCour, W)) )),
-    wrap_predicate(satisfaction:resoudre_une(_, _, _, Q, IdR), delai_requete, W2, oedipamaas:delai_requete(Q, IdR, W2)).
+    wrap_predicate(satisfaction:resoudre_une(_, _, _, Q, IdR), delai_requete, W2, oedipamaas:delai_requete(Q, IdR, W2)),
+    wrap_predicate(verificateur:verifier(_, _, _, P, V), verdict_preuve, W3, oedipamaas:noter_verdict(P, V, W3)).
+
+% Le verdict du vérificateur par preuve (5e précision). codage.pl appelle verifier(K, G, Q, P, accepte) sur chaque preuve d'un
+% code et s'arrête à la première qui échoue : réussite = accepte, échec = rejete ; une preuve jamais examinée n'a pas de verdict
+% (non_verifie dans la sortie). Le verdict n'est noté que d'après l'appel : rien n'est déduit du statut du code.
+:- dynamic verdict_preuve/2.
+noter_verdict(P, V, Goal) :-
+    (   call(Goal)
+    ->  ( V == accepte -> Verdict = "accepte" ; Verdict = "rejete" ), noter_verdict_(P, Verdict)
+    ;   noter_verdict_(P, "rejete"), fail
+    ).
+noter_verdict_(P, Verdict) :-
+    variant_sha1(P, H),
+    retractall(verdict_preuve(H, _)), assertz(verdict_preuve(H, Verdict)).
 
 % la phase d'interruption de chaque phase de coût : l'indexation relève de « compilation » (les requêtes à satisfaire)
 phase_du_cout(indexation, compilation).
@@ -414,20 +428,27 @@ soft_appel(Phase, Goal) :-
 delai_requete(Q, IdR, Goal) :-
     (   delai_actif, nonvar(Q), Q = requete(Id, _)
     ->  soft_restant(R),
-        (   R =< 0 -> requete_en_retard(Id, IdR)
-        ;   catch(call_with_time_limit(R, Goal, delai), time_limit_exceeded(delai), requete_en_retard(Id, IdR))
+        (   R =< 0 -> requete_en_retard(Q, Id, IdR, Goal)
+        ;   catch(call_with_time_limit(R, Goal, delai), time_limit_exceeded(delai), requete_en_retard(Q, Id, IdR, Goal))
         )
     ;   call(Goal)
     ).
-requete_en_retard(Id, Id-resultat(incomplet, [temps_depasse], incomplet)) :-
-    ( nb_current(ids_en_retard, L) -> true ; L = [] ),
-    nb_setval(ids_en_retard, [Id|L]).
+% une requête mal formée garde son erreur de compilation (le noyau la rend sans la calculer) : l'enveloppe ne la masque pas
+% en « incomplet »
+requete_en_retard(Q, Id, IdR, Goal) :-
+    (   requetes:bien_formee(Q, Es), Es \== []
+    ->  call(Goal)
+    ;   IdR = Id-resultat(incomplet, [temps_depasse], incomplet),
+        ( nb_current(ids_en_retard, L) -> true ; L = [] ),
+        nb_setval(ids_en_retard, [Id|L])
+    ).
 
 cout_cle(Phase, Cle) :- atom_concat(cout_, Phase, Cle).
 ajouter_cout(Phase, E) :- cout_cle(Phase, K), ( nb_current(K, V) -> true ; V = 0.0 ), V1 is V + E, nb_setval(K, V1).
 remettre_couts :-
     phases_couts(Ps0), append(Ps0, [lecture_propre, coder_total], Ps),
     forall(member(P, Ps), ( cout_cle(P, K), nb_setval(K, 0.0) )),
+    retractall(verdict_preuve(_, _)),
     nb_setval(ids_en_retard, []), nb_setval(phase_courante, lecture), nb_setval(delai_actif, false).
 lire_cout(Phase, S) :- cout_cle(Phase, K), ( nb_current(K, S) -> true ; S = 0.0 ).
 en_ms(S, Ms) :- Ms is round(S * 1000000) / 1000.0.
@@ -450,7 +471,10 @@ versions_du_chemin(Ctx, Vs, V0) :-
 % OEDIPAMAAS_SANS_SENS (sans la couche de sens, T1/T2), OEDIPAMAAS_SENS_EN (premier : un seul sens de WordNet, mesure),
 % le genre par défaut, le budget, le délai et la garde dure
 reglages(Ctx, _{refonte: Refonte, genre_par_defaut: G, surete: Surete, budget: B, delai_ms: D, garde_ms: Garde,
-                ancrage: Ancrage, sans_sens: SansSens, sens_en: SensEn}) :-
+                delai_doux: DelaiDoux, ancrage: Ancrage, sans_sens: SansSens, sens_en: SensEn}) :-
+    % le délai doux passe par une enveloppe de satisfaction:resoudre_une/5 (le noyau n'honore pas temps(S) en lot) ; la baseline
+    % n'a pas de délai doux
+    ( get_dict(raisonneur, Ctx, noyau) -> DelaiDoux = "enveloppe_resoudre_une" ; DelaiDoux = "aucun" ),
     ( getenv('OEDIPAMAAS_ANCRAGE', v1) -> Ancrage = "v1" ; Ancrage = "defaut" ),
     ( getenv('OEDIPAMAAS_SANS_SENS', _) -> SansSens = true ; SansSens = false ),
     ( getenv('OEDIPAMAAS_SENS_EN', premier) -> SensEn = "premier" ; SensEn = "tous" ),
@@ -537,16 +561,23 @@ mapmap_ms(Ps, Dict) :- findall(K-V, ( member(K-S, Ps), en_ms(S, V) ), Vs), dict_
 % la ligne d'un document d'après le résultat du calcul
 document_du_calcul(_, Vs, Doc, ok(Codes, Ecartes, Diagnostic, Complet, Cause), _, _, Couts, _, L) :- !,
     qualification_du_noyau(Q),
-    (   Complet == true -> Int = null ; Int = _{cause: Cause, phase: "satisfaction"} ),
+    % un document interrompu n'a pas pu calculer toutes ses listes : ecartes et diagnostic.sans_suffisante valent null, et non
+    % [] (5e précision) ; ses codes sont ceux qu'il a calculés, chacun avec son complet
+    (   Complet == true -> Int = null, Ec = Ecartes, Dg = Diagnostic
+    ;   Int = _{cause: Cause, phase: "satisfaction"},
+        Ec = null,                              % une liste que le calcul interrompu n'a pas finie n'est pas rendue partielle
+        ( Diagnostic == null -> Dg = null ; Dg = _{sans_suffisante: null} )
+    ),
     enveloppe(Doc.id, "noyau-0.3", Q, Vs,
-              _{complet: Complet, interruption: Int, codes: Codes, ecartes: Ecartes, diagnostic: Diagnostic,
+              _{complet: Complet, interruption: Int, codes: Codes, ecartes: Ec, diagnostic: Dg,
                 couts_ms: Couts, erreur: null}, L).
 document_du_calcul(_, Vs, Doc, interrompu(Phase), _, _, Couts, Diag, L) :- !,
     qualification_du_noyau(Q),
     atom_string(Phase, PhaseS),
-    ( Diag == true -> Diagnostic = _{sans_suffisante: []} ; Diagnostic = null ),
+    % ce que le document n'a pas pu calculer est null, et non [] (5e précision)
+    ( Diag == true -> Diagnostic = _{sans_suffisante: null} ; Diagnostic = null ),
     enveloppe(Doc.id, "noyau-0.3", Q, Vs,
-              _{complet: false, interruption: _{cause: "delai", phase: PhaseS}, codes: [], ecartes: [],
+              _{complet: false, interruption: _{cause: "delai", phase: PhaseS}, codes: [], ecartes: null,
                 diagnostic: Diagnostic, couts_ms: Couts, erreur: null}, L).
 document_du_calcul(Ctx, Vs, Doc, Res, Delai, PhaseCourante, _, _, L) :-
     erreur_du_calcul(Res, Delai, PhaseCourante, Code, Champ, Msg, Int),
@@ -585,7 +616,8 @@ calcul_noyau_(Doc, Phrases, Budget, Delai, Diag, Res) :-
         nb_setval(delai_actif, false),
         version_k(L, Kq),
         nb_getval(ids_en_retard, EnRetard),
-        codes_vers_json(L, reglage(Budget, Delai, EnRetard), Codes, Kq, sortie(Js, Ecartes, SansSuff, Complet)),
+        findall(H-V, verdict_preuve(H, V), Verdicts),
+        codes_vers_json(L, reglage(Budget, Delai, EnRetard, Verdicts), Codes, Kq, sortie(Js, Ecartes, SansSuff, Complet)),
         ( Diag == true -> Diagnostic = _{sans_suffisante: SansSuff} ; Diagnostic = null ),
         ( EnRetard \== [] -> Cause = "delai" ; Cause = "budget" ),
         Res = ok(Js, Ecartes, Diagnostic, Complet, Cause)
@@ -622,6 +654,10 @@ mesure_historique(Goal) :-
     nb_setval(phase_courante, satisfaction),
     mesure_phase(raisonnement, aucune, Goal).
 
+% la qualification de la baseline (E9) : « baseline historique », puis ses limites déclarées. T1/T2 est figé : le défaut n'est pas
+% corrigé, il est dit
+qualification_baseline("baseline historique ; delai_ms : interruption dure, contrôlée aussi après coup par la commande, car raisonnement:nom_de_lieu/1 (catch(_, _, fail)) avale l'interruption ; la sortie dépend du lot (défaut connu et figé)").
+
 ligne_historique(Ctx, Vs, _, _, _, item(_, erreur(Id, Code, Champ, Msg)), Ligne-m(erreur)) :- !,
     ligne_en_erreur(Ctx, Vs, Id, Code, Champ, Msg, L0), valider_ligne(Ctx, Vs, L0, Ligne).
 ligne_historique(Ctx, Vs, Vold, ParLangue, Tr, item(N, ok(Doc)), Ligne-Mes) :-
@@ -637,7 +673,10 @@ ligne_historique(Ctx, Vs, Vold, ParLangue, Tr, item(N, ok(Doc)), Ligne-Mes) :-
     lire_cout(raisonnement, CR),
     Lecture is max(0.0, Total - CR) + Part,
     Id = Doc.id,
-    (   R0 == delai
+    % le délai se contrôle aussi après coup (5e précision) : la baseline figée avale l'interruption à un endroit localisé,
+    % raisonnement:nom_de_lieu/1 (catch(_, _, fail), raisonnement.pl) ; si le temps écoulé dépasse delai_ms, le document est
+    % delai_depasse, quel que soit le résultat rendu
+    (   ( R0 == delai ; Total * 1000.0 > Delai )
     ->  nb_getval(phase_courante, Ph), phase_d_interruption(Ph, PhS),
         format(string(Msg), "delai_ms de ~w ms atteint (la baseline ne rend rien de partiel) pendant la phase ~w", [Delai, PhS]),
         ligne_en_erreur(Ctx, Vs, Id, delai_depasse, null, Msg, _{cause: "delai", phase: PhS}, L1), Mes = m(erreur)
@@ -647,7 +686,8 @@ ligne_historique(Ctx, Vs, Vold, ParLangue, Tr, item(N, ok(Doc)), Ligne-Mes) :-
         Mes = m(Couts, Total),
         (   get_dict(erreur, Old, EMsg)
         ->  ligne_en_erreur(Ctx, Vs, Id, erreur_historique, null, EMsg, L1a), L1 = L1a.put(historique, Old)
-        ;   enveloppe(Id, "historique-t1t2", "baseline historique", Vs,
+        ;   qualification_baseline(QB),
+            enveloppe(Id, "historique-t1t2", QB, Vs,
                       _{complet: true, interruption: null, codes: [], ecartes: [], diagnostic: null, couts_ms: Couts,
                         erreur: null, historique: Old}, L1)
         )
@@ -665,7 +705,7 @@ ligne_en_erreur(Ctx, Vs, Id, Code, Champ, Msg, L) :- ligne_en_erreur(Ctx, Vs, Id
 ligne_en_erreur(Ctx, Vs, Id, Code, Champ, Msg, Int, L) :-
     atom_string(Code, CodeS),
     ( Champ == '' -> Ch = null ; Champ == null -> Ch = null ; atom_string(Champ, Ch) ),
-    ( Ctx.raisonneur == noyau -> ( qualification_du_noyau(Q), R = "noyau-0.3" ) ; ( Q = "baseline historique", R = "historique-t1t2" ) ),
+    ( Ctx.raisonneur == noyau -> ( qualification_du_noyau(Q), R = "noyau-0.3" ) ; ( qualification_baseline(Q), R = "historique-t1t2" ) ),
     enveloppe(Id, R, Q, Vs,
               _{complet: false, interruption: Int, codes: null, ecartes: null, diagnostic: null, couts_ms: null,
                 erreur: _{code: CodeS, champ: Ch, message: Msg}}, L).

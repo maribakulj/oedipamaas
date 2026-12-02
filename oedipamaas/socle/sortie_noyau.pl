@@ -4,7 +4,9 @@
     ne fournit pas est dit « disponible: false », jamais reconstruit.
 
     codes_vers_json(+Langue, +Reglage, +Codes, +K, -Res)
-        Reglage : reglage(Budget, DelaiMs, EnRetard) : EnRetard, les notations dont une requête a été interrompue par le délai
+        Reglage : reglage(Budget, DelaiMs, EnRetard[, Verdicts]) : Verdicts, les verdicts du vérificateur par preuve
+                  (variant_sha1 de la preuve - "accepte" | "rejete"), notés par la commande autour de verificateur:verifier/5 ;
+                  une preuve sans verdict noté est « non_verifie ». EnRetard, les notations dont une requête a été interrompue par le délai
                   du document (resultat(incomplet, [temps_depasse], incomplet) : l'enveloppe de la commande, oedipamaas.pl)
         Codes : [code(Notation, Statut, Detail, annexe(Complet, Necessaire))] (codage.pl)
         Res   : sortie(Codes, Ecartes, SansSuffisante, Complet)
@@ -29,10 +31,15 @@
       - qualification : K 0.3 ne porte aucun statut proposée, attestée ou rejetée : connaissances_non_attestees et
         connaissances_contestees valent null (indisponible), et non [] (qui dirait « rien de non attesté », alors qu'un
         sens_suppose peut reposer sur une connaissance non attestée) ;
-      - satisfaction.necessaire (annexe du noyau : le statut de la condition nécessaire) : null si la requête n'a pas de
-        condition nécessaire (aucune : sans objet, et non un échec) ; vrai si elle est établie (etablie, ou sous
-        hypothèses) ; faux pour tout autre statut du noyau (ecartee, contradictoire, non_certifiee, inconnue, incomplet,
-        mal formée) ;
+      - satisfaction.necessaire (annexe du noyau : le statut de la condition nécessaire), trois valeurs : vrai si elle est
+        établie (etablie, ou sous hypothèses) ; faux si elle n'est pas établie au terme d'un calcul complet (ecartee,
+        contradictoire, non_certifiee, inconnue : un non-établissement, pas une réfutation) ; null si la requête n'en a pas
+        (aucune : sans objet), si son calcul est incomplet (incomplet : D32, jamais de conclusion négative d'un calcul
+        interrompu) ou si elle est mal formée (mal_formee : non calculée) ;
+      - verificateur (par preuve) : le verdict de verificateur:verifier/5 noté par la commande : accepte ; rejete ; non_verifie
+        (codage.pl s'arrête à la première preuve rejetée : les suivantes ne sont pas examinées). certification.positive
+        est vrai si la preuve est sans hypothèse ET acceptée ; une preuve rejetée a C+ faux et reste restituée ;
+      - une réfutation (ecartes) n'est jamais dans les preuves d'un code (L6) ; la portée vaut « substitution » ;
       - rejete_par_le_verificateur : les preuves rejetées sont restituées avec leur certification, comme les autres ;
         suffisante_mal_formee : les erreurs du compilateur ne sont pas restituées (aucune raison disponible) ;
       - modalite, alternative, portee, ambigu (T1/T2) : non fournies, disponible: false sur tout code non établi.
@@ -52,7 +59,7 @@ qualification_du_noyau(Q) :-
     ->  length(Fs, N), format(string(F), "~d famille(s) justifiée(s)", [N])
     ;   F = "aucune famille justifiée"
     ),
-    format(string(Q), "noyau 0.3, non qualifié pour la production ; ~s", [F]).
+    format(string(Q), "noyau 0.3, non qualifié pour la production ; ~s ; ecartes : seulement les réfutations des conditions suffisantes (codage.pl ne rend pas les autres : limite du noyau 0.3) ; un document interrompu (complet: false) dépend du temps, donc de la machine et du lot", [F]).
 
 % la version de K d'une langue, et ce que K ne porte pas : un statut de qualification de ses connaissances
 version_k(Langue, S) :-
@@ -62,27 +69,33 @@ k_de(en, connaissances_en).
 k_de(fr, connaissances_fr).
 
 codes_vers_json(Langue, Reglage, Codes, Kq, sortie(Js, Ecartes, SansSuff, Complet)) :-
-    Reglage = reglage(_, _, _),
+    reglage_complet(Reglage, Reg),
     must_be(list, Codes),
     ( forall(member(C, Codes), C = code(_, _, _, annexe(_, _))) -> true ; domain_error(codes_du_noyau, Codes) ),
     findall(N, member(code(N, sans_suffisante, _, _), Codes), SansSuff0), sort(SansSuff0, SansSuffN),
     maplist([N, S]>>format(string(S), "~w", [N]), SansSuffN, SansSuff),
     (   forall(member(code(_, _, _, annexe(Co, _)), Codes), Co == complet) -> Complet = true ; Complet = false ),
     include(garder, Codes, Gardes),
-    maplist(un_code(Langue, Reglage, Complet, Kq), Gardes, Js),
+    maplist(un_code(Langue, Reg, Complet, Kq), Gardes, Js),
     findall(E, ( member(code(N, suffisante_ecartee, Det, _), Codes), member(R, Det), un_ecarte(N, R, E) ), Ecartes).
 
 garder(code(_, St, _, _)) :- St \== sans_suffisante.
 
+% reglage(Budget, DelaiMs, EnRetard) ou reglage(Budget, DelaiMs, EnRetard, Verdicts) : Verdicts, les verdicts du vérificateur
+% par preuve, [Empreinte-accepte|rejete] (l'empreinte est variant_sha1 de la preuve) ; sans eux, aucune preuve n'est vérifiée
+reglage_complet(reglage(B, D, E), r(B, D, E, [])) :- !.
+reglage_complet(reglage(B, D, E, Vs), r(B, D, E, Vs)) :- !.
+reglage_complet(R, _) :- domain_error(reglage, R).
+
 % --- Un code -----------------------------------------------------------------------------------------------------------
 
-un_code(Langue, reglage(Budget, Delai, EnRetard), DocComplet, Kq, code(N, St, Det, annexe(Co, Ne)), J) :-
+un_code(Langue, r(Budget, Delai, EnRetard, Verdicts), DocComplet, Kq, code(N, St, Det, annexe(Co, Ne)), J) :-
     ( St \== conditionnel_par_derivation -> true ; domain_error(statut_du_protocole_1_0, St) ),
     format(string(Notation), "~w", [N]),
     compilation(N, Langue, CompSt, CompRs, Famille),
     famille_justifiee(Famille, FJ),
     preuves_du_detail(St, Det, Ps),
-    maplist(preuve_json, Ps, PJs),
+    maplist(preuve_json(Verdicts), Ps, PJs),
     hypotheses_des_preuves(Ps, Hs),
     maplist(hypothese_json, Hs, HJs),
     ( Co == complet -> CodeComplet = true ; CodeComplet = false ),
@@ -90,10 +103,7 @@ un_code(Langue, reglage(Budget, Delai, EnRetard), DocComplet, Kq, code(N, St, De
     ( memberchk(N, EnRetard) -> Interrompu = _{delai_ms: Delai} ; Interrompu = _{budget: Budget} ),
     raisons(St, Det, Co, CompSt, CompRs, Interrompu, HJs, Raisons),
     atom_string(St, StS), atom_string(CompSt, CompStS),
-    (   Ne == aucune -> Nec = null
-    ;   memberchk(Ne, [etablie, etablie_sous_hypotheses]) -> Nec = true
-    ;   Nec = false
-    ),
+    necessaire(Ne, Nec),
     J = _{notation: Notation,
           satisfaction: _{statut: StS, necessaire: Nec, preuves: PJs},
           compilation: _{statut: CompStS, raisons: CompRs},
@@ -102,6 +112,19 @@ un_code(Langue, reglage(Budget, Delai, EnRetard), DocComplet, Kq, code(N, St, De
           hypotheses: HJs,
           complet: CodeComplet,
           raisons_non_etablissement: Raisons}.
+
+% satisfaction.necessaire, à trois valeurs (5e précision ; D32 : un calcul interrompu ne donne jamais de conclusion négative) :
+%   true   la condition nécessaire est établie (etablie, ou sous hypothèses)
+%   false  elle n'est pas établie au terme d'un calcul complet (ecartee, contradictoire, non_certifiee, inconnue) : un
+%          non-établissement, pas une réfutation
+%   null   la requête n'a pas de condition nécessaire (aucune), ou son calcul est incomplet (incomplet), ou elle est mal
+%          formée (mal_formee : elle n'a pas été calculée)
+necessaire(Ne, Nec) :-
+    (   memberchk(Ne, [aucune, incomplet, mal_formee]) -> Nec = null
+    ;   memberchk(Ne, [etablie, etablie_sous_hypotheses]) -> Nec = true
+    ;   memberchk(Ne, [ecartee, contradictoire, non_certifiee, inconnue]) -> Nec = false
+    ;   domain_error(statut_de_la_condition_necessaire, Ne)
+    ).
 
 % le statut de compilation de la requête, et ses raisons : lus dans l'index compilé (jamais recalculés)
 compilation(N, L, St, Rs, Famille) :-
@@ -123,16 +146,22 @@ preuves_du_detail(St, Det, Ps) :-
     ;   Ps = []
     ).
 
-preuve_json(P, _{referents: Rf, belnap: "V",
-                 derivation: _{positive: true, negative: false},
-                 certification: _{positive: Pos, negative: false},
-                 hypotheses: HJs,
-                 terme: T}) :-
+preuve_json(Verdicts, P, _{referents: Rf, belnap: "V",
+                           derivation: _{positive: true, negative: false},
+                           certification: _{positive: Pos, negative: false},
+                           verificateur: Verif,
+                           hypotheses: HJs,
+                           terme: T}) :-
     P = preuve(_, _, _, Sigma, _, Hs),
     referents_json(Sigma, Rf),
     maplist(hypothese_json, Hs, HJs),
-    % une preuve est une solution certifiable : valeur (1,0) ; certifiée sans hypothèse (C+) ou sous hypothèses
-    ( Hs == [] -> Pos = true ; Pos = false ),
+    % le verdict du vérificateur de cette preuve : accepte, rejete, ou non_verifie (le vérificateur ne l'a pas examinée :
+    % codage.pl s'arrête à la première preuve rejetée) ; il vient des appels de verificateur:verifier/5, jamais d'une déduction
+    variant_sha1(P, H),
+    (   memberchk(H-Vd, Verdicts) -> Verif = Vd ; Verif = "non_verifie" ),
+    % une preuve est une solution certifiable : valeur (1,0) ; C+ : certifiée sans hypothèse et acceptée par le
+    % vérificateur (une preuve rejetée a C+ faux)
+    ( Hs == [], Verif == "accepte" -> Pos = true ; Pos = false ),
     format(string(T), "~q", [P]).
 
 referents_json(Sigma, Dict) :-
