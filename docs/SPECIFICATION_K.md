@@ -327,7 +327,8 @@ qu'aucun objet soit fautif : deux formes de même clé, une forme suspecte, un d
   locale. U+0085, U+2028 et U+2029, à l'intérieur d'un champ, sont des caractères, pas des fins de ligne. Les lecteurs des
   formats à lignes acceptent LF et CRLF : un CR immédiatement suivi de LF appartient à la fin de ligne. Tout autre CR est un
   caractère de contrôle de la forme (INV-N3).
-- **Un caractère de contrôle dans une forme d'origine** (C0 hors des fins de ligne du format, ou C1) la rend
+- **Un caractère de contrôle dans une forme d'origine** (catégorie Unicode Cc : C0 hors des fins de ligne du format, DEL
+  U+007F, ou C1) la rend
   `forme_suspecte` (INV-N3). La forme est gardée telle quelle, échappée par la quotation.
 - **Une forme d'origine vide, ou faite seulement d'espaces,** est une violation primaire (INV-E2). Elle n'est jamais une
   entrée vide.
@@ -412,14 +413,14 @@ qu'aucun objet soit fautif : deux formes de même clé, une forme suspecte, un d
 | INV-ID1 | `id_origine` est non vide |
 | INV-ID2 | deux entrées de même identité ont le même contenu |
 | INV-ID3 | un doublon exact de la ressource est compté et rapporté, jamais fusionné en silence. C'est un signalement (§ 6.2). Le compte est celui des occurrences au-delà de la première, par ressource et par fichier |
-| INV-A1 | tout alignement cite sa méthode, la version de la ressource source et celle du pivot. Elles se comparent par **égalité exacte des chaînes** à celles des ressources déclarées : une version qui diffère d'un caractère est une violation |
+| INV-A1 | tout alignement cite sa méthode, la version de la ressource source et celle du pivot. Elles se comparent par **égalité exacte des chaînes** à celles des ressources déclarées : une version qui diffère d'un caractère est une violation primaire INV-A1 (la ressource, elle, est déclarée) |
 | INV-A2 | la cible d'un alignement existe dans la version citée du pivot |
 | INV-V1 | **un vote est un fait dérivé, qui se recalcule.** Pour chaque couple (clé de vote, concept), l'ensemble de ses entrées et de ses familles est recalculé à partir des entrées et des alignements. Le vote enregistré doit lui être égal : il doit exister, citer toutes ses entrées et toutes ses familles, et rien d'autre. Deux versions d'une même ressource forment une seule famille |
 | INV-V2 | un vote ne donne jamais un statut autre que `proposée` |
 | INV-Q1 | `attestée` et `rejetée` ont une source et une méthode de relecture nommées. Une source vide, anonyme ou une méthode `aucune` est une violation primaire, et le jugement n'est pas recevable : il ne fonde aucun statut (un terme de jugement mal typé reste une erreur de lecture, code 2). Deux jugements de même contenu sont une violation, qui nomme les deux |
 | INV-Q2 | aucune relation d'origine `postulat_reference` ne porte un statut de qualification |
 | INV-P1 | un postulat de référence n'est compilé que s'il est complet : déclaré, avec son énoncé, sa justification, sa version, ses cas et au moins un contre-exemple (§ 2.5), et cité par le K nommé. Un postulat incomplet est une violation primaire, et il n'est pas compilé |
-| INV-J1 | l'historique des jugements est en ajout seul. Un jugement disparu entre deux constructions, ou un historique qui ne correspond plus à l'empreinte du manifeste précédent, est une violation primaire : le jugement disparu est reporté, jamais effacé. Un jugement qui vise une relation absente du K est une violation primaire ; il est gardé, sans effet |
+| INV-J1 | l'historique des jugements est en ajout seul. Un jugement disparu entre deux constructions, ou un historique qui ne correspond plus à l'empreinte du manifeste précédent, est une violation primaire : le jugement disparu est reporté, jamais effacé. Un jugement qui vise une relation absente du K est une violation primaire ; il est gardé, sans effet. Une adjudication qui cite un jugement inconnu, ou placé après elle, est une violation primaire INV-J1 (code 1) ; la citation est sans effet |
 | INV-N1 | une collision de clés est rapportée |
 | INV-N2 | une collision qui change un vote est rapportée avec le vote. Elle change le vote dès qu'elle change ses entrées, même à l'intérieur d'une seule famille |
 | INV-N3 | une forme suspecte est signalée et gardée |
@@ -454,6 +455,10 @@ toute importation générale :**
    - qu'une connaissance proposée ou contestée ne fonde qu'une hypothèse, visible dans la preuve ;
    - qu'une hiérarchie documentaire seule n'établit rien ;
    - qu'une égalité de clés ne crée aucun alias.
+
+**La syntaxe des configurations** (`config/2`, `historique/2`, `historique_ancre/2`, `--initialiser-historique`, le verrou
+`.verrou`) est celle de l'implémentation, documentée dans `oedipamaas/k/README.md`. La spécification fixe les règles,
+pas la forme des termes de configuration.
 
 ### 7.1 Le mode intérimaire `attestees_seules` (précision du 29/11, en attente de la propriétaire)
 
