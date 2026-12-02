@@ -1,21 +1,37 @@
 [project]
 name = "oedipamaas"
-version = "0.2.0"
-description = "Moteur iconographique : descriptions d'images en mots vers codes Iconclass prouvés"
+version = "1.0.0.dev1"
+description = "Moteur iconographique en SWI-Prolog : descriptions d'images en mots vers codes Iconclass (noyau, vérificateur, lecteur C7), protocole JSON/JSONL 1.0"
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
 requires-python = ">=3.12"
+# Le moteur est un moteur Prolog (SWI-Prolog 11 et la base compilée), pas un paquet Python : la commande publique est
+#     swipl oedipamaas/socle/commande.pl --base BASE --entree E.jsonl --sortie S.jsonl
+# (docs/INTEGRATION_NOYAU.md, §§ 3 et 4). Ce paquet ne fournit aucune commande : il n'installe que les modules Python
+# qui servent aux outils, à la compilation de la base, aux tests et à la version 0.2 historique. Aucune dépendance
+# obligatoire.
 dependencies = []
 
+# Les extras suivent les catégories de dépendances de docs/INTEGRATION_NOYAU.md, § 4.
 [project.optional-dependencies]
-# Le moteur complet (règles) demande SWI-Prolog et son pont Janus ; la base et les vecteurs n'en ont pas besoin.
-prolog = ["janus-swi>=1.5"]
-semantique = ["numpy>=1.26", "sentence-transformers>=3"]
-test = ["pytest>=8"]
+# lecture linguistique : Stanza, facultatif, lancé par la commande comme un processus Python externe (par la frontière
+# CoNLL-U) ; le dossier de ses modèles se donne par --stanza ou OEDIPAMAAS_STANZA. UDPipe 1 (binaire et modèles) n'est pas
+# un paquet Python : voir docs/INSTALLATION.md.
+lecture = ["stanza==1.10.1"]
+# compilation des connaissances : les scripts Python de compilation existants (compiler_ressources.py lit un classeur .xls)
+compilation = ["xlrd>=2.0.2"]
+# vérification indépendante : l'oracle et l'interpréteur de référence
+verification = ["pytest>=8"]
+# expérimentation et mesure : les outils de outils/ (xlrd tant qu'il sert)
+experimentation = ["xlrd>=2.0.2", "pytest>=8"]
+# historique, version 0.2 : figé
+historique-0-2 = ["janus-swi>=1.5", "numpy>=1.26", "sentence-transformers>=3"]
 
+# La commande de la version 0.2 (BM25, régression logistique, règles par Janus) est une baseline historique figée, sous un
+# nom qui ne se confond pas avec la commande publique du moteur.
 [project.scripts]
-oedipamaas = "oedipamaas.cli:main"
+oedipamaas-historique-0-2 = "oedipamaas.cli:main"
 
 [build-system]
 requires = ["setuptools>=69"]
