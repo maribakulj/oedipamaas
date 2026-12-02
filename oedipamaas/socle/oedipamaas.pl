@@ -1,20 +1,29 @@
-/*  La commande de la V1 (cahier des charges, § 10, livrable 2), en Prolog seul : ni Python, ni Janus.
+/*  La commande publique (cahier des charges, § 10, livrable 2 ; docs/INTEGRATION_NOYAU.md, § 2 étape 2 et § 3), en Prolog
+    seul : ni Python, ni Janus.
 
     swipl oedipamaas/socle/commande.pl --base BASE --entree ENTREE.jsonl --sortie SORTIE.jsonl
     swipl oedipamaas/socle/commande.pl --base BASE --texte "Saint Jérôme dans son étude." --langue fr
-    (ce module est aussi une bibliothèque : analyser_documents/3 ; commande.pl n'en est que le point d'entrée)
+    swipl oedipamaas/socle/commande.pl --aide
 
-    ENTREE.jsonl : un document par ligne, {"id": …, "description": …, "titre": …, "langue": "fr"|"en", "genre": …}
-    (« texte » vaut « description » ; le titre est facultatif et n'est qu'un indice, D15 ; genre facultatif :
-    titre, cartel, notice, description, savant ; « inconnu » par défaut). SORTIE.jsonl : une ligne par document (§ 9 :
-    etablis, candidats, contredits, objets, incompris, versions), triée comme l'entrée ; plus SORTIE.manifeste.json.
-    Un document illisible donne une ligne avec « erreur », comptée dans le manifeste, sans arrêter le lot.
-    UDPipe : OEDIPAMAAS_UDPIPE et OEDIPAMAAS_MODELES (socle/udpipe.pl) ; BASE : le dossier de la base compilée
-    (iconclass.qlf, wordnet.qlf).
+    Par défaut : le lecteur C7, puis codage.pl et le noyau (le vérificateur certifie chaque preuve), sortie « noyau-0.3 »,
+    qui se dit non qualifiée pour la production. Avec --raisonneur historique-t1t2 : l'ancien chemin (T1/T2), une baseline
+    historique dont la sortie d'origine est gardée telle quelle dans le champ « historique ». Les deux chemins écrivent le
+    protocole 1.0 (protocole.pl) ; chaque ligne écrite est contrôlée par son validateur avant d'être donnée.
+
+    ENTREE.jsonl : un document par ligne, {"id", "texte" | "titre" et "description", "langue", "genre", "options"} (§ 3).
+    SORTIE.jsonl : une ligne par document, dans l'ordre de l'entrée ; plus SORTIE.manifeste.json (comptes, versions, coûts
+    par phase). Une ligne fautive donne une ligne « erreur » pour ce document, sans arrêter le lot.
+    Réglages : OEDIPAMAAS_UDPIPE et OEDIPAMAAS_MODELES (socle/udpipe.pl) ; Stanza : OEDIPAMAAS_ANALYSEUR=stanza et son
+    dossier de modèles, --stanza DOSSIER ou OEDIPAMAAS_STANZA (aucun chemin par défaut) ; OEDIPAMAAS_REFONTE,
+    OEDIPAMAAS_SURETE (le lecteur). BASE : le dossier de la base compilée (iconclass.qlf, wordnet.qlf, ressources.qlf,
+    requetes_index.pl).
+    (ce module est aussi une bibliothèque : analyser_documents/3 est l'ancien chemin T1/T2, inchangé ; commande.pl n'est
+    que le point d'entrée)
 */
 :- module(oedipamaas, [ analyser_documents/3,  % +Base, +Documents (dicts), -Resultats (dicts)
                         texte_et_titre/3,      % +Document, -Texte analysé, -Fin du titre (0 sans titre)
-                        main/1                 % +Argv : la commande (socle/commande.pl)
+                        main/1,                % +Argv : la commande (socle/commande.pl)
+                        code_de_sortie/2       % +Lignes, -Code : 1 si un document est en erreur_interne ou sortie_non_conforme
                       ]).
 :- encoding(utf8).
 :- use_module(library(main)).
@@ -24,7 +33,25 @@
 :- use_module(udpipe).
 :- use_module(interpretation).
 :- use_module(assertions).
-:- use_module(raisonnement).
+:- use_module(library(time)).
+:- use_module(library(prolog_wrap)).
+:- use_module(library(yall)).
+% les bibliothèques que le lecteur, le noyau et la commande autochargeraient : chargées d'avance, pour qu'un délai ne
+% interrompe jamais un chargement de bibliothèque (une exception en plein autochargement laisse la bibliothèque à demi
+% chargée : « yall:must_be/2 inconnu » au document suivant)
+:- use_module(library(lists)).
+:- use_module(library(apply)).
+:- use_module(library(error)).
+:- use_module(library(pairs)).
+:- use_module(library(aggregate)).
+:- use_module(library(assoc)).
+:- use_module(library(option)).
+:- use_module(library(readutil)).
+:- use_module(library(filesex)).
+:- use_module(library(modules)).
+:- use_module(library(solution_sequences)).
+:- use_module(protocole).
+:- use_module(sortie_noyau).
 
 
 version_moteur('1.0.0-j1').
@@ -55,9 +82,21 @@ charger_morphologie :-
     use_module(Morpho),
     morphologie:indexer.
 
+% t1t2(+But) : un but de raisonnement.pl, par un appel dynamique : le code du chemin du noyau ne cite pas ce module (un module
+% seulement cité existe pour current_module/1), et il n'est chargé que par charger_raisonnement/0
+t1t2(But) :- Module = raisonnement, call(Module:But).
+
+% raisonnement.pl (T1/T2) n'est chargé que par le chemin historique : le chemin du noyau ne le charge pas
+charger_raisonnement :-
+    (   module_property(raisonnement, file(_)) -> true      % (current_module/1 est vrai d'un module seulement cité)
+    ;   module_property(oedipamaas, file(Ici)), file_directory_name(Ici, Dir),
+        directory_file_path(Dir, 'raisonnement.pl', R), use_module(R)
+    ).
+
 % ce que seul T1/T2 demande : l'index des libellés, et la couche de sens de la refonte
 preparer_t1t2 :-
-    raisonnement:preparer,
+    charger_raisonnement,
+    t1t2(preparer),
     (   \+ getenv('OEDIPAMAAS_REFONTE', '1') -> true    % prototype de la refonte (banc d'essai) seulement
     ;   getenv('OEDIPAMAAS_SANS_SENS', _) -> true      % pour mesurer l'apport de la couche de sens
     ;   current_predicate(sens:aligne/3), sens:aligne(_, _, _) -> true
@@ -65,35 +104,631 @@ preparer_t1t2 :-
         directory_file_path(Dir2, 'sens.pl', Sens), use_module(Sens), sens:aligner(_)
     ).
 
-main(Argv) :-
-    Spec = [[opt(base), type(atom), longflags([base]), default('')],
-            [opt(entree), type(atom), longflags([entree]), default('')],
-            [opt(sortie), type(atom), longflags([sortie]), default('')],
-            [opt(texte), type(atom), longflags([texte]), default('')],
-            [opt(langue), type(atom), longflags([langue]), default(fr)],
-            [opt(genre), type(atom), longflags([genre]), default(inconnu)]],
-    opt_parse(Spec, Argv, Opts, _),
-    memberchk(base(Base), Opts),
-    (   Base == '' -> format(user_error, "--base est requis~n", []), halt(2) ; true ),
-    get_time(T0),
-    (   memberchk(texte(Texte), Opts), Texte \== ''
-    ->  memberchk(langue(L), Opts), memberchk(genre(G), Opts),
-        atom_string(Texte, S),
-        analyser_documents(Base, [_{id: "texte", texte: S, langue: L, genre: G}], [R]),
-        json_write_dict(current_output, R, [width(100)]), nl
-    ;   memberchk(entree(E), Opts), memberchk(sortie(Sortie), Opts), E \== '', Sortie \== ''
-    ->  lire_jsonl(E, Docs),
-        analyser_documents(Base, Docs, Rs),
-        ecrire_jsonl(Sortie, Rs),
-        get_time(T1),
-        manifeste(Base, E, Sortie, Rs, T0, T1)
-    ;   format(user_error, "usage : --base BASE (--texte T [--langue fr|en] | --entree E.jsonl --sortie S.jsonl)~n", []),
-        halt(2)
+% ======================================================================================================================
+% La commande : options, lot, protocole 1.0
+% ======================================================================================================================
+
+usage(Texte) :-
+    Texte = "usage : swipl oedipamaas/socle/commande.pl --base BASE (--texte T [--langue fr|en] | --entree E.jsonl --sortie S.jsonl)
+         [--genre G] [--raisonneur noyau|historique-t1t2] [--budget N] [--delai-ms N] [--diagnostic] [--stanza DOSSIER]
+       swipl oedipamaas/socle/commande.pl --aide | --version
+  --base BASE          le dossier de la base compilée (obligatoire)
+  --texte T            un seul document ; sa ligne de sortie va sur la sortie standard (--langue fr par défaut)
+  --entree, --sortie   un lot : un document JSON par ligne ; SORTIE.jsonl et SORTIE.manifeste.json
+  --genre G            le genre des documents sans genre : titre, cartel, notice, description, savant, inconnu (par défaut)
+  --raisonneur R       noyau (par défaut : le noyau 0.3, non qualifié pour la production) ou historique-t1t2 (la baseline)
+  --budget N           le budget du noyau, en appuis examinés par requête (défaut : 300000)
+  --delai-ms N         le délai par document, en millisecondes (défaut : 30000). Passé ce délai, le noyau rend ce qu'il a
+                       calculé : le document est incomplet (complet: false, interruption), ses codes gardent leur complet.
+                       La garde dure vaut 2 * délai + 5000 ms : au-delà, le document est en erreur delai_depasse, sans code.
+                       Sur la baseline historique, le délai est une interruption dure (erreur delai_depasse).
+  --diagnostic         ajoute au document la liste des notations sans condition suffisante (sans_suffisante)
+  --stanza DOSSIER     le dossier des modèles de Stanza (OEDIPAMAAS_ANALYSEUR=stanza ; aussi OEDIPAMAAS_STANZA)
+  --aide, --version    cette aide ; les versions
+  code de sortie : 0 ; 1 si un document est en erreur_interne ou sortie_non_conforme ; 2 pour une erreur d'usage\n".
+
+options_avec_valeur([base, entree, sortie, texte, langue, genre, raisonneur, budget, 'delai-ms', stanza]).
+options_booleennes([diagnostic, aide, version]).
+
+% analyser_argv(+Argv, -Opts) : un dict ; une option inconnue, sans valeur ou invalide lève usage(format(Fmt, Args))
+analyser_argv(Argv, Opts) :-
+    argv_paires(Argv, Ps),
+    catch(dict_pairs(O0, o, Ps), error(duplicate_key(K), _), throw(usage(format("option répétée : ~w", [K])))),
+    valider_options(O0),
+    Opts = O0.
+
+argv_paires([], []).
+argv_paires([A|R], Ps) :-
+    (   atom_concat('--', Corps, A), Corps \== ''
+    ->  (   sub_atom(Corps, Av, _, Ap, '='), Ap >= 0
+        ->  sub_atom(Corps, 0, Av, _, Nom), sub_atom(Corps, _, Ap, 0, Val0), Valeur = vu(Val0), Reste = R
+        ;   Nom = Corps, Valeur = rien, Reste = R
+        ),
+        argv_option(Nom, Valeur, Reste, Reste1, P),
+        Ps = [P|Ps1], argv_paires(Reste1, Ps1)
+    ;   throw(usage(format("argument inattendu : ~w", [A])))
     ).
+
+argv_option(Nom, Valeur, Reste, Reste1, P) :-
+    options_avec_valeur(Vs), options_booleennes(Bs),
+    (   memberchk(Nom, Vs)
+    ->  (   Valeur = vu(V) -> Reste1 = Reste
+        ;   Reste = [V|Reste1], \+ atom_concat('--', _, V) -> true
+        ;   throw(usage(format("l'option --~w demande une valeur", [Nom])))
+        ),
+        nom_cle(Nom, K), P = K-V
+    ;   memberchk(Nom, Bs)
+    ->  (   Valeur == rien -> true ; throw(usage(format("l'option --~w n'a pas de valeur", [Nom]))) ),
+        Reste1 = Reste, P = Nom-true
+    ;   throw(usage(format("option inconnue : --~w", [Nom])))
+    ).
+nom_cle('delai-ms', delai_ms) :- !.
+nom_cle(N, N).
+nom_option(delai_ms, 'delai-ms') :- !.
+nom_option(N, N).
+
+valider_options(O) :-
+    ( get_dict(raisonneur, O, R), \+ memberchk(R, [noyau, 'noyau-0.3', 'historique-t1t2'])
+    -> throw(usage(format("--raisonneur : noyau ou historique-t1t2 (reçu : ~w)", [R]))) ; true ),
+    forall(member(K, [budget, delai_ms]),
+           (   get_dict(K, O, V), \+ ( atom_number(V, N), integer(N), N >= 1 )
+           ->  nom_option(K, Nom), throw(usage(format("--~w : un entier >= 1 est attendu (reçu : ~w)", [Nom, V])))
+           ;   true )),
+    ( get_dict(langue, O, L), \+ memberchk(L, [fr, en]) -> throw(usage(format("--langue : fr ou en (reçu : ~w)", [L]))) ; true ),
+    ( get_dict(genre, O, G), genres(Gs), \+ memberchk(G, Gs)
+    -> throw(usage(format("--genre : ~w (reçu : ~w)", [Gs, G]))) ; true ).
+
+% main(+Argv) : la commande. Le code de sortie : 0 ; 1 si un document est en erreur_interne ou sortie_non_conforme
+% (code_de_sortie/2) ; 2 pour une erreur d'usage
+main(Argv) :-
+    set_stream(user_output, encoding(utf8)), set_stream(user_error, encoding(utf8)),
+    catch(analyser_argv(Argv, Opts), usage(format(Fmt, Args)), echec_d_usage(Fmt, Args)),
+    (   get_dict(aide, Opts, true) -> usage(U), format("~s", [U])
+    ;   get_dict(version, Opts, true) -> afficher_version
+    ;   \+ get_dict(base, Opts, _) -> echec_d_usage("--base est requis", [])
+    ;   get_dict(base, Opts, B), \+ exists_directory(B) -> echec_d_usage("--base : dossier introuvable : ~w", [B])
+    ;   executer(Opts, Code), ( Code =:= 0 -> true ; halt(Code) )
+    ).
+
+echec_d_usage(Fmt, Args) :-
+    usage(U),
+    format(user_error, "oedipamaas : ", []), format(user_error, Fmt, Args), format(user_error, "~n~s", [U]),
+    halt(2).
+
+afficher_version :-
+    version_moteur(Vm), version_protocole(Vp), satisfaction:version_noyau(Vn),
+    format("oedipamaas ~w ; protocole ~s ; ~w~n", [Vm, Vp, Vn]).
+
+% code_de_sortie(+Lignes, -Code) : 1 dès qu'un document est en erreur_interne ou en sortie_non_conforme, 0 sinon ; Lignes :
+% les dicts de sortie (ou leur relecture JSON), en mode --texte comme en lot
+code_de_sortie(Lignes, Code) :-
+    (   member(L, Lignes), is_dict(L), get_dict(erreur, L, E), is_dict(E), get_dict(code, E, C),
+        memberchk(C, ["erreur_interne", sortie_non_conforme, erreur_interne, "sortie_non_conforme"])
+    ->  Code = 1
+    ;   Code = 0
+    ).
+
+executer(Opts, Code) :-
+    get_dict(base, Opts, Base),
+    ( get_dict(stanza, Opts, Sd) -> setenv('OEDIPAMAAS_STANZA', Sd) ; true ),
+    ( get_dict(raisonneur, Opts, R0), R0 == 'historique-t1t2' -> Raisonneur = historique ; Raisonneur = noyau ),
+    ( get_dict(genre, Opts, G) -> true ; G = inconnu ),
+    ( get_dict(budget, Opts, Bn) -> atom_number(Bn, Budget) ; satisfaction:budget(Budget) ),
+    ( get_dict(delai_ms, Opts, Dn) -> atom_number(Dn, Delai) ; delai_par_defaut(Delai) ),
+    ( get_dict(diagnostic, Opts, true) -> Diag = true ; Diag = false ),
+    ( get_dict(texte, Opts, Texte), Texte \== '' -> Mode = texte(Texte)
+    ; get_dict(entree, Opts, E), get_dict(sortie, Opts, S) -> Mode = lot(E, S)
+    ; echec_d_usage("--texte, ou --entree et --sortie, est requis", [])
+    ),
+    ( get_dict(langue, Opts, L) -> true ; L = fr ),
+    Ctx = ctx{base: Base, raisonneur: Raisonneur, genre: G, budget: Budget, delai: Delai, diagnostic: Diag},
+    catch(lancer(Mode, L, Ctx, Code),
+          error(existence_error(reglage, Nom), _),
+          echec_d_usage("le réglage ~w est requis (--stanza DOSSIER)", [Nom])).
+
+% --- Le lot ------------------------------------------------------------------------------------------------------------------
+
+lancer(texte(T), L, Ctx, Code) :-
+    atom_string(T, S),
+    Item = item(1, ok(_{id: "texte", texte: S, langue: L, genre: Ctx.genre, options: _{}})),
+    traiter(Ctx, [Item], _, [Ligne-_], _),
+    ecrire_ligne(current_output, Ligne),
+    code_de_sortie([Ligne], Code).
+lancer(lot(E, S), _, Ctx, Code) :-
+    get_time(T0),
+    (   catch(lire_entree_jsonl(E, Ctx, Items, Vides), error(existence_error(source_sink, _), _), fail)
+    ->  true
+    ;   echec_d_usage("--entree : fichier illisible : ~w", [E])
+    ),
+    traiter(Ctx, Items, Vs, Lignes, Chargement),
+    setup_call_cleanup(open(S, write, Out, [encoding(utf8)]),
+                       forall(member(Ligne-_, Lignes), ecrire_ligne(Out, Ligne)), close(Out)),
+    get_time(T1), Duree is T1 - T0,
+    manifeste_du_lot(Ctx, Vs, E, S, Lignes, Vides, Chargement, Duree, M),
+    file_name_extension(Racine, _, S), atom_concat(Racine, '.manifeste.json', FM),
+    verifier_manifeste(M),
+    setup_call_cleanup(open(FM, write, Mo, [encoding(utf8)]), json_write_dict(Mo, M, [width(80)]), close(Mo)),
+    length(Lignes, N), aggregate_all(count, ( member(L0-_, Lignes), get_dict(erreur, L0, Er), Er \== null ), Ne),
+    Ms is round(1000 * Duree / max(1, N)),
+    json_write_dict(current_output, _{documents: N, erreurs: Ne, incomplets: M.incomplets, ms_par_document: Ms,
+                                       chargement_ms: M.couts_ms.chargement}, [width(0)]), nl,
+    findall(Ligne, member(Ligne-_, Lignes), Ls), code_de_sortie(Ls, Code).
+
+verifier_manifeste(M) :-
+    atom_json_dict_ecrit(M, M1), valider_manifeste(M1, Es),
+    (   Es == [] -> true ; throw(error(manifeste_non_conforme(Es), _)) ).
+
+% lire_entree_jsonl(+Fichier, +Ctx, -Items, -LignesVides) : Items [item(N, ok(Doc)) | item(N, erreur(Id, Code, Champ, Msg))],
+% dans l'ordre ; une ligne vide ou d'espaces n'est pas un document : elle ne donne aucun item, et se compte
+lire_entree_jsonl(F, Ctx, Items, Vides) :-
+    setup_call_cleanup(open(F, read, S, [encoding(utf8)]), lire_lignes(S, 1, 0, Ctx, Items, Vides), close(S)).
+lire_lignes(S, N, V0, Ctx, Items, V) :-
+    read_line_to_string(S, L),
+    (   L == end_of_file -> Items = [], V = V0
+    ;   split_string(L, "", " \t\r", [""]) -> N1 is N + 1, V1 is V0 + 1, lire_lignes(S, N1, V1, Ctx, Items, V)
+    ;   Items = [I|R], item_de_ligne(N, L, Ctx, I), N1 is N + 1, lire_lignes(S, N1, V0, Ctx, R, V)
+    ).
+item_de_ligne(N, L, Ctx, item(N, R)) :-
+    (   catch(atom_json_dict(L, D, []), error(syntax_error(_), _), D = ligne_illisible("JSON invalide"))
+    ->  true
+    ;   D = ligne_illisible("JSON invalide")
+    ),
+    (   D = ligne_illisible(M0)
+    ->  format(string(Msg), "ligne ~d : ~s", [N, M0]), R = erreur(null, ligne_illisible, '', Msg)
+    ;   lire_entree(D, R0, Ctx.genre),
+        (   R0 = erreur(Code, Champ, Msg0)
+        ->  ( is_dict(D), get_dict(id, D, Id), id_connu(Id) -> true ; Id = null ),
+            format(string(Msg), "ligne ~d : ~s", [N, Msg0]), R = erreur(Id, Code, Champ, Msg)
+        ;   R = R0
+        )
+    ).
+id_connu(Id) :- ( integer(Id) ; string(Id), Id \== "" ).
+
+message_texte(E, M) :- message_to_codes(E, M).
+
+% --- Le traitement des documents ---------------------------------------------------------------------------------------
+
+% traiter(+Ctx, +Items, -Versions, -Lignes, -ChargementMs) : Lignes : [Dict-Mesures], une par item, dans l'ordre
+traiter(Ctx, Items, Vs, Lignes, ChargementMs) :-
+    findall(Doc, member(item(_, ok(Doc)), Items), Valides),
+    findall(L, ( member(D, Valides), get_dict(langue, D, L) ), Ls0), sort(Ls0, Langues),
+    (   Valides == [] -> ChargementMs = 0.0
+    ;   mesure_mur(charger_chemin(Ctx, Langues), ChargementMs)
+    ),
+    versions_du_chemin(Ctx, Vs, V0),
+    (   Ctx.raisonneur == noyau -> traiter_noyau(Ctx, Vs, Items, Lignes)
+    ;   traiter_historique(Ctx, Vs, V0, Items, Lignes)
+    ).
+
+charger_chemin(Ctx, Langues) :-
+    (   Ctx.raisonneur == noyau -> charger_noyau(Ctx.base, Langues)
+    ;   charger_base(Ctx.base), echauffer_historique(Langues)
+    ).
+
+mesure_mur(Goal, Ms) :- get_time(T0), once(Goal), get_time(T1), Ms is round((T1 - T0) * 1000000) / 1000.0.
+
+% la base du noyau : ce que le lecteur et le noyau demandent (charger_ressources), le lexique du français, l'index des
+% requêtes compilées ; puis le noyau (une fois par processus : l'index de codage.pl, les mesures par phase). Ni la
+% morphologie, ni l'index de T1/T2, ni la couche de sens, ni raisonnement.pl : le raisonneur historique n'est pas chargé.
+charger_noyau(Base) :- charger_noyau(Base, []).
+charger_noyau(Base, Langues) :-
+    charger_ressources(Base),
+    (   current_predicate(requetes_index:requete_compilee/8) -> true
+    ;   forall(member(F, ['ressources.qlf', 'requetes_index']),
+               ( directory_file_path(Base, F, C), load_files(C, [redefine_module(true)]) ))
+    ),
+    module_property(oedipamaas, file(Ici)), file_directory_name(Ici, Dir),
+    directory_file_path(Dir, codage, Codage), use_module(Codage),
+    codage:indexer,
+    installer_mesures,
+    echauffer_noyau(Langues).
+
+% L'échauffement : un texte minimal par langue passe par tout le chemin (analyseur, lecteur, noyau, vérificateur, traduction),
+% hors délai, avant le premier document. Les prédicats et les bibliothèques que ce chemin lie à leur premier appel (autochargement,
+% imports différés) le sont alors : un délai ne peut plus interrompre un tel appel et laisser une bibliothèque à demi liée (sur un
+% délai de 1 ms, « yall:must_be/2 inconnu » au document suivant). Un échec de l'échauffement n'est pas un résultat : il est dit
+% sur la sortie d'erreur, et les documents en tireront leurs propres erreurs.
+echauffer_noyau(Langues) :-
+    forall(( member(L-T, [fr-"Un lion couché.", en-"A lion lies down."]), memberchk(L, Langues) ),
+           catch(echauffer_langue(L, T), Ex,
+                 ( message_texte(Ex, M), format(user_error, "avertissement : échauffement (~w) impossible : ~s~n", [L, M]) ))).
+
+% le même échauffement pour la baseline : un document minimal par T1/T2 (le délai de la baseline est une interruption dure)
+echauffer_historique(Langues) :-
+    forall(( member(L-T, [fr-"Un lion couché.", en-"A lion lies down."]), memberchk(L, Langues) ),
+           catch(( atom_string(L, LS), Dold = _{id: 0, texte: T, langue: LS, genre: "inconnu"},
+                   analyses_langue([Dold], L, An), resultat(_{}, [L-An], Dold, _) ),
+                 Ex,
+                 ( message_texte(Ex, M), format(user_error, "avertissement : échauffement (~w) impossible : ~s~n", [L, M]) ))).
+echauffer_langue(L, T) :-
+    udpipe:analyser_lot([T], L, [Phrases]),
+    interpretation:interpreter(T, L, inconnu, 0, Phrases, Fs0),
+    dit_par_le_titre(0, Fs0, Fs), assertions:valider(Fs, []),
+    codage:coder(L, Fs, indexe, [budget(100)], Codes),
+    version_k(L, Kq),
+    codes_vers_json(L, reglage(100, 1, []), Codes, Kq, _).
+
+% --- Les mesures par phase et le délai : des enveloppes autour des prédicats du noyau, sans toucher à leurs règles -------
+%
+% Les coûts : le temps de mur de chaque appel de enrichir/3 et candidates/5 (indexation), satisfaire_lot/5 (raisonnement),
+% verifier/5 (verification), requete_compilee/8 (compilation : la lecture des requêtes compilées), cumulé par document.
+%
+% Le délai (4e précision). satisfaction:satisfaire/5 sait s'arrêter au bout de temps(S) en rendant
+% resultat(incomplet, [temps_depasse], incomplet), mais codage:coder/5 ne transmet que budget(N), et satisfaire_lot/5, que
+% codage appelle, n'honore pas temps(S). Le délai passe donc par l'enveloppe de satisfaction:resoudre_une/5 (une requête) :
+% passé le délai du document, une requête non commencée ou en cours rend ce même résultat du noyau
+% (resultat(incomplet, [temps_depasse], incomplet)), et codage:coder/5 en tire des codes « incomplet » (complet: faux) :
+% le document garde ce qu'il a calculé. Avant la satisfaction (enrichir, candidates) et pendant la lecture, le délai
+% interrompt la phase : le document est incomplet, sans code. La vérification des preuves trouvées n'est pas interrompue
+% par le délai : elle est bornée par la garde dure (2 * délai + 5000 ms), qui entoure le lecteur et le noyau.
+
+installer_mesures :-
+    forall(member(M:H-Phase,
+                  [ normalisation:enrichir(_, _, _)-indexation,
+                    codage:candidates(_, _, _, _, _)-indexation,
+                    satisfaction:satisfaire_lot(_, _, _, _, _)-raisonnement,
+                    verificateur:verifier(_, _, _, _, _)-verification,
+                    requetes_index:requete_compilee(_, _, _, _, _, _, _, _)-compilation ]),
+           ( atom_concat(mesure_, Phase, Id),
+             phase_du_cout(Phase, PhaseCour),
+             wrap_predicate(M:H, Id, W, oedipamaas:mesure_phase(Phase, PhaseCour, W)) )),
+    wrap_predicate(satisfaction:resoudre_une(_, _, _, Q, IdR), delai_requete, W2, oedipamaas:delai_requete(Q, IdR, W2)).
+
+% la phase d'interruption de chaque phase de coût : l'indexation relève de « compilation » (les requêtes à satisfaire)
+phase_du_cout(indexation, compilation).
+phase_du_cout(raisonnement, satisfaction).
+phase_du_cout(verification, verification).
+phase_du_cout(compilation, aucune).
+
+% mesure_phase(+Cout, +Phase, :Goal) : Goal est appelé tel quel (même réussite, mêmes liaisons) ; on ajoute son temps de mur
+% à Cout. Le temps est compté entre l'appel (ou la reprise) et la sortie. Avant la satisfaction, le délai du document
+% s'applique à la phase (compilation) : passé ce délai, l'exception soft(compilation) interrompt le document.
+mesure_phase(Cout, Phase, Goal) :-
+    S = t(0.0), get_time(T0), nb_setarg(1, S, T0),
+    ( Phase == aucune -> true ; nb_setval(phase_courante, Phase) ),
+    % une exception (le délai, la garde) compte aussi le temps passé dans la phase, puis est relancée telle quelle
+    catch(call_cleanup(appel_borne(Phase, Goal), Det = vrai), Ex,
+          ( get_time(Te), arg(1, S, Tse), ajouter_cout(Cout, Te - Tse), throw(Ex) )),
+    get_time(T1), arg(1, S, Ts), ajouter_cout(Cout, T1 - Ts),
+    (   Det == vrai -> !
+    ;   true
+    ;   get_time(T2), nb_setarg(1, S, T2), fail
+    ).
+
+appel_borne(compilation, Goal) :- delai_actif, !, soft_appel(compilation, Goal).
+appel_borne(_, Goal) :- call(Goal).
+
+delai_actif :- nb_current(delai_actif, true).
+soft_restant(R) :- nb_getval(delai_echeance, E), get_time(N), R is E - N.
+
+% soft_appel(+Phase, :Goal) : Goal sous le délai restant du document ; épuisé, soft(Phase) est levée
+soft_appel(Phase, Goal) :-
+    (   \+ delai_actif -> call(Goal)
+    ;   soft_restant(R),
+        (   R =< 0 -> throw(soft(Phase))
+        ;   catch(call_with_time_limit(R, Goal, delai), time_limit_exceeded(delai), throw(soft(Phase)))
+        )
+    ).
+
+% une requête sous le délai du document : passé le délai, le résultat est celui que le noyau donne à temps(S) dépassé
+delai_requete(Q, IdR, Goal) :-
+    (   delai_actif, nonvar(Q), Q = requete(Id, _)
+    ->  soft_restant(R),
+        (   R =< 0 -> requete_en_retard(Id, IdR)
+        ;   catch(call_with_time_limit(R, Goal, delai), time_limit_exceeded(delai), requete_en_retard(Id, IdR))
+        )
+    ;   call(Goal)
+    ).
+requete_en_retard(Id, Id-resultat(incomplet, [temps_depasse], incomplet)) :-
+    ( nb_current(ids_en_retard, L) -> true ; L = [] ),
+    nb_setval(ids_en_retard, [Id|L]).
+
+cout_cle(Phase, Cle) :- atom_concat(cout_, Phase, Cle).
+ajouter_cout(Phase, E) :- cout_cle(Phase, K), ( nb_current(K, V) -> true ; V = 0.0 ), V1 is V + E, nb_setval(K, V1).
+remettre_couts :-
+    phases_couts(Ps0), append(Ps0, [lecture_propre, coder_total], Ps),
+    forall(member(P, Ps), ( cout_cle(P, K), nb_setval(K, 0.0) )),
+    nb_setval(ids_en_retard, []), nb_setval(phase_courante, lecture), nb_setval(delai_actif, false).
+lire_cout(Phase, S) :- cout_cle(Phase, K), ( nb_current(K, S) -> true ; S = 0.0 ).
+en_ms(S, Ms) :- Ms is round(S * 1000000) / 1000.0.
+
+% --- Les versions et les réglages --------------------------------------------------------------------------------------
+
+versions_du_chemin(Ctx, Vs, V0) :-
+    versions(Ctx.base, V0),
+    reglages(Ctx, Rg),
+    (   Ctx.raisonneur == noyau
+    ->  satisfaction:version_noyau(Vn0), atom_string(Vn0, Vn),
+        version_k(fr, Kf), version_k(en, Ke), format(string(K), "fr : ~s ; en : ~s", [Kf, Ke]),
+        regles_noyau(Ctx.base, Rn),
+        format(string(Bn), "~s ; requetes ~s", [V0.base, Rn.requetes]),
+        Vs = _{moteur: V0.moteur, noyau: Vn, regles: Rn.regles, base: Bn, k: K, analyseur: V0.analyseur, reglages: Rg}
+    ;   Vs = _{moteur: V0.moteur, noyau: null, regles: V0.regles, base: V0.base, k: null, analyseur: V0.analyseur, reglages: Rg}
+    ).
+
+% tout réglage qui change la sortie (E10) : OEDIPAMAAS_REFONTE, OEDIPAMAAS_SURETE, OEDIPAMAAS_ANCRAGE (v1 : l'ancien ancrage),
+% OEDIPAMAAS_SANS_SENS (sans la couche de sens, T1/T2), OEDIPAMAAS_SENS_EN (premier : un seul sens de WordNet, mesure),
+% le genre par défaut, le budget, le délai et la garde dure
+reglages(Ctx, _{refonte: Refonte, genre_par_defaut: G, surete: Surete, budget: B, delai_ms: D, garde_ms: Garde,
+                ancrage: Ancrage, sans_sens: SansSens, sens_en: SensEn}) :-
+    ( getenv('OEDIPAMAAS_ANCRAGE', v1) -> Ancrage = "v1" ; Ancrage = "defaut" ),
+    ( getenv('OEDIPAMAAS_SANS_SENS', _) -> SansSens = true ; SansSens = false ),
+    ( getenv('OEDIPAMAAS_SENS_EN', premier) -> SensEn = "premier" ; SensEn = "tous" ),
+    ( getenv('OEDIPAMAAS_REFONTE', '1') -> Refonte = true ; Refonte = false ),
+    get_dict(genre, Ctx, G0), atom_string(G0, G), get_dict(budget, Ctx, B), get_dict(delai, Ctx, D),
+    garde_ms(D, Garde),
+    (   getenv('OEDIPAMAAS_SURETE', V), V \== ''
+    ->  atomic_list_concat(As, ',', V), maplist([A, S]>>atom_string(A, S), As, Surete)
+    ;   Surete = []
+    ).
+
+% les règles du chemin du noyau : l'empreinte des sources du lecteur, du noyau, du vérificateur et de la commande, et celle
+% de l'index des requêtes compilées de la base (qui n'a pas de manifeste)
+regles_noyau(Base, _{regles: Regles, requetes: Req}) :-
+    module_property(oedipamaas, file(F)), file_directory_name(F, Dir),
+    findall(C, ( member(X, [assertions, conllu, interpretation, noms_propres, udpipe, mondes, oedipamaas, protocole,
+                            sortie_noyau, codage, satisfaction, verificateur, requetes, normalisation,
+                            connaissances_commun, connaissances_en, connaissances_fr]),
+                 atom_concat(X, '.pl', Fx), directory_file_path(Dir, Fx, Px), read_file_to_string(Px, C, []) ), Cs),
+    atomic_list_concat(Cs, Tout), crypto_data_hash(Tout, H, [algorithm(sha256)]),
+    directory_file_path(Base, 'requetes_index.pl', Rq),
+    (   exists_file(Rq) -> crypto_file_hash(Rq, Hr, [algorithm(sha256)]) ; throw(error(existence_error(file, Rq), _)) ),
+    string_concat("sha256:", H, Regles), string_concat("sha256:", Hr, Req).
+
+% --- Le chemin du noyau ------------------------------------------------------------------------------------------------
+
+traiter_noyau(Ctx, Vs, Items, Lignes) :-
+    lecture_par_langue(Items, Analyses),
+    maplist(ligne_noyau(Ctx, Vs, Analyses), Items, Lignes).
+
+% l'analyseur, une fois par langue pour tout le lot : N-analyse(Phrases, MsParDocument) ou N-erreur(Message)
+lecture_par_langue(Items, Analyses) :-
+    findall(L, ( member(item(_, ok(D)), Items), get_dict(langue, D, L) ), Ls0), sort(Ls0, Ls),
+    findall(A, ( member(L, Ls), analyse_de_langue(Items, L, As), member(A, As) ), Analyses0),
+    list_to_assoc(Analyses0, Analyses).
+
+analyse_de_langue(Items, L, As) :-
+    findall(N-T, ( member(item(N, ok(D)), Items), get_dict(langue, D, L), texte_et_titre(D, T, _) ), Paires),
+    pairs_keys_values(Paires, Ns, Ts), length(Ns, Nb),
+    get_time(T0),
+    (   catch(udpipe:analyser_lot(Ts, L, Ps), Err, ( message_texte(Err, Msg), Ps = erreur(Msg) ))
+    ->  true
+    ;   Ps = erreur("l'analyseur a échoué")
+    ),
+    get_time(T1), Part is (T1 - T0) / max(1, Nb),
+    (   Ps = erreur(Msg1) -> findall(N-erreur(Msg1), member(N, Ns), As)
+    ;   findall(N-analyse(P, Part), ( nth1(I, Ns, N), nth1(I, Ps, P) ), As)
+    ).
+
+ligne_noyau(Ctx, Vs, _, item(_, erreur(Id, Code, Champ, Msg)), Ligne-m(erreur)) :- !,
+    ligne_en_erreur(Ctx, Vs, Id, Code, Champ, Msg, L0), valider_ligne(Ctx, Vs, L0, Ligne).
+ligne_noyau(Ctx, Vs, Analyses, item(N, ok(Doc)), Ligne-Mes) :-
+    get_assoc(N, Analyses, A),
+    traiter_un_noyau(Ctx, Vs, Doc, A, L0, Mes),
+    valider_ligne(Ctx, Vs, L0, Ligne).
+
+traiter_un_noyau(Ctx, Vs, Doc, erreur(Msg), L, m(erreur)) :- !,
+    ligne_en_erreur(Ctx, Vs, Doc.id, analyse_impossible, langue, Msg, L).
+traiter_un_noyau(Ctx, Vs, Doc, analyse(Phrases, Part), L, Mes) :-
+    remettre_couts,
+    delai_du_document(Ctx, Doc, Delai), budget_du_document(Ctx, Doc, Budget),
+    diagnostic_du_document(Ctx, Doc, Diag),
+    garde_ms(Delai, GardeMs), GardeS is GardeMs / 1000.0,
+    get_time(T0), Echeance is T0 + Delai / 1000.0,
+    nb_setval(delai_echeance, Echeance), nb_setval(delai_actif, true),
+    catch(call_with_time_limit(GardeS, calcul_noyau(Doc, Phrases, Budget, Delai, Diag, Res), garde),
+          Ex, Res = exception(Ex)),
+    nb_setval(delai_actif, false),
+    get_time(T1), Total is T1 - T0,
+    nb_getval(phase_courante, PhaseCourante),
+    lire_cout(indexation, CI), lire_cout(raisonnement, CR), lire_cout(verification, CV), lire_cout(compilation, CC),
+    lire_cout(lecture_propre, CL),
+    Lecture is CL + Part,
+    mapmap_ms([lecture-Lecture, compilation-CC, indexation-CI, raisonnement-CR, verification-CV], Couts),
+    Mes = m(Couts, Total),
+    document_du_calcul(Ctx, Vs, Doc, Res, Delai, PhaseCourante, Couts, Diag, L).
+
+delai_du_document(Ctx, Doc, D) :- ( get_dict(delai_ms, Doc.options, D0) -> D = D0 ; D = Ctx.delai ).
+budget_du_document(Ctx, Doc, B) :- ( get_dict(budget, Doc.options, B0) -> B = B0 ; B = Ctx.budget ).
+diagnostic_du_document(Ctx, Doc, D) :- ( get_dict(diagnostic, Doc.options, D0) -> D = D0 ; D = Ctx.diagnostic ).
+
+mapmap_ms(Ps, Dict) :- findall(K-V, ( member(K-S, Ps), en_ms(S, V) ), Vs), dict_pairs(Dict, couts, Vs).
+
+% la ligne d'un document d'après le résultat du calcul
+document_du_calcul(_, Vs, Doc, ok(Codes, Ecartes, Diagnostic, Complet, Cause), _, _, Couts, _, L) :- !,
+    qualification_du_noyau(Q),
+    (   Complet == true -> Int = null ; Int = _{cause: Cause, phase: "satisfaction"} ),
+    enveloppe(Doc.id, "noyau-0.3", Q, Vs,
+              _{complet: Complet, interruption: Int, codes: Codes, ecartes: Ecartes, diagnostic: Diagnostic,
+                couts_ms: Couts, erreur: null}, L).
+document_du_calcul(_, Vs, Doc, interrompu(Phase), _, _, Couts, Diag, L) :- !,
+    qualification_du_noyau(Q),
+    atom_string(Phase, PhaseS),
+    ( Diag == true -> Diagnostic = _{sans_suffisante: []} ; Diagnostic = null ),
+    enveloppe(Doc.id, "noyau-0.3", Q, Vs,
+              _{complet: false, interruption: _{cause: "delai", phase: PhaseS}, codes: [], ecartes: [],
+                diagnostic: Diagnostic, couts_ms: Couts, erreur: null}, L).
+document_du_calcul(Ctx, Vs, Doc, Res, Delai, PhaseCourante, _, _, L) :-
+    erreur_du_calcul(Res, Delai, PhaseCourante, Code, Champ, Msg, Int),
+    ligne_en_erreur(Ctx, Vs, Doc.id, Code, Champ, Msg, Int, L).
+
+% la garde dure : erreur delai_depasse (le champ est nul), sans codes ; le document est incomplet, avec sa phase
+erreur_du_calcul(echec(Code, Msg), _, _, Code, Champ, Msg, null) :- !, Champ = null.
+erreur_du_calcul(exception(time_limit_exceeded(garde)), Delai, Phase, delai_depasse, null, Msg,
+                 _{cause: "delai", phase: PhaseS}) :- !,
+    phase_d_interruption(Phase, PhaseS),
+    garde_ms(Delai, G),
+    format(string(Msg), "garde de ~w ms (2 * delai_ms + 5000) atteinte pendant la phase ~w : rien d'exploitable n'est sûr", [G, PhaseS]).
+erreur_du_calcul(exception(E), _, _, erreur_interne, null, Msg, null) :- message_texte(E, Msg).
+
+phase_d_interruption(P, S) :- ( phases_interruption(Ps), memberchk(P, Ps) -> atom_string(P, S) ; S = "traduction" ).
+
+% le calcul d'un document : le lecteur, puis le noyau (codage.pl), qui certifie chaque preuve par le vérificateur.
+% Res : ok(Codes, Ecartes, Diagnostic, Complet, Cause) | interrompu(Phase) | echec(Code, Msg)
+calcul_noyau(Doc, Phrases, Budget, Delai, Diag, Res) :-
+    catch(calcul_noyau_(Doc, Phrases, Budget, Delai, Diag, Res), soft(Phase), Res = interrompu(Phase)).
+calcul_noyau_(Doc, Phrases, Budget, Delai, Diag, Res) :-
+    texte_et_titre(Doc, Texte, FinTitre), get_dict(langue, Doc, L), get_dict(genre, Doc, G),
+    nb_setval(phase_courante, lecture),
+    get_time(T0),
+    (   soft_appel(lecture, interpretation:interpreter(Texte, L, G, FinTitre, Phrases, Fs0))
+    ->  dit_par_le_titre(FinTitre, Fs0, Fs), assertions:valider(Fs, Err)
+    ;   Err = lecteur_en_echec, Fs = []
+    ),
+    get_time(T1), ajouter_cout(lecture_propre, T1 - T0),
+    (   Err == lecteur_en_echec -> Res = echec(analyse_impossible, "le lecteur n'a pas pu interpréter le texte")
+    ;   Err \== [] -> term_string(Err, ES), Res = echec(assertions_invalides, ES)
+    ;   (   codage:coder(L, Fs, indexe, [budget(Budget)], Codes) -> true
+        ;   throw(error(echec_du_noyau, _))
+        ),
+        nb_setval(phase_courante, traduction),
+        nb_setval(delai_actif, false),
+        version_k(L, Kq),
+        nb_getval(ids_en_retard, EnRetard),
+        codes_vers_json(L, reglage(Budget, Delai, EnRetard), Codes, Kq, sortie(Js, Ecartes, SansSuff, Complet)),
+        ( Diag == true -> Diagnostic = _{sans_suffisante: SansSuff} ; Diagnostic = null ),
+        ( EnRetard \== [] -> Cause = "delai" ; Cause = "budget" ),
+        Res = ok(Js, Ecartes, Diagnostic, Complet, Cause)
+    ).
+
+% --- Le chemin historique (T1/T2) : l'ancien algorithme, appelé tel quel ---------------------------------------------------
+
+% Les documents passent par les mêmes prédicats que analyser_documents/3 (analyses_langue/3, resultat/4) : la sortie
+% d'origine est celle de l'ancienne commande, gardée telle quelle dans le champ « historique ». Les documents sont
+% numérotés (un id répété n'est plus confondu avec un autre), et l'id d'origine est remis dans le résultat.
+% La baseline ne rend rien de partiel : delai_ms est une interruption dure (erreur delai_depasse, sans code).
+traiter_historique(Ctx, Vs0, Vold, Items, Lignes) :-
+    findall(N-Doc, member(item(N, ok(Doc)), Items), Valides),
+    findall(L, ( member(_-D, Valides), get_dict(langue, D, L) ), Ls0), sort(Ls0, Ls),
+    findall(Dold, ( member(N-D, Valides), doc_ancien(N, D, Dold) ), Dolds),
+    findall(L-Analyses-Part,
+            ( member(L, Ls), get_time(T0), analyses_langue(Dolds, L, Analyses), get_time(T1),
+              aggregate_all(count, ( member(_-D, Valides), get_dict(langue, D, L) ), Nb),
+              Part is (T1 - T0) / max(1, Nb) ),
+            Tr),
+    findall(L-Analyses, member(L-Analyses-_, Tr), ParLangue),
+    installer_mesure_historique,
+    maplist(ligne_historique(Ctx, Vs0, Vold, ParLangue, Tr), Items, Lignes).
+
+doc_ancien(N, D, Dold) :-
+    atom_string(D.langue, L), atom_string(D.genre, G),
+    findall(K-V, ( member(K, [texte, titre, description]), get_dict(K, D, V) ), Ts),
+    dict_pairs(Dold, o, [id-N, langue-L, genre-G|Ts]).
+
+installer_mesure_historique :-
+    Module = raisonnement,
+    wrap_predicate(Module:coder(_, _), mesure_raisonnement, W, oedipamaas:mesure_historique(W)).
+mesure_historique(Goal) :-
+    nb_setval(phase_courante, satisfaction),
+    mesure_phase(raisonnement, aucune, Goal).
+
+ligne_historique(Ctx, Vs, _, _, _, item(_, erreur(Id, Code, Champ, Msg)), Ligne-m(erreur)) :- !,
+    ligne_en_erreur(Ctx, Vs, Id, Code, Champ, Msg, L0), valider_ligne(Ctx, Vs, L0, Ligne).
+ligne_historique(Ctx, Vs, Vold, ParLangue, Tr, item(N, ok(Doc)), Ligne-Mes) :-
+    doc_ancien(N, Doc, Dold),
+    member(L-_-Part, Tr), get_dict(langue, Doc, L0), L == L0, !,
+    remettre_couts, nb_setval(phase_courante, lecture),
+    delai_du_document(Ctx, Doc, Delai),
+    get_time(T0),
+    DelaiS is Delai / 1000.0,
+    catch(call_with_time_limit(DelaiS, resultat(Vold, ParLangue, Dold, R0), historique),
+          time_limit_exceeded(historique), R0 = delai),
+    get_time(T1), Total is T1 - T0,
+    lire_cout(raisonnement, CR),
+    Lecture is max(0.0, Total - CR) + Part,
+    Id = Doc.id,
+    (   R0 == delai
+    ->  nb_getval(phase_courante, Ph), phase_d_interruption(Ph, PhS),
+        format(string(Msg), "delai_ms de ~w ms atteint (la baseline ne rend rien de partiel) pendant la phase ~w", [Delai, PhS]),
+        ligne_en_erreur(Ctx, Vs, Id, delai_depasse, null, Msg, _{cause: "delai", phase: PhS}, L1), Mes = m(erreur)
+    ;   Old = R0.put(document, Id),
+        mapmap_ms([lecture-Lecture, raisonnement-CR], Mesures0),
+        Couts = Mesures0.put(_{compilation: null, indexation: null, verification: null}),
+        Mes = m(Couts, Total),
+        (   get_dict(erreur, Old, EMsg)
+        ->  ligne_en_erreur(Ctx, Vs, Id, erreur_historique, null, EMsg, L1a), L1 = L1a.put(historique, Old)
+        ;   enveloppe(Id, "historique-t1t2", "baseline historique", Vs,
+                      _{complet: true, interruption: null, codes: [], ecartes: [], diagnostic: null, couts_ms: Couts,
+                        erreur: null, historique: Old}, L1)
+        )
+    ),
+    valider_ligne(Ctx, Vs, L1, Ligne).
+
+% --- Les lignes ----------------------------------------------------------------------------------------------------------
+
+enveloppe(Id, Raisonneur, Qualification, Vs, Reste, L) :-
+    version_protocole(P),
+    L = Reste.put(_{protocole: P, document: Id, raisonneur: Raisonneur, qualification: Qualification, versions: Vs}).
+
+% un document en erreur : complet faux, et ni codes, ni réfutations, ni diagnostic, ni coûts
+ligne_en_erreur(Ctx, Vs, Id, Code, Champ, Msg, L) :- ligne_en_erreur(Ctx, Vs, Id, Code, Champ, Msg, null, L).
+ligne_en_erreur(Ctx, Vs, Id, Code, Champ, Msg, Int, L) :-
+    atom_string(Code, CodeS),
+    ( Champ == '' -> Ch = null ; Champ == null -> Ch = null ; atom_string(Champ, Ch) ),
+    ( Ctx.raisonneur == noyau -> ( qualification_du_noyau(Q), R = "noyau-0.3" ) ; ( Q = "baseline historique", R = "historique-t1t2" ) ),
+    enveloppe(Id, R, Q, Vs,
+              _{complet: false, interruption: Int, codes: null, ecartes: null, diagnostic: null, couts_ms: null,
+                erreur: _{code: CodeS, champ: Ch, message: Msg}}, L).
+
+% la ligne est contrôlée par le validateur sur son texte JSON relu ; une sortie non conforme n'est jamais écrite :
+% elle est remplacée par une erreur « sortie_non_conforme » qui nomme le champ en cause
+valider_ligne(Ctx, Vs, L0, Ligne) :-
+    atom_json_dict_ecrit(L0, L1), valider_sortie(L1, Es),
+    (   Es == [] -> Ligne = L0
+    ;   Es = [erreur(Champ, Msg)|_], length(Es, N),
+        format(string(M), "sortie non conforme au protocole (~d erreur(s)) : ~w : ~s", [N, Champ, Msg]),
+        print_message(error, format("~s", [M])),
+        ( get_dict(document, L0, Id) -> true ; Id = null ),
+        ligne_en_erreur(Ctx, Vs, Id, sortie_non_conforme, Champ, M, Ligne)
+    ).
+
+% le dict tel que le relira un client : écrit en JSON puis relu
+atom_json_dict_ecrit(D, D1) :-
+    with_output_to(string(S), json_write_dict(current_output, D, [width(0)])),
+    atom_json_dict(S, D1, []).
+
+ecrire_ligne(Out, L) :- json_write_dict(Out, L, [width(0)]), nl(Out).
+
+% --- Le manifeste du lot -----------------------------------------------------------------------------------------------
+
+manifeste_du_lot(Ctx, Vs, Entree, Sortie, Lignes, Vides, ChargementMs, Duree, M) :-
+    length(Lignes, N),
+    findall(L, member(L-_, Lignes), Ls),
+    aggregate_all(count, ( member(L, Ls), get_dict(erreur, L, E), E \== null ), Ne),
+    % incomplet : tout document interrompu, par le budget ou par le délai (la garde dure y compte, parmi les erreurs aussi)
+    aggregate_all(count, ( member(L, Ls), get_dict(interruption, L, I), I \== null ), Ni),
+    findall(S, ( member(L, Ls), get_dict(codes, L, Cs), is_list(Cs), member(C, Cs), S0 = C.satisfaction.statut, atom_string(S, S0) ), Ss0),
+    msort(Ss0, Ss1), clumped(Ss1, Ss2),
+    dict_pairs(Comptes, codes, Ss2),
+    findall(P-Agg, ( phases_couts(Phs), member(P, Phs), agregat_phase(P, Lignes, Agg) ), Aggs),
+    dict_pairs(Couts0, couts, Aggs), Couts = Couts0.put(chargement, ChargementMs),
+    read_file_to_string(Sortie, Out, [encoding(utf8)]), crypto_data_hash(Out, H, [algorithm(sha256)]),
+    version_protocole(P0),
+    ( Ctx.raisonneur == noyau -> Rn = "noyau-0.3" ; Rn = "historique-t1t2" ),
+    atom_string(Entree, ES),
+    M = _{protocole: P0, raisonneur: Rn, versions: Vs, entree: ES, documents: N, erreurs: Ne, incomplets: Ni,
+          lignes_vides: Vides, codes: Comptes, duree_s: Duree, couts_ms: Couts, sha256_sortie: H}.
+
+% les agrégats d'une phase sur les documents mesurés (les documents sans erreur) : somme, moyenne, médiane, max
+agregat_phase(P, Lignes, Agg) :-
+    findall(V, ( member(L-m(Couts, _), Lignes), get_dict(erreur, L, null), get_dict(P, Couts, V), number(V) ), Vs0),
+    (   Vs0 == [] -> Agg = null
+    ;   msort(Vs0, Vs), sum_list(Vs, Somme), length(Vs, N), Moy is Somme / N,
+        mediane(Vs, N, Med), last(Vs, Max),
+        arrondi(Somme, S1), arrondi(Moy, M1), arrondi(Med, Md1), arrondi(Max, Mx1),
+        Agg = _{somme: S1, moyenne: M1, mediane: Md1, max: Mx1, documents: N}
+    ).
+mediane(Vs, N, M) :-
+    (   N mod 2 =:= 1 -> I is N // 2 + 1, nth1(I, Vs, M)
+    ;   I is N // 2, J is I + 1, nth1(I, Vs, A), nth1(J, Vs, B), M is (A + B) / 2
+    ).
+arrondi(X, Y) :- Y is round(X * 1000) / 1000.0.
+
 
 % analyser_documents(+Base, +Docs, -Resultats) : un lot ; UDPipe une fois par langue ; chaque document isolé
 analyser_documents(Base, Docs, Rs) :-
     charger_base(Base),
+    charger_raisonnement,
     versions(Base, Vs),
     findall(L, ( member(D, Docs), langue_doc(D, L) ), Ls0), sort(Ls0, Ls),
     findall(L-Analyses, ( member(L, Ls), analyses_langue(Docs, L, Analyses) ), ParLangue),
@@ -125,11 +760,16 @@ resultat(Vs, ParLangue, D, R) :-
     Id = D.get(id, ""),
     (   \+ texte_doc(D, _)
     ->  R0 = _{erreur: "texte absent ou vide"}
-    ;   catch(resultat_(Vs, ParLangue, D, R0), Err, ( message_to_codes(Err, Msg), R0 = _{erreur: Msg} ))
+    ;   catch(resultat_(Vs, ParLangue, D, R0), Err,
+              (   interruption_de_ressource(Err) -> throw(Err)      % jamais avalée : le délai du document (garde)
+              ;   message_to_codes(Err, Msg), R0 = _{erreur: Msg} ))
     ->  true
     ;   R0 = _{erreur: "analyse impossible"}
     ),
     R = R0.put(document, Id).
+
+interruption_de_ressource(time_limit_exceeded).
+interruption_de_ressource(time_limit_exceeded(_)).
 
 message_to_codes(Err, Msg) :- message_to_codes(Err, [], Cs) -> string_codes(Msg, Cs) ; term_string(Err, Msg).
 message_to_codes(E, _, Cs) :- catch(( message_to_codes_(E, Cs) ), _, fail).
@@ -143,7 +783,7 @@ resultat_(Vs, ParLangue, D, R) :-
     dit_par_le_titre(FinTitre, Fs0, Fs),
     assertions:valider(Fs, Err),
     (   Err \== [] -> term_string(Err, ES), R = _{erreur: ES}
-    ;   raisonnement:coder(Fs, C),
+    ;   t1t2(coder(Fs, C)),
         objets(Fs, Os), incompris(Fs, Is),
         crypto_data_hash(Texte, H, [algorithm(sha256)]),
         R = _{versions: Vs.put(entree, H), etablis: C.etablis, candidats: C.candidats,
@@ -183,7 +823,10 @@ versions(Base, _{moteur: Vm, base: Vb, analyseur: Va, regles: Vr}) :-
     ;   Vb = "inconnue"
     ),
     (   getenv('OEDIPAMAAS_ANALYSEUR', stanza)                 % D20
-    ->  ( getenv('OEDIPAMAAS_STANZA', Ds) -> true ; Ds = '/home/user/donnees/stanza' ),
+    ->  ( getenv('OEDIPAMAAS_STANZA', Ds) -> true
+        ;   throw(error(existence_error(reglage, 'OEDIPAMAAS_STANZA'),
+                        context(versions/2, 'le dossier des modèles de Stanza : --stanza DOSSIER ou OEDIPAMAAS_STANZA')))
+        ),
         format(string(Va), "stanza 1.10.1 (modèles ~w)", [Ds])
     ;   catch(udpipe:configuration(Cf), _, fail)
     ->  dict_pairs(Cf.modeles, _, Ms), findall(M, ( member(_-X, Ms), format(string(M), "~w ~w", [X.fichier, X.sha256]) ), Mss),
@@ -195,29 +838,3 @@ versions(Base, _{moteur: Vm, base: Vb, analyseur: Va, regles: Vr}) :-
                  atom_concat(X, '.pl', Fx), directory_file_path(Dir, Fx, Px), read_file_to_string(Px, C, []) ), Cs),
     atomic_list_concat(Cs, Tout), crypto_data_hash(Tout, H, [algorithm(sha256)]),
     string_concat("sha256:", H, Vr).
-
-lire_jsonl(F, Docs) :-
-    setup_call_cleanup(open(F, read, S, [encoding(utf8)]), lire_lignes(S, Docs), close(S)).
-lire_lignes(S, Docs) :-
-    read_line_to_string(S, L),
-    (   L == end_of_file -> Docs = []
-    ;   L == "" -> lire_lignes(S, Docs)
-    ;   catch(atom_json_dict(L, D, []), _, D = _{id: "?", erreur_lecture: L}), Docs = [D|R], lire_lignes(S, R)
-    ).
-
-ecrire_jsonl(F, Rs) :-
-    setup_call_cleanup(open(F, write, S, [encoding(utf8)]),
-                       forall(member(R, Rs), ( json_write_dict(S, R, [width(0)]), nl(S) )),
-                       close(S)).
-
-manifeste(Base, E, Sortie, Rs, T0, T1) :-
-    versions(Base, Vs),
-    length(Rs, N), aggregate_all(count, ( member(R, Rs), get_dict(erreur, R, _) ), Ne),
-    aggregate_all(sum(K), ( member(R, Rs), get_dict(etablis, R, Et), length(Et, K) ), Net),
-    read_file_to_string(Sortie, Out, []), crypto_data_hash(Out, H, [algorithm(sha256)]),
-    D is T1 - T0, Ms is round(1000 * D / max(1, N)),
-    M = _{versions: Vs, entree: E, documents: N, erreurs: Ne, codes_etablis: Net, duree_s: D, ms_par_document: Ms,
-          sha256_sortie: H},
-    file_name_extension(Racine, _, Sortie), atom_concat(Racine, '.manifeste.json', FM),
-    setup_call_cleanup(open(FM, write, S), json_write_dict(S, M, [width(80)]), close(S)),
-    json_write_dict(current_output, _{documents: N, erreurs: Ne, codes_etablis: Net, ms_par_document: Ms}, [width(0)]), nl.

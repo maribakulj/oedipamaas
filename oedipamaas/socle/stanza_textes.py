@@ -13,7 +13,7 @@ française (« l' », « d' », « qu' ») et, en anglais, les contractions (« 
 sur les mots donnés.
 
 Stanza 1.10.1 (Apache 2.0), modèles UD par défaut (licences CC BY-SA des treebanks), dans MODELES
-(/home/user/donnees/stanza par défaut ; réglage OEDIPAMAAS_STANZA)."""
+(réglage OEDIPAMAAS_STANZA, ou --stanza de la commande ; aucun chemin par défaut)."""
 import os
 import re
 import sys
@@ -47,7 +47,9 @@ def ligne(w, misc):
 
 def main(langue, entree, sortie, modeles=None):
     import stanza
-    modeles = modeles or os.environ.get("OEDIPAMAAS_STANZA", "/home/user/donnees/stanza")
+    modeles = modeles or os.environ.get("OEDIPAMAAS_STANZA")
+    if not modeles:
+        raise SystemExit("OEDIPAMAAS_STANZA : le dossier des modèles de Stanza est requis (--stanza DOSSIER de la commande)")
     texte = open(entree, encoding="utf-8").read()
     phrases = stanza.Pipeline(langue, dir=modeles, processors="tokenize", download_method=None, verbose=False)
     segs = []

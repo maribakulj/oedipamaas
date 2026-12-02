@@ -92,15 +92,171 @@ défaut 9.**
  "raisonneur": "noyau-0.3",
  "qualification": "noyau 0.3, non qualifié pour la production ; aucune famille justifiée",
  "versions": {"moteur": "…", "noyau": "…", "regles": "…", "base": "…", "k": "…", "analyseur": "…",
-              "reglages": {"refonte": false, "genre_par_defaut": "inconnu", "surete": []}},
+              "reglages": {"refonte": false, "genre_par_defaut": "inconnu", "surete": [], "budget": 300000, "delai_ms": null}},
  "complet": true,
- "codes": [{"notation": "25F23(LION)", "statut": "conditionnel", "exploitable": false,
-            "complet": true, "hypotheses": [{"nature": "…", "contenu": "…"}],
-            "preuves": [{"referents": {"…": "…"}, "certification": "…", "terme": "…"}]}],
+ "codes": [{"notation": "25F23(LION)",
+            "satisfaction": {"statut": "conditionnel",
+                             "preuves": [{"referents": {"…": "…"}, "belnap": "V",
+                                          "derivation": {"positive": true, "negative": false},
+                                          "certification": {"positive": false, "negative": false},
+                                          "terme": "…"}]},
+            "compilation": {"statut": "compilee", "raisons": []},
+            "qualification": {"k": "…", "famille_justifiee": false, "connaissances_non_attestees": [], "connaissances_contestees": []},
+            "exploitabilite": {"exploitable": false, "raison": "conditionnel"},
+            "hypotheses": [{"nature": "…", "contenu": "…"}],
+            "complet": true,
+            "raisons_non_etablissement": [{"code": "hypothese_requise", "disponible": true, "detail": {"hypotheses": ["…"]}}]}],
  "ecartes": [{"notation": "…", "portee": "substitution", "referents": {"…": "…"}, "fondements": ["…"]}],
- "diagnostic": {"sans_suffisante": ["…"]},
+ "diagnostic": null,
+ "couts_ms": {"lecture": 0, "compilation": 0, "indexation": 0, "raisonnement": 0, "verification": 0},
  "erreur": null}
 ```
+
+**La forme fait foi** (précisions du 29/11, sur les doutes des tests) :
+- **`statut`** est dans `satisfaction`, et **`exploitable`** dans `exploitabilite`. Il n'y a ni `statut` ni `exploitable` au
+  niveau du code ;
+- **le validateur** est `protocole:valider_sortie(+Dict, -Erreurs)`. Il rend une liste vide si le document est conforme,
+  sinon une liste de `erreur(Champ, Message)`, où `Champ` est le chemin du champ en cause (par exemple
+  `'codes/1/satisfaction/statut'`). Il contrôle :
+  - la présence et le type de chaque champ de l'exemple ;
+  - les vocabulaires : les statuts du noyau, les statuts de compilation, les raisonneurs, les codes de raison et les
+    natures d'hypothèses ;
+  - les règles de cohérence : un `conditionnel` ou un document incomplet n'est jamais exploitable ; un code
+    `complet: false` ou une raison `budget_interrompu` rend le document `complet: false` ; une raison de T1/T2 a
+    toujours `disponible: false` ; une raison disponible a un `detail` ; une réfutation a une portée non vide ;
+- **les chemins** comptent les éléments d'une liste à partir de 1 : `codes/1` est le premier code ;
+- **les règles de cohérence, complètes** (deuxième précision, 29/11) :
+  - **un code `etabli`** remplit trois conditions : au moins une preuve dont la certification positive est vraie, aucune
+    hypothèse, et `qualification.famille_justifiee` vraie. C'est l'invariant I3 du noyau, « établi ⇒ famille
+    justifiée ». Sinon, l'erreur nomme `codes/N/satisfaction/statut`. Le noyau 0.3 n'affirme aucune famille justifiée :
+    il met `famille_justifiee` à faux partout, et aucun de ses codes ne peut donc être `etabli` ;
+  - **un code n'est `exploitable`** que s'il réunit trois conditions : il est `etabli`, il est complet, et sa compilation
+    est `compilee`. Avec le noyau 0.3, qui ne rend aucun `etabli`, aucun code n'est donc exploitable : c'est attendu ;
+  - **tout code non établi** porte les quatre raisons de T1/T2 (`modalite`, `alternative`, `portee`, `ambigu`), avec
+    `disponible: false`. Les raisons que fournit le noyau (`sans_suffisante`, `appui_manquant`, `hypothese_requise`,
+    `contradiction`, `non_certifiable`, `refutation_locale`, `budget_interrompu`, `compilation_partielle`) ont toujours
+    `disponible: true` quand elles figurent ;
+  - **un code `complet: false`** porte la raison `budget_interrompu` ;
+  - **un code `conditionnel`** porte la raison `hypothese_requise` ;
+  - **`ecartes`** liste toutes les réfutations certifiées que rend le noyau, chacune avec sa portée et ses fondements,
+    quel que soit le statut de la notation dans `codes` ;
+  - **les natures d'hypothèses** sont celles du noyau 0.3 : `sens_suppose`, `distinction_supposee` et
+    `negation_autre_sens` ;
+  - **les codes d'erreur d'entrée** sont `id_manquant`, `id_invalide`, `texte_absent`, `champ_invalide`,
+    `protocole_inconnu` et `ligne_illisible` ;
+- **les règles ajoutées après la revue de sûreté** (troisième précision, 29/11) :
+  - **le schéma est fermé.** Tout champ hors de la forme est refusé, au niveau du document comme du code : par exemple
+    un `statut` ou un `exploitable` au niveau du code, ou un `etablis` ou un `contredits` dans un document du noyau ;
+  - **un document sans erreur** a `complet`, `qualification` et `raisonneur` non nuls ;
+  - **un document en erreur** n'a aucun code ;
+  - **une preuve à certification positive vraie** a une dérivation positive vraie et la valeur `V` ;
+  - **un `conditionnel`** a une certification positive fausse dans chaque preuve, et des hypothèses non vides ;
+  - **un `etabli`** a une compilation `compilee` ;
+  - **chaque preuve garde ses propres hypothèses** (`preuves[].hypotheses`), en plus de leur réunion au niveau du code ;
+- **le délai et le budget s'appliquent aux deux chemins :** sur la baseline aussi, un délai dépassé donne
+  `delai_depasse` et `complet: false`. Aucun `catch` ne doit avaler l'interruption : une exception inattendue dans la
+  traduction donne `erreur_interne`, jamais une valeur par défaut ;
+- **le manifeste compte comme incomplet** tout document interrompu, par le budget ou par le délai ;
+- **le code de sortie** vaut 1 dès qu'un document est en `sortie_non_conforme` ou en `erreur_interne`, en mode
+  `--texte` comme en lot ;
+- **`ecartes`** ne contient, avec le noyau 0.3, que les réfutations des conditions suffisantes, parce que `codage.pl` ne
+  rend pas les autres. C'est une limite déclarée du noyau 0.3, signalée dans `qualification` ;
+- **un document interrompu** est un document dont `complet` vaut faux ;
+- **`couts_ms`** donne les cinq phases du document. `chargement` n'est que dans le manifeste du lot, à
+  `couts_ms.chargement` ;
+- **une entrée fautive** donne une sortie avec `erreur` pour ce document : un `id` absent, nul ou objet, une ligne qui
+  n'est pas du JSON, un texte absent, une langue, un genre ou un protocole inconnus. `erreur` vaut
+  `{"code": "…", "champ": "…", "message": "…"}`. Les autres champs du document sont alors absents ou nuls, et le
+  validateur l'accepte ainsi : seuls `protocole`, `document` et `erreur` y sont exigés.
+- **les règles ajoutées après la revue de code** (quatrième précision, 29/11). Elles remplacent la troisième là où
+  elles la contredisent.
+  - **Le délai a deux niveaux.**
+    - **`delai_ms`** est transmis au noyau par son option `temps(S)`. Un document dont le calcul est interrompu garde ce
+      qu'il a calculé : `complet` vaut faux, chaque code garde son propre `complet`, et `erreur` est nul. C'est E5.
+    - **La garde dure** vaut le double de `delai_ms` plus 5 000 ms. C'est une limite de temps réel, autour du lecteur et
+      du noyau. Si elle est atteinte, rien d'exploitable n'est sûr. Le document est alors en erreur `delai_depasse`, sans
+      codes, et il est compté parmi les incomplets du manifeste comme parmi les erreurs.
+    - **Le document dit pourquoi il est incomplet,** par le champ `interruption` : nul, ou
+      `{"cause": "delai" | "budget", "phase": "lecture" | "compilation" | "satisfaction" | "verification" | "traduction"}`.
+      Un document interrompu pendant la lecture a une liste `codes` vide et `complet` faux.
+    - **La garde est vérifiée.** Un test mesure qu'un document qui ne finirait pas sans elle s'arrête avant la garde, plus
+      une seconde. Si le noyau retient l'interruption, par exemple avec un `catch` qui avale `time_limit_exceeded`,
+      l'endroit est localisé et rapporté. Le noyau n'est pas modifié sans autorisation.
+  - **Sur la baseline historique,** qui ne rend rien de partiel, `delai_ms` est une interruption dure : à l'expiration,
+    le document est en erreur `delai_depasse`, sans codes. Pour `delai_depasse`, `erreur.champ` est nul.
+  - **Un document complet** a `interruption` nul. Un code `incomplet` n'a jamais `complet` vrai. Un code
+    `rejete_par_le_verificateur` a au moins une preuve.
+  - **Le code de sortie** se calcule par un prédicat de la commande, qui est testé directement. Aucun crochet d'injection de
+    panne n'est ajouté au code de production.
+  - **Les valeurs par défaut :** `delai_ms` vaut 30 000 et le budget 300 000 appuis par requête. Les deux figurent dans
+    `versions.reglages`. Aucune valeur par défaut n'est « sans borne ».
+  - **Les codes d'erreur forment deux listes fermées.**
+    - **À l'entrée :** `id_manquant`, `id_invalide`, `texte_absent`, `champ_invalide`, `protocole_inconnu` et
+      `ligne_illisible`. Une langue, un genre ou une option invalides donnent `champ_invalide`, avec `champ` valant
+      `langue`, `genre` ou `options.<clé>`. Un `id` vide (`""`) est `id_invalide`.
+    - **Au traitement :** `analyse_impossible`, `assertions_invalides`, `delai_depasse`, `erreur_historique`,
+      `erreur_interne` et `sortie_non_conforme`.
+    - Le validateur refuse tout autre code, et les tests vérifient le code, pas seulement le champ.
+  - **Une ligne vide ou faite d'espaces** n'est pas un document. Elle ne donne aucune ligne de sortie, et le manifeste la
+    compte dans `lignes_vides`.
+  - **La sortie d'un document ne dépend pas du lot** sur le chemin du noyau. Le même document, seul ou à n'importe quelle
+    place d'un lot, donne la même sortie, empreintes comprises.
+    - Un test le vérifie en comparant chaque document seul à sa sortie dans un lot mélangé.
+    - Un état qui fuit d'un document à l'autre (compteur, `assert`, `gensym`) est corrigé dans la commande ou dans le
+      lecteur. S'il est dans le noyau, il est localisé et rapporté.
+    - La baseline historique garde sa dépendance au lot, déclarée comme défaut connu et figé.
+  - **Ce que le noyau 0.3 ne sait pas dire est indisponible, et non vide.** `connaissances_non_attestees` et
+    `connaissances_contestees` valent `null` avec le noyau 0.3, et non `[]`, puisqu'un `sens_suppose` peut reposer sur une
+    connaissance non attestée.
+  - **Les preuves d'un code `rejete_par_le_verificateur`** sont restituées comme les autres, avec leur certification.
+  - **`satisfaction.necessaire`** (booléen : la condition nécessaire est satisfaite) fait partie du schéma, comme les
+    réglages `budget`, `delai_ms` et `garde_ms`.
+  - **`satisfaction.necessaire`** vaut `null` quand la requête n'a pas de condition nécessaire : c'est sans objet, et ce
+    n'est pas un échec.
+  - **Le délai doux passe par une enveloppe,** faute d'autre chemin sans modifier le noyau. `codage:coder/5` ne transmet
+    pas `temps(S)` à `satisfaire_lot/5`, qui ne l'honore pas. Une enveloppe sur `satisfaction:resoudre_une/5` rend, une
+    fois le délai passé, le résultat que le noyau rend lui-même pour `temps(S)` dépassé :
+    `resultat(incomplet, [temps_depasse], incomplet)`.
+    - Ce choix est provisoire. Il est soumis à une revue de sûreté, et `versions.reglages` le déclare.
+    - L'autre voie est que `codage.pl` transmette `temps(S)` et que `satisfaire_lot/5` l'honore. C'est une modification
+      du noyau, qui attend l'autorisation de la propriétaire.
+    - La vérification n'est jamais interrompue par le délai doux : seule la garde l'arrête.
+  - **La phase `compilation` de `couts_ms`** est mesurée, et non calculée comme un reste. Un reste éventuel s'appelle
+    `autres`.
+  - **Le validateur contrôle aussi :**
+    - le champ `historique` de la baseline (la présence et le type) ;
+    - des `fondements` non vides pour toute réfutation de `ecartes`.
+- **les règles ajoutées après la contre-revue de sûreté** (cinquième précision, 29/11). Elles remplacent les précédentes là
+  où elles divergent.
+  - **`satisfaction.necessaire` a trois valeurs :**
+    - `true` : la condition nécessaire est établie, avec ou sans hypothèses ;
+    - `false` : elle n'est pas établie au terme d'un calcul **complet**. C'est un non-établissement, pas une réfutation ;
+    - `null` : la requête n'a pas de condition nécessaire, ou son calcul est `incomplet`.
+
+    Un calcul interrompu ne donne jamais `false` (D32 : une absence d'établissement n'est pas une réfutation).
+  - **Chaque preuve porte le verdict du vérificateur :** `verificateur` vaut `accepte`, `rejete` ou `non_verifie`.
+    - `certification.positive: true` exige `verificateur: accepte`.
+    - Une preuve rejetée a `certification.positive: false`, et elle reste restituée avec son verdict.
+  - **Les preuves d'un code** sont celles de sa dérivation positive. Une réfutation pour une substitution va dans `ecartes`,
+    jamais dans les `preuves` d'un code (L6) : un code dont une preuve a `certification.negative: true` est non conforme.
+  - **Dans `ecartes`,** la portée vaut `substitution` avec le noyau 0.3. Le noyau n'a pas de réfutation de la notation
+    (D31). Une autre portée est non conforme.
+  - **Un code apparaît une seule fois** par document (E6). Un doublon est non conforme.
+  - **Le délai de la baseline** se contrôle aussi après coup, dans la commande : si le temps écoulé dépasse `delai_ms`, le
+    document est `delai_depasse`, sans codes.
+    - La baseline figée avale l'interruption à un endroit localisé : `raisonnement:nom_de_lieu/1`,
+      `catch(_, _, fail)`. Elle n'est pas modifiée.
+    - Ce défaut est déclaré dans `qualification` de la baseline.
+  - **Un document interrompu** a `null`, et non `[]`, pour toute liste qu'il n'a pas pu calculer (`ecartes`,
+    `diagnostic.sans_suffisante`).
+  - **La sortie d'un document interrompu dépend du temps,** donc de la machine et du lot. L'indépendance au lot ne vaut que
+    pour les documents complets. `complet: false` le signale déjà, et `qualification` le dit.
+  - **`versions.reglages`** déclare le délai doux par enveloppe : `delai_doux: enveloppe_resoudre_une`. `qualification`
+    signale la limite de `ecartes` du noyau 0.3.
+  - **Le validateur refuse** un `delai_depasse` dont `champ` n'est pas nul.
+  - **Une requête mal formée interrompue** garde son erreur de compilation. L'enveloppe ne la masque pas en `incomplet`.
+  - **Le chemin du noyau ne charge pas `raisonnement.pl`.** Seul le chemin historique le charge.
+  - **Le README et le message d'usage** suivent les options réelles : `--delai-ms`, et non la clé interne.
 
 **Les choix, avec l'option de l'analyse qu'ils retiennent :**
 
