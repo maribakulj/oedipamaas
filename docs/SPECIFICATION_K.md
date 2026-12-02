@@ -234,8 +234,10 @@ des **clés**, chacune pour un usage, et n'efface aucune distinction sémantique
 | identifiant conceptuel | désigner un concept | l'identifiant de la ressource (§ 2.3), jamais une chaîne normalisée | rien |
 | identifiant d'individu | désigner un individu documenté (alias, distinction) | l'identifiant d'une ressource documentaire, ou un identifiant de K déclaré avec sa source | rien |
 
-- **Une égalité de clés n'est jamais une preuve d'identité** (décision du 29/11). « Pâris » et « Paris » ont la même
-  `cle_recherche` et sont deux individus. `alias` et `distinction` portent sur des identifiants d'individus, et la clé ne
+- **Une égalité de clés n'est jamais une preuve d'identité** (décision du 29/11). Paris, la ville, et Pâris, le berger
+  troyen, écrit « Paris » dans les textes anglais, ont la même `cle_recherche` (`paris`) et sont deux individus. « Pâris »
+  a une autre `cle_recherche` (`pâris`), puisque aucun diacritique n'est retiré ; il n'a la même clé que « Paris » que
+  par la clé historique (`normaliser_nom`), que lit encore `K:cle_de_nom/2` (§ 7). `alias` et `distinction` portent sur des identifiants d'individus, et la clé ne
   sert qu'à trouver des candidats.
 - **La normalisation historique (`normaliser_nom`) reste figée pour T1/T2.** Les index du nouveau moteur sont reconstruits
   avec ces clés, et versionnés.
@@ -250,7 +252,8 @@ des **clés**, chacune pour un usage, et n'efface aucune distinction sémantique
 
 ## 5. Les versions et le manifeste
 
-- **La spécification** a une version, ici 0.1. Toute implémentation la cite.
+- **La spécification** a une version, ici 0.2. Toute implémentation la cite. La règle du statut effectif (§ 3.3) et le
+  calcul des clés (§ 4) ont leur propre version, ici 0.1.
 - **Un K construit** a pour version l'empreinte de ses entrées : la version de la spécification, la version du
   constructeur, la liste des ressources avec leur version et l'empreinte de chaque fichier lu, la règle du statut
   effectif (§ 3.3), et le K nommé.
@@ -301,6 +304,19 @@ elle dérive. On ne supprime aucune violation, et la cascade ne dépend jamais d
 Pour M01, l'attendu d'une implémentation conforme à la version 0.1 est donc : INV-R1 primaire, puis INV-A1 et INV-V1
 dérivées de celle-ci.
 
+**L'alignement vers un pivot inconnu** (précision du 29/11) :
+- si la ressource pivot n'est pas déclarée, la violation primaire est INV-R1, sur la référence au pivot ; INV-A1 et INV-A2
+  en dérivent ;
+- si le pivot est déclaré mais que la cible n'existe pas dans sa version citée, INV-A2 est primaire.
+
+**Les signalements de données** (précision du 29/11). INV-N1, INV-N2, INV-N3 et INV-ID3 décrivent les données sans
+qu'aucun objet soit fautif : deux formes de même clé, une forme suspecte, un doublon de la ressource. Ils ont la nature
+`signalement`, et non `primaire`.
+- Ils sont toujours rapportés et comptés, dans le rapport et dans le manifeste.
+- Ils ne donnent pas, à eux seuls, le code de sortie 1. Un K dont la seule anomalie est un signalement sort avec le code 0.
+- C'est ce qui garde au code 1 son sens : sur des données réelles, les signalements sont attendus (« Lion » et « lion »), et
+  un code toujours égal à 1 masquerait une vraie violation.
+
 ### 6.3 La sérialisation et la lecture
 
 - **Le format d'échange de K** entre les opérations, et le module compilé, sont des **termes Prolog** écrits avec
@@ -308,8 +324,11 @@ dérivées de celle-ci.
   canonique, ce qui ferme les ambiguïtés du rapport (§ 4 de celui-ci). Un export à séparateurs (TSV) pour la lecture
   humaine est permis. Il est dérivé, jamais relu comme source.
 - **Chaque format d'entrée a un lecteur qui déclare son encodage et ses fins de ligne.** Le résultat ne dépend pas de la
-  locale. U+0085, U+2028 et U+2029, à l'intérieur d'un champ, sont des caractères, pas des fins de ligne.
-- **Un caractère de contrôle dans une forme d'origine** (C0 hors des fins de ligne du format, ou C1) la rend
+  locale. U+0085, U+2028 et U+2029, à l'intérieur d'un champ, sont des caractères, pas des fins de ligne. Les lecteurs des
+  formats à lignes acceptent LF et CRLF : un CR immédiatement suivi de LF appartient à la fin de ligne. Tout autre CR est un
+  caractère de contrôle de la forme (INV-N3).
+- **Un caractère de contrôle dans une forme d'origine** (catégorie Unicode Cc : C0 hors des fins de ligne du format, DEL
+  U+007F, ou C1) la rend
   `forme_suspecte` (INV-N3). La forme est gardée telle quelle, échappée par la quotation.
 - **Une forme d'origine vide, ou faite seulement d'espaces,** est une violation primaire (INV-E2). Elle n'est jamais une
   entrée vide.
@@ -331,6 +350,44 @@ dérivées de celle-ci.
   - soit il le rapporte comme hors de l'extraction, avec la raison et le décompte.
 
   Un motif non déclaré est une erreur.
+- **Un K qui a une violation primaire n'est pas chargeable** (précision du 29/11). Le constructeur l'écrit, pour le
+  diagnostic, avec le compte de ses violations dans le manifeste. Le chargeur du noyau le refuse, d'après `violations.pl`
+  et d'après ce compte, qui doivent s'accorder. Les signalements n'empêchent pas le chargement.
+- **Le chargeur recalcule la vue du noyau.** À partir des faits de qualification de `k.pl` (relations, jugements résolus,
+  entrées et leurs formes d'origine), il recalcule, par le code même du compilateur :
+  - les clés ;
+  - les inventaires et les mots retenus (§ 7.1) ;
+  - les appuis visibles et les alias.
+
+  Une vue compilée qui en diffère est refusée (INV-C3). Cela protège les faits dérivés contre une altération à
+  empreintes recalculées.
+- **Les faits d'entrée de `k.pl` sont protégés autrement** (vérification finale du 29/11-02/12) :
+  - les jugements de `k.pl` sont comparés, au chargement, à la chaîne d'historique, à l'état que nomme le manifeste. Un
+    jugement absent de la chaîne, ou différent, est refusé (INV-J1) ;
+  - les autres entrées (entrées, alignements, sens ouverts, pivots, familles, individus) ne sont protégées que par la
+    cohérence des empreintes. Une altération recalculée n'est détectable qu'en reconstruisant depuis les ressources :
+    `construire.pl --verifier <sortie> --config <configuration>` reconstruit dans un dossier temporaire et compare `k.pl` à l'octet. **C'est une
+    limite déclarée** : l'empreinte n'est pas une authentification.
+- **Le chargeur revérifie INV-C3.** Tout appui compilé doit citer une relation dont la qualification compilée permet cet
+  appui (§ 3.4), ou un postulat complet du K nommé (INV-P1). L'empreinte n'est pas une authentification : elle protège
+  contre une altération incohérente, pas contre une altération recalculée.
+- **L'historique des jugements est vérifié avant d'être prolongé.** Le constructeur compare l'historique qu'il relit à
+  l'empreinte qu'en donne le manifeste précédent. Une différence est une violation INV-J1, et la construction ne réécrit
+  pas l'historique sans le jugement disparu.
+- **L'historique vit hors du dossier de sortie** (contre-revue du 29/11, N7). La configuration du K nommé déclare un
+  fichier d'historique, en ajout seul, avec une chaîne d'empreintes : chaque ajout cite l'empreinte de l'état précédent.
+  - Vider ou changer le dossier de sortie ne le perd pas.
+  - Un historique absent, alors que la configuration en déclare un, est une violation INV-J1.
+  - **Toute configuration déclare son historique,** ou déclare explicitement qu'elle n'en a pas, avec la raison
+    (`historique(aucun, Raison)`, réservé aux configurations d'essai). Sinon, c'est une violation INV-J1.
+  - **La tête de la chaîne est ancrée dans le dépôt.** La configuration déclare `historique_ancre(N, Empreinte)`, le bloc
+    connu le plus récent. Une chaîne qui ne contient pas ce bloc à ce rang est une violation INV-J1, même quand la sortie
+    a été vidée : une troncature ou une réécriture se voit donc sans le manifeste précédent.
+    - Après un ajout, la construction rapporte la nouvelle tête.
+    - Un historique déclaré sans ancre n'est admis qu'à son initialisation, quand la chaîne est encore vide. Ensuite,
+      c'est une violation INV-J1.
+    - L'ancre se met à jour par un commit, et l'historique de git garde alors la suite des ancres.
+  - Un jugement qu'on veut corriger ne s'efface pas : il reçoit une adjudication qui le cite (§ 3.3).
 - **Le constructeur relit ce qu'il a écrit.** Avant de livrer, il vérifie l'aller-retour : la relecture redonne les mêmes
   termes.
 - **Les codes de sortie sont distincts :**
@@ -338,9 +395,13 @@ dérivées de celle-ci.
   | code | sens |
   |---|---|
   | 0 | succès, sans violation |
-  | 1 | des violations d'invariants, rapportées |
+  | 1 | des violations d'invariants primaires ou dérivées, rapportées ; les signalements seuls ne la donnent pas (§ 6.2) |
   | 2 | une entrée illisible ou mal formée |
   | 3 | une erreur interne |
+
+  Une construction qui trouve son dossier de sortie verrouillé par une autre construction vivante s'arrête avec le code 3
+  et le message `sortie_verrouillee`, sans rien écrire. Un verrou dont le processus n'existe plus est repris, et c'est
+  rapporté.
 
 ### 6.4 Les règles
 
@@ -351,23 +412,24 @@ dérivées de celle-ci.
 | INV-R3 | une erreur de syntaxe ou de décodage est une erreur de lecture (code 2), jamais un avertissement |
 | INV-ID1 | `id_origine` est non vide |
 | INV-ID2 | deux entrées de même identité ont le même contenu |
-| INV-ID3 | un doublon exact de la ressource est compté et rapporté, jamais fusionné en silence |
-| INV-A1 | tout alignement cite sa méthode, la version de la ressource source et celle du pivot. Elles se comparent par **égalité exacte des chaînes** à celles des ressources déclarées : une version qui diffère d'un caractère est une violation |
+| INV-ID3 | un doublon exact de la ressource est compté et rapporté, jamais fusionné en silence. C'est un signalement (§ 6.2). Le compte est celui des occurrences au-delà de la première, par ressource et par fichier |
+| INV-A1 | tout alignement cite sa méthode, la version de la ressource source et celle du pivot. Elles se comparent par **égalité exacte des chaînes** à celles des ressources déclarées : une version qui diffère d'un caractère est une violation primaire INV-A1 (la ressource, elle, est déclarée) |
 | INV-A2 | la cible d'un alignement existe dans la version citée du pivot |
 | INV-V1 | **un vote est un fait dérivé, qui se recalcule.** Pour chaque couple (clé de vote, concept), l'ensemble de ses entrées et de ses familles est recalculé à partir des entrées et des alignements. Le vote enregistré doit lui être égal : il doit exister, citer toutes ses entrées et toutes ses familles, et rien d'autre. Deux versions d'une même ressource forment une seule famille |
 | INV-V2 | un vote ne donne jamais un statut autre que `proposée` |
-| INV-Q1 | `attestée` et `rejetée` ont une source et une méthode de relecture nommées |
+| INV-Q1 | `attestée` et `rejetée` ont une source et une méthode de relecture nommées. Une source vide, anonyme ou une méthode `aucune` est une violation primaire, et le jugement n'est pas recevable : il ne fonde aucun statut (un terme de jugement mal typé reste une erreur de lecture, code 2). Deux jugements de même contenu sont une violation, qui nomme les deux |
 | INV-Q2 | aucune relation d'origine `postulat_reference` ne porte un statut de qualification |
-| INV-J1 | l'historique des jugements est en ajout seul |
+| INV-P1 | un postulat de référence n'est compilé que s'il est complet : déclaré, avec son énoncé, sa justification, sa version, ses cas et au moins un contre-exemple (§ 2.5), et cité par le K nommé. Un postulat incomplet est une violation primaire, et il n'est pas compilé |
+| INV-J1 | l'historique des jugements est en ajout seul. Un jugement disparu entre deux constructions, ou un historique qui ne correspond plus à l'empreinte du manifeste précédent, est une violation primaire : le jugement disparu est reporté, jamais effacé. Un jugement qui vise une relation absente du K est une violation primaire ; il est gardé, sans effet. Une adjudication qui cite un jugement inconnu, ou placé après elle, est une violation primaire INV-J1 (code 1) ; la citation est sans effet |
 | INV-N1 | une collision de clés est rapportée |
-| INV-N2 | une collision qui change un vote est rapportée avec le vote |
+| INV-N2 | une collision qui change un vote est rapportée avec le vote. Elle change le vote dès qu'elle change ses entrées, même à l'intérieur d'une seule famille |
 | INV-N3 | une forme suspecte est signalée et gardée |
 | INV-C1 | tout fait compilé porte l'identifiant de sa provenance, que le manifeste résout jusqu'au fichier lu (avec son empreinte), à la ligne ou au nœud, et à l'`id_origine` ; un vote compilé cite ses entrées |
 | INV-C2 | le lecteur du module compilé vérifie l'arité de chaque fait, et refuse un fait inattendu (code 2) |
 | INV-C3 | aucun fait n'est compilé comme appui si son statut effectif ne le permet pas (§ 3.4) |
-| INV-E1 | un ensemble attendu non vide qui est vide est une erreur. Les ensembles attendus sont déclarés par ressource : ses entrées, ses alignements, les lignes d'un fichier |
+| INV-E1 | un ensemble attendu non vide qui est vide est une violation primaire (code 1). Les ensembles attendus sont déclarés par ressource : ses entrées, ses alignements, les lignes d'un fichier. Un K dont aucune relation n'est attestée n'est pas un ensemble vide fautif : K0-d30, tout en `proposée`, doit pouvoir se construire |
 | INV-E2 | une forme d'origine vide ou faite seulement d'espaces est une violation primaire |
-| INV-L1 | la licence de chaque ressource est vérifiée avant tout archivage public d'un fichier qui en dérive |
+| INV-L1 | la licence de chaque ressource est vérifiée avant tout archivage public d'un fichier qui en dérive. La commande prend `--diffusion interne` (par défaut) ou `--diffusion publique`. En diffusion publique, une ressource dont la licence déclarée ne permet pas de diffuser ce qui en dérive est une violation primaire, et rien n'est écrit sous le nom final |
 
 **Les tests d'une implémentation** reprennent les reproductions du rapport comme tests de non-régression, avec les
 attendus de cette spécification.
@@ -393,6 +455,65 @@ toute importation générale :**
    - qu'une connaissance proposée ou contestée ne fonde qu'une hypothèse, visible dans la preuve ;
    - qu'une hiérarchie documentaire seule n'établit rien ;
    - qu'une égalité de clés ne crée aucun alias.
+
+**La syntaxe des configurations** (`config/2`, `historique/2`, `historique_ancre/2`, `--initialiser-historique`, le verrou
+`.verrou`) est celle de l'implémentation, documentée dans `oedipamaas/k/README.md`. La spécification fixe les règles,
+pas la forme des termes de configuration.
+
+### 7.1 Le mode intérimaire `attestees_seules` (précision du 29/11, en attente de la propriétaire)
+
+L'interface K du noyau (`NOYAU.md`, § 2) ne porte pas encore d'hypothèse de connaissance. La verticale ne peut donc pas
+donner au noyau une relation proposée ou contestée comme hypothèse (§ 3.4). En attendant l'extension de cette interface,
+elle est compilée dans un mode intérimaire, **qui ne doit jamais rendre une conclusion plus forte que le § 3.4 ne le
+permet.** La revue de sûreté du 29/11 a montré qu'il suffit pour cela de rendre les relations non attestées invisibles :
+- un mot qui a un sens attesté et d'autres sens proposés devenait monosémique pour le noyau ;
+- « un agneau » établissait l'animal sans hypothèse, et « pas d'agneau » l'écartait.
+
+Les règles du mode sont les suivantes.
+1. **Seules les relations attestées et non contestées** sont des appuis, sur des jugements recevables (INV-Q1).
+2. **Un mot n'est visible du noyau que si tout son inventaire de sens est attesté.**
+   - L'inventaire d'une clé de recherche est l'ensemble de ses lexicalisations, toutes ressources et toutes langues
+     confondues, hormis celles dont le statut effectif est `rejetée`.
+   - Si une seule est proposée ou contestée, la clé n'a aucun sens visible. Elle est compilée comme fait de qualification,
+     avec ses sens attestés et non attestés, et comptée au rapport.
+   - Un tel mot ne fonde rien, ni positif ni négatif : c'est plus faible que le § 3.4, où il fonderait une hypothèse.
+   - **L'inventaire se calcule sur les ressources lues en entier, pas sur l'extrait** (précision du 29/11, après la
+     contre-revue). Les sens d'une clé comprennent :
+     - ses sens hors de l'extrait ;
+     - toute entrée de la ressource qui porte cette clé sans lexicalisation vers un concept de K. C'est le cas d'une
+       entrée DBnary sans sens aligné, ou d'un nom propre homographe. Une telle entrée compte comme un sens ouvert, non
+       attesté ;
+     - chaque sens d'une entrée compté pour lui-même, sans être réduit à une seule lexicalisation.
+     - un sens dont la seule lexicalisation est rejetée reste un sens ouvert. Le rejet dit que l'alignement est faux,
+       pas que le sens n'existe pas.
+
+     Une clé dont l'un de ces sens n'est pas attesté est retenue.
+   - **Il reste une limite, relative au lexique déclaré.** Un sens qu'aucune ressource lue ne connaît n'entre pas dans
+     l'inventaire. Un mot monosémique dans K est donc une certitude relative aux ressources déclarées. C'est la limite déjà
+     déclarée de D30 pour le K historique, et la version du K la porte.
+3. **Les postulats complets du K nommé restent visibles** (INV-P1). Le § 3.4 les rend visibles dans le K complet aussi :
+   ce n'est donc pas un renforcement.
+   - **Sauf pour un postulat qui porte sur une clé retenue :** il est retenu avec elle. Sinon, le postulat porté par l'atome
+     du mot deviendrait certain pendant que les sens de ce mot sont masqués (contre-revue du 29/11, N2).
+4. **Un alias ou une distinction ne sont émis que pour une clé non ambiguë au-delà des individus de K.**
+   - `K:alias/2` et `K:distincts_documentes/3` portent sur des clés (`NOYAU.md`, § 2), et non sur des identifiants
+     d'individus.
+   - Une clé qui est aussi celle d'un lemme ou d'un libellé de l'une des ressources importées n'émet rien. Elle est
+     rapportée comme ambiguë, avec sa cause.
+5. **La langue d'une lexicalisation est gardée.** `K:sens/3` n'a pas de langue, et l'inventaire d'une clé est l'union de
+   toutes les langues (règle 2). Le rapport compte les clés dont l'inventaire mêle plusieurs langues.
+6. **Le manifeste et `K:version/1` portent le mode, et l'usage.** Le mode est lu dans le manifeste, et un mode inconnu est
+   refusé. L'usage vaut `usage(tests)` quand un jugement vient d'un relecteur d'essai : un tel K ne sert qu'aux tests.
+
+**Les jugements d'essai** ne disent que ce qui est vrai des ressources. Pour obtenir un exemple positif, on atteste des
+sens réels ; on ne rejette jamais un sens réel pour rendre un mot monosémique. Un rejet d'essai ne porte que sur une
+lexicalisation fausse, avec la raison.
+
+**Ce qui reste à la propriétaire :**
+- garder ce mode, ou déclarer un renforcement ;
+- étendre l'interface du noyau pour qu'elle porte les hypothèses de connaissance (§ 3.4 ; c'est l'extension `K:fondement/2`
+  de NOYAU 0.4) ;
+- porter les alias sur des identifiants d'individus plutôt que sur des clés.
 
 ## 8. Ce qui reste ouvert
 

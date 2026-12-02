@@ -1,0 +1,18 @@
+@prefix dbnary: <http://kaiko.getalp.org/dbnary#> .
+@prefix dbn-fra: <http://kaiko.getalp.org/dbnary/fra/> .
+@prefix lexinfo: <http://www.lexinfo.net/ontology/2.0/lexinfo#> .
+@prefix lexvo: <http://lexvo.org/id/iso639-3/> .
+@prefix ontolex: <http://www.w3.org/ns/lemon/ontolex#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+dbn-fra:machin__nom__1 a ontolex:LexicalEntry, ontolex:Word ;
+    rdfs:label "machin"@fr ;
+    lexinfo:partOfSpeech lexinfo:noun ;
+    ontolex:sense dbn-fra:__ws_1_machin__nom__1 .
+
+dbn-fra:__ws_1_machin__nom__1 a ontolex:LexicalSense .
+
+dbn-fra:__tr_eng_1_machin__nom__1 a dbnary:Translation ;
+    dbnary:isTranslationOf dbn-fra:machin__nom__1 ;
+    dbnary:targetLanguage lexvo:eng ;
+    dbnary:writtenForm "flibber"@en .
