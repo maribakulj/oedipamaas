@@ -21,7 +21,7 @@
     le calcul à côté d'elle.
 
     qualification(Relation, Statut, Etat, JugementsEffectifs, JugementsNonAppliques)  Etat : normal | contestee  */
-:- module(qualifier, [ qualifier/3, statut_effectif/7, empreinte_jugement/2, regle_statut_id/1 ]).
+:- module(qualifier, [ qualifier/3, statut_effectif/7, empreinte_jugement/2, regle_statut_id/1, calculer_qualifications/4 ]).
 :- use_module(library(lists)).
 :- use_module(library(apply)).
 :- use_module(library(pairs)).
@@ -49,22 +49,33 @@ qualifier(Cfg, Termes, Resultat) :-
     findall(R, ( member(R, Termes), R = relation(_, _, _, _, ressource_externe, _) ), RelsRes),
     append([RelsRes, RelsInd], Rels),
     % les jugements
-    include([T]>>( T = jugement(_, _, _, _, _, _, _, _, _, _) ), Cfg, JBruts),
+    include(est_jugement, Cfg, JBruts),
     resoudre_jugements(JBruts, Rels, Regles, Jugements, ViosJ),
     length(Jugements, NJ), compter(qualifier_jugements, NJ),
     % le statut effectif de chaque relation et de chaque règle de passage
-    findall(Q, ( member(R, Rels), R = relation(Id, _, _, M, _, _),
-                 relation_ressource(R, Ress, RessId), memberchk(ressource(RessId, _, _, Fam, _, _), Ress),
-                 qualification_de(Id, M, Fam, Editoriales, Perimetre, Jugements, Q) ),
-            Qs0),
-    findall(Q, ( member(regle_passage(Id, _, _, _, _, _, _), Regles),
-                 qualification_de(Id, redaction, regle, Editoriales, Perimetre, Jugements, Q) ),
-            QsR),
-    append(Qs0, QsR, Qs),
+    append([Ress, Rels, Regles, Jugements], Termes_Q),
+    calculer_qualifications(Termes_Q, Perimetre, Editoriales, Qs),
     length(Qs, NQ), compter(qualifier_qualifications, NQ),
     findall(Q, ( member(Q, Qs), Q = qualification(_, _, contestee, _, _) ), Cont), length(Cont, NCont),
     compter(qualifier_relations_contestees, NCont),
     append([Jugements, ViosJ, RelsInd, Postulats, RelsPost, Individus, Qs], Resultat).
+
+%!  calculer_qualifications(+Termes, +Perimetre, +FamillesEditoriales, -Qualifications)
+%   Le statut effectif de chaque relation d'origine ressource_externe et de chaque règle de passage de Termes (ressource/6,
+%   relation/6, regle_passage/7, jugement/10), pour le périmètre du K nommé. C'est le calcul du qualifier ET celui que le
+%   chargeur du noyau refait sur k.pl (SPECIFICATION_K.md, § 6.3) : un seul code.
+calculer_qualifications(Termes, Perimetre, Editoriales, Qs) :-
+    findall(R, ( member(R, Termes), R = relation(_, _, _, _, ressource_externe, _) ), Rels),
+    findall(J, ( member(J, Termes), J = jugement(_, _, _, _, _, _, _, _, _, _) ), Jugements),
+    findall(ressource(I, V, L, F, S, D), member(ressource(I, V, L, F, S, D), Termes), Ress),
+    findall(Q, ( member(R, Rels), R = relation(Id, _, _, M, _, _),
+                 relation_ressource(R, Ress, RessId), memberchk(ressource(RessId, _, _, Fam, _, _), Ress),
+                 qualification_de(Id, M, Fam, Editoriales, Perimetre, Jugements, Q) ),
+            Qs0),
+    findall(Q, ( member(regle_passage(Id, _, _, _, _, _, _), Termes),
+                 qualification_de(Id, redaction, regle, Editoriales, Perimetre, Jugements, Q) ),
+            QsR),
+    append(Qs0, QsR, Qs).
 
 id_fichier_redaction(Cfg, IdF) :- cfg_valeur(Cfg, redaction_fichier, F), id_fichier(redaction, F, IdF).
 
@@ -150,12 +161,12 @@ statut_effectif(Rel, Methode-Fam, Editoriales, Perimetre, Jugements, Statut-Etat
     findall(J, ( member(J, Jugements), J = jugement(_, Rel, _, _, _, _, _, _, _, _) ), Js0),
     % un jugement non recevable (INV-Q1 : source ou méthode non nommée) ne fonde aucun statut
     partition(jugement_recevable, Js0, Js, NonRecevables),
-    partition([jugement(_, _, _, _, _, P, _, _, _, _)]>>( P == Perimetre ), Js, Appl, NonAppP),
+    partition(du_perimetre(Perimetre), Js, Appl, NonAppP),
     append(NonAppP, NonRecevables, NonAppJ),
     findall(C, ( member(jugement(_, _, _, _, adjudication, _, _, _, _, Cs), Appl), member(C, Cs) ), Cites0), sort(Cites0, Cites),
-    exclude([jugement(I, _, _, _, _, _, _, _, _, _)]>>memberchk(I, Cites), Appl, Effectifs),
-    maplist([jugement(I, _, _, _, _, _, _, _, _, _), I]>>true, Effectifs, Eff),
-    maplist([jugement(I, _, _, _, _, _, _, _, _, _), I]>>true, NonAppJ, NonApp),
+    exclude(cite_par(Cites), Appl, Effectifs),
+    maplist(id_jugement, Effectifs, Eff0), sort(Eff0, Eff),          % des ensembles : l'ordre
+    maplist(id_jugement, NonAppJ, NonApp0), sort(NonApp0, NonApp),   % des jugements n'y change rien
     findall(S, member(jugement(_, _, S, _, _, _, _, _, _, _), Effectifs), Ss0), sort(Ss0, Ss),
     (   Effectifs == []
     ->  statut_par_defaut(Methode, Fam, Editoriales, Statut), Etat = normal
@@ -170,3 +181,11 @@ statut_par_defaut(lecture, Fam, Editoriales, attestee) :- memberchk(Fam, Editori
 statut_par_defaut(_, _, _, proposee).
 
 empreinte_jugement(jugement(_, R, S, Src, M, P, V, D, J, C), H) :- empreinte_terme(j(R, S, Src, M, P, V, D, J, C), H).
+
+% Des prédicats nommés, et non des lambdas (yall) : une lambda dont une variable se retrouve dans une autre lambda de la même clause
+% change de sens selon que yall était chargé avant ce module (expansion à la compilation) ou non (copie à l'appel), et ce calcul est
+% aussi celui que refait le chargeur du noyau, dans un processus où le socle a déjà chargé yall.
+est_jugement(jugement(_, _, _, _, _, _, _, _, _, _)).
+du_perimetre(Perimetre, jugement(_, _, _, _, _, P, _, _, _, _)) :- P == Perimetre.
+cite_par(Cites, jugement(I, _, _, _, _, _, _, _, _, _)) :- memberchk(I, Cites).
+id_jugement(jugement(I, _, _, _, _, _, _, _, _, _), I).

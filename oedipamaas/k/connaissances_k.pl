@@ -55,10 +55,14 @@
 :- use_module(library(apply)).
 :- use_module(library(error)).
 :- use_module(format_k).
+:- use_module(library(ordsets)).
 :- use_module(lire_k).
 :- use_module(cles).
 :- use_module(commun_k).
 :- use_module(valider, [verifier_c3/2]).
+:- use_module(compiler, [compiler/3, foncteurs_compiles/1]).
+:- use_module(qualifier, [calculer_qualifications/4]).
+:- use_module(historique, [verifier_etat_nomme/4]).
 :- use_module(cle_noyau, []).
 
 :- dynamic dossier_charge/1, k_version/1, k_mode/1, k_usage/1, k_manifeste/1,
@@ -85,6 +89,10 @@ charger(Dossier) :-
     ;   ViosC3 = [violation(Regle, _, Objet, Detail)|_],
         throw(error(k_lecture(Regle, chargement(Objet), appui_refuse(Detail)), _))
     ),
+    % les jugements de k.pl sont ceux de la chaîne d'historique, à l'état que nomme le manifeste (INV-J1)
+    verifier_jugements_contre_historique(Man, Faits),
+    % la vue du noyau est recalculée par le code même du compilateur : une vue compilée qui diffère est refusée (INV-C3)
+    verifier_vue_recalculee(Faits),
     memberchk(empreinte_k(HK), Man),
     retractall(dossier_charge(_)), retractall(k_version(_)), retractall(k_mode(_)), retractall(k_usage(_)),
     retractall(k_manifeste(_)),
@@ -141,6 +149,65 @@ verifier_mode_et_usage(Man, Faits, Mode, Usage) :-
     (   memberchk(usage(Usage), Man) -> true ; throw(error(k_lecture('INV-C3', manifeste, usage_absent), _)) ),
     usages_connus(Us),
     (   memberchk(Usage, Us) -> true ; throw(error(k_lecture('INV-C3', manifeste, usage_inconnu(Usage)), _)) ).
+
+%!  verifier_jugements_contre_historique(+Manifeste, +Faits)
+%   Un jugement de k.pl absent de la chaîne d'historique, ou différent, est refusé : sans cela, un jugement forgé, dont les
+%   qualifications et la vue sont recalculées, passerait. Une sortie dont la configuration n'a pas d'historique (`historique(aucun,
+%   Raison)`, configurations d'essai) le dit au manifeste ; un manifeste qui ne dit ni l'un ni l'autre est refusé.
+verifier_jugements_contre_historique(Man, Faits) :-
+    (   memberchk(historique(Fichier, Etat, N), Man)
+    ->  verifier_etat_nomme(Fichier, Etat, N, Blocs),
+        findall(J, ( member(ajout(I, _, Js, _), Blocs), I =< N, member(J, Js) ), Chaine0), sort(Chaine0, Chaine),
+        include(est_jugement_k, Faits, Jk),
+        forall(member(J, Jk),
+               (   ord_memberchk(J, Chaine) -> true
+               ;   J = jugement(Id, _, _, _, _, _, _, _, _, _),
+                   refus_c3_j1(Id) ))
+    ;   memberchk(historique_aucun(_), Man) -> true
+    ;   throw(error(k_lecture('INV-J1', manifeste, historique_ni_declare_ni_ecarte), _))
+    ).
+
+est_jugement_k(jugement(_, _, _, _, _, _, _, _, _, _)).
+refus_c3_j1(Id) :- throw(error(k_lecture('INV-J1', chargement(jugement(Id)), jugement_absent_de_la_chaine_d_historique_ou_different), _)).
+
+%!  verifier_vue_recalculee(+Faits)
+%   Les clés (depuis les formes d'origine), les inventaires et les mots retenus, les appuis visibles, les alias : tout ce que le
+%   compilateur déduit des termes de k.pl est recalculé, et comparé à ce que k.pl en dit. Les qualifications le sont d'abord, par
+%   le code du qualifier : un statut effectif que ses jugements ne donnent pas est refusé.
+verifier_vue_recalculee(Faits) :-
+    (   findall(P, member(pivot_k(P), Faits), [Pivot]) -> true ; refus_c3(vue_recalculee, pivot_k_absent_ou_multiple) ),
+    (   findall(E, member(familles_editoriales_k(E), Faits), [Editoriales]) -> true ; refus_c3(vue_recalculee, familles_editoriales_k_absentes_ou_multiples) ),
+    (   include(est_k_nomme, Faits, [KNomme]) -> true
+    ;   refus_c3(vue_recalculee, k_nomme_absent_ou_multiple) ),
+    KNomme = k_nomme(_, _, _, _, Perimetre, _),
+    % 1. les qualifications
+    include(est_qualification, Faits, QsLues0), sort(QsLues0, QsLues),
+    calculer_qualifications(Faits, Perimetre, Editoriales, QsCalc0), sort(QsCalc0, QsCalc),
+    (   QsLues == QsCalc -> true
+    ;   difference_k(QsLues, QsCalc, Manque, EnPlus),
+        refus_c3(vue_recalculee, qualifications_recalculees_differentes(manque(Manque), en_plus(EnPlus))) ),
+    % 2. la vue compilée
+    foncteurs_compiles(Fs),
+    exclude(est_compile(Fs), Faits, Entrees),
+    include(est_compile(Fs), Faits, Lus0), sort(Lus0, Lus),
+    compiler([config(pivot, Pivot), KNomme], Entrees, Calc0), sort(Calc0, Calc),
+    (   Lus == Calc -> true
+    ;   difference_k(Lus, Calc, Manque2, EnPlus2),
+        refus_c3(vue_recalculee, vue_compilee_differente(en_trop_dans_k(Manque2), absents_de_k(EnPlus2))) ).
+
+% des prédicats nommés, non des lambdas yall (voir qualifier.pl : le sens d'une lambda dépend de l'ordre de chargement de yall)
+est_k_nomme(k_nomme(_, _, _, _, _, _)).
+est_qualification(qualification(_, _, _, _, _)).
+est_compile(Fs, T) :- functor(T, N, A), memberchk(N/A, Fs).
+
+difference_k(A, B, SeulA, SeulB) :-
+    ord_subtract(A, B, SA), ord_subtract(B, A, SB),
+    length(SA, NA), length(SB, NB), premiers(SA, 3, PA), premiers(SB, 3, PB),
+    SeulA = NA-PA, SeulB = NB-PB.
+premiers(L, N, P) :- length(P, N), append(P, _, L), !.
+premiers(L, _, L).
+
+refus_c3(Objet, Detail) :- throw(error(k_lecture('INV-C3', chargement(Objet), Detail), _)).
 
 poser(lexicalisation_k(C, Cat, Cle, Forme, _, _, _)) :- !,
     noeud(C, N),

@@ -7,7 +7,7 @@
 
     Le pliage complet n'est pas la mise en minuscules simple : « İ » (U+0130) se plie en « i » suivi de U+0307.
     La forme d'origine n'est jamais remplacée : ces clés ne servent qu'à trouver et à compter.  */
-:- module(k_cles, [ cle_recherche/2, cle_vote/2, forme_suspecte/2, blanc/1, version_cles/1 ]).
+:- module(k_cles, [ cle_recherche/2, cle_vote/2, cle_de_l_entree/2, forme_suspecte/2, blanc/1, version_cles/1 ]).
 :- use_module(library(unicode)).
 :- use_module(library(lists)).
 
@@ -25,6 +25,17 @@ cle_recherche(Forme, Cle) :-
 unicode_nfc_codes(Cs, Ds) :- atom_codes(A, Cs), unicode_nfc(A, B), atom_codes(B, Ds).
 
 cle_vote(Forme, Cle) :- cle_recherche(Forme, Cle).
+
+%!  cle_de_l_entree(+Entree, -Cle)
+%   La clé de recherche d'une entrée, calculée à partir de sa forme d'origine, et d'elle seule. Le lemme d'une entrée WordNet
+%   (attribut `lex_id`) sépare ses mots par un trait de soulignement, que WOLF, DBnary et l'AAT écrivent « espace » : la clé le lit
+%   comme une espace (règle du pivot, transformer.pl), pour que « Panthera_leo » et « Panthera leo » soient une même clé.
+%   Le chargeur du noyau recalcule les clés par ce prédicat (SPECIFICATION_K.md, § 6.3).
+cle_de_l_entree(entree(_, _, _, F, _, A), Cle) :-
+    (   memberchk(lex_id-_, A)
+    ->  atomic_list_concat(Mots, '_', F), atomic_list_concat(Mots, ' ', F2), cle_recherche(F2, Cle)
+    ;   cle_recherche(F, Cle)
+    ).
 
 reduire_blancs([], []).
 reduire_blancs([C|T], [0' |R]) :- blanc(C), !, sauter_blancs(T, T1), reduire_blancs(T1, R).

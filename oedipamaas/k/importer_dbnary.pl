@@ -104,7 +104,7 @@ importer_dbnary(Cfg, Cles, Interm, Termes) :-
     findall(E, ( member(ent(Iri, Lab, Cat, DbCat, Sens), Ents),
                  length(Sens, NS),
                  E = entree(dbnary_fr, Version, Iri, Lab, prov(IdF, bloc(Iri), Iri),
-                            [categorie-Cat, categorie_dbnary-DbCat, langue-fr, nombre_de_sens-NS]) ), TEs),
+                            [categorie-Cat, categorie_dbnary-DbCat, langue-fr, nombre_de_sens-NS, sens-Sens]) ), TEs),
     findall(E, ( member(tr_lien(Tr, Ent, Forme), Liens),
                  (   tr_sens_trouve(Tr, Ss) -> true ; Ss = [], compter(dbnary_traductions_sans_sens) ),
                  (   forme_blanche(Forme)          % INV-E2 : jamais une entrée vide

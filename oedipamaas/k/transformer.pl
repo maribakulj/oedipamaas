@@ -16,7 +16,7 @@
     La règle du pivot de DBnary (version 0.1) : une traduction anglaise d'une entrée nominale française désigne le concept
     WordNet dont l'un des lemmes a la même clé de recherche que sa forme écrite (les traits de soulignement des
     lemmes WordNet étant des espaces). C'est une méthode automatique : `proposee`.  */
-:- module(transformer, [ transformer/3, regle_pivot_dbnary/1, regle_wolf/1 ]).
+:- module(transformer, [ transformer/3, regle_pivot_dbnary/1, regle_wolf/1, cle_de_l_entree/2 ]).
 :- use_module(library(lists)).
 :- use_module(library(apply)).
 :- use_module(library(pairs)).
@@ -33,7 +33,7 @@ transformer(Cfg, Termes, Resultat) :-
     cfg_valeur(Cfg, pivot, Pivot),                     % wordnet30
     include([T]>>( T = entree(_, _, _, _, _, _) ), Termes, Entrees0),
     maplist(marquer_suspecte, Entrees0, Entrees),
-    findall(cle(R, V, I, K, K), ( member(entree(R, V, I, F, _, _), Entrees), cle_recherche(F, K) ), Cles),
+    findall(cle(R, V, I, K, K), ( member(E, Entrees), E = entree(R, V, I, _, _, _), cle_de_l_entree(E, K) ), Cles),
     length(Cles, NC), compter(transformer_cles, NC),
     findall(S, ( member(entree(_, _, _, _, _, A), Entrees), memberchk(forme_suspecte-_, A), S = x ), Susp), length(Susp, NSusp),
     compter(transformer_formes_suspectes, NSusp),

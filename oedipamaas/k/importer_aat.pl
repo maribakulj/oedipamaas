@@ -16,7 +16,7 @@
       relation(_, lexicalisation, [e(aat,V,IdTerme), Concept], lecture, ressource_externe, prov)
     L'AAT ne porte sa version dans aucun triplet : la version est celle de la configuration (la date Last-Modified de
     l'archive, avec les empreintes).  */
-:- module(importer_aat, [ importer_aat/3 ]).     % +Cfg, +DossierIntermediaires, -Termes
+:- module(importer_aat, [ importer_aat/3, sens_ouverts_aat/3 ]).     % +Cfg, +DossierIntermediaires, -Termes
 :- use_module(library(semweb/rdf_ntriples)).
 :- use_module(library(lists)).
 :- use_module(library(apply)).
@@ -25,8 +25,9 @@
 :- use_module(commun_k).
 :- use_module(jointure).
 :- use_module(format_k).
+:- use_module(cles).
 
-:- dynamic sel/2, arete/4, type_c/2, ident_c/2, etiquette/4.
+:- dynamic sel/2, arete/4, type_c/2, ident_c/2, etiquette/4, ouvert_terme/4, ouvert_lien/3.
 
 base('http://vocab.getty.edu/aat/').
 onto('http://vocab.getty.edu/ontology#').
@@ -197,3 +198,42 @@ termes_etiquettes(Version, FT, Entrees, Relations, Vios) :-
     sort(R0, Relations).
 
 id_terme(Iri, Id) :- atomic_list_concat(Ps, '/', Iri), last(Ps, Id).
+
+% --- l'inventaire sur la ressource lue en entier (SPECIFICATION_K.md, § 7.1, règle 2) -------------------------------------------
+%!  sens_ouverts_aat(+Cfg, +Cles, -Termes)
+%   Deux passages de plus sur les termes de l'archive : (a) les libellés (fr, en) dont la clé est l'une des clés données (Cles : une
+%   liste ordonnée) et qui ne sont pas ceux d'un concept de l'extrait ; (b) leurs liens vers leurs concepts. Chaque concept hors de
+%   l'extrait qui porte un tel libellé est un sens ouvert, non attesté :
+%       sens_ouvert_k(aat, Cle, Forme, Langue, 'aat:ID', prov(F, noeud(IriDuTerme), IdTerme))
+%   La mémoire reste bornée par le nombre de libellés qui ont une clé de l'extrait, jamais par la taille de l'archive.
+%   (L'extrait de importer_aat/3 doit avoir été lu juste avant : ses concepts retenus sont `sel/2`.)
+sens_ouverts_aat(Cfg, Cles, Termes) :-
+    cfg_typee(Cfg, aat_zip, atom, Zip),
+    cfg_typee(Cfg, aat_membre_termes, atom, MT),
+    findall(K-t, member(K, Cles), Ps), list_to_assoc(Ps, Index),
+    retractall(ouvert_terme(_, _, _, _)), retractall(ouvert_lien(_, _, _)),
+    nb_setval(aat_index_cles, Index),
+    lire_flux(zip(Zip, MT), [], ouverts_a),
+    lire_flux(zip(Zip, MT), [], ouverts_b),
+    nom_membre(Zip, MT, NMT), id_fichier(aat, NMT, FT),
+    findall(sens_ouvert_k(aat, Cle, Forme, Lang, Concept, prov(FT, noeud(Terme), IdT)),
+            ( ouvert_terme(Terme, Forme, Lang, Cle), ouvert_lien(Terme, Concept, _), id_terme(Terme, IdT) ),
+            T0),
+    sort(T0, Termes),
+    length(Termes, N), compter(aat_sens_ouverts, N).
+
+ouverts_a(In) :-
+    rdf_process_ntriples(In, ouvert_a_cb, [error_count(Ec)]),
+    (   Ec =:= 0 -> true ; erreur_lecture('INV-R3', 'AAT termes', erreurs_de_syntaxe(Ec)) ).
+ouvert_a_cb(Ts, _) :-
+    iri(literal_form, LF), nb_getval(aat_index_cles, Index),
+    forall(( member(rdf(S, LF, literal(lang(Tag, V))), Ts), atom(S), langue_fr_en(Tag), atom_string(F, V),
+             \+ forme_blanche(F), cle_recherche(F, Cle), get_assoc(Cle, Index, _) ),
+           assertz(ouvert_terme(S, F, Tag, Cle))).
+ouverts_b(In) :-
+    rdf_process_ntriples(In, ouvert_b_cb, [error_count(Ec)]),
+    (   Ec =:= 0 -> true ; erreur_lecture('INV-R3', 'AAT termes', erreurs_de_syntaxe(Ec)) ).
+ouvert_b_cb(Ts, _) :-
+    forall(( member(rdf(S, P, O), Ts), label_pred(P, Genre), atom(O), ouvert_terme(O, _, _, _),
+             id_concept(S, C), \+ sel(C, _) ),
+           (   ouvert_lien(O, C, Genre) -> true ; assertz(ouvert_lien(O, C, Genre)) )).

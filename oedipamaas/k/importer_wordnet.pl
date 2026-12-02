@@ -14,13 +14,14 @@
       concept(wn30:OFFSET-n, wordnet30, V, prov, [categorie-n, glose-G, lemmes-[...]])
       entree(wordnet30, V, 'wn30:OFFSET-n/lemme', lemme, prov, [concept-..., categorie-n, lex_id-N])
       relation(Id, hyperonymie | instance, [Enfant, Parent], lecture, ressource_externe, prov)  */
-:- module(importer_wordnet, [ importer_wordnet/3 ]).    % +Cfg, -Termes, -ConceptsSelectionnes
+:- module(importer_wordnet, [ importer_wordnet/3, sens_ouverts_wordnet/4 ]).    % +Cfg, -Termes, -ConceptsSelectionnes
 :- use_module(library(lists)).
 :- use_module(library(apply)).
 :- use_module(library(assoc)).
 :- use_module(library(error)).
 :- use_module(flux).
 :- use_module(commun_k).
+:- use_module(cles).
 
 :- dynamic parent/3, graine/1, deja/1.
 
@@ -109,7 +110,12 @@ passe2(Sel, Version, IdF, Fichier, N, Ligne) :-
         findall(entree(wordnet30, Version, Ide, MA, prov(IdF, ligne(N), Ide), [concept-Concept, categorie-n, langue-en, lex_id-Lex]),
                 ( member(M-Lex, Mots), atom_string(MA, M), atomic_list_concat([Concept, '/', MA], Ide) ), Es),
         findall(R, ( member(S-PO, Ptrs), relation_wn(S, Concept, PO, P, R) ), Rs),
-        append([[T0], Es, Rs], Nouveaux),
+        % la lexicalisation d'un lemme WordNet vers son synset : une lecture d'une ressource éditoriale (attestée sans jugement)
+        findall(relation(RId, lexicalisation, [e(wordnet30, Version, Ide), Concept], lecture, ressource_externe, prov(IdF, ligne(N), Ide)),
+                ( member(entree(_, _, Ide, _, _, _), Es),
+                  id_relation(lexicalisation, [e(wordnet30, Version, Ide), Concept], lecture, ressource_externe, RId) ),
+                Ls),
+        append([[T0], Es, Rs, Ls], Nouveaux),
         nb_getval(wn_termes, Acc), reverse(Nouveaux, Rev), append(Rev, Acc, Acc1), nb_setval(wn_termes, Acc1)
     ;   true
     ).
@@ -118,3 +124,31 @@ relation_wn(Sym, Enfant, PO, P, relation(Id, Espece, [Enfant, Parent], lecture, 
     id_wn_n(PO, Parent),
     ( Sym == '@' -> Espece = hyperonymie ; Espece = instance ),
     id_relation(Espece, [Enfant, Parent], lecture, ressource_externe, Id).
+
+% --- l'inventaire sur la ressource lue en entier (SPECIFICATION_K.md, § 7.1, règle 2) -------------------------------------------
+%!  sens_ouverts_wordnet(+Cfg, +Cles, +Concepts, -Termes)
+%   Un passage de plus sur le flux : tout synset nominal HORS de l'extrait dont un lemme a l'une des clés données (Cles : une
+%   liste ordonnée de clés de recherche) est un sens ouvert, non attesté :
+%       sens_ouvert_k(wordnet30, Cle, Lemme, en, 'wn30:OFFSET-n', prov(F, ligne(N), 'wn30:OFFSET-n'))
+%   La mémoire reste bornée : seul l'index des clés de l'extrait est gardé.
+sens_ouverts_wordnet(Cfg, Cles, Concepts, Termes) :-
+    cfg_typee(Cfg, wordnet_fichier, atom, Fichier),
+    list_to_ord_set(Concepts, Sel),
+    findall(K-t, member(K, Cles), Ps), list_to_assoc(Ps, Index),
+    id_fichier(wordnet30, Fichier, IdF),
+    nb_setval(wn_ouverts, []),
+    lire_lignes(fichier(Fichier), [encodage(utf8)], passe_ouverte(Sel, Index, IdF, Fichier)),
+    fichiers_lus(L), memberchk(fichier_lu(Fichier, _, _), L),
+    nb_getval(wn_ouverts, T0), reverse(T0, Termes),
+    length(Termes, N), compter(wordnet_sens_ouverts, N).
+
+passe_ouverte(_, _, _, _, _, Ligne) :- sub_string(Ligne, 0, 1, _, " "), !.
+passe_ouverte(Sel, Index, IdF, Fichier, N, Ligne) :-
+    analyser(Fichier, N, Ligne, synset(O, Mots, _, _)),
+    id_wn_n(O, Concept),
+    (   ord_memberchk(Concept, Sel) -> true
+    ;   forall(( member(M-_, Mots), atom_string(MA, M), atomic_list_concat(Ps, '_', MA), atomic_list_concat(Ps, ' ', MA2),
+                 cle_recherche(MA2, Cle), get_assoc(Cle, Index, _) ),
+               (   T = sens_ouvert_k(wordnet30, Cle, MA, en, Concept, prov(IdF, ligne(N), Concept)),
+                   nb_getval(wn_ouverts, Acc), nb_setval(wn_ouverts, [T|Acc]) ))
+    ).

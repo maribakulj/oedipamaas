@@ -14,6 +14,7 @@
                       ecrire_terme/2,        % +Flux, +Terme
                       terme_canonique/2,     % +Terme, -Atome
                       empreinte_terme/2,     % +Terme, -Sha256Hex
+                      empreinte_ajout/3,     % +EmpreintePrecedente, +Jugements, -Empreinte  (la chaîne de l'historique)
                       ordre_k/2              % +Terme, -Cle d'ordre (déterminisme de l'écriture)
                     ]).
 :- discontiguous type/2, schema/3.
@@ -116,6 +117,15 @@ schema(k, lexicalisation_k/7, [texte, atom, atom, atom, atom, texte, prov]).
 schema(k, inclusion_k/5, [texte, texte, texte, texte, prov]).
 % hierarchie_documentaire_k(Enfant, Parent, Relation, Provenance)
 schema(k, hierarchie_documentaire_k/4, [texte, texte, texte, prov]).
+% sens_ouvert_k(Ressource, CleRecherche, Forme, Langue, Sens, Provenance) : un sens d'une clé de l'extrait que la ressource, lue en
+% entier, connaît HORS de l'extrait (§ 7.1, règle 2) : jamais attesté ; il rend le mot retenu
+schema(k, sens_ouvert_k/6, [texte, atom, atom, atom, texte, prov]).
+% ce que la vue du noyau recalculée par le chargeur demande en plus (§ 6.3) :
+schema(k, pivot_k/1, [texte]).
+schema(k, familles_editoriales_k/1, [liste(atom)]).
+schema(k, relation_individus_k/5, [texte, espece_i, texte, texte, atom]).
+% postulat_retenu_k(Postulat, ClesRetenues) : un postulat qui porte sur une clé retenue est retenu avec elle (§ 7.1, règle 3)
+schema(k, postulat_retenu_k/2, [texte, liste(atom)]).
 % mot_retenu_k(Categorie, CleRecherche, SensAttestes, SensNonAttestes) : un mot dont l'inventaire de sens n'est pas tout attesté
 % (§ 7.1, règle 2) : aucun sens visible du noyau ; fait de qualification seulement
 schema(k, mot_retenu_k/4, [atom, atom, liste(texte), liste(texte)]).
@@ -133,13 +143,23 @@ type(causeL, lemme(R)) :- atom(R).
 % individu_k(Id, Noms, Cles)
 schema(k, individu_k/3, [texte, liste(atom), liste(atom)]).
 % lemme_k(Concept, Categorie, Forme) : le lemme d'un concept pour `sous` (lexicalisation attestée) – voir lexicalisation_k
-% --- jugements.pl : l'historique des jugements, en ajout seul, hors de k.pl (une migration du format de k.pl ne le perd pas) ----
+% --- jugements.pl : l'historique d'un K sans fichier d'historique déclaré (hérité : en ajout seul, DANS le dossier de sortie) -------
 schema(historique, jugement/10, [texte, atom, statut, source_j, methode_j, atom, atom, atom, atom, liste(atom)]).
+% --- l'historique des jugements : un fichier hors du dossier de sortie, en ajout seul, avec une chaîne d'empreintes ------------------
+% ajout(Numero, EmpreinteDeLEtatPrecedent, JugementsAjoutes, EmpreinteDeCetEtat) : l'empreinte d'un état est celle de (précédente, jugements)
+schema(chaine, ajout/4, [entier, texte, liste(jug), texte]).
+type(jug, jugement(Id, R, S, Src, M, P, V, D, J, C)) :-
+    type(texte, Id), atom(R), type(statut, S), type(source_j, Src), atom(M), atom(P), atom(V), atom(D), atom(J), type(liste(atom), C).
+
 % --- manifeste.pl ----------------------------------------------------------------------------------------------------
 schema(manifeste, version_specification/1, [atom]).
 schema(manifeste, version_constructeur/1, [atom]).
 schema(manifeste, k_nomme/6, [texte, liste(atom), liste(atom), liste(atom), atom, atom]).
 schema(manifeste, mode/1, [atom]).
+% historique(Fichier, EmpreinteDeLEtat, NombreDeJugements) : l'historique hors du dossier de sortie, tel qu'il est après cette construction
+schema(manifeste, historique/3, [texte, texte, entier]).
+% historique_aucun(Raison) : la configuration a déclaré qu'elle n'a pas d'historique (§ 6.3)
+schema(manifeste, historique_aucun/1, [texte]).
 % signalement(Regle, Compte) : le compte des signalements de données par règle (ID3 : les occurrences au-delà de la première)
 schema(manifeste, signalement/2, [atom, entier]).
 schema(manifeste, usage/1, [atom]).
@@ -167,6 +187,10 @@ schema(violations, violation/4, [atom, un_de([atom, derivee_t]), terme, terme]).
 type(derivee_t, derivee(R, O)) :- atom(R), type(terme, O).
 % --- la configuration ------------------------------------------------------------------------------------------------
 schema(config, config/2, [atom, terme]).
+% historique(aucun, Raison) : la configuration n'a pas d'historique, et le dit (réservé aux configurations d'essai) ; sinon elle déclare
+% config(historique_jugements, Fichier), et ancre sa tête : historique_ancre(Numero, Empreinte), le bloc connu le plus récent
+schema(config, historique/2, [atom, atom]).      % la raison est exigée : vide, c'est une violation INV-J1 (construire.pl), non un refus de lecture
+schema(config, historique_ancre/2, [entier, texte]).
 schema(config, jugement/10, [texte, terme, statut, source_j, methode_j, atom, atom, atom, atom, liste(atom)]).
 schema(config, postulat/6, [texte, atom, atom, atom, liste(atom), liste(atom)]).
 schema(config, individu/3, [texte, atom, liste(atom)]).
@@ -204,6 +228,9 @@ terme_canonique(T, A) :-
     options_ecriture(O), with_output_to(atom(A), write_term(T, O)).
 empreinte_terme(T, Hex) :-
     terme_canonique(T, A), crypto_data_hash(A, Hex, [algorithm(sha256), encoding(utf8)]).
+
+% l'empreinte d'un état de l'historique : celle de la précédente et des jugements ajoutés (la chaîne ne se refait pas sans qu'on le voie)
+empreinte_ajout(Precedente, Jugements, H) :- empreinte_terme(ajout_de(Precedente, Jugements), H).
 
 % l'ordre d'écriture : par schéma puis ordre standard
 ordre_k(T, N-T) :- functor(T, F, A), findall(F/A, schema(k, F/A, _), L0), ( nth1(N, L0, F/A) -> true ; N = 9999 ).

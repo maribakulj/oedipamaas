@@ -358,8 +358,15 @@ qu'aucun objet soit fautif : deux formes de même clé, une forme suspecte, un d
   - les inventaires et les mots retenus (§ 7.1) ;
   - les appuis visibles et les alias.
 
-  Une vue compilée qui en diffère est refusée (INV-C3). C'est la seule défense contre une altération à empreintes
-  recalculées.
+  Une vue compilée qui en diffère est refusée (INV-C3). Cela protège les faits dérivés contre une altération à
+  empreintes recalculées.
+- **Les faits d'entrée de `k.pl` sont protégés autrement** (vérification finale du 29/11-02/12) :
+  - les jugements de `k.pl` sont comparés, au chargement, à la chaîne d'historique, à l'état que nomme le manifeste. Un
+    jugement absent de la chaîne, ou différent, est refusé (INV-J1) ;
+  - les autres entrées (entrées, alignements, sens ouverts, pivots, familles, individus) ne sont protégées que par la
+    cohérence des empreintes. Une altération recalculée n'est détectable qu'en reconstruisant depuis les ressources :
+    `construire.pl --verifier <sortie> --config <configuration>` reconstruit dans un dossier temporaire et compare `k.pl` à l'octet. **C'est une
+    limite déclarée** : l'empreinte n'est pas une authentification.
 - **Le chargeur revérifie INV-C3.** Tout appui compilé doit citer une relation dont la qualification compilée permet cet
   appui (§ 3.4), ou un postulat complet du K nommé (INV-P1). L'empreinte n'est pas une authentification : elle protège
   contre une altération incohérente, pas contre une altération recalculée.
@@ -370,6 +377,15 @@ qu'aucun objet soit fautif : deux formes de même clé, une forme suspecte, un d
   fichier d'historique, en ajout seul, avec une chaîne d'empreintes : chaque ajout cite l'empreinte de l'état précédent.
   - Vider ou changer le dossier de sortie ne le perd pas.
   - Un historique absent, alors que la configuration en déclare un, est une violation INV-J1.
+  - **Toute configuration déclare son historique,** ou déclare explicitement qu'elle n'en a pas, avec la raison
+    (`historique(aucun, Raison)`, réservé aux configurations d'essai). Sinon, c'est une violation INV-J1.
+  - **La tête de la chaîne est ancrée dans le dépôt.** La configuration déclare `historique_ancre(N, Empreinte)`, le bloc
+    connu le plus récent. Une chaîne qui ne contient pas ce bloc à ce rang est une violation INV-J1, même quand la sortie
+    a été vidée : une troncature ou une réécriture se voit donc sans le manifeste précédent.
+    - Après un ajout, la construction rapporte la nouvelle tête.
+    - Un historique déclaré sans ancre n'est admis qu'à son initialisation, quand la chaîne est encore vide. Ensuite,
+      c'est une violation INV-J1.
+    - L'ancre se met à jour par un commit, et l'historique de git garde alors la suite des ancres.
   - Un jugement qu'on veut corriger ne s'efface pas : il reçoit une adjudication qui le cite (§ 3.3).
 - **Le constructeur relit ce qu'il a écrit.** Avant de livrer, il vérifie l'aller-retour : la relecture redonne les mêmes
   termes.
@@ -463,6 +479,8 @@ Les règles du mode sont les suivantes.
        entrée DBnary sans sens aligné, ou d'un nom propre homographe. Une telle entrée compte comme un sens ouvert, non
        attesté ;
      - chaque sens d'une entrée compté pour lui-même, sans être réduit à une seule lexicalisation.
+     - un sens dont la seule lexicalisation est rejetée reste un sens ouvert. Le rejet dit que l'alignement est faux,
+       pas que le sens n'existe pas.
 
      Une clé dont l'un de ces sens n'est pas attesté est retenue.
    - **Il reste une limite, relative au lexique déclaré.** Un sens qu'aucune ressource lue ne connaît n'entre pas dans

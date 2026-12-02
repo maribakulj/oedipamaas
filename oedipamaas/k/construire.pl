@@ -48,11 +48,12 @@
 :- use_module(valider).
 :- use_module(compiler).
 :- use_module(cles).
+:- use_module(historique).
 
 :- if(( current_prolog_flag(os_argv, OA), member(A, OA), atom(A), file_base_name(A, 'construire.pl') )).
 :- initialization(main, main).        % seulement comme script : `swipl construire.pl --config ... --sortie ...`
 :- endif.
-:- dynamic perf/4.
+:- dynamic perf/4, verifier_actif/0.
 
 version_specification('0.2').
 version_constructeur('construire 0.2 (verticale)').
@@ -60,11 +61,24 @@ version_constructeur('construire 0.2 (verticale)').
 main :-
     set_stream(user_error, encoding(utf8)), set_stream(user_output, encoding(utf8)),
     current_prolog_flag(argv, Argv),
+    (   option_cli(Argv, '--verifier', SortieV)
+    ->  (   option_cli(Argv, '--config', ConfigV) -> true
+        ;   format(user_error, 'usage : swipl construire.pl --verifier SORTIE --config CONFIG.pl [--diffusion interne|publique]~n', []), halt(2) ),
+        ( option_cli(Argv, '--diffusion', DV) -> true ; DV = interne ),
+        (   catch(verifier_sortie(ConfigV, SortieV, [diffusion(DV)], CodeV), EV, true)
+        ->  (   var(EV) -> halt(CodeV) ; sortie_erreur(EV) )
+        ;   sortie_erreur(verification_a_echoue)
+        )
+    ;   main_construire(Argv)
+    ).
+
+main_construire(Argv) :-
     (   options_cli(Argv, Config, Sortie, D) -> true
-    ;   format(user_error, 'usage : swipl construire.pl --config CONFIG.pl --sortie DOSSIER [--diffusion interne|publique]~n', []),
+    ;   format(user_error, 'usage : swipl construire.pl --config CONFIG.pl --sortie DOSSIER [--diffusion interne|publique] [--initialiser-historique]~n', []),
         halt(2)
     ),
-    (   catch(construire(Config, Sortie, [diffusion(D)], Code), E, true)
+    ( memberchk('--initialiser-historique', Argv) -> Init = true ; Init = false ),
+    (   catch(construire(Config, Sortie, [diffusion(D), initialiser_historique(Init)], Code), E, true)
     ->  (   var(E) -> halt(Code) ; sortie_erreur(E) )
     ;   sortie_erreur(construire_a_echoue)
     ).
@@ -85,6 +99,40 @@ sortie_erreur(error(k_verrou(Dossier, Pid), _)) :- !,
     halt(3).
 sortie_erreur(E) :- format(user_error, 'ERREUR INTERNE : ~q~n', [E]), halt(3).
 
+%!  verifier_sortie(+Config, +Sortie, +Options, -Code)   `construire.pl --verifier SORTIE --config CONFIG`
+%   Reconstruit depuis les ressources, dans un dossier temporaire (sans toucher à l'historique), et compare `k.pl` à l'octet. Les
+%   faits d'entrée de `k.pl` (entrées, alignements, sens ouverts, pivot, familles, individus) ne sont protégés au chargement que par la
+%   cohérence des empreintes : une altération aux empreintes recalculées ne se voit qu'ici. Code 0 : identique ; 1 : différent.
+verifier_sortie(Config, Sortie, Opts, Code) :-
+    absolute_file_name(Sortie, SortieAbs), directory_file_path(SortieAbs, 'k.pl', KAttendu),
+    (   exists_file(KAttendu) -> true ; throw(error(k_lecture('INV-R2', fichier(KAttendu), absent), _)) ),
+    tmp_file(k_verifier, Tmp), make_directory_path(Tmp),
+    setup_call_cleanup(assertz(verifier_actif),
+                       catch(construire(Config, Tmp, Opts, CodeB), Err, true),
+                       retractall(verifier_actif)),
+    (   var(Err)
+    ->  directory_file_path(Tmp, 'k.pl', KNouveau),
+        (   exists_file(KNouveau) -> true ; throw(error(k_lecture('INV-R2', fichier(KNouveau), reconstruction_sans_k_pl), _)) ),
+        read_file_to_string(KAttendu, A, [encoding(utf8)]), read_file_to_string(KNouveau, B, [encoding(utf8)]),
+        (   A == B
+        ->  format('VERIFICATION : k.pl identique a la reconstruction (code de la reconstruction ~w)~n', [CodeB]), Code = 0
+        ;   split_string(A, "\n", "", LA), split_string(B, "\n", "", LB),
+            premiere_difference(LA, LB, 1, N, XA, XB),
+            format('VERIFICATION : k.pl DIFFERE de la reconstruction, des la ligne ~w~n  sortie         : ~s~n  reconstruction : ~s~n', [N, XA, XB]),
+            Code = 1
+        ),
+        catch(delete_directory_and_contents(Tmp), _, true)
+    ;   catch(delete_directory_and_contents(Tmp), _, true), throw(Err)
+    ).
+
+premiere_difference([], [], _, 0, "", "") :- !.
+premiere_difference([X|Xs], [Y|Ys], N, D, XA, XB) :-
+    (   X == Y -> N1 is N + 1, premiere_difference(Xs, Ys, N1, D, XA, XB)
+    ;   D = N, cut_chaine(X, XA), cut_chaine(Y, XB) ).
+premiere_difference([X|_], [], N, N, XA, "(fin)") :- !, cut_chaine(X, XA).
+premiere_difference([], [Y|_], N, N, "(fin)", XB) :- cut_chaine(Y, XB).
+cut_chaine(S, C) :- ( string_length(S, L), L > 300 -> sub_string(S, 0, 300, _, C) ; C = S ).
+
 %!  construire(+Config, +Sortie, +Options, -Code)  Code : 0 ou 1 (2 et 3 par exception, traduits par main/0)
 construire(Config, Sortie, Opts, Code) :-
     raz_comptes, oublier_fichiers_lus, retractall(perf(_, _, _, _)),
@@ -95,13 +143,13 @@ construire(Config, Sortie, Opts, Code) :-
     charger_config(ConfigAbs, DirConfig, CfgJ, JugAbs, JugT),
     make_directory_path(SortieAbs),
     setup_call_cleanup(verrouiller(SortieAbs),
-                       construire_(CfgJ, ConfigAbs, JugAbs, JugT, SortieAbs, Diff, Code),
+                       construire_(CfgJ, ConfigAbs, JugAbs, JugT, SortieAbs, Diff, Opts, Code),
                        deverrouiller(SortieAbs)).
 
-construire_(CfgJ, ConfigAbs, JugAbs, JugT, SortieAbs, Diff, Code) :-
+construire_(CfgJ, ConfigAbs, JugAbs, JugT, SortieAbs, Diff, Opts, Code) :-
     directory_file_path(SortieAbs, intermediaires, Interm), make_directory_path(Interm),
     % --- l'historique des jugements d'une construction antérieure (INV-J1) ----------------------------------------------
-    historique(SortieAbs, Historique, AnomaliesH, VioHist),
+    historique(CfgJ, SortieAbs, Opts, Historique, AnomaliesH0, VioHist, InfoH),
     % --- K1 : importer ---------------------------------------------------------------------------------------------------
     importer_tout(CfgJ, Interm, TermesImportes, Annexes),
     % --- K2 : transformer ----------------------------------------------------------------------------------------------
@@ -113,12 +161,15 @@ construire_(CfgJ, ConfigAbs, JugAbs, JugT, SortieAbs, Diff, Code) :-
     append([EntreeT, Trans, KNommes, RStat, RPass], PourQualifier),
     operation(k3_qualifier, qualifier(CfgJ, PourQualifier, Qual0)),
     partition(est_violation, Qual0, VioQual, Qual),
-    % --- K4 : compiler -----------------------------------------------------------------------------------------------------
-    append([PourQualifier, Qual], PourCompiler),
-    operation(k4_compiler, compiler(CfgJ, PourCompiler, Compile)),
-    % --- les termes de K ----------------------------------------------------------------------------------------------------
+    % --- les termes de K, hors de ce que le compilateur en déduit ----------------------------------------------------------------
     registre_fichiers(CfgJ, ConfigAbs, JugAbs, FichiersT),
-    termes_de_k(RessT, LicT, FichiersT, TermesImportes, Trans, Qual, Compile, KNommes, RStat, RPass, KTermes0),
+    cfg_valeur(CfgJ, pivot, Pivot), cfg_valeur(CfgJ, familles_editoriales, Editoriales),
+    findall(relation_individus_k(N, E, I1, I2, Src), member(relation_individus(N, E, I1, I2, Src), CfgJ), RelIndK),
+    append([[pivot_k(Pivot), familles_editoriales_k(Editoriales)], RelIndK], Extra),
+    termes_de_k(RessT, LicT, FichiersT, TermesImportes, Trans, Qual, [], KNommes, RStat, RPass, Extra, KSans),
+    % --- K4 : compiler, sur ces seuls termes : le chargeur du noyau refait le même calcul sur k.pl, avec le même code (§ 6.3, INV-C3)
+    operation(k4_compiler, compiler([config(pivot, Pivot)|KNommes], KSans, Compile)),
+    append(KSans, Compile, KToutes), maplist(ordre_k, KToutes, KCles), msort(KCles, KTries), pairs_values(KTries, KTermes0),
     % --- K3 : valider --------------------------------------------------------------------------------------------------------
     findall(IdF-Sha, ( member(config(empreinte_declaree, d(Chemin, Sha)), CfgJ),
                        (   id_declare(FichiersT, Chemin, IdF) -> true
@@ -141,7 +192,7 @@ construire_(CfgJ, ConfigAbs, JugAbs, JugT, SortieAbs, Diff, Code) :-
                format(user_error, 'VIOLATION ~w (~w) : ~q : ~q~n', [R, N, O, De]))
     ;   Suffixe = ''
     ),
-    operation(k4_ecrire, ecrire_sorties(CfgJ, SortieAbs, KTermes, Annexes, AnomaliesH, Violations, FichiersT, JugT, Suffixe)),
+    operation(k4_ecrire, ecrire_sorties(CfgJ, SortieAbs, KTermes, Annexes, AnomaliesH0, Violations, FichiersT, JugT, Suffixe, InfoH)),
     nombre_de_violations(Violations, P, D, _),
     (   P + D =:= 0 -> Code = 0 ; Code = 1 ).
 
@@ -189,10 +240,18 @@ empreintes_courantes(Config, HCfg, HJug, HCode) :-
 importer_tout(CfgJ, Interm, TermesImportes, Annexes) :-
     operation(k1_wordnet, importer_wordnet(CfgJ, TWn, Concepts)),
     operation(k1_wolf, importer_wolf(CfgJ, Concepts, TWolf)),
-    findall(K, ( member(entree(wolf, _, _, F, _, _), TWolf), cle_recherche(F, K) ), Ks0), sort(Ks0, Ks),
-    operation(k1_dbnary, importer_dbnary(CfgJ, Ks, Interm, TDb)),
     operation(k1_aat, importer_aat(CfgJ, Interm, TAat)),
-    append([TWn, TWolf, TDb, TAat], Importes),
+    % l'ensemble des clés de l'extrait : les clés de recherche de toutes ses entrées (lemmes de WordNet, formes de WOLF,
+    % libellés de l'AAT). Il est gardé trié et il est le seul index que gardent les passages sur les ressources entières.
+    findall(K, ( member(T, [TWn, TWolf, TAat]), member(E, T), E = entree(_, _, _, _, _, _), cle_de_l_entree(E, K) ), Ks0),
+    sort(Ks0, Ks),
+    operation(k1_dbnary, importer_dbnary(CfgJ, Ks, Interm, TDb)),
+    % l'inventaire se calcule sur les ressources lues en entier (§ 7.1, règle 2) : un passage de plus sur chacune
+    operation(k1_wordnet_sens_ouverts, sens_ouverts_wordnet(CfgJ, Ks, Concepts, OWn)),
+    operation(k1_wolf_sens_ouverts, sens_ouverts_wolf(CfgJ, Ks, Concepts, OWolf)),
+    operation(k1_aat_sens_ouverts, sens_ouverts_aat(CfgJ, Ks, OAat)),
+    length(Ks, NKs), compter(construire_cles_de_l_extrait, NKs),
+    append([TWn, TWolf, TDb, TAat, OWn, OWolf, OAat], Importes),
     partition(est_terme_k, Importes, TermesImportes, Annexes).
 
 % --- le verrou d'un dossier de sortie ------------------------------------------------------------------------------------
@@ -268,7 +327,51 @@ id_declare(Fichiers, Chemin, IdF) :-
 % Le k.pl précédent est relu avec la lecture sûre ; son empreinte est comparée à celle que donne le manifeste précédent
 % (F3, F4 de la revue de code) : une troncature sur une frontière de terme efface sinon l'historique sans erreur. Sans manifeste
 % précédent, l'historique ne peut pas être comparé : il est accepté, et l'anomalie est rapportée.
-historique(Dossier, Jugements, Anomalies, Violations) :-
+historique(Cfg, Dossier, Opts, Jugements, Anomalies, Violations, Info) :-
+    historique_(Cfg, Dossier, Opts, Jugements, Anomalies, Vio0, Info),
+    % une déclaration « aucun » sans raison, où qu'elle soit dans la configuration, est une violation (§ 6.3 : « avec la raison »)
+    (   memberchk(historique(aucun, ''), Cfg)
+    ->  Violations = [violation('INV-J1', primaire, configuration, historique_aucun_sans_raison)|Vio0]
+    ;   Violations = Vio0 ).
+
+historique_(Cfg, Dossier, Opts, Jugements, Anomalies, Violations, Info) :-
+    (   memberchk(config(historique_jugements, F0), Cfg)
+    ->  absolute_file_name(F0, Fichier),
+        option_(initialiser_historique(Init), Opts, false),
+        findall(ancre(NA, EA), member(historique_ancre(NA, EA), Cfg), Ancre),
+        historique_chaine(Fichier, Dossier, Init, Ancre, Jugements, Anomalies, Violations, Info)
+    ;   member(historique(aucun, Raison), Cfg), Raison \== '', !
+    ->  historique_dans_la_sortie(Dossier, Jugements, Anomalies, Violations), Info = dans_la_sortie(Raison)
+    ;   % toute configuration déclare son historique, ou déclare qu'elle n'en a pas, avec la raison (§ 6.3) : sinon INV-J1
+        historique_dans_la_sortie(Dossier, Jugements, Anomalies, Vio0), Info = dans_la_sortie(non_declare),
+        Violations = [violation('INV-J1', primaire, configuration, historique_ni_declare_ni_ecarte)|Vio0]
+    ).
+
+% --- l'historique déclaré par la configuration : un fichier hors de la sortie, en ajout seul, avec une chaîne d'empreintes (INV-J1) ---
+% Un historique déclaré mais absent est une violation primaire INV-J1 ; il n'est créé que par --initialiser-historique.
+historique_chaine(Fichier, Dossier, Init, Ancre, Jugements, Anomalies, Violations, Info) :-
+    (   exists_file(Fichier)
+    ->  catch(( lire_historique(Fichier, Blocs, V0), manifeste_precedent(Dossier, Man) ), E, ( mettre_de_cote(Dossier), throw(E) )),
+        (   V0 == [] -> controler_etat_precedent(Fichier, Blocs, Man, V1, Anomalies) ; V1 = [], Anomalies = [] ),
+        controler_ancre(Fichier, Blocs, Ancre, V2),
+        append([V0, V1, V2], Violations),
+        jugements_de_l_historique(Blocs, Jugements),
+        Info = chaine(Fichier, Blocs, existant)
+    ;   Init == true
+    ->  Blocs = [], Jugements = [], Violations = [],
+        Anomalies = [anomalie(construire, historique_initialise, 'le fichier d historique n existait pas : il est cree avec les jugements de cette configuration (--initialiser-historique)')],
+        Info = chaine(Fichier, Blocs, a_creer)
+    ;   Blocs = [], Jugements = [], Anomalies = [],
+        Violations = [violation('INV-J1', primaire, historique(Fichier), historique_declare_absent)],
+        Info = chaine(Fichier, Blocs, absent)
+    ).
+
+manifeste_precedent(Dossier, Man) :-
+    directory_file_path(Dossier, 'manifeste.pl', FM),
+    (   exists_file(FM) -> lire_fichier_k(FM, manifeste, Man), retirer_fichier_lu(FM) ; Man = aucun ).
+
+% --- l'historique laissé dans la sortie (configuration sans historique déclaré) ------------------------------------------------------
+historique_dans_la_sortie(Dossier, Jugements, Anomalies, Violations) :-
     directory_file_path(Dossier, 'k.pl', FK), directory_file_path(Dossier, 'jugements.pl', FJ),
     directory_file_path(Dossier, 'manifeste.pl', FM),
     (   ( exists_file(FK) ; exists_file(FJ) )
@@ -332,38 +435,80 @@ mettre_de_cote(Dossier) :-
            ;   true )).
 
 % --- l'assemblage -------------------------------------------------------------------------------------------------------------
-termes_de_k(RessT, LicT, FichiersT, Importes, Trans, Qual, Compile, KNommes, RStat, RPass, KTermes) :-
+termes_de_k(RessT, LicT, FichiersT, Importes, Trans, Qual, Compile, KNommes, RStat, RPass, Extra, KTermes) :-
     % les entrées, une fois marquées par le transformer ; les relations de toutes provenances
     include([T]>>( T = entree(_, _, _, _, _, _) ), Trans, EntreesT),
     include([T]>>( T = relation(_, _, _, _, _, _) ), Importes, RelImp),
     include([T]>>( T = relation(_, _, _, _, _, _) ), Trans, RelTr),
     include([T]>>( T = relation(_, _, _, _, _, _) ), Qual, RelQ),
     include([T]>>( T = concept(_, _, _, _, _) ), Importes, Concepts),
+    include([T]>>( T = sens_ouvert_k(_, _, _, _, _, _) ), Importes, SensOuverts),
     exclude([T]>>( T = entree(_, _, _, _, _, _) ; T = relation(_, _, _, _, _, _) ; T = concept(_, _, _, _, _) ), Trans, AutresT),
     exclude([T]>>( T = relation(_, _, _, _, _, _) ), Qual, QualAutres),
-    append([RessT, LicT, FichiersT, EntreesT, Concepts, RelImp, RelTr, RelQ, AutresT, QualAutres, Compile,
-            KNommes, RStat, RPass], Tous),
+    append([RessT, LicT, FichiersT, EntreesT, Concepts, SensOuverts, RelImp, RelTr, RelQ, AutresT, QualAutres, Compile,
+            KNommes, RStat, RPass, Extra], Tous),
     maplist(ordre_k, Tous, Cles), msort(Cles, Tries), pairs_values(Tries, KTermes).
 
 % --- les sorties ----------------------------------------------------------------------------------------------------------------
-ecrire_sorties(Cfg, Dossier, KTermes, Annexes, AnomaliesH, Violations, Fichiers, JugT, Suffixe) :-
+ecrire_sorties(Cfg, Dossier, KTermes, Annexes, AnomaliesH, Violations, Fichiers, JugT, Suffixe, InfoH) :-
     nom_sortie('k.pl', Suffixe, NK), nom_sortie('violations.pl', Suffixe, NV), nom_sortie('manifeste.pl', Suffixe, NM),
-    nom_sortie('jugements.pl', Suffixe, NJ),
     include([T]>>( T = jugement(_, _, _, _, _, _, _, _, _, _) ), KTermes, JugAll),
     ecrire_atomique(Dossier, NK, k, KTermes),
-    ecrire_atomique(Dossier, NJ, historique, JugAll),
-    directory_file_path(Dossier, NJ, JPl), empreinte_fichier(JPl, ShaJ), size_file(JPl, OctJ),
     ecrire_atomique(Dossier, NV, violations, Violations),
     directory_file_path(Dossier, NK, KPl), empreinte_fichier(KPl, ShaK), size_file(KPl, OctK),
     directory_file_path(Dossier, NV, VPl), empreinte_fichier(VPl, ShaV), size_file(VPl, OctV),
+    % l'historique des jugements : hors de la sortie s'il est déclaré (ajout seul, chaîne d'empreintes), sinon jugements.pl dans la sortie
+    historique_apres(InfoH, Dossier, Suffixe, JugAll, Violations, Cfg, Hist, AnomaliesHA),
+    append(AnomaliesH, AnomaliesHA, AnomaliesH1),
     nombre_de_violations(Violations, P, D, S),
-    manifeste(Cfg, KTermes, Annexes, AnomaliesH, Fichiers, JugT, Violations, sortie_k(ShaK, OctK), sortie_v(ShaV, OctV), sortie_j(ShaJ, OctJ), v(P, D, S), Manifeste),
+    manifeste(Cfg, KTermes, Annexes, AnomaliesH1, Fichiers, JugT, Violations, sortie_k(ShaK, OctK), sortie_v(ShaV, OctV), Hist, v(P, D, S), Manifeste),
     ecrire_atomique(Dossier, NM, manifeste, Manifeste),
-    rapport(Dossier, Suffixe, Cfg, KTermes, Annexes, AnomaliesH, Violations, Manifeste).
+    rapport(Dossier, Suffixe, Cfg, KTermes, Annexes, AnomaliesH1, Violations, Manifeste).
+
+% historique_apres(+Info, +Dossier, +Suffixe, +JugementsDeK, +Violations, +Cfg, -TermesDuManifeste, -Anomalies)
+historique_apres(dans_la_sortie(Raison), Dossier, Suffixe, JugAll, _, _, [historique_aucun(Raison), sortie('jugements.pl', ShaJ, OctJ)], []) :-
+    Raison \== non_declare, !,
+    nom_sortie('jugements.pl', Suffixe, NJ),
+    ecrire_atomique(Dossier, NJ, historique, JugAll),
+    directory_file_path(Dossier, NJ, JPl), empreinte_fichier(JPl, ShaJ), size_file(JPl, OctJ).
+historique_apres(dans_la_sortie(non_declare), Dossier, Suffixe, JugAll, _, _, [sortie('jugements.pl', ShaJ, OctJ)], []) :- !,
+    nom_sortie('jugements.pl', Suffixe, NJ),
+    ecrire_atomique(Dossier, NJ, historique, JugAll),
+    directory_file_path(Dossier, NJ, JPl), empreinte_fichier(JPl, ShaJ), size_file(JPl, OctJ).
+historique_apres(chaine(Fichier, Blocs, Etat), _, Suffixe, JugAll, Violations, Cfg, [historique(Fichier, H, N)], An) :-
+    % la chaîne n'est prolongée que si l'historique lu est sain, qu'aucune violation INV-J1 n'existe et que la sortie n'est pas rejetée
+    (   Suffixe == '', \+ verifier_actif, \+ memberchk(violation('INV-J1', _, _, _), Violations), Etat \== absent
+    ->  jugements_de_l_historique(Blocs, Anciens),
+        findall(J, ( member(J, JugAll), J = jugement(Id, _, _, _, _, _, _, _, _, _),
+                     \+ ( member(A, Anciens), A = jugement(Id, _, _, _, _, _, _, _, _, _) ) ),
+                Nouveaux),
+        (   Etat == a_creer
+        ->  creer_l_historique(Fichier, JugAll), empreinte_ajout(origine, JugAll, H1), Blocs1 = [ajout(1, origine, JugAll, H1)],
+            length(JugAll, NJ), compter(construire_jugements_ajoutes_a_l_historique, NJ)
+        ;   ajouter_a_l_historique(Fichier, Blocs, Nouveaux),
+            etat_de_l_historique(Blocs, Prec, N0),
+            (   Nouveaux == [] -> Blocs1 = Blocs
+            ;   N1 is N0 + 1, empreinte_ajout(Prec, Nouveaux, H1), append(Blocs, [ajout(N1, Prec, Nouveaux, H1)], Blocs1),
+                length(Nouveaux, NN), compter(construire_jugements_ajoutes_a_l_historique, NN)
+            )
+        ),
+        etat_de_l_historique(Blocs1, H, N), anomalie_ancre(Cfg, N, H, An)
+    ;   etat_de_l_historique(Blocs, H, N),
+        An = [anomalie(construire, historique_non_prolonge, 'une violation INV-J1, une sortie rejetee ou un historique absent : la chaine n est pas prolongee')]
+    ).
+
+% la tête de la chaîne après cette construction ; si elle n'est pas l'ancre de la configuration, la construction la rapporte, pour
+% qu'un commit la reporte dans `historique_ancre/2` (§ 6.3)
+anomalie_ancre(Cfg, N, H, An) :-
+    (   memberchk(historique_ancre(N, H), Cfg) -> An = []
+    ;   format(atom(D), 'historique_ancre(~w, ~q) : la tete de la chaine, a reporter dans la configuration', [N, H]),
+        format(user_error, 'ANCRE A METTRE A JOUR : historique_ancre(~w, ~q).~n', [N, H]),
+        An = [anomalie(construire, historique_ancre_a_reporter, D)]
+    ).
 
 nom_sortie(Nom, Suffixe, N) :- atom_concat(Nom, Suffixe, N).
 
-manifeste(Cfg, KTermes, Annexes, AnomaliesH, Fichiers, JugT, Violations, sortie_k(ShaK, OctK), sortie_v(ShaV, OctV), sortie_j(ShaJ, OctJ), v(P, D, S), Manifeste) :-
+manifeste(Cfg, KTermes, Annexes, AnomaliesH, Fichiers, JugT, Violations, sortie_k(ShaK, OctK), sortie_v(ShaV, OctV), TermesH, v(P, D, S), Manifeste) :-
     version_specification(VS), version_constructeur(VC),
     cfg_termes(Cfg, k_nomme/6, KNommes), KNommes = [k_nomme(_, _, _, _, _, Mode)|_],
     include([T]>>( T = ressource(_, _, _, _, _, _) ), KTermes, Ress),
@@ -389,8 +534,9 @@ manifeste(Cfg, KTermes, Annexes, AnomaliesH, Fichiers, JugT, Violations, sortie_
     append([[version_specification(VS), version_constructeur(VC), mode(Mode), usage(Usage)], KNommes, Ress, Lics, Fichiers,
             Index, RStat, RPass,
             [empreinte_jugements(HJug), empreinte_configuration(HCfg), empreinte_code(HCode),
-             sortie('k.pl', ShaK, OctK), sortie('violations.pl', ShaV, OctV), sortie('jugements.pl', ShaJ, OctJ),
-             violations(P, D, S)],
+             sortie('k.pl', ShaK, OctK), sortie('violations.pl', ShaV, OctV)],
+            TermesH,
+            [violations(P, D, S)],
             Sig, CsT, Hors, An, Obl],
            Avant),
     empreinte_terme(Avant, HK),
@@ -460,8 +606,21 @@ ecrire_rapport(S, Cfg, KTermes, Annexes, AnomaliesH, Violations, Manifeste) :-
     format(S, '~nMode attestees_seules (§ 7.1)~n', []),
     format(S, '  mots retenus hors du noyau (inventaire de sens non attesté) : ~d~n', [Retenus]),
     format(S, '  clés dont l inventaire mêle plusieurs langues : ~d~n', [Plusieurs]),
+    compte(compiler_sens_ouverts, SensOuverts), compte(compiler_postulats_retenus, PostRet),
+    format(S, '  sens ouverts, non attestés (hors de l extrait, ou entrées et sens de DBnary sans lexicalisation non rejetée) : ~d~n', [SensOuverts]),
+    format(S, '  postulats retenus avec une clé retenue : ~d~n', [PostRet]),
+    (   findall(M1, ( member(M1, KTermes), M1 = mot_retenu_k(_, _, _, _) ), Ms1), length(Ms1, NR1),
+        findall(M1, ( member(M1, Ms1), M1 = mot_retenu_k(_, _, [], _) ), Ms0), length(Ms0, NR0),
+        findall(L1, member(lexicalisation_k(_, _, L1, _, _, _, _), KTermes), Ls1), sort(Ls1, Ls),
+        length(Ls, NV)
+    ->  format(S, '  clés visibles du noyau (tout leur inventaire est attesté) : ~d ; clés retenues : ~d (dont ~d sans aucun sens attesté)~n', [NV, NR1, NR0])
+    ;   true ),
     format(S, '  alias ou distinctions bloqués par une clé ambiguë : ~d (dont ~d par un lemme d une ressource importée)~n',
            [Bloques, BloquesLemme]),
+    (   memberchk(historique(HF, HE, HN), Manifeste)
+    ->  compte(construire_jugements_ajoutes_a_l_historique, JA),
+        format(S, '~nHistorique des jugements (INV-J1, hors de la sortie)~n  fichier : ~w~n  état : ~w (~d ajouts de blocs) ; jugements ajoutés par cette construction : ~d~n', [HF, HE, HN, JA])
+    ;   true ),
     format(S, '~nHors de l extraction (nœuds anonymes, § 6.3)~n', []),
     forall(member(hors_extraction(R, Mo, Ra, N), Manifeste), format(S, '  ~w : ~w : ~d~n    raison : ~w~n', [R, Mo, N, Ra])),
     format(S, '~nAnomalies et avertissements, rapportés et gardés tels quels~n', []),

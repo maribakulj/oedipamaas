@@ -9,12 +9,13 @@
     Sortie : entree(wolf, V, 'offset-pos/forme', forme, prov(F, ligne(N), id), [categorie-n, type-'fra:lemma', concept-C])
     L'identité d'une entrée (§ 2.2) est le synset suivi de la forme d'origine exacte : « Chose » et « chose » sont
     deux entrées.  */
-:- module(importer_wolf, [ importer_wolf/3 ]).        % +Cfg, +ConceptsSelectionnes, -Termes
+:- module(importer_wolf, [ importer_wolf/3, sens_ouverts_wolf/4 ]).        % +Cfg, +ConceptsSelectionnes, -Termes
 :- use_module(library(lists)).
 :- use_module(library(apply)).
 :- use_module(library(assoc)).
 :- use_module(flux).
 :- use_module(commun_k).
+:- use_module(cles).
 
 importer_wolf(Cfg, Concepts, Termes) :-
     cfg_typee(Cfg, wolf_fichier, atom, Fichier),
@@ -51,4 +52,35 @@ ligne_wolf(Sel, Version, IdF, Fichier, N, Ligne) :-
         ),
         nb_getval(wolf_termes, Acc), nb_setval(wolf_termes, [T|Acc])
     ;   compter(wolf_lignes_hors_selection)
+    ).
+
+% --- l'inventaire sur la ressource lue en entier (SPECIFICATION_K.md, § 7.1, règle 2) -------------------------------------------
+%!  sens_ouverts_wolf(+Cfg, +Cles, +Concepts, -Termes)
+%   Un passage de plus sur le flux : toute ligne nominale de WOLF HORS de l'extrait dont la forme a l'une des clés données
+%   (Cles : une liste ordonnée de clés de recherche) est un sens ouvert, non attesté. C'est le cas de « félin » en 00901476-n, hors
+%   de l'extrait. Seul l'index des clés est gardé en mémoire.
+%       sens_ouvert_k(wolf, Cle, Forme, fr, 'wn30:SYNSET-n', prov(F, ligne(N), 'SYNSET-n/forme'))
+sens_ouverts_wolf(Cfg, Cles, Concepts, Termes) :-
+    cfg_typee(Cfg, wolf_fichier, atom, Fichier),
+    findall(Cle-C, ( member(C, Concepts), atom_concat('wn30:', Cle, C) ), Paires), list_to_assoc(Paires, Sel),
+    findall(K-t, member(K, Cles), Ps), list_to_assoc(Ps, Index),
+    id_fichier(wolf, Fichier, IdF),
+    nb_setval(wolf_ouverts, []),
+    lire_lignes(fichier(Fichier), [encodage(utf8)], ligne_ouverte(Sel, Index, IdF, Fichier)),
+    nb_getval(wolf_ouverts, T0), reverse(T0, Termes),
+    length(Termes, N), compter(wolf_sens_ouverts, N).
+
+ligne_ouverte(_, _, _, _, 1, _) :- !.
+ligne_ouverte(Sel, Index, IdF, Fichier, N, Ligne) :-
+    split_string(Ligne, "\t", "", Champs),
+    (   Champs = [Syn, _, Lemme] -> true ; length(Champs, K), erreur_lecture('INV-R3', Fichier, ligne(N, arite(K, attendu(3)))) ),
+    atom_string(SynA, Syn),
+    (   get_assoc(SynA, Sel, _) -> true
+    ;   sub_atom(SynA, _, 2, 0, '-n'),                       % la catégorie nominale seulement (K:sens(n, ...))
+        atom_string(Forme, Lemme), \+ forme_blanche(Forme),
+        cle_recherche(Forme, Cle), get_assoc(Cle, Index, _)
+    ->  atom_concat('wn30:', SynA, Concept), format(atom(Id), '~w/~w', [SynA, Forme]),
+        T = sens_ouvert_k(wolf, Cle, Forme, fr, Concept, prov(IdF, ligne(N), Id)),
+        nb_getval(wolf_ouverts, Acc), nb_setval(wolf_ouverts, [T|Acc])
+    ;   true
     ).

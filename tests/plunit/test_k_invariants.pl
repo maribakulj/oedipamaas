@@ -64,6 +64,7 @@ config_de_base([
     config(familles_editoriales, [wordnet, thesaurus]),
     config(jugements, 'jugements.pl'),
     config(redaction_fichier, 'config.pl'),
+    historique(aucun, 'configuration d essai : aucun historique tenu hors de la sortie'),
     k_nomme(k_essai, [wordnet30, wolf, dbnary_fr, aat, redaction], [attestee], [postulat_a, postulat_b], iconographie_fr, attestees_seules),
     regle_statut(statut_effectif_0_1, '0.1', 'regle du statut effectif de l essai'),
     regle_passage('regle:hyperonymie_vers_inclusion_0_1', '0.1', 'l hyperonymie nominale de l essai vaut inclusion',
@@ -122,6 +123,7 @@ chemin_de(db_lime, W, P) :- atomic_list_concat([W, '/dbnary/fr_dbnary_lime.ttl.b
 chemin_de(rep_aat, W, P) :- atomic_list_concat([W, '/aat'], P).
 chemin_de(aat_zip, W, P) :- atomic_list_concat([W, '/aat/explicit.zip'], P).
 chemin_de(config, W, P) :- atomic_list_concat([W, '/config.pl'], P).
+chemin_de(hist, W, P) :- atomic_list_concat([W, '/historique_hors_sortie/k_essai.jugements.pl'], P).
 
 membre_aat(aat_h, 'AATOut_HierarchicalRels.nt').
 membre_aat(aat_s, 'AATOut_1Subjects.nt').
@@ -252,7 +254,7 @@ ecrire_config(W, Sc, Config) :-
 lancer(Sc, R) :- lancer(Sc, [], R).
 lancer(Sc, Opts, R) :-
     nouveau_dossier(W), Sc = sc(Fs, _, Jug, _),
-    ecrire_sources(W, Fs),
+    ecrire_sources(W, Fs), chemin(W, historique_hors_sortie, HD), make_directory_path(HD),
     ecrire_octets_texte(W, 'jugements.pl', Jug),
     ecrire_config(W, Sc, Config),
     (   memberchk(config_ajout(Aj), Opts) -> setup_call_cleanup(open(Config, append, SA, [encoding(utf8)]), write(SA, Aj), close(SA)) ; true ),
@@ -270,10 +272,12 @@ relancer(R1, Opts, R2) :-
 executer(W, Config, Sortie, Opts, Sc, R) :-
     commande(Cmd), current_prolog_flag(executable, Exe),
     (   memberchk(lc(L), Opts) -> Env = ['LC_ALL'=L, 'LANG'=L] ; Env = ['LC_ALL'='C.UTF-8', 'LANG'='C.UTF-8'] ),
-    (   memberchk(diffusion(D), Opts) -> Extra = ['--diffusion', D] ; Extra = [] ),
+    (   memberchk(diffusion(D), Opts) -> Extra0 = ['--diffusion', D] ; Extra0 = [] ),
+    (   memberchk(init_historique, Opts) -> append(Extra0, ['--initialiser-historique'], Extra) ; Extra = Extra0 ),
     gensym(sortie_std_, Id), atomic_list_concat([Id, '_stdout.txt'], FO0), atomic_list_concat([Id, '_stderr.txt'], FE0),
     chemin(W, FO0, FO), chemin(W, FE0, FE),
-    append(['-c', 'out=$0; err=$1; shift; exec "$@" </dev/null >"$out" 2>"$err"', FO, FE, Exe, Cmd, '--config', Config, '--sortie', Sortie], Extra, Args),
+    (   memberchk(verifier(SV), Opts) -> Mode = '--verifier', Cible = SV ; Mode = '--sortie', Cible = Sortie ),
+    append(['-c', 'out=$0; err=$1; shift; exec "$@" </dev/null >"$out" 2>"$err"', FO, FE, Exe, Cmd, '--config', Config, Mode, Cible], Extra, Args),
     process_create(path(sh), Args, [cwd(W), process(Pid), environment(Env)]),
     process_wait(Pid, Statut, [timeout(280)]),
     (   Statut = exit(Code) -> true ; process_kill(Pid), Code = Statut ),
@@ -1615,6 +1619,16 @@ test(l1_licence_non_verifiee_en_diffusion_publique) :-
     base_run(R), termes_k(R, Ts0), selectchk(licence(wolf, T, A, P, _), Ts0, Ts1), valider_k([licence(wolf, T, A, P, a_verifier)|Ts1], [diffusion(publique)], Vs),
     verifie(R, memberchk(violation('INV-L1', primaire, _, _), Vs), "INV-L1 attendue").
 
+% INV-E1 (§ 6.4) sur les termes : une ressource déclarée sans aucune entrée est une violation primaire
+mut_ressource_sans_entree(Ts0, [ressource(x_vide, '1', licence, famille_vide, source, '2026-11-29')|Ts0]).
+test(e1_ressource_declaree_sans_entree) :- mutant(mut_ressource_sans_entree, Vs), verifie_regle(Vs, 'INV-E1').
+% INV-E2 sur les termes : une forme faite d'espaces
+mut_forme_blanche(Ts0, Ts) :- member(entree(R, V, I, _, P, A), Ts0), R == wolf, !, selectchk(entree(R, V, I, _, P, A), Ts0, Ts1), Ts = [entree(R, V, I, '  ', P, A)|Ts1].
+test(e2_forme_blanche_sur_les_termes) :- mutant(mut_forme_blanche, Vs), verifie_regle(Vs, 'INV-E2').
+% INV-C3 : un mode inconnu, ou différent de celui du K nommé, est une violation primaire
+mut_mode_k_inconnu(Ts0, [mode_k(mode_inconnu)|Ts1]) :- selectchk(mode_k(_), Ts0, Ts1).
+test(c3_mode_inconnu_sur_les_termes) :- mutant(mut_mode_k_inconnu, Vs), verifie_regle(Vs, 'INV-C3').
+
 % INV-C2 : un fait inattendu ou d'arité fausse est refusé (une erreur, code 2 pour la commande), jamais une violation
 refus_schema(Terme) :-
     base_run(R), termes_k(R, Ts), catch(valider_k([Terme|Ts], [], _), error(k_lecture(Regle, _, _), _), true),
@@ -1652,6 +1666,25 @@ alterer_manifeste(R, MuteurK, MuteurM, Dossier) :-
 
 retirer_ligne(Prefixe, Texte, Texte1) :-
     split_string(Texte, "\n", "", Ls), exclude([L]>>sub_string(L, 0, _, _, Prefixe), Ls, Ls1), Ls \== Ls1, atomic_list_concat(Ls1, '\n', A), atom_string(A, Texte1).
+
+% K copié avec un violations.pl remplacé, dont l'empreinte (sortie('violations.pl', …)) et celle du manifeste sont recalculées :
+% seul le compte des violations du manifeste peut encore révéler la différence
+alterer_violations(R, Termes, Dossier) :-
+    alterer(R, identite_termes, Dossier), chemin(Dossier, 'violations.pl', FV), ecrire_termes_k(FV, Termes),
+    sha256_fichier(FV, Sha), size_file(FV, Oct), chemin(Dossier, 'manifeste.pl', FM), lire_termes(FM, M0), append(Avant0, [empreinte_k(_)], M0),
+    maplist([T0, T1]>>( T0 = sortie('violations.pl', _, _) -> T1 = sortie('violations.pl', Sha, Oct) ; T1 = T0 ), Avant0, Avant),
+    k_format:empreinte_terme(Avant, H), append(Avant, [empreinte_k(H)], M), ecrire_termes_k(FM, M).
+
+% ancre la tête que la construction R vient de rapporter
+ancrer(R) :- tete_rapportee(R, N, E), chemin(R.w, 'config.pl', C), config_avec_ancre(C, N, E).
+config_avec_ancre(Config, N, E) :-          % remplace l'ancre déclarée (une seule par configuration)
+    read_file_to_string(Config, T, [encoding(utf8)]), split_string(T, "\n", "", Ls0),
+    exclude([L]>>sub_string(L, 0, _, _, "historique_ancre("), Ls0, Ls), atomic_list_concat(Ls, '\n', A0), atom_string(A0, T1),
+    format(string(T2), "~w~q.~n", [T1, historique_ancre(N, E)]),
+    setup_call_cleanup(open(Config, write, S, [encoding(utf8)]), write(S, T2), close(S)).
+
+fichier_historique(R, F) :- chemin_de(hist, R.w, F).
+refus_nomme(Dossier, Regle) :- catch(( connaissances_k:charger(Dossier), fail ), error(k_lecture(Regle, _, _), _), true).
 
 refuse_au_chargement(Dossier) :- \+ catch(connaissances_k:charger(Dossier), _, fail).
 charge_au_chargement(Dossier) :- catch(connaissances_k:charger(Dossier), E, ( print_message(error, E), fail )).
@@ -1724,6 +1757,60 @@ test(end_of_file_dans_k_pl_est_refuse_au_chargement) :-
     setup_call_cleanup(open(FK, append, S, [encoding(utf8)]), format(S, "end_of_file.~n", []), close(S)),
     verifie(R, refuse_au_chargement(D), "end_of_file. accepté").
 
+% § 6.3 : « le compte du manifeste et violations.pl s'accordent » : violations.pl remplacé, empreintes recalculées : le compte révèle l'écart
+test(un_violations_pl_vide_aux_empreintes_recalculees_contredit_le_compte_du_manifeste) :-
+    lance([sans_cfg(ressource(wolf, _, _, _, _, _))], R), verifie(R, R.code =:= 1, "code 1 attendu"),
+    alterer_violations(R, [], D), verifie(R, refuse_au_chargement(D), "violations.pl vidé (empreintes recalculées) : chargé").
+test(un_violations_pl_a_primaire_ajoutee_aux_empreintes_recalculees_est_refuse) :-
+    lance([], R), coherent(R),
+    alterer_violations(R, [violation('INV-E1', primaire, ressource(wolf), ajoutee_par_le_test)], D), verifie(R, refuse_au_chargement(D), "primaire ajoutée (empreintes recalculées) : chargée").
+% le manifeste doit être celui de sa propre empreinte : un manifeste modifié sans recalcul de empreinte_k est refusé
+test(un_manifeste_modifie_sans_recalcul_de_son_empreinte_est_refuse) :-
+    base_run(R), alterer(R, identite_termes, D), chemin(D, 'manifeste.pl', FM), lire_termes(FM, M0),
+    selectchk(version_constructeur(_), M0, M1), ecrire_termes_k(FM, [version_constructeur('construire 9.9 (falsifie)')|M1]),
+    verifie(R, refuse_au_chargement(D), "manifeste altéré sans recalcul de empreinte_k : chargé").
+
+% § 6.3 : « les jugements de k.pl sont comparés, au chargement, à la chaîne d'historique, à l'état que nomme le manifeste. Un jugement absent
+% de la chaîne, ou différent, est refusé (INV-J1) » : un jugement forgé, aux empreintes recalculées, ne passe pas.
+mut_jugement_forge(Ts0, Ts) :-
+    member(relation(Rel, lexicalisation, _, _, ressource_externe, _), Ts0), !,
+    Ts = [jugement('jug:forge000000000000000000', Rel, attestee, personne(forgeur), relecture_de_test, iconographie_fr, guide_0_1, '2026-11-29', 'jugement forge', [])|Ts0].
+mut_jugement_altere(Ts0, Ts) :-
+    selectchk(jugement(Id, R, St, Sr, M, P, V, D, 'sens central', C), Ts0, Ts1), Ts = [jugement(Id, R, St, Sr, M, P, V, D, 'sens central altere', C)|Ts1].
+mut_jugement_retire_du_k(Ts0, Ts) :-
+    selectchk(jugement(_, _, rejetee, _, _, _, _, _, 'sens hors du perimetre', _), Ts0, Ts).
+k_a_historique(R) :- hist_declare_k(Ms), scenario_sain(S0), appliquer(Ms, S0, S), lancer(S, [init_historique], R), coherent(R).
+hist_declare_k([sans_cfg(historique(aucun, _)), ajoute_cfg(config(historique_jugements, chemin(hist)))]).
+test(un_jugement_forge_aux_empreintes_recalculees_est_refuse_par_la_chaine) :-
+    k_a_historique(R), alterer(R, mut_jugement_forge, D), verifie(R, refus_nomme(D, 'INV-J1'), "jugement forgé : refus INV-J1 attendu").
+test(un_jugement_altere_aux_empreintes_recalculees_est_refuse_par_la_chaine) :-
+    k_a_historique(R), alterer(R, mut_jugement_altere, D), verifie(R, refus_nomme(D, 'INV-J1'), "jugement altéré : refus INV-J1 attendu").
+test(un_jugement_retire_de_k_pl_aux_empreintes_recalculees_est_refuse) :-
+    k_a_historique(R), alterer(R, mut_jugement_retire_du_k, D), verifie(R, refuse_au_chargement(D), "jugement retiré de k.pl : chargé").
+test(le_k_a_historique_est_charge_tel_quel) :- k_a_historique(R), verifie(R, charge_au_chargement(R.sortie), "K à historique refusé à tort").
+
+% § 6.3 : « construire.pl --verifier <sortie> reconstruit dans un dossier temporaire et compare k.pl à l'octet » : il détecte une entrée altérée,
+% empreintes recalculées comprises, que le chargeur ne voit pas. Code 0 : identique ; code 1 : différent.
+mut_forme_d_entree_altere(Ts0, Ts) :-
+    member(entree(wolf, V, I, chose, P, A), Ts0), !, selectchk(entree(wolf, V, I, chose, P, A), Ts0, Ts1), Ts = [entree(wolf, V, I, chosz, P, A)|Ts1].
+mut_alignement_altere(Ts0, Ts) :-
+    member(alignement(Id, wolf, V, E, Pv, VP, C, M, _, Via), Ts0), !, selectchk(alignement(Id, wolf, V, E, Pv, VP, C, M, _, Via), Ts0, Ts1),
+    Ts = [alignement(Id, wolf, V, E, Pv, VP, C, M, attestee, Via)|Ts1].
+test(verifier_accepte_une_sortie_intacte) :-
+    base_run(R), relancer(R, [verifier(R.sortie)], R2), verifie(R2, R2.code =:= 0, "code 0 attendu : sortie identique à la reconstruction").
+test(verifier_voit_une_forme_d_entree_altree_aux_empreintes_recalculees) :-
+    base_run(R), alterer(R, mut_forme_d_entree_altere, D), relancer(R, [verifier(D)], R2),
+    verifie(R2, R2.code =:= 1, "code 1 attendu : k.pl diffère de la reconstruction").
+test(verifier_voit_un_alignement_altere_aux_empreintes_recalculees) :-
+    base_run(R), alterer(R, mut_alignement_altere, D), relancer(R, [verifier(D)], R2),
+    verifie(R2, R2.code =:= 1, "code 1 attendu : k.pl diffère de la reconstruction").
+test(verifier_ne_modifie_ni_la_sortie_ni_l_historique) :-
+    k_a_historique(R), fichier_historique(R, F), read_file_to_string(F, H1, [encoding(utf8)]), sortie_texte(R, 'k.pl', K1), sortie_texte(R, 'manifeste.pl', M1),
+    relancer(R, [verifier(R.sortie)], R2), verifie(R2, R2.code =:= 0, "code 0 attendu"),
+    read_file_to_string(F, H2, [encoding(utf8)]), sortie_texte(R, 'k.pl', K2), sortie_texte(R, 'manifeste.pl', M2),
+    verifie(R2, ( H1 == H2, K1 == K2, M1 == M2 ), "la vérification a modifié la sortie ou l'historique").
+test(verifier_une_sortie_inexistante_est_une_erreur) :-
+    base_run(R), chemin(R.w, 'sortie_inexistante', D), relancer(R, [verifier(D)], R2), verifie(R2, memberchk(R2.code, [2, 3]), "code 2 ou 3 attendu").
 :- end_tests(k_chargement).
 
 % ---------------------------------------------------------------------------------------------------------------------
@@ -1863,6 +1950,120 @@ test(un_jugements_pl_avec_une_directive_est_refuse) :-
     scenario_sain(S), lancer(S, R1), coherent(R1), sortie_chemin(R1, 'jugements.pl', FJ),
     read_file_to_string(FJ, T, [encoding(utf8)]), string_concat(":- open('MARQUEUR', write, O), close(O).\n", T, T1), ecrire_texte(FJ, T1),
     lancer(S, [sortie(R1.sortie)], R2), refus_de(R2, 2, aucune), chemin(R2.w, 'MARQUEUR', M), verifie(R2, \+ exists_file(M), "la directive a été exécutée").
+
+
+% § 6.3 (contre-revue N7) : « L'historique vit hors du dossier de sortie. La configuration du K nommé déclare un fichier d'historique, en
+% ajout seul, avec une chaîne d'empreintes : chaque ajout cite l'empreinte de l'état précédent. Vider ou changer le dossier de sortie ne le
+% perd pas. Un historique absent, alors que la configuration en déclare un, est une violation INV-J1. »
+% DOUTE : la clé de configuration (historique_jugements) et l'option --initialiser-historique (seule façon de créer l'historique) viennent
+% de construire.pl ; la spécification ne les nomme pas.
+hist_declare([sans_cfg(historique(aucun, _)), ajoute_cfg(config(historique_jugements, chemin(hist)))]).
+
+test(un_historique_declare_mais_absent_est_une_violation_j1) :-
+    hist_declare(Ms), lance(Ms, R), coherent(R), verifie(R, R.code =:= 1, "code 1 attendu"),
+    violations(R, Vs), primaires(Vs, P), verifie(R, memberchk('INV-J1', P), fmt("INV-J1 primaire attendue, obtenu ~q", [P])).
+test(l_historique_declare_est_cree_hors_de_la_sortie_et_porte_les_jugements) :-
+    hist_declare(Ms), lance(Ms, [init_historique], R), coherent(R), verifie(R, R.code =:= 0, "code 0 attendu"),
+    fichier_historique(R, F), verifie(R, exists_file(F), "fichier d'historique absent"),
+    verifie(R, \+ sub_atom(F, 0, _, _, R.sortie), "l'historique est dans le dossier de sortie"),
+    read_file_to_string(F, T, [encoding(utf8)]), verifie(R, sub_string(T, _, _, _, "sens central"), "les jugements ne sont pas dans l'historique"),
+    termes_manifeste(R, Ms2), verifie(R, ( member(historique(_, _, N), Ms2), N > 0 ), "historique/3 absent du manifeste").
+% (ces tests rejouent la construction dans le MÊME dossier de travail : le fichier d'historique, hors de la sortie, est le même)
+modifier_jugements(R, De, Vers) :-
+    chemin(R.w, 'jugements.pl', F), read_file_to_string(F, T, [encoding(utf8)]), remplacer_une_fois(T, De, Vers, T1), ecrire_texte(F, T1).
+test(vider_le_dossier_de_sortie_ne_perd_pas_l_historique) :-
+    hist_declare(Ms), scenario_sain(S0), appliquer(Ms, S0, S), lancer(S, [init_historique], R1), coherent(R1),
+    ancrer(R1), delete_directory_and_contents(R1.sortie), modifier_jugements(R1, "sens central", "sens central reecrit"),
+    relancer(R1, [], R2), coherent(R2),
+    verifie(R2, R2.code =:= 1, "code 1 attendu : le jugement modifié contredit l'historique conservé hors de la sortie"),
+    violations(R2, Vs), primaires(Vs, P), verifie(R2, memberchk('INV-J1', P), fmt("INV-J1 primaire attendue, obtenu ~q", [P])).
+test(reconstruire_dans_une_sortie_videe_sans_changement_est_sain) :-
+    hist_declare(Ms), scenario_sain(S0), appliquer(Ms, S0, S), lancer(S, [init_historique], R1), coherent(R1),
+    ancrer(R1), delete_directory_and_contents(R1.sortie), relancer(R1, [], R2), coherent(R2), verifie(R2, R2.code =:= 0, "code 0 attendu").
+test(un_historique_supprime_apres_coup_est_une_violation_j1) :-
+    hist_declare(Ms), scenario_sain(S0), appliquer(Ms, S0, S), lancer(S, [init_historique], R1), coherent(R1),
+    ancrer(R1), fichier_historique(R1, F), delete_file(F), relancer(R1, [], R2), coherent(R2),
+    verifie(R2, R2.code =:= 1, "code 1 attendu"), violations(R2, Vs), primaires(Vs, P), verifie(R2, memberchk('INV-J1', P), "INV-J1 primaire attendue").
+test(un_historique_dont_la_chaine_est_alteree_est_une_violation_j1) :-
+    hist_declare(Ms), scenario_sain(S0), appliquer(Ms, S0, S), lancer(S, [init_historique], R1), coherent(R1),
+    ancrer(R1), fichier_historique(R1, F), read_file_to_string(F, T, [encoding(utf8)]), remplacer_une_fois(T, "sens central", "sens central falsifie", T1), ecrire_texte(F, T1),
+    relancer(R1, [], R2), coherent(R2),
+    verifie(R2, R2.code =:= 1, "code 1 attendu"), violations(R2, Vs), primaires(Vs, P), verifie(R2, memberchk('INV-J1', P), "INV-J1 primaire attendue").
+% en ajout seul : un jugement ajouté prolonge l'historique, sans toucher ce qui précède
+test(un_jugement_ajoute_prolonge_l_historique_sans_toucher_au_precedent) :-
+    hist_declare(Ms), scenario_sain(S0), appliquer(Ms, S0, S), lancer(S, [init_historique], R1), coherent(R1),
+    fichier_historique(R1, F), read_file_to_string(F, T1, [encoding(utf8)]),
+    j_ligne(j_nouveau, lexicalisation(wolf, '90000004-n/chose', 'wn30:90000004-n'), attestee, personne(relectrice_c), relecture_de_test, [], J),
+    chemin(R1.w, 'jugements.pl', FJ), read_file_to_string(FJ, TJ, [encoding(utf8)]), string_concat(TJ, J, TJ1), ecrire_texte(FJ, TJ1),
+    ancrer(R1), relancer(R1, [], R2), coherent(R2), verifie(R2, R2.code =:= 0, "code 0 attendu"),
+    read_file_to_string(F, T2, [encoding(utf8)]),
+    verifie(R2, ( string_length(T2, L2), string_length(T1, L1), L2 > L1 ), "l'historique doit s'allonger"),
+    verifie(R2, sub_string(T2, _, _, _, "relectrice_c"), "le jugement ajouté doit figurer dans l'historique"),
+    verifie(R2, sub_string(T2, _, _, _, "sens central"), "les jugements précédents doivent rester dans l'historique").
+
+
+% § 6.3 : « Toute configuration déclare son historique, ou déclare explicitement qu'elle n'en a pas, avec la raison (historique(aucun, Raison),
+% réservé aux configurations d'essai). Sinon, c'est une violation INV-J1. »
+test(une_configuration_sans_historique_ni_aucun_est_une_violation_j1) :-
+    lance([sans_cfg(historique(aucun, _))], R), coherent(R), verifie(R, R.code =:= 1, "code 1 attendu"),
+    violations(R, Vs), primaires(Vs, P), verifie(R, memberchk('INV-J1', P), fmt("INV-J1 primaire attendue, obtenu ~q", [P])).
+% DOUTE : un terme historique(aucun, '') est mal typé (raison non vide) : refus de lecture (code 2) ou violation INV-J1 (code 1) ? le test suit § 6.4 (« avec la raison » : sinon INV-J1), comme INV-Q1 pour une source vide
+test(historique_aucun_sans_raison_est_une_violation_j1) :-
+    lance([cfg(historique(aucun, ''))], R), coherent(R), verifie(R, R.code =:= 1, "code 1 attendu : la raison est exigée"),
+    violations(R, Vs), primaires(Vs, P), verifie(R, memberchk('INV-J1', P), fmt("INV-J1 primaire attendue, obtenu ~q", [P])).
+test(historique_aucun_avec_raison_est_admis) :- sain([]).
+
+% § 6.3 : « La tête de la chaîne est ancrée dans le dépôt. La configuration déclare historique_ancre(N, Empreinte), le bloc connu le plus
+% récent. Une chaîne qui ne contient pas ce bloc à ce rang est une violation INV-J1, même quand la sortie a été vidée. Après un ajout, la
+% construction rapporte la nouvelle tête. » DOUTE : la forme du rapport de la tête (ici sur la sortie d'erreur : historique_ancre(N, E)).
+user:tete_rapportee(R, N, E) :-
+    sub_string(R.err, B, _, _, "historique_ancre("), sub_string(R.err, B, _, 0, Reste), sub_string(Reste, F, _, _, ")."), !,
+    F1 is F + 1, sub_string(Reste, 0, F1, _, TexteTerme), term_string(historique_ancre(N, E), TexteTerme).
+test(apres_un_ajout_la_construction_rapporte_la_nouvelle_tete) :-
+    hist_declare(Ms), scenario_sain(S0), appliquer(Ms, S0, S), lancer(S, [init_historique], R),
+    verifie(R, ( tete_rapportee(R, N, E), integer(N), N >= 1, atom(E), E \== '' ), fmt("tête de la chaîne non rapportée : ~q", [R.err])).
+test(une_ancre_exacte_est_acceptee) :-
+    hist_declare(Ms), scenario_sain(S0), appliquer(Ms, S0, S), lancer(S, [init_historique], R1), tete_rapportee(R1, N, E),
+    chemin(R1.w, 'config.pl', C), config_avec_ancre(C, N, E),
+    relancer(R1, [], R2), coherent(R2), verifie(R2, R2.code =:= 0, "code 0 attendu : l'ancre est la tête de la chaîne").
+test(une_ancre_qui_n_est_pas_dans_la_chaine_est_une_violation_j1) :-
+    hist_declare(Ms), scenario_sain(S0), appliquer(Ms, S0, S), lancer(S, [init_historique], R1), tete_rapportee(R1, N, _),
+    chemin(R1.w, 'config.pl', C), config_avec_ancre(C, N, 'ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff'),
+    relancer(R1, [], R2), coherent(R2), verifie(R2, R2.code =:= 1, "code 1 attendu"),
+    violations(R2, Vs), primaires(Vs, P), verifie(R2, memberchk('INV-J1', P), "INV-J1 primaire attendue").
+test(une_ancre_a_un_rang_absent_de_la_chaine_est_une_violation_j1) :-
+    hist_declare(Ms), scenario_sain(S0), appliquer(Ms, S0, S), lancer(S, [init_historique], R1), tete_rapportee(R1, N, E),
+    N2 is N + 5, chemin(R1.w, 'config.pl', C), config_avec_ancre(C, N2, E),
+    relancer(R1, [], R2), coherent(R2), verifie(R2, R2.code =:= 1, "code 1 attendu"),
+    violations(R2, Vs), primaires(Vs, P), verifie(R2, memberchk('INV-J1', P), "INV-J1 primaire attendue").
+% la troncature se voit même quand la sortie a été vidée : deux blocs, ancre sur le second, historique ramené au premier
+test(une_troncature_de_l_historique_se_voit_sortie_videe_comprise) :-
+    hist_declare(Ms), scenario_sain(S0), appliquer(Ms, S0, S), lancer(S, [init_historique], R1), coherent(R1),
+    fichier_historique(R1, F), read_file_to_string(F, T1, [encoding(utf8)]),
+    j_ligne(j_nouveau, lexicalisation(wolf, '90000004-n/chose', 'wn30:90000004-n'), attestee, personne(relectrice_c), relecture_de_test, [], J),
+    chemin(R1.w, 'jugements.pl', FJ), read_file_to_string(FJ, TJ, [encoding(utf8)]), string_concat(TJ, J, TJ1), ecrire_texte(FJ, TJ1),
+    ancrer(R1), relancer(R1, [], R2), coherent(R2), verifie(R2, R2.code =:= 0, "code 0 attendu : ajout en ajout seul"), tete_rapportee(R2, N2, E2), N2 >= 2,
+    chemin(R1.w, 'config.pl', C), config_avec_ancre(C, N2, E2),
+    ecrire_texte(F, T1), delete_directory_and_contents(R2.sortie),
+    relancer(R2, [], R3), coherent(R3), verifie(R3, R3.code =:= 1, "code 1 attendu : la chaîne tronquée ne contient plus le bloc ancré"),
+    violations(R3, Vs), primaires(Vs, P), verifie(R3, memberchk('INV-J1', P), "INV-J1 primaire attendue").
+
+
+% § 6.3 : « un historique déclaré sans ancre n'est admis qu'à l'initialisation, quand la chaîne est vide. Ensuite, c'est une violation INV-J1. »
+test(un_historique_declare_sans_ancre_n_est_admis_qu_a_l_initialisation) :-
+    hist_declare(Ms), scenario_sain(S0), appliquer(Ms, S0, S), lancer(S, [init_historique], R1), coherent(R1),
+    verifie(R1, R1.code =:= 0, "code 0 attendu : l'initialisation d'une chaîne vide n'exige pas d'ancre"),
+    relancer(R1, [], R2), coherent(R2), verifie(R2, R2.code =:= 1, "code 1 attendu : chaîne non vide sans ancre"),
+    violations(R2, Vs), primaires(Vs, P), verifie(R2, memberchk('INV-J1', P), fmt("INV-J1 primaire attendue, obtenu ~q", [P])).
+test(la_meme_construction_ancree_est_admise) :-
+    hist_declare(Ms), scenario_sain(S0), appliquer(Ms, S0, S), lancer(S, [init_historique], R1), ancrer(R1),
+    relancer(R1, [], R2), coherent(R2), verifie(R2, R2.code =:= 0, "code 0 attendu : l'ancre est déclarée").
+test(l_initialisation_d_une_chaine_deja_non_vide_sans_ancre_n_est_pas_admise) :-
+    % --initialiser-historique ne contourne pas la règle : la chaîne n'est plus vide
+    hist_declare(Ms), scenario_sain(S0), appliquer(Ms, S0, S), lancer(S, [init_historique], R1), coherent(R1),
+    relancer(R1, [init_historique], R2), coherent(R2),
+    verifie(R2, memberchk(R2.code, [1, 2, 3]), "une chaîne non vide sans ancre ne doit pas être admise, même avec --initialiser-historique"),
+    ( R2.code =:= 1 -> violations(R2, Vs), primaires(Vs, P), verifie(R2, memberchk('INV-J1', P), "INV-J1 primaire attendue") ; true ).
 
 :- end_tests(k_historique_et_lecture).
 

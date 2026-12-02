@@ -8,6 +8,12 @@ config(pivot, wordnet30).
 config(familles_editoriales, [wordnet, thesaurus]).      % une lecture de ces ressources est une décision éditoriale (§ 3.1)
 config(jugements, 'jugements_verticale.pl').             % relatif à ce fichier
 config(redaction_fichier, 'configs/verticale.pl').
+% l'historique des jugements de ce K nommé : un fichier HORS du dossier de sortie, en ajout seul, avec une chaîne d'empreintes (INV-J1).
+% Déclaré mais absent, il est une violation INV-J1 ; il n'est créé que par `construire.pl --initialiser-historique`.
+config(historique_jugements, '/home/user/donnees/k/historique/k_verticale_0_1.jugements.pl').
+% l'ancre : la tête connue de la chaîne (le bloc 4), dans le dépôt. Une chaîne qui n'a pas ce bloc à ce rang est une violation INV-J1, même quand la
+% sortie a été vidée. Après un ajout, la construction rapporte la nouvelle tête (« ANCRE A METTRE A JOUR ») : elle se reporte ici, par un commit.
+historique_ancre(4, 'f54c4f47905e83ec65a843a7e13c12a8a802718deaaceef70dd613d72544db98').
 
 % un K nommé propre à la verticale (non K0-d30) : ressources, statuts admis, postulats déclarés, périmètre, mode
 k_nomme(k_verticale_0_1, [wordnet30, wolf, dbnary_fr, aat, redaction], [attestee], [tenir_implique_avec, bercer_est_un_tenir], iconographie_fr, attestees_seules).

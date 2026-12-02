@@ -152,6 +152,15 @@ test(la_preuve_ne_porte_aucune_hypothese_de_connaissance) :-
     forall(( member(preuve(_, _, _, _, _, Hs), Ps), member(H, Hs) ),
            ( H = sens_suppose(_, _, _), \+ ( sub_term(T, H), memberchk(T, [connaissance_non_attestee, connaissance_contestee]) ) )),
     connaissances_k:version(_).
+% § 7.1, règle 2 (l'exemple positif, pris de la sortie et vérifié contre les ressources) : « animal skin » est un lemme de WordNet 3.0 pour le seul
+% synset 14758842 (data.noun, « animal_skin », une seule occurrence) ; WOLF n'en a aucune ligne, DBnary aucune entrée de cette clé. Son inventaire
+% est donc entièrement attesté (WordNet est une ressource éditoriale, § 3.1) : le mot est visible, « un animal skin » est établi sans hypothèse.
+test(un_lemme_de_wordnet_a_un_seul_sens_est_etabli_sans_hypothese) :-
+    dossier_k(D), directory_file_path(D, 'k.pl', FK), lire_termes(FK, k, Ts),
+    \+ member(mot_retenu_k(n, 'animal skin', _, _), Ts),
+    graphe([entite(e1, 'animal skin', p_1)], G),
+    satisfaire(connaissances_k, G, requete(q, type(v(x), 114758842)), resultat(S, Ps, _)),
+    S == etablie, Ps = [preuve(_, _, _, _, _, Hs)|_], Hs == [].
 % § 7.1, règle 2 : et la preuve d'un mot non visible (« dragon ») n'a ni preuve ni hypothèse
 test(un_mot_non_visible_n_a_pas_de_preuve_ni_d_hypothese) :-
     graphe([entite(e1, dragon, p_1)], G),
@@ -167,10 +176,12 @@ test(agneau_un_sens_atteste_les_autres_proposes_n_est_ni_etabli_ni_ecarte) :-
     \+ memberchk(code(q_agneau_concept, suffisante_ecartee, _, _), R2),
     \+ memberchk(code(q_agneau_concept, contradictoire, _, _), R2),
     \+ ( connaissances_k:sens(n, agneau, S), S \== agneau ).
+% Une preuve existe pour un mot visible : « dragons », libellé anglais de l'AAT (aat:300375726), lu de AATOut_2Terms.nt (terme 1000520541-en,
+% `skos-xl:literalForm "dragons"@en`, vérifié dans l'archive), et sans autre sens dans les ressources lues. (« lion » n'a plus de preuve : retenu.)
 test(le_noyau_distingue_ce_k_du_k_historique) :-
-    graphe([entite(e1, lion, p_1)], G),
-    satisfaire(connaissances_k, G, requete(q, type(v(x), 102127808)), resultat(_, [preuve(_, Vs, _, _, _, _)|_], _)),
-    memberchk(connaissances(Vk), Vs), connaissances_fr:version(Vh), Vk \== Vh.
+    graphe([entite(e1, dragons, p_1)], G),
+    satisfaire(connaissances_k, G, requete(q, type(v(x), 'aat:300375726')), resultat(_, [preuve(_, Vs, _, _, _, _)|_], _)),
+    memberchk(connaissances(Vk), Vs), connaissances_fr:version(Vh), Vk \== Vh, connaissances_k:version(Vk).
 test(l_instance_n_est_pas_une_inclusion) :-
     % la règle admet l'hyperonymie « hors instances » : aucun fait d'instance de WordNet n'est une inclusion compilée
     dossier_k(D), directory_file_path(D, 'k.pl', FK), lire_termes(FK, k, Ts),
