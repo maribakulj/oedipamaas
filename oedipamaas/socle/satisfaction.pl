@@ -21,7 +21,9 @@
         K        le module de connaissances 0.4 (docs/NOYAU_0_4.md, § 1) : sens/4, concept/1, sous/2, inclus/2,
                  exhaustif/1, fondement/2, version/1, cle_de_nom/2, alias/2, distincts_documentes/3
                  (et, facultatif, retenu/3 : K:retenu(L, Cat, Mot), des sens existent mais ne sont pas visibles ; absent,
-                 il se lit comme vide ; correction 9 : le repli mot(L, W) d'un mot retenu n'est pas exhaustif)
+                 il se lit comme vide ; correction 9 : le repli mot(L, W) d'un mot retenu n'est pas exhaustif ;
+                 et, facultatif, lexique_partiel/1 : K:lexique_partiel(L), dans la langue L un mot sans sens/4 peut avoir des
+                 sens hors du périmètre de K, son repli est traité comme celui d'un mot retenu (correction 13) ; absent, vide)
         Graphe   la liste des assertions d'un document, validée (assertions:valider/2) ; invalide : une erreur
                  graphe_invalide(Erreurs)
         Requete  requete(Id, Formule), bien formée ; sinon une erreur requete_mal_formee(Id, Erreurs)
@@ -222,7 +224,7 @@ verifier_session(K) :-
     ).
 signature_k(K, sig(V, Gs)) :-
     K:version(V),
-    findall(N/A-G, ( member(N/A, [sens/4, concept/1, sous/2, inclus/2, exhaustif/1, fondement/2, perimetre/1, retenu/3, cle_de_nom/2,
+    findall(N/A-G, ( member(N/A, [sens/4, concept/1, sous/2, inclus/2, exhaustif/1, fondement/2, perimetre/1, retenu/3, lexique_partiel/1, cle_de_nom/2,
                                   alias/2, distincts_documentes/3]),
                      functor(H, N, A),
                      ( predicate_property(K:H, last_modified_generation(G0)) -> G = G0 ; G = absent ) ), Gs).
@@ -279,7 +281,8 @@ nature_faits(K, Faits, Nat) :-
 % retenu : le repli d'un mot que K dit RETENU (K:retenu(L, Cat, W) : des sens existent dans les ressources mais ne sont pas
 % visibles dans ce mode ; NOYAU 0.4, correction 9). Le repli est encore {mot(L, W)}, mais il n'est PAS exhaustif : R1 y
 % ajoute sens_inventorie(O, W), et une négation qui le touche n'est jamais certaine (au mieux negation_autre_sens). Un K sans
-% retenu/3 se lit comme si retenu/3 était vide.
+% retenu/3 se lit comme si retenu/3 était vide. Correction 13 : sous K:lexique_partiel(L), le repli de tout mot de la langue L
+% sans sens/4 est lui aussi de nature retenu ; un K sans lexique_partiel/1 se lit comme si lexique_partiel/1 était vide.
 sens_mot(K, L, Cat, W, Ss, SK) :-
     cache(t_sens, K-L-Cat-W, Ss-SK, sens_calcul(K, L, Cat, W, Ss, SK)).
 sens_calcul(K, L, Cat, W, Ss, SK) :-
@@ -288,8 +291,15 @@ sens_calcul(K, L, Cat, W, Ss, SK) :-
     ;   Ss = [mot(L, W)], ( mot_retenu(K, L, Cat, W) -> SK = retenu ; SK = repli )
     ).
 mot_retenu(K, L, Cat, W) :-
-    predicate_property(K:retenu(_, _, _), defined),
-    once(K:retenu(L, Cat, W)).
+    (   predicate_property(K:retenu(_, _, _), defined), once(K:retenu(L, Cat, W)) -> true
+    ;   lexique_partiel_k(K, L)
+    ).
+% K:lexique_partiel(L) (NOYAU 0.4, correction 13) : dans la langue L, un mot sans sens/4 peut avoir des sens hors du périmètre
+% de K. Son repli est alors traité comme celui d'un mot retenu sans sens visible (même chemin : SK = retenu). Un K qui ne la
+% définit pas vaut lexique_partiel vide.
+lexique_partiel_k(K, L) :-
+    predicate_property(K:lexique_partiel(_), defined),
+    once(K:lexique_partiel(L)).
 
 % Noeuds(L, Cat, T) : {T} si K:concept(T), sinon Sens(L, Cat, T) ; NK : noeud | k | repli. Le nœud d'une lecture
 % (au_sens) est noeud(S) : S lui-même, sans interroger K.
