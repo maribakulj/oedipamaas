@@ -128,6 +128,34 @@ gardé plus haut, pour l'histoire.
     une fois dans le nombre de faits non certains. Le chemin canonique est donc `[S0]`, et non un chemin plus long. C'est
     la lecture de la référence ; le moteur optimisé et l'oracle sont corrigés en ce sens.
 
+13. **Un K à périmètre restreint n'a pas de repli exhaustif (§ 3.1 à 3.3, D20).** La qualification du 06/12
+    (`/home/user/donnees/bancs_phase1/v3/mesure_noyau04_c0db07c/`) a trouvé ce défaut de sûreté.
+    - **Le défaut.** Avec le K vertical (`perimetre(iconographie_fr)`), un mot anglais hors du périmètre n'a aucun
+      `sens/4`. Il prenait donc le repli D20, réputé exhaustif. On obtenait des `etablie` sans hypothèse par la seule
+      identité des mots :
+      - sa-015#2, que la référence dit faux ;
+      - 6 autres cas que la référence ne dit pas vrais.
+
+      Avec le K historique sans convention, les mêmes paires étaient conditionnelles ou faibles.
+    - **Pourquoi c'est une fermeture injustifiée.** Ce mot n'est absent du K que parce que le périmètre l'exclut, pas parce
+      qu'aucune ressource ne le connaît. Clore son inventaire est une fermeture sans information suffisante.
+    - **La primitive `K:lexique_partiel(L)`.** Un K déclare par elle que, dans la langue L, un mot sans `sens/4` peut avoir
+      des sens dans des ressources hors de son périmètre.
+      - Un K compilé dont le périmètre n'est pas l'intégralité de ses ressources la déclare pour chacune de ses langues :
+        le K vertical, le K de la CI, tout extrait.
+      - L'adaptateur historique et un K compilé sur les ressources intégrales ne la déclarent pas. Le repli D20 y reste
+        celui d'un mot absent de toute ressource.
+      - Un K qui ne la définit pas vaut `lexique_partiel` vide.
+    - **Le traitement.** Sous `lexique_partiel(L)`, le repli `mot(L, W)` d'un mot sans `sens/4` est traité comme celui d'un
+      mot retenu sans sens visible (point 9) :
+      - en R1, il ajoute `sens_inventorie(O, W)` ;
+      - une négation qui le touche est au plus possible par lecture.
+
+      Le vérificateur recalcule `lexique_partiel/1`.
+    - **Ce que ce point ne change pas.** Il ne change pas D20 pour un K intégral. La question plus générale, « le repli D20
+      d'un mot absent de toute ressource est-il un inventaire clos ? », est remontée à la propriétaire. Elle touche D20,
+      une décision de la propriétaire, et la directive du 06/12 sur la non-exhaustivité.
+
 ## 0. Écarts à des textes existants, et pourquoi
 
 - **E1. `K:sens/3` devient `K:sens/4` (langue), et les inventaires sont par (langue, catégorie, mot)** (P4). Cela
