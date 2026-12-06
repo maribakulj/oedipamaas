@@ -348,14 +348,19 @@ nom_pas(_, inclus, A, B, inclus(A, B)).
 
 % --- les chemins canoniques (§ 3.1) : Dijkstra, étiquette (nombre de faits non certains, longueur, liste des nœuds) ---------
 
-% chemin_canon(+K, +S0, +Ns, +NK, +LQ, +Cat, +T, -Chemin) : le chemin canonique de S0 vers un nœud de Ns (le fait
-% sens(LQ,Cat,T,Sn), quand Ns vient de K, compte dans l'étiquette) ; échoue s'il n'y en a pas
-chemin_canon(K, S0, Ns, NK, LQ, Cat, T, Ch) :-
+% chemin_canon(+K, +S0, +SK, +LT, +W, +Ns, +NK, +LQ, +Cat, +T, -Chemin) : le chemin canonique de S0 vers un nœud de Ns. Les
+% faits d'un chemin forment un ensemble (NOYAU 0.4, correction 9 point 12) : le fait sens(LT,Cat,W,S0) coûte la même chose
+% pour tous les chemins de S0 (il est écarté de l'étiquette) ; le fait sens(LQ,Cat,T,Sn), quand Ns vient de K, s'y ajoute,
+% sauf s'il est ce même fait (SK = NK = k, LT = LQ, W = T, Sn = S0 : le chemin est [S0]), déjà compté une fois. Échoue s'il
+% n'y a pas de chemin.
+chemin_canon(K, S0, SK, LT, W, Ns, NK, LQ, Cat, T, Ch) :-
     etiquettes_vers(K, S0, Ns, Cands),
-    findall(c(C1, Len, P), ( member(N-c(C, Len, P), Cands), cout_fin(K, NK, LQ, Cat, T, N, E), C1 is C + E ), Cs),
+    findall(c(C1, Len, P),
+            ( member(N-c(C, Len, P), Cands), cout_fin(K, S0, SK, LT, W, NK, LQ, Cat, T, N, E), C1 is C + E ), Cs),
     Cs \== [], msort(Cs, [c(_, _, Ch)|_]).
-cout_fin(K, k, LQ, Cat, T, N, E) :- !, ( fait_certain(K, [], sens(LQ, Cat, T, N)) -> E = 0 ; E = 1 ).
-cout_fin(_, _, _, _, _, _, 0).
+cout_fin(_, S0, k, LT, W, k, LQ, _, T, S0, E) :- LT == LQ, W == T, !, E = 0.      % le même fait que sens(LT,Cat,W,S0)
+cout_fin(K, _, _, _, _, k, LQ, Cat, T, N, E) :- !, ( fait_certain(K, [], sens(LQ, Cat, T, N)) -> E = 0 ; E = 1 ).
+cout_fin(_, _, _, _, _, _, _, _, _, _, 0).
 
 etiquettes_vers(K, S0, Ns, Cands) :-
     (   cache_actif
@@ -435,7 +440,7 @@ liens_pos(K, LT, LQ, Cat, W, T, Liens) :-
     cache(t_liens, K-LT-LQ-Cat-W-T, Liens, liens_pos_calcul(K, LT, LQ, Cat, W, T, Liens)).
 liens_pos_calcul(K, LT, LQ, Cat, W, T, Liens) :-
     sens_mot(K, LT, Cat, W, Ss, SK), noeuds_type(K, LQ, Cat, T, Ns, NK),
-    findall(S-Ch, ( member(S, Ss), chemin_canon(K, S, Ns, NK, LQ, Cat, T, Ch) ), Ps),
+    findall(S-Ch, ( member(S, Ss), chemin_canon(K, S, SK, LT, W, Ns, NK, LQ, Cat, T, Ch) ), Ps),
     length(Ss, NS), length(Ps, NP),
     (   NP =:= NS
     ->  pairs_values(Ps, Chs),                                         % R1 : chaque sens a un chemin
