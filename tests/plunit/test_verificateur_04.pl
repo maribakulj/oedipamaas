@@ -114,7 +114,7 @@ test(l_original_des_supplementaires_est_accepte, [forall(extra_(Nom, _, _, _, _,
 
 % les mutations générales de 0.3, sur chaque preuve des cas
 alterer(sigma_changee, preuve(I, V, R, [v(N)-X|S], J, H), preuve(I, V, R, [v(N)-Y|S], J, H), G) :-
-    member(entite(Y, _, _), G), Y \== X, !.
+    once(( member(entite(Y, _, _), G), Y \== X )).     % once/1 : une coupure nue retirerait les clauses suivantes de alterer/4
 alterer(variable_etrangere, preuve(I, V, R, S, J, H), preuve(I, V, R, [v(etrangere)-e1|S], J, H), _).
 alterer(regime_change, preuve(I, V, R, S, J, H), preuve(I, V, R2, S, J, H), _) :- ( R == figuration -> R2 = classement ; R2 = figuration ).
 alterer(version_du_noyau, preuve(I, [noyau(_)|Vs], R, S, J, H), preuve(I, [noyau('noyau 0.3')|Vs], R, S, J, H), _).
@@ -131,11 +131,46 @@ alterer(hypothese_retiree, preuve(I, V, R, S, J, [_|H]), preuve(I, V, R, S, J, H
 alterer(langues_changees, preuve(I, [N, C, G0, langues(A, B)], R, S, J, H), preuve(I, [N, C, G0, langues(B, A)], R, S, J, H), _) :- A \== B.
 alterer(langues_changees_b, preuve(I, [N, C, G0, langues(A, _)], R, S, J, H), preuve(I, [N, C, G0, langues(A, zz)], R, S, J, H), _).
 
-test(mutations_generales, [forall(( cas(Id, 1, _, _, _, _, _, _, _, attendu(St, _), _), memberchk(St, [etablie, etablie_sous_hypotheses]),
-                                    alterer(Nom, _, _, _ )))]) :-
-    preuve_du_cas(Id, K, G, Q, LQ, P),
-    findall(Nom-V, ( alterer(Nom, P, P2, G), P2 \== P, ver(K, G, Q, LQ, P2, V), V == accepte ), Acceptees),
-    ( Acceptees == [] -> true ; format(user_error, "~w : mutations acceptees ~q~n", [Id, Acceptees]), fail ).
+% les noms des mutations générales, énumérés à la main : le test ci-dessous exécute CHACUNE (une mutation par nom, séparément) ;
+% la liste doit être celle des clauses de alterer/4 (contrôle ensuite : une clause hors liste, ou une clause retirée par une coupure, fait échouer)
+mutation_generale(sigma_changee).        mutation_generale(variable_etrangere).   mutation_generale(regime_change).
+mutation_generale(version_du_noyau).     mutation_generale(empreinte).            mutation_generale(version_de_k).
+mutation_generale(terme_parasite).       mutation_generale(justification_doublee). mutation_generale(chemin_deplace).
+mutation_generale(appui_inexistant).     mutation_generale(hypothese_ajoutee).    mutation_generale(hypothese_retiree).
+mutation_generale(langues_changees).     mutation_generale(langues_changees_b).
+
+% toutes les preuves de référence des cas établis (une par cas), avec leur contexte
+cas_etablis(Cs) :-
+    findall(c(Id, K, G, Q, LQ, P),
+            ( cas(Id, 1, _, _, _, _, _, _, _, attendu(St, _), _), memberchk(St, [etablie, etablie_sous_hypotheses]),
+              preuve_du_cas(Id, K, G, Q, LQ, P) ),
+            Cs).
+
+% une mutation appliquée à une preuve : applicable = elle réussit et change la preuve
+appliquee(Nom, P, G, P2) :- alterer(Nom, P, P2, G), P2 \== P.
+
+test(mutations_generales_les_clauses_sont_toutes_enumerees) :-
+    findall(N, clause(alterer(N, _, _, _), _), Ns),
+    findall(N, mutation_generale(N), Ms),
+    msort(Ns, Ns1), msort(Ms, Ms1),
+    ( Ns1 == Ms1 -> true ; format(user_error, "alterer/4 : clauses ~q, liste ~q~n", [Ns1, Ms1]), fail ).
+
+% chaque mutation, séparément : elle doit s'appliquer à au moins une preuve (sinon elle ne teste rien : échec, pas de silence)
+% et être rejetée sur chaque preuve où elle s'applique
+test(mutations_generales, [forall(mutation_generale(Nom))]) :-
+    cas_etablis(Cs), Cs \== [],
+    findall(Id-V, ( member(c(Id, K, G, Q, LQ, P), Cs), appliquee(Nom, P, G, P2), ver(K, G, Q, LQ, P2, V) ), Verdicts),
+    (   Verdicts == []
+    ->  format(user_error, "mutation ~w : applicable a aucune preuve des cas (elle ne teste rien)~n", [Nom]), fail
+    ;   findall(Id, member(Id-accepte, Verdicts), Acceptees),
+        (   Acceptees == [] -> true
+        ;   format(user_error, "mutation ~w acceptee sur ~q~n", [Nom, Acceptees]), fail ) ).
+
+% une mutation rejetée doit l'être par un contrôle nommé (rejete(Raisons)), jamais autrement
+test(mutations_generales_verdict_de_rejet, [forall(mutation_generale(Nom))]) :-
+    cas_etablis(Cs),
+    findall(Id-V, ( member(c(Id, K, G, Q, LQ, P), Cs), appliquee(Nom, P, G, P2), ver(K, G, Q, LQ, P2, V), V \= rejete(_) ), Autres),
+    (   Autres == [] -> true ; format(user_error, "mutation ~w : verdict non rejete ~q~n", [Nom, Autres]), fail ).
 
 % le graphe altéré, l'empreinte recalculée pour que ce soit le contrôle visé qui rejette
 graphe_altere(assertion_niee, G, E, G2) :- select(polarite(E, pos), G, G1), G2 = [polarite(E, neg)|G1].
