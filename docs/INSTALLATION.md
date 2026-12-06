@@ -82,15 +82,24 @@ swipl oedipamaas/socle/commande.pl --base /home/user/donnees/base --texte "Saint
 swipl oedipamaas/socle/commande.pl --base /home/user/donnees/base --entree documents.jsonl --sortie codes.jsonl
 ```
 
-`documents.jsonl` : une ligne `{"id": …, "texte": …, "langue": "fr"|"en", "genre": …}` par document (protocole 1.0 :
+`documents.jsonl` : une ligne `{"id": …, "texte": …, "langue": "fr"|"en", "genre": …}` par document (protocole 1.1 :
 `docs/INTEGRATION_NOYAU.md`, § 3). Par défaut la commande passe par le lecteur C7 et le noyau (`"raisonneur":
-"noyau-0.3"`, non qualifié pour la production) ; `--raisonneur historique-t1t2` donne l'ancien chemin T1/T2, une baseline
+"noyau-0.4"`, non qualifié pour la production) ; `--raisonneur historique-t1t2` donne l'ancien chemin T1/T2, une baseline
 historique (sa sortie d'origine est dans le champ `historique`). Autres options : `--budget N` (300 000 appuis par
 requête par défaut), `--delai-ms N` (30 000 ms par défaut ; un document interrompu garde ce qu'il a calculé et dit
 pourquoi, `interruption` ; la garde dure, 2 × délai + 5 000 ms, donne l'erreur `delai_depasse`),
-`--diagnostic`, `--genre G`, `--stanza DOSSIER` (modèles de Stanza, avec `OEDIPAMAAS_ANALYSEUR=stanza` ; aucun chemin par
+`--k historique|DOSSIER` (le K du noyau : l'adaptateur du K historique par défaut, sans convention, ou le dossier d'un K
+compilé), `--k-convention d30` (conventions de la comparaison avec 0.3, K historique seulement), `--k-essai` (accepte un K dont
+le manifeste porte `usage(tests)`, refusé sinon : `k_d_essai_refuse`, code 2), `--diagnostic`, `--genre G`, `--stanza DOSSIER` (modèles de Stanza, avec `OEDIPAMAAS_ANALYSEUR=stanza` ; aucun chemin par
 défaut), `--aide`, `--version` ; une option inconnue donne le message d'usage et le code 2. Les tests de bout en bout
 demandent en plus `OEDIPAMAAS_BASE=/home/user/donnees/base`.
+
+Au premier chargement, la commande écrit dans le dossier de la base `requetes_index.qlf` (le chargement tombe de 5 à 7 s à
+moins d'une seconde) et son empreinte `requetes_index.qlf.empreinte` ; le .qlf est régénéré, avec la raison sur la sortie
+d'erreur, s'il est absent, plus ancien que la source ou que la base, d'une autre version de SWI-Prolog, ou s'il ne correspond
+plus à son empreinte (le sha1 des octets de la source est toujours recalculé et comparé : environ 0,5 s à chaque lancement, soit 0,8 s au total
+pour le chargement au lieu de 0,34 s ; aucun contrôle par la taille ni la date). Il n'est
+jamais utilisé périmé en silence ; un dossier en lecture seule fait charger la source, avec un avertissement.
 
 ## Ressources de langue (D17)
 

@@ -1,12 +1,20 @@
-/*  La sortie du noyau dans le protocole 1.0 (docs/INTEGRATION_NOYAU.md, § 3) : les codes de codage:coder/5, tels que le noyau
-    les rend, en dicts JSON. Aucune logique de raisonnement : chaque champ est lu dans les structures du noyau (statut,
+/*  La sortie du noyau 0.4 dans le protocole 1.1 (docs/INTEGRATION_NOYAU.md, § 3 ; docs/NOYAU_0_4.md, § 7) : les codes de
+    codage:coder/5, tels que le noyau les rend, en dicts JSON. Aucune logique de raisonnement : chaque champ est lu dans les structures du noyau (statut,
     détail, annexe, preuves) ou dans l'index des requêtes compilées (statut de compilation et ses raisons). Ce que le noyau
     ne fournit pas est dit « disponible: false », jamais reconstruit.
 
-    codes_vers_json(+Langue, +Reglage, +Codes, +K, -Res)
+    codes_vers_json(+Langue, +Reglage, +Codes, +KCtx, -Res)
+        KCtx : kctx(Module, Version, Usage) : le module de K, sa version (K:version/1) et son usage ("normal" | "tests" : un K
+               d'essai ne rend aucun code exploitable). Un atome ou une chaîne (la version seule) est admis pour les tests de
+               la traduction : sans module de K, un code qui a des preuves est refusé (domain_error), puisque ses postulats et
+               ses connaissances ne sont pas calculables.
         Reglage : reglage(Budget, DelaiMs, EnRetard[, Verdicts]) : Verdicts, les verdicts du vérificateur par preuve
                   (variant_sha1 de la preuve - "accepte" | "rejete"), notés par la commande autour de verificateur:verifier/5 ;
-                  une preuve sans verdict noté est « non_verifie ». EnRetard, les notations dont une requête a été interrompue par le délai
+                  une preuve sans verdict noté est « non_verifie » ; une preuve notée « non_verifie » est une preuve dont la vérification
+                  n'a pas été commencée parce que l'échéance du document était passée (oedipamaas.pl : on ne COMMENCE plus de
+                  vérification passé le délai, on n'interrompt jamais un appel du vérificateur). Un code `rejete_par_le_verificateur`
+                  dont aucune preuve n'est rejetée et dont une preuve est ainsi non vérifiée n'est pas rejeté : il est écrit
+                  `incomplet` (complet: faux), avec ses preuves restituées « non_verifie » (C+ faux : jamais exploitable). EnRetard, les notations dont une requête a été interrompue par le délai
                   du document (resultat(incomplet, [temps_depasse], incomplet) : l'échéance du noyau, relevée par la commande, oedipamaas.pl)
         Codes : [code(Notation, Statut, Detail, annexe(Complet, Necessaire))] (codage.pl)
         Res   : sortie(Codes, Ecartes, SansSuffisante, Complet)
@@ -46,7 +54,7 @@
     Les statuts que le protocole 1.0 ne sait pas écrire (conditionnel_par_derivation, qui demande l'option derivations(oui),
     jamais donnée par la commande) lèvent une erreur : pas de repli silencieux.
 */
-:- module(sortie_noyau, [ codes_vers_json/5, qualification_du_noyau/1, version_k/2 ]).
+:- module(sortie_noyau, [ codes_vers_json/5, preuves_avant_interruption_json/3, qualification_du_noyau/1, kctx_de/3 ]).
 :- encoding(utf8).
 :- use_module(library(lists)).
 :- use_module(library(apply)).
@@ -59,38 +67,61 @@ qualification_du_noyau(Q) :-
     ->  length(Fs, N), format(string(F), "~d famille(s) justifiée(s)", [N])
     ;   F = "aucune famille justifiée"
     ),
-    format(string(Q), "noyau 0.3, non qualifié pour la production ; ~s ; ecartes : seulement les réfutations des conditions suffisantes (codage.pl ne rend pas les autres : limite du noyau 0.3) ; un document interrompu (complet: false) dépend du temps, donc de la machine et du lot", [F]).
+    format(string(Q), "noyau 0.4, non qualifié pour la production ; ~s ; ecartes : seulement les réfutations des conditions suffisantes (codage.pl ne rend pas les autres : limite du noyau) ; un document interrompu (complet: false) dépend du temps, donc de la machine et du lot", [F]).
 
-% la version de K d'une langue, et ce que K ne porte pas : un statut de qualification de ses connaissances
-version_k(Langue, S) :-
-    k_de(Langue, K), K:version(V),
-    format(string(S), "~w (K 0.3 ne porte aucun statut de qualification : proposée, attestée, rejetée)", [V]).
-k_de(en, connaissances_en).
-k_de(fr, connaissances_fr).
+% kctx_de(+Module, +Usage, -KCtx) : le contexte de K de la traduction : le module, sa version (K:version/1), son usage
+kctx_de(K, Usage, kctx(K, Version, Usage)) :-
+    must_be(oneof(["normal", "tests"]), Usage),
+    K:version(V0), format(string(Version), "~w", [V0]).
 
-codes_vers_json(Langue, Reglage, Codes, Kq, sortie(Js, Ecartes, SansSuff, Complet)) :-
+% le contexte de K de la traduction : (Module, Version, Usage) ; une version seule (atome ou chaîne) : sans module de K
+kctx(kctx(K, V, U), K, V, U) :- !.
+kctx(V, none, S, "normal") :- ( string(V) ; atom(V) ), !, format(string(S), "~w", [V]).
+kctx(KCtx, _, _, _) :- domain_error(contexte_de_k, KCtx).
+
+codes_vers_json(Langue, Reglage, Codes, KCtx0, sortie(Js, Ecartes, SansSuff, Complet)) :-
     reglage_complet(Reglage, Reg),
+    kctx(KCtx0, K, Version, Usage),
     must_be(list, Codes),
     ( forall(member(C, Codes), C = code(_, _, _, annexe(_, _))) -> true ; domain_error(codes_du_noyau, Codes) ),
-    findall(N, member(code(N, sans_suffisante, _, _), Codes), SansSuff0), sort(SansSuff0, SansSuffN),
+    Reg = r(_, _, _, Verdicts),
+    % un code dont la vérification n'a pas été commencée (échéance passée) est un code incomplet, non un code rejeté
+    maplist(reclasser(Verdicts), Codes, Codes1),
+    findall(N, member(code(N, sans_suffisante, _, _), Codes1), SansSuff0), sort(SansSuff0, SansSuffN),
     maplist([N, S]>>format(string(S), "~w", [N]), SansSuffN, SansSuff),
-    (   forall(member(code(_, _, _, annexe(Co, _)), Codes), Co == complet) -> Complet = true ; Complet = false ),
-    include(garder, Codes, Gardes),
-    maplist(un_code(Langue, Reg, Complet, Kq), Gardes, Js),
-    findall(E, ( member(code(N, suffisante_ecartee, Det, _), Codes), member(R, Det), un_ecarte(N, R, E) ), Ecartes).
+    (   forall(member(code(_, _, _, annexe(Co, _)), Codes1), Co == complet) -> Complet = true ; Complet = false ),
+    include(garder, Codes1, Gardes),
+    maplist(un_code(Langue, Reg, Complet, K, Version, Usage), Gardes, Js),
+    findall(E, ( member(code(N, suffisante_ecartee, Det, _), Codes1), member(R, Det), un_ecarte(N, R, E) ), Ecartes).
 
 garder(code(_, St, _, _)) :- St \== sans_suffisante.
 
 % reglage(Budget, DelaiMs, EnRetard) ou reglage(Budget, DelaiMs, EnRetard, Verdicts) : Verdicts, les verdicts du vérificateur
-% par preuve, [Empreinte-accepte|rejete] (l'empreinte est variant_sha1 de la preuve) ; sans eux, aucune preuve n'est vérifiée
+% par preuve, [Empreinte-accepte|rejete|non_verifie] (l'empreinte est variant_sha1 de la preuve) ; sans eux, aucune preuve n'est vérifiée
 reglage_complet(reglage(B, D, E), r(B, D, E, [])) :- !.
 reglage_complet(reglage(B, D, E, Vs), r(B, D, E, Vs)) :- !.
 reglage_complet(R, _) :- domain_error(reglage, R).
 
+% --- La vérification non commencée -----------------------------------------------------------------------------------------
+% codage.pl rend `rejete_par_le_verificateur` dès qu'une preuve n'est pas acceptée : la commande ne commence plus de vérification
+% passé le délai du document, et note alors « non_verifie » pour chaque preuve non examinée. Un code dont aucune preuve n'est
+% rejetée, et dont une preuve au moins est ainsi non vérifiée, n'est pas rejeté par le vérificateur : son calcul s'est arrêté
+% avant la fin de la vérification. Il devient `incomplet` (complet: faux) ; ses preuves restent restituées, non vérifiées, et sa
+% condition nécessaire n'est pas dite (null : D32, un calcul interrompu ne conclut jamais).
+
+reclasser(Verdicts, code(N, rejete_par_le_verificateur, Det, annexe(_, _)), code(N, incomplet, Det, annexe(incomplet, incomplet))) :-
+    is_list(Det), Det \== [], forall(member(P, Det), P = preuve(_, _, _, _, _, _)),
+    findall(V, ( member(P, Det), verdict_de(Verdicts, P, V) ), Vs),
+    \+ memberchk("rejete", Vs), memberchk("non_verifie", Vs), !.
+reclasser(_, C, C).
+
+% le verdict noté d'une preuve : échoue si aucun n'a été noté (la preuve n'a pas été examinée par la suite d'un rejet)
+verdict_de(Verdicts, P, V) :- variant_sha1(P, H), memberchk(H-V, Verdicts).
+
 % --- Un code -----------------------------------------------------------------------------------------------------------
 
-un_code(Langue, r(Budget, Delai, EnRetard, Verdicts), DocComplet, Kq, code(N, St, Det, annexe(Co, Ne)), J) :-
-    ( St \== conditionnel_par_derivation -> true ; domain_error(statut_du_protocole_1_0, St) ),
+un_code(Langue, r(Budget, Delai, EnRetard, Verdicts), DocComplet, K, Kversion, Usage, code(N, St, Det, annexe(Co, Ne)), J) :-
+    ( St \== conditionnel_par_derivation -> true ; domain_error(statut_du_protocole_1_1, St) ),
     format(string(Notation), "~w", [N]),
     compilation(N, Langue, CompSt, CompRs, Famille),
     famille_justifiee(Famille, FJ),
@@ -99,19 +130,76 @@ un_code(Langue, r(Budget, Delai, EnRetard, Verdicts), DocComplet, Kq, code(N, St
     hypotheses_des_preuves(Ps, Hs),
     maplist(hypothese_json, Hs, HJs),
     ( Co == complet -> CodeComplet = true ; CodeComplet = false ),
-    exploitabilite(St, HJs, CompSt, CodeComplet, DocComplet, Expl),
-    ( memberchk(N, EnRetard) -> Interrompu = _{delai_ms: Delai} ; Interrompu = _{budget: Budget} ),
+    exploitabilite(St, HJs, CompSt, CodeComplet, DocComplet, Usage, Expl),
+    % l'interruption du code : le délai du document (le noyau l'a relevée, ou la vérification n'a pas été commencée) ou le budget
+    (   ( memberchk(N, EnRetard) ; St == incomplet, Ps \== [] )
+    ->  ( Ps \== [] -> Interrompu = _{delai_ms: Delai, phase: "verification"} ; Interrompu = _{delai_ms: Delai} )
+    ;   Interrompu = _{budget: Budget}
+    ),
     raisons(St, Det, Co, CompSt, CompRs, Interrompu, HJs, Raisons),
     atom_string(St, StS), atom_string(CompSt, CompStS),
-    necessaire(Ne, Nec),
+    % un code interrompu ne dit pas sa condition nécessaire (D32)
+    (   St == incomplet -> Nec = null ; necessaire(Ne, Nec) ),
+    qualification_du_code(K, Ps, Hs, Kversion, FJ, Q),
     J = _{notation: Notation,
           satisfaction: _{statut: StS, necessaire: Nec, preuves: PJs},
           compilation: _{statut: CompStS, raisons: CompRs},
-          qualification: _{k: Kq, famille_justifiee: FJ, connaissances_non_attestees: null, connaissances_contestees: null},
+          qualification: Q,
           exploitabilite: Expl,
           hypotheses: HJs,
           complet: CodeComplet,
           raisons_non_etablissement: Raisons}.
+
+% --- La qualification d'un code (NOYAU 0.4, § 7) -------------------------------------------------------------------------------
+% connaissances_non_attestees, connaissances_contestees : les faits que les hypothèses de ses preuves emploient (une hypothèse
+% connaissance(Fait, …) nomme son fait ; une négation non établie, ses faits non certains, chacun classé d'après K:fondement/2) ;
+% postulats : les postulats que ses preuves emploient (les faits de leurs chemins cités, de leur exhaustivité), d'après
+% K:fondement/2 ; une liste vide dit « aucun », non « indisponible » (null est réservé à noyau-0.3).
+
+qualification_du_code(K, Ps, Hs, Kversion, FJ, _{k: Kversion, famille_justifiee: FJ, connaissances_non_attestees: Na,
+                                               connaissances_contestees: Co, postulats: Po}) :-
+    findall(N-F, ( member(hyp(Nat, Ct), Hs), fait_non_certain(K, Nat, Ct, N, F) ), NFs),
+    findall(S, ( member(connaissance_non_attestee-F, NFs), format(string(S), "~q", [F]) ), Na0), sort(Na0, Na),
+    findall(S, ( member(connaissance_contestee-F, NFs), format(string(S), "~q", [F]) ), Co0), sort(Co0, Co),
+    findall(Id, ( member(P, Ps), postulats_de_preuve(K, P, Id) ), Po0), sort(Po0, Po).
+
+% le fait d'une hypothèse connaissance(Fait, …) est de la nature de l'hypothèse ; les faits d'une négation non établie sont classés
+% un par un, d'après K:fondement/2 (la nature de l'hypothèse est celle du plus fort : contestée si l'un l'est)
+fait_non_certain(_, Nat, connaissance(F, _, _), Nat, F).
+fait_non_certain(K, _, negation_non_etablie(_, _, Fs), N, F) :-
+    member(F, Fs),
+    (   K == none -> domain_error(k_pour_classer_un_fait, F) ; true ),
+    findall(Nat, K:fondement(F, hypothese(Nat, _, _)), [N]).
+
+% les postulats d'une preuve : le fondement postulat(Id, _) d'un fait de ses chemins cités (sens du mot et du type, pas, exhaustivité
+% d'une couverture) ; la liste des faits est celle du vérificateur (§ 5 : V4), relue ici pour dire ce que la preuve emploie
+postulats_de_preuve(K, preuve(_, Vs, _, _, Js, _), Id) :-
+    (   K == none -> domain_error(k_pour_les_postulats, preuve)
+    ;   Vs = [_, _, _, langues(LT, LQ)] -> true
+    ;   domain_error(versions_de_la_preuve, Vs)
+    ),
+    member(j(_, A, appui(_, _, _, Lien)), Js), atome_cat_type(A, Cat, T),
+    fait_du_lien(K, LT, LQ, Cat, T, Lien, F),
+    findall(F0, K:fondement(F, F0), [postulat(Id, _)]).
+
+atome_cat_type(type(_, T), n, T).
+atome_cat_type(genre(T), n, T).
+atome_cat_type(propriete(_, T), a, T).
+atome_cat_type(evenement(_, T), v, T).
+atome_cat_type(relation(_, T, _), r, T).
+
+fait_du_lien(K, LT, LQ, Cat, T, couverture(W, _, Chs), F) :-
+    (   member(Ch, Chs), fait_du_chemin(K, LT, LQ, Cat, W, T, Ch, F)
+    ;   atom(W), K:exhaustif(sens(LT, Cat, W)), F = exhaustif(sens(LT, Cat, W))
+    ).
+fait_du_lien(K, LT, LQ, Cat, T, chemin(W, Ch), F) :- fait_du_chemin(K, LT, LQ, Cat, W, T, Ch, F).
+
+fait_du_chemin(K, LT, LQ, Cat, W, T, [S0|Ch], F) :-
+    last([S0|Ch], Sn),
+    (   atom(W), K:sens(LT, Cat, W, S0), F = sens(LT, Cat, W, S0)
+    ;   atom(T), K:sens(LQ, Cat, T, Sn), F = sens(LQ, Cat, T, Sn)
+    ;   append(_, [A, B|_], [S0|Ch]), ( K:inclus(A, B) -> F = inclus(A, B) ; F = sous(A, B) )
+    ).
 
 % satisfaction.necessaire, à trois valeurs (5e précision ; D32 : un calcul interrompu ne donne jamais de conclusion négative) :
 %   true   la condition nécessaire est établie (etablie, ou sous hypothèses)
@@ -140,9 +228,13 @@ famille_justifiee(Famille, Bool) :-
 terme_texte(T, S) :- format(string(S), "~q", [T]).
 
 % les preuves : pour les statuts qui en portent, Detail est la liste des preuves du noyau
+% un code `incomplet` n'a pas de preuve, sauf celui dont la vérification n'a pas été commencée (reclasser/3) : son détail est alors la
+% liste des preuves trouvées, non vérifiées
 preuves_du_detail(St, Det, Ps) :-
     (   memberchk(St, [etabli, etablissable, candidat, conditionnel, rejete_par_le_verificateur])
     ->  must_be(list, Det), ( forall(member(P, Det), P = preuve(_, _, _, _, _, _)) -> Ps = Det ; domain_error(preuves, Det) )
+    ;   St == incomplet, is_list(Det), Det = [_|_], forall(member(P, Det), P = preuve(_, _, _, _, _, _))
+    ->  Ps = Det
     ;   Ps = []
     ).
 
@@ -156,7 +248,8 @@ preuve_json(Verdicts, P, _{referents: Rf, belnap: "V",
     referents_json(Sigma, Rf),
     maplist(hypothese_json, Hs, HJs),
     % le verdict du vérificateur de cette preuve : accepte, rejete, ou non_verifie (le vérificateur ne l'a pas examinée :
-    % codage.pl s'arrête à la première preuve rejetée) ; il vient des appels de verificateur:verifier/5, jamais d'une déduction
+    % codage.pl s'arrête à la première preuve rejetée, ou l'échéance du document était passée) ; il vient des appels de
+    % verificateur:verifier/6, jamais d'une déduction
     variant_sha1(P, H),
     (   memberchk(H-Vd, Verdicts) -> Verif = Vd ; Verif = "non_verifie" ),
     % une preuve est une solution certifiable : valeur (1,0) ; C+ : certifiée sans hypothèse et acceptée par le
@@ -173,20 +266,30 @@ cle_variable(X, K) :- term_to_atom(X, K).
 hypotheses_des_preuves(Ps, Hs) :-
     findall(H, ( member(preuve(_, _, _, _, _, L), Ps), member(H, L) ), Hs0), sort(Hs0, Hs).
 
-hypothese_json(H, _{nature: Nature, contenu: C}) :-
-    callable(H), functor(H, N, _),
-    natures_hypotheses(Ns),
-    ( memberchk(N, Ns) -> true ; domain_error(nature_d_hypothese, H) ),
-    atom_string(N, Nature), format(string(C), "~q", [H]).
+% une hypothèse du noyau 0.4 : hyp(Nature, Contenu), de nature de la liste fermée (NOYAU 0.4, § 2) : {nature, contenu} ; une
+% hypothèse de connaissance connaissance(Fait, Provenance, Conditions) dit aussi fait, provenance et conditions
+hypothese_json(hyp(N, Ct), J) :- !,
+    natures_hypotheses_1_1(Ns),
+    ( atom(N), memberchk(N, Ns) -> true ; domain_error(nature_d_hypothese, N) ),
+    must_be(callable, Ct),
+    atom_string(N, Nature), format(string(C), "~q", [Ct]),
+    (   Ct = connaissance(F, Pv, Cd)
+    ->  format(string(Fs), "~q", [F]), format(string(Ps), "~q", [Pv]), format(string(Cs), "~q", [Cd]),
+        J = _{nature: Nature, contenu: C, fait: Fs, provenance: Ps, conditions: Cs}
+    ;   J = _{nature: Nature, contenu: C}
+    ).
+hypothese_json(H, _) :- domain_error(hypothese_du_noyau_0_4, H).
 
 % --- L'exploitabilité (§ 3 : les quatre dimensions) ----------------------------------------------------------------------
 % jamais exploitable : un statut autre qu'établi (un conditionnel, un établissable : la famille n'est pas justifiée), une
-% hypothèse (K ne porte aucun statut : aucune n'est attestée), une compilation partielle, un code ou un document incomplet
+% hypothèse (une connaissance non attestée ou contestée, ou un sens supposé), une compilation partielle, un code ou un document
+% incomplet, un K d'essai (usage tests : ses jugements sont d'essai, non validés)
 
-exploitabilite(St, Hs, CompSt, CodeComplet, DocComplet, _{exploitable: Exp, raison: Raison}) :-
+exploitabilite(St, Hs, CompSt, CodeComplet, DocComplet, Usage, _{exploitable: Exp, raison: Raison}) :-
     (   memberchk(St, [conditionnel, conditionnel_par_derivation]) -> Exp = false, Raison = "conditionnel"
     ;   St == etablissable -> Exp = false, Raison = "etablissable : la famille de constructions n'est pas justifiée"
     ;   St \== etabli -> Exp = false, atom_string(St, Raison)
+    ;   Usage == "tests" -> Exp = false, Raison = "K d'essai (usage tests) : jugements d'essai, non validés"
     ;   Hs \== [] -> Exp = false, Raison = "hypothèse non attestée"
     ;   CompSt \== compilee -> Exp = false, Raison = "compilation partielle"
     ;   CodeComplet == false -> Exp = false, Raison = "code incomplet"
@@ -203,7 +306,7 @@ raisons(etabli, _, Co, _, _, Interrompu, _, Rs) :- !,
     (   Co == incomplet -> Rs = [_{code: "budget_interrompu", disponible: true, detail: Interrompu}] ; Rs = [] ).
 raisons(St, Det, Co, CompSt, CompRs, Interrompu, Hs, Rs) :-
     findall(R, raison_fournie(St, Det, Co, CompSt, CompRs, Interrompu, Hs, R), Fournies),
-    findall(_{code: Nom, disponible: false, detail: "non fournie par le noyau 0.3"},
+    findall(_{code: Nom, disponible: false, detail: "non fournie par le noyau"},
             ( raisons_t1t2(Ts), member(T, Ts), atom_string(T, Nom) ), Indispo),
     append(Fournies, Indispo, Rs).
 
@@ -255,3 +358,18 @@ atome_manquant(A, S) :- terme_texte(A, S).
 un_ecarte(N, refutation(S, Portee, Fondements), _{notation: Notation, portee: P, referents: Rf, fondements: Fs}) :-
     format(string(Notation), "~w", [N]), format(string(P), "~w", [Portee]),
     referents_json(S, Rf), maplist(terme_texte, Fondements, Fs).
+
+% --- Les preuves trouvées avant une interruption (NOYAU 0.4, Q3) ------------------------------------------------------------------
+% preuves_avant_interruption_json(+Verdicts, +Entrees, -Json) : Entrees : [pi(Notation, Preuves)], les preuves du noyau trouvées
+% avant l'interruption d'une requête de la notation (non rendues dans `codes`) ; Verdicts : ceux que la commande a notés en les
+% vérifiant. Json : [{notation, mention, preuves}] : code par code, chaque preuve avec son verdict, la mention « calcul incomplet »,
+% hors de `codes`, de tout statut et de toute mesure. Une preuve non vérifiée y est « non_verifie » (C+ faux).
+preuves_avant_interruption_json(Verdicts, Entrees, Json) :-
+    must_be(list, Entrees),
+    mention_calcul_incomplet(Mention),
+    maplist(entree_avant_interruption(Verdicts, Mention), Entrees, Json).
+
+entree_avant_interruption(Verdicts, Mention, pi(N, Ps), _{notation: Notation, mention: Mention, preuves: PJs}) :-
+    must_be(nonvar, N), format(string(Notation), "~w", [N]),
+    ( Ps = [_|_], forall(member(P, Ps), P = preuve(_, _, _, _, _, _)) -> true ; domain_error(preuves, Ps) ),
+    maplist(preuve_json(Verdicts), Ps, PJs).
