@@ -1,0 +1,159 @@
+1|supernatural
+11|Christian religion
+11|religion
+11D|Christ
+11D3|adult
+11D3|beard
+11D3|beardless
+11D32|type
+11D3281|woman
+11D3283|angel
+11D33|group
+11D331|Mary (Virgin)
+11D3311|bride
+11F|Mary (Virgin)
+11F24|sitting
+11F243|Chasse à la licorne
+11F243|devotion
+11F243|hunting
+11F243|huntress
+11F243|unicorn
+11F243|virgin
+11G|angel
+11G1|choir
+11G1|hierarchy
+11G1|nine
+11G192|adult
+11G192|youth (adolescent)
+11G1926|weapon
+11G2|heaven
+11H|saint
+11H(FOURTEEN HOLY HELPERS)|Achatius (St.)
+11H(FOURTEEN HOLY HELPERS)|Barbara (St.)
+11H(FOURTEEN HOLY HELPERS)|Blaise (St.)
+11H(FOURTEEN HOLY HELPERS)|Catherine of Alexandria (St.)
+11H(FOURTEEN HOLY HELPERS)|Christopher (St.)
+11H(FOURTEEN HOLY HELPERS)|Cyriacus of Rome (St.)
+11H(FOURTEEN HOLY HELPERS)|Denis (St.)
+11H(FOURTEEN HOLY HELPERS)|Erasmus (St.)
+11H(FOURTEEN HOLY HELPERS)|Eustace (St.)
+11H(FOURTEEN HOLY HELPERS)|George (St.)
+11H(FOURTEEN HOLY HELPERS)|Giles (St.)
+11H(FOURTEEN HOLY HELPERS)|Holy Helpers
+11H(FOURTEEN HOLY HELPERS)|Margaret (St.)
+11H(FOURTEEN HOLY HELPERS)|Pantaleon (St.)
+11H(FOURTEEN HOLY HELPERS)|Vitus (St.)
+11H(FOURTEEN HOLY HELPERS)|fourteen
+11H(FOURTEEN HOLY HELPERS)|help
+11H(GEORGE)|George (St.)
+11H(GEORGE)|banner
+11H(GEORGE)|breaking
+11H(GEORGE)|cross
+11H(GEORGE)|dragon
+11H(GEORGE)|horse
+11H(GEORGE)|lance
+11H(GEORGE)|martyr
+11H(GEORGE)|red
+11H(GEORGE)|shield
+11H(GEORGE)|soldier
+11H(JEROME)|Jerome (St.)
+11H(JEROME)|book
+11H(JEROME)|cardinal's insignia
+11H(JEROME)|crucifix
+11H(JEROME)|hat
+11H(JEROME)|hermit
+11H(JEROME)|hourglass
+11H(JEROME)|lion
+11H(JEROME)|skull
+11H(JEROME)|stone
+11I3|Matthias (St.)
+11I3|Paul (St.)
+11I3|apostle
+11I3|book
+11I3|group
+11I3|scroll
+11I3|substitution
+11I3|twelve
+11I4|book
+11I4|evangelist
+11I4|scroll
+11I42|apocalyptic beasts
+11I42|beast
+11I42|four
+11I42|symbol
+11I426|Tetramorph
+11I426|human figure
+11I426|six
+11I426|wing
+11I4261|eagle
+11I4261|head
+11I4261|head (animal)
+11I4261|lion
+11I4261|monster
+11I4261|ox
+11I5|Doctor of the Church
+11I51|Ambrose (St.)
+11I51|Augustine (St.)
+11I51|Gregory the Great (St.)
+11I51|Jerome (St.)
+11I51|Latin Church
+11I51|Western Church
+11I51|bishop
+11I51|cardinal
+11I51|four
+11I51|pope
+11P|Church
+11P11|Ecclesia
+11P11|banner
+11P11|chalice
+11P11|personification
+11P112|Christ
+11P112|bride
+11P112|lamb
+11P112|sponsus-sponsa
+11P3|clergy
+11P3|dignitary
+11P3|functionary
+11P3|occupations
+11P3|organization
+11P31|Roman Catholic Church
+11P312|order
+11P312|sacred
+11P3121|priest
+11P315|community
+11P315|monastery
+11P315|order
+11P3153|convent
+11P31531|hierarchy
+11P315311|abbess
+11P315311|abbot
+11P34|Protestantism
+11P342|assembly
+11P36|para-ecclesiastical organization
+11P361|sect
+11P3612|assembly
+11Q|God
+11Q|cult
+11Q2|Oratione
+11Q2|Preghiere
+11Q2|Ripa
+11Q2|praying
+11Q3|ascetic
+11Q33|desert
+11Q33|wilderness
+11Q331|hermit
+11Q4|mysticism
+11Q41|contemplation
+11Q6|piety
+11Q61|ex voto
+11Q61|giving
+11Q61|vowing
+13|magic
+13|occultism
+13A|phenomena
+13A1|ghost
+13A1|spirit
+13B|witchcraft
+13B4|sorcerer
+13B4|witch
+13B46|invisibility

@@ -1,6 +1,12 @@
 """Compile les ressources de langue de D17 en faits Prolog (module ressources), hors ligne, une fois.
 
-Usage : python -m oedipamaas.socle.compiler_ressources DOSSIER_RESSOURCES SORTIE/
+Usage : python -m oedipamaas.socle.compiler_ressources DOSSIER_RESSOURCES SORTIE/ [--sans-morphosemantique]
+
+  --sans-morphosemantique   ne compile PAS les liens morphosémantiques : aucun fait morphosem/5, et le manifeste le dit
+                            (« morphosem » : 0, « morphosem_compile » : false). Pour la chaîne de la CI sur extraits
+                            (tests/donnees_ci/, outils/ci/) : le fichier de Princeton n'est pas redistribué (licence non
+                            vérifiée), le dossier n'a donc pas de morphosemantic-links.xls ; WOLF reste compilé. Sans cette
+                            option, l'absence du fichier est une erreur : jamais de repli silencieux.
 
 Pour l'instant : les liens morphosémantiques de WordNet 3.0 (Princeton, « morphosemantic-links.xls », même licence que
 WordNet) : 17 739 liens entre un sens verbal et un sens nominal dérivé, typés (event, agent, instrument, result,
@@ -26,21 +32,25 @@ def lemme(cle):
     return cle.split("%", 1)[0].replace("_", " ")
 
 
-def compiler(dossier, sortie):
-    import xlrd                                     # dépendance de compilation seulement
+def compiler(dossier, sortie, sans_morphosemantique=False):
     dossier, sortie = Path(dossier), Path(sortie)
     src = dossier / "morphosemantic-links.xls"
-    feuille = xlrd.open_workbook(str(src)).sheet_by_index(0)
     chemin = sortie / "ressources.pl"
     n = 0
     with open(chemin, "w", encoding="utf-8") as out:
         out.write(":- module(ressources, [morphosem/5, wolf/2]).\n:- encoding(utf8).\n")
-        for i in range(1, feuille.nrows):
-            v = feuille.row_values(i)
-            if len(v) < 5 or not v[0]:
-                continue
-            out.write(f"morphosem({int(v[1])}, {q(lemme(v[0]))}, {q(v[2])}, {int(v[4])}, {q(lemme(v[3]))}).\n")
-            n += 1
+        if sans_morphosemantique:
+            # le prédicat reste exporté et dynamique : sans fait, il échoue (le noyau l'appelle, normalisation.pl)
+            out.write(":- dynamic morphosem/5.\n")
+        else:
+            import xlrd                             # dépendance de compilation seulement
+            feuille = xlrd.open_workbook(str(src)).sheet_by_index(0)
+            for i in range(1, feuille.nrows):
+                v = feuille.row_values(i)
+                if len(v) < 5 or not v[0]:
+                    continue
+                out.write(f"morphosem({int(v[1])}, {q(lemme(v[0]))}, {q(v[2])}, {int(v[4])}, {q(lemme(v[3]))}).\n")
+                n += 1
         wolf = dossier / "omw" / "omw-1.4" / "fra" / "wn-data-fra.tab"
         nw = 0
         if wolf.exists():
@@ -54,7 +64,8 @@ def compiler(dossier, sortie):
                         nw += 1
     manifeste = {"source": "WordNet 3.0 morphosemantic links (Princeton), morphosemantic-links.xls ; WOLF (OMW 1.4)",
                  "licence": "WordNet 3.0 license (Princeton University) ; WOLF : CeCILL-C", "comptes": {"morphosem": n, "wolf": nw},
-                 "sha256_sources": {src.name: hashlib.sha256(src.read_bytes()).hexdigest(),
+                 "morphosem_compile": not sans_morphosemantique,
+                 "sha256_sources": {src.name: None if sans_morphosemantique else hashlib.sha256(src.read_bytes()).hexdigest(),
                                     "wn-data-fra.tab": hashlib.sha256(wolf.read_bytes()).hexdigest() if wolf.exists() else None},
                  "sha256": {"ressources.pl": hashlib.sha256(chemin.read_bytes()).hexdigest()}}
     (sortie / "manifeste-ressources.json").write_text(json.dumps(manifeste, ensure_ascii=False, indent=1) + "\n",
@@ -63,6 +74,7 @@ def compiler(dossier, sortie):
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 3:
+    args = [a for a in sys.argv[1:] if a != "--sans-morphosemantique"]
+    if len(args) != 2 or len(sys.argv) - 1 - len(args) > 1:
         raise SystemExit(__doc__)
-    print(json.dumps(compiler(*sys.argv[1:]), ensure_ascii=False))
+    print(json.dumps(compiler(*args, sans_morphosemantique="--sans-morphosemantique" in sys.argv[1:]), ensure_ascii=False))

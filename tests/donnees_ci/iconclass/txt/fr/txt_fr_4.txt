@@ -1,0 +1,357 @@
+4|Société, Civilisation, Culture
+41|aspects matériels de la vie journalière
+41A|logement
+41A1|architecture civique; édifices; résidences
+41A2|intérieur de maison
+41A25|autres chambres
+41A3|parties (d'une maison ou d'un bâtiment)
+41A5|annexes et dépendances; clôture, grille d'entrée
+41A51|cour
+41A54|barrière, palissade, mur
+41A542|porte, entrée
+41A5421|barrière
+41A6|jardin
+41A7|mobilier et équipement ménager
+41A71|meubles pour déposer des choses
+41A711|table
+41A713|dessus de table, etc.
+41A76|meubles pour s'étendre dessus ou dedans
+41A763|literie
+41A7634|couverture
+41A8|usage de la maison
+41A81|meubler (la maison)
+41A82|déménager (maison)
+41B|chauffage, éclairage, ventilation
+41B3|éclairage; lampes, luminaires
+41B31|bougie, chandelle
+41B312|applique (éclairage)
+41C|nutrition, alimentation, aliments
+41C1|manger et boire
+41C11|manger
+41C111|donner à manger
+41C12|boire
+41C121|donner à boire
+41C2|cuisine et cave, cellier
+41C26|préparation des aliments
+41C264|rendre homogène, battre (préparation d'aliments)
+41C3|table mise : vaisselle, décoration de table, etc.
+41C34|service de table
+41C343|plateau (de service)
+41C35|décoration de table
+41C351|surtout, milieu de table
+41C6|aliments; nature morte avec des aliments
+41C69|viande, nature morte de viande
+41D|mode, habillement
+41D1|mode
+41D12|présentation d'une collection (de couture)
+41D121|mannequin
+41D2|vêtements, costume
+41D23|vêtements pour la partie inférieure du corps
+41D233|accessoires vestimentaires pour les pieds et jambes
+41D2331|bas, chaussettes
+41D26|accessoires vestimentaires
+41D264|attache, fermoir pour vêtements
+41D265|ornements vestimentaires
+41D2653|bord, liseré, ruban, soutache, galon
+42|famille, descendance
+42A|procréation, naissance et petite enfance
+42A5|enfant (à la maison)
+42A56|grandir
+42B|parents avec leurs enfants
+42B7|la vie en famille
+42B74|groupe familial, en particulier les parents avec leur(s) enfant(s)
+42B741|le père avec son (ses) enfant(s), homme et enfant(s) (groupe familial)
+42B7412|père et fille(s) (groupe familial)
+42B742|mère et enfant(s), femme et enfant(s) (groupe familial)
+42B7422|mère et fille(s) (groupe familial)
+42D|fiançailles et mariage
+42D7|maîtresse, amante
+42F|gestion du ménage; ménagère au travail, femme au foyer
+42F3|corvées du ménage
+42F32|ustensiles et instruments (de ménage)
+42F5|personnel de maison, domestiques
+42F52|femme de ménage
+42G|famille, liens de parenté, descendance
+42G2|liens de parenté (au premier, second, troisième et quatrième degré)
+42G21|parenté au premier degré
+42G211|parents (parenté au premier degré)
+42G212|enfants (parenté au premier degré)
+42G2122|fille (parenté au premier degré)
+43|récréation, réjouissance
+43A|festivités, fêtes
+43A3|foire d'amusement, fête foraine et cirque
+43A37|le spectacle; artistes de cirque et de fête foraine
+43A374|représentation de cirque avec animaux dressés (singes, éléphants, ours, lions et tigres, chevaux, chiens, dauphins, phoques, puces)
+43A3744|lions et tigres (spectacle de cirque)
+43A3746|chiens (spectacle de cirque)
+43A4|fêtes publiques
+43A42|joyeuse entrée, entrée solennelle, accueil public
+43A425|décoration et illumination des rues, places, etc. (~ entrée solennelle, etc.)
+43B|récréation
+43B8|collection, exposition
+43C|sports, jeux et performances physiques
+43C2|sports, jeux et performances physiques ~ vitesse
+43C21|sports, etc. au sol
+43C214|marcher (comme sport)
+43C218|course d'animaux
+43C2181|chiens (course)
+43C7|jeux, amusements d'enfants
+43C71|jeux sans objets
+43C711|jeu de poursuite, jeu de course (enfants)
+43C7111|jeux fondé sur la course simple
+43C71111|courir (~ jeu)
+43C71112|attrapé (~ jeu de course)
+43C72|jeux qui nécessitent du matériel (billes, toupie, cerceau, etc.)
+43C724|(lancer) un cerf-volant
+43C78|(jouer avec) des jouets
+43C8|terrains et accommodations pour le sport, pour les jeux et les performances physiques
+44|l'état, la nation; la loi; la vie politique
+44A|symboles d'un état (en général)
+44A1|blason, armoiries (en tant que symbole d'un état, etc.)
+44A11|devise (en tant que symbole d'un état, etc.)
+44B|le gouvernement, l'État; 'Politica', 'Auttorità o Potestà' (Ripa)
+44B1|souverain, monarque
+44B12|actes officiels des souverains, p.ex. actes royaux (souverain donnant une audience, graciant, etc.; le souverain et ses sujets)
+44B127|le souverain et ses sujets
+44B15|la famille du souverain et sa cour
+44B151|famille du souverain
+44B1512|enfants royaux
+44B15122|princesse
+44B19|insignes et symboles de souveraineté (couronne, diadème, sceptre, globe, sceau, étendard, manteau, pectoral)
+44B192|sceptre, bâton (insigne de souveraineté)
+44B1921|main, bras de justice (insigne de souveraineté)
+44C|le citoyen et ses droits
+44D|corps administratifs
+44D3|frontières, limites
+44E|services publics
+44E1|distribution des eaux (~ services publics)
+44E13|aqueduc (~ distribution des eaux)
+44E131|conduites d'eau, canalisation de l'eau (~ distribution des eaux)
+44F|révolution, révolte, rébellion
+44F5|activités révolutionnaires
+44F51|complot, conspiration (révolutionnaire)
+44F6|l'ancien gouvernement et ses partisans (après la révolution)
+44F7|gouvernement révolutionnaire
+44F74|mesures prises par le conseil révolutionnaire
+44F741|règne de terreur
+44F7412|dénoncer (~ règne de terreur)
+44G|loi et jurisprudence
+44G1|administration de la justice, procès
+44G15|témoins
+44G152|documents (~ témoins)
+45|guerre, affaires militaires
+45B|le soldat; la vie soldatesque
+45B4|discipline
+45B6|soldat, qui n'est pas de service
+45B8|après l'achèvement du service militaire
+45B84|réunion, assemblée commémorative (~ anciens combattants)
+45C|équipement et approvisionnement (de l'armée)
+45C1|armes
+45C17|projectiles, explosifs, etc.
+45C2|habit militaire et autre équipement (uniforme, képi, calot, casque, etc.)
+45C3|nourriture, vivres (à l'armée)
+45D|insignes; division des forces armées; rangs
+45D3|rangs (dans l'armée, la marine, l'armée de l'air)
+45D31|rangs de l'armée
+45D313|(simple) soldat
+45E|communication et transport (militaire)
+45E1|communication (militaire)
+45M|non-combattants ~ guerre
+45M2|soldats et civils
+46|la vie sociale et économique, le transport et les communications
+46A|la vie communautaire
+46A1|les couches, les classes sociales
+46A12|noblesse et patriciat; chevalerie
+46A125|être fait chevalier, être anobli
+46A1253|cérémonies d'anoblissement
+46A12532|armer un chevalier par la cérémonie de l'adoubement sous sa forme complète
+46A125321|habiller (~ armer un chevalier)
+46A16|les riches
+46A163|protection de sa fortune
+46A1631|dépôt (pour objets de valeur)
+46A17|classe ouvrière, prolétariat, ouvriers
+46A170|Travail
+46A2|contraste social
+46A23|contraste entre personnes importantes et personnes insignifiantes; le subalterne devant le supérieur, le faible devant le puissant
+46A5|communication verbale
+46A54|communication avec les sourds ou les muets
+46A6|conseils d'administration et comité de direction
+46A61|conseil, en particulier de directeurs, régisseurs, administrateurs, etc. (Néerlandais :'regenten' (les Régents))
+46A62|membres, adhésion à une association, un club
+46A63|réunion, assemblée
+46A8|modes inhabituels de vie
+46A82|communautés idéalistes, retour à la nature
+46A821|communautés, groupes
+46B|commerce, affaires et finance
+46B3|moyens et méthodes auxiliaires du commerce et de la finance
+46B31|argent, monnaie
+46B311|pièce (de monnaie)
+46B4|transactions commerciales
+46B41|acheter et vendre
+46B411|acheter
+46B416|facture
+46B4161|reçu
+46B44|payer (~ commerce) (également remboursement de dette, etc.)
+46C|trafic et transport
+46C1|trafic, circulation sur terre
+46C12|trafic, circulation et transport sur terre ~ énergie humaine
+46C121|transporter quelque chose
+46C127|porter une personne
+46C13|montures; bêtes de somme
+46C131|monter à cheval, sur un âne, un mulet; cavalier
+46C1318|cheval en mouvement
+46C13181|marchant (cheval en mouvement)
+46C15|trafic ferroviaire
+46C155|gare; abri (chemin de fer, tramway)
+46C1551|plate-forme (chemin de fer, tramway)
+46C2|trafic maritime
+46C22|entrer au port
+46C223|port
+46C2231|embarcadère, débarcadère, quai
+46C27|équipage et passagers ~ navire
+46C271|équipage ~ navire
+46C2712|discipline et châtiment de bord
+46C29|accident de navire; maladies et mort en mer
+46C292|se noyer, naufragé
+46C2923|tomber par-dessus bord
+46C29231|être jeté par-dessus bord
+46C3|trafic aérien, aviation
+46C36|avion
+46C361|parties, accessoires d'avion
+46E|poste, télégraphe et téléphone; services de la communication
+46E2|service postal
+46E22|matériel postal
+46E223|colis, paquet
+46E3|animaux de poste (chien, pigeon)
+46E31|chien (comme messager)
+47|métiers et industrie
+47C|procédés de fabrication, traitement des matières
+47C2|déplacer, déménager (processus industriel)
+47C23|étaler (processus industriel)
+47C24|déplacer, transférer (processus industriel)
+47C243|autres moyens de transport des produits industriels
+47C2431|pousser (processus industriel)
+47C2434|jeter (processus industriel)
+47C5|lisser, polir, etc. (processus industriel)
+47C52|consolider (processus industriel)
+47C521|presser (processus industriel)
+47C59|rendre rugueux (processus industriel)
+47D|machines, parties de machines; instruments et appareils
+47D8|instruments, accessoires ~ métiers et industries
+47D8(...)|instruments, accessoires ~ métiers et industries (avec NOM)
+47D8(PLANE)|instruments et accessoires des métiers et industries : rabot
+47F|avant et après la production
+47F1|projeter, concevoir, élaborer un plan ~ production
+47F13|modèle, maquette (~ production)
+47F3|remiser, conserver, préserver (~ produits)
+47F31|construction à grande échelle pour emmagasiner, p.ex. : entrepôt, dépôt, silo
+47G|la construction
+47G3|construire les parties en surface (~ chantier de construction)
+47G33|finition d'un bâtiment (~ chantier de construction)
+47G331|couverture, toiture
+47G5|matériaux de construction
+47G58|autre matériaux
+47G6|instruments et machines ~ construction
+47H|industrie du textile et de l'habillement
+47H6|tissu, étoffe
+47I|agriculture, élevage (de bétail), horticulture, jardinier fleuriste, etc.
+47I1|agriculture
+47I13|culture ~ agriculture
+47I134|bouturer, greffer, couper des plantes
+47I1342|lier, attacher (des plantes)
+47I136|couvrir (des plantes)
+47I2|élevage de bétail, industrie du bétail
+47I21|bétail
+47I213|mouton
+47I2132|brebis
+47I2133|agneau
+47I22|occupations ~ bétail
+47I221|garder les troupeaux, gardien(ne) de troupeaux, berger, bergère, vacher, vachère, etc.
+47I2212|berger avec un mouton ou un agneau sur les épaules
+47I5|culture de fleurs, floriculture
+47I53|serre, orangerie
+48|art
+48A|l'art et le public; styles et décorations
+48A7|présenter une oeuvre d'art au public; donner une représentation, interpréter, réciter
+48A71|représentation, spectacle
+48B|l'artiste (en général)
+48B2|l'artiste (en général) dans ses moments de loisir
+48B22|l'artiste et sa famille, ses parents, etc.
+48B23|cercle, club d'artistes
+48C|les arts; les artistes
+48C1|l'architecture
+48C14|représentations architecturales en général
+48C143|architecture idéale, visionnaire
+48C1432|modèle de projet d'architecture idéale ou visionnaire
+48C16|détail architectural
+48C161|colonne, pilier ~ architecture
+48C1613|base (~ colonne, pilier)
+48C5|peinture, dessin et arts graphiques
+48C51|peinture (y compris l'illustration de livre et la peinture de miniature)
+48C514|peinture, tableau
+48C52|dessin
+48C524|dessin, esquisse
+48C7|musique
+48C73|instruments de musique, groupe d'instruments de musique
+48C733|instruments à clavier(s)
+48C7334|orgue
+48C735|instruments à vent
+48C7352|cor, trompette, cornet à pistons, trombone, tuba
+48C75|faire de la musique; musicien avec son instrument
+48C751|une personne avec instrument de musique, qu'il ne joue pas
+48C7512|personne avec instrument de musique, songeant, contemplant
+48C8|les arts de la scène : ballet, théâtre, drame musical, film
+48C81|la scène et son installation
+48C812|derrière la scène
+48C9|littérature ~ arts
+48C91|écrivain, poète, auteur
+48C911|auteur, poète écrivant
+48C9112|auteur, poète dictant
+49|éducation, science et le savoir
+49B|enseignement scolaire, éducation
+49B2|école primaire; classe
+49B4|université
+49B41|organisation universitaire
+49B412|conseil d'administration, dignitaires d'université
+49C|aspects (en général) de la science
+49C1|les Arts libéraux, 'Artes Liberales'
+49C16|les quatre facultés (personnifications)
+49C3|savant, érudit, philosophe
+49D|mathématiques
+49D1|arithmétique
+49D12|opérations fondamentales de l'arithmétique
+49D121|addition
+49D3|planimétrie, géométrie
+49D31|point (~ planimétrie, géométrie)
+49D32|ligne (~ planimétrie, géométrie)
+49D321|ligne droite (~ planimétrie, géométrie)
+49D3214|Nombre d'or, section dorée, 'sectio aurea'
+49D36|cercle (planimétrie, géométrie)
+49E|science et technologie
+49E3|chimie
+49E39|alchimie
+49E394|substances alchimiques
+49E3949|autres substances
+49F|biologie
+49F1|botanique
+49G|médecine, science médicale
+49G3|examen, traitement médical
+49G35|opération, chirurgie
+49G4|hôpital, clinique
+49G41|salle d'hôpital; chambre d'hôpital
+49G9|pratique illégale ou non professionnelle de la médecine, médecine populaire
+49G91|charlatan, guérisseur, 'saltimbanco'
+49G913|autres 'opérations'
+49L|écriture et lettres
+49L1|lettres, alphabet, texte
+49L11|écrire en tant qu'activité
+49L6|accessoires d'écriture
+49L64|supports d'écriture, surfaces destinées aux écritures
+49L644|tableaux, planches, tablettes ~ support d'écriture
+49L6441|tableau (noir)
+49M|fabrication d'imprimés, fabrication de livre
+49M3|les imprimés
+49M32|livre
+49M4|décoration des imprimés
+49M43|page de titre
+49M431|emblème (marque de l'imprimeur ou de l'éditeur)
