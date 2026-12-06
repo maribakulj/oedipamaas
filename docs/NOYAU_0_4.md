@@ -42,6 +42,46 @@ Six points que le contrat laissait ouverts, relevés par l'ingénieur de tests ;
 6. **INV-X1 (§ 1.3).** Lu à la lettre : un `exhaustif` de fondement `attestee` n'a que des membres de fondement `attestee` ; un
    inventaire dont un membre est fondé par un postulat ne peut être déclaré exhaustif que par un postulat.
 
+## Corrections de l'orchestrateur après l'audit de sûreté (06/12)
+
+L'audit de sûreté de la tranche 1 a relevé deux contradictions du contrat avec les garanties de la propriétaire. Elles
+sont tranchées ici. Ce sont des corrections : elles ne décident rien de nouveau, elles appliquent le § 3.3 et la directive
+du 06/12 (« l'inventaire des sens n'est pas exhaustif sans justification »). Le texte d'origine de la précision 3 est
+gardé plus haut, pour l'histoire.
+
+7. **INC-4 remplace la précision 3 (lecture B).** La lecture littérale de la précision 3 se contredit. Elle ne regarde
+   que les pas, alors que, depuis la précision 2, une négation est « par connaissance » dès qu'un fait `sens` du couple est
+   incertain. Une `negation_non_etablie` devenait ainsi incompatible avec elle-même, même dans une preuve sans hypothèse
+   de connaissance. Cela contredit le § 3.3 (« ne retire aucune lecture »).
+   - **Nouvelle lecture.** Pour chaque négation N dont l'hypothèse `negation_non_etablie(L, A, Faits)` figure dans la
+     preuve, on tient pour certains les faits des hypothèses `connaissance(…)` de la preuve, et l'on recalcule le
+     classement de N selon le § 3.3. Si N devient **certaine** ou **possible par lecture**, la preuve réunit des
+     hypothèses incompatibles. « Relié » se lit donc au sens du § 3.3 : des pas `inclus` certains et des faits de sens
+     certains, quand ce sont des faits de K.
+   - **Pourquoi pas une lecture plus faible.** Une lecture qui ne rejetterait la preuve que si N devient certaine
+     garderait une preuve dont la dépendance à une lecture (`negation_autre_sens`) n'est pas déclarée. Une hypothèse
+     disparaîtrait, ce qui contredit G2.
+   - **Conséquence.** Une preuve sans hypothèse de connaissance ne déclenche jamais INC-4 au titre de ses négations non
+     établies.
+8. **INC-4 couvre aussi les prémisses des contraintes.** L'existence des entités citées par les justifications
+   `etablie(distinct(E1, E2))` et `nombre(E)` est une prémisse citée (§ 2 : « existence d'un porteur »). Elle ne doit pas
+   devenir niée de façon certaine sous les faits de connaissance de la preuve.
+9. **Un mot retenu n'est pas un repli exhaustif (§ 1.4, § 3.1 à 3.3).** En `attestees_seules`, un mot dont un sens est
+   non attesté, contesté ou ouvert n'a aucun `sens/4`. Le repli D20 en faisait un inventaire certainement exhaustif, si
+   bien que le mode conservateur concluait plus fort que `complet` : « un bat … pas de bat » donnait `contradictoire`, et
+   non `etablie_sous_hypotheses`. Or on sait qu'un tel inventaire n'est pas complet, puisque des sens ont été retirés.
+   - **K expose la retenue.** On ajoute la primitive `K:retenu(L, Cat, Mot)` : dans la langue L, des sens de Mot existent
+     dans les ressources mais ne sont pas visibles dans ce mode. Elle est vide en `complet` et dans l'adaptateur
+     historique sans option. Elle est définie pour chaque (langue, catégorie, clé) retenu en `attestees_seules`. K calcule
+     lui-même la clé, comme pour `sens/4`.
+   - **Le repli d'un mot retenu reste `mot(L, W)`, mais il n'est pas exhaustif.**
+     - Au § 3.2, il ajoute `sens_inventorie(O, W)` (nature `inventaire_non_exhaustif`).
+     - Au § 3.3, une négation qui le touche n'est pas certaine. Elle est **possible par lecture**
+       (`negation_autre_sens`) quand elle le serait si le repli était exhaustif.
+     - Aucune hypothèse de connaissance n'apparaît : le mode reste sans hypothèse de connaissance.
+   - Le repli d'un mot absent de toute ressource garde la règle D20 inchangée.
+   - **Vérification.** Le vérificateur recalcule `K:retenu/3` comme le reste.
+
 ## 0. Écarts à des textes existants, et pourquoi
 
 - **E1. `K:sens/3` devient `K:sens/4` (langue), et les inventaires sont par (langue, catégorie, mot)** (P4). Cela
