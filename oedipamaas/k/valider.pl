@@ -50,7 +50,7 @@ valider(Termes, Opts, Violations) :-
 verifier_c3(Termes, Violations) :-
     verifier_schema(Termes),
     charger_db(Termes),
-    findall(V, ( c3(V) ; modes(V) ), Vs0), sort(Vs0, Violations).
+    findall(V, ( c3(V) ; modes(V) ; k1(V) ; k3(V) ; x1(V) ; x2(V) ), Vs0), sort(Vs0, Violations).
 
 option_(Opt, Opts, Defaut) :- ( memberchk(Opt, Opts) -> true ; Opt =.. [_, Defaut] ).
 
@@ -73,7 +73,7 @@ t(P) :- call(valider_db:P).
 % --- les règles ---------------------------------------------------------------------------------------------------------
 regle(Hist, Decl, Diff, V) :-
     (   r1(V) ; r2(Decl, V) ; id1(V) ; id2(V) ; id3(V) ; a1(V) ; a2(V) ; v1(V) ; v2(V)
-    ;   q1(V) ; q2(V) ; p1(V) ; j1(Hist, V) ; n1(V) ; n2(V) ; n3(V) ; c1(V) ; c3(V) ; modes(V) ; e1(V) ; e2(V)
+    ;   q1(V) ; q2(V) ; p1(V) ; j1(Hist, V) ; n1(V) ; n2(V) ; n3(V) ; c1(V) ; c3(V) ; modes(V) ; k1(V) ; k3(V) ; x1(V) ; x2(V) ; e1(V) ; e2(V)
     ;   l1(Diff, V)
     ).
 
@@ -338,10 +338,15 @@ appui_refuse(inclusion_k, inclusion_k(A, B, Post, Rel, _), Rel, Det) :- sub_atom
     ).
 appui_refuse(F, F0, Rel, Det) :-
     (   \+ t(qualification(Rel, _, _, _, _)) -> Det = sans_qualification
-    ;   t(qualification(Rel, S, Et, _, _)), \+ ( S == attestee, Et == normal ) -> Det = statut_effectif(S, Et)
+    ;   t(qualification(Rel, S, Et, _, _)), \+ statut_admis(F, S, Et) -> Det = statut_effectif(S, Et)
     ;   t(qualification(Rel, attestee, normal, Eff, _)), member(Id, Eff), jugement_effectif_refuse(Id, Det)
     ;   incoherent(F, F0, Rel, Det)
     ).
+
+% le statut effectif d'une relation qui porte un appui : `attestee` et non contestée ; en mode `complet`, une lexicalisation ou une inclusion
+% peut aussi porter une hypothèse (proposée ou contestée), jamais un rejet
+statut_admis(_, S, Et) :- S == attestee, Et == normal.
+statut_admis(F, S, Et) :- memberchk(F, [lexicalisation_k, inclusion_k]), t(mode_k(complet)), \+ ( S == rejetee, Et \== contestee ).
 
 jugement_effectif_refuse(Id, Det) :-
     (   \+ t(jugement(Id, _, _, _, _, _, _, _, _, _)) -> Det = jugement_effectif_inconnu(Id)
@@ -356,9 +361,9 @@ incoherent(inclusion_k, inclusion_k(A, B, Regle, Rel, _), Rel, Det) :-
     ->  Det = regle_de_passage_non_attestee(Regle)
     ;   \+ domaine_de_la_regle(A, B) -> Det = hors_du_domaine_de_la_regle
     ).
-incoherent(lexicalisation_k, lexicalisation_k(C, Cat, Cle, _, _, Rel, _), Rel, Det) :-
+incoherent(lexicalisation_k, lexicalisation_k(C, Cat, Cle, _, L, Rel, _), Rel, Det) :-
     (   \+ t(relation(Rel, lexicalisation, [_, C], _, ressource_externe, _)) -> Det = relation_de_lexicalisation_attendue
-    ;   t(mot_retenu_k(Cat, Cle, _, _)) -> Det = mot_retenu_et_visible
+    ;   t(mot_retenu_k(L, Cat, Cle, _, _)) -> Det = mot_retenu_et_visible
     ).
 incoherent(hierarchie_documentaire_k, hierarchie_documentaire_k(E, P, Rel, _), Rel, relation_de_hierarchie_documentaire_attendue) :-
     \+ t(relation(Rel, hierarchie_documentaire, [E, P, _], lecture, ressource_externe, _)).
@@ -382,6 +387,76 @@ modes(V) :-
     ;   t(k_nomme(_, _, _, _, _, M2)), M2 \== M -> Det = mode_different_du_k_nomme(M, M2)
     ),
     v('INV-C3', primaire, mode(M), Det, V).
+
+% --- INV-K1, INV-K3, INV-X1, INV-X2 : les faits compilés (NOYAU_0_4.md, § 1.3) -----------------------------------------------------------
+% les faits visibles : sens(L, Cat, Cle, N), inclus(A, B), exhaustif(sens(L, Cat, Cle))
+fait_visible_compile(sens(L, Cat, Cle, C)) :- t(lexicalisation_k(C, Cat, Cle, _, L, _, _)).
+fait_visible_compile(sens(L, Cat, Cle, ouvert(Id))) :- t(ouvert_k(L, Cat, Cle, Id, _, _)).
+fait_visible_compile(inclus(A, B)) :- t(inclusion_k(A, B, _, _, _)).
+fait_visible_compile(exhaustif(sens(L, Cat, Cle))) :- t(exhaustif_k(L, Cat, Cle, _)).
+
+% INV-K1 : exactement un fondement par fait visible, aucun fondement sans fait, aucune hypothèse en mode attestees_seules
+k1(V) :-
+    (   setof(F, fait_visible_compile(F), Fs), member(Fait, Fs),
+        findall(Fo, t(fondement_k(Fait, Fo)), Fos),
+        (   Fos == [] -> Det = fondement_absent
+        ;   Fos = [_, _|_] -> Det = fondement_multiple
+        ),
+        v('INV-K1', primaire, Fait, Det, V)
+    ;   t(fondement_k(Fait, _)), \+ fait_visible_compile(Fait),
+        v('INV-K1', primaire, Fait, fondement_sans_fait_visible, V)
+    ;   t(mode_k(attestees_seules)), t(fondement_k(Fait, hypothese(N, _, _))),
+        v('INV-K1', primaire, Fait, hypothese_en_mode_attestees_seules(N), V)
+    ).
+
+% INV-K3 : aucun atome n'est à la fois un nœud et un mot qui a des sens dans une langue
+k3(V) :-
+    setof(N, noeud_compile(N), Ns), member(N, Ns), atom(N),
+    (   t(lexicalisation_k(_, Cat, N, _, L, _, _)) ; t(ouvert_k(L, Cat, N, _, _, _)) ),
+    v('INV-K3', primaire, N, noeud_et_mot_a_des_sens(L, Cat), V).
+
+noeud_compile(C) :- t(lexicalisation_k(C, _, _, _, _, _, _)).
+noeud_compile(ouvert(Id)) :- t(ouvert_k(_, _, _, Id, _, _)).
+noeud_compile(N) :- t(inclusion_k(A, B, _, _, _)), ( N = A ; N = B ).
+
+% l'inventaire compilé d'un (langue, catégorie, clé)
+inventaire_compile(L, Cat, Cle, Ids) :-
+    findall(I, ( t(lexicalisation_k(I, Cat, Cle, _, L, _, _)) ; t(ouvert_k(L, Cat, Cle, I, _, _)) ), Is), sort(Is, Ids).
+
+% les membres non attestés de l'inventaire d'un (langue, catégorie, clé) : les sens ouverts, les sens de fondement non attesté, et ceux que le mode retient
+membres_non_attestes(L, Cat, Cle, Ms) :-
+    findall(M, ( t(ouvert_k(L, Cat, Cle, M, _, _))
+               ; t(fondement_k(sens(L, Cat, Cle, M), Fo)), \+ Fo = attestee(_)
+               ; t(mot_retenu_k(L, Cat, Cle, _, Non)), member(M, Non) ), Ms0),
+    sort(Ms0, Ms).
+
+% l'inventaire compilé d'un (langue, catégorie, clé), mots retenus compris
+inventaire_complet(L, Cat, Cle, Ids) :-
+    findall(I, ( t(lexicalisation_k(I, Cat, Cle, _, L, _, _)) ; t(ouvert_k(L, Cat, Cle, I, _, _))
+               ; t(mot_retenu_k(L, Cat, Cle, Att, Non)), ( member(I, Att) ; member(I, Non) ) ), Is), sort(Is, Ids).
+
+% une relation d'exhaustivité que son statut effectif n'a pas rejetée
+relation_exhaustivite(Rel, L, Cat, Cle, Liste) :-
+    t(relation(Rel, exhaustivite, [L, Cat, Cle, Liste], _, _, _)),
+    \+ t(qualification(Rel, rejetee, _, _, _)).
+
+% INV-X1 : un exhaustif de fondement `attestee` n'a que des membres `attestee` ; une relation d'exhaustivité attestée (statut effectif `attestee`, non contestée) sur un inventaire
+% qui a un membre non attesté est une violation (le fait n'est pas compilé, ce que l'on rapporte)
+x1(V) :-
+    (   t(exhaustif_k(L, Cat, Cle, _)), t(fondement_k(exhaustif(sens(L, Cat, Cle)), attestee(_))),
+        membres_non_attestes(L, Cat, Cle, [M|_]),
+        v('INV-X1', primaire, exhaustif(sens(L, Cat, Cle)), membre_non_atteste(M), V)
+    ;   relation_exhaustivite(Rel, L, Cat, Cle, _), t(qualification(Rel, attestee, normal, _, _)),
+        membres_non_attestes(L, Cat, Cle, [M|_]),
+        v('INV-X1', primaire, relation(Rel), exhaustivite_attestee_sur_un_membre_non_atteste(L, Cat, Cle, M), V)
+    ).
+
+% INV-X2 : la liste déclarée égale l'inventaire compilé ; sinon le fait n'est pas compilé, et la violation est rapportée
+x2(V) :-
+    relation_exhaustivite(Rel, L, Cat, Cle, Liste),
+    ids_declares(Liste, Declares), inventaire_complet(L, Cat, Cle, Compile),
+    Declares \== Compile,
+    v('INV-X2', primaire, relation(Rel), liste_declaree_differente(L, Cat, Cle, declares(Declares), compiles(Compile)), V).
 
 % --- INV-E1 / E2 ----------------------------------------------------------------------------------------------------------
 % un ensemble attendu non vide qui est vide : une violation primaire (code 1). Une ressource déclarée, hors rédaction, a des

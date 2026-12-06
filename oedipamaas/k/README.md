@@ -34,13 +34,36 @@ rien n'est écrit sous le nom final (les sorties du diagnostic ont le suffixe `.
 | `transformer.pl`, `cles.pl` | K2 : clés (§ 4), alignements par pivot (proposés), votes (recalculables) |
 | `qualifier.pl` | jugements en ajout seul, recevabilité (INV-Q1), statut effectif, état contesté, adjudication (§ 3) |
 | `valider.pl` | K3 : les invariants du § 6.4, violations primaires, dérivées et signalements (§ 6.2) ; base indexée |
-| `compiler.pl` | K4 : le module de faits, la règle de passage (avec son domaine), l'inventaire de sens des mots, l'écriture atomique |
+| `compiler.pl` | K4 : le module de faits, la règle de passage (avec son domaine), l'inventaire de sens des (langue, clé), le fondement de chaque fait, l'exhaustivité, l'écriture atomique |
 | `lire_k.pl`, `format_k.pl` | la lecture sûre (liste de foncteurs et d'arités, sans `consult`, sans opérateur, `end_of_file.` refusé) |
-| `connaissances_k.pl`, `cle_noyau.pl` | l'interface du noyau (`docs/NOYAU.md`, § 2) sur la sortie compilée ; la clé historique des noms propres |
+| `connaissances_k.pl`, `cle_noyau.pl` | l'interface du noyau 0.4 (`docs/NOYAU_0_4.md`, § 1) sur la sortie compilée ; la clé historique des noms propres |
+| `adaptateur_historique.pl` | la même interface sur WordNet et WOLF (le K historique figé), avec les options de comparaison `exhaustivite(convention_d30)` et `wolf(convention_d30)` |
 | `construire.pl`, `commun_k.pl` | la commande, le verrou, le manifeste et le rapport ; les définitions communes |
 | `historique.pl` | l'historique des jugements hors de la sortie : chaîne d'empreintes, ajout seul (INV-J1) |
 
-## Le mode intérimaire `attestees_seules` (§ 7.1)
+## L'interface 0.4, et les deux modes (NOYAU_0_4.md, § 1 ; § 7.1 et § 7.2)
+
+L'interface de K (`connaissances_k`, `adaptateur_historique`) : `sens(L, Cat, Mot, N)`, `concept(N)`, `sous(A, B)` (= `inclus`, jamais une lexicalisation),
+`inclus(A, B)`, `exhaustif(sens(L, Cat, Mot))`, `fondement(Fait, F)`, `perimetre(P)`, `version(V)` ; `cle_de_nom/2`, `alias/2` et
+`distincts_documentes/3` inchangés. `sens/4` ne rend jamais le mot lui-même ; un sens ouvert est `ouvert(Id)`.
+`F` est `attestee(Prov)`, `postulat(Id, Prov)` ou `hypothese(Nature, Prov, conditions(Langue, Perimetre))` ; `Prov` est un terme clos `prov_k(Items, Jugements)`.
+
+Le mode se lit dans le K nommé (`k_nomme/6`, dernier argument) :
+- `attestees_seules` : seuls les faits certains ; **inventaire par langue** (E1) : un (langue, catégorie, clé) dont un sens est non attesté, contesté ou
+  ouvert n'a aucun sens et est compilé `mot_retenu_k(Langue, Cat, Cle, Att, Non)` ; `fondement/2` ne rend jamais d'hypothèse ; aucun `ouvert_k` ;
+- `complet` : toutes les relations non rejetées avec leur fondement ; un sens ouvert est le nœud `ouvert(Id)` (`ouvert_k/6`), sans aucun pas, qui compte
+  dans l'inventaire ; le rejet n'est compilé que comme trace (`sans_appui_k/6`).
+
+L'exhaustivité (`exhaustif_k/4`) ne vient que d'une relation `exhaustivite` jugée (`config(relation_exhaustivite, rx(Etiquette, L, Cat, Cle, Sens))`),
+d'un postulat de même forme, ou d'une règle d'exhaustivité attestée (`regle_exhaustivite/7`, par ressource et par langue) ; aucune n'est attestée dans les
+configurations livrées. Invariants (valider.pl, et au chargement) : INV-X1, INV-X2, INV-K1, INV-K2, INV-K3.
+
+Configurations livrées : `configs/verticale_04_attestees.pl` et `configs/verticale_04_complet.pl` (mêmes ressources, mêmes jugements et même historique que
+`verticale.pl`). Sorties : `/home/user/donnees/k/verticale_04_attestees` et `/home/user/donnees/k/verticale_04_complet`.
+
+Ce qui suit est le mode `attestees_seules`, dont les règles 2 et 5 sont remplacées par l'inventaire par langue.
+
+## Le mode `attestees_seules` (§ 7.1)
 
 L'interface K du noyau ne sait pas porter une hypothèse de connaissance (`connaissance_non_attestee`,
 `connaissance_contestee`). En attendant son extension (`K:fondement/2`, NOYAU 0.4) et la décision de la propriétaire, K est compilé
@@ -62,10 +85,10 @@ invisibles ne suffit pas : un mot qui a un sens attesté et d'autres sens propos
    - les clés de l'AAT qui sont des mots français (« sphinx », « triton »).
 
    Les passages sur les ressources entières se font par flux, avec pour seul index la liste triée des clés de l'extrait.
-   Si un seul sens est proposé, contesté ou ouvert, la clé n'a aucun sens dans `K:sens/3` : elle est compilée en
-   `mot_retenu_k(Cat, Cle, SensAttestes, SensNonAttestes)` (lisible par `connaissances_k:mot_retenu/4` et `qualification/6`),
+   Si un seul sens est proposé, contesté ou ouvert, la (langue, clé) n'a aucun sens dans `K:sens/4` : elle est compilée en
+   `mot_retenu_k(Langue, Cat, Cle, SensAttestes, SensNonAttestes)` (lisible par `connaissances_k:mot_retenu/5` et `qualification/6`),
    comptée au rapport. Un tel mot ne fonde rien, ni positif ni négatif : c'est plus faible que le § 3.4, où il fonderait une
-   hypothèse. (Le mot lui-même reste son propre sens, comme dans les K historiques : c'est l'égalité, pas une connaissance.)
+   hypothèse. (En 0.4, `sens/4` ne rend jamais le mot lui-même : le repli est fait par le noyau.)
    Dans la sortie de la verticale, aucun mot FRANÇAIS n'est monosémique dans ces ressources : les clés visibles du noyau
    sont toutes anglaises (des lemmes de WordNet et des libellés de l'AAT dont aucune ressource lue en entier ne connaît un autre
    sens, par exemple « artiodactyl »), et aucune clé française de l'extrait n'est visible (« lion », « félin », « licorne », « agneau »,
@@ -79,8 +102,8 @@ invisibles ne suffit pas : un mot qui a un sens attesté et d'autres sens propos
 4. **Un alias ou une distinction ne sont émis que pour une clé non ambiguë au-delà des individus de K.** `K:alias/2` et
    `K:distincts_documentes/3` portent sur des clés. Une clé qui est aussi la clé du noyau d'un lemme d'une ressource importée n'émet
    rien ; elle est compilée en `cle_ambigue_k(Cle, Individus, Causes)` (`individus_de_k`, `lemme(Ressource)`).
-5. **La langue d'une lexicalisation est gardée** (`lexicalisation_k/7`). `K:sens/3` n'a pas de langue : l'inventaire d'une clé est
-   l'union de toutes les langues. Le rapport compte les clés dont l'inventaire mêle plusieurs langues.
+5. **La langue d'une lexicalisation est gardée** (`lexicalisation_k/7`), et l'inventaire est **par langue** (E1, NOYAU_0_4.md) : l'union des langues de 0.3 est
+   abandonnée. Le rapport compte, par langue, les retenus et les (langue, clé) que E1 libère.
 6. **Le manifeste et `K:version/1` portent le mode et l'usage.** Le mode est lu dans le manifeste, et un mode inconnu est refusé.
    L'usage vaut `usage(tests)` quand un jugement vient d'un relecteur d'essai (`fixture_*`) : un tel K ne sert qu'aux tests.
 
@@ -156,5 +179,6 @@ individus) ne sont protégés que par la cohérence des empreintes, qui n'est pa
 ## Tests
 
 `tests/plunit/test_k_chaine.pl` (opérations, sur des entrées fabriquées), `tests/plunit/test_k_invariants.pl` (boîte noire, d'après
-la spécification) et `tests/plunit/test_k_verticale.pl` (de bout en bout, par `codage:coder` avec `k(connaissances_k)` ; relit la
-sortie si son manifeste correspond à la configuration, aux jugements et au code courants, sinon la reconstruit).
+la spécification) et `tests/plunit/test_k_verticale.pl` (de bout en bout, sur l'interface 0.4, dans les deux modes ; relit la
+sortie si son manifeste correspond à la configuration, aux jugements et au code courants, sinon la reconstruit) et `tests/plunit/test_k_adaptateur.pl`
+(l'adaptateur du K historique, sur une base d'essai).

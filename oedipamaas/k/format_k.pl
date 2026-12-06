@@ -69,8 +69,12 @@ type(source_j, ressource(N)) :- atom(N).
 type(statut, S) :- memberchk(S, [proposee, attestee, rejetee]).
 type(espece, E) :- memberchk(E, [lexicalisation, inclusion, partie, alias, distinction, incompatibilite,
                                  restriction_de_selection, typique, alignement_concept,
-                                 hyperonymie, instance, hierarchie_documentaire]).
+                                 hyperonymie, instance, hierarchie_documentaire, exhaustivite]).
 type(terme, T) :- nonvar(T), ground(T), donnee(T).
+% un sens ouvert (docs/NOYAU_0_4.md, § 1.4) : le nœud ouvert(Id), sans aucun pas ; la liste des sens déclarés d'une relation d'espèce
+% `exhaustivite` (§ 1.3) est une liste de concepts et de sens ouverts
+type(ouvert_t, ouvert(I)) :- atom(I).
+type(sens_decl, T) :- type(un_de([atom, ouvert_t]), T).
 
 donnee(T) :- atom(T), !.
 donnee(T) :- integer(T), !.
@@ -91,7 +95,8 @@ schema(k, concept/5, [texte, atom, atom, prov, attrs]).
 % cle(Ressource, Version, IdOrigine, CleRecherche, CleVote)
 schema(k, cle/5, [atom, atom, atom, atom, atom]).
 % relation(Id, Espece, Arguments, Methode, Origine, Provenance)
-schema(k, relation/6, [texte, espece, liste(un_de([eref, atom, entier])), methode, origine, prov]).
+% Pour l'espèce `exhaustivite` (NOYAU_0_4.md, § 1.3), les arguments sont [Langue, Categorie, Cle, ListeDesSensDeclares]
+schema(k, relation/6, [texte, espece, liste(un_de([eref, atom, entier, liste(sens_decl)])), methode, origine, prov]).
 % alignement(Id, Ressource, VersionSource, IdOrigineEntree, Pivot, VersionPivot, Cible, Methode, Statut, Via)
 schema(k, alignement/10, [texte, atom, atom, atom, atom, atom, atom, methode, statut, liste(atom)]).
 % vote(Id, CleVote, Concept, Entrees, Familles, Statut)
@@ -104,6 +109,9 @@ schema(k, postulat/6, [texte, atom, atom, atom, liste(atom), liste(atom)]).
 schema(k, individu/3, [texte, atom, liste(atom)]).
 % regle_passage(Id, Version, Enonce, Justification, De, Vers, ContreExemples)
 schema(k, regle_passage/7, [texte, atom, atom, atom, atom, atom, liste(atom)]).
+% regle_exhaustivite(Id, Version, Enonce, Justification, Ressource, Langue, ContreExemples) : « les inventaires de cette ressource, dans cette
+% langue, sont complets » (NOYAU_0_4.md, § 1.3 ; arbitrage Q1, option B) ; qualifiée comme la règle de passage
+schema(k, regle_exhaustivite/7, [texte, atom, atom, atom, atom, atom, liste(atom)]).
 % regle_statut(Id, Version, Enonce)
 schema(k, regle_statut/3, [texte, atom, atom]).
 % k_nomme(Nom, Ressources, StatutsAdmis, Postulats, Perimetre, Mode)
@@ -126,11 +134,24 @@ schema(k, familles_editoriales_k/1, [liste(atom)]).
 schema(k, relation_individus_k/5, [texte, espece_i, texte, texte, atom]).
 % postulat_retenu_k(Postulat, ClesRetenues) : un postulat qui porte sur une clé retenue est retenu avec elle (§ 7.1, règle 3)
 schema(k, postulat_retenu_k/2, [texte, liste(atom)]).
-% mot_retenu_k(Categorie, CleRecherche, SensAttestes, SensNonAttestes) : un mot dont l'inventaire de sens n'est pas tout attesté
-% (§ 7.1, règle 2) : aucun sens visible du noyau ; fait de qualification seulement
-schema(k, mot_retenu_k/4, [atom, atom, liste(texte), liste(texte)]).
+% mot_retenu_k(Langue, Categorie, CleRecherche, SensAttestes, SensNonAttestes) : un mot dont l'inventaire de sens, DANS CETTE LANGUE
+% (NOYAU_0_4.md, E1), n'est pas tout attesté (§ 7.1, règle 2, mode attestees_seules) : aucun sens visible du noyau ; fait de qualification
+% seulement
+schema(k, mot_retenu_k/5, [atom, atom, atom, liste(texte), liste(texte)]).
+% ouvert_k(Langue, Categorie, CleRecherche, Id, Ressource, Provenance) : un sens ouvert visible (mode complet) : le nœud ouvert(Id), sans aucun
+% pas, jamais attesté ; il compte dans l'inventaire (NOYAU_0_4.md, § 1.4)
+schema(k, ouvert_k/6, [atom, atom, atom, texte, atom, prov]).
+% exhaustif_k(Langue, Categorie, CleRecherche, Source) : l'inventaire de cette clé, dans cette langue, est complet (§ 1.3). Source :
+% relation(Rel) (une relation d'espèce `exhaustivite`) | postulat(P, Rel) | regle(IdRegle) (une règle d'exhaustivité attestée)
+schema(k, exhaustif_k/4, [atom, atom, atom, source_x]).
+type(source_x, relation(R)) :- type(texte, R).
+type(source_x, postulat(P, R)) :- type(texte, P), type(texte, R).
+type(source_x, regle(R)) :- type(texte, R).
+% fondement_k(Fait, Fondement) : le fondement d'un fait visible (NOYAU_0_4.md, § 1.2) ; Fait : sens(Langue, Cat, Cle, Concept) | inclus(A, B) |
+% exhaustif(sens(Langue, Cat, Cle)) ; Fondement : attestee(Prov) | postulat(Id, Prov) | hypothese(Nature, Prov, conditions(Langue, Perimetre))
+schema(k, fondement_k/2, [terme, terme]).
 % sans_appui_k(Relation, Espece, Arguments, Statut, Etat, Nature)  Nature : connaissance_non_attestee | connaissance_contestee | rejet
-schema(k, sans_appui_k/6, [texte, espece, liste(un_de([eref, atom, entier])), statut, atom, atom]).
+schema(k, sans_appui_k/6, [texte, espece, liste(un_de([eref, atom, entier, liste(sens_decl)])), statut, atom, atom]).
 % alias_k(Cle1, Cle2, Source, Relation, Provenance), distincts_k(Cle1, Cle2, Source, Relation, Provenance)
 schema(k, alias_k/5, [atom, atom, atom, texte, prov]).
 schema(k, distincts_k/5, [atom, atom, atom, texte, prov]).
@@ -171,6 +192,7 @@ schema(manifeste, fichier/5, [texte, atom, texte, texte, entier]).
 schema(manifeste, index/4, [texte, atom, texte, entier]).
 schema(manifeste, regle_statut/3, [texte, atom, atom]).
 schema(manifeste, regle_passage/7, [texte, atom, atom, atom, atom, atom, liste(atom)]).
+schema(manifeste, regle_exhaustivite/7, [texte, atom, atom, atom, atom, atom, liste(atom)]).
 schema(manifeste, empreinte_jugements/1, [texte]).
 schema(manifeste, empreinte_configuration/1, [texte]).
 schema(manifeste, empreinte_code/1, [texte]).
@@ -196,6 +218,7 @@ schema(config, postulat/6, [texte, atom, atom, atom, liste(atom), liste(atom)]).
 schema(config, individu/3, [texte, atom, liste(atom)]).
 schema(config, relation_individus/5, [texte, espece_i, texte, texte, atom]).
 schema(config, regle_passage/7, [texte, atom, atom, atom, atom, atom, liste(atom)]).
+schema(config, regle_exhaustivite/7, [texte, atom, atom, atom, atom, atom, liste(atom)]).
 schema(config, regle_statut/3, [texte, atom, atom]).
 schema(config, k_nomme/6, [texte, liste(atom), liste(atom), liste(atom), atom, atom]).
 schema(config, ressource/6, [texte, atom, atom, texte, atom, atom]).
