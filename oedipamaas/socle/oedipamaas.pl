@@ -348,19 +348,22 @@ echauffer_langue(L, T) :-
     version_k(L, Kq),
     codes_vers_json(L, reglage(100, 1, []), Codes, Kq, _).
 
-% --- Les mesures par phase et le délai : des enveloppes autour des prédicats du noyau, sans toucher à leurs règles -------
+% --- Les mesures par phase et le délai ------------------------------------------------------------------------------------
 %
 % Les coûts : le temps de mur de chaque appel de enrichir/3 et candidates/5 (indexation), satisfaire_lot/5 (raisonnement),
 % verifier/5 (verification), requete_compilee/8 (compilation : la lecture des requêtes compilées), cumulé par document.
+% Ce sont des enveloppes autour des prédicats du noyau, sans toucher à leurs règles.
 %
-% Le délai (4e précision). satisfaction:satisfaire/5 sait s'arrêter au bout de temps(S) en rendant
-% resultat(incomplet, [temps_depasse], incomplet), mais codage:coder/5 ne transmet que budget(N), et satisfaire_lot/5, que
-% codage appelle, n'honore pas temps(S). Le délai passe donc par l'enveloppe de satisfaction:resoudre_une/5 (une requête) :
-% passé le délai du document, une requête non commencée ou en cours rend ce même résultat du noyau
-% (resultat(incomplet, [temps_depasse], incomplet)), et codage:coder/5 en tire des codes « incomplet » (complet: faux) :
-% le document garde ce qu'il a calculé. Avant la satisfaction (enrichir, candidates) et pendant la lecture, le délai
-% interrompt la phase : le document est incomplet, sans code. La vérification des preuves trouvées n'est pas interrompue
-% par le délai : elle est bornée par la garde dure (2 * délai + 5000 ms), qui entoure le lecteur et le noyau.
+% Le délai (4e précision). Le délai doux est transmis au noyau : calcul_noyau_/6 passe l'échéance absolue du document
+% (le début du document + delai_ms) à codage:coder/5 par l'option echeance(T), que satisfaire_lot/5 contrôle aux points où
+% il consomme le budget et au début de chaque requête (satisfaction.pl). Échéance passée, une requête rend
+% resultat(incomplet, [temps_depasse], incomplet), et codage:coder/5 en tire des codes « incomplet » (complet: faux) : le
+% document garde ce qu'il a calculé. Il n'y a plus d'enveloppe sur satisfaction:resoudre_une/5 (jusqu'à la version qui
+% déclarait delai_doux: enveloppe_resoudre_une). La commande observe seulement les résultats de satisfaire_lot/5
+% (noter_retards/2) pour dire, dans la sortie, quelles notations ont été interrompues par le délai plutôt que par le
+% budget. Avant la satisfaction (enrichir, candidates) et pendant la lecture, le délai interrompt la phase : le document est
+% incomplet, sans code. La vérification des preuves trouvées n'est pas interrompue par le délai : elle est bornée par la garde
+% dure (2 * délai + 5000 ms), qui entoure le lecteur et le noyau.
 
 installer_mesures :-
     forall(member(M:H-Phase,
@@ -372,7 +375,7 @@ installer_mesures :-
            ( atom_concat(mesure_, Phase, Id),
              phase_du_cout(Phase, PhaseCour),
              wrap_predicate(M:H, Id, W, oedipamaas:mesure_phase(Phase, PhaseCour, W)) )),
-    wrap_predicate(satisfaction:resoudre_une(_, _, _, Q, IdR), delai_requete, W2, oedipamaas:delai_requete(Q, IdR, W2)),
+    wrap_predicate(satisfaction:satisfaire_lot(_, _, _, _, Rs), retards_requetes, W2, oedipamaas:noter_retards(Rs, W2)),
     wrap_predicate(verificateur:verifier(_, _, _, P, V), verdict_preuve, W3, oedipamaas:noter_verdict(P, V, W3)).
 
 % Le verdict du vérificateur par preuve (5e précision). codage.pl appelle verifier(K, G, Q, P, accepte) sur chaque preuve d'un
@@ -424,24 +427,12 @@ soft_appel(Phase, Goal) :-
         )
     ).
 
-% une requête sous le délai du document : passé le délai, le résultat est celui que le noyau donne à temps(S) dépassé
-delai_requete(Q, IdR, Goal) :-
-    (   delai_actif, nonvar(Q), Q = requete(Id, _)
-    ->  soft_restant(R),
-        (   R =< 0 -> requete_en_retard(Q, Id, IdR, Goal)
-        ;   catch(call_with_time_limit(R, Goal, delai), time_limit_exceeded(delai), requete_en_retard(Q, Id, IdR, Goal))
-        )
-    ;   call(Goal)
-    ).
-% une requête mal formée garde son erreur de compilation (le noyau la rend sans la calculer) : l'enveloppe ne la masque pas
-% en « incomplet »
-requete_en_retard(Q, Id, IdR, Goal) :-
-    (   requetes:bien_formee(Q, Es), Es \== []
-    ->  call(Goal)
-    ;   IdR = Id-resultat(incomplet, [temps_depasse], incomplet),
-        ( nb_current(ids_en_retard, L) -> true ; L = [] ),
-        nb_setval(ids_en_retard, [Id|L])
-    ).
+% Les requêtes que le délai du document a interrompues : celles dont le noyau a rendu resultat(incomplet, [temps_depasse],
+% incomplet) (le budget épuisé ne rend jamais [temps_depasse]). Seul le résultat de l'appel est lu ; rien n'est déduit d'ailleurs.
+noter_retards(Rs, Goal) :-
+    call(Goal),
+    forall(( is_list(Rs), member(Id-resultat(incomplet, [temps_depasse], incomplet), Rs) ),
+           ( nb_current(ids_en_retard, L) -> nb_setval(ids_en_retard, [Id|L]) ; nb_setval(ids_en_retard, [Id]) )).
 
 cout_cle(Phase, Cle) :- atom_concat(cout_, Phase, Cle).
 ajouter_cout(Phase, E) :- cout_cle(Phase, K), ( nb_current(K, V) -> true ; V = 0.0 ), V1 is V + E, nb_setval(K, V1).
@@ -472,9 +463,8 @@ versions_du_chemin(Ctx, Vs, V0) :-
 % le genre par défaut, le budget, le délai et la garde dure
 reglages(Ctx, _{refonte: Refonte, genre_par_defaut: G, surete: Surete, budget: B, delai_ms: D, garde_ms: Garde,
                 delai_doux: DelaiDoux, ancrage: Ancrage, sans_sens: SansSens, sens_en: SensEn}) :-
-    % le délai doux passe par une enveloppe de satisfaction:resoudre_une/5 (le noyau n'honore pas temps(S) en lot) ; la baseline
-    % n'a pas de délai doux
-    ( get_dict(raisonneur, Ctx, noyau) -> DelaiDoux = "enveloppe_resoudre_une" ; DelaiDoux = "aucun" ),
+    % le délai doux est transmis au noyau (l'option echeance(T) de satisfaire_lot/5) ; la baseline n'a pas de délai doux
+    ( get_dict(raisonneur, Ctx, noyau) -> DelaiDoux = "noyau" ; DelaiDoux = "aucun" ),
     ( getenv('OEDIPAMAAS_ANCRAGE', v1) -> Ancrage = "v1" ; Ancrage = "defaut" ),
     ( getenv('OEDIPAMAAS_SANS_SENS', _) -> SansSens = true ; SansSens = false ),
     ( getenv('OEDIPAMAAS_SENS_EN', premier) -> SensEn = "premier" ; SensEn = "tous" ),
@@ -609,7 +599,8 @@ calcul_noyau_(Doc, Phrases, Budget, Delai, Diag, Res) :-
     get_time(T1), ajouter_cout(lecture_propre, T1 - T0),
     (   Err == lecteur_en_echec -> Res = echec(analyse_impossible, "le lecteur n'a pas pu interpréter le texte")
     ;   Err \== [] -> term_string(Err, ES), Res = echec(assertions_invalides, ES)
-    ;   (   codage:coder(L, Fs, indexe, [budget(Budget)], Codes) -> true
+    ;   nb_getval(delai_echeance, Echeance),           % le délai doux : l'échéance absolue du document, transmise au noyau
+        (   codage:coder(L, Fs, indexe, [budget(Budget), echeance(Echeance)], Codes) -> true
         ;   throw(error(echec_du_noyau, _))
         ),
         nb_setval(phase_courante, traduction),

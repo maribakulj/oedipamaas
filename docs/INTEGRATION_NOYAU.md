@@ -213,7 +213,8 @@ défaut 9.**
     réglages `budget`, `delai_ms` et `garde_ms`.
   - **`satisfaction.necessaire`** vaut `null` quand la requête n'a pas de condition nécessaire : c'est sans objet, et ce
     n'est pas un échec.
-  - **Le délai doux passe par une enveloppe,** faute d'autre chemin sans modifier le noyau. `codage:coder/5` ne transmet
+  - **Le délai doux passe par une enveloppe,** faute d'autre chemin sans modifier le noyau. *(Remplacé le 06/12 par la
+    sixième précision : le délai est transmis au noyau. Ce paragraphe garde l'état de la 4e précision.)* `codage:coder/5` ne transmet
     pas `temps(S)` à `satisfaire_lot/5`, qui ne l'honore pas. Une enveloppe sur `satisfaction:resoudre_une/5` rend, une
     fois le délai passé, le résultat que le noyau rend lui-même pour `temps(S)` dépassé :
     `resultat(incomplet, [temps_depasse], incomplet)`.
@@ -255,11 +256,44 @@ défaut 9.**
   - **La sortie d'un document interrompu dépend du temps,** donc de la machine et du lot. L'indépendance au lot ne vaut que
     pour les documents complets. `complet: false` le signale déjà, et `qualification` le dit.
   - **`versions.reglages`** déclare le délai doux par enveloppe : `delai_doux: enveloppe_resoudre_une`. `qualification`
-    signale la limite de `ecartes` du noyau 0.3.
+    signale la limite de `ecartes` du noyau 0.3. *(Depuis le 06/12, la valeur est `noyau` : sixième précision.)*
   - **Le validateur refuse** un `delai_depasse` dont `champ` n'est pas nul.
   - **Une requête mal formée interrompue** garde son erreur de compilation. L'enveloppe ne la masque pas en `incomplet`.
+    *(Depuis le 06/12, c'est le noyau qui la rend telle quelle, sans l'enveloppe.)*
   - **Le chemin du noyau ne charge pas `raisonnement.pl`.** Seul le chemin historique le charge.
   - **Le README et le message d'usage** suivent les options réelles : `--delai-ms`, et non la clé interne.
+
+- **le délai doux transmis au noyau** (sixième précision, 06/12). Elle remplace l'enveloppe de la quatrième précision, avec
+  l'autorisation de la propriétaire : « je t'autorise à modifier le noyau pour lui transmettre explicitement le délai,
+  plutôt que de conserver l'enveloppe provisoire. Préserve les garanties relatives aux calculs interrompus et aux preuves
+  partielles. »
+  - **L'échéance est absolue.** La commande fixe l'échéance du document une fois, au début du document (début + `delai_ms`),
+    et la passe à `codage:coder/5` par l'option `echeance(T)` (`T` : un instant de `get_time/1`, en secondes). `coder/5` la
+    transmet à `satisfaire_lot/5` (et à `satisfaire/5`, qui honore aussi `echeance(T)`). Ce n'est pas une durée relative
+    recalculée à chaque requête : toutes les requêtes du document partagent la même échéance.
+  - **Le contrôle est coopératif.** Le noyau compare l'heure à l'échéance aux points où il consomme le budget (chaque appui
+    examiné) et au début de chaque requête. Il n'y a pas de `call_with_time_limit` dans le noyau pour l'échéance. À échéance
+    donnée, le calcul est déterministe ; seul l'instant où il s'arrête dépend de la machine. Le budget garde sa règle.
+  - **Le résultat d'une requête interrompue** est celui que le noyau rendait déjà pour `temps(S)` dépassé :
+    `resultat(incomplet, [temps_depasse], incomplet)`, même si une solution certifiable vraie avait été trouvée (voir NOYAU
+    § 4.5 pour la différence avec le budget). Une requête mal formée garde son erreur de compilation (`mal_formee` dans le
+    lot), un graphe invalide son erreur : l'échéance ne les masque pas.
+  - **Les garanties sont inchangées.** Un code dont le calcul est interrompu n'a jamais de conclusion négative ni
+    `etablie_sous_hypotheses` (D32), et son `satisfaction.necessaire` vaut `null`. Une preuve rendue avant l'échéance est
+    complète et passe par le vérificateur comme avant ; un calcul interrompu ne rend jamais de preuve partielle. La
+    vérification n'est jamais interrompue par le délai doux : seule la garde l'arrête.
+  - **Sans délai, la sortie ne change pas** : à `delai_ms` grand, les sorties sont identiques octet pour octet à celles de
+    l'enveloppe (hors `versions.regles`, empreinte des sources, et `versions.reglages.delai_doux`, `noyau` au lieu de
+    `enveloppe_resoudre_une`, ainsi que `couts_ms`).
+  - **`versions.reglages.delai_doux`** vaut `noyau` pour le noyau, `aucun` pour la baseline. L'ancienne valeur
+    `enveloppe_resoudre_une` n'est plus du vocabulaire du validateur (`protocole.pl`).
+  - **L'enveloppe de mesure et celle du verdict** (`satisfaire_lot/5` pour les coûts, `verifier/5` pour le verdict) restent.
+    La commande lit seulement les résultats de `satisfaire_lot/5` pour dire quelles notations le délai a interrompues
+    (`budget_interrompu` avec `delai_ms`, plutôt que `budget`).
+  - **Ce que la 6e précision ne change pas** : la phase avant la satisfaction (lecture, compilation) reste interrompue par le
+    délai de la commande, et la garde dure vaut toujours 2 * `delai_ms` + 5 000 ms.
+  - **La limite du contrôle coopératif :** l'arrêt n'a lieu qu'à un point de contrôle. Un calcul qui passerait longtemps sans
+    examiner d'appui ne s'arrête qu'à la garde. Les mesures sont dans la synthèse de la modification.
 
 **Les choix, avec l'option de l'analyse qu'ils retiennent :**
 

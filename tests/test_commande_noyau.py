@@ -237,8 +237,12 @@ def test_versions_et_reglages(sorties):
         # 4e précision : « delai_ms vaut 30 000 et le budget 300 000 appuis par requête » ; garde = 2 delai_ms + 5 000
         r = v["reglages"]
         assert r["budget"] == 300000 and r["delai_ms"] == 30000 and r["garde_ms"] == 65000, r
-        # 5e précision : `versions.reglages` déclare le délai doux par enveloppe
-        assert r["delai_doux"] == "enveloppe_resoudre_une", r
+        # 5e précision : `versions.reglages` déclare le délai doux : transmis au noyau (échéance de satisfaire_lot/5), non
+        # plus par l'enveloppe `enveloppe_resoudre_une` (historique)
+        assert r["delai_doux"] == "noyau", r
+    # la baseline n'a pas de délai doux : son délai est une interruption dure
+    for l in sorties["historique"][1]:
+        assert l["versions"]["reglages"]["delai_doux"] == "aucun", l["versions"]["reglages"]
 
 
 # --- les quatre dimensions ----------------------------------------------------------------------------------------
@@ -937,6 +941,33 @@ def test_necessaire_d_un_code_interrompu_n_est_jamais_faux(contre_exemples):
     assert faux == [], faux
     # un code dont le calcul est interrompu (`complet: false` à cause du délai) ne dit jamais `false` sur une nécessaire vraie
     assert all(c["satisfaction"]["necessaire"] in (True, None) for c in court["codes"] if c["notation"] in vrai_en_ref)
+
+
+def test_le_delai_transmis_au_noyau_garde_les_garanties_des_calculs_interrompus(contre_exemples):
+    """6e précision (06/12) : le délai doux est transmis au noyau (échéance absolue), non plus par une enveloppe. Les
+    garanties des calculs interrompus restent : un code dont le calcul est interrompu (`complet: false`) ou bien a le statut
+    `incomplet`, sans preuve (jamais une preuve partielle, jamais une conclusion négative), ou bien a une suffisante
+    terminée et une nécessaire interrompue, et alors `necessaire` est `null` ; la raison dit le délai (`delai_ms`) et non le
+    budget ; un code `etabli` garde des preuves vérifiées. Le document à 300 000 ms (complet) n'est pas interrompu."""
+    _, (court, ref), _ = contre_exemples["noyau"]
+    assert ref["versions"]["reglages"]["delai_doux"] == "noyau"
+    assert all(c["complet"] is True for c in ref["codes"]), "le calcul de référence est interrompu : " + str(ref["interruption"])
+    if court["complet"] is True or not court["codes"]:
+        pytest.skip("le document à 6 000 ms n'a pas été interrompu pendant la satisfaction sur cette machine : "
+                    "la propriété n'est pas exercée")
+    assert court["interruption"]["cause"] == "delai", court["interruption"]
+    interrompus = [c for c in court["codes"] if c["complet"] is False]
+    assert interrompus, "un document interrompu pendant la satisfaction a au moins un code incomplet"
+    for c in interrompus:
+        s = c["satisfaction"]
+        assert s["statut"] == "incomplet" or s["necessaire"] is None, (c["notation"], s["statut"], s["necessaire"])
+        if s["statut"] == "incomplet":
+            assert s["preuves"] == [] and not exploitable(c), c["notation"]
+        raisons = [r for r in c["raisons_non_etablissement"] if r["code"] == "budget_interrompu"]
+        assert raisons and raisons[0]["detail"] == {"delai_ms": 6000}, (c["notation"], c["raisons_non_etablissement"])
+    for c in court["codes"]:
+        if c["satisfaction"]["statut"] == "etabli":
+            assert c["satisfaction"]["preuves"] and all(p["verificateur"] == "accepte" for p in c["satisfaction"]["preuves"])
 
 
 def test_le_document_interrompu_a_null_pour_les_listes_non_calculees(contre_exemples):
