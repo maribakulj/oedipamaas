@@ -70,7 +70,7 @@ def cmd_expliquer(a):
 
 
 def main(argv=None):
-    p = argparse.ArgumentParser(prog="oedipamaas")
+    p = argparse.ArgumentParser(prog="oedipamaas-historique-0-2")
     s = p.add_subparsers(dest="cmd", required=True)
     b = s.add_parser("base", help="compiler la base depuis un clone de iconclass/data")
     b.add_argument("depot")
