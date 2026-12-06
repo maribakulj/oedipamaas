@@ -730,3 +730,141 @@ def test_export_porte_les_preuves_dans_l_ordre():
     for c in itertools.islice(Q.cas_aleatoires_04(3, 40), 40):
         st, ps = D.resultat_oracle(c)
         assert (len(ps) > 0) == (st in ("etablie", "etablie_sous_hypotheses"))
+
+
+# --- Le point 13 : `K:lexique_partiel(L)` ; le repli d'un mot sans `sens/4` n'est pas exhaustif (§ 3.1 à 3.3, D20) ----------
+# Un K à périmètre restreint déclare que, dans la langue L, un mot sans `sens/4` peut avoir des sens hors de son périmètre.
+# Le repli `mot(L, W)` est alors traité comme celui d'un mot retenu sans sens visible (point 9) : `sens_inventorie` en R1 ;
+# une négation qui le touche est au plus possible par lecture. Sans `lexique_partiel`, D20 est inchangé.
+
+Q_LION = ("type", "x", "lion")
+G_UN_LION = _graphe([("e1", "lion")])
+G_UN_LION_PAS_DE_LION = _graphe([("e1", "lion"), ("e2", "lion")], {"e2"})
+
+
+def _k_sans_lion(*langues):
+    """Un K sans aucun `sens/4` pour lion (ni pour aucun mot), qui déclare `lexique_partiel` pour les langues données."""
+    return Q.construire_k([], "complet", lexique_partiel=langues)
+
+
+def test_lexique_partiel_k_le_declare_par_langue():
+    """Point 13 : un K sans `lexique_partiel` vaut lexique_partiel vide ; la déclaration est par langue ; les modes dérivés la
+    gardent."""
+    assert Q.construire_k([], "complet").lexique_partiel == frozenset()
+    K = _k_sans_lion("en")
+    assert K.lexique_partiel == frozenset({"en"}) and K.est_lexique_partiel("en") and not K.est_lexique_partiel("fr")
+    assert K.attestees_seules().lexique_partiel == frozenset({"en"})
+    assert K.prive_des_non_certains().lexique_partiel == frozenset({"en"})
+    assert K.valider() == []
+
+
+def test_un_lion_sous_lexique_partiel_est_etablie_sous_hypotheses_avec_sens_inventorie():
+    """Point 13, § 3.2 : « a lion », sous `lexique_partiel(en)` et sans `sens/4` pour lion : R1 ajoute `sens_inventorie`."""
+    v = Q.vue(G_UN_LION, _k_sans_lion("en"), Q_LION, "en", "en")
+    assert v.statut == "etablie_sous_hypotheses"
+    assert [h for _, _, h in v.certifiables] == [(("hyp", "inventaire_non_exhaustif", ("sens_inventorie", "e1", "lion")),)]
+
+
+def test_un_lion_pas_de_lion_sous_lexique_partiel_est_une_negation_par_lecture():
+    """Point 13, § 3.3 : « a lion … no lion » sous `lexique_partiel` : la négation n'est pas certaine, elle est possible par
+    lecture (`negation_autre_sens`) ; ce n'est pas `contradictoire`. Aucune hypothèse de connaissance."""
+    K = _k_sans_lion("en")
+    assert K.classer_negation("en", "n", "lion", "en", "lion") == ("lecture",)
+    v = Q.vue(G_UN_LION_PAS_DE_LION, K, Q_LION, "en", "en")
+    assert v.statut == "etablie_sous_hypotheses" and not v.contradictoires and not v.fausses
+    (hyps,), = [[h for _, _, h in v.certifiables]]
+    assert hyps == (("hyp", "inventaire_non_exhaustif", ("sens_inventorie", "e1", "lion")),
+                    ("hyp", "lecture_sens", ("negation_autre_sens", "en", ("type", "e1", "lion"))))
+    assert all(h[1] not in Q.NATURES_CONNAISSANCE for h in hyps)
+
+
+def test_sans_lexique_partiel_le_comportement_d20_est_inchange():
+    """Point 13 : les mêmes cas sans `lexique_partiel` gardent D20 : « a lion » est `etablie` sans hypothèse, « a lion … no
+    lion » est `contradictoire` (négation certaine)."""
+    K = _k_sans_lion()
+    assert K.classer_negation("en", "n", "lion", "en", "lion") == ("certaine",)
+    v = Q.vue(G_UN_LION, K, Q_LION, "en", "en")
+    assert v.statut == "etablie" and [h for _, _, h in v.certifiables] == [()]
+    v = Q.vue(G_UN_LION_PAS_DE_LION, K, Q_LION, "en", "en")
+    assert v.statut == "contradictoire" and not v.certifiables
+
+
+def test_lexique_partiel_d_une_autre_langue_ne_change_rien():
+    """Point 13 : la déclaration est par langue (comme `sens/4`) : `lexique_partiel(fr)` ne touche pas un texte anglais ; et la
+    langue du texte compte pour le mot du texte, celle de la requête pour le type."""
+    K = _k_sans_lion("fr")
+    assert Q.vue(G_UN_LION, K, Q_LION, "en", "en").statut == "etablie"
+    assert Q.vue(G_UN_LION_PAS_DE_LION, K, Q_LION, "en", "en").statut == "contradictoire"
+    # la langue du mot : `mot(fr, lion)` et `mot(en, lion)` sont deux nœuds ; seul celui de la langue déclarée est partiel
+    Ken = _k_sans_lion("en")
+    assert Ken.classer_negation("fr", "n", "lion", "fr", "lion") == ("certaine",)
+    assert Ken.classer_negation("en", "n", "lion", "en", "lion") == ("lecture",)
+    assert Ken.classer_negation("en", "n", "lion", "fr", "lion") is None               # aucun couple relié
+
+
+def test_lexique_partiel_ne_touche_pas_un_mot_qui_a_des_sens():
+    """Point 13 : seul un mot SANS `sens/4` prend le repli non exhaustif ; un mot qui a des sens et un `exhaustif` certain
+    garde sa négation certaine, même sous `lexique_partiel`."""
+    K = Q.construire_k([("att", ("sens", "en", "n", "lion", "c1")), ("att", ("exhaustif", ("sens", "en", "n", "lion")))],
+                       "complet", lexique_partiel=("en",))
+    assert K.classer_negation("en", "n", "lion", "en", "lion") == ("certaine",)
+    assert Q.vue(G_UN_LION_PAS_DE_LION, K, Q_LION, "en", "en").statut == "contradictoire"
+    assert Q.vue(G_UN_LION, K, Q_LION, "en", "en").statut == "etablie"
+
+
+def test_lexique_partiel_et_mot_retenu_se_cumulent_sans_double_hypothese():
+    """Point 13 : un mot retenu (point 9) d'une langue `lexique_partiel` n'a qu'une hypothèse `sens_inventorie`."""
+    K = _k_bat("attestees_seules").avec_lexique_partiel(("en",))
+    v = Q.vue(G_UN_BAT, K, Q_BAT, "en", "en")
+    assert [h for _, _, h in v.certifiables] == [(("hyp", "inventaire_non_exhaustif", ("sens_inventorie", "e1", "bat")),)]
+    assert Q.vue(G_UN_BAT_PAS_DE_BAT, K, Q_BAT, "en", "en").statut == "etablie_sous_hypotheses"
+
+
+def test_inc3_ne_tient_pas_pour_exhaustif_le_repli_d_un_mot_de_lexique_partiel():
+    """§ 2 INC-3 (« dont l'inventaire du mot est certainement exhaustif », avec le point 13) : comme pour un mot retenu, deux
+    `negation_autre_sens` dont la négation touche le repli d'un `lexique_partiel` ne sont pas incompatibles."""
+    g = _graphe([("e1", "lion"), ("e2", "lion"), ("e3", "lion")], {"e3"})
+    q = ("et", [("type", "x", "lion"), ("type", "y", "lion")])
+    assert Q.vue(g, _k_sans_lion("en"), q, "en", "en").statut == "etablie_sous_hypotheses"
+    assert Q.vue(g, _k_sans_lion(), q, "en", "en").statut == "contradictoire"
+
+
+def test_lexique_partiel_sait_echouer(monkeypatch):
+    """Défaut injecté : `lexique_partiel` ignoré (repli D20 exhaustif). Les cas du point 13 changent de statut : le test n'est
+    pas vide."""
+    K = _k_sans_lion("en")
+    monkeypatch.setattr(Q.K04, "est_lexique_partiel", lambda self, L: False)
+    assert Q.vue(G_UN_LION_PAS_DE_LION, K, Q_LION, "en", "en").statut == "contradictoire"
+    assert Q.vue(G_UN_LION, K, Q_LION, "en", "en").statut == "etablie"
+
+
+def test_le_generateur_exerce_le_point_13_sans_en_faire_la_majorite():
+    """Le générateur (et donc le différentiel) tire des K `lexique_partiel`, en minorité ; les graphes, K et requêtes tirés sont
+    ceux d'avant le point 13 (hors le gabarit des K `lexique_partiel`) ; `lexique_partiel` change des statuts et ajoute des `sens_inventorie` et des négations par
+    lecture. `tout_certain` n'en tire jamais (§ 8 (iv))."""
+    c = Q.couverture_lexique_partiel(1500, 20261206)
+    assert 0.1 < c["avec_lexique_partiel"] / c["cas"] < 0.35, c
+    assert c["change"] > 20 and c["change_statut"] > 5, c
+    assert c["sens_inventorie_en_plus"] > 0 and c["negation_par_lecture_en_plus"] > 0, c
+    avant = list(Q.cas_aleatoires_04(11, 80, lexique_partiel=False))
+    apres = list(Q.cas_aleatoires_04(11, 80))
+    cle = lambda c: (c.LT, c.LQ, c.mode, c.K.sens, c.K.fond)
+    assert [cle(c) for c in avant] == [cle(c) for c in apres]                  # K, langues et modes : ceux d'avant
+    assert [(c.g, c.f) for c, d in zip(avant, apres) if not d.K.lexique_partiel] == \
+        [(c.g, c.f) for c in apres if not c.K.lexique_partiel]                 # sans `lexique_partiel` : cas identiques
+    assert all(not c.K.lexique_partiel for c in avant) and any(c.K.lexique_partiel for c in apres)
+    assert all(not c.K.lexique_partiel for c in Q.cas_aleatoires_04(11, 80, tout_certain=True))
+
+
+def test_export_differentiel_transmet_lexique_partiel(tmp_path):
+    """L'export écrit `k04_diff_lexique_partiel(NomK, [Langues])` pour les K qui la déclarent, relu par le lecteur de termes ;
+    le pilote en fait des `lexique_partiel/1` du module de K."""
+    import differentiel_04 as D
+    cas = list(Q.cas_aleatoires_04(7, 120))
+    avec = [c for c in cas if c.K.lexique_partiel]
+    assert avec and len(avec) < len(cas) / 2
+    D.exporter(cas, str(tmp_path / "e.pl"))
+    texte = (tmp_path / "e.pl").read_text(encoding="utf-8")
+    assert texte.count("k04_diff_lexique_partiel(kd") == len({id(c.K_complet or c.K) for c in avec})
+    assert D.relire(str(tmp_path / "e.pl"), cas) == 0
+    assert "lexique_partiel(M" in D.PILOTE.replace("assertz(M:lexique_partiel(L))", "lexique_partiel(M")

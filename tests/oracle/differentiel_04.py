@@ -6,7 +6,10 @@ Ce module prépare le différentiel sans l'implémenter contre le code des moteu
      `attestees_seules` ; gabarits qui éprouvent INC-1 à INC-4) ;
   2. l'export : `exporter(cas, chemin)` écrit un fichier de DONNÉES Prolog au format du harnais de cas_0_4.pl :
         k04_diff(NomK, [att(F) | prop(F) | cont(F) | post(Id, F), ...])               % K complet
+        k04_diff_lexique_partiel(NomK, [Langue, ...])                                 % seulement si K déclare lexique_partiel (corr. 13)
         cas_diff(Id, NomK, Mode, LT, LQ, Faits, requete(q, Formule), attendu(Statut, Preuves))
+     (`k04_diff_lexique_partiel` : les langues L pour lesquelles le K déclare `K:lexique_partiel(L)`, point 13 du contrat ; le pilote
+     les ajoute au module de K après `construire_k`, et le K de chaque mode les porte ; sans ce fait, un K sans `lexique_partiel`)
      (graphe en marqueurs neg/1, mod/2, por/2, enon/2 ; Preuves : les preuves de l'oracle, dans l'ordre standard des termes
      `preuve/6` ; la liste vide hors `etablie` et `etablie_sous_hypotheses`). Le harnais construit K (le mode `attestees_seules` se dérive du K complet) et le graphe comme pour cas_0_4.pl ;
   3. l'appel (interface prévue, non exécutée ici) : `satisfaction:satisfaire(K, G, requete(q, F), [langue_requete(LQ)], R)` et
@@ -117,13 +120,16 @@ def exporter(cas: list, chemin: str):
     """Écrit les cas (liste de `Cas04`) et leur résultat d'oracle."""
     vus = {}
     with open(chemin, "w", encoding="utf-8") as f:
-        f.write(":- encoding(utf8).\n:- discontiguous k04_diff/2, cas_diff/8.\n")
+        f.write(":- encoding(utf8).\n:- discontiguous k04_diff/2, k04_diff_lexique_partiel/2, cas_diff/8.\n")
         for i, c in enumerate(cas):
             kc = c.K_complet or c.K
-            nom = vus.get(id(kc))
+            lp = tuple(sorted(c.K.lexique_partiel))                 # corr. 13 : une propriété du K du cas, pas de ses faits
+            nom = vus.get((id(kc), lp))
             if nom is None:
-                nom = vus[id(kc)] = f"kd{len(vus)}"
+                nom = vus[(id(kc), lp)] = f"kd{len(vus)}"
                 f.write(f"k04_diff({nom}, [{', '.join(Q.pl(e) for e in faits_k(kc))}]).\n")
+                if lp:
+                    f.write(f"k04_diff_lexique_partiel({nom}, [{', '.join(lp)}]).\n")
             st, ps = resultat_oracle(c)
             gr = ", ".join(Q.pl(x) for x in faits_graphe(c.g))
             f.write(f"cas_diff(g{i}, {nom}, {c.mode}, {c.LT}, {c.LQ}, [{gr}], requete(q, {O.pl_formule(c.f)}), "
@@ -173,14 +179,18 @@ PILOTE = r"""
 :- use_module(library(yall)).
 :- use_module('%(harnais)s', [construire_k/4, graphe_de/3]).
 %(chargements)s
-:- dynamic k04_diff/2, cas_diff/8.
-:- discontiguous k04_diff/2, cas_diff/8.
+:- dynamic k04_diff/2, k04_diff_lexique_partiel/2, cas_diff/8.
+:- discontiguous k04_diff/2, k04_diff_lexique_partiel/2, cas_diff/8.
 :- consult('%(donnees)s').
 
 k_diff(Nom, Mode, M) :-
     atomic_list_concat([kd, Nom, Mode], '_', M),
     (   current_module(M) -> true
-    ;   k04_diff(Nom, Fs), construire_k(M, Nom, Mode, Fs)
+    ;   k04_diff(Nom, Fs), construire_k(M, Nom, Mode, Fs),
+        %% point 13 : K:lexique_partiel(L), pour chaque langue déclarée par les données ; le prédicat est dynamique, vide sans
+        %% déclaration (un K qui ne la définit pas vaut lexique_partiel vide)
+        dynamic(M:lexique_partiel/1),
+        forall(( k04_diff_lexique_partiel(Nom, Ls), member(L, Ls) ), assertz(M:lexique_partiel(L)))
     ).
 
 %% le graphe, comme tests/plunit/test_noyau_semantique.pl (graphe_cas/2) : le marqueur alternative_de(A, B) devient
@@ -283,7 +293,7 @@ def rapport(mesures: dict) -> tuple:
 
 LECTEUR_DIFF = Q.LECTEUR.replace("dump(S, 'cas', cas04(_, _, _, _, _, _, _, _, _, _, _))",
                                  "dump(S, 'cas', cas_diff(_, _, _, _, _, _, _, _))").replace(
-    "dump(S, 'k04', k04(_, _))", "dump(S, 'k04', k04_diff(_, _))").replace(
+    "dump(S, 'k04', k04(_, _))", "dump(S, 'k04', k04_diff(_, _)), dump(S, 'lexique_partiel', k04_diff_lexique_partiel(_, _))").replace(
     "dump(S, 'variantes', k04_variante(_, _, _, _)),", "").replace(
     "dump(S, 'mutations', mutation04(_, _, _, _))", "true")
 
@@ -303,9 +313,10 @@ def relire(chemin: str, cas: list) -> int:
         with open(sortie, encoding="utf-8") as f:
             donnees = {k: [Q._vers_termes(t) for t in v] for k, v in ast.literal_eval(f.read()).items()}
     bases = {t[1]: t[2] for t in donnees["k04"]}
+    lexiques = {t[1]: tuple(t[2]) for t in donnees["lexique_partiel"]}
     desaccords = 0
     for (_, cid, nomk, mode, LT, LQ, faits, requete, attendu) in donnees["cas"]:
-        K = Q.construire_k(list(bases[nomk]), mode, nomk)
+        K = Q.construire_k(list(bases[nomk]), mode, nomk, lexique_partiel=lexiques.get(nomk, ()))
         try:
             v = Q.vue(Q.construire_graphe(faits), K, Q.construire_requete(requete), LT, LQ,
                       passages=passages_depuis_faits(faits))

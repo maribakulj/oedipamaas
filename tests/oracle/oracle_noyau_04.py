@@ -18,6 +18,10 @@ Le mode 0.4 est ce module. Ce qui change, par section du contrat :
   corr. 9       (« Corrections de l'orchestrateur après l'audit de sûreté », point 9 ; § 1.4, § 3.1 à 3.3) : la primitive
                 `K:retenu(L,Cat,Mot)` ; le repli `mot(L,W)` d'un mot retenu n'est pas exhaustif : `sens_inventorie` en R1,
                 une négation qui le touche est au mieux possible par lecture ; un K sans `retenu` vaut retenu vide ;
+  corr. 13      (§ 3.1 à 3.3, D20) : la primitive `K:lexique_partiel(L)` : dans la langue L, un mot sans `sens/4` peut avoir des
+                sens dans des ressources hors du périmètre du K ; son repli `mot(L,W)` est traité comme celui d'un mot retenu sans
+                sens visible (`sens_inventorie` en R1 ; une négation qui le touche est au plus possible par lecture) ; un K sans
+                `lexique_partiel` vaut lexique_partiel vide (D20 inchangé : `K04.repli_non_exhaustif`) ;
   corr. 11      l'ordre des preuves d'un résultat : l'ordre standard des termes `preuve/6` (`cle_standard`, `Vue04.preuves`) ;
   corr. 12      les faits d'un chemin forment un ensemble : sens(LT,Cat,W,S0) et sens(LQ,Cat,T,Sn) ne font qu'un fait quand le
                 type a le même mot et la même langue que l'assertion et que S0 = Sn (`chemin_canon`) ;
@@ -182,15 +186,18 @@ class K04:
                   ('hypothese', Nature, Prov, Conditions)
     retenu      : triplets (L, Cat, Mot) (K:retenu/3, corr. 9) : des sens du mot existent dans les ressources, non visibles
                   dans ce mode. Vide en `complet`, et par défaut (un K sans `retenu` vaut retenu vide).
+    lexique_partiel : les langues L (K:lexique_partiel/1, corr. 13) dans lesquelles un mot sans `sens/4` peut avoir des sens
+                  dans des ressources hors du périmètre de K. Vide par défaut (un K sans `lexique_partiel` vaut vide).
     concepts    : les nœuds de la hiérarchie (K:concept/1)
     noms        : O.Connaissances pour les noms (cles, alias, distincts_documentes : inchangés en tranche 1) ;
                   None : cle_de_nom = majuscules, aucun alias ni distinction documentaire.
     """
 
     def __init__(self, sens, sous, inclus, exhaustif, fond, concepts, noms=None, perimetre="essai",
-                 version="oracle_04", mode="complet", nom="k04", retenu=()):
+                 version="oracle_04", mode="complet", nom="k04", retenu=(), lexique_partiel=()):
         self.sens = frozenset(sens)
         self.retenu = frozenset(retenu)
+        self.lexique_partiel = frozenset(lexique_partiel)
         self.sous = frozenset(sous)
         self.inclus = frozenset(inclus)
         self.exhaustif = frozenset(exhaustif)
@@ -244,10 +251,21 @@ class K04:
         """K:retenu(L,Cat,Mot) (corr. 9, § 1.4) : le repli `mot(L,W)` de ce mot n'est pas exhaustif."""
         return (L, cat, w) in self.retenu
 
+    def est_lexique_partiel(self, L) -> bool:
+        """K:lexique_partiel(L) (corr. 13, § 3.1 à 3.3) : dans la langue L, un mot sans `sens/4` peut avoir des sens dans des
+        ressources hors du périmètre de K."""
+        return L in self.lexique_partiel
+
+    def repli_non_exhaustif(self, L, cat, w) -> bool:
+        """Le repli `mot(L,W)` de (L,Cat,W) n'est pas un inventaire exhaustif : le mot est sans `sens/4` et il est retenu
+        (corr. 9), ou sa langue est déclarée `lexique_partiel` (corr. 13 : « traité comme celui d'un mot retenu sans sens
+        visible »)."""
+        return self.repli(L, cat, w) and (self.est_retenu(L, cat, w) or self.est_lexique_partiel(L))
+
     def repli_exhaustif(self, L, cat, w) -> bool:
         """Le repli D20 `mot(L,W)` d'un mot absent de toute ressource, certainement exhaustif (§ 3.1, § 3.3) ; jamais celui
-        d'un mot retenu (corr. 9)."""
-        return self.repli(L, cat, w) and not self.est_retenu(L, cat, w)
+        d'un mot retenu (corr. 9) ni d'un mot d'une langue `lexique_partiel` (corr. 13)."""
+        return self.repli(L, cat, w) and not self.repli_non_exhaustif(L, cat, w)
 
     def inventaire_certain(self, L, cat, w) -> bool:
         """L'inventaire de (L,Cat,W) est certainement exhaustif : un `exhaustif` certain, ou un repli D20 de mot non retenu."""
@@ -364,8 +382,8 @@ class K04:
         # en « possible par lecture » (ci-dessous), car elle n'est pas certaine
         cond_T = est_noeud or self.repli(LA, cat, T) or self.exh_certain(LA, cat, T)
         cond_W = self.repli(LT, cat, W2) or self.exh_certain(LT, cat, W2)
-        touche_retenu = (not est_noeud and self.est_retenu(LA, cat, T) and self.repli(LA, cat, T)) or (
-            self.est_retenu(LT, cat, W2) and self.repli(LT, cat, W2))
+        # corr. 13 : de même pour le repli d'un mot sans `sens/4` d'une langue `lexique_partiel`
+        touche_retenu = (not est_noeud and self.repli_non_exhaustif(LA, cat, T)) or self.repli_non_exhaustif(LT, cat, W2)
         ok_n = {n: self.sens_certain(LA, cat, T, n) for n in N}
         ok_s = {s: self.sens_certain(LT, cat, W2, s) for s in S}
         rel_c = {(n, s): s in self.atteint(n, True) for n in N for s in S}
@@ -460,7 +478,14 @@ class K04:
         exh = {(f[1][1], f[1][2], f[1][3]) for f in gardes if f[0] == "exhaustif"}
         concepts = {n for (_, _, _, n) in sens} | {x for p in sous for x in p}
         return K04(sens, sous, inclus, exh, {f: self.fond[f] for f in gardes}, concepts & (self.concepts | concepts),
-                   self.noms, self.perimetre, self.version, mode, self.nom, retenu)
+                   self.noms, self.perimetre, self.version, mode, self.nom, retenu, self.lexique_partiel)
+
+    def avec_lexique_partiel(self, langues):
+        """Le même K, qui déclare `lexique_partiel(L)` pour chaque L de `langues` (corr. 13), sans autre changement."""
+        k = copy.copy(self)
+        k.lexique_partiel = frozenset(langues)
+        k._caches = {}
+        return k
 
     def valider(self) -> list:
         """§ 1.3 : INV-X1, INV-K1, INV-K2, INV-K3 (INV-X2 est vrai par construction : l'inventaire est compilé) ; corr. 9 :
@@ -670,8 +695,9 @@ class Ctx:
                         hyps[K.hyp_connaissance(fx)] = set()
                 else:
                     hyps[("hyp", "inventaire_non_exhaustif", ("sens_inventorie", occ_id, W))] = set()
-            elif K.est_retenu(LT, cat, W):
+            elif K.repli_non_exhaustif(LT, cat, W):
                 # corr. 9 (§ 3.2) : le repli d'un mot retenu n'est pas exhaustif ; pas de fait `exhaustif` à citer
+                # corr. 13 : de même sous `lexique_partiel(LT)`
                 hyps[("hyp", "inventaire_non_exhaustif", ("sens_inventorie", occ_id, W))] = set()
             chemins = Liste(Liste(chem[s][0]) for s in sens)
             for s0 in sens:
@@ -1294,10 +1320,11 @@ def fondement_de(marque, fait, *id_postulat):
     raise ValueError(marque)
 
 
-def construire_k(entrees, mode: str = "complet", nom: str = "k") -> K04:
+def construire_k(entrees, mode: str = "complet", nom: str = "k", lexique_partiel=()) -> K04:
     """Le constructeur du harnais : `entrees` = [att(F) | prop(F) | cont(F) | post(Id, F)] ; un `inclus(A,B)` rend aussi
     `sous(A,B)` visible, avec son fondement ; concept(N) pour tout N cible d'un sens/4 ou argument d'un sous/inclus ;
-    mode `attestees_seules` : les faits non certains retirés, et le mot retenu par langue (`K04.attestees_seules`)."""
+    mode `attestees_seules` : les faits non certains retirés, et le mot retenu par langue (`K04.attestees_seules`).
+    `lexique_partiel` (corr. 13) : les langues pour lesquelles K déclare `lexique_partiel/1` (aucune par défaut : D20 inchangé)."""
     sens, sous, inclus, exh, fond = set(), set(), set(), set(), {}
     for e in entrees:
         marque = e[0]
@@ -1321,7 +1348,8 @@ def construire_k(entrees, mode: str = "complet", nom: str = "k") -> K04:
         else:
             raise ValueError(fait)
     concepts = {n for (_, _, _, n) in sens} | {x for p in sous for x in p}
-    k = K04(sens, sous, inclus, exh, fond, concepts, None, "essai", f"essai_0_4({nom}, complet)", "complet", nom)
+    k = K04(sens, sous, inclus, exh, fond, concepts, None, "essai", f"essai_0_4({nom}, complet)", "complet", nom,
+            lexique_partiel=lexique_partiel)
     return k.attestees_seules() if mode == "attestees_seules" else k
 
 
@@ -1665,6 +1693,23 @@ def gabarit(rng: random.Random, K: K04, LT: str, LQ: str):
     return _graphe_entites(ent, {"e1"}), ("type", "x", T)
 
 
+def gabarit_lexique_partiel(rng: random.Random, K: K04, LT: str, LQ: str):
+    """Corr. 13 : un (graphe, requête) sur un mot sans `sens/4` de la langue du texte, quand LT est `lexique_partiel` et que la
+    requête est dans la même langue : « un w » seul, « un w … pas de w » ou « un w … pas de u » (u : un mot quelconque), le type
+    demandé étant w. None si K ne s'y prête pas. Tiré par un générateur à part (`cas_aleatoires_04`)."""
+    if LQ != LT or not K.est_lexique_partiel(LT):
+        return None
+    sans = sorted(w for w in MOTS if K.repli(LT, "n", w))
+    if not sans:
+        return None
+    w = rng.choice(sans)
+    v = rng.choice(("seul", "nie_meme", "nie_meme", "nie_autre"))
+    if v == "seul":
+        return _graphe_entites([("e1", w)]), ("type", "x", w)
+    u = w if v == "nie_meme" else rng.choice(MOTS)
+    return _graphe_entites([("e1", w), ("e2", u)], {"e2"}), ("type", "x", w)
+
+
 @dataclass
 class Cas04:
     g: O.Graphe
@@ -1863,13 +1908,33 @@ def _formule04(rng, g, profondeur, K=None, LT=None, LQ=None):
     return (op, [_formule04(rng, g, profondeur - 1, K, LT, LQ) for _ in range(n)])
 
 
-def cas_aleatoires_04(graine: int, n: int, tout_certain: bool = False):
+P_LEXIQUE_PARTIEL = 0.2     # la part des K tirés qui déclarent `lexique_partiel` (corr. 13) : une minorité, jamais la majorité
+
+
+def lexique_partiel_tire(graine: int, i: int) -> frozenset:
+    """Les langues `lexique_partiel` du K du cas i (corr. 13) : vides pour 80 % des cas ; sinon le français, l'anglais ou les
+    deux (2 / 5, 2 / 5, 1 / 5). Tirées par un générateur À PART (graine, i), pour ne pas déplacer le flux du générateur
+    principal : les graphes, K et requêtes tirés sont ceux d'avant le point 13."""
+    r = random.Random(f"lexique_partiel:{graine}:{i}")
+    if r.random() >= P_LEXIQUE_PARTIEL:
+        return frozenset()
+    x = r.random()
+    return frozenset(("fr",) if x < 0.4 else ("en",) if x < 0.8 else LANGUES)
+
+
+def cas_aleatoires_04(graine: int, n: int, tout_certain: bool = False, lexique_partiel: bool = True):
     """n cas à graine fixe : un `Cas04` (graphe, K, requête, LT, LQ, mode). Un K sur quatre est dans le mode
     `attestees_seules` (dérivé du K complet tiré) ; `tout_certain` : K sans aucun fait non certain. Un cas sur deux suit un
-    gabarit (`gabarit`), les autres sont tirés au hasard (`graphe_aleatoire_04`, `requete_aleatoire_04`)."""
+    gabarit (`gabarit`), les autres sont tirés au hasard (`graphe_aleatoire_04`, `requete_aleatoire_04`).
+    Corr. 13 : un K sur cinq environ déclare `lexique_partiel` pour une langue ou deux (`lexique_partiel_tire`), dans les deux
+    modes (et `gabarit_lexique_partiel`) ; jamais avec `tout_certain` (un K tout certain n'a aucune hypothèse de connaissance, § 8 (iv), et un repli
+    `lexique_partiel` ajoute `sens_inventorie`) ; `lexique_partiel=False` rend les cas d'avant le point 13 (mesure)."""
     rng = random.Random(graine)
-    for _ in range(n):
+    for i in range(n):
         K = k04_aleatoire(rng, tout_certain, "propre" if rng.random() < 0.5 else "mixte")
+        lp = lexique_partiel_tire(graine, i) if lexique_partiel and not tout_certain else frozenset()
+        if lp:
+            K = K.avec_lexique_partiel(lp)
         mode = "complet" if tout_certain or rng.random() < 0.75 else "attestees_seules"
         K_complet = K
         if mode == "attestees_seules":
@@ -1884,7 +1949,46 @@ def cas_aleatoires_04(graine: int, n: int, tout_certain: bool = False):
         else:
             g, f = gf
             assert O.bien_formee(f), f
+        if lp:
+            # corr. 13 : sur les K `lexique_partiel`, deux cas sur cinq reprennent un gabarit sur un mot sans `sens/4` (tiré par un
+            # générateur à part : le flux principal, donc les cas des K sans `lexique_partiel`, ne bouge pas). Sans lui, un mot
+            # du texte sans sens visible n'est presque jamais celui de la requête.
+            rl = random.Random(f"gabarit_lexique_partiel:{graine}:{i}")
+            alt = gabarit_lexique_partiel(rl, K, LT, LQ) if rl.random() < 0.4 else None
+            if alt is not None:
+                g, f = alt
         yield Cas04(g, K, f, LT, LQ, mode, tout_certain, K_complet)
+
+
+def couverture_lexique_partiel(n: int = 1500, graine: int = 20261206) -> dict:
+    """Corr. 13 : combien de cas tirés ont un K `lexique_partiel` (part du total), combien changent de statut ou d'hypothèses
+    quand K est pris sans `lexique_partiel` (le repli D20 exhaustif, comme avant le point 13), combien portent un
+    `sens_inventorie` ou une négation par lecture qu'ils n'avaient pas, et combien perdent un `contradictoire`/`etablie`."""
+    res = {"cas": 0, "avec_lexique_partiel": 0, "mal_formes": 0, "change": 0, "change_statut": 0,
+           "sens_inventorie_en_plus": 0, "negation_par_lecture_en_plus": 0, "transitions": {}}
+    for cas in cas_aleatoires_04(graine, n):
+        res["cas"] += 1
+        if not cas.K.lexique_partiel:
+            continue
+        res["avec_lexique_partiel"] += 1
+        try:
+            v = vue(cas.g, cas.K, cas.f, cas.LT, cas.LQ)
+        except O.MalFormee:
+            res["mal_formes"] += 1
+            continue
+        v0 = vue(cas.g, cas.K.avec_lexique_partiel(()), cas.f, cas.LT, cas.LQ)
+        if (v.statut, sorted(v.certifiables, key=repr)) == (v0.statut, sorted(v0.certifiables, key=repr)):
+            continue
+        res["change"] += 1
+        if v.statut != v0.statut:
+            res["change_statut"] += 1
+            t = f"{v0.statut} -> {v.statut}"
+            res["transitions"][t] = res["transitions"].get(t, 0) + 1
+        h1 = {h[2][0] for _, _, hs in v.certifiables for h in hs}
+        h0 = {h[2][0] for _, _, hs in v0.certifiables for h in hs}
+        res["sens_inventorie_en_plus"] += "sens_inventorie" in h1 - h0
+        res["negation_par_lecture_en_plus"] += "negation_autre_sens" in h1 - h0
+    return res
 
 
 def couverture_retenu(n: int = 1500, graine: int = 20261206) -> dict:
@@ -2174,7 +2278,7 @@ if __name__ == "__main__":
     import argparse
     import json
     ap = argparse.ArgumentParser(description="Oracle NOYAU 0.4 : cas, régression, propriétés")
-    ap.add_argument("action", choices=("cas", "regression", "proprietes", "couverture", "retenu", "point10"))
+    ap.add_argument("action", choices=("cas", "regression", "proprietes", "couverture", "retenu", "point10", "lexique_partiel"))
     ap.add_argument("-n", type=int, default=5000)
     ap.add_argument("--graine", type=int, default=20261206)
     ap.add_argument("--jeu", choices=("oracle", "gen"), default="oracle")
@@ -2190,6 +2294,8 @@ if __name__ == "__main__":
     elif a.action == "proprietes":
         res = proprietes(a.n, a.graine)
         print(json.dumps(res, default=str, ensure_ascii=False, indent=1))
+    elif a.action == "lexique_partiel":
+        print(couverture_lexique_partiel(a.n, a.graine))
     elif a.action == "retenu":
         print(couverture_retenu(a.n, a.graine))
     elif a.action == "point10":
