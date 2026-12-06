@@ -217,7 +217,11 @@ garde deux choses distinctes :
 - l'hypothèse de nature `convention`, pour ce que la sémantique n'a pas fixé : par exemple que l'imminent compte comme
   en cours.
 
-`docs/ONTOLOGIE_EVENTUALITES.md`, § 1.2 range la phase préparatoire dans l'en cours.
+**La convention de l'imminence est tranchée** (D3, 29/11). L'action préparatoire, l'événement projeté et l'événement
+commencé sont distincts : l'imminent ne compte pas comme en cours. Une définition qui demande l'événement en cours vaut
+donc N devant une préparation (§ 3, « l'imminence »). `docs/ONTOLOGIE_EVENTUALITES.md`, § 1.2, est aligné sur cette décision.
+La première version de ce paragraphe y renvoyait, alors que l'ontologie rangeait encore la phase préparatoire dans l'en
+cours. L'adjudication du 29/11 a relevé cette contradiction.
 
 **3. Une alternative de l'auteur n'est pas une ambiguïté.** « Soit Persée, soit David » est une disjonction dite.
 - Elle se traite par cas, chaque branche gardant sa nature ; ce n'est pas un point d'ambiguïté.

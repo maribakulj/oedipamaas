@@ -55,11 +55,17 @@ prudente : on ne crée pas d'éventualité sans fondement.
   agenouillé, être assis) sont des états, mais leur porteur les maintient : ce sont les « états davidsoniens » de
   Maienborn. Elles ont un porteur qui a quelque chose d'un agent, ce que la convention de rôle doit fixer.
 - **L'événement de changement** a une culmination et un **état résultant** ; le processus n'en a pas.
-  - Un événement de changement peut être figuré **en cours** : la phase préparatoire (Moens et Steedman), comme
-    « Abraham s'apprête à sacrifier Isaac », « le guerrier frappe ».
+  - Un événement de changement peut être figuré **en cours** : il est commencé, comme « le guerrier frappe ».
   - Il peut être figuré **accompli**, par son seul état résultant (« le corps sans vie »).
-  - Il peut être figuré **imminent**.
+  - Il peut être figuré **projeté** : seule sa préparation est figurée, comme « Abraham s'apprête à sacrifier Isaac », « il
+    lève son bâton pour le frapper ».
   - Ces trois figurations ne disent pas la même chose, et les libellés les distinguent.
+  - **Une correction du 29/11.** La première version rangeait la phase préparatoire (Moens et Steedman) dans l'en cours. La
+    décision de la propriétaire du 29/11 (D3, `LANGAGE_REFERENCE.md`, § 3.13) sépare l'action préparatoire, l'événement
+    projeté et l'événement commencé.
+    - Une préparation figurée n'établit pas l'événement en cours.
+    - L'absence d'établissement n'est pas une réfutation : une définition qui demande l'événement en cours vaut N, jamais
+      F, devant un événement seulement préparé.
 
 ## 2. Ce qu'on peut dire d'une éventualité
 
