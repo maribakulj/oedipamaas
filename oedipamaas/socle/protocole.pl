@@ -287,8 +287,8 @@ c_reglages(Ch, R, E) :- enfant(Ch, R, ancrage, t_chaine, E).
 c_reglages(Ch, R, E) :- enfant(Ch, R, sans_sens, t_bool, E).
 c_reglages(Ch, R, E) :- enfant(Ch, R, sens_en, t_chaine, E).
 genre_ch(Ch, X, E) :- genres(Gs), t_vocabulaire(Gs, Ch, X, E).
-% le délai doux : l'enveloppe de satisfaction:resoudre_une/5 (noyau), ou aucun (la baseline : interruption dure)
-c_delai_doux(Ch, X, E) :- t_vocabulaire_chaines(["enveloppe_resoudre_une", "aucun"], Ch, X, E).
+% le délai doux : transmis au noyau (échéance de satisfaire_lot/5), ou aucun (la baseline : interruption dure)
+c_delai_doux(Ch, X, E) :- t_vocabulaire_chaines(["noyau", "aucun"], Ch, X, E).
 
 c_interruption(Ch, X, E) :-
     (   objet(Ch, X, [cause, phase], [], E)

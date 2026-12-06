@@ -1,9 +1,17 @@
 /*  Le moteur de satisfaction des requêtes, optimisé (docs/NOYAU.md, version 0.2, § 4 et 5).
 
     satisfaire(+K, +Graphe, +Requete, -Resultat)
-    satisfaire(+K, +Graphe, +Requete, +Options, -Resultat)      Options : [budget(N), temps(Secondes)]
+    satisfaire(+K, +Graphe, +Requete, +Options, -Resultat)      Options : [budget(N), temps(Secondes), echeance(T)]
         temps(S) : une limite de temps ; dépassée, le résultat est resultat(incomplet, [temps_depasse], incomplet),
                    même si une solution certifiable avait été trouvée (le calcul interrompu n'est pas mis en forme)
+        echeance(T) : une échéance absolue (T, un nombre : l'instant de get_time/1, en secondes) ; contrôlée de façon
+                   coopérative aux points où le budget est consommé (chaque appui examiné) et au début de chaque requête,
+                   elle donne, dépassée, le même résultat que temps(S) : resultat(incomplet, [temps_depasse], incomplet),
+                   même si une solution certifiable avait été trouvée. C'est l'option que satisfaire_lot/5 honore (le
+                   délai d'un document est une échéance commune à toutes ses requêtes), et satisfaire/5 aussi ;
+                   aucun call_with_time_limit : à échéance donnée, le calcul est déterministe. Sans elle, rien ne change.
+                   Une requête mal formée reste une erreur (satisfaire/5) ou mal_formee(Erreurs) (satisfaire_lot/5),
+                   même en retard.
         K        le module de connaissances (docs/NOYAU.md, § 2)
         Graphe   la liste des assertions d'un document, validée (assertions:valider/2) ; invalide : une erreur
                  graphe_invalide(Erreurs)
@@ -16,7 +24,7 @@
                      (D31 : la portée est la substitution partielle, jamais la notation ni le document ; les
                      fondements : auteur, cite(Source), documentaire(Source de K), texte (une contrainte du graphe)) ;
                    inconnue, incomplet : partiel(Satisfaits, Manquants) (jamais une preuve)
-          Complet  complet | incomplet (budget épuisé)
+          Complet  complet | incomplet (budget épuisé, ou échéance dépassée : Elements vaut alors [temps_depasse])
 
     solutions_classees(+K, +Graphe, +Requete, -Vue) : la vue que le moteur de référence doit reproduire exactement
         vue(Certifiables, Contradictoires, NonCertifiees, Fausses)
@@ -53,16 +61,19 @@ satisfaire(K, G, Q, Opts, R) :-
         in_temporary_module(M, charger(M, G), resoudre(K, M, Id, F, Opts, R))
     ).
 
-% les options : une liste close de budget(N), N entier >= 1 ou inf, et temps(S), S nombre > 0 ; sinon une erreur
+% les options : une liste close de budget(N), N entier >= 1 ou inf, temps(S), S nombre > 0, et echeance(T), T nombre ;
+% sinon une erreur
 options_valides(Opts) :-
     (   is_list(Opts), ground(Opts), forall(member(O, Opts), option_valide(O)) -> true
     ;   throw(error(options_invalides(Opts), _))
     ).
 option_valide(budget(N)) :- ( N == inf -> true ; integer(N), N >= 1 ).
 option_valide(temps(S)) :- number(S), S > 0.
+option_valide(echeance(T)) :- number(T).
 
 satisfaire_lot(K, G, Qs, Rs) :- satisfaire_lot(K, G, Qs, [], Rs).
-% Options : [budget(N)], le budget de chaque requête
+% Options : [budget(N), echeance(T)] : le budget de chaque requête ; l'échéance (absolue) commune à toutes les requêtes
+% du lot. temps(S), accepté comme avant, n'est pas honoré ici : une limite relative serait recalculée à chaque requête.
 satisfaire_lot(K, G, Qs, Opts, Rs) :-
     ( is_list(Qs) -> true ; throw(error(requetes_pas_une_liste(Qs), _)) ),
     options_valides(Opts),
@@ -92,7 +103,7 @@ empreinte(G, H) :- msort(G, Gs), variant_sha1(Gs, H).
 % --- Le graphe -------------------------------------------------------------------------------------------------------
 
 predicats([entite/3, nom/4, propriete/4, evenement/3, role/3, relation/5, coref/2, distinct/2, nombre/2, polarite/2,
-           modalite/2, portee/2, enonciateur/2, alternative/2, passage/3, classe/2, empreinte/1, cert/1, compteur/1, limite/1]).
+           modalite/2, portee/2, enonciateur/2, alternative/2, passage/3, classe/2, empreinte/1, cert/1, compteur/1, limite/1, echeance/1]).
 
 charger(M, G) :-
     predicats(Ps), forall(member(P, Ps), dynamic(M:P)),
@@ -257,11 +268,18 @@ appui_(K, M, genre(T), Sg, Q, appui(E, E, P, L)) :-                 % niée : nu
 nom_nie(K, M, R, Ki, Q, appui(A, E, P, L)) :-
     M:nom(A, E, Nom, P), M:classe(E, R), qualifie(M, A, neg, represente, Q), present(M, E), lien_de_nom(K, Nom, [Ki], L).
 compter(M) :-
+    controler_echeance(M),
     ( M:limite(B) -> true ; B = inf ),        % le budget est celui du module de l'appel : un appel imbriqué a le sien
     (   B == inf -> true
     ;   M:compteur(C0) -> C is C0 + 1, retract(M:compteur(C0)), assertz(M:compteur(C)),
         ( C > B -> throw(budget_epuise) ; true )
     ;   assertz(M:compteur(1))
+    ).
+
+% l'échéance du module de l'appel (absolue, option echeance(T)) : passée, temps_depasse est levée ; sans échéance, rien
+controler_echeance(M) :-
+    (   M:echeance(T) -> get_time(Maintenant), ( Maintenant >= T -> throw(temps_depasse) ; true )
+    ;   true
     ).
 
 % --- Les valeurs sous une substitution partielle (§ 4.1, 4.2) ----------------------------------------------------
@@ -563,7 +581,16 @@ minimales(Ss0, Ms) :- sort(Ss0, Ss), findall(S, ( member(S, Ss), \+ ( member(T, 
 
 % --- Le résultat -----------------------------------------------------------------------------------------------------
 
-resoudre(K, M, Id, F, Opts, resultat(Statut, Elements, Complet)) :-
+% L'échéance (option echeance(T)) couvre la requête entière, mise en forme comprise (comme le faisait temps(S)) ; dépassée,
+% le résultat est celui de temps(S) dépassé, même si une solution certifiable vraie avait été trouvée (comportement de
+% satisfaire/5 avec temps(S), gardé tel quel ; docs/NOYAU.md, § 4.5).
+resoudre(K, M, Id, F, Opts, Resultat) :-
+    retractall(M:echeance(_)),
+    ( memberchk(echeance(T), Opts) -> assertz(M:echeance(T)) ; true ),
+    catch(( controler_echeance(M), resoudre_(K, M, Id, F, Opts, Resultat) ),
+          temps_depasse, Resultat = resultat(incomplet, [temps_depasse], incomplet)).
+
+resoudre_(K, M, Id, F, Opts, resultat(Statut, Elements, Complet)) :-
     (   catch(( vue(K, M, F, Opts, Vue), Complet = complet ), budget_epuise, ( Complet = incomplet, Vue = epuise ))
     ->  true
     ;   throw(error(erreur_interne(vue_echouee(Id)), _))     % jamais un résultat de repli (L-S4)

@@ -7,7 +7,10 @@
     coder(+Langue, +Faits, +Mode, +Options, -Resultats)
         Faits : les assertions d'un document (interpretation.pl, ancrage compris) ; Mode : indexe | exhaustif
         Options : k(K) (le module de connaissances, sinon celui de la langue) ; normaliser(non) (le graphe tel quel) ;
-                  budget(N) (par requête) ; derivations(oui) (la passe des assertions dérivées par les règles
+                  budget(N) (par requête) ; echeance(T) (une échéance absolue, l'instant de get_time/1, commune à toutes les
+                  requêtes : transmise telle quelle à satisfaire_lot/5, qui la contrôle ; passée, une requête rend
+                  resultat(incomplet, [temps_depasse], incomplet), donc un code « incomplet » ; docs/NOYAU.md, § 4.5) ;
+                  derivations(oui) (la passe des assertions dérivées par les règles
                   hypothétiques de la normalisation, avec leur provenance : plus bas, lot 3)
         Resultats : [code(N, Statut, Detail, annexe(Complet, Necessaire))], triés.
           Statut, d'après la condition SUFFISANTE seule :
@@ -31,7 +34,7 @@
             suffisante_ecartee  des substitutions de la suffisante sont réfutées (Detail : les réfutations, avec leur
                             portée et leurs fondements, D31) : la notation n'est PAS réfutée par là (une condition
                             suffisante réfutée ne dit rien de la notation)
-            incomplet       le calcul de la suffisante s'est arrêté (budget) sans conclusion
+            incomplet       le calcul de la suffisante s'est arrêté (budget, échéance) sans conclusion
             sans_suffisante la suffisante est inconnue ; le code n'est donné que pour sa condition nécessaire
             suffisante_mal_formee  la suffisante n'est pas une requête bien formée (Detail : les erreurs) : un défaut du
                             compilateur, signalé ; une nécessaire mal formée donne Necessaire = mal_formee
@@ -132,7 +135,8 @@ coder(L, Fs, Mode, Opts, Resultats) :-
     indexer, k_de(L, Opts, K),
     ( memberchk(normaliser(non), Opts) -> G = Fs ; normalisation:enrichir(L, Fs, G) ),
     candidates(K, L, G, Mode, Ns),
-    ( memberchk(budget(B), Opts) -> Ob = [budget(B)] ; Ob = [] ),
+    ( memberchk(budget(B), Opts) -> Ob0 = [budget(B)] ; Ob0 = [] ),
+    ( memberchk(echeance(T), Opts) -> Ob = [echeance(T)|Ob0] ; Ob = Ob0 ),
     codes(K, L, G, Ns, Ob, R1),
     (   memberchk(derivations(oui), Opts) -> sous_derivations(K, L, G, Mode, Ob, R1, Resultats)
     ;   Resultats = R1

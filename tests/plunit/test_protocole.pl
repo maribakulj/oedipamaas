@@ -119,7 +119,7 @@ ecart(_{notation: "25F23(LION)", portee: "substitution", referents: _{x: "e_3"},
 
 versions(_{ moteur: "1.1.0", noyau: "0.3", regles: "sha256:ab", base: "iconclass x ; wordnet 3.0", k: "k-1",
             analyseur: "udpipe 1.4",
-            reglages: _{refonte: false, genre_par_defaut: "inconnu", surete: [], budget: 300000, delai_ms: 30000, garde_ms: 65000, delai_doux: "enveloppe_resoudre_une"} }).
+            reglages: _{refonte: false, genre_par_defaut: "inconnu", surete: [], budget: 300000, delai_ms: 30000, garde_ms: 65000, delai_doux: "noyau"} }).
 
 couts(_{lecture: 12, compilation: 3, indexation: 4, raisonnement: 50, verification: 7}).
 
@@ -500,7 +500,10 @@ test(delai_depasse_a_un_champ_nul) :-
 
 test(delai_doux_declare) :-
     doc_conforme(D), get_dict(versions, D, V), get_dict(reglages, V, R), get_dict(delai_doux, R, X),
-    assertion(X == "enveloppe_resoudre_une"), valide(D, Es), assertion(Es == []).
+    assertion(X == "noyau"), valide(D, Es), assertion(Es == []).     % le délai doux est transmis au noyau (INTEGRATION_NOYAU, 5e précision)
+
+test(delai_doux_aucun_pour_la_baseline) :-                     % la baseline n'a pas de délai doux : interruption dure
+    doc_conforme(D0), maj([versions, reglages, delai_doux], "aucun", D0, D), valide(D, Es), assertion(Es == []).
 
 :- end_tests(precisions_acceptees).
 
@@ -705,8 +708,14 @@ test(delai_doux_absent) :-
     muter(sup([versions, reglages, delai_doux]), D),
     refuse(D, Es), assertion(nomme(Es, [versions, reglages, delai_doux])).
 
-test(delai_doux_autre_que_l_enveloppe) :-
+% (ancien nom : delai_doux_autre_que_l_enveloppe ; le vocabulaire fermé est maintenant {noyau, aucun}, la valeur « temps_s »
+% reste refusée)
+test(delai_doux_autre_que_le_noyau) :-
     muter(maj([versions, reglages, delai_doux], "temps_s"), D),
+    refuse(D, Es), assertion(nomme(Es, [versions, reglages, delai_doux])).
+
+test(delai_doux_ancienne_enveloppe_refusee) :-                 % la valeur d'avant le délai transmis au noyau n'est plus du vocabulaire
+    muter(maj([versions, reglages, delai_doux], "enveloppe_resoudre_une"), D),
     refuse(D, Es), assertion(nomme(Es, [versions, reglages, delai_doux])).
 
 test(necessaire_texte_du_noyau) :-                             % trois valeurs : true, false, null ; pas le statut du noyau en texte

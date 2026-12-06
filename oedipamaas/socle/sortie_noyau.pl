@@ -7,7 +7,7 @@
         Reglage : reglage(Budget, DelaiMs, EnRetard[, Verdicts]) : Verdicts, les verdicts du vérificateur par preuve
                   (variant_sha1 de la preuve - "accepte" | "rejete"), notés par la commande autour de verificateur:verifier/5 ;
                   une preuve sans verdict noté est « non_verifie ». EnRetard, les notations dont une requête a été interrompue par le délai
-                  du document (resultat(incomplet, [temps_depasse], incomplet) : l'enveloppe de la commande, oedipamaas.pl)
+                  du document (resultat(incomplet, [temps_depasse], incomplet) : l'échéance du noyau, relevée par la commande, oedipamaas.pl)
         Codes : [code(Notation, Statut, Detail, annexe(Complet, Necessaire))] (codage.pl)
         Res   : sortie(Codes, Ecartes, SansSuffisante, Complet)
                   Codes : les dicts du protocole, sans les codes « sans_suffisante » (E4 : ils ne sont pas des candidats ;
