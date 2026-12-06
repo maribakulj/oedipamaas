@@ -1,0 +1,160 @@
+# K, la base de connaissances fédérée : la première implémentation verticale
+
+Spécification : `docs/SPECIFICATION_K.md` (version 0.2, §§ 6 et 7). Langage : Prolog (SWI-Prolog 11), aucune dépendance nouvelle
+(`bzcat`, `unzip`, `cat` et `sort` du système sont les seuls sous-processus).
+
+## La commande
+
+    swipl oedipamaas/k/construire.pl --config oedipamaas/k/configs/verticale.pl --sortie /home/user/donnees/k/verticale \
+          [--diffusion interne|publique] [--initialiser-historique]
+
+Sortie : `k.pl` (les faits), `manifeste.pl`, `violations.pl` (des `violation(Regle, Nature, Objet, Detail)`, `Nature` valant
+`primaire`, `derivee(Regle0, Objet0)` ou `signalement`), `rapport.txt`, et `intermediaires/` (les fichiers triés des jointures,
+avec leur empreinte dans le manifeste). Tous sont des termes Prolog écrits avec quotation, sauf le rapport. L'historique des jugements n'est PAS dans la sortie : voir
+« L'historique des jugements » plus bas.
+
+Codes de sortie (§ 6.3) :
+
+| code | sens |
+|---|---|
+| 0 | aucune violation primaire ni dérivée. Les **signalements** de données (INV-N1, N2, N3 et ID3 : « Lion » et « lion », une forme suspecte, un doublon de la ressource) sont toujours rapportés et comptés, au rapport et au manifeste, mais ne donnent pas le code 1 |
+| 1 | des violations primaires ou dérivées (INV-E1 comprise), rapportées. Le K est écrit pour le diagnostic, avec le compte de ses violations au manifeste ; **il n'est pas chargeable** |
+| 2 | une entrée illisible ou mal formée : erreur de lecture, de syntaxe, d'encodage, configuration mal typée, k.pl précédent illisible (mis de côté en `.refuse`) |
+| 3 | une erreur interne, ou une construction concurrente déjà en cours dans le dossier de sortie (un verrou `.verrou`, avec le numéro du processus) |
+
+En `--diffusion publique`, une ressource dont la licence ne permet pas de diffuser ce qui en dérive est une violation INV-L1 :
+rien n'est écrit sous le nom final (les sorties du diagnostic ont le suffixe `.rejete`).
+
+## Un module par opération
+
+| module | opération |
+|---|---|
+| `flux.pl` | lecture par flux durcie : empreinte sur les octets lus, passages comparés, messages rattachés au fichier, code de sortie des sous-processus, LF et CRLF |
+| `importer_wordnet.pl`, `importer_wolf.pl`, `importer_dbnary.pl`, `importer_aat.pl`, `jointure.pl` | K1 importer (lecteurs par ressource, jointures par tri et fusion) |
+| `transformer.pl`, `cles.pl` | K2 : clés (§ 4), alignements par pivot (proposés), votes (recalculables) |
+| `qualifier.pl` | jugements en ajout seul, recevabilité (INV-Q1), statut effectif, état contesté, adjudication (§ 3) |
+| `valider.pl` | K3 : les invariants du § 6.4, violations primaires, dérivées et signalements (§ 6.2) ; base indexée |
+| `compiler.pl` | K4 : le module de faits, la règle de passage (avec son domaine), l'inventaire de sens des mots, l'écriture atomique |
+| `lire_k.pl`, `format_k.pl` | la lecture sûre (liste de foncteurs et d'arités, sans `consult`, sans opérateur, `end_of_file.` refusé) |
+| `connaissances_k.pl`, `cle_noyau.pl` | l'interface du noyau (`docs/NOYAU.md`, § 2) sur la sortie compilée ; la clé historique des noms propres |
+| `construire.pl`, `commun_k.pl` | la commande, le verrou, le manifeste et le rapport ; les définitions communes |
+| `historique.pl` | l'historique des jugements hors de la sortie : chaîne d'empreintes, ajout seul (INV-J1) |
+
+## Le mode intérimaire `attestees_seules` (§ 7.1)
+
+L'interface K du noyau ne sait pas porter une hypothèse de connaissance (`connaissance_non_attestee`,
+`connaissance_contestee`). En attendant son extension (`K:fondement/2`, NOYAU 0.4) et la décision de la propriétaire, K est compilé
+dans un mode qui **ne rend jamais une conclusion plus forte que le § 3.4 ne le permet**. Rendre les relations non attestées
+invisibles ne suffit pas : un mot qui a un sens attesté et d'autres sens proposés deviendrait monosémique pour le noyau. Les règles :
+
+1. **Seules les relations attestées et non contestées sont des appuis, sur des jugements recevables** (INV-Q1 : source nommée,
+   méthode autre que `aucune`). Un jugement non recevable ne fonde aucun statut ; il est écarté par le qualifier, refusé par le
+   compilateur (INV-C3) et par le chargeur.
+2. **Un mot n'est visible du noyau que si tout son inventaire de sens est attesté.** L'inventaire d'une clé de recherche est
+   l'ensemble de ses lexicalisations, toutes ressources et toutes langues confondues, hormis les rejetées, **calculé sur les
+   ressources lues en entier, pas sur l'extrait**. Il comprend aussi :
+   - ses **sens hors de l'extrait** (`sens_ouvert_k/6` : une ligne de WOLF, un synset de WordNet, un concept de l'AAT hors du
+     sous-arbre qui porte la clé, par exemple « félin » en `00901476-n` dans WOLF) ;
+   - toute **entrée de même clé sans lexicalisation vers un concept de K**, qui compte pour un sens ouvert, non attesté (une
+     entrée DBnary comme `Lion__nom__1` ou `Licorne__nompr__1`) ;
+   - **chaque sens d'une entrée DBnary, compté pour lui-même** : `licorne__nom__1` a quatre sens, et seuls ceux que couvre une
+     lexicalisation non rejetée (par les traductions de l'entrée) sont alignés ;
+   - les clés de l'AAT qui sont des mots français (« sphinx », « triton »).
+
+   Les passages sur les ressources entières se font par flux, avec pour seul index la liste triée des clés de l'extrait.
+   Si un seul sens est proposé, contesté ou ouvert, la clé n'a aucun sens dans `K:sens/3` : elle est compilée en
+   `mot_retenu_k(Cat, Cle, SensAttestes, SensNonAttestes)` (lisible par `connaissances_k:mot_retenu/4` et `qualification/6`),
+   comptée au rapport. Un tel mot ne fonde rien, ni positif ni négatif : c'est plus faible que le § 3.4, où il fonderait une
+   hypothèse. (Le mot lui-même reste son propre sens, comme dans les K historiques : c'est l'égalité, pas une connaissance.)
+   Dans la sortie de la verticale, aucun mot FRANÇAIS n'est monosémique dans ces ressources : les clés visibles du noyau
+   sont toutes anglaises (des lemmes de WordNet et des libellés de l'AAT dont aucune ressource lue en entier ne connaît un autre
+   sens, par exemple « artiodactyl »), et aucune clé française de l'extrait n'est visible (« lion », « félin », « licorne », « agneau »,
+   « dragon », « aigle », « serpent » sont retenues). C'est un résultat, non une lacune (voir `rapport.txt`). Reste la limite
+   déclarée : un sens qu'aucune ressource lue ne connaît n'entre pas dans l'inventaire.
+3. **Les postulats complets du K nommé restent visibles** (INV-P1 : énoncé, justification, version, cas, au moins un contre-exemple,
+   cité par le K nommé). Un postulat incomplet est une violation primaire et n'est pas compilé. C'est l'exception à « seul
+   l'attesté » ; le § 3.4 rend les postulats visibles dans le K complet aussi. **Sauf un postulat qui porte sur une clé retenue :**
+   il est retenu avec elle (`postulat_retenu_k(Postulat, Cles)`, aucune inclusion visible), sinon la conclusion portée par l'atome
+   du mot deviendrait certaine pendant que ses sens sont masqués.
+4. **Un alias ou une distinction ne sont émis que pour une clé non ambiguë au-delà des individus de K.** `K:alias/2` et
+   `K:distincts_documentes/3` portent sur des clés. Une clé qui est aussi la clé du noyau d'un lemme d'une ressource importée n'émet
+   rien ; elle est compilée en `cle_ambigue_k(Cle, Individus, Causes)` (`individus_de_k`, `lemme(Ressource)`).
+5. **La langue d'une lexicalisation est gardée** (`lexicalisation_k/7`). `K:sens/3` n'a pas de langue : l'inventaire d'une clé est
+   l'union de toutes les langues. Le rapport compte les clés dont l'inventaire mêle plusieurs langues.
+6. **Le manifeste et `K:version/1` portent le mode et l'usage.** Le mode est lu dans le manifeste, et un mode inconnu est refusé.
+   L'usage vaut `usage(tests)` quand un jugement vient d'un relecteur d'essai (`fixture_*`) : un tel K ne sert qu'aux tests.
+
+**Ce qui reste à la propriétaire :** garder ce mode ou déclarer un renforcement ; étendre l'interface du noyau pour qu'elle porte les
+hypothèses de connaissance ; porter les alias sur des identifiants d'individus plutôt que sur des clés.
+
+## Ce que le chargeur (`connaissances_k:charger/1`) refuse
+
+Une sortie dont les empreintes (`k.pl`, `violations.pl`) ne sont pas celles du manifeste, ou dont le manifeste n'est pas celui de
+sa propre empreinte ; un K qui a une violation primaire ou dérivée (d'après `violations.pl` et d'après le compte du manifeste, qui
+doivent s'accorder) ; un appui qui ne cite pas une relation attestée et non contestée sur des jugements recevables, ou un postulat
+complet du K nommé (INV-C3 revérifié : l'empreinte n'est pas une authentification) ; un mode ou un usage inconnu ; **une vue compilée
+qui diffère de celle que le code du compilateur recalcule** : le chargeur rappelle `qualifier:calculer_qualifications/4` puis
+`compiler:compiler/3` sur les termes de `k.pl` (les clés depuis les formes d'origine, les inventaires et les mots retenus, les appuis
+visibles, les postulats retenus, les alias et distinctions) et compare ; un fait ajouté, retiré ou changé (un mot retenu rendu
+visible, une clé forgée, un alias sur une clé ambiguë) est refusé (INV-C3, code `k_lecture`). Une empreinte recalculée à la main ne
+change rien.
+
+## La règle de passage de l'hyperonymie vers l'inclusion
+
+« L'hyperonymie nominale de WordNet 3.0, hors instances, vaut inclusion. » C'est une connaissance qualifiée : elle ne s'applique que
+si son statut effectif est `attestee`, et le fait compilé (`inclusion_k/5`) cite la règle. Son domaine est vérifié : la relation est
+de l'espèce `hyperonymie` (jamais `instance`, `@i` de WordNet), les deux concepts sont nominaux et de la ressource pivot dans sa
+version déclarée. Une règle attestée qui ne s'applique à aucune relation est rapportée (compte et avertissement). Une hiérarchie
+documentaire (`broader` de l'AAT) n'y passe jamais.
+
+## Les jugements de la configuration
+
+Les jugements de `configs/jugements_verticale.pl` sont des jugements d'essai : leurs sources (`fixture_a`, `fixture_b`,
+`fixture_adjudicateur`) sont des relecteurs de test, pas des personnes ; le manifeste porte `usage(tests)`. Ils exercent
+l'attestation, le rejet, la contestation, l'adjudication et la règle d'un autre périmètre. **Un jugement d'essai ne dit que ce qui est
+vrai des ressources** : on ne rejette jamais un sens réel pour rendre un mot monosémique (§ 7.1). Les sens réels jugés de « lion » et
+de « félin » (WordNet, WOLF, DBnary) sont attestés ; un rejet ne porte que sur une lexicalisation fausse, avec sa raison.
+Attester les sens de l'extrait ne rend pas un mot visible : l'inventaire se calcule sur les ressources entières, et « lion »,
+« félin » et « licorne » (quatre sens pour `licorne__nom__1`) restent retenus, parce que d'autres de leurs sens ne sont pas attestés.
+Le fichier garde aussi, rétablis tels quels, sept jugements du 29/11 que l'on avait retirés, dont trois rejets de sens réels
+(« lion » : la célébrité, en WOLF et en DBnary ; « dragon » : la personne) ; trois adjudications les citent et les corrigent.
+
+## L'historique des jugements (INV-J1)
+
+Un dossier de sortie se réécrit : il ne peut pas garder l'histoire. La configuration du K nommé déclare donc un fichier d'historique
+HORS de la sortie, en ajout seul, avec une chaîne d'empreintes :
+
+    config(historique_jugements, '/home/user/donnees/k/historique/k_verticale_0_1.jugements.pl').
+
+Un terme par ajout : `ajout(Numero, EmpreintePrecedente, Jugements, Empreinte)` (`origine` pour le premier). Chaque construction relit
+la chaîne (`historique.pl`) et la vérifie ; l'état que le manifeste précédent donne (`historique(Fichier, Etat, N)`) doit s'y trouver ;
+chaque jugement de la chaîne doit figurer dans la configuration, tel quel (violation primaire INV-J1 sinon, le jugement disparu est
+reporté dans `k.pl`) ; les jugements nouveaux s'ajoutent en bloc, par copie des octets puis renommage. **Un historique déclaré mais
+absent est une violation INV-J1** : il n'est créé que par `--initialiser-historique`. Sans historique déclaré (configurations
+d'essai), l'ancien comportement subsiste : `jugements.pl` dans la sortie et le `k.pl` précédent.
+
+**Obligatoire, ancré, vérifié au chargement.**
+- Toute configuration déclare son historique, ou déclare qu'elle n'en a pas : `historique(aucun, 'raison')` (configurations d'essai
+  seulement ; le manifeste porte alors `historique_aucun(Raison)`). Sinon c'est une violation primaire INV-J1.
+- La tête de la chaîne est **ancrée dans le dépôt** : `historique_ancre(N, Empreinte)` dans la configuration. Une chaîne qui n'a pas ce
+  bloc à ce rang est une violation INV-J1, même si la sortie (et son manifeste) a été vidée : une troncature ou une réécriture se voit.
+  Après un ajout, la construction rapporte la nouvelle tête (« ANCRE A METTRE A JOUR », et l'anomalie `historique_ancre_a_reporter`) ;
+  elle se reporte dans la configuration par un commit. Un historique déclaré sans ancre n'est admis, en anomalie, qu'à son initialisation (chaîne vide) ; dès qu'elle a un bloc, c'est une violation INV-J1.
+- Le chargeur relit la chaîne à l'état que nomme le manifeste (`historique/3`) et refuse (INV-J1) un jugement de `k.pl` qui n'y est pas,
+  ou qui est différent : un jugement forgé, avec qualifications et vue recalculées, ne passe plus.
+
+## La vérification par reconstruction
+
+    swipl oedipamaas/k/construire.pl --verifier /home/user/donnees/k/verticale --config oedipamaas/k/configs/verticale.pl
+
+Reconstruit depuis les ressources dans un dossier temporaire (l'historique n'est pas prolongé) et compare `k.pl` à l'octet (code 0 :
+identique ; 1 : différent, avec la première ligne qui diffère). **Limite déclarée :** le chargeur ordinaire ne protège que les faits
+dérivés (recalculés) et les jugements (chaîne d'historique). Les faits d'entrée (entrées, alignements, sens ouverts, pivot, familles,
+individus) ne sont protégés que par la cohérence des empreintes, qui n'est pas une authentification : une altération recalculée
+(un `sens_ouvert_k` retiré, par exemple) ne se détecte qu'avec `--verifier`.
+
+## Tests
+
+`tests/plunit/test_k_chaine.pl` (opérations, sur des entrées fabriquées), `tests/plunit/test_k_invariants.pl` (boîte noire, d'après
+la spécification) et `tests/plunit/test_k_verticale.pl` (de bout en bout, par `codage:coder` avec `k(connaissances_k)` ; relit la
+sortie si son manifeste correspond à la configuration, aux jugements et au code courants, sinon la reconstruit).

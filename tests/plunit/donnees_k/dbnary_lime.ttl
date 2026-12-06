@@ -1,0 +1,9 @@
+@prefix dbnary: <http://kaiko.getalp.org/dbnary#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix lime: <http://www.w3.org/ns/lemon/lime#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://kaiko.getalp.org/dbnary/fra/> a lime:Lexicon ;
+    dbnary:wiktionaryDumpVersion "20261101" ;
+    dcterms:created "2026-11-11"^^xsd:date ;
+    dcterms:modified "2026-11-11"^^xsd:date .

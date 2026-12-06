@@ -1,0 +1,405 @@
+:- encoding(utf8).
+/*  K3, valider (docs/SPECIFICATION_K.md, § 6). Cette opération contrôle et rapporte ; elle ne répare rien et n'ignore
+    aucune violation.
+
+    valider(+Termes, +Options, -Violations)
+      Termes     : tout K construit et compilé (ressource/6, entree/6, concept/5, cle/5, alignement/10, vote/6, relation/6,
+                   jugement/10, qualification/5, postulat/6, faits compilés, fichier/5...).
+      Options    : historique(Jugements)  les jugements d'une construction antérieure (INV-J1) ;
+                   declarees([IdFichier-Sha256])  les empreintes déclarées (INV-R2) ;
+                   diffusion(interne|publique)  (INV-L1).
+      Violations : une liste triée de violation(Regle, Nature, Objet, Detail) ;
+                   Nature : primaire | derivee(Regle0, Objet0) | signalement.
+
+    Les violations primaires et dérivées (§ 6.2) : une violation est dérivée quand l'invariant ne peut pas être évalué, ou
+    échoue, parce qu'un objet dont il dépend viole déjà un invariant. Elle est toujours rapportée, et nomme la violation
+    primaire dont elle dérive ; la cascade ne dépend jamais des données. Pour M01 (entrée de ressource non déclarée) :
+    INV-R1 primaire sur l'entrée, puis INV-A1 et INV-V1 dérivées de celle-ci. Un alignement vers un pivot non déclaré :
+    INV-R1 primaire sur la référence au pivot, INV-A1 et INV-A2 en dérivent ; vers un pivot déclaré mais sans la cible :
+    INV-A2 primaire.
+
+    Les signalements de données (§ 6.2) : INV-N1, INV-N2, INV-N3 et INV-ID3 décrivent les données sans qu'aucun objet soit
+    fautif ; ils ont la nature `signalement`, sont toujours rapportés et comptés, et ne donnent pas, seuls, le code 1.
+
+    Un terme hors du schéma de K est une erreur (code 2), pas une violation (INV-C2).
+
+    Les termes sont rangés dans une base dynamique indexée (module valider_db), et chaque règle l'interroge par ses arguments
+    liés : la validation n'est pas quadratique dans le nombre de termes.
+
+    verifier_c3(+Termes, -Violations) : seulement INV-C3 et ce dont il dépend (le chargeur du noyau le revérifie).  */
+:- module(valider, [ valider/3, verifier_c3/2 ]).
+:- use_module(library(lists)).
+:- use_module(library(apply)).
+:- use_module(library(pairs)).
+:- use_module(library(ordsets)).
+:- use_module(format_k).
+:- use_module(cles).
+:- use_module(commun_k).
+:- use_module(flux).
+
+valider(Termes, Opts, Violations) :-
+    verifier_schema(Termes),
+    charger_db(Termes),
+    option_(historique(Hist), Opts, []),
+    option_(declarees(Decl), Opts, []),
+    option_(diffusion(Diff), Opts, interne),
+    findall(V, regle(Hist, Decl, Diff, V), Vs0),
+    sort(Vs0, Violations),
+    length(Violations, N), compter(valider_violations, N).
+
+verifier_c3(Termes, Violations) :-
+    verifier_schema(Termes),
+    charger_db(Termes),
+    findall(V, ( c3(V) ; modes(V) ), Vs0), sort(Vs0, Violations).
+
+option_(Opt, Opts, Defaut) :- ( memberchk(Opt, Opts) -> true ; Opt =.. [_, Defaut] ).
+
+% INV-C2 : un terme hors de la liste déclarée est une erreur
+verifier_schema(Termes) :-
+    forall(member(T, Termes),
+           (   terme_valide(k, T, Err),
+               (   Err == [] -> true
+               ;   throw(error(k_lecture('INV-C2', terme(T), Err), _))
+               ) )).
+
+% --- la base indexée -----------------------------------------------------------------------------------------------------
+charger_db(Termes) :-
+    forall(schema(k, F/A, _), ( functor(M, F, A), dynamic(valider_db:F/A), retractall(valider_db:M) )),
+    forall(member(T, Termes), assertz(valider_db:T)).
+
+% t(+Motif) : un terme de K qui s'unifie au motif (l'équivalent de member/2 sur la liste, indexé)
+t(P) :- call(valider_db:P).
+
+% --- les règles ---------------------------------------------------------------------------------------------------------
+regle(Hist, Decl, Diff, V) :-
+    (   r1(V) ; r2(Decl, V) ; id1(V) ; id2(V) ; id3(V) ; a1(V) ; a2(V) ; v1(V) ; v2(V)
+    ;   q1(V) ; q2(V) ; p1(V) ; j1(Hist, V) ; n1(V) ; n2(V) ; n3(V) ; c1(V) ; c3(V) ; modes(V) ; e1(V) ; e2(V)
+    ;   l1(Diff, V)
+    ).
+
+v(Regle, Nature, Obj, Detail, violation(Regle, Nature, Obj, Detail)).
+
+% --- INV-R1 ---------------------------------------------------------------------------------------------------------------
+% les objets en infraction, primaires : une entrée ou un concept dont la ressource n'est pas déclarée complète, ou la référence
+% à une ressource non déclarée (le pivot, ou la source, d'un alignement)
+r1_objet(e(R, V, I), Detail) :- t(entree(R, V, I, _, _, _)), r1_defaut(R, V, Detail).
+r1_objet(concept(C), Detail) :- t(concept(C, R, V, _, _)), r1_defaut(R, V, Detail).
+r1_objet(ressource(R), reference_non_declaree(Role)) :-
+    t(alignement(_, Rs, _, E, P, _, _, _, _, _)),
+    (   R = P, Role = pivot
+    ;   R = Rs, \+ t(entree(Rs, _, E, _, _, _)), Role = source
+    ),
+    \+ t(ressource(R, _, _, _, _, _)).
+
+r1_defaut(R, V, Detail) :-
+    (   \+ t(ressource(R, _, _, _, _, _)) -> Detail = ressource_non_declaree(R)
+    ;   t(ressource(R, Vd, _, _, _, _)), Vd \== V -> Detail = version_differente(declaree(Vd), lue(V))
+    ;   t(ressource(R, Vd, L, F, _, _)), ( Vd == '' ; L == '' ; F == '' ) -> Detail = ressource_incomplete(R)
+    ).
+
+r1(V) :-
+    (   r1_objet(Obj, Detail), v('INV-R1', primaire, Obj, Detail, V)
+    ;   t(ressource(R, Vd, L, F, _, _)), ( Vd == '' ; L == '' ; F == '' ),
+        v('INV-R1', primaire, ressource(R), ressource_incomplete, V)
+    ).
+
+r1_primaire(Obj) :- r1_objet(Obj, _).
+
+% --- INV-R2 ---------------------------------------------------------------------------------------------------------------
+r2(Decl, V) :-
+    (   t(fichier(Id, _, _, Sha, _)), memberchk(Id-Att, Decl), Att \== Sha,
+        v('INV-R2', primaire, fichier(Id), empreinte_differente(declaree(Att), lue(Sha)), V)
+    ;   t(entree(R, Ve, I, _, prov(F, _, _), _)), \+ t(fichier(F, _, _, _, _)),
+        v('INV-R2', primaire, e(R, Ve, I), fichier_de_provenance_inconnu(F), V)
+    ).
+
+% --- INV-ID1 / ID2 / ID3 -----------------------------------------------------------------------------------------------
+id1(V) :-
+    t(entree(R, Ve, '', _, _, _)),
+    v('INV-ID1', primaire, e(R, Ve, ''), id_origine_vide, V).
+
+% les entrées de même identité, groupées : (R-Ve-I) -> [contenu-IdFichier]
+groupes_d_entrees(Gs) :-
+    findall((R-Ve-I)-(contenu(F, A)-IdF), t(entree(R, Ve, I, F, prov(IdF, _, _), A)), Ps0), keysort(Ps0, Ps),
+    group_pairs_by_key(Ps, Gs).
+
+id2(V) :-
+    groupes_d_entrees(Gs),
+    member((R-Ve-I)-Cs, Gs), Cs = [_, _|_],
+    findall(C, member(C-_, Cs), Cc), sort(Cc, Cd), Cd = [_, _|_],
+    v('INV-ID2', primaire, e(R, Ve, I), contenus_differents(Cd), V).
+
+% INV-ID3 : un doublon exact de la ressource est compté (les occurrences au-delà de la première), par ressource et par fichier ;
+% c'est un signalement, jamais une fusion en silence
+id3(V) :-
+    findall((R-IdF)-1, ( groupes_d_entrees(Gs), member((R-_-_)-Cs, Gs), extras(Cs, IdFs), member(IdF, IdFs) ), E0),
+    relations_en_double(RE),
+    append(E0, RE, Tous), keysort(Tous, Ts), group_pairs_by_key(Ts, Gr),
+    member((R-IdF)-Unites, Gr), length(Unites, N),
+    v('INV-ID3', signalement, source(R, IdF), doublons(N), V).
+
+% les occurrences au-delà de la première de chaque contenu : le fichier de chacune
+extras(Cs, IdFs) :-
+    keysort(Cs, Ks), group_pairs_by_key(Ks, Gs),
+    findall(IdF, ( member(_-Fs, Gs), Fs = [_|Reste], member(IdF, Reste) ), IdFs).
+
+% les relations lues deux fois (même terme) : leurs occurrences au-delà de la première, par ressource et par fichier
+relations_en_double(RE) :-
+    findall(Id-r(E, A, M, O, P), t(relation(Id, E, A, M, O, P)), Ps0), msort(Ps0, Ps),
+    group_pairs_by_key(Ps, Gs),
+    findall((Res-IdF)-1,
+            ( member(_-Rs, Gs), Rs = [_, _|_],
+              msort(Rs, Rm), contenus_repetes(Rm, Repetees),
+              member(r(_, _, _, _, prov(IdF, _, _)), Repetees), ressource_du_fichier(IdF, Res) ),
+            RE).
+
+% pour chaque terme présent n fois, ses n-1 occurrences supplémentaires
+contenus_repetes([], []).
+contenus_repetes([X|T], Rs) :-
+    (   T = [Y|_], X == Y -> Rs = [X|Rs1], contenus_repetes(T, Rs1)
+    ;   contenus_repetes(T, Rs)
+    ).
+
+ressource_du_fichier(IdF, R) :- ( t(fichier(IdF, R0, _, _, _)) -> R = R0 ; R = inconnue ).
+
+% --- INV-A1 / A2 -------------------------------------------------------------------------------------------------------
+a1(V) :-
+    t(alignement(Id, R, VS, E, P, VP, _, M, _, _)),
+    a1_defaut(R, VS, E, P, VP, M, Nature, Detail),
+    v('INV-A1', Nature, alignement(Id), Detail, V).
+
+% une méthode manquante ou une version qui diffère d'un caractère : primaire ; un objet dont l'alignement dépend (l'entrée,
+% la référence à la source ou au pivot) en violation de INV-R1 : dérivée
+a1_defaut(R, VS, E, _, _, _, derivee('INV-R1', e(R, VS, E)), source_orpheline(R)) :-
+    r1_primaire(e(R, VS, E)).
+a1_defaut(R, _, E, _, _, _, derivee('INV-R1', ressource(R)), source_non_declaree(R)) :-
+    \+ t(ressource(R, _, _, _, _, _)), \+ t(entree(R, _, E, _, _, _)).
+a1_defaut(_, _, _, P, _, _, derivee('INV-R1', ressource(P)), pivot_non_declare(P)) :-
+    \+ t(ressource(P, _, _, _, _, _)).
+a1_defaut(R, VS, _, _, _, _, primaire, version_source(declaree(Vd), citee(VS))) :-
+    t(ressource(R, Vd, _, _, _, _)), Vd \== VS.
+a1_defaut(_, _, _, P, VP, _, primaire, version_pivot(declaree(Vd), citee(VP))) :-
+    t(ressource(P, Vd, _, _, _, _)), Vd \== VP.
+a1_defaut(_, _, _, _, _, M, primaire, methode_absente) :-
+    \+ M = alignement_automatique(_).
+
+a2(V) :-
+    t(alignement(Id, _, _, _, P, VP, C, _, _, _)),
+    (   \+ t(ressource(P, _, _, _, _, _))
+    ->  % le pivot n'est pas déclaré : la cible ne peut pas être évaluée, INV-A2 dérive de INV-R1 (sur la référence au pivot)
+        Nature = derivee('INV-R1', ressource(P)), Det = pivot_non_declare(P)
+    ;   \+ t(concept(C, P, VP, _, _))
+    ->  (   t(ressource(P, Vd, _, _, _, _)), Vd \== VP -> Nature = derivee('INV-A1', alignement(Id))
+        ;   Nature = primaire
+        ),
+        Det = cible_absente_du_pivot(C, P, VP)
+    ),
+    v('INV-A2', Nature, alignement(Id), Det, V).
+
+% --- INV-V1 / V2 -------------------------------------------------------------------------------------------------------
+% le vote attendu est recalculé à partir des entrées (clés) et des alignements, indépendamment de la transformation
+votes_attendus(Attendus) :-
+    findall((K-C)-e(R, Ve, I),
+            ( t(alignement(_, R, Ve, I, _, _, C, _, _, _)), t(cle(R, Ve, I, _, K)) ), Ps0),
+    keysort(Ps0, Ps), group_pairs_by_key(Ps, Gs),
+    findall(att(K, C, Es, Fs),
+            ( member((K-C)-Es0, Gs), sort(Es0, Es),
+              findall(F, ( member(e(R, _, _), Es), famille(R, F) ), Fs0), sort(Fs0, Fs) ),
+            Attendus).
+
+famille(R, F) :- ( t(ressource(R, _, _, F0, _, _)) -> F = F0 ; F = inconnue ).
+
+v1(V) :-
+    votes_attendus(Attendus),
+    (   member(att(K, C, Es, Fs), Attendus),
+        (   \+ t(vote(_, K, C, _, _, _))
+        ->  v('INV-V1', primaire, couple(K, C), vote_absent, V)
+        ;   t(vote(Id, K, C, Es1, Fs1, _)),
+            (   sort(Es1, Es2), Es2 \== Es, ord_subtract(Es, Es2, Manque), ord_subtract(Es2, Es, Trop),
+                v('INV-V1', primaire, vote(Id), entrees(manque(Manque), en_trop(Trop)), V)
+            ;   sort(Fs1, Fs2), Fs2 \== Fs,
+                v('INV-V1', primaire, vote(Id), familles(attendues(Fs), enregistrees(Fs2)), V)
+            )
+        )
+    ;   t(vote(Id, K, C, _, _, _)), \+ member(att(K, C, _, _), Attendus),
+        v('INV-V1', primaire, vote(Id), vote_sans_alignement(K, C), V)
+    ;   % toujours rapportée : un vote qui cite une entrée orpheline, qu'il en cite d'autres de la même famille ou non
+        t(vote(Id, _, _, Es1, _, _)), member(E, Es1), r1_primaire(E),
+        v('INV-V1', derivee('INV-R1', E), vote(Id), cite_une_entree_orpheline(E), V)
+    ).
+
+v2(V) :-
+    t(vote(Id, _, _, _, _, S)), S \== proposee,
+    v('INV-V2', primaire, vote(Id), statut(S), V).
+
+% --- INV-Q1 / Q2 / P1 -----------------------------------------------------------------------------------------------------
+% `attestee` et `rejetee` ont une source et une méthode nommées ; sinon le jugement n'est pas recevable (il ne fonde aucun
+% statut : le qualifier l'écarte, le compilateur et le chargeur le refusent comme fondement d'un appui)
+q1(V) :-
+    t(jugement(Id, _, S, Src, M, _, _, _, _, Cs)),
+    (   memberchk(S, [attestee, rejetee]),
+        (   \+ source_nommee(Src) -> Det = source_non_nommee ; \+ methode_nommee(M) -> Det = methode_non_nommee )
+    ;   M == adjudication, Cs == [], Det = adjudication_sans_citation
+    ),
+    v('INV-Q1', primaire, jugement(Id), Det, V).
+
+q2(V) :-
+    (   t(relation(Rel, _, _, _, postulat_reference, _)),
+        (   t(jugement(Id, Rel, _, _, _, _, _, _, _, _)), Obj = jugement(Id), Det = jugement_sur_un_postulat
+        ;   t(qualification(Rel, S, _, _, _)), Obj = relation(Rel), Det = statut_de_qualification(S)
+        ),
+        v('INV-Q2', primaire, Obj, Det, V)
+    ;   t(postulat(Id, _, _, _, _, [])), v('INV-Q2', primaire, postulat(Id), sans_contre_exemple, V)
+    ).
+
+% INV-P1 : un postulat de référence n'est compilé que s'il est complet (déclaré, avec son énoncé, sa justification, sa version,
+% ses cas et au moins un contre-exemple) et cité par le K nommé ; un postulat incomplet est une violation primaire
+p1(V) :-
+    (   t(relation(_, _, _, _, postulat_reference, prov(_, bloc(P), _))),
+        (   \+ t(postulat(P, _, _, _, _, _)) -> Det = postulat_non_declare
+        ;   t(postulat(P, E, J, Ve, Ca, Co)), \+ postulat_complet(postulat(P, E, J, Ve, Ca, Co)) -> Det = postulat_incomplet
+        ),
+        v('INV-P1', primaire, postulat(P), Det, V)
+    ;   t(k_nomme(_, _, _, Ps, _, _)), member(P, Ps),
+        (   \+ t(postulat(P, _, _, _, _, _)) -> Det = postulat_cite_non_declare
+        ;   t(postulat(P, E, J, Ve, Ca, Co)), \+ postulat_complet(postulat(P, E, J, Ve, Ca, Co)) -> Det = postulat_cite_incomplet
+        ;   \+ t(relation(_, _, _, _, postulat_reference, prov(_, bloc(P), _))) -> Det = postulat_cite_sans_relation
+        ),
+        v('INV-P1', primaire, postulat(P), Det, V)
+    ).
+
+% --- INV-J1 -------------------------------------------------------------------------------------------------------------
+j1(Hist, V) :-
+    (   member(J0, Hist), J0 = jugement(Id, _, _, _, _, _, _, _, _, _), \+ t(J0),
+        v('INV-J1', primaire, jugement(Id), jugement_disparu_ou_modifie, V)
+    ;   t(jugement(Id, _, _, _, _, _, _, _, _, Cs)), member(C, Cs),
+        \+ t(jugement(C, _, _, _, _, _, _, _, _, _)),
+        v('INV-J1', primaire, jugement(Id), citation_inconnue(C), V)
+    ;   t(jugement(Id, _, _, _, _, _, _, _, _, _)),
+        findall(J, ( t(jugement(Id, R, S, Sr, M, P, Ve, D, Ju, Ci)), J = j(R, S, Sr, M, P, Ve, D, Ju, Ci) ), [A, B|_]), A \== B,
+        v('INV-J1', primaire, jugement(Id), identifiant_de_deux_contenus, V)
+    ).
+
+% --- INV-N1 / N2 / N3 : les signalements de données ------------------------------------------------------------------------
+n1(V) :-
+    findall(K-F, ( t(entree(R, Ve, I, F, _, _)), t(cle(R, Ve, I, K, _)) ), Ps0), sort(Ps0, Ps),
+    group_pairs_by_key(Ps, Gs),
+    member(K-Fs, Gs), Fs = [_, _|_],
+    v('INV-N1', signalement, cle(K), collision_de_formes(Fs), V).
+
+% une collision change un vote dès qu'elle change ses entrées : deux formes d'origine différentes parmi ses entrées, même à
+% l'intérieur d'une seule famille
+n2(V) :-
+    t(vote(Id, K, C, Es, _, _)),
+    findall(F, ( member(e(R, Ve, I), Es), t(entree(R, Ve, I, F, _, _)) ), Fs0), sort(Fs0, Fs),
+    Fs = [_, _|_],
+    v('INV-N2', signalement, vote(Id), collision_dans_le_vote(K, C, Fs), V).
+
+n3(V) :-
+    t(entree(R, Ve, I, F, _, A)), forme_suspecte(F, controle(Cs)),
+    (   memberchk(forme_suspecte-Att, A) -> Det = forme_suspecte(Att) ; Det = attribut_manquant(Cs) ),
+    v('INV-N3', signalement, e(R, Ve, I), Det, V).
+
+% --- INV-C1 / C3 -------------------------------------------------------------------------------------------------------
+% les faits compilés qui portent une relation et une provenance
+fait_compile(F, F0, Rel, Prov) :-
+    (   F0 = inclusion_k(_, _, _, Rel, Prov) ; F0 = lexicalisation_k(_, _, _, _, _, Rel, Prov)
+    ;   F0 = hierarchie_documentaire_k(_, _, Rel, Prov) ; F0 = alias_k(_, _, _, Rel, Prov)
+    ;   F0 = distincts_k(_, _, _, Rel, Prov) ; F0 = distinction_individus_k(_, _, _, Rel, Prov) ),
+    functor(F0, F, _), t(F0).
+
+c1(V) :-
+    (   fait_compile(F, _, Rel, Prov),
+        (   Prov = prov(IdF, _, IdO) ->
+            (   IdO == '' -> Det = id_origine_vide
+            ;   \+ t(fichier(IdF, _, _, _, _)) -> Det = fichier_de_provenance_inconnu(IdF)
+            ;   t(fichier(IdF, _, _, S, _)), S == '' -> Det = empreinte_vide
+            )
+        ),
+        v('INV-C1', primaire, fait(F, Rel), Det, V)
+    ;   t(vote(Id, _, _, [], _, _)), v('INV-C1', primaire, vote(Id), vote_sans_entree, V)
+    ).
+
+% INV-C3 : aucun fait n'est compilé comme appui si son statut effectif ne le permet pas (§ 3.4) : la relation citée est
+% `attestee` et non contestée, sur des jugements recevables ; ou c'est un postulat complet que le K nommé déclare (INV-P1)
+c3(V) :-
+    fait_compile(F, F0, Rel, _),
+    appui_refuse(F, F0, Rel, Det),
+    v('INV-C3', primaire, fait(F, Rel), Det, V).
+
+% une inclusion qui cite un postulat de référence (`postulat:P`) : la relation est celle d'un postulat complet que le K nommé cite
+appui_refuse(inclusion_k, inclusion_k(A, B, Post, Rel, _), Rel, Det) :- sub_atom(Post, 0, _, _, 'postulat:'), !,
+    (   \+ t(relation(Rel, inclusion, [A, B], redaction, postulat_reference, prov(_, bloc(_), _))) -> Det = sans_relation_de_postulat
+    ;   t(relation(Rel, inclusion, [A, B], redaction, postulat_reference, prov(_, bloc(P), _))),
+        (   \+ ( t(postulat(P, E, J, Ve, Ca, Co)), postulat_complet(postulat(P, E, J, Ve, Ca, Co)) ) -> Det = postulat_incomplet
+        ;   \+ ( t(k_nomme(_, _, _, Ps, _, _)), memberchk(P, Ps) ) -> Det = postulat_non_cite_par_le_k_nomme
+        ;   atom_concat('postulat:', P, Post0), Post0 \== Post -> Det = nom_de_postulat_incoherent
+        )
+    ).
+appui_refuse(F, F0, Rel, Det) :-
+    (   \+ t(qualification(Rel, _, _, _, _)) -> Det = sans_qualification
+    ;   t(qualification(Rel, S, Et, _, _)), \+ ( S == attestee, Et == normal ) -> Det = statut_effectif(S, Et)
+    ;   t(qualification(Rel, attestee, normal, Eff, _)), member(Id, Eff), jugement_effectif_refuse(Id, Det)
+    ;   incoherent(F, F0, Rel, Det)
+    ).
+
+jugement_effectif_refuse(Id, Det) :-
+    (   \+ t(jugement(Id, _, _, _, _, _, _, _, _, _)) -> Det = jugement_effectif_inconnu(Id)
+    ;   t(jugement(Id, R, S, Sr, M, P, V, D, Ju, Ci)), \+ jugement_recevable(jugement(Id, R, S, Sr, M, P, V, D, Ju, Ci))
+    ->  Det = jugement_non_recevable(Id)
+    ).
+
+% le fait doit être celui de sa relation : l'espèce et les arguments
+incoherent(inclusion_k, inclusion_k(A, B, Regle, Rel, _), Rel, Det) :-
+    (   \+ t(relation(Rel, hyperonymie, [A, B], lecture, ressource_externe, _)) -> Det = relation_de_l_espece_hyperonymie_attendue
+    ;   \+ ( t(qualification(Regle, attestee, normal, Eff, _)), \+ ( member(I, Eff), jugement_effectif_refuse(I, _) ) )
+    ->  Det = regle_de_passage_non_attestee(Regle)
+    ;   \+ domaine_de_la_regle(A, B) -> Det = hors_du_domaine_de_la_regle
+    ).
+incoherent(lexicalisation_k, lexicalisation_k(C, Cat, Cle, _, _, Rel, _), Rel, Det) :-
+    (   \+ t(relation(Rel, lexicalisation, [_, C], _, ressource_externe, _)) -> Det = relation_de_lexicalisation_attendue
+    ;   t(mot_retenu_k(Cat, Cle, _, _)) -> Det = mot_retenu_et_visible
+    ).
+incoherent(hierarchie_documentaire_k, hierarchie_documentaire_k(E, P, Rel, _), Rel, relation_de_hierarchie_documentaire_attendue) :-
+    \+ t(relation(Rel, hierarchie_documentaire, [E, P, _], lecture, ressource_externe, _)).
+incoherent(alias_k, alias_k(_, _, _, Rel, _), Rel, relation_d_alias_attendue) :-
+    \+ t(relation(Rel, alias, _, _, _, _)).
+incoherent(distincts_k, distincts_k(_, _, _, Rel, _), Rel, relation_de_distinction_attendue) :-
+    \+ t(relation(Rel, distinction, _, _, _, _)).
+incoherent(distinction_individus_k, distinction_individus_k(_, _, _, Rel, _), Rel, relation_de_distinction_attendue) :-
+    \+ t(relation(Rel, distinction, _, _, _, _)).
+
+% le domaine de la règle de passage : l'hyperonymie nominale d'une ressource de la famille wordnet, dans sa version déclarée
+domaine_de_la_regle(A, B) :-
+    t(concept(A, R, V, _, AA)), memberchk(categorie-n, AA),
+    t(concept(B, R, V, _, AB)), memberchk(categorie-n, AB),
+    t(ressource(R, V, _, wordnet, _, _)), !.
+
+% le mode compilé est celui du K nommé, et il est connu
+modes(V) :-
+    t(mode_k(M)),
+    (   modes_connus(Ms), \+ memberchk(M, Ms) -> Det = mode_inconnu(M)
+    ;   t(k_nomme(_, _, _, _, _, M2)), M2 \== M -> Det = mode_different_du_k_nomme(M, M2)
+    ),
+    v('INV-C3', primaire, mode(M), Det, V).
+
+% --- INV-E1 / E2 ----------------------------------------------------------------------------------------------------------
+% un ensemble attendu non vide qui est vide : une violation primaire (code 1). Une ressource déclarée, hors rédaction, a des
+% entrées. (Un K sans aucune relation attestée n'est pas en faute : ce n'est pas un ensemble attendu.)
+e1(V) :-
+    t(ressource(R, _, _, Fam, _, _)), Fam \== redaction,
+    \+ t(entree(R, _, _, _, _, _)), \+ t(concept(_, R, _, _, _)),
+    v('INV-E1', primaire, ressource(R), ressource_declaree_sans_entree, V).
+
+e2(V) :-
+    t(entree(R, Ve, I, F, _, _)), atom_codes(F, Cs), forall(member(C, Cs), blanc(C)),
+    v('INV-E2', primaire, e(R, Ve, I), forme_vide_ou_blanche, V).
+
+% --- INV-L1 -------------------------------------------------------------------------------------------------------------
+l1(publique, V) :-
+    t(ressource(R, _, _, _, _, _)),
+    (   \+ t(licence(R, _, _, _, _)) -> Det = licence_non_declaree
+    ;   t(licence(R, _, _, _, Red)), \+ memberchk(Red, [permise, avec_attribution, partage_identique]),
+        Det = redistribution_non_verifiee(Red)
+    ),
+    v('INV-L1', primaire, ressource(R), Det, V).
