@@ -367,6 +367,27 @@ défaut 9.**
 **Le protocole est versionné en semver.** Un champ ajouté fait monter la version mineure ; un changement de forme ou de
 sens, la version majeure. La version 1.0 est la première ; l'ancienne sortie n'avait pas de version.
 
+**Version 1.1 (NOYAU 0.4, tranche 1 ; `docs/NOYAU_0_4.md`, § 7).** La commande écrit désormais `"protocole": "1.1"` pour les
+deux chemins, et accepte `"1.0"` ou `"1.1"` en entrée. La sortie 1.0 de `noyau-0.3` reste valide pour le validateur
+(`protocole:valider_sortie/2` : la version du document choisit le schéma). Ajouts de la 1.1 :
+- `"raisonneur": "noyau-0.4"` (la baseline garde `historique-t1t2`) ;
+- `versions.k_mode` : `{mode, options, usage}`, `mode` ∈ `attestees_seules` | `complet` | `historique`, `usage` ∈ `normal` |
+  `tests` ; un K compilé n'a pas d'option, le K historique a celles de la comparaison avec 0.3 (`--k-convention d30`) ;
+  `null` pour la baseline et pour une ligne en erreur ; `versions.langues` : `{texte, requete}` (par document ; des listes
+  dans le manifeste) ;
+- une hypothèse est `{nature, contenu}` ; natures : `lecture_sens`, `inventaire_non_exhaustif`, `connaissance_non_attestee`,
+  `connaissance_contestee`, `identite`, `designation` ; une hypothèse de connaissance dit aussi `fait`, `provenance`,
+  `conditions` (les trois ensemble) ;
+- `qualification` d'un code : `connaissances_non_attestees` et `connaissances_contestees` sont des listes de chaînes
+  (`null` est réservé à `noyau-0.3`) ; `postulats` (nouveau) ; un K d'usage `tests` ne rend aucun code exploitable ;
+- `diagnostic.preuves_avant_interruption` (Q3, avec `--diagnostic`) : par code, les preuves trouvées avant l'interruption,
+  vérifiées, avec la mention « calcul incomplet : d'autres solutions, peut-être sans hypothèse, n'ont pas été cherchées »,
+  hors de `codes`, de tout statut et de toute mesure ; `null` si le moteur ne les expose pas, `[]` dans un document complet ;
+- la vérification est bornée : passé le délai du document, aucune vérification ne commence ; une preuve non examinée a le
+  verdict `non_verifie` (C+ faux) ; un code dont une preuve est ainsi non vérifiée (et aucune rejetée) est `incomplet`, avec
+  `budget_interrompu {delai_ms, phase: "verification"}` ; le document est incomplet et garde ses codes ; un appel du
+  vérificateur déjà commencé n'est jamais interrompu.
+
 ## 4. Les dépendances par catégorie
 
 | catégorie | dépendances | qui en a besoin |

@@ -16,7 +16,7 @@
         L'appel de 0.3 : lève une erreur verificateur_appel_obsolete. Aucune langue de requête n'est devinée ni lue dans
         la preuve ; aucun repli. Les appelants (codage.pl, la commande) passent à verifier/6 à l'intégration.
 */
-:- module(verificateur, [ verifier/6, verifier/5 ]).
+:- module(verificateur, [ verifier/6, verifier/5, vider_memo_graphes/0, taille_memo_graphes/1 ]).
 :- encoding(utf8).
 :- use_module(library(lists)).
 :- use_module(library(apply)).
@@ -36,7 +36,7 @@ verifier(_, _, _, _, _) :-
 verifier(K, G, Q, LQ, P, Verdict) :-
     (   \+ acyclic_term(Q-P-LQ)                         -> Verdict = rejete([terme_cyclique])
     ;   \+ atom(LQ)                                     -> Verdict = rejete([langue_requete_invalide])
-    ;   \+ assertions:valider(G, [])                    -> Verdict = rejete([graphe_invalide])
+    ;   \+ graphe_valide(G)                             -> Verdict = rejete([graphe_invalide])
     ;   \+ langue_du_texte(G, _)                        -> Verdict = rejete([graphe_sans_langue])
     ;   \+ forme_requete(Q)                             -> Verdict = rejete([requete_mal_formee])
     ;   \+ forme_preuve(P)                              -> Verdict = rejete([preuve_mal_formee])
@@ -44,6 +44,30 @@ verifier(K, G, Q, LQ, P, Verdict) :-
         findall(Nom, ( controle(Nom), \+ catch(etabli(Nom, C, Q, P), E, echec_ou_ressource(E)) ), Rs),
         ( Rs == [] -> Verdict = accepte ; Verdict = rejete(Rs) )
     ).
+
+% La validation du graphe (assertions:valider/2), mémorisée par empreinte du graphe. Le vérificateur la calcule lui-même, une fois par
+% graphe : sa règle est celle de assertions.pl, que le vérificateur lit comme avant ; seul son résultat est gardé (le verdict est le même
+% avec et sans mémo : tests/plunit/test_commande_04.pl). L'empreinte est celle du terme du graphe (variant_sha1/2, l'ordre compte : deux
+% listes différentes n'ont pas la même empreinte) ; le résultat, valide ou non, est mémorisé après un calcul qui a abouti (une exception,
+% par exemple une limite de ressource, ne mémorise rien). Les 16 derniers graphes sont gardés (un lot de documents ne fait pas grossir
+% le mémo).
+:- dynamic graphe_memo/2.            % graphe_memo(Empreinte, valide | invalide)
+memo_max(16).
+
+graphe_valide(G) :-
+    variant_sha1(G, H),
+    (   graphe_memo(H, R) -> true
+    ;   ( assertions:valider(G, []) -> R = valide ; R = invalide ),
+        assertz(graphe_memo(H, R)),
+        aggregate_all(count, graphe_memo(_, _), N), memo_max(Max),
+        ( N > Max -> once(retract(graphe_memo(_, _))) ; true )
+    ),
+    R == valide.
+
+%!  vider_memo_graphes  oublie les validations mémorisées (les tests : un appel à froid)
+vider_memo_graphes :- retractall(graphe_memo(_, _)).
+%!  taille_memo_graphes(-N)  le nombre de graphes dont la validation est mémorisée
+taille_memo_graphes(N) :- aggregate_all(count, graphe_memo(_, _), N).
 
 % LT : la langue de doc/2 (exactement une)
 langue_du_texte(G, LT) :- findall(L, member(doc(L, _), G), [LT]).

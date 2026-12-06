@@ -1,14 +1,21 @@
-/*  La commande publique (cahier des charges, § 10, livrable 2 ; docs/INTEGRATION_NOYAU.md, § 2 étape 2 et § 3), en Prolog
-    seul : ni Python, ni Janus.
+/*  La commande publique (cahier des charges, § 10, livrable 2 ; docs/INTEGRATION_NOYAU.md, § 2 étape 2 et § 3 ;
+    docs/NOYAU_0_4.md, § 7), en Prolog seul : ni Python, ni Janus.
 
     swipl oedipamaas/socle/commande.pl --base BASE --entree ENTREE.jsonl --sortie SORTIE.jsonl
     swipl oedipamaas/socle/commande.pl --base BASE --texte "Saint Jérôme dans son étude." --langue fr
     swipl oedipamaas/socle/commande.pl --aide
 
-    Par défaut : le lecteur C7, puis codage.pl et le noyau (le vérificateur certifie chaque preuve), sortie « noyau-0.3 »,
+    Par défaut : le lecteur C7, puis codage.pl et le noyau 0.4 (le vérificateur certifie chaque preuve), sortie « noyau-0.4 »,
     qui se dit non qualifiée pour la production. Avec --raisonneur historique-t1t2 : l'ancien chemin (T1/T2), une baseline
     historique dont la sortie d'origine est gardée telle quelle dans le champ « historique ». Les deux chemins écrivent le
-    protocole 1.0 (protocole.pl) ; chaque ligne écrite est contrôlée par son validateur avant d'être donnée.
+    protocole 1.1 (protocole.pl ; la 1.0 de noyau-0.3 reste valide pour le validateur) ; chaque ligne écrite est contrôlée par
+    son validateur avant d'être donnée.
+
+    Le K du noyau : --k historique (par défaut : l'adaptateur du K historique, WordNet et WOLF, sans aucune convention ; la
+    convention D30 de la comparaison avec 0.3 n'est active qu'avec --k-convention d30, et versions.k_mode la dit) ou
+    --k DOSSIER (un K compilé, chargé par connaissances_k:charger/1, qui refuse un K non chargeable). Un K dont le manifeste
+    porte usage(tests) est refusé (erreur k_d_essai_refuse, code 2) sauf avec --k-essai ; versions.k_mode dit alors
+    « usage: tests », et aucun code n'est exploitable : les jugements d'essai restent distingués des jugements validés.
 
     ENTREE.jsonl : un document par ligne, {"id", "texte" | "titre" et "description", "langue", "genre", "options"} (§ 3).
     SORTIE.jsonl : une ligne par document, dans l'ordre de l'entrée ; plus SORTIE.manifeste.json (comptes, versions, coûts
@@ -16,13 +23,14 @@
     Réglages : OEDIPAMAAS_UDPIPE et OEDIPAMAAS_MODELES (socle/udpipe.pl) ; Stanza : OEDIPAMAAS_ANALYSEUR=stanza et son
     dossier de modèles, --stanza DOSSIER ou OEDIPAMAAS_STANZA (aucun chemin par défaut) ; OEDIPAMAAS_REFONTE,
     OEDIPAMAAS_SURETE (le lecteur). BASE : le dossier de la base compilée (iconclass.qlf, wordnet.qlf, ressources.qlf,
-    requetes_index.pl).
+    requetes_index.pl, que charger_requetes/2 charge par un requetes_index.qlf du même dossier : régénéré s'il est périmé).
     (ce module est aussi une bibliothèque : analyser_documents/3 est l'ancien chemin T1/T2, inchangé ; commande.pl n'est
     que le point d'entrée)
 */
 :- module(oedipamaas, [ analyser_documents/3,  % +Base, +Documents (dicts), -Resultats (dicts)
                         texte_et_titre/3,      % +Document, -Texte analysé, -Fin du titre (0 sans titre)
                         main/1,                % +Argv : la commande (socle/commande.pl)
+                        charger_requetes/2,    % +Base, -Statut : requetes_index par son .qlf (valide, ou régénéré)
                         code_de_sortie/2       % +Lignes, -Code : 1 si un document est en erreur_interne ou sortie_non_conforme
                       ]).
 :- encoding(utf8).
@@ -110,13 +118,21 @@ preparer_t1t2 :-
 
 usage(Texte) :-
     Texte = "usage : swipl oedipamaas/socle/commande.pl --base BASE (--texte T [--langue fr|en] | --entree E.jsonl --sortie S.jsonl)
-         [--genre G] [--raisonneur noyau|historique-t1t2] [--budget N] [--delai-ms N] [--diagnostic] [--stanza DOSSIER]
+         [--genre G] [--raisonneur noyau|historique-t1t2] [--k historique|DOSSIER [--k-convention d30] [--k-essai]]
+         [--budget N] [--delai-ms N] [--diagnostic] [--stanza DOSSIER]
        swipl oedipamaas/socle/commande.pl --aide | --version
   --base BASE          le dossier de la base compilée (obligatoire)
   --texte T            un seul document ; sa ligne de sortie va sur la sortie standard (--langue fr par défaut)
   --entree, --sortie   un lot : un document JSON par ligne ; SORTIE.jsonl et SORTIE.manifeste.json
   --genre G            le genre des documents sans genre : titre, cartel, notice, description, savant, inconnu (par défaut)
-  --raisonneur R       noyau (par défaut : le noyau 0.3, non qualifié pour la production) ou historique-t1t2 (la baseline)
+  --raisonneur R       noyau (par défaut : le noyau 0.4, non qualifié pour la production) ou historique-t1t2 (la baseline)
+  --k K                le K du noyau : historique (par défaut : WordNet et WOLF par l'adaptateur du K historique, sans aucune
+                       convention) ou le dossier d'un K compilé (construire.pl), refusé s'il n'est pas chargeable
+  --k-convention d30   avec le K historique : les conventions D30 de la comparaison avec 0.3 (chaque inventaire non vide déclaré
+                       exhaustif, les sens de WOLF fondés par postulat) ; versions.k_mode les affiche, qualification.postulats
+                       nomme celles que chaque code emploie
+  --k-essai            accepte un K dont le manifeste porte usage(tests) (refusé sinon : k_d_essai_refuse, code 2) ; versions.k_mode
+                       dit alors « usage: tests » et aucun code n'est exploitable (jugements d'essai, non validés)
   --budget N           le budget du noyau, en appuis examinés par requête (défaut : 300000)
   --delai-ms N         le délai par document, en millisecondes (défaut : 30000). Passé ce délai, le noyau rend ce qu'il a
                        calculé : le document est incomplet (complet: false, interruption), ses codes gardent leur complet.
@@ -127,8 +143,8 @@ usage(Texte) :-
   --aide, --version    cette aide ; les versions
   code de sortie : 0 ; 1 si un document est en erreur_interne ou sortie_non_conforme ; 2 pour une erreur d'usage\n".
 
-options_avec_valeur([base, entree, sortie, texte, langue, genre, raisonneur, budget, 'delai-ms', stanza]).
-options_booleennes([diagnostic, aide, version]).
+options_avec_valeur([base, entree, sortie, texte, langue, genre, raisonneur, budget, 'delai-ms', stanza, k, 'k-convention']).
+options_booleennes([diagnostic, aide, version, 'k-essai']).
 
 % analyser_argv(+Argv, -Opts) : un dict ; une option inconnue, sans valeur ou invalide lève usage(format(Fmt, Args))
 analyser_argv(Argv, Opts) :-
@@ -163,12 +179,13 @@ argv_option(Nom, Valeur, Reste, Reste1, P) :-
     ;   throw(usage(format("option inconnue : --~w", [Nom])))
     ).
 nom_cle('delai-ms', delai_ms) :- !.
+nom_cle('k-convention', k_convention) :- !.
 nom_cle(N, N).
 nom_option(delai_ms, 'delai-ms') :- !.
 nom_option(N, N).
 
 valider_options(O) :-
-    ( get_dict(raisonneur, O, R), \+ memberchk(R, [noyau, 'noyau-0.3', 'historique-t1t2'])
+    ( get_dict(raisonneur, O, R), \+ memberchk(R, [noyau, 'noyau-0.4', 'historique-t1t2'])
     -> throw(usage(format("--raisonneur : noyau ou historique-t1t2 (reçu : ~w)", [R]))) ; true ),
     forall(member(K, [budget, delai_ms]),
            (   get_dict(K, O, V), \+ ( atom_number(V, N), integer(N), N >= 1 )
@@ -176,7 +193,26 @@ valider_options(O) :-
            ;   true )),
     ( get_dict(langue, O, L), \+ memberchk(L, [fr, en]) -> throw(usage(format("--langue : fr ou en (reçu : ~w)", [L]))) ; true ),
     ( get_dict(genre, O, G), genres(Gs), \+ memberchk(G, Gs)
-    -> throw(usage(format("--genre : ~w (reçu : ~w)", [Gs, G]))) ; true ).
+    -> throw(usage(format("--genre : ~w (reçu : ~w)", [Gs, G]))) ; true ),
+    valider_options_k(O).
+
+% le K : historique, ou un dossier existant ; la convention D30 et l'essai se disent avec le bon K (aucune option sans effet)
+valider_options_k(O) :-
+    ( get_dict(k, O, K) -> true ; K = historique ),
+    (   K \== historique, \+ exists_directory(K)
+    ->  throw(usage(format("--k : historique ou le dossier d'un K compilé (reçu : ~w)", [K])))
+    ;   true ),
+    (   get_dict(k_convention, O, C)
+    ->  (   C \== d30 -> throw(usage(format("--k-convention : d30 est la seule convention (reçu : ~w)", [C])))
+        ;   K \== historique -> throw(usage(format("--k-convention ne vaut que pour le K historique (--k historique)", [])))
+        ;   true )
+    ;   true ),
+    (   get_dict('k-essai', O, true), K == historique
+    ->  throw(usage(format("--k-essai ne vaut que pour un K compilé (--k DOSSIER) dont le manifeste porte usage(tests)", [])))
+    ;   true ),
+    (   get_dict(raisonneur, O, 'historique-t1t2'), ( get_dict(k, O, _) ; get_dict(k_convention, O, _) ; get_dict('k-essai', O, _) )
+    ->  throw(usage(format("--k, --k-convention et --k-essai ne valent que pour le noyau : la baseline n'a pas de K", [])))
+    ;   true ).
 
 % main(+Argv) : la commande. Le code de sortie : 0 ; 1 si un document est en erreur_interne ou sortie_non_conforme
 % (code_de_sortie/2) ; 2 pour une erreur d'usage
@@ -193,6 +229,11 @@ main(Argv) :-
 echec_d_usage(Fmt, Args) :-
     usage(U),
     format(user_error, "oedipamaas : ", []), format(user_error, Fmt, Args), format(user_error, "~n~s", [U]),
+    halt(2).
+
+% une erreur de K nommée par son code (k_non_chargeable, k_d_essai_refuse) : code de sortie 2, sans le texte d'usage
+echec_nomme(Code, Fmt, Args) :-
+    format(user_error, "oedipamaas : ~w : ", [Code]), format(user_error, Fmt, Args), nl(user_error),
     halt(2).
 
 afficher_version :-
@@ -221,10 +262,48 @@ executer(Opts, Code) :-
     ; echec_d_usage("--texte, ou --entree et --sortie, est requis", [])
     ),
     ( get_dict(langue, Opts, L) -> true ; L = fr ),
-    Ctx = ctx{base: Base, raisonneur: Raisonneur, genre: G, budget: Budget, delai: Delai, diagnostic: Diag},
+    % le K du noyau, choisi et chargé d'abord : un K refusé (non chargeable, ou d'essai sans --k-essai) est une erreur d'usage
+    % (code 2), avant tout document
+    ( Raisonneur == noyau -> choisir_k(Opts, KInfo) ; KInfo = aucun ),
+    Ctx = ctx{base: Base, raisonneur: Raisonneur, genre: G, budget: Budget, delai: Delai, diagnostic: Diag, k: KInfo},
     catch(lancer(Mode, L, Ctx, Code),
           error(existence_error(reglage, Nom), _),
           echec_d_usage("le réglage ~w est requis (--stanza DOSSIER)", [Nom])).
+
+% --- Le K du noyau -------------------------------------------------------------------------------------------------------------
+%
+% choisir_k(+Opts, -KInfo) : KInfo : k{module, version, mode, options, usage}, le K que le noyau interroge (K:sens/4, K:fondement/2…) :
+%   --k historique (défaut) : l'adaptateur du K historique (k/adaptateur_historique.pl), sans convention, sauf --k-convention d30 ;
+%   --k DOSSIER : un K compilé, que connaissances_k:charger/1 charge ou refuse (code k_non_chargeable) ; usage(tests) refusé
+%   (code k_d_essai_refuse) sauf avec --k-essai. Aucun repli : un K qui ne se charge pas n'est jamais remplacé par un autre.
+
+choisir_k(Opts, KInfo) :-
+    ( get_dict(k, Opts, K0) -> true ; K0 = historique ),
+    module_property(oedipamaas, file(Ici)), file_directory_name(Ici, Socle), file_directory_name(Socle, Racine),
+    directory_file_path(Racine, k, DirK),
+    (   K0 == historique -> charger_adaptateur(Opts, DirK, KInfo)
+    ;   charger_k_compile(K0, Opts, DirK, KInfo)
+    ).
+
+charger_adaptateur(Opts, DirK, k{module: adaptateur_historique, version: Version, mode: "historique", options: Os, usage: "normal"}) :-
+    directory_file_path(DirK, 'adaptateur_historique.pl', F), use_module(F, []),
+    % les conventions sont explicites : sans --k-convention, aucune (même si OEDIPAMAAS_ADAPTATEUR_OPTIONS en demande)
+    (   get_dict(k_convention, Opts, d30) -> Conv = [exhaustivite(convention_d30), wolf(convention_d30)] ; Conv = [] ),
+    adaptateur_historique:definir_options(Conv),
+    adaptateur_historique:options_actives(Actives),
+    maplist([O, S]>>format(string(S), "~q", [O]), Actives, Os),
+    adaptateur_historique:version(V0), format(string(Version), "~w", [V0]).
+
+charger_k_compile(Dossier, Opts, DirK, k{module: connaissances_k, version: Version, mode: Mode, options: [], usage: Usage}) :-
+    directory_file_path(DirK, 'connaissances_k.pl', F), use_module(F, []),
+    catch(connaissances_k:charger(Dossier), error(E, _),
+          ( message_texte(error(E, _), Msg), echec_nomme(k_non_chargeable, "le K ~w est refusé : ~s", [Dossier, Msg]) )),
+    connaissances_k:usage(U), connaissances_k:mode(M), connaissances_k:version(V0),
+    atom_string(U, Usage), atom_string(M, Mode), format(string(Version), "~w", [V0]),
+    (   Usage == "tests", \+ get_dict('k-essai', Opts, true)
+    ->  echec_nomme(k_d_essai_refuse, "le manifeste du K ~w porte usage(tests) (jugements d'essai, non validés) ; --k-essai l'accepte, et la sortie le dit (versions.k_mode.usage) sans jamais rendre un code exploitable", [Dossier])
+    ;   true
+    ).
 
 % --- Le lot ------------------------------------------------------------------------------------------------------------------
 
@@ -301,7 +380,7 @@ traiter(Ctx, Items, Vs, Lignes, ChargementMs) :-
     ).
 
 charger_chemin(Ctx, Langues) :-
-    (   Ctx.raisonneur == noyau -> charger_noyau(Ctx.base, Langues)
+    (   Ctx.raisonneur == noyau -> charger_noyau(Ctx.base, Langues, Ctx.k)
     ;   charger_base(Ctx.base), echauffer_historique(Langues)
     ).
 
@@ -310,27 +389,143 @@ mesure_mur(Goal, Ms) :- get_time(T0), once(Goal), get_time(T1), Ms is round((T1 
 % la base du noyau : ce que le lecteur et le noyau demandent (charger_ressources), le lexique du français, l'index des
 % requêtes compilées ; puis le noyau (une fois par processus : l'index de codage.pl, les mesures par phase). Ni la
 % morphologie, ni l'index de T1/T2, ni la couche de sens, ni raisonnement.pl : le raisonneur historique n'est pas chargé.
-charger_noyau(Base) :- charger_noyau(Base, []).
-charger_noyau(Base, Langues) :-
+charger_noyau(Base) :- charger_noyau(Base, [], aucun).
+charger_noyau(Base, Langues) :- charger_noyau(Base, Langues, aucun).
+charger_noyau(Base, Langues, KInfo) :-
     charger_ressources(Base),
     (   current_predicate(requetes_index:requete_compilee/8) -> true
-    ;   forall(member(F, ['ressources.qlf', 'requetes_index']),
-               ( directory_file_path(Base, F, C), load_files(C, [redefine_module(true)]) ))
+    ;   directory_file_path(Base, 'ressources.qlf', R), load_files(R, [redefine_module(true)]),
+        charger_requetes(Base, _)
     ),
     module_property(oedipamaas, file(Ici)), file_directory_name(Ici, Dir),
     directory_file_path(Dir, codage, Codage), use_module(Codage),
     codage:indexer,
     installer_mesures,
-    echauffer_noyau(Langues).
+    echauffer_noyau(Langues, KInfo).
+
+% --- requetes_index par son .qlf -------------------------------------------------------------------------------------------------
+%
+% requetes_index.pl (la base : 81 394 faits, 33 Mo) se charge en 5 à 7 s ; son .qlf, placé dans le dossier de la base (jamais dans
+% le dépôt), en moins d'une seconde. Un .qlf n'est utilisé que s'il est établi qu'il est celui de la source :
+%   - il existe, et son empreinte (requetes_index.qlf.empreinte) aussi, lisible ;
+%   - il n'est plus ancien ni que la source ni que la base (iconclass.qlf, wordnet.qlf, ressources.qlf et les manifestes) ;
+%   - le sha1 des octets de la source est celui que l'empreinte a enregistré à la création (toujours calculé : pas de contrôle
+%     par la taille ni par la date, qu'une source modifiée peut laisser intactes) ; le .qlf a la taille et la date de la création
+%     (un .qlf illisible ou altéré est de toute façon refusé par SWI-Prolog, et régénéré) ;
+%   - la version de SWI-Prolog est celle de la création.
+% Sinon il est régénéré (source chargée, .qlf écrit à côté sous un nom temporaire puis renommé : deux processus qui régénèrent
+% ensemble ne se corrompent pas), et la raison est dite sur la sortie d'erreur. Un dossier en lecture seule ne permet pas de
+% régénérer : le chargement se fait alors depuis la source, avec un avertissement (jamais un .qlf périmé en silence).
+% Le contrôle de la source coûte le calcul de son sha1 (33 Mo : environ 0,5 s, mesuré), payé à chaque lancement ; il n'existe pas
+% de contrôle plus rapide qui soit sûr. L'empreinte porte aussi le sha256 de la source (pour versions.regles, sans le recalculer)
+% et celui du .qlf, que seule l'option empreintes(complet) de charger_requetes/3 vérifie (les tests).
+%
+% Statut : qlf | regenere(Raison) | source(Raison)  (Raison : un terme court, dit sur la sortie d'erreur)
+
+charger_requetes(Base, Statut) :- charger_requetes(Base, Statut, []).
+
+% charger_requetes/3 : le chargement contrôlé ; en cas de succès par le .qlf ou après régénération, le sha256 de la source (celui de
+% l'empreinte, que le sha1 vient de confirmer) est gardé pour empreinte_requetes/2
+charger_requetes(Base, Statut, Opts) :-
+    charger_requetes_(Base, Statut, Opts),
+    (   ( Statut == qlf ; Statut = regenere(_) )
+    ->  directory_file_path(Base, 'requetes_index.qlf.empreinte', Emp),
+        read_term_from_file(Emp, qlf_requetes(2, _, Sha256, _, _, _, _)),
+        nb_setval(requetes_sha256, Base-Sha256)
+    ;   nb_setval(requetes_sha256, aucun)
+    ).
+
+charger_requetes_(Base, Statut, Opts) :-
+    directory_file_path(Base, 'requetes_index.pl', Src),
+    (   exists_file(Src) -> true ; throw(error(existence_error(file, Src), context(charger_requetes/3, 'requetes_index.pl de la base'))) ),
+    directory_file_path(Base, 'requetes_index.qlf', Qlf),
+    directory_file_path(Base, 'requetes_index.qlf.empreinte', Emp),
+    (   qlf_perime(Base, Src, Qlf, Emp, Opts, Raison0)
+    ->  Perime = oui(Raison0)
+    ;   Perime = non
+    ),
+    (   Perime == non
+    ->  catch(( load_files(Qlf, [redefine_module(true)]) -> R = ok ; R = illisible ), error(E, _), R = illisible(E)),
+        (   R == ok
+        ->  Statut = qlf
+        ;   % un .qlf valide d'après son empreinte mais que SWI-Prolog refuse (altéré) : régénéré, jamais ignoré
+            regenerer_requetes(Src, Qlf, Emp, R, Statut)
+        )
+    ;   Perime = oui(Raison),
+        regenerer_requetes(Src, Qlf, Emp, Raison, Statut)
+    ).
+
+% qlf_perime(+Base, +Src, +Qlf, +Emp, +Opts, -Raison) : réussit, avec la raison, si le .qlf n'est pas utilisable
+qlf_perime(Base, Src, Qlf, Emp, Opts, Raison) :-
+    (   \+ exists_file(Qlf) -> Raison = qlf_absent
+    ;   \+ exists_file(Emp) -> Raison = empreinte_absente
+    ;   catch(read_term_from_file(Emp, T), _, fail), nonvar(T),
+        T = qlf_requetes(2, Sha1Src, _, TailleQlf, DateQlf, ShaQlf, Swi)
+    ->  time_file(Qlf, MQ),
+        (   current_prolog_flag(version, V), Swi \== V -> Raison = version_de_swipl(Swi, V)
+        ;   time_file(Src, MS), MQ < MS -> Raison = plus_ancien_que_la_source
+        ;   fichier_plus_recent_de_la_base(Base, MQ, F) -> Raison = plus_ancien_que_la_base(F)
+        ;   sha1_octets(Src, H1), H1 \== Sha1Src -> Raison = source_modifiee(sha1)
+        ;   size_file(Qlf, Tq), Tq =\= TailleQlf -> Raison = qlf_altere(taille)
+        ;   time_file(Qlf, Dq), abs(Dq - DateQlf) > 1.0e-3 -> Raison = qlf_altere(date)
+        ;   memberchk(empreintes(complet), Opts), sha256_octets(Qlf, H2), H2 \== ShaQlf -> Raison = qlf_altere(sha256)
+        )
+    ;   Raison = empreinte_illisible
+    ).
+
+fichier_plus_recent_de_la_base(Base, MQ, F) :-
+    member(N, ['iconclass.qlf', 'wordnet.qlf', 'ressources.qlf', 'manifeste-iconclass.json', 'manifeste-wordnet.json',
+               'manifeste-ressources.json']),
+    directory_file_path(Base, N, F), exists_file(F), time_file(F, M), M > MQ, !.
+
+read_term_from_file(F, T) :- setup_call_cleanup(open(F, read, S, [encoding(utf8)]), read_term(S, T, []), close(S)).
+
+sha1_octets(F, H) :- crypto_file_hash(F, H, [algorithm(sha1), encoding(octet)]).
+sha256_octets(F, H) :- crypto_file_hash(F, H, [algorithm(sha256), encoding(octet)]).
+
+% regenerer_requetes(+Src, +Qlf, +Emp, +Raison, -Statut) : la source est chargée, son .qlf est écrit sous un nom temporaire (option
+% '$qlf'/1 de load_files/2, celle de qcompile/2) puis renommé, et l'empreinte écrite
+regenerer_requetes(Src, Qlf, Emp, Raison, Statut) :-
+    format(user_error, "oedipamaas : requetes_index.qlf périmé ou absent (~w) : régénéré~n", [Raison]),
+    current_prolog_flag(pid, Pid),
+    format(atom(Tmp), "~w.~w.tmp", [Qlf, Pid]), format(atom(TmpE), "~w.~w.tmp", [Emp, Pid]),
+    catch(( regenerer_(Src, Qlf, Emp, Tmp, TmpE) -> E = ok ; E = echec ), error(Err, _), E = Err),
+    (   E == ok
+    ->  Statut = regenere(Raison)
+    ;   % le .qlf n'a pas pu être écrit (dossier en lecture seule…) : la source fait foi, et on le dit
+        ignore(catch(delete_file(Tmp), _, true)), ignore(catch(delete_file(TmpE), _, true)),
+        format(user_error, "avertissement : requetes_index.qlf non écrit (~w) : chargé depuis la source~n", [E]),
+        load_files(Src, [redefine_module(true)]),
+        Statut = source(E)
+    ).
+
+regenerer_(Src, Qlf, Emp, Tmp, TmpE) :-
+    load_files(Src, ['$qlf'(Tmp), redefine_module(true)]),
+    ecrire_empreinte(Src, Tmp, TmpE),
+    rename_file(Tmp, Qlf), rename_file(TmpE, Emp).
+
+ecrire_empreinte(Src, Tmp, TmpE) :-
+    sha1_octets(Src, H1), sha256_octets(Src, Hs),
+    size_file(Tmp, Tq), time_file(Tmp, Dq), sha256_octets(Tmp, Hq), current_prolog_flag(version, V),
+    setup_call_cleanup(open(TmpE, write, S, [encoding(utf8)]),
+                       format(S, "~q.~n", [qlf_requetes(2, H1, Hs, Tq, Dq, Hq, V)]), close(S)).
+
+% l'empreinte sha256 de requetes_index.pl, pour versions.regles : celle que l'empreinte du .qlf a enregistrée, quand le chargement
+% vient de confirmer (sha1) que la source est celle qu'elle décrit, sinon calculée
+empreinte_requetes(Base, Hash) :-
+    directory_file_path(Base, 'requetes_index.pl', Src),
+    (   nb_current(requetes_sha256, B-H), B == Base -> Hash = H
+    ;   sha256_octets(Src, Hash)
+    ).
 
 % L'échauffement : un texte minimal par langue passe par tout le chemin (analyseur, lecteur, noyau, vérificateur, traduction),
 % hors délai, avant le premier document. Les prédicats et les bibliothèques que ce chemin lie à leur premier appel (autochargement,
 % imports différés) le sont alors : un délai ne peut plus interrompre un tel appel et laisser une bibliothèque à demi liée (sur un
 % délai de 1 ms, « yall:must_be/2 inconnu » au document suivant). Un échec de l'échauffement n'est pas un résultat : il est dit
 % sur la sortie d'erreur, et les documents en tireront leurs propres erreurs.
-echauffer_noyau(Langues) :-
+echauffer_noyau(Langues, KInfo) :-
     forall(( member(L-T, [fr-"Un lion couché.", en-"A lion lies down."]), memberchk(L, Langues) ),
-           catch(echauffer_langue(L, T), Ex,
+           catch(echauffer_langue(L, T, KInfo), Ex,
                  ( message_texte(Ex, M), format(user_error, "avertissement : échauffement (~w) impossible : ~s~n", [L, M]) ))).
 
 % le même échauffement pour la baseline : un document minimal par T1/T2 (le délai de la baseline est une interruption dure)
@@ -340,13 +535,14 @@ echauffer_historique(Langues) :-
                    analyses_langue([Dold], L, An), resultat(_{}, [L-An], Dold, _) ),
                  Ex,
                  ( message_texte(Ex, M), format(user_error, "avertissement : échauffement (~w) impossible : ~s~n", [L, M]) ))).
-echauffer_langue(L, T) :-
+echauffer_langue(L, T, KInfo) :-
+    ( KInfo == aucun -> domain_error(k_du_noyau, aucun) ; true ),
     udpipe:analyser_lot([T], L, [Phrases]),
     interpretation:interpreter(T, L, inconnu, 0, Phrases, Fs0),
     dit_par_le_titre(0, Fs0, Fs), assertions:valider(Fs, []),
-    codage:coder(L, Fs, indexe, [budget(100)], Codes),
-    version_k(L, Kq),
-    codes_vers_json(L, reglage(100, 1, []), Codes, Kq, _).
+    codage:coder(L, Fs, indexe, [budget(100), k(KInfo.module)], Codes),
+    kctx_de(KInfo.module, KInfo.usage, KCtx),
+    codes_vers_json(L, reglage(100, 1, []), Codes, KCtx, _).
 
 % --- Les mesures par phase et le délai ------------------------------------------------------------------------------------
 %
@@ -370,26 +566,49 @@ installer_mesures :-
                   [ normalisation:enrichir(_, _, _)-indexation,
                     codage:candidates(_, _, _, _, _)-indexation,
                     satisfaction:satisfaire_lot(_, _, _, _, _)-raisonnement,
-                    verificateur:verifier(_, _, _, _, _)-verification,
+                    verificateur:verifier(_, _, _, _, _, _)-verification,
                     requetes_index:requete_compilee(_, _, _, _, _, _, _, _)-compilation ]),
            ( atom_concat(mesure_, Phase, Id),
              phase_du_cout(Phase, PhaseCour),
              wrap_predicate(M:H, Id, W, oedipamaas:mesure_phase(Phase, PhaseCour, W)) )),
     wrap_predicate(satisfaction:satisfaire_lot(_, _, _, _, Rs), retards_requetes, W2, oedipamaas:noter_retards(Rs, W2)),
-    wrap_predicate(verificateur:verifier(_, _, _, P, V), verdict_preuve, W3, oedipamaas:noter_verdict(P, V, W3)).
+    installer_verdicts.
 
-% Le verdict du vérificateur par preuve (5e précision). codage.pl appelle verifier(K, G, Q, P, accepte) sur chaque preuve d'un
+% Le verdict du vérificateur par preuve (5e précision). codage.pl appelle verifier(K, G, Q, LQ, P, accepte) sur chaque preuve d'un
 % code et s'arrête à la première qui échoue : réussite = accepte, échec = rejete ; une preuve jamais examinée n'a pas de verdict
 % (non_verifie dans la sortie). Le verdict n'est noté que d'après l'appel : rien n'est déduit du statut du code.
+%
+% La vérification bornée (décision de l'orchestrateur, d'après l'investigation de performance : la vérification n'étant pas
+% interrompue, un document de 2 000 ou 5 000 caractères rendait delai_depasse, sans aucun code). Une fois l'échéance passée
+% (verification_limite), on ne COMMENCE plus de vérification : l'appel échoue sans que le vérificateur soit appelé, la preuve est
+% notée « non_verifie » (C+ faux, donc jamais exploitable) et verification_sautee le dit au document, qui est incomplet et garde ses
+% codes (sortie_noyau.pl : reclasser/3). Un appel du vérificateur déjà commencé n'est JAMAIS interrompu (NOYAU 0.4, § 3.4 (d)).
+% installer_verdicts : l'enveloppe qui note le verdict de chaque appel de verificateur:verifier/6 (et saute la vérification passée l'échéance)
+installer_verdicts :-
+    wrap_predicate(verificateur:verifier(_, _, _, _, P, V), verdict_preuve, W, oedipamaas:noter_verdict(P, V, W)).
+% retirer_verdicts : l'inverse (les tests de la vérification bornée)
+retirer_verdicts :- unwrap_predicate(verificateur:verifier/6, verdict_preuve).
+
 :- dynamic verdict_preuve/2.
 noter_verdict(P, V, Goal) :-
-    (   call(Goal)
+    (   verification_non_commencee
+    ->  variant_sha1(P, H),
+        (   verdict_preuve(H, "accepte") -> V = accepte        % déjà établi par le vérificateur pour cette preuve
+        ;   verdict_preuve(H, "rejete") -> fail
+        ;   nb_setval(verification_sautee, true), noter_verdict_(P, "non_verifie"), fail
+        )
+    ;   call(Goal)
     ->  ( V == accepte -> Verdict = "accepte" ; Verdict = "rejete" ), noter_verdict_(P, Verdict)
     ;   noter_verdict_(P, "rejete"), fail
     ).
 noter_verdict_(P, Verdict) :-
     variant_sha1(P, H),
     retractall(verdict_preuve(H, _)), assertz(verdict_preuve(H, Verdict)).
+
+% l'échéance de la vérification est passée : verification_limite est un instant de get_time/1 (l'échéance du document, sans
+% exception) ; « aucune » hors d'un document
+verification_non_commencee :-
+    nb_current(verification_limite, L), number(L), get_time(N), N >= L.
 
 % la phase d'interruption de chaque phase de coût : l'indexation relève de « compilation » (les requêtes à satisfaire)
 phase_du_cout(indexation, compilation).
@@ -440,7 +659,8 @@ remettre_couts :-
     phases_couts(Ps0), append(Ps0, [lecture_propre, coder_total], Ps),
     forall(member(P, Ps), ( cout_cle(P, K), nb_setval(K, 0.0) )),
     retractall(verdict_preuve(_, _)),
-    nb_setval(ids_en_retard, []), nb_setval(phase_courante, lecture), nb_setval(delai_actif, false).
+    nb_setval(ids_en_retard, []), nb_setval(phase_courante, lecture), nb_setval(delai_actif, false),
+    nb_setval(verification_limite, aucune), nb_setval(verification_sautee, false).
 lire_cout(Phase, S) :- cout_cle(Phase, K), ( nb_current(K, S) -> true ; S = 0.0 ).
 en_ms(S, Ms) :- Ms is round(S * 1000000) / 1000.0.
 
@@ -451,11 +671,16 @@ versions_du_chemin(Ctx, Vs, V0) :-
     reglages(Ctx, Rg),
     (   Ctx.raisonneur == noyau
     ->  satisfaction:version_noyau(Vn0), atom_string(Vn0, Vn),
-        version_k(fr, Kf), version_k(en, Ke), format(string(K), "fr : ~s ; en : ~s", [Kf, Ke]),
+        KI = Ctx.k,
         regles_noyau(Ctx.base, Rn),
         format(string(Bn), "~s ; requetes ~s", [V0.base, Rn.requetes]),
-        Vs = _{moteur: V0.moteur, noyau: Vn, regles: Rn.regles, base: Bn, k: K, analyseur: V0.analyseur, reglages: Rg}
-    ;   Vs = _{moteur: V0.moteur, noyau: null, regles: V0.regles, base: V0.base, k: null, analyseur: V0.analyseur, reglages: Rg}
+        % protocole 1.1 : k (la version de K, empreinte comprise), k_mode (le mode, ses options, son usage), langues (par document :
+        % ici null, la langue du texte et celle des requêtes sont dites par chaque document, traiter_un_noyau/6)
+        Vs = _{moteur: V0.moteur, noyau: Vn, regles: Rn.regles, base: Bn, k: KI.version,
+               k_mode: _{mode: KI.mode, options: KI.options, usage: KI.usage}, langues: null,
+               analyseur: V0.analyseur, reglages: Rg}
+    ;   Vs = _{moteur: V0.moteur, noyau: null, regles: V0.regles, base: V0.base, k: null, k_mode: null, langues: null,
+               analyseur: V0.analyseur, reglages: Rg}
     ).
 
 % tout réglage qui change la sortie (E10) : OEDIPAMAAS_REFONTE, OEDIPAMAAS_SURETE, OEDIPAMAAS_ANCRAGE (v1 : l'ancien ancrage),
@@ -480,13 +705,15 @@ reglages(Ctx, _{refonte: Refonte, genre_par_defaut: G, surete: Surete, budget: B
 % de l'index des requêtes compilées de la base (qui n'a pas de manifeste)
 regles_noyau(Base, _{regles: Regles, requetes: Req}) :-
     module_property(oedipamaas, file(F)), file_directory_name(F, Dir),
-    findall(C, ( member(X, [assertions, conllu, interpretation, noms_propres, udpipe, mondes, oedipamaas, protocole,
-                            sortie_noyau, codage, satisfaction, verificateur, requetes, normalisation,
-                            connaissances_commun, connaissances_en, connaissances_fr]),
-                 atom_concat(X, '.pl', Fx), directory_file_path(Dir, Fx, Px), read_file_to_string(Px, C, []) ), Cs),
+    file_directory_name(Dir, Racine), directory_file_path(Racine, k, DirK),
+    findall(C, ( ( member(X, [assertions, conllu, interpretation, noms_propres, udpipe, mondes, oedipamaas, protocole,
+                              sortie_noyau, codage, satisfaction, verificateur, requetes, normalisation,
+                              connaissances_commun, connaissances_en, connaissances_fr]), Dx = Dir
+                 ; member(X, [adaptateur_historique, connaissances_k]), Dx = DirK ),
+                 atom_concat(X, '.pl', Fx), directory_file_path(Dx, Fx, Px), read_file_to_string(Px, C, []) ), Cs),
     atomic_list_concat(Cs, Tout), crypto_data_hash(Tout, H, [algorithm(sha256)]),
     directory_file_path(Base, 'requetes_index.pl', Rq),
-    (   exists_file(Rq) -> crypto_file_hash(Rq, Hr, [algorithm(sha256)]) ; throw(error(existence_error(file, Rq), _)) ),
+    (   exists_file(Rq) -> empreinte_requetes(Base, Hr) ; throw(error(existence_error(file, Rq), _)) ),
     string_concat("sha256:", H, Regles), string_concat("sha256:", Hr, Req).
 
 % --- Le chemin du noyau ------------------------------------------------------------------------------------------------
@@ -521,18 +748,26 @@ ligne_noyau(Ctx, Vs, Analyses, item(N, ok(Doc)), Ligne-Mes) :-
     traiter_un_noyau(Ctx, Vs, Doc, A, L0, Mes),
     valider_ligne(Ctx, Vs, L0, Ligne).
 
-traiter_un_noyau(Ctx, Vs, Doc, erreur(Msg), L, m(erreur)) :- !,
+traiter_un_noyau(Ctx, Vs0, Doc, A, L, Mes) :-
+    % la langue du texte et celle des requêtes du document (le noyau lit les requêtes compilées dans la langue du document)
+    atom_string(Doc.langue, LS), Vs = Vs0.put(langues, _{texte: LS, requete: LS}),
+    traiter_un_noyau_(Ctx, Vs, Doc, A, L, Mes).
+
+traiter_un_noyau_(Ctx, Vs, Doc, erreur(Msg), L, m(erreur)) :- !,
     ligne_en_erreur(Ctx, Vs, Doc.id, analyse_impossible, langue, Msg, L).
-traiter_un_noyau(Ctx, Vs, Doc, analyse(Phrases, Part), L, Mes) :-
+traiter_un_noyau_(Ctx, Vs, Doc, analyse(Phrases, Part), L, Mes) :-
     remettre_couts,
     delai_du_document(Ctx, Doc, Delai), budget_du_document(Ctx, Doc, Budget),
     diagnostic_du_document(Ctx, Doc, Diag),
     garde_ms(Delai, GardeMs), GardeS is GardeMs / 1000.0,
     get_time(T0), Echeance is T0 + Delai / 1000.0,
     nb_setval(delai_echeance, Echeance), nb_setval(delai_actif, true),
-    catch(call_with_time_limit(GardeS, calcul_noyau(Doc, Phrases, Budget, Delai, Diag, Res), garde),
+    % passé l'échéance, on ne COMMENCE plus de vérification (noter_verdict/3) ; la vérification d'un appel en cours n'est jamais
+    % interrompue
+    nb_setval(verification_limite, Echeance),
+    catch(call_with_time_limit(GardeS, calcul_noyau(Ctx, Doc, Phrases, Budget, Delai, Diag, Res), garde),
           Ex, Res = exception(Ex)),
-    nb_setval(delai_actif, false),
+    nb_setval(delai_actif, false), nb_setval(verification_limite, aucune),
     get_time(T1), Total is T1 - T0,
     nb_getval(phase_courante, PhaseCourante),
     lire_cout(indexation, CI), lire_cout(raisonnement, CR), lire_cout(verification, CV), lire_cout(compilation, CC),
@@ -549,29 +784,41 @@ diagnostic_du_document(Ctx, Doc, D) :- ( get_dict(diagnostic, Doc.options, D0) -
 mapmap_ms(Ps, Dict) :- findall(K-V, ( member(K-S, Ps), en_ms(S, V) ), Vs), dict_pairs(Dict, couts, Vs).
 
 % la ligne d'un document d'après le résultat du calcul
-document_du_calcul(_, Vs, Doc, ok(Codes, Ecartes, Diagnostic, Complet, Cause), _, _, Couts, _, L) :- !,
+document_du_calcul(_, Vs, Doc, ok(Codes, Ecartes, SansSuff, Complet, Cause, Phase, Avant), _, _, Couts, Diag, L) :- !,
     qualification_du_noyau(Q),
     % un document interrompu n'a pas pu calculer toutes ses listes : ecartes et diagnostic.sans_suffisante valent null, et non
     % [] (5e précision) ; ses codes sont ceux qu'il a calculés, chacun avec son complet
-    (   Complet == true -> Int = null, Ec = Ecartes, Dg = Diagnostic
-    ;   Int = _{cause: Cause, phase: "satisfaction"},
+    (   Complet == true -> Int = null, Ec = Ecartes, Ss = SansSuff
+    ;   Int = _{cause: Cause, phase: Phase},
         Ec = null,                              % une liste que le calcul interrompu n'a pas finie n'est pas rendue partielle
-        ( Diagnostic == null -> Dg = null ; Dg = _{sans_suffisante: null} )
+        Ss = null
     ),
-    enveloppe(Doc.id, "noyau-0.3", Q, Vs,
+    diagnostic_de_sortie(Diag, Ss, Avant, Dg),
+    enveloppe(Doc.id, "noyau-0.4", Q, Vs,
               _{complet: Complet, interruption: Int, codes: Codes, ecartes: Ec, diagnostic: Dg,
                 couts_ms: Couts, erreur: null}, L).
 document_du_calcul(_, Vs, Doc, interrompu(Phase), _, _, Couts, Diag, L) :- !,
     qualification_du_noyau(Q),
     atom_string(Phase, PhaseS),
-    % ce que le document n'a pas pu calculer est null, et non [] (5e précision)
-    ( Diag == true -> Diagnostic = _{sans_suffisante: null} ; Diagnostic = null ),
-    enveloppe(Doc.id, "noyau-0.3", Q, Vs,
+    % ce que le document n'a pas pu calculer est null, et non [] (5e précision) ; aucune preuve n'a pu être trouvée avant : []
+    diagnostic_de_sortie(Diag, null, [], Diagnostic),
+    enveloppe(Doc.id, "noyau-0.4", Q, Vs,
               _{complet: false, interruption: _{cause: "delai", phase: PhaseS}, codes: [], ecartes: null,
                 diagnostic: Diagnostic, couts_ms: Couts, erreur: null}, L).
 document_du_calcul(Ctx, Vs, Doc, Res, Delai, PhaseCourante, _, _, L) :-
     erreur_du_calcul(Res, Delai, PhaseCourante, Code, Champ, Msg, Int),
     ligne_en_erreur(Ctx, Vs, Doc.id, Code, Champ, Msg, Int, L).
+
+% diagnostic (protocole 1.1) : {sans_suffisante, preuves_avant_interruption}. sans_suffisante : la liste, ou null (document
+% interrompu : non calculée) ; preuves_avant_interruption (NOYAU 0.4, Q3) : [] pour un document complet, ou sans preuve trouvée avant
+% l'interruption ; null : indisponible (le moteur ne les expose pas) ; sinon la liste, code par code, vérifiée, avec la mention
+% « calcul incomplet ». Le diagnostic n'est écrit que si l'option le demande, ou s'il porte des preuves avant interruption
+% (des résultats conditionnels que le calcul interrompu a trouvés : ils ne se perdent pas, sans jamais entrer dans codes).
+diagnostic_de_sortie(Diag, SansSuff, Avant, Dg) :-
+    (   Diag == true -> Dg = _{sans_suffisante: SansSuff, preuves_avant_interruption: Avant}
+    ;   Avant = [_|_] -> Dg = _{sans_suffisante: SansSuff, preuves_avant_interruption: Avant}
+    ;   Dg = null
+    ).
 
 % la garde dure : erreur delai_depasse (le champ est nul), sans codes ; le document est incomplet, avec sa phase
 erreur_du_calcul(echec(Code, Msg), _, _, Code, Champ, Msg, null) :- !, Champ = null.
@@ -585,10 +832,10 @@ erreur_du_calcul(exception(E), _, _, erreur_interne, null, Msg, null) :- message
 phase_d_interruption(P, S) :- ( phases_interruption(Ps), memberchk(P, Ps) -> atom_string(P, S) ; S = "traduction" ).
 
 % le calcul d'un document : le lecteur, puis le noyau (codage.pl), qui certifie chaque preuve par le vérificateur.
-% Res : ok(Codes, Ecartes, Diagnostic, Complet, Cause) | interrompu(Phase) | echec(Code, Msg)
-calcul_noyau(Doc, Phrases, Budget, Delai, Diag, Res) :-
-    catch(calcul_noyau_(Doc, Phrases, Budget, Delai, Diag, Res), soft(Phase), Res = interrompu(Phase)).
-calcul_noyau_(Doc, Phrases, Budget, Delai, Diag, Res) :-
+% Res : ok(Codes, Ecartes, SansSuffisante, Complet, Cause, Phase, PreuvesAvantInterruption) | interrompu(Phase) | echec(Code, Msg)
+calcul_noyau(Ctx, Doc, Phrases, Budget, Delai, Diag, Res) :-
+    catch(calcul_noyau_(Ctx, Doc, Phrases, Budget, Delai, Diag, Res), soft(Phase), Res = interrompu(Phase)).
+calcul_noyau_(Ctx, Doc, Phrases, Budget, Delai, _, Res) :-
     texte_et_titre(Doc, Texte, FinTitre), get_dict(langue, Doc, L), get_dict(genre, Doc, G),
     nb_setval(phase_courante, lecture),
     get_time(T0),
@@ -600,18 +847,49 @@ calcul_noyau_(Doc, Phrases, Budget, Delai, Diag, Res) :-
     (   Err == lecteur_en_echec -> Res = echec(analyse_impossible, "le lecteur n'a pas pu interpréter le texte")
     ;   Err \== [] -> term_string(Err, ES), Res = echec(assertions_invalides, ES)
     ;   nb_getval(delai_echeance, Echeance),           % le délai doux : l'échéance absolue du document, transmise au noyau
-        (   codage:coder(L, Fs, indexe, [budget(Budget), echeance(Echeance)], Codes) -> true
+        K = Ctx.k,
+        (   codage:coder(L, Fs, indexe, [budget(Budget), echeance(Echeance), k(K.module)], Codes) -> true
         ;   throw(error(echec_du_noyau, _))
         ),
         nb_setval(phase_courante, traduction),
         nb_setval(delai_actif, false),
-        version_k(L, Kq),
+        kctx_de(K.module, K.usage, KCtx),
         nb_getval(ids_en_retard, EnRetard),
+        % la vérification des codes est-elle sautée ? lu avant la vérification des preuves de Q3, qui peut l'être aussi sans que la
+        % cause ni la phase du document en changent
+        nb_getval(verification_sautee, Sautee),
+        % NOYAU 0.4, Q3 : les preuves que le calcul interrompu a trouvées, vérifiées (hors de codes, de tout statut)
+        preuves_avant_interruption(K.module, L, Codes, Echeance, Avant0),
         findall(H-V, verdict_preuve(H, V), Verdicts),
-        codes_vers_json(L, reglage(Budget, Delai, EnRetard, Verdicts), Codes, Kq, sortie(Js, Ecartes, SansSuff, Complet)),
-        ( Diag == true -> Diagnostic = _{sans_suffisante: SansSuff} ; Diagnostic = null ),
-        ( EnRetard \== [] -> Cause = "delai" ; Cause = "budget" ),
-        Res = ok(Js, Ecartes, Diagnostic, Complet, Cause)
+        codes_vers_json(L, reglage(Budget, Delai, EnRetard, Verdicts), Codes, KCtx, sortie(Js, Ecartes, SansSuff, Complet)),
+        (   Avant0 == null -> Avant = null
+        ;   preuves_avant_interruption_json(Verdicts, Avant0, Avant)
+        ),
+        (   ( EnRetard \== [] ; Sautee == true ) -> Cause = "delai" ; Cause = "budget" ),
+        ( Sautee == true -> Phase = "verification" ; Phase = "satisfaction" ),
+        Res = ok(Js, Ecartes, SansSuff, Complet, Cause, Phase, Avant)
+    ).
+
+% --- Les preuves trouvées avant une interruption (NOYAU 0.4, Q3) -----------------------------------------------------------------
+%
+% Le moteur les expose par codage:preuves_avant_interruption(-Liste) (à fournir : voir SYNTHESE) : Liste = [interrompue(Notation, G,
+% Requete, Preuves)], pour chaque requête que l'interruption a arrêtée, les preuves (non vérifiées) trouvées avant, G le graphe et
+% Requete la requête compilée sur lesquels elles sont écrites. Tant que le moteur ne l'expose pas, le champ vaut null (indisponible).
+% La commande vérifie chaque preuve (verificateur:verifier/6, noté comme les autres) tant que l'échéance du document n'est pas
+% passée ; passée l'échéance, aucune vérification ne commence, sans exception : les preuves non examinées sont « non_verifie ».
+% Rend null (indisponible), [] (aucune : le document est complet, ou sans preuve trouvée) ou [pi(Notation, Preuves)].
+preuves_avant_interruption(K, LQ, Codes, Echeance, Avant) :-
+    (   \+ forall(member(code(_, _, _, annexe(Co, _)), Codes), Co == complet)
+    ->  (   current_predicate(codage:preuves_avant_interruption/1)
+        ->  codage:preuves_avant_interruption(Liste),
+            nb_setval(verification_limite, Echeance),
+            findall(pi(N, Ps),
+                    ( member(interrompue(N, G, Q, Ps), Liste), Ps = [_|_],
+                      forall(member(P, Ps), ignore(verificateur:verifier(K, G, Q, LQ, P, accepte))) ),
+                    Avant)
+        ;   Avant = null
+        )
+    ;   Avant = []
     ).
 
 % --- Le chemin historique (T1/T2) : l'ancien algorithme, appelé tel quel ---------------------------------------------------
@@ -696,7 +974,7 @@ ligne_en_erreur(Ctx, Vs, Id, Code, Champ, Msg, L) :- ligne_en_erreur(Ctx, Vs, Id
 ligne_en_erreur(Ctx, Vs, Id, Code, Champ, Msg, Int, L) :-
     atom_string(Code, CodeS),
     ( Champ == '' -> Ch = null ; Champ == null -> Ch = null ; atom_string(Champ, Ch) ),
-    ( Ctx.raisonneur == noyau -> ( qualification_du_noyau(Q), R = "noyau-0.3" ) ; ( qualification_baseline(Q), R = "historique-t1t2" ) ),
+    ( Ctx.raisonneur == noyau -> ( qualification_du_noyau(Q), R = "noyau-0.4" ) ; ( qualification_baseline(Q), R = "historique-t1t2" ) ),
     enveloppe(Id, R, Q, Vs,
               _{complet: false, interruption: Int, codes: null, ecartes: null, diagnostic: null, couts_ms: null,
                 erreur: _{code: CodeS, champ: Ch, message: Msg}}, L).
@@ -735,9 +1013,15 @@ manifeste_du_lot(Ctx, Vs, Entree, Sortie, Lignes, Vides, ChargementMs, Duree, M)
     dict_pairs(Couts0, couts, Aggs), Couts = Couts0.put(chargement, ChargementMs),
     read_file_to_string(Sortie, Out, [encoding(utf8)]), crypto_data_hash(Out, H, [algorithm(sha256)]),
     version_protocole(P0),
-    ( Ctx.raisonneur == noyau -> Rn = "noyau-0.3" ; Rn = "historique-t1t2" ),
+    ( Ctx.raisonneur == noyau -> Rn = "noyau-0.4" ; Rn = "historique-t1t2" ),
     atom_string(Entree, ES),
-    M = _{protocole: P0, raisonneur: Rn, versions: Vs, entree: ES, documents: N, erreurs: Ne, incomplets: Ni,
+    % protocole 1.1 : les langues des documents du lot (texte, requêtes) ; la baseline n'en a pas (null)
+    (   Ctx.raisonneur == noyau
+    ->  findall(La, ( member(Li-_, Lignes), get_dict(versions, Li, Vl), get_dict(langues, Vl, Lg), is_dict(Lg), get_dict(texte, Lg, La) ), Las0),
+        sort(Las0, Las), Vm = Vs.put(langues, _{texte: Las, requete: Las})
+    ;   Vm = Vs
+    ),
+    M = _{protocole: P0, raisonneur: Rn, versions: Vm, entree: ES, documents: N, erreurs: Ne, incomplets: Ni,
           lignes_vides: Vides, codes: Comptes, duree_s: Duree, couts_ms: Couts, sha256_sortie: H}.
 
 % les agrégats d'une phase sur les documents mesurés (les documents sans erreur) : somme, moyenne, médiane, max
