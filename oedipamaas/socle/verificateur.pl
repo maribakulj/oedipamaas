@@ -1,34 +1,53 @@
-/*  Le vérificateur des preuves (docs/NOYAU.md, version 0.3, § 6). Écrit à part du moteur (satisfaction.pl) et du
-    moteur de référence, dont il ne réutilise aucun prédicat : il ne partage que la spécification, le graphe, le contrat
-    des assertions (assertions.pl) et les primitives de K.
+/*  Le vérificateur des preuves (docs/NOYAU.md, version 0.3, § 6 ; docs/NOYAU_0_4.md, § 5, tranche 1). Écrit à part du
+    moteur (satisfaction.pl) et du moteur de référence, dont il ne réutilise aucun prédicat : il ne partage que la
+    spécification, le graphe, le contrat des assertions (assertions.pl) et les primitives de K.
+
+    verifier(+K, +Graphe, +Requete, +LangueRequete, +Preuve, -Verdict)
+        Verdict = accepte | rejete(Raisons)
+    La langue de la requête est un argument : le vérificateur ne la lit pas dans la preuve (il vérifie que la preuve
+    la porte). Il n'accepte qu'après avoir établi positivement chacun des points du § 6 de 0.3 et V1 à V7 du § 5 de
+    NOYAU 0.4 ; une preuve dont la forme n'est pas celle du § 4 est rejetée avant tout examen.
+    Raisons de rejet (noms des contrôles) : requete, versions, langues, regime, chemins, selection, sigma, appuis,
+    liens, fondements, contraintes, hypotheses, pas_d_appui_negatif, incompatibilites.
 
     verifier(+K, +Graphe, +Requete, +Preuve, -Verdict)
-        Verdict = accepte | rejete(Raisons)
-    Il n'accepte qu'après avoir établi positivement chacun des points du § 6 ; une preuve dont la forme n'est pas
-    celle du § 5 est rejetée avant tout examen.
+        L'appel de 0.3 : lève une erreur verificateur_appel_obsolete. Aucune langue de requête n'est devinée ni lue dans
+        la preuve ; aucun repli. Les appelants (codage.pl, la commande) passent à verifier/6 à l'intégration.
 */
-:- module(verificateur, [ verifier/5 ]).
+:- module(verificateur, [ verifier/6, verifier/5 ]).
 :- encoding(utf8).
 :- use_module(library(lists)).
 :- use_module(library(apply)).
 :- use_module(assertions, [valider/2]).
 
 % la version du noyau pour laquelle ce vérificateur est écrit
-version_attendue('noyau 0.3').
+version_attendue('noyau 0.4').
+% la liste fermée des natures d'hypothèses (§ 2)
+nature(lecture_sens). nature(inventaire_non_exhaustif). nature(connaissance_non_attestee).
+nature(connaissance_contestee). nature(identite). nature(designation).
 
-verifier(K, G, Q, P, Verdict) :-
-    (   \+ acyclic_term(Q-P)                            -> Verdict = rejete([terme_cyclique])
+verifier(_, _, _, _, _) :-
+    throw(error(verificateur_appel_obsolete(verifier/5),
+                context(verificateur:verifier/5,
+                        'NOYAU 0.4 : la langue de la requête est un argument ; appeler verifier(K, G, Q, LQ, P, Verdict)'))).
+
+verifier(K, G, Q, LQ, P, Verdict) :-
+    (   \+ acyclic_term(Q-P-LQ)                         -> Verdict = rejete([terme_cyclique])
+    ;   \+ atom(LQ)                                     -> Verdict = rejete([langue_requete_invalide])
     ;   \+ assertions:valider(G, [])                    -> Verdict = rejete([graphe_invalide])
+    ;   \+ langue_du_texte(G, _)                        -> Verdict = rejete([graphe_sans_langue])
     ;   \+ forme_requete(Q)                             -> Verdict = rejete([requete_mal_formee])
     ;   \+ forme_preuve(P)                              -> Verdict = rejete([preuve_mal_formee])
-    ;   findall(R, ( controle(Nom, K, G, Q, P), \+ catch(etabli(Nom, K, G, Q, P), E, echec_ou_ressource(E)), R = Nom ), Rs),
+    ;   langue_du_texte(G, LT), C = c(K, G, LT, LQ, []),
+        findall(Nom, ( controle(Nom), \+ catch(etabli(Nom, C, Q, P), E, echec_ou_ressource(E)) ), Rs),
         ( Rs == [] -> Verdict = accepte ; Verdict = rejete(Rs) )
     ).
 
+% LT : la langue de doc/2 (exactement une)
+langue_du_texte(G, LT) :- findall(L, member(doc(L, _), G), [LT]).
+
 % une erreur dans un contrôle est un contrôle non établi (une raison de rejet) ; une exception de ressource (un budget
 % d'inférences, une limite de temps, la mémoire, un abandon) n'est pas un verdict sur la preuve : elle est relancée
-% (contrôle du lot 1 : un budget épuisé pendant la vérification rendait « rejete_par_le_verificateur » une preuve que
-% le mode sans limite acceptait)
 echec_ou_ressource(E) :- ressource(E), !, throw(E).
 echec_ou_ressource(_) :- fail.
 ressource(time_limit_exceeded).
@@ -38,10 +57,10 @@ ressource('$aborted').
 ressource(unwind(_)).
 ressource(error(resource_error(_), _)).
 
-controle(N, _, _, _, _) :- member(N, [requete, versions, regime, chemins, selection, sigma, appuis, contraintes,
-                                       hypotheses, pas_d_appui_negatif, lectures_conjointes]).
+controle(N) :- member(N, [requete, versions, langues, regime, chemins, selection, sigma, appuis, liens, fondements,
+                          contraintes, hypotheses, pas_d_appui_negatif, incompatibilites]).
 
-% --- La forme (§ 5) --------------------------------------------------------------------------------------------------
+% --- La forme (§ 4) --------------------------------------------------------------------------------------------------
 
 forme_requete(requete(Id, F)) :-
     atom(Id), formule(F),
@@ -68,119 +87,355 @@ forme_preuve(P) :-
     forall(member(J, Js), ( J = j(C, A, Ap), is_list(C), forall(member(I, C), ( integer(I), I >= 1 )),
                             ( atome(A) ; contrainte(A) ), forme_appui(A, Ap) )),
     forall(member(H, Hs), forme_hypothese(H)).
-forme_hypothese(distinction_supposee(v(X), v(Y), N1, N2)) :- atom(X), atom(Y), is_list(N1), is_list(N2).
-forme_hypothese(sens_suppose(O, W, T)) :- atom(O), atom(W), type_valide(T).
-forme_hypothese(negation_autre_sens(A)) :- compound(A).
+% V1, la part de la forme : hyp(Nature, Contenu), de contenu connu ; la nature dictée par le contenu est un contrôle
+% (hypotheses), pour que la raison de rejet soit celle de la faute
+forme_hypothese(hyp(N, Ct)) :- atom(N), forme_contenu(Ct).
+forme_contenu(sens_suppose(O, W, T)) :- atom(O), atom(W), type_valide(T).
+forme_contenu(sens_inventorie(O, W)) :- atom(O), atom(W).
+forme_contenu(negation_autre_sens(L, A)) :- atom(L), compound(A).
+forme_contenu(negation_non_etablie(L, A, Fs)) :- atom(L), compound(A), is_list(Fs).
+forme_contenu(connaissance(F, _, Cd)) :- compound(F), nonvar(Cd).
+forme_contenu(distinction_supposee(X, Y, N1, N2)) :- X = v(_), Y = v(_), is_list(N1), is_list(N2).
+forme_contenu(designation_supposee(_, _, _)).
+forme_contenu(negation_autre_designation(_)).
 forme_appui(A, appui(_, E, P, _)) :- atome(A), atom(E), atom(P).
 forme_appui(A, contrainte(_)) :- contrainte(A).
 
-% --- Les contrôles, chacun établi positivement (§ 6) -----------------------------------------------------------------
+% --- Les contrôles, chacun établi positivement -----------------------------------------------------------------------
 
-etabli(requete, _, _, requete(Id, _), preuve(Id2, _, _, _, _, _)) :- Id2 == Id.
-etabli(versions, K, G, _, preuve(_, Vs, _, _, _, _)) :-
+etabli(requete, _, requete(Id, _), preuve(Id2, _, _, _, _, _)) :- Id2 == Id.
+% V2 : noyau 0.4, K:version (mode, périmètre et empreinte compris), l'empreinte du graphe
+etabli(versions, c(K, G, _, _, _), _, preuve(_, Vs, _, _, _, _)) :-
     version_attendue(Vn), K:version(Vk), msort(G, Gs), variant_sha1(Gs, H),
-    Vs == [noyau(Vn), connaissances(Vk), graphe(H)].
-etabli(regime, _, _, requete(_, F), preuve(_, _, Rg, _, _, _)) :-
+    Vs = [noyau(Vn), connaissances(Vk), graphe(H), _].
+% V2 : langues(LT, LQ), LT la langue de doc/2, LQ l'argument
+etabli(langues, c(_, _, LT, LQ, _), _, preuve(_, Vs, _, _, _, _)) :-
+    Vs = [_, _, _, L], L == langues(LT, LQ).
+etabli(regime, _, requete(_, F), preuve(_, _, Rg, _, _, _)) :-
     findall(A, ( sous_formule(F, A), atome(A) ), As),
     ( forall(member(A, As), A = genre(_)) -> Rg == classement ; Rg == figuration ).
-etabli(chemins, _, _, requete(_, F), preuve(_, _, _, _, Js, _)) :-
+etabli(chemins, _, requete(_, F), preuve(_, _, _, _, Js, _)) :-
     findall(C, member(j(C, _, _), Js), Cs), msort(Cs, Ss), sort(Cs, Ss),        % chaque chemin une fois
     forall(member(j(C, A, _), Js), ( position(F, C, A0), A0 == A )).
-etabli(selection, _, _, requete(_, F), preuve(_, _, _, _, Js, _)) :-
+etabli(selection, _, requete(_, F), preuve(_, _, _, _, Js, _)) :-
     findall(C, member(j(C, _, _), Js), Cs), satisfait(F, [], Cs),
     forall(member(C, Cs), dans_la_selection(F, [], C, Cs)).
-etabli(sigma, _, G, requete(_, F), preuve(_, _, _, S, Js, _)) :-
+etabli(sigma, c(_, G, _, _, _), requete(_, F), preuve(_, _, _, S, Js, _)) :-
     findall(V, member(V-_, S), Ks), msort(Ks, Ks1), sort(Ks, Ks1),            % chaque variable une fois
     findall(V, ( member(j(_, A, _), Js), atome(A), vars(A, Va), member(V, Va) ), Vs0), sort(Vs0, Vs),
     sort(Ks, Vs),                                                             % exactement celles des atomes
     forall(( member(j(_, A, _), Js), contrainte(A), vars(A, Va), member(V, Va) ), memberchk(V, Vs)),
     forall(member(V-X, S), bonne_sorte(G, F, V, X)).
-etabli(appuis, K, G, _, preuve(_, _, _, S, Js, _)) :-
-    forall(( member(j(_, A, Ap), Js), atome(A) ), appui_positif(K, G, S, A, Ap)).
-etabli(contraintes, K, G, _, preuve(_, _, _, S, Js, Hs)) :-
-    forall(( member(j(_, Co, contrainte(J)), Js) ), contrainte_justifiee(K, G, S, Hs, Co, J)).
-etabli(hypotheses, K, G, _, preuve(_, _, _, S, Js, Hs)) :-
-    findall(X-Y, member(j(_, distincts(X, Y), contrainte(hypothese)), Js), Us0), sort(Us0, Us),
-    findall(X-Y, member(distinction_supposee(X, Y, _, _), Hs), Hs1), msort(Hs1, Hs2), sort(Hs1, Hs2), Hs2 == Us,
-    % les hypothèses des atomes (D30) : exactement celles que demandent les appuis cités
-    findall(H, ( member(j(_, A, Ap), Js), atome(A), hypothese_requise(K, G, S, A, Ap, H) ), Hr1),
-    % et celles des contraintes : l'existence seulement possiblement niée d'une entité (audit final, B2)
-    findall(H, ( member(j(_, _, contrainte(J)), Js), entites_de_justification(J, Es), member(E, Es),
-                 existence_seulement_possible(K, G, E, H) ), Hr2),
+% l'appui existe, de l'auteur, admissible, conforme à σ (son lien lexical est vérifié par « liens »)
+etabli(appuis, C, _, preuve(_, _, _, S, Js, _)) :-
+    forall(( member(j(_, A, Ap), Js), atome(A) ), appui_cite(C, S, A, Ap)).
+% V3 : chaque lien cité est valide contre K
+etabli(liens, C, _, preuve(_, _, _, S, Js, _)) :-
+    forall(( member(j(_, A, Ap), Js), atome(A) ), lien_cite_valide(C, S, A, Ap)).
+% V4 : pour chaque fait des chemins cités, et pour l'exhaustivité, un fondement unique ; une hypothèse de connaissance
+% à l'identique, avec la langue du fait et le périmètre de K
+etabli(fondements, C, _, preuve(_, _, _, S, Js, Hs)) :-
+    forall(( member(j(_, A, Ap), Js), atome(A), faits_cites(C, S, A, Ap, Fs), member(F, Fs) ), fondement_conforme(C, F, Hs)).
+etabli(contraintes, C, _, preuve(_, _, _, S, Js, Hs)) :-
+    forall(( member(j(_, Co, contrainte(J)), Js) ), contrainte_justifiee(C, S, Hs, Co, J)).
+% V1 (la nature dictée par le contenu) et V5 (les hypothèses sont exactement celles que demandent les liens cités, les
+% négations possibles recalculées et les contraintes)
+etabli(hypotheses, C, _, preuve(_, _, _, S, Js, Hs)) :-
+    msort(Hs, Hm), sort(Hs, Hm),                                              % triées, sans doublon
+    forall(member(hyp(N, Ct), Hs), ( nature(N), nature_dictee(C, Ct, N0), N == N0 )),
+    findall(H, ( member(j(_, A, Ap), Js), atome(A), hyp_requise(C, S, A, Ap, H) ), Hr1),
+    findall(H, ( member(j(_, Co, contrainte(J)), Js), hyp_de_contrainte(C, S, Co, J, H) ), Hr2),
     append(Hr1, Hr2, Hr0), sort(Hr0, Hr),
-    exclude([H]>>( H = distinction_supposee(_, _, _, _) ), Hs, Ha0), msort(Ha0, Ha), sort(Ha0, Ha), Ha == Hr.
-etabli(pas_d_appui_negatif, K, G, _, preuve(_, _, _, S, Js, _)) :-
-    \+ ( member(j(_, A, _), Js), atome(A), appui_negatif(K, G, S, A) ),
-    % ni contre l'assertion citée, prise avec son propre mot (une lionne niée ne prouve pas un lion)
-    \+ ( member(j(_, A, Ap), Js), atome(A), assertion_citee(A, Ap, B), appui_negatif(K, G, S, B) ),
-    % ni contre l'existence d'une entité que l'appui cite, ni contre l'événement d'un rôle
-    \+ ( member(j(_, A, Ap), Js), atome(A), A \= genre(_), entite_citee(G, Ap, E), inexistante(K, G, E) ),
-    forall(( member(j(_, A, Ap), Js), atome(A) ), une_lecture(K, G, S, A, Ap)),
-    \+ ( member(j(_, role(_, _, _), appui(role(V, _, _), _, _, _)), Js), member(evenement(V, W, _), G),
-         appui_negatif(K, G, [v('$e')-V], evenement(v('$e'), W)) ).
-% les lectures conjointes (lot 4, L1) : chaque occurrence citée par un appui à lien lexical a un sens conceptuel de son
-% mot qui atteint chacun des types que lui demandent les atomes justifiés, l'assertion citée, prise en ce sens, n'étant
-% niée de façon certaine pour aucun d'eux (« une pomme » n'est pas à la fois un végétal et un objet)
-etabli(lectures_conjointes, K, G, _, preuve(_, _, _, S, Js, _)) :-
-    findall(O-c(Cat, W, T, B), ( member(j(_, A, Ap), Js), atome(A), Ap = appui(O, _, _, chemin(W, _)),
-                                 type_de(A, Cat, T), assertion_citee(A, Ap, B) ), Cs),
-    findall(O, member(O-_, Cs), Os0), sort(Os0, Os),
-    forall(member(O, Os), occurrence_lisible(K, G, S, O, Cs)).
-occurrence_lisible(K, G, S, O, Cs) :-
-    findall(c(Cat, W, T, B), member(O-c(Cat, W, T, B), Cs), Is), Is = [c(Cat, W, _, _)|_],
-    forall(member(c(Cat2, W2, _, _), Is), ( Cat2 == Cat, W2 == W )),          % une occurrence, un mot
-    sens_du_mot(K, Cat, W, Ss), member(Sn, Ss),
-    forall(member(c(_, _, T, _), Is), sous_atteint(K, [Sn], [Sn], T)),
-    forall(member(c(_, _, _, B), Is), ( au_sens(B, Sn, Bs), \+ appui_negatif(K, G, S, Bs) )), !.
-entite_citee(_, appui(_, E, _, _), E).
-entite_citee(G, appui(A, _, _, _), E2) :- memberchk(relation(A, _, _, E2, _), G).
-% le texte nie que cette entité existe : le type de son mot est nié pour sa classe
-inexistante(K, G, E) :-
-    member(entite(E, W, _), G), W \== nom_propre, member(entite(R, _, _), G), meme_classe(G, E, R), representant(G, R),
-    appui_negatif(K, G, [v('$p')-R], type(v('$p'), W)), !.
+    Hs == Hr.
+% V7 : une négation certaine (§ 3.3) est celle de l'atome, de l'assertion citée, de l'existence d'un porteur, de
+% l'événement d'un rôle : aucune
+etabli(pas_d_appui_negatif, C, _, preuve(_, _, _, S, Js, _)) :-
+    C = c(_, _, LT, LQ, _),
+    \+ ( member(j(_, A, Ap), Js), atome(A), premisse_citee(C, S, A, Ap, B, Es, Vs),
+         (   instancie(A, S, Ag), nie_certain(C, LQ, Ag)
+         ;   instancie(B, S, Bg), nie_certain(C, LT, Bg)
+         ;   member(E, Es), inexistante(C, E)
+         ;   member(V, Vs), evenement_nie(C, V) ) ).
+% V6 : INC-1 à INC-4
+etabli(incompatibilites, C, _, preuve(_, _, _, S, Js, Hs)) :-
+    inc1(C, S, Js), inc2(C, S, Js), inc3(C, Hs), inc4(C, S, Js, Hs).
 
-hypothese_requise(K, _, _, A, appui(O, _, _, chemin(W, _)), sens_suppose(O, W, T)) :-
-    type_de(A, Cat, T), \+ positif_certain(K, Cat, W, T).
-hypothese_requise(K, G, S, A, _, negation_autre_sens(Ai)) :- appui_negatif_possible(K, G, S, A), instancie(A, S, Ai).
-hypothese_requise(K, G, S, A, Ap, negation_autre_sens(Bi)) :-
-    assertion_citee(A, Ap, B), appui_negatif_possible(K, G, S, B), instancie(B, S, Bi).
-hypothese_requise(K, G, _, A, Ap, negation_autre_sens(type(R, W))) :-
-    A \= genre(_), entite_citee(G, Ap, E), member(entite(E, W, _), G), W \== nom_propre,
-    member(entite(R, _, _), G), meme_classe(G, E, R), representant(G, R),
-    appui_negatif_possible(K, G, [v('$p')-R], type(v('$p'), W)).
-hypothese_requise(K, G, _, role(_, _, _), appui(role(V, _, _), _, _, _), negation_autre_sens(evenement(V, W))) :-
-    member(evenement(V, W, _), G), appui_negatif_possible(K, G, [v('$e')-V], evenement(v('$e'), W)).
-entites_de_justification(etablie(distinct(E1, E2)), [E1, E2]).
-entites_de_justification(nombre(E), [E]).
-existence_seulement_possible(K, G, E, negation_autre_sens(type(R, W))) :-
-    member(entite(E, W, _), G), W \== nom_propre, member(entite(R, _, _), G), meme_classe(G, E, R), representant(G, R),
-    appui_negatif_possible(K, G, [v('$p')-R], type(v('$p'), W)).
-% une lecture au moins du mot de l'appui : un sens conceptuel qui atteint le type, l'assertion en ce sens non niée
-% (audit final, B3)
-une_lecture(K, G, S, A, Ap) :-
-    (   assertion_citee(A, Ap, B), type_de(A, Cat, T), Ap = appui(_, _, _, chemin(W, _))
-    ->  sens_du_mot(K, Cat, W, Ss), member(Sn, Ss), sous_atteint(K, [Sn], [Sn], T), au_sens(B, Sn, Bs),
-        \+ appui_negatif(K, G, S, Bs), !
-    ;   true
+% --- La nature dictée par le contenu d'une hypothèse (§ 2) --------------------------------------------------------------
+
+nature_dictee(_, sens_suppose(_, _, _), lecture_sens).
+nature_dictee(_, negation_autre_sens(_, _), lecture_sens).
+nature_dictee(_, sens_inventorie(_, _), inventaire_non_exhaustif).
+nature_dictee(c(K, _, _, _, _), connaissance(F, _, _), N) :- fond_unique(K, F, hypothese(N, _, _)).
+nature_dictee(c(K, _, _, _, _), negation_non_etablie(_, _, Fs), N) :-
+    (   member(F, Fs), fond_unique(K, F, hypothese(connaissance_contestee, _, _)) -> N = connaissance_contestee
+    ;   N = connaissance_non_attestee ).
+nature_dictee(_, distinction_supposee(_, _, _, _), identite).
+nature_dictee(_, designation_supposee(_, _, _), designation).
+nature_dictee(_, negation_autre_designation(_), designation).
+
+% --- K : sens, nœuds, fondements --------------------------------------------------------------------------------------
+
+% K:fondement/2 a exactement une solution pour un fait visible ; sinon le contrôle n'est pas établi
+fond_unique(K, Fait, F) :- findall(F0, K:fondement(Fait, F0), [F1]), F = F1.
+fondement_sur(attestee(_)).
+fondement_sur(postulat(_, _)).
+certain(c(_, _, _, _, Ex), Fait) :- memberchk(Fait, Ex), !.
+certain(c(K, _, _, _, _), Fait) :- fond_unique(K, Fait, F), fondement_sur(F).
+
+% les sens d'un mot dans une langue : ceux de K, sinon le mot lui-même (D20, dans la langue)
+sens_du_mot(c(K, _, _, _, _), L, Cat, W, Ss) :-
+    findall(N, K:sens(L, Cat, W, N), Ns), sort(Ns, S1), ( S1 == [] -> Ss = [mot(L, W)] ; Ss = S1 ).
+sans_sens_k(c(K, _, _, _, _), L, Cat, W) :- \+ K:sens(L, Cat, W, _).
+% les nœuds d'un type demandé : lui-même si K le déclare nœud (ou, en interne, noeud(N)), sinon ses sens
+noeuds(C, L, Cat, T, Ns) :-
+    C = c(K, _, _, _, _),
+    (   T = noeud(N) -> Ns = [N]
+    ;   K:concept(T) -> Ns = [T]
+    ;   sens_du_mot(C, L, Cat, T, Ns)
     ).
-au_sens(type(X, _), Sn, type(X, Sn)). au_sens(propriete(X, _), Sn, propriete(X, Sn)).
-au_sens(evenement(X, _), Sn, evenement(X, Sn)). au_sens(relation(X, _, Y), Sn, relation(X, Sn, Y)).
-au_sens(genre(_), Sn, genre(Sn)).
-type_de(type(_, T), n, T). type_de(genre(T), n, T). type_de(propriete(_, T), a, T). type_de(evenement(_, T), v, T).
-type_de(relation(_, T, _), r, T).
-instancie(v(N), S, X) :- !, memberchk(v(N)-X, S).
-instancie(T, S, Ti) :- compound(T), !, T =.. [F|As], instancie_liste(As, S, Bs), Ti =.. [F|Bs].
-instancie(T, _, T).
-instancie_liste([], _, []).
-instancie_liste([A|As], S, [B|Bs]) :- instancie(A, S, B), instancie_liste(As, S, Bs).
+% l'inventaire des nœuds de T est certainement complet : un nœud, un repli, ou un exhaustif certain
+inventaire_complet(C, L, Cat, T) :-
+    C = c(K, _, _, _, _),
+    (   T = noeud(_) -> true
+    ;   K:concept(T) -> true
+    ;   sans_sens_k(C, L, Cat, T) -> true
+    ;   K:exhaustif(sens(L, Cat, T)), certain(C, exhaustif(sens(L, Cat, T)))
+    ).
 
-assertion_citee(type(X, _), appui(_, _, _, chemin(W, _)), type(X, W)).
-assertion_citee(nom(X, _), appui(_, _, _, cle(C)), nom(X, [C])).
-assertion_citee(nom(X, _), appui(_, _, _, alias(C, _)), nom(X, [C])).
-assertion_citee(propriete(X, _), appui(_, _, _, chemin(W, _)), propriete(X, W)).
-assertion_citee(evenement(X, _), appui(_, _, _, chemin(W, _)), evenement(X, W)).
-assertion_citee(relation(X, _, Y), appui(_, _, _, chemin(W, _)), relation(X, W, Y)).
-assertion_citee(genre(_), appui(_, _, _, chemin(W, _)), genre(W)).
+% les pas de sous ; un pas se nomme inclus(A, B) si K:inclus(A, B), sinon sous(A, B)
+pas_nomme(K, A, B, F) :- K:sous(A, B), ( K:inclus(A, B) -> F = inclus(A, B) ; F = sous(A, B) ).
+% atteignable par sous (un chemin existe) : l'ensemble des nœuds atteints, chacun vu une fois
+atteint_sous(K, S, Ns) :- ferme(K, sous, [S], [S], Vus), member(N, Ns), memberchk(N, Vus), !.
+% l'inclusion : par des pas certains (Mode = certain) ou par tous (Mode = tout) ; réflexive
+atteint_inclus(C, Mode, N, S) :- ferme_inclus(C, Mode, [N], [N], Vus), memberchk(S, Vus).
+ferme(K, sous, Front, Vus, Fin) :-
+    findall(Y, ( member(X, Front), K:sous(X, Y), \+ memberchk(Y, Vus) ), Ys0), sort(Ys0, Ys),
+    ( Ys == [] -> Fin = Vus ; append(Vus, Ys, V1), ferme(K, sous, Ys, V1, Fin) ).
+ferme_inclus(C, Mode, Front, Vus, Fin) :-
+    C = c(K, _, _, _, _),
+    findall(Y, ( member(X, Front), K:inclus(X, Y), ( Mode == tout -> true ; certain(C, inclus(X, Y)) ),
+                 \+ memberchk(Y, Vus) ), Ys0), sort(Ys0, Ys),
+    ( Ys == [] -> Fin = Vus ; append(Vus, Ys, V1), ferme_inclus(C, Mode, Ys, V1, Fin) ).
+
+% un chemin valide : une liste sans répétition de nœuds, de pas K:sous, de premier nœud un sens du mot, de dernier un nœud du type
+chemin_valide(K, Ch, Ss, Ns) :-
+    is_list(Ch), Ch = [S0|_], memberchk(S0, Ss), last(Ch, Sn), memberchk(Sn, Ns),
+    sort(Ch, Cs), length(Ch, N), length(Cs, N),
+    \+ ( append(_, [A, B|_], Ch), \+ K:sous(A, B) ).
+
+% les faits d'un chemin : sens(LT, …, S0), sens(LQ, …, Sn) quand ce sont des faits de K, et ses pas nommés
+faits_du_chemin(C, Cat, W, T, Ch, Fs) :-
+    C = c(K, _, LT, LQ, _), Ch = [S0|_], last(Ch, Sn),
+    findall(F, ( ( K:sens(LT, Cat, W, S0), F = sens(LT, Cat, W, S0)
+                 ; T \= noeud(_), K:sens(LQ, Cat, T, Sn), F = sens(LQ, Cat, T, Sn)
+                 ; append(_, [A, B|_], Ch), pas_nomme(K, A, B, F) ) ), Fs0),
+    sort(Fs0, Fs).
+langue_du_fait(sens(L, _, _, _), L) :- !.
+langue_du_fait(exhaustif(sens(L, _, _)), L) :- !.
+langue_du_fait(_, toutes).
+
+% une hypothèse de connaissance pour un fait non certain
+hyp_de_fait(C, F, H) :-
+    C = c(K, _, _, _, _), \+ certain(C, F), fond_unique(K, F, hypothese(N, P, Cd)), H = hyp(N, connaissance(F, P, Cd)).
+fondement_conforme(C, F, Hs) :-
+    C = c(K, _, _, _, _), fond_unique(K, F, Fd),
+    (   fondement_sur(Fd) -> true
+    ;   Fd = hypothese(N, P, Cd), memberchk(N, [connaissance_non_attestee, connaissance_contestee]),
+        memberchk(hyp(N, connaissance(F, P, Cd)), Hs),
+        Cd = conditions(Lg, Pm), langue_du_fait(F, Lg), K:perimetre(Per), Pm == Per
+    ).
+
+% --- Les appuis cités : ce que l'assertion du graphe dit, et le lien qu'elle porte -------------------------------------
+
+% mot_cite(C, S, A, Ap, Cat, W, T, O, Lien) : l'appui cite une assertion de mot W (catégorie Cat), pour un atome de type T ;
+% O est l'occurrence (l'assertion de l'appui) et Lien le lien cité
+mot_cite(c(_, G, _, _, _), _, type(_, T), appui(E, E, _, L), n, W, T, E, L) :- memberchk(entite(E, W, _), G).
+mot_cite(c(_, G, _, _, _), _, propriete(_, T), appui(A, _, _, L), a, W, T, A, L) :- memberchk(propriete(A, _, W, _), G).
+mot_cite(c(_, G, _, _, _), _, evenement(_, T), appui(V, V, _, L), v, W, T, V, L) :- memberchk(evenement(V, W, _), G).
+mot_cite(c(_, G, _, _, _), _, relation(_, T, _), appui(A, _, _, L), r, W, T, A, L) :- memberchk(relation(A, _, W, _, _), G).
+mot_cite(c(_, G, _, _, _), _, genre(T), appui(E, E, _, L), n, W, T, E, L) :- memberchk(entite(E, W, _), G).
+
+lien_cite_valide(C, S, A, Ap) :-
+    (   mot_cite(C, S, A, Ap, Cat, W, T, _, Lien) -> lien_lexical_valide(C, Cat, W, T, Lien)
+    ;   A = nom(_, Ks), Ap = appui(Ass, _, _, Lien) -> lien_de_nom(C, Ass, Ks, Lien)
+    ;   A = role(_, _, _) -> Ap = appui(_, _, _, egal)
+    ).
+% un lien lexical : une couverture si chaque sens du mot atteint le type (recalculé), un chemin sinon
+lien_lexical_valide(C, Cat, W, T, Lien) :-
+    C = c(K, _, LT, LQ, _), sens_du_mot(C, LT, Cat, W, Ss), noeuds(C, LQ, Cat, T, Ns),
+    findall(S, ( member(S, Ss), atteint_sous(K, S, Ns) ), Couv),
+    (   Couv == Ss
+    ->  Lien = couverture(W0, S0, Chs), W0 == W, memberchk(S0, Ss),
+        length(Chs, N), length(Ss, N),
+        forall(nth1(I, Ss, Si), ( nth1(I, Chs, Ch), Ch = [Si|_], chemin_valide(K, Ch, Ss, Ns) ))
+    ;   Lien = chemin(W0, Ch), W0 == W, chemin_valide(K, Ch, Ss, Ns)
+    ).
+lien_de_nom(c(K, G, _, _, _), Ass, Ks, Lien) :-
+    memberchk(nom(Ass, _, Nom, _), G), K:cle_de_nom(Nom, Cl),
+    (   Lien = cle(Cl0), Cl0 == Cl, memberchk(Cl, Ks)
+    ;   Lien = alias(Cl1, Ka), Cl1 == Cl, memberchk(Ka, Ks), Cl \== Ka, cles_equivalentes(K, Cl, Ka)
+    ), !.
+
+% les faits que cite un appui : ceux de ses chemins, et l'exhaustivité du mot pour une couverture
+faits_cites(C, S, A, Ap, Fs) :-
+    mot_cite(C, S, A, Ap, Cat, W, T, _, Lien), !, C = c(K, _, LT, _, _),
+    (   Lien = couverture(_, _, Chs)
+    ->  findall(F, ( member(Ch, Chs), faits_du_chemin(C, Cat, W, T, Ch, Fx), member(F, Fx) ), Fs0),
+        (   \+ sans_sens_k(C, LT, Cat, W), K:exhaustif(sens(LT, Cat, W)) -> Fs1 = [exhaustif(sens(LT, Cat, W))|Fs0]
+        ;   Fs1 = Fs0 ),
+        sort(Fs1, Fs)
+    ;   Lien = chemin(_, Ch), faits_du_chemin(C, Cat, W, T, Ch, Fs)
+    ).
+faits_cites(_, _, _, _, []).
+
+% les hypothèses que demande un appui cité (V5) : celles du lien (R1, R2), celles des négations possibles
+hyp_requise(C, S, A, Ap, H) :-
+    mot_cite(C, S, A, Ap, Cat, W, T, O, Lien),
+    C = c(K, _, LT, _, _),
+    (   Lien = couverture(_, _, _), \+ sans_sens_k(C, LT, Cat, W), \+ K:exhaustif(sens(LT, Cat, W)),
+        H = hyp(inventaire_non_exhaustif, sens_inventorie(O, W))
+    ;   Lien = chemin(_, _), H = hyp(lecture_sens, sens_suppose(O, W, T))
+    ;   faits_cites(C, S, A, Ap, Fs), member(F, Fs), hyp_de_fait(C, F, H)
+    ).
+hyp_requise(C, S, A, Ap, H) :-
+    C = c(_, _, LT, LQ, _),
+    premisse_citee(C, S, A, Ap, B, Es, Vs),
+    (   instancie(A, S, Ag), nies_possibles(C, LQ, Ag, Hx), member(H, Hx)
+    ;   instancie(B, S, Bg), nies_possibles(C, LT, Bg, Hx), member(H, Hx)
+    ;   member(E, Es), existence_possible(C, E, H)
+    ;   member(V, Vs), evenement_possible(C, V, H) ).
+
+% les prémisses d'un appui cité : l'assertion reformée avec son propre mot, les entités et les événements cités
+premisse_citee(C, S, A, Ap, B, Es, Vs) :- premisse_(C, S, A, Ap, B, Es, Vs).
+premisse_(c(_, G, _, _, _), _, type(X, _), appui(E, E, _, _), type(X, W), [E], []) :- memberchk(entite(E, W, _), G).
+premisse_(c(K, G, _, _, _), _, nom(X, _), appui(A, E, _, _), nom(X, [Cl]), [E], []) :-
+    memberchk(nom(A, E, Nom, _), G), K:cle_de_nom(Nom, Cl).
+premisse_(c(_, G, _, _, _), _, propriete(X, _), appui(A, E, _, _), propriete(X, W), [E], []) :-
+    memberchk(propriete(A, E, W, _), G).
+premisse_(c(_, G, _, _, _), _, evenement(X, _), appui(V, V, _, _), evenement(X, W), [], []) :-
+    memberchk(evenement(V, W, _), G).
+premisse_(_, _, role(X, Ro, Y), appui(role(V, Ro, E), _, _, _), role(X, Ro, Y), [E], [V]).
+premisse_(c(_, G, _, _, _), _, relation(X, _, Y), appui(A, _, _, _), relation(X, W, Y), [E1, E2], []) :-
+    memberchk(relation(A, E1, W, E2, _), G).
+premisse_(c(_, G, _, _, _), _, genre(_), appui(E, E, _, _), genre(W), [], []) :- memberchk(entite(E, W, _), G).
+
+% l'existence d'une entité citée : le type de son mot, pour sa classe
+existence_atome(c(_, G, _, _, _), E, type(R, W)) :-
+    member(entite(E, W, _), G), W \== nom_propre, member(entite(R, _, _), G), meme_classe(G, E, R), representant(G, R), !.
+inexistante(C, E) :- C = c(_, _, LT, _, _), existence_atome(C, E, Ag), nie_certain(C, LT, Ag).
+existence_possible(C, E, H) :- C = c(_, _, LT, _, _), existence_atome(C, E, Ag), nies_possibles(C, LT, Ag, Hx), member(H, Hx).
+evenement_nie(C, V) :- C = c(_, G, LT, _, _), memberchk(evenement(V, W, _), G), nie_certain(C, LT, evenement(V, W)).
+evenement_possible(C, V, H) :-
+    C = c(_, G, LT, _, _), memberchk(evenement(V, W, _), G), nies_possibles(C, LT, evenement(V, W), Hx), member(H, Hx).
+
+% --- Les négations (§ 3.3) ---------------------------------------------------------------------------------------------
+
+% cible(C, Ag, Cat, T, Id, W2) : l'assertion niée Id, de mot W2, nie l'atome fermé Ag (§ 1.1 de 0.3)
+cible(c(_, G, _, _, _), type(R, T), n, T, E, W2) :-
+    member(entite(E, W2, _), G), W2 \== nom_propre, qualifie(G, E, neg, represente, _), sans_autre_dit(G, E),
+    (   member(entite(E2, _, _), G), meme_classe(G, E2, E), present(G, E2) -> meme_classe(G, E, R)
+    ;   \+ ( member(entite(E2, _, _), G), E2 \== E, meme_classe(G, E2, E) )
+    ).
+cible(c(_, G, _, _, _), propriete(R, P), a, P, A, W2) :-
+    member(propriete(A, E, W2, _), G), meme_classe(G, E, R), qualifie(G, A, neg, represente, _), present(G, E).
+cible(c(_, G, _, _, _), evenement(V, P), v, P, N, W2) :-
+    qualifie(G, V, pos, represente, _), member(evenement(N, W2, _), G), N \== V, qualifie(G, N, neg, represente, _),
+    forall(member(role(N, Ro, E), G), ( present(G, E), member(role(V, Ro, E2), G), meme_classe(G, E2, E) )).
+cible(c(_, G, _, _, _), relation(R1, Re, R2), r, Re, A, W2) :-
+    member(relation(A, E1, W2, E2, _), G), meme_classe(G, E1, R1), meme_classe(G, E2, R2),
+    qualifie(G, A, neg, represente, _), present(G, E1), present(G, E2).
+cible(c(_, G, _, _, _), genre(T), n, T, E, W2) :-
+    member(entite(E, W2, _), G), W2 \== nom_propre, qualifie(G, E, neg, oeuvre, _), sans_autre_dit(G, E).
+
+% le statut d'une négation de l'atome (type T lu dans L) par une assertion niée de mot W2 (langue LT) :
+% certaine | lecture | connaissance(Faits)
+statut(C, L, Cat, T, W2, Stat) :-
+    C = c(K, _, LT, _, _),
+    noeuds(C, L, Cat, T, Ns), sens_du_mot(C, LT, Cat, W2, Ws),
+    findall(N-sens(L, Cat, T, N), ( T \= noeud(_), member(N, Ns), K:sens(L, Cat, T, N) ), FN),
+    findall(S-sens(LT, Cat, W2, S), ( member(S, Ws), K:sens(LT, Cat, W2, S) ), FS),
+    (   inventaire_complet(C, L, Cat, T), inventaire_complet(C, LT, Cat, W2),
+        \+ ( member(_-F, FN), \+ certain(C, F) ), \+ ( member(_-F, FS), \+ certain(C, F) ),
+        \+ ( member(N, Ns), member(S, Ws), \+ atteint_inclus(C, certain, N, S) )
+    ->  Stat = certaine
+    ;   member(N, Ns), member(S, Ws), atteint_inclus(C, certain, N, S),
+        \+ ( member(N-F, FN), \+ certain(C, F) ), \+ ( member(S-F, FS), \+ certain(C, F) )
+    ->  Stat = lecture
+    ;   findall(F, ( member(N, Ns), member(S, Ws), atteint_inclus(C, tout, N, S), fait_du_couple(C, FN, FS, N, S, F),
+                     \+ certain(C, F) ), Fs0),
+        Fs0 \== [], sort(Fs0, Fs), Stat = connaissance(Fs)
+    ).
+fait_du_couple(_, FN, _, N, _, F) :- member(N-F, FN).
+fait_du_couple(_, _, FS, _, S, F) :- member(S-F, FS).
+fait_du_couple(C, _, _, N, S, inclus(A, B)) :-
+    C = c(K, _, _, _, _), K:inclus(A, B), atteint_inclus(C, tout, N, A), atteint_inclus(C, tout, B, S).
+
+% une négation certaine d'un atome fermé (une liste de noms n'est niée que si chacun l'est : D24)
+nie_certain(C, _, nom(R, Ks)) :- !, Ks \== [], forall(member(Ki, Ks), nom_nie(C, R, Ki)).
+nie_certain(C, L, Ag) :- cible(C, Ag, Cat, T, _, W2), statut(C, L, Cat, T, W2, certaine), !.
+nom_nie(C, R, Ki) :-
+    C = c(K, G, _, _, _),
+    member(nom(A, E, Nom, _), G), meme_classe(G, E, R), qualifie(G, A, neg, represente, _), present(G, E),
+    once(nom_valide(K, Nom, [Ki], _)).
+% les hypothèses des négations seulement possibles d'un atome fermé
+nies_possibles(C, L, Ag, Hs) :-
+    findall(H, ( cible(C, Ag, Cat, T, _, W2), statut(C, L, Cat, T, W2, Stat), Stat \== certaine,
+                 hyp_negation(C, L, Ag, Stat, H) ), Hs0), sort(Hs0, Hs).
+hyp_negation(_, L, Ag, lecture, hyp(lecture_sens, negation_autre_sens(L, Ag))).
+hyp_negation(c(K, _, _, _, _), L, Ag, connaissance(Fs), hyp(N, negation_non_etablie(L, Ag, Fs))) :-
+    (   member(F, Fs), fond_unique(K, F, hypothese(connaissance_contestee, _, _)) -> N = connaissance_contestee
+    ;   N = connaissance_non_attestee ).
+
+instancie(v(N), S, X) :- !, memberchk(v(N)-X, S).
+instancie(T, S, Ti) :- compound(T), !, T =.. [F|As], maplist([A, B]>>instancie(A, S, B), As, Bs), Ti =.. [F|Bs].
+instancie(T, _, T).
+
+% --- Les incompatibilités (§ 2) ------------------------------------------------------------------------------------------
+
+% les occurrences citées par un lien lexical : occ(O, Cat, W, S0, B)
+occurrences(C, S, Js, Os) :-
+    findall(occ(O, Cat, W, S0, B), ( member(j(_, A, Ap), Js), atome(A), mot_cite(C, S, A, Ap, Cat, W, _, O, Lien),
+                                     sens_temoin(Lien, S0), premisse_citee(C, S, A, Ap, B, _, _) ), Os).
+sens_temoin(couverture(_, S0, _), S0).
+sens_temoin(chemin(_, [S0|_]), S0).
+% INC-1 : une occurrence, un sens témoin
+inc1(C, S, Js) :- occurrences(C, S, Js, Os), \+ ( member(occ(O, _, _, S1, _), Os), member(occ(O, _, _, S2, _), Os), S1 \== S2 ).
+% INC-2 : l'assertion de chaque occurrence, prise au sens témoin, n'est pas niée de façon certaine
+inc2(C, S, Js) :-
+    C = c(_, _, LT, _, _), occurrences(C, S, Js, Os),
+    \+ ( member(occ(_, _, _, S0, B), Os), en_ce_sens(B, S0, Bs), instancie(Bs, S, Bg), nie_certain(C, LT, Bg) ).
+en_ce_sens(type(X, _), N, type(X, noeud(N))).
+en_ce_sens(propriete(X, _), N, propriete(X, noeud(N))).
+en_ce_sens(evenement(X, _), N, evenement(X, noeud(N))).
+en_ce_sens(relation(X, _, Y), N, relation(X, noeud(N), Y)).
+en_ce_sens(genre(_), N, genre(noeud(N))).
+% INC-3 : deux négations d'autre sens qu'une même assertion niée, d'inventaire certainement complet, touche, et dont chaque
+% sens inclut (par des pas quelconques) tous les nœuds du type de l'une ou tous ceux du type de l'autre
+inc3(C, Hs) :-
+    C = c(_, _, LT, _, _),
+    findall(L-A, member(hyp(lecture_sens, negation_autre_sens(L, A)), Hs), Ps0), sort(Ps0, Ps),
+    \+ ( member(L1-A1, Ps), member(L2-A2, Ps), L1-A1 @< L2-A2,
+         cible(C, A1, Cat, T1, Id, W2), cible(C, A2, Cat, T2, Id, W2),
+         statut(C, L1, Cat, T1, W2, lecture), statut(C, L2, Cat, T2, W2, lecture),
+         inventaire_complet(C, LT, Cat, W2), sens_du_mot(C, LT, Cat, W2, Ws),
+         noeuds(C, L1, Cat, T1, N1), noeuds(C, L2, Cat, T2, N2),
+         \+ ( member(Sw, Ws), \+ inclut_tous(C, N1, Sw), \+ inclut_tous(C, N2, Sw) ) ).
+inclut_tous(C, Ns, Sw) :- \+ ( member(N, Ns), \+ atteint_inclus(C, tout, N, Sw) ).
+% INC-4 : en tenant pour certains les faits des hypothèses de connaissance de la preuve, aucune prémisse citée ne devient
+% niée de façon certaine, et aucune négation_non_etablie de la preuve ne trouve de couple relié par des pas certains
+inc4(C, S, Js, Hs) :-
+    C = c(K, G, LT, LQ, Ex),
+    findall(F, member(hyp(_, connaissance(F, _, _)), Hs), Fs0), append(Ex, Fs0, Fs1), sort(Fs1, Fs),
+    C2 = c(K, G, LT, LQ, Fs),
+    \+ ( member(j(_, A, Ap), Js), atome(A), premisse_citee(C2, S, A, Ap, B, Es, Vs),
+         (   instancie(A, S, Ag), nie_certain(C2, LQ, Ag)
+         ;   instancie(B, S, Bg), nie_certain(C2, LT, Bg)
+         ;   member(E, Es), inexistante(C2, E)
+         ;   member(V, Vs), evenement_nie(C2, V) ) ),
+    \+ ( member(hyp(_, negation_non_etablie(L, Ag, Faits)), Hs),
+         cible(C, Ag, Cat, T, _, W2), statut(C, L, Cat, T, W2, connaissance(Faits)),
+         C2 = c(_, _, LT, _, _), noeuds(C2, L, Cat, T, Ns), sens_du_mot(C2, LT, Cat, W2, Ws),
+         member(N, Ns), member(Sw, Ws), atteint_inclus(C2, certain, N, Sw) ).
 
 % --- La formule ------------------------------------------------------------------------------------------------------
 
@@ -224,7 +479,6 @@ atteint(G, Front, Vus, R) :-
     findall(Y, ( member(X, Front), ( member(coref(X, Y), G) ; member(coref(Y, X), G) ), \+ memberchk(Y, Vus) ), Ys0),
     sort(Ys0, Ys), Ys \== [], append(Vus, Ys, Vus1), atteint(G, Ys, Vus1, R).
 representant(G, R) :- \+ ( member(entite(E, _, _), G), E @< R, meme_classe(G, E, R) ).
-membres(G, R, Es) :- findall(E, ( member(entite(E, _, _), G), meme_classe(G, E, R) ), Es0), sort(Es0, Es).
 
 qualifie(G, A, Pol, Ctx, Q) :-
     memberchk(polarite(A, Pol), G), memberchk(modalite(A, affirme), G), memberchk(portee(A, Ctx), G),
@@ -242,131 +496,81 @@ alias_ferme(K, Front, Vus, B) :-
     findall(Y, ( member(X, Front), ( K:alias(X, Y) ; K:alias(Y, X) ), \+ memberchk(Y, Vus) ), Ys0), sort(Ys0, Ys),
     Ys \== [], append(Vus, Ys, Vus1), alias_ferme(K, Ys, Vus1, B).
 
-% un lien positif : sens puis des pas « sous », chemin simple, jusqu'au type demandé
-lien_positif(K, Cat, W, T, chemin(W, [S0|Ch])) :- sens_du_mot(K, Cat, W, Ss), memberchk(S0, Ss), pas_sous(K, [S0|Ch], T).
-pas_sous(_, [T0], T) :- T0 == T, !.
-pas_sous(K, [S, S1|Ch], T) :- K:sous(S, S1), \+ memberchk(S, [S1|Ch]), pas_sous(K, [S1|Ch], T).
-
 nom_valide(K, Nom, Ks, cle(C)) :- K:cle_de_nom(Nom, C), memberchk(C, Ks).
 nom_valide(K, Nom, Ks, alias(C, Ka)) :- K:cle_de_nom(Nom, C), memberchk(Ka, Ks), C \== Ka, cles_equivalentes(K, C, Ka).
 
-% un appui positif cité : il existe, de l'auteur, admissible, conforme à σ, de lien valide
-appui_positif(K, G, S, type(X, T), appui(E, E, P, L)) :-
+% un appui positif cité : il existe, de l'auteur, admissible, conforme à σ (le lien est contrôlé à part)
+appui_cite(c(_, G, _, _, _), S, type(X, _), appui(E, E, P, _)) :-
     member(entite(E, W, P), G), W \== nom_propre, val(S, X, R), meme_classe(G, E, R),
-    qualifie(G, E, pos, represente, auteur), lien_positif(K, n, W, T, L).
-appui_positif(K, G, S, nom(X, Ks), appui(A, E, P, L)) :-
-    member(nom(A, E, Nom, P), G), val(S, X, R), meme_classe(G, E, R),
-    qualifie(G, A, pos, represente, auteur), porteur_admis(G, E), nom_valide(K, Nom, Ks, L).
-appui_positif(K, G, S, propriete(X, Pr), appui(A, E, P, L)) :-
-    member(propriete(A, E, W, P), G), val(S, X, R), meme_classe(G, E, R),
-    qualifie(G, A, pos, represente, auteur), porteur_admis(G, E), lien_positif(K, a, W, Pr, L).
-appui_positif(K, G, S, evenement(X, Pr), appui(V, V, P, L)) :-
-    val(S, X, V), member(evenement(V, W, P), G), qualifie(G, V, pos, represente, auteur), lien_positif(K, v, W, Pr, L).
-appui_positif(_, G, S, role(X, Ro, Y), appui(role(V, Ro, E), E, P, egal)) :-
+    qualifie(G, E, pos, represente, auteur).
+appui_cite(c(_, G, _, _, _), S, nom(X, _), appui(A, E, P, _)) :-
+    member(nom(A, E, _, P), G), val(S, X, R), meme_classe(G, E, R),
+    qualifie(G, A, pos, represente, auteur), porteur_admis(G, E).
+appui_cite(c(_, G, _, _, _), S, propriete(X, _), appui(A, E, P, _)) :-
+    member(propriete(A, E, _, P), G), val(S, X, R), meme_classe(G, E, R),
+    qualifie(G, A, pos, represente, auteur), porteur_admis(G, E).
+appui_cite(c(_, G, _, _, _), S, evenement(X, _), appui(V, V, P, _)) :-
+    val(S, X, V), member(evenement(V, _, P), G), qualifie(G, V, pos, represente, auteur).
+appui_cite(c(_, G, _, _, _), S, role(X, Ro, Y), appui(role(V, Ro, E), E, P, _)) :-
     val(S, X, V), val(S, Y, R), member(role(V, Ro, E), G), memberchk(evenement(V, _, P), G), meme_classe(G, E, R),
     qualifie(G, V, pos, represente, auteur), porteur_admis(G, E).
-appui_positif(K, G, S, relation(X, Re, Y), appui(A, E1, P, L)) :-
-    member(relation(A, E1, W, E2, P), G), val(S, X, R1), val(S, Y, R2), meme_classe(G, E1, R1), meme_classe(G, E2, R2),
-    qualifie(G, A, pos, represente, auteur), porteur_admis(G, E1), porteur_admis(G, E2), lien_positif(K, r, W, Re, L).
-appui_positif(K, G, _, genre(T), appui(E, E, P, L)) :-
-    member(entite(E, W, P), G), W \== nom_propre, qualifie(G, E, pos, oeuvre, auteur), lien_positif(K, n, W, T, L).
+appui_cite(c(_, G, _, _, _), S, relation(X, _, Y), appui(A, E1, P, _)) :-
+    member(relation(A, E1, _, E2, P), G), val(S, X, R1), val(S, Y, R2), meme_classe(G, E1, R1), meme_classe(G, E2, R2),
+    qualifie(G, A, pos, represente, auteur), porteur_admis(G, E1), porteur_admis(G, E2).
+appui_cite(c(_, G, _, _, _), _, genre(_), appui(E, E, P, _)) :-
+    member(entite(E, W, P), G), W \== nom_propre, qualifie(G, E, pos, oeuvre, auteur).
 
-% un appui négatif sous σ, de tout énonciateur, cherché dans tout le graphe (lien d'inclusion, dans l'autre sens)
-% une entité niée dont rien d'autre n'est dit : contre sa classe si un membre en est présent, contre tout référent sinon
-% appui_negatif : une négation certaine (pour chaque sens, D30) ; appui_negatif_possible : seulement pour un sens
-appui_negatif(K, G, S, A) :- appui_negatif_m(certain, K, G, S, A).
-appui_negatif_possible(K, G, S, A) :- A \= nom(_, _), appui_negatif_m(possible, K, G, S, A).
-appui_negatif_m(Mo, K, G, S, type(X, T)) :-
-    val(S, X, R), member(entite(E, W, _), G), W \== nom_propre, qualifie(G, E, neg, represente, _),
-    sans_autre_dit(G, E), inclus_mode(Mo, K, n, T, W),
-    (   member(entite(E2, _, _), G), meme_classe(G, E2, E), present(G, E2) -> meme_classe(G, E, R)
-    ;   \+ ( member(entite(E2, _, _), G), E2 \== E, meme_classe(G, E2, E) )
-    ).
-% une liste de noms : chacun de ses noms nié
-appui_negatif_m(certain, K, G, S, nom(X, Ks)) :-
-    val(S, X, R),
-    forall(member(Ki, Ks), ( member(nom(A, E, Nom, _), G), meme_classe(G, E, R), qualifie(G, A, neg, represente, _),
-                              present(G, E), once(nom_valide(K, Nom, [Ki], _)) )).
-appui_negatif_m(Mo, K, G, S, propriete(X, Pr)) :-
-    val(S, X, R), member(propriete(A, E, W, _), G), meme_classe(G, E, R), qualifie(G, A, neg, represente, _),
-    present(G, E), inclus_mode(Mo, K, a, Pr, W).
-% un événement nié : contre un autre événement présent qui a chacun de ses rôles, vers les mêmes référents
-appui_negatif_m(Mo, K, G, S, evenement(X, Pr)) :-
-    val(S, X, V), qualifie(G, V, pos, represente, _),
-    member(evenement(N, W, _), G), N \== V, qualifie(G, N, neg, represente, _), inclus_mode(Mo, K, v, Pr, W),
-    forall(member(role(N, Ro, E), G), ( present(G, E), member(role(V, Ro, E2), G), meme_classe(G, E2, E) )).
-appui_negatif_m(Mo, K, G, S, relation(X, Re, Y)) :-
-    val(S, X, R1), val(S, Y, R2), member(relation(A, E1, W, E2, _), G), meme_classe(G, E1, R1), meme_classe(G, E2, R2),
-    qualifie(G, A, neg, represente, _), present(G, E1), present(G, E2), inclus_mode(Mo, K, r, Re, W).
-appui_negatif_m(Mo, K, G, _, genre(T)) :-
-    member(entite(E, W, _), G), W \== nom_propre, qualifie(G, E, neg, oeuvre, _), sans_autre_dit(G, E),
-    inclus_mode(Mo, K, n, T, W).
+% --- Les contraintes (inchangées en tranche 1) ---------------------------------------------------------------------------
 
-% T est inclus dans W : un sens de T monte par « inclus » jusqu'à un sens de W
-% D30 : les sens conceptuels d'un mot (ses identifiants de concepts, s'il en a) ; les nœuds d'un type demandé
-sens_du_mot(K, Cat, W, Ss) :-
-    findall(S, K:sens(Cat, W, S), Ss0), sort(Ss0, Ss1), include(integer, Ss1, Is), ( Is == [] -> Ss = Ss1 ; Ss = Is ).
-noeuds_du_type(_, _, T, [T]) :- integer(T), !.
-noeuds_du_type(K, Cat, T, Ns) :- sens_du_mot(K, Cat, T, Ns).
-% inclusion certaine : chaque nœud du type dans chaque sens du mot ; possible : un couple, et pas certaine
-inclus_lien(K, Cat, T, W) :-
-    noeuds_du_type(K, Cat, T, Ns), Ns \== [], sens_du_mot(K, Cat, W, Ws), Ws \== [],
-    forall(( member(N, Ns), member(Sw, Ws) ), monte_inclus(K, N, Sw, [N])).
-inclus_possible(K, Cat, T, W) :-
-    noeuds_du_type(K, Cat, T, Ns), sens_du_mot(K, Cat, W, Ws), member(N, Ns), member(Sw, Ws), monte_inclus(K, N, Sw, [N]), !,
-    \+ inclus_lien(K, Cat, T, W).
-inclus_mode(certain, K, Cat, T, W) :- inclus_lien(K, Cat, T, W).
-inclus_mode(possible, K, Cat, T, W) :- inclus_possible(K, Cat, T, W).
-% un lien positif certain : chaque sens du mot atteint le type par « sous »
-positif_certain(K, Cat, W, T) :-
-    sens_du_mot(K, Cat, W, Ss), Ss \== [], forall(member(S0, Ss), sous_atteint(K, [S0], [S0], T)).
-sous_atteint(_, _, Vus, T) :- memberchk(T, Vus), !.
-sous_atteint(K, Front, Vus, T) :-
-    findall(Y, ( member(X, Front), K:sous(X, Y), \+ memberchk(Y, Vus) ), Ys0), sort(Ys0, Ys),
-    Ys \== [], append(Vus, Ys, Vus1), sous_atteint(K, Ys, Vus1, T).
-monte_inclus(K, S, T, _) :- inclus_atteints(K, [S], [S], Ns), memberchk(T, Ns).
-inclus_atteints(K, Front, Vus, Ns) :-
-    findall(Y, ( member(X, Front), K:inclus(X, Y), \+ memberchk(Y, Vus) ), Ys0), sort(Ys0, Ys),
-    ( Ys == [] -> Ns = Vus ; append(Vus, Ys, Vus1), inclus_atteints(K, Ys, Vus1, Ns) ).
-
-% --- Les contraintes -------------------------------------------------------------------------------------------------
-
-contrainte_justifiee(K, G, S, _, meme(X, Y), egalite) :-
+contrainte_justifiee(C0, S, _, meme(X, Y), egalite) :-
+    C0 = c(K, G, _, _, _),
     val(S, X, A), val(S, Y, B), A == B,
     % la classe n'est pas dite deux : ni par le texte (entre entités que l'auteur dit là), ni par K
     \+ ( member(distinct(E1, E2), G), meme_classe(G, E1, A), meme_classe(G, E2, A), porteur_admis(G, E1),
          porteur_admis(G, E2) ),
-    \+ ( nom_admissible(K, G, A, C1), nom_admissible(K, G, A, C2), K:distincts_documentes(C1, C2, _) ).
-contrainte_justifiee(K, G, S, _, distincts(X, Y), etablie(distinct(E1, E2))) :-
+    \+ ( nom_admissible(C0, A, C1), nom_admissible(C0, A, C2), K:distincts_documentes(C1, C2, _) ).
+contrainte_justifiee(C, S, _, distincts(X, Y), etablie(distinct(E1, E2))) :-
+    C = c(_, G, _, _, _),
     val(S, X, A), val(S, Y, B), A \== B, meme_classe(G, E1, A), meme_classe(G, E2, B),
     ( memberchk(distinct(E1, E2), G) ; memberchk(distinct(E2, E1), G) ),
     porteur_admis(G, E1), porteur_admis(G, E2),          % une distinction entre deux entités que l'auteur dit là,
-    \+ inexistante(K, G, E1), \+ inexistante(K, G, E2).   % et dont le texte ne nie pas l'existence
-contrainte_justifiee(K, G, S, _, distincts(X, Y), documentaire(C1, C2, Src)) :-
-    val(S, X, A), val(S, Y, B), A \== B, nom_admissible(K, G, A, C1), nom_admissible(K, G, B, C2),
+    \+ inexistante(C, E1), \+ inexistante(C, E2).        % et dont le texte ne nie pas l'existence
+contrainte_justifiee(C, S, _, distincts(X, Y), documentaire(C1, C2, Src)) :-
+    C = c(K, _, _, _, _),
+    val(S, X, A), val(S, Y, B), A \== B, nom_admissible(C, A, C1), nom_admissible(C, B, C2),
     ( K:distincts_documentes(C1, C2, Src) ; K:distincts_documentes(C2, C1, Src) ),
-    portes(K, G, A, N1), portes(K, G, B, N2),
-    \+ ( member(C, N2), cles_equivalentes(K, C1, C) ), \+ ( member(C, N1), cles_equivalentes(K, C2, C) ).
-contrainte_justifiee(K, G, S, Hs, distincts(X, Y), hypothese) :-
-    val(S, X, A), val(S, Y, B), A \== B, memberchk(distinction_supposee(X, Y, N1, N2), Hs),
-    noms(K, G, A, N1), noms(K, G, B, N2), N1 \== [], N2 \== [],
-    portes(K, G, A, P1), portes(K, G, B, P2), \+ ( member(C1, P1), member(C2, P2), cles_equivalentes(K, C1, C2) ).
-contrainte_justifiee(K, G, S, _, nombre(X, N), nombre(E)) :-
-    val(S, X, R), memberchk(nombre(E, N), G), meme_classe(G, E, R), porteur_admis(G, E), \+ inexistante(K, G, E),
+    portes(C, A, N1), portes(C, B, N2),
+    \+ ( member(Cl, N2), cles_equivalentes(K, C1, Cl) ), \+ ( member(Cl, N1), cles_equivalentes(K, C2, Cl) ).
+contrainte_justifiee(C, S, Hs, distincts(X, Y), hypothese) :-
+    C = c(K, _, _, _, _),
+    val(S, X, A), val(S, Y, B), A \== B, memberchk(hyp(identite, distinction_supposee(X, Y, N1, N2)), Hs),
+    noms(C, A, N1), noms(C, B, N2), N1 \== [], N2 \== [],
+    portes(C, A, P1), portes(C, B, P2), \+ ( member(C1, P1), member(C2, P2), cles_equivalentes(K, C1, C2) ).
+contrainte_justifiee(C, S, _, nombre(X, N), nombre(E)) :-
+    C = c(_, G, _, _, _),
+    val(S, X, R), memberchk(nombre(E, N), G), meme_classe(G, E, R), porteur_admis(G, E), \+ inexistante(C, E),
     \+ ( member(nombre(E2, N2), G), N2 \== N, meme_classe(G, E2, R), present(G, E2) ).   % aucun autre nombre
 
-% un nom sur lequel une distinction documentaire repose : de l'auteur, porteur admis, non contredit dans la classe
-nom_admissible(K, G, R, C) :-
-    member(nom(A, E, Nom, _), G), meme_classe(G, E, R), qualifie(G, A, pos, represente, auteur), porteur_admis(G, E),
-    \+ inexistante(K, G, E),                               % le porteur existe selon le texte (audit final, B1)
-    K:cle_de_nom(Nom, C), \+ nie_dans_la_classe(K, G, R, C).
+% les hypothèses d'une contrainte justifiée : l'existence seulement possiblement niée d'une entité citée, la
+% distinction supposée
+hyp_de_contrainte(C, S, distincts(X, Y), hypothese, hyp(identite, distinction_supposee(X, Y, N1, N2))) :-
+    val(S, X, A), val(S, Y, B), noms(C, A, N1), noms(C, B, N2).
+hyp_de_contrainte(C, _, _, etablie(distinct(E1, E2)), H) :- member(E, [E1, E2]), existence_possible(C, E, H).
+hyp_de_contrainte(C, _, _, nombre(E), H) :- existence_possible(C, E, H).
 
-noms(K, G, R, Ns) :-
-    findall(C, ( member(nom(A, E, Nom, _), G), meme_classe(G, E, R), qualifie(G, A, pos, represente, _),
-                 present(G, E), K:cle_de_nom(Nom, C), \+ nie_dans_la_classe(K, G, R, C) ), Ns0), sort(Ns0, Ns).
-portes(K, G, R, Ns) :-
-    findall(C, ( member(nom(A, E, Nom, _), G), meme_classe(G, E, R), memberchk(polarite(A, pos), G),
-                 K:cle_de_nom(Nom, C) ), Ns0), sort(Ns0, Ns).
-nie_dans_la_classe(K, G, R, C) :-
+% un nom sur lequel une distinction documentaire repose : de l'auteur, porteur admis, non contredit dans la classe
+nom_admissible(C, R, Cl) :-
+    C = c(K, G, _, _, _),
+    member(nom(A, E, Nom, _), G), meme_classe(G, E, R), qualifie(G, A, pos, represente, auteur), porteur_admis(G, E),
+    \+ inexistante(C, E),                                  % le porteur existe selon le texte (audit final, B1)
+    K:cle_de_nom(Nom, Cl), \+ nie_dans_la_classe(C, R, Cl).
+noms(C, R, Ns) :-
+    C = c(K, G, _, _, _),
+    findall(Cl, ( member(nom(A, E, Nom, _), G), meme_classe(G, E, R), qualifie(G, A, pos, represente, _),
+                  present(G, E), K:cle_de_nom(Nom, Cl), \+ nie_dans_la_classe(C, R, Cl) ), Ns0), sort(Ns0, Ns).
+portes(c(K, G, _, _, _), R, Ns) :-
+    findall(Cl, ( member(nom(A, E, Nom, _), G), meme_classe(G, E, R), memberchk(polarite(A, pos), G),
+                  K:cle_de_nom(Nom, Cl) ), Ns0), sort(Ns0, Ns).
+nie_dans_la_classe(c(K, G, _, _, _), R, Cl) :-
     member(nom(A2, E2, Nom2, _), G), meme_classe(G, E2, R), qualifie(G, A2, neg, represente, _), present(G, E2),
-    K:cle_de_nom(Nom2, C2), cles_equivalentes(K, C, C2), !.
+    K:cle_de_nom(Nom2, C2), cles_equivalentes(K, Cl, C2), !.
