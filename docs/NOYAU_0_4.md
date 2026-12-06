@@ -82,6 +82,39 @@ gardé plus haut, pour l'histoire.
    - Le repli d'un mot absent de toute ressource garde la règle D20 inchangée.
    - **Vérification.** Le vérificateur recalcule `K:retenu/3` comme le reste.
 
+10. **Un mot retenu garde ses sens attestés (§ 1.4, INV-K4). Précision de la propriété du mode conservateur.** Le test de
+    propriété du point 9 a trouvé deux contre-exemples. Ils sont gardés comme cas (`test_noyau_04_audit.pl`, décalage 202,
+    cas 114 et 119).
+    - **Cas 114 : un défaut, corrigé ici.** Le texte dit « a chair … no coin » ; coin a un sens attesté c7, partagé avec
+      chair, et un sens proposé. En `attestees_seules`, coin était retenu et perdait *aussi* son sens attesté. La négation
+      ne touchait donc plus rien, et le statut était `etablie`. Avec la seule connaissance attestée, elle est pourtant
+      possible par lecture (`negation_autre_sens`). Le mode conservateur jetait ainsi une connaissance attestée.
+      **Correction :** en `attestees_seules`, un mot retenu garde ses sens attestés (et ses sens fondés par un postulat).
+      Il perd ses sens non attestés, contestés ou ouverts, ainsi que tout `exhaustif`, et il est déclaré `retenu/3`. Sans
+      `exhaustif`, les règles du § 3.2 et du § 3.3 suffisent :
+      - en R1, il ajoute `sens_inventorie` ;
+      - une négation qui le touche n'est jamais certaine.
+
+      Seul un mot retenu sans aucun sens visible prend le repli `mot(L, W)` non exhaustif du point 9.
+      **INV-K4** devient : un mot retenu n'a aucun `exhaustif/1`, et ses `sens/4` visibles sont tous certains.
+    - **Cas 119 : une différence légitime, pas un défaut.** Le texte dit « … pas de b1 » ; b1 n'a qu'un sens contesté, qui
+      atteint chair. En `complet`, la négation est possible par connaissance (`negation_non_etablie`). En `attestees_seules`,
+      b1 n'a aucun sens visible : la négation ne touche rien, et le statut est `etablie`.
+      - Cela suit la convention de toute la négation, depuis D20 et D30 : une négation ne touche que les atomes qu'un sens
+        connu relie. Un sens qui manque, comme un mot inconnu ou un inventaire non exhaustif en `complet`, n'est jamais
+        supposé relier.
+      - Le mode `attestees_seules` est conservateur pour les conclusions positives, qui n'emploient que la connaissance
+        attestée. Il ne l'est pas pour la négation : une connaissance incertaine absente ne peut pas affaiblir.
+      - Ajouter une connaissance incertaine ne peut qu'ajouter des hypothèses. C'est pourquoi `attestees_seules` peut être
+        plus fort que `complet` en présence d'une négation.
+    - **La propriété testée** devient :
+      - (b1) en `attestees_seules`, aucune négation n'est certaine à travers un mot retenu, et toute preuve qui emploie un mot
+        retenu en appui positif porte `sens_inventorie` ;
+      - (b2) sur un texte sans négation, le statut en `attestees_seules` n'est jamais plus fort que celui en `complet`.
+
+      La propriété d'origine (b), « jamais plus fort, même avec une négation », n'est pas une conséquence du contrat. Les
+      deux contre-exemples restent comme cas unitaires : 114 avec son attendu corrigé, 119 avec la différence déclarée.
+
 ## 0. Écarts à des textes existants, et pourquoi
 
 - **E1. `K:sens/3` devient `K:sens/4` (langue), et les inventaires sont par (langue, catégorie, mot)** (P4). Cela
@@ -159,7 +192,7 @@ SPECIFICATION_K), ou un postulat du K nommé. Jamais de l'importation d'une ress
 - **INV-K1** : `fondement/2` est total et fonctionnel sur les faits visibles ;
 - **INV-K2** : `inclus(A,B) ⇒ sous(A,B)` ;
 - **INV-K3** : aucun atome n'est à la fois un nœud (`concept/1`) et un mot qui a des sens dans une langue ;
-- **INV-K4** : un mot retenu (`retenu/3`) n'a aucun `sens/4` ni aucun `exhaustif/1`.
+- **INV-K4** : un mot retenu (`retenu/3`) n'a aucun `exhaustif/1`, et ses `sens/4` visibles sont tous certains (point 10).
 
 ### 1.4 Ce que compilent les modes, et l'adaptateur historique
 
