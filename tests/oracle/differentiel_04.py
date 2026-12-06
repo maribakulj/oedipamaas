@@ -3,12 +3,15 @@
 Ce module prépare le différentiel sans l'implémenter contre le code des moteurs (qu'il n'a pas lu) :
   1. le générateur : `oracle_noyau_04.cas_aleatoires_04` (deux langues, homographes interlinguistiques et cognats, fondements
      tirés : attesté, postulat, non attesté, contesté ; exhaustivités tirées ; sens ouverts ; K en modes `complet` et
-     `attestees_seules` ; gabarits qui éprouvent INC-1 à INC-4) ;
+     `attestees_seules`, d'où des mots retenus (`K:retenu/3`, point 9 des corrections de l'orchestrateur : le repli d'un mot
+     retenu n'est pas exhaustif) ; gabarits qui éprouvent INC-1 à INC-4 et le point 9 (« un w », « un w … pas de w » avec w
+     retenu) ; `oracle_noyau_04.couverture_retenu` mesure ce que le point 9 change) ;
   2. l'export : `exporter(cas, chemin)` écrit un fichier de DONNÉES Prolog au format du harnais de cas_0_4.pl :
         k04_diff(NomK, [att(F) | prop(F) | cont(F) | post(Id, F), ...])               % K complet
         cas_diff(Id, NomK, Mode, LT, LQ, Faits, requete(q, Formule), attendu(Statut, Hyps))
      (graphe en marqueurs neg/1, mod/2, por/2, enon/2 ; Hyps : la liste triée de la première solution certifiable, ou
-     sans_objet). Le harnais construit K (le mode `attestees_seules` se dérive du K complet) et le graphe comme pour cas_0_4.pl ;
+     sans_objet). Le harnais construit K (le mode `attestees_seules` se dérive du K complet, et `K:retenu/3` avec lui) et le
+     graphe comme pour cas_0_4.pl ;
   3. l'appel (interface prévue, non exécutée ici) : `satisfaction:satisfaire(K, G, requete(q, F), [langue_requete(LQ)], R)` et
      `satisfaction_reference:solutions_classees(K, G, requete(q, F), [langue_requete(LQ)], Vue)` (options en dernier) ;
      `comparer` attend {id: (statut, hypotheses)} par moteur ;
@@ -174,6 +177,7 @@ def main(argv=None):
     cas = list(Q.cas_aleatoires_04(a.graine, a.n))
     dist = collections.Counter(resultat_oracle(c)[0] for c in cas)
     print(f"{len(cas)} cas tirés (graine {a.graine}) ; statuts de l'oracle : {dict(dist)}")
+    print("point 9 (mots retenus) :", Q.couverture_retenu(a.n, a.graine))
     if a.exporter:
         exporter(cas, a.exporter)
         print("écrit :", a.exporter)
