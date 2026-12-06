@@ -125,7 +125,11 @@ test(un_mot_a_un_sens_atteste_et_d_autres_non_certains_garde_le_sens_atteste) :-
 test(un_lion_garde_ses_sens_attestes) :-
     mot_retenu_garde_ses_sens_attestes(en, lion),
     connaissances_k:mot_retenu(en, n, lion, Att, _), memberchk('wn30:02129165-n', Att), connaissances_k:sens(en, n, lion, 102129165),
-    ( connaissances_k:mot_retenu(fr, n, lion, _, _) -> mot_retenu_garde_ses_sens_attestes(fr, lion) ; true ).
+    % en français, les sens de lion viennent de WOLF et de DBnary (non attestés) : retenu sans sens certain, il n'a aucun sens visible (point 10)
+    (   connaissances_k:mot_retenu(fr, n, lion, AttFr, _)
+    ->  (   AttFr == [] -> connaissances_k:retenu(fr, n, lion), sens_de(fr, lion, []), \+ connaissances_k:exhaustif(sens(fr, n, lion))
+        ;   mot_retenu_garde_ses_sens_attestes(fr, lion) )
+    ;   true ).
 % INV-K4 sur tout K lu : un mot retenu n'a aucun exhaustif/1, et ses sens/4 visibles sont tous certains
 test(inv_k4_tout_mot_retenu_n_a_aucun_exhaustif_et_que_des_sens_certains) :-
     findall(L-Cat-Cle, connaissances_k:mot_retenu(L, Cat, Cle, _, _), Ms), Ms \== [],
