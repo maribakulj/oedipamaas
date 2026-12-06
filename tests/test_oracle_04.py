@@ -302,3 +302,109 @@ def test_point_8_inc4_couvre_les_premisses_des_contraintes():
     finally:
         Q.Ctx.inc4_viole = original
     assert r is not None and vus and all(prem[0] in p for p in vus), vus
+
+
+# --- Le point 10 : un mot retenu garde ses sens attestés (§ 1.4, INV-K4) ----------------------------------------------------
+
+def _k_coin(mode):
+    """Le cas 114 : chair a le sens attesté c7 (inventaire déclaré exhaustif) ; coin a le sens attesté c7, partagé avec chair, et un
+    sens proposé c8."""
+    return Q.construire_k([("att", ("sens", "en", "n", "chair", "c7")), ("att", ("exhaustif", ("sens", "en", "n", "chair"))),
+                           ("att", ("sens", "en", "n", "coin", "c7")), ("prop", ("sens", "en", "n", "coin", "c8"))], mode)
+
+
+def _k_b1(mode):
+    """Le cas 119 : chair a le sens attesté c7, qui atteint c9 par un pas `inclus` attesté ; b1 n'a qu'un sens contesté, c9, qui
+    atteint donc chair."""
+    return Q.construire_k([("att", ("sens", "en", "n", "chair", "c7")), ("att", ("exhaustif", ("sens", "en", "n", "chair"))),
+                           ("att", ("inclus", "c7", "c9")), ("cont", ("sens", "en", "n", "b1", "c9"))], mode)
+
+
+Q_CHAIR = ("type", "x", "chair")
+G_CHAIR_PAS_DE_COIN = _graphe([("e1", "chair"), ("e2", "coin")], {"e2"})
+G_CHAIR_PAS_DE_B1 = _graphe([("e1", "chair"), ("e2", "b1")], {"e2"})
+
+
+def test_point_10_un_mot_retenu_garde_ses_sens_attestes_et_perd_le_reste():
+    """Point 10 : en `attestees_seules`, coin est retenu (un sens proposé) mais garde son sens attesté c7 ; il perd tout
+    `exhaustif` ; K est valide (INV-K4). b1, dont l'unique sens est contesté, est retenu sans aucun sens visible. Un sens fondé
+    par un postulat est gardé."""
+    K = _k_coin("attestees_seules")
+    assert K.retenu == frozenset({("en", "n", "coin")})
+    assert K.sens_ou_mot("en", "n", "coin") == frozenset({"c7"}) and not K.repli("en", "n", "coin")
+    assert K.sens_ou_mot("en", "n", "chair") == frozenset({"c7"}) and K.exh_certain("en", "n", "chair")
+    assert K.valider() == []
+    Kb = _k_b1("attestees_seules")
+    assert Kb.retenu == frozenset({("en", "n", "b1")}) and Kb.repli("en", "n", "b1")
+    Kp = Q.construire_k([("post", "p1", ("sens", "en", "n", "mot", "c1")), ("prop", ("sens", "en", "n", "mot", "c2")),
+                         ("att", ("exhaustif", ("sens", "en", "n", "mot")))], "attestees_seules")
+    assert Kp.retenu == frozenset({("en", "n", "mot")}) and Kp.sens_ou_mot("en", "n", "mot") == frozenset({"c1"})
+    assert Kp.exhaustif == frozenset() and Kp.valider() == []
+
+
+def test_point_10_inv_k4_un_mot_retenu_n_a_ni_exhaustif_ni_sens_non_certain():
+    """INV-K4 (§ 1.3) : un K dont un mot retenu a un `exhaustif`, ou un sens visible non certain, est invalide."""
+    K = _k_coin("complet")
+    assert Q.K04(K.sens, K.sous, K.inclus, K.exhaustif, K.fond, K.concepts, retenu={("en", "n", "chair")}).valider() == [
+        ("retenu_avec_exhaustif", "en", "n", "chair")]
+    assert ("retenu_avec_sens", "en", "n", "coin") in Q.K04(K.sens, K.sous, K.inclus, K.exhaustif, K.fond, K.concepts,
+                                                          retenu={("en", "n", "coin")}).valider()
+
+
+def test_point_10_cas_114_a_chair_no_coin():
+    """Point 10, cas 114 : « a chair … no coin ». En `attestees_seules`, coin garde c7, partagé avec chair : la négation est
+    possible par lecture, `etablie_sous_hypotheses` avec `negation_autre_sens`, et non `etablie` (le défaut du point 9, où coin
+    perdait aussi son sens attesté)."""
+    K = _k_coin("attestees_seules")
+    assert K.classer_negation("en", "n", "chair", "en", "coin") == ("lecture",)
+    v = Q.vue(G_CHAIR_PAS_DE_COIN, K, Q_CHAIR, "en", "en")
+    assert v.statut == "etablie_sous_hypotheses"
+    assert [h for _, _, h in v.certifiables] == [(("hyp", "lecture_sens", ("negation_autre_sens", "en", ("type", "e1", "chair"))),)]
+    # le défaut du point 9 seul : le sens attesté est jeté, la négation ne touche plus rien
+    K9 = _k_coin("complet").attestees_seules(sens_attestes_gardes=False)
+    assert Q.vue(G_CHAIR_PAS_DE_COIN, K9, Q_CHAIR, "en", "en").statut == "etablie"
+    # en `complet`, même lecture : le mode conservateur ne conclut pas plus fort
+    assert Q.vue(G_CHAIR_PAS_DE_COIN, _k_coin("complet"), Q_CHAIR, "en", "en").statut == "etablie_sous_hypotheses"
+
+
+def test_point_10_cas_119_pas_de_b1_difference_declaree():
+    """Point 10, cas 119 : « a chair … no b1 », b1 n'ayant qu'un sens contesté qui atteint chair. En `complet`, la négation est
+    possible par connaissance (`negation_non_etablie`, nature contestée) : `etablie_sous_hypotheses`. En `attestees_seules`, b1 n'a
+    aucun sens visible : la négation ne touche rien, `etablie`. Différence déclarée (le mode conservateur ne l'est pas pour la
+    négation), non un défaut."""
+    vc = Q.vue(G_CHAIR_PAS_DE_B1, _k_b1("complet"), Q_CHAIR, "en", "en")
+    assert vc.statut == "etablie_sous_hypotheses"
+    (hyps,) = [h for _, _, h in vc.certifiables]
+    assert [(h[1], h[2][0]) for h in hyps] == [("connaissance_contestee", "negation_non_etablie")]
+    va = Q.vue(G_CHAIR_PAS_DE_B1, _k_b1("attestees_seules"), Q_CHAIR, "en", "en")
+    assert va.statut == "etablie" and [h for _, _, h in va.certifiables] == [()]
+
+
+def test_point_10_mot_retenu_avec_sens_atteste_en_appui_positif_porte_sens_inventorie():
+    """Point 10 (b1) : « a coin », type chair ; coin est retenu et garde c7 : R1 le couvre, et, sans `exhaustif`, la preuve porte
+    `sens_inventorie(O, coin)` (§ 3.2) : `etablie_sous_hypotheses`, sans hypothèse de connaissance. Même cas avec une négation
+    qui le touche : jamais certaine."""
+    K = _k_coin("attestees_seules")
+    v = Q.vue(_graphe([("e1", "coin")]), K, Q_CHAIR, "en", "en")
+    assert v.statut == "etablie_sous_hypotheses"
+    assert [h for _, _, h in v.certifiables] == [(("hyp", "inventaire_non_exhaustif", ("sens_inventorie", "e1", "coin")),)]
+    g = _graphe([("e1", "coin"), ("e2", "coin")], {"e2"})
+    v = Q.vue(g, K, ("type", "x", "coin"), "en", "en")
+    assert v.statut == "etablie_sous_hypotheses" and not v.contradictoires
+    assert K.classer_negation("en", "n", "coin", "en", "coin") == ("lecture",)
+
+
+def test_point_10_sait_echouer():
+    """Défaut injecté : un mot retenu perd ses sens attestés (le point 9 seul). Les cas 114 et le positif de coin changent."""
+    K9 = _k_coin("complet").attestees_seules(sens_attestes_gardes=False)
+    assert Q.vue(G_CHAIR_PAS_DE_COIN, K9, Q_CHAIR, "en", "en").statut == "etablie"
+    assert Q.vue(_graphe([("e1", "coin")]), K9, Q_CHAIR, "en", "en").statut == "inconnue"
+
+
+def test_point_10_le_generateur_produit_des_mots_retenus_avec_et_sans_sens_attestes():
+    """Le générateur (et donc le différentiel) produit, en `attestees_seules`, des K avec des mots retenus qui gardent un sens
+    visible et des mots retenus sans sens visible, des textes qui les emploient, et des cas qui changent de résultat avec le point 10."""
+    c = Q.couverture_point_10(1500, 20261206)
+    assert c["texte_retenu_avec_sens"] > 50 and c["texte_retenu_sans_sens"] > 30, c
+    assert c["k_retenu_avec_sens"] > 100 and c["k_retenu_sans_sens"] > 100, c
+    assert c["change"] > 30 and c["change_statut"] > 30, c

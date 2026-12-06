@@ -372,19 +372,24 @@ class K04:
         gardes = {f for f in self.fond if self.fond[f][0] in CERTAINS}
         return self._restreint(gardes, "sans_non_certains")
 
-    def attestees_seules(self):
-        """§ 1.4, mode `attestees_seules` (celui du harnais) : les faits non certains retirés, et, pour chaque
-        (L,Cat,W) dont un fait sens est retiré, tous ses faits sens et son exhaustif (mot retenu, par langue) ;
-        un inclus retiré retire son sous."""
+    def attestees_seules(self, sens_attestes_gardes: bool = True):
+        """`sens_attestes_gardes=False` rend la dérivation du point 9 seul (un mot retenu perd tous ses sens) : elle ne sert
+        qu'à mesurer ce que le point 10 change (`couverture_point_10`) et à injecter le défaut d'un test ; le contrat est
+        `True`.
+        § 1.4 et corr. 10 (INV-K4), mode `attestees_seules` (celui du harnais) : les faits non certains retirés. Un
+        (L,Cat,W) dont un fait sens est retiré (non attesté, contesté ou ouvert) est un mot retenu, par langue (E1) : il
+        garde ses sens certains (attestés ou fondés par un postulat), perd tout `exhaustif`, et est déclaré `retenu/3`.
+        Sans `exhaustif`, les règles du § 3.2 (`sens_inventorie`) et du § 3.3 (jamais certaine) suffisent ; seul un mot
+        retenu sans aucun sens visible prend le repli `mot(L,W)` non exhaustif (corr. 9). Un inclus retiré retire son sous."""
         retires = {f for f in self.fond if self.fond[f][0] not in CERTAINS}
         mots = {(f[1], f[2], f[3]) for f in retires if f[0] == "sens"}
         gardes = set()
         for f in self.fond:
             if f in retires:
                 continue
-            if f[0] == "sens" and (f[1], f[2], f[3]) in mots:
+            if f[0] == "exhaustif" and (f[1][1], f[1][2], f[1][3]) in mots:     # corr. 10 : un mot retenu n'a aucun exhaustif
                 continue
-            if f[0] == "exhaustif" and (f[1][1], f[1][2], f[1][3]) in mots:
+            if not sens_attestes_gardes and f[0] == "sens" and (f[1], f[2], f[3]) in mots:
                 continue
             gardes.add(f)
         return self._restreint(gardes, "attestees_seules", retenu=mots)
@@ -400,7 +405,7 @@ class K04:
 
     def valider(self) -> list:
         """§ 1.3 : INV-X1, INV-K1, INV-K2, INV-K3 (INV-X2 est vrai par construction : l'inventaire est compilé) ; corr. 9 :
-        un mot retenu n'a aucun `sens/4`."""
+        un mot retenu n'a aucun `exhaustif/1` et ses `sens/4` visibles sont certains (INV-K4, corr. 10)."""
         erreurs = []
         for f in (("sens", *s) for s in self.sens):
             if f not in self.fond:
@@ -412,9 +417,12 @@ class K04:
         for (a, b) in self.inclus:
             if (a, b) not in self.sous:
                 erreurs.append(("INV-K2", a, b))
-        for (L, c, w) in self.retenu:
-            if self._idx.get((L, c, w)):
-                erreurs.append(("retenu_avec_sens", L, c, w))       # corr. 9 : un mot retenu n'a aucun sens/4 visible
+        for (L, c, w) in self.retenu:                                # INV-K4 (corr. 10) : ni exhaustif, sens visibles certains
+            if (L, c, w) in self.exhaustif:
+                erreurs.append(("retenu_avec_exhaustif", L, c, w))   # INV-K4
+            for n in self._idx.get((L, c, w), ()):
+                if ("sens", L, c, w, n) in self.fond and not self.certain(("sens", L, c, w, n)):
+                    erreurs.append(("retenu_avec_sens", L, c, w))      # INV-K4 : un sens visible non certain
         for (L, c, w) in self.exhaustif:
             f = ("exhaustif", ("sens", L, c, w))
             if f not in self.fond:
@@ -1449,13 +1457,22 @@ def gabarit(rng: random.Random, K: K04, LT: str, LQ: str):
     deux types de sens différents, une variable), `inc2` (un sens de l'occurrence nié), `inc3` (un mot nié, polysémique,
     dont chaque sens touche l'un de deux atomes), `inc4` (une négation dont une connaissance supposée ferait l'appui),
     `nie` (une entité niée au-dessus ou au-dessous d'une entité affirmée), `retenu` (corr. 9, quand K a des mots retenus
-    dans la langue du texte : « un w » seul, « un w … pas de w », ou « un w … pas de u » avec un autre mot retenu u, la
-    requête portant sur le type w ou sur un nœud qui l'inclut)."""
+    dans la langue du texte, avec ou sans sens attesté visible (corr. 10) : « un w » seul, « un w … pas de w », ou « un w … pas
+    de u » avec un autre mot retenu u, la requête portant sur le type w ou sur un nœud qui l'inclut)."""
     kind = rng.choice(("inc1", "inc2", "inc3", "inc4", "nie", "nie"))
+    anc = lambda n, k=(1, 2, 3): _marche(rng, K, n, k)
     ret = sorted({w for (L, c, w) in K.retenu if L == LT and c == "n"})
-    if ret and rng.random() < 0.3:
-        w = rng.choice(ret)
-        T = w if LQ == LT else _type_pour(rng, K, LQ, rng.choice(NOEUDS))
+    if ret and rng.random() < 0.4:
+        # corr. 10 : un mot retenu garde ses sens certains ; on tire dans deux groupes, avec et sans sens visible (le second
+        # prend le repli `mot(L,W)` non exhaustif de la corr. 9), à parts égales quand les deux existent
+        avec = [w for w in ret if K.sens_ou_mot(LT, "n", w) and not K.repli(LT, "n", w)]
+        sans = [w for w in ret if K.repli(LT, "n", w)]
+        groupe = rng.choice([g for g in (avec, sans) if g])
+        w = rng.choice(groupe)
+        if groupe is avec and (LQ != LT or rng.random() < 0.5):
+            T = _type_pour(rng, K, LQ, anc(rng.choice(sorted(K.sens_ou_mot(LT, "n", w), key=ko)), (0, 1, 1, 2)))
+        else:
+            T = w if LQ == LT else _type_pour(rng, K, LQ, rng.choice(NOEUDS))
         v = rng.choice(("seul", "nie_meme", "nie_meme", "nie_autre"))
         if v == "seul":
             return _graphe_entites([("e1", w)]), ("type", "x", T)
@@ -1463,7 +1480,6 @@ def gabarit(rng: random.Random, K: K04, LT: str, LQ: str):
         return _graphe_entites([("e1", w), ("e2", u)], {"e2"}), ("type", "x", T)
     poly = sorted(w for w in MOTS if len([n for n in K.sens_ou_mot(LT, "n", w) if not isinstance(n, tuple)]) >= 2
                   and not K.repli(LT, "n", w))
-    anc = lambda n, k=(1, 2, 3): _marche(rng, K, n, k)
     desc = lambda n, k=(0, 1, 2): _marche(rng, K, n, k, sens_inverse=True)
     sens = lambda w: sorted((n for n in K.sens_ou_mot(LT, "n", w) if not isinstance(n, tuple)), key=ko)
     if kind in ("inc1", "inc2", "inc3") and not poly:
@@ -1770,6 +1786,34 @@ def couverture_retenu(n: int = 1500, graine: int = 20261206) -> dict:
     return res
 
 
+def couverture_point_10(n: int = 1500, graine: int = 20261206) -> dict:
+    """Corr. 10 : sur les cas tirés en `attestees_seules`, combien ont un K avec des mots retenus avec un sens visible (un sens
+    attesté ou fondé par un postulat gardé) et sans sens visible (repli non exhaustif du point 9), et combien changent de statut
+    ou d'hypothèses quand K est dérivé comme au point 9 seul (`attestees_seules(sens_attestes_gardes=False)`)."""
+    res = {"cas_attestees_seules": 0, "k_retenu_avec_sens": 0, "k_retenu_sans_sens": 0, "texte_retenu_avec_sens": 0,
+           "texte_retenu_sans_sens": 0, "change": 0, "change_statut": 0}
+    for cas in cas_aleatoires_04(graine, n):
+        if cas.mode != "attestees_seules":
+            continue
+        res["cas_attestees_seules"] += 1
+        K, K9 = cas.K, cas.K_complet.attestees_seules(sens_attestes_gardes=False)
+        avec = {r for r in K.retenu if K._idx.get(r)}
+        sans = K.retenu - avec
+        res["k_retenu_avec_sens"] += bool(avec)
+        res["k_retenu_sans_sens"] += bool(sans)
+        tetes = {(cas.LT, "n", t) for _, t in cas.g.entites}
+        res["texte_retenu_avec_sens"] += bool(tetes & avec)
+        res["texte_retenu_sans_sens"] += bool(tetes & sans)
+        try:
+            v, v9 = vue(cas.g, K, cas.f, cas.LT, cas.LQ), vue(cas.g, K9, cas.f, cas.LT, cas.LQ)
+        except O.MalFormee:
+            continue
+        if (v.statut, sorted(v.certifiables, key=repr)) != (v9.statut, sorted(v9.certifiables, key=repr)):
+            res["change"] += 1
+            res["change_statut"] += v.statut != v9.statut
+    return res
+
+
 # ---------------------------------------------------------------------------------------------------------
 # 6. Le K de 0.3 vu en 0.4 (régression, § 8 (i)) et les propriétés du § 8 sur l'oracle seul
 # ---------------------------------------------------------------------------------------------------------
@@ -2001,7 +2045,7 @@ if __name__ == "__main__":
     import argparse
     import json
     ap = argparse.ArgumentParser(description="Oracle NOYAU 0.4 : cas, régression, propriétés")
-    ap.add_argument("action", choices=("cas", "regression", "proprietes", "couverture", "retenu"))
+    ap.add_argument("action", choices=("cas", "regression", "proprietes", "couverture", "retenu", "point10"))
     ap.add_argument("-n", type=int, default=5000)
     ap.add_argument("--graine", type=int, default=20261206)
     ap.add_argument("--jeu", choices=("oracle", "gen"), default="oracle")
@@ -2019,5 +2063,7 @@ if __name__ == "__main__":
         print(json.dumps(res, default=str, ensure_ascii=False, indent=1))
     elif a.action == "retenu":
         print(couverture_retenu(a.n, a.graine))
+    elif a.action == "point10":
+        print(couverture_point_10(a.n, a.graine))
     else:
         print(couverture_inc(a.n, a.graine))
