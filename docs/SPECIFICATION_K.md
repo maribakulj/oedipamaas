@@ -327,6 +327,8 @@ qu'aucun objet soit fautif : deux formes de même clé, une forme suspecte, un d
   locale. U+0085, U+2028 et U+2029, à l'intérieur d'un champ, sont des caractères, pas des fins de ligne. Les lecteurs des
   formats à lignes acceptent LF et CRLF : un CR immédiatement suivi de LF appartient à la fin de ligne. Tout autre CR est un
   caractère de contrôle de la forme (INV-N3).
+- **L'en-tête d'un fichier WOLF est obligatoire :** la première ligne est une ligne `# …` ; toute autre première ligne est une erreur
+  de lecture INV-R3 (code 2) qui nomme le fichier, jamais une ligne perdue en silence.
 - **Un caractère de contrôle dans une forme d'origine** (catégorie Unicode Cc : C0 hors des fins de ligne du format, DEL
   U+007F, ou C1) la rend
   `forme_suspecte` (INV-N3). La forme est gardée telle quelle, échappée par la quotation.
