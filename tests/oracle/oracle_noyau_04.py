@@ -1326,8 +1326,13 @@ def construire_k(entrees, mode: str = "complet", nom: str = "k", lexique_partiel
     mode `attestees_seules` : les faits non certains retirés, et le mot retenu par langue (`K04.attestees_seules`).
     `lexique_partiel` (corr. 13) : les langues pour lesquelles K déclare `lexique_partiel/1` (aucune par défaut : D20 inchangé)."""
     sens, sous, inclus, exh, fond = set(), set(), set(), set(), {}
+    lp = set(lexique_partiel)
     for e in entrees:
         marque = e[0]
+        if marque == "lexique_partiel":
+            # corr. 13 : l'entrée `lexique_partiel(L)` du harnais (cas_0_4.pl) n'est pas un fait de connaissance
+            lp.add(e[1])
+            continue
         fait = e[2] if marque == "post" else e[1]
         fond_f = fondement_de(marque, fait, *( [e[1]] if marque == "post" else []))
         if fait[0] == "sens":
@@ -1349,7 +1354,7 @@ def construire_k(entrees, mode: str = "complet", nom: str = "k", lexique_partiel
             raise ValueError(fait)
     concepts = {n for (_, _, _, n) in sens} | {x for p in sous for x in p}
     k = K04(sens, sous, inclus, exh, fond, concepts, None, "essai", f"essai_0_4({nom}, complet)", "complet", nom,
-            lexique_partiel=lexique_partiel)
+            lexique_partiel=frozenset(lp))
     return k.attestees_seules() if mode == "attestees_seules" else k
 
 
