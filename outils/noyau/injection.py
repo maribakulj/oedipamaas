@@ -246,11 +246,14 @@ FAUTES_COMPARATEUR = {
 
 # les bancs de 0.3 (adaptés à 0.4 par tests/plunit/adaptation_04.pl), puis ceux de 0.4 : le vérificateur (V1 à V7), les incompatibilités et
 # la négation (INC-1 à INC-4, classes de négation), le chemin canonique, les propriétés, le moteur de référence ; sans eux, la plupart des
-# contrôles du vérificateur 0.4 ne seraient vus par aucun banc
+# contrôles du vérificateur 0.4 ne seraient vus par aucun banc. test_verificateur_04_mutants.pl : des preuves forgées pour les défauts que les
+# autres bancs ne voyaient pas (empreinte, prémisses niées, contraintes). test_surete_lecteur.pl : le lecteur (option certain, X2), seul banc
+# du lien lexical de 0.3 (satisfaction:lien_pos_certain/4) que le moteur 0.4 n'appelle plus
 BANCS_NOYAU = ("test_noyau.pl", "test_noyau_semantique.pl", "test_noyau_robustesse.pl", "test_noyau_generatif.pl",
                "test_sens_occurrence.pl", "test_ressources.pl",
-               "test_verificateur_04.pl", "test_noyau_04.pl", "test_noyau_04_audit.pl", "test_noyau_04_chemin_canonique.pl",
-               "test_noyau_04_proprietes.pl", "test_reference_04.pl")
+               "test_verificateur_04.pl", "test_verificateur_04_mutants.pl", "test_noyau_04.pl", "test_noyau_04_audit.pl",
+               "test_noyau_04_chemin_canonique.pl", "test_noyau_04_proprietes.pl", "test_reference_04.pl",
+               "test_surete_lecteur.pl")
 BANCS_INCLUSION = ("test_inclusion.pl", "test_inclusion_generatif.pl", "test_ressources.pl")
 
 
