@@ -95,16 +95,24 @@ k_module(Nom, Mode, M) :-
 reconstruire_k(M, Nom, Mode, Fs) :-
     (   current_module(M)
     ->  forall(member(N/A, [sens/4, concept/1, sous/2, inclus/2, exhaustif/1, fondement/2, perimetre/1, version/1,
-                            cle_de_nom/2, alias/2, distincts_documentes/3, designe/3, distincts/3, retenu/3]),
+                            cle_de_nom/2, alias/2, distincts_documentes/3, designe/3, distincts/3, retenu/3, lexique_partiel/1]),
                ( functor(H, N, A), catch(retractall(M:H), _, true) ))
     ;   true
     ),
     construire_k(M, Nom, Mode, Fs).
 
-construire_k(M, Nom, Mode, Fs) :-
+% une entrée `lexique_partiel(L)` d'une liste de faits (docs/NOYAU_0_4.md, point 13 ; cas_0_4.pl, en-tête, point 1) n'est pas un fait
+% de connaissance : elle déclare K:lexique_partiel(L), pour les deux modes, et n'entre ni dans les sens, ni dans les fondements
+separer_lexique([], [], []).
+separer_lexique([E|Es], Ls, Fs) :-
+    (   E = lexique_partiel(L) -> Ls = [L|Ls1], Fs = Fs1 ; Ls = Ls1, Fs = [E|Fs1] ),
+    separer_lexique(Es, Ls1, Fs1).
+
+construire_k(M, Nom, Mode, Fs0) :-
+    separer_lexique(Fs0, Lexiques, Fs),
     visibles(Mode, Fs, Vis),
     forall(member(N/A, [sens/4, concept/1, sous/2, inclus/2, exhaustif/1, fondement/2, perimetre/1, version/1,
-                        cle_de_nom/2, alias/2, distincts_documentes/3, designe/3, distincts/3, retenu/3]),
+                        cle_de_nom/2, alias/2, distincts_documentes/3, designe/3, distincts/3, retenu/3, lexique_partiel/1]),
            dynamic(M:N/A)),
     assertz(M:perimetre(essai)),
     assertz(M:version(essai_0_4(Nom, Mode))),
@@ -113,7 +121,9 @@ construire_k(M, Nom, Mode, Fs) :-
     findall(N, ( member(E, Vis), fait_f(E, F), noeud_de(F, N) ), Ns0), sort(Ns0, Ns),
     forall(member(N, Ns), assertz(M:concept(N))),
     % K:retenu(L, Cat, Mot) : vide en complet ; en attestees_seules, chaque (L, Cat, Mot) retenu (point 9 des corrections)
-    forall(retenus(Mode, Fs, L-C-W), assertz(M:retenu(L, C, W))).
+    forall(retenus(Mode, Fs, L-C-W), assertz(M:retenu(L, C, W))),
+    % K:lexique_partiel(L) : une clause par langue déclarée (aucune sans déclaration : `lexique_partiel` vide)
+    forall(member(L, Lexiques), assertz(M:lexique_partiel(L))).
 
 % les mots retenus : ceux dont un fait sens non certain est retiré du mode attestees_seules (aucun en complet)
 retenus(attestees_seules, Fs, L-C-W) :-
@@ -340,6 +350,8 @@ pb_une_preuve(Id, Cas, Alt, Ctl, K0, G, Q, LT, LQ, Pr0, P) :-
 % appliquer_mutation(+Alteration, +Contexte, +PreuveDeBase, -K, -Preuve, -Signal)
 appliquer_mutation(verifier_avec_mode(Mode), _-_-_-_-_, P, K, P, _) :- !,   % la preuve est inchangée, K change de mode
     P = preuve(_, [_, connaissances(Vk), _, _], _, _, _, _), Vk = essai_0_4(Nom, _), k_module(Nom, Mode, K).
+appliquer_mutation(verifier_sans_lexique_partiel, Cas-_-_-_-_, P, K, P, _) :- !,   % la preuve est inchangée, K perd lexique_partiel/1
+    k_sans_lexique_partiel(Cas, K).
 appliquer_mutation(forger_preuve(Js, Hs), _-K-G-Q-(LT-LQ), P0, K, P, _) :- !,
     (   P0 = preuve(Id, Vs, Rg, _, _, _) -> true
     ;   Id = forgee, versions_de(K, G, LT, LQ, Vs), Rg = figuration
@@ -347,6 +359,14 @@ appliquer_mutation(forger_preuve(Js, Hs), _-K-G-Q-(LT-LQ), P0, K, P, _) :- !,
     sigma_du_cas(Q, S), sort(Hs, Hs1), P = preuve(Id, Vs, Rg, S, Js, Hs1).
 appliquer_mutation(Alt, _-K-_-_-_, P0, K, P, Signal) :-
     muter(Alt, P0, P), ( P == P0 -> Signal = sans_effet ; true ).
+
+% le K du cas, mêmes faits, même version (essai_0_4(Nom, Mode)), mais sans ses entrées lexique_partiel(L) : seul K:lexique_partiel/1 diffère
+k_sans_lexique_partiel(Cas, M) :-
+    cas04(Cas, _, _, KNom, Mode, _, _, _, _, _, _),
+    atomic_list_concat([k04_sans_lexique, KNom, Mode], '_', M),
+    (   current_module(M) -> true
+    ;   faits_de(KNom, Fs0), separer_lexique(Fs0, _, Fs), construire_k(M, KNom, Mode, Fs)
+    ).
 
 % x = e1, y = e2 (cas_0_4.pl, en-tête, point 4)
 sigma_du_cas(requete(_, F), S) :-
@@ -424,10 +444,23 @@ manuelle(aud10_bat_sens_atteste_meme_noeud, bat, couverture(bat, c_chauve_souris
          [hyp(inventaire_non_exhaustif, sens_inventorie(e1, bat))]).
 manuelle(aud10_un_bat_pas_de_bat_sens_atteste, bat, couverture(bat, c_chauve_souris, [[c_chauve_souris]]),
          [hyp(inventaire_non_exhaustif, sens_inventorie(e1, bat)), hyp(lecture_sens, negation_autre_sens(fr, type(e1, bat)))]).
+% point 13 : un mot sans sens/4 sous lexique_partiel(L) prend le repli mot(L, W) NON exhaustif : couverture, sens_inventorie ;
+% la négation d'un tel mot, possible par lecture, ajoute negation_autre_sens ; sans lexique_partiel : D20, aucune hypothèse
+manuelle(p13_lion_seul_lexique_partiel_en, lion, couverture(lion, mot(en, lion), [[mot(en, lion)]]),
+         [hyp(inventaire_non_exhaustif, sens_inventorie(e1, lion))]).
+manuelle(p13_lion_pas_de_lion_lexique_partiel_en, lion, couverture(lion, mot(en, lion), [[mot(en, lion)]]),
+         [hyp(inventaire_non_exhaustif, sens_inventorie(e1, lion)), hyp(lecture_sens, negation_autre_sens(en, type(e1, lion)))]).
+manuelle(p13_lexique_partiel_fr_texte_francais_seul, lion, couverture(lion, mot(fr, lion), [[mot(fr, lion)]]),
+         [hyp(inventaire_non_exhaustif, sens_inventorie(e1, lion))]).
+manuelle(p13_lion_seul_sans_lexique_partiel, lion, couverture(lion, mot(en, lion), [[mot(en, lion)]]), []).
 manuelle(aud9_bat_seul_sans_retenu, bat, couverture(bat, mot(fr, bat), [[mot(fr, bat)]]), []).
 manuelle(c28_chat_couverture, feline, couverture(cat, c_chat, [[c_chat, c_felin], [c_felin]]), []).
 manuelle(c31_lexicalisation_proposee_cote_requete, lion, couverture(lioness, c_lionne, [[c_lionne, c_lion]]), [H]) :-
     connaiss(sens(fr, n, lion, c_lion), fr, H).
+
+% les altérations qui changent K (la preuve reste celle du cas)
+altere_le_k(verifier_avec_mode(_)).
+altere_le_k(verifier_sans_lexique_partiel).
 
 % chaque mutation dont le cas a une preuve manuelle s'applique, change la preuve (ou le K)
 problemes_application(m(Id, Cas, Alt, _), Pbs) :-
@@ -435,8 +468,8 @@ problemes_application(m(Id, Cas, Alt, _), Pbs) :-
     ->  preparer(Cas, K0, G, Q, LT, LQ, _),
         catch(( appliquer_mutation(Alt, Cas-K0-G-Q-(LT-LQ), P0, K, P, Sig),
                 (   Sig == sans_effet -> Pbs = [mutation(Id, sans_effet)]
-                ;   Alt \= verifier_avec_mode(_), P == P0 -> Pbs = [mutation(Id, preuve_inchangee)]
-                ;   Alt = verifier_avec_mode(_), K == K0 -> Pbs = [mutation(Id, k_inchange)]
+                ;   \+ altere_le_k(Alt), P == P0 -> Pbs = [mutation(Id, preuve_inchangee)]
+                ;   altere_le_k(Alt), K == K0 -> Pbs = [mutation(Id, k_inchange)]
                 ;   Pbs = []
                 ) ),
               E, Pbs = [mutation(Id, exception(E))])

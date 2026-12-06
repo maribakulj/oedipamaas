@@ -1,7 +1,7 @@
 /*  Le harnais des tests du vérificateur et de la référence de NOYAU 0.4 (tranche 1) : il construit les K des cas
     (tests/plunit/donnees_noyau04/cas_0_4.pl, § HARNAIS), les graphes, et rend les cas. Données et constructeurs
     seulement ; aucun test. Écrit d'après docs/NOYAU_0_4.md et l'en-tête de cas_0_4.pl, sans lire le moteur optimisé. */
-:- module(verif_harnais, [ k_du_cas/3, graphe_du_cas/3, cas/11, k_nomme/3, k_de_faits/4, mutation/4, version_k/2 ]).
+:- module(verif_harnais, [ k_du_cas/3, graphe_du_cas/3, cas/11, k_nomme/3, k_de_faits/4, k_sans_lexique_partiel/3, mutation/4, version_k/2 ]).
 :- encoding(utf8).
 :- use_module(library(lists)).
 :- use_module(library(apply)).
@@ -19,14 +19,29 @@ faits_de(Nom, Fs) :- cas_0_4:k04_variante(Nom, Base, Retirer, Ajouter), !,
 % k_du_cas(+Cas, +Nom, -Module) : le module de K du cas, dans le mode du cas
 k_du_cas(Nom, Mode, Mod) :- k_nomme(Nom, Mode, Mod).
 k_nomme(Nom, Mode, Mod) :-
-    faits_de(Nom, Fs0), mode_filtre(Mode, Fs0, Fs),
+    faits_de(Nom, Fs00), separer_lexique(Fs00, Ls, Fs0), mode_filtre(Mode, Fs0, Fs),
     atomic_list_concat([k04v, Nom, Mode], '_', Mod),
-    construire(Mod, Nom, Mode, Fs), retenus_du_mode(Mode, Fs0, Mod).
+    construire(Mod, Nom, Mode, Fs), retenus_du_mode(Mode, Fs0, Mod), lexiques_du_k(Ls, Mod).
 
 % k_de_faits(+Nom, +Mode, +Faits, -Module) : un K construit directement de faits att(F) | prop(F) | cont(F) | post(I, F)
-k_de_faits(Nom, Mode, Fs0, Mod) :-
-    mode_filtre(Mode, Fs0, Fs), atomic_list_concat([k04v, Nom, Mode], '_', Mod), construire(Mod, Nom, Mode, Fs),
-    retenus_du_mode(Mode, Fs0, Mod).
+% (et lexique_partiel(L), qui n'est pas un fait de connaissance)
+k_de_faits(Nom, Mode, Fs00, Mod) :-
+    separer_lexique(Fs00, Ls, Fs0), mode_filtre(Mode, Fs0, Fs), atomic_list_concat([k04v, Nom, Mode], '_', Mod),
+    construire(Mod, Nom, Mode, Fs), retenus_du_mode(Mode, Fs0, Mod), lexiques_du_k(Ls, Mod).
+
+% k_sans_lexique_partiel(+Nom, +Mode, -Module) : le même K (mêmes faits, même version essai_0_4(Nom, Mode)), sans ses entrées
+% lexique_partiel(L) : seul K:lexique_partiel/1 diffère (point 13 : le vérificateur le recalcule)
+k_sans_lexique_partiel(Nom, Mode, Mod) :-
+    faits_de(Nom, Fs00), separer_lexique(Fs00, _, Fs0), mode_filtre(Mode, Fs0, Fs),
+    atomic_list_concat([k04v_sans_lexique, Nom, Mode], '_', Mod),
+    construire(Mod, Nom, Mode, Fs), retenus_du_mode(Mode, Fs0, Mod), lexiques_du_k([], Mod).
+
+% une entrée lexique_partiel(L) d'une liste de faits (cas_0_4.pl, en-tête, point 1) déclare K:lexique_partiel(L), quel que soit le mode
+separer_lexique([], [], []).
+separer_lexique([E|Es], Ls, Fs) :-
+    (   E = lexique_partiel(L) -> Ls = [L|Ls1], Fs = Fs1 ; Ls = Ls1, Fs = [E|Fs1] ),
+    separer_lexique(Es, Ls1, Fs1).
+lexiques_du_k(Ls, Mod) :- forall(member(L, Ls), assertz(Mod:lexique_partiel(L))).
 
 % K:retenu(L, Cat, Mot) : vide en complet ; en attestees_seules, chaque (L, Cat, Mot) dont un fait sens non certain est retiré
 retenus_du_mode(attestees_seules, Fs0, Mod) :- !,
@@ -60,7 +75,7 @@ exhaustif_retenu(exhaustif(sens(L, Cat, W)), Rs) :- memberchk(L-Cat-W, Rs).
 construire(Mod, Nom, Mode, Fs) :-
     ( current_module(Mod) -> abolish_module_k(Mod) ; true ),
     forall(member(P/A, [sens/4, concept/1, sous/2, inclus/2, exhaustif/1, fondement/2, perimetre/1, version/1,
-                        cle_de_nom/2, alias/2, distincts_documentes/3, retenu/3]),
+                        cle_de_nom/2, alias/2, distincts_documentes/3, retenu/3, lexique_partiel/1]),
            dynamic(Mod:P/A)),
     findall(Fait-Fd, ( member(X, Fs), fait_de(X, Fait, Fd) ), FFs),
     forall(member(Fait-Fd, FFs), visibles(Mod, Fait, Fd)),
@@ -71,7 +86,7 @@ construire(Mod, Nom, Mode, Fs) :-
     assertz((Mod:cle_de_nom(Nm, C) :- upcase_atom(Nm, C))).
 abolish_module_k(Mod) :-
     forall(member(P/A, [sens/4, concept/1, sous/2, inclus/2, exhaustif/1, fondement/2, perimetre/1, version/1,
-                        cle_de_nom/2, alias/2, distincts_documentes/3, retenu/3]),
+                        cle_de_nom/2, alias/2, distincts_documentes/3, retenu/3, lexique_partiel/1]),
            ( functor(H, P, A), retractall(Mod:H) )).
 visibles(Mod, Fait, Fd) :-
     (   Fait = inclus(A, B) -> assertz(Mod:inclus(A, B)), assertz(Mod:sous(A, B))

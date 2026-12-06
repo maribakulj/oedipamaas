@@ -110,9 +110,10 @@ pb_preuve_g(K, _, LT, LQ, preuve(_, _, _, _, Js, Hs), P) :-
     ).
 
 % R1 sans exhaustivité certaine déclarée : un mot qui a des sens sans exhaustif, ou un mot RETENU (§ 1.4, correction 9 :
-% son repli mot(L, W) n'est pas exhaustif)
+% son repli mot(L, W) n'est pas exhaustif), ou un mot sans sens/4 sous lexique_partiel(LT) (correction 13)
 inventaire_non_clos(K, LT, W) :-
-    \+ K:exhaustif(sens(LT, n, W)), ( K:sens(LT, n, W, _) ; K:retenu(LT, n, W) ), !.
+    \+ K:exhaustif(sens(LT, n, W)),
+    ( K:sens(LT, n, W, _) ; K:retenu(LT, n, W) ; \+ K:sens(LT, n, W, _), t_modele:lexique_partiel_k(K, LT) ), !.
 
 lien_lexical(couverture(W, _, _), W).
 lien_lexical(chemin(W, _), W).

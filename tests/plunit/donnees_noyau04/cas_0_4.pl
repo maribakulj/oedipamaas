@@ -16,7 +16,13 @@
          version(essai_0_4(Nom, Mode)) ; cle_de_nom(Nom, C) :- upcase_atom(Nom, C).
          Il exporte aussi retenu/3 (§ 1.4 et points 9 et 10 des corrections après l'audit de sûreté) : vide en mode complet ;
          en mode attestees_seules, retenu(L, Cat, W) pour chaque (L, Cat, W) dont un fait sens est retiré (mot retenu).
-       k04_variante(Nom, Base, Retirer, Ajouter) : les faits de Base, moins Retirer, plus Ajouter.
+         Une entrée `lexique_partiel(L)` de la liste des faits (ni att, ni prop, ni cont, ni post : ce n'est pas un fait de
+         connaissance) déclare K:lexique_partiel(L) (point 13 des corrections) : dans la langue L, un mot sans sens/4 peut avoir
+         des sens dans des ressources hors du périmètre de K. Elle ne dépend pas du mode (complet et attestees_seules la
+         conservent), n'ajoute aucun sens ni fondement ; sans elle, K:lexique_partiel/1 est vide. Le constructeur exporte
+         toujours lexique_partiel/1 (dynamique ; vide sans entrée).
+       k04_variante(Nom, Base, Retirer, Ajouter) : les faits de Base, moins Retirer, plus Ajouter (donc une variante peut
+       ajouter `lexique_partiel(L)` à un K).
        Mode attestees_seules : le constructeur retire les faits non certains ; un (L, Cat, W) dont un fait sens est retiré
        est un mot retenu : il GARDE ses sens certains (att, post) et perd ses sens non certains (prop, cont) et tout son
        exhaustif (point 10 ; INV-K4) ; un inclus retiré retire son sous.
@@ -29,6 +35,9 @@
     4. Les mutations : mutation04(Id, Cas, Alteration, Controle) : la preuve du cas, altérée, est rejetée, et Controle est
        parmi les raisons du rejet. forger_preuve(Justifications, Hypotheses) remplace les justifications et les hypothèses
        d'une preuve de forme 0.4 (versions et sigma ceux du cas : x = e1, y = e2), même quand le cas n'en a aucune.
+       verifier_avec_mode(Mode) : la preuve du cas est vérifiée contre le K du même nom dans un autre mode.
+       verifier_sans_lexique_partiel : la preuve du cas est vérifiée contre le même K (même version, mêmes faits) privé de
+       ses entrées lexique_partiel(L) (point 13 : le vérificateur recalcule lexique_partiel/1).
 
     cas04(Id, Tranche, Garanties, K, Mode, LT, LQ, Faits, Requete, Attendu, Pourquoi)
 */
@@ -423,6 +432,76 @@ cas04(aud10_cas119_pas_de_b1_complet, 1, [p8, g3], k_aud_119, complet, fr, fr,
               [hyp(connaissance_contestee, negation_non_etablie(fr, type(e2, chair), [sens(fr,n,b1,c6)]))]),
       'cas 119 en complet : le sens contesté de b1 (c6) atteint chair : la négation est possible par connaissance seulement ; nature contestée').
 
+% --- Correction 13 : un K à périmètre restreint n'a pas de repli exhaustif (§ 3.1 à 3.3, D20) -----------------------------
+% k_lp : « lion » n'a aucun sens/4, ni en anglais ni en français ; les mots lioness (sens exhaustif attesté), tigress (sens
+% attesté, inventaire non déclaré exhaustif) et feline / felin ont des sens/4. Les variantes déclarent lexique_partiel/1.
+k04(k_lp, [
+    att(sens(en,n,feline,c_felin)), att(exhaustif(sens(en,n,feline))),
+    att(sens(en,n,lioness,c_lionne)), att(exhaustif(sens(en,n,lioness))), att(inclus(c_lionne,c_felin)),
+    att(sens(en,n,tigress,c_tigresse)), att(inclus(c_tigresse,c_felin)),
+    att(sens(fr,n,felin,c_felin)), att(exhaustif(sens(fr,n,felin)))
+]).
+k04_variante(k_lp_en, k_lp, [], [lexique_partiel(en)]).
+k04_variante(k_lp_fr, k_lp, [], [lexique_partiel(fr)]).
+% (a) sous lexique_partiel(en), un mot anglais sans sens/4 : son repli n'est pas exhaustif ; R1 ajoute sens_inventorie
+cas04(p13_lion_seul_lexique_partiel_en, 1, [p13, d20], k_lp_en, complet, en, en,
+      [entite(e1, lion, p_1)], requete(q, type(v(x), lion)),
+      attendu(etablie_sous_hypotheses, [hyp(inventaire_non_exhaustif, sens_inventorie(e1, lion))]),
+      'lion sans sens/4 sous lexique_partiel(en) : le repli mot(en, lion) n est pas un inventaire clos (point 13), R1 ajoute sens_inventorie ; avant le point 13 : etablie').
+% (b) la même, avec une négation : possible par lecture, jamais certaine ; ni contradictoire ni écartée
+cas04(p13_lion_pas_de_lion_lexique_partiel_en, 1, [p13, d20, g3], k_lp_en, complet, en, en,
+      [entite(e1, lion, p_1), entite(e2, lion, p_2), neg(e2)], requete(q, type(v(x), lion)),
+      attendu(etablie_sous_hypotheses,
+              [hyp(inventaire_non_exhaustif, sens_inventorie(e1, lion)),
+               hyp(lecture_sens, negation_autre_sens(en, type(e1, lion)))]),
+      'a lion ... no lion sous lexique_partiel(en) : le mot est peut-être polysème hors périmètre, la négation est possible par lecture (§ 3.3, point 13), aucune hypothèse de connaissance ; avant le point 13 : contradictoire').
+% (c) sans lexique_partiel : D20 inchangé (mot absent de toute ressource)
+cas04(p13_lion_seul_sans_lexique_partiel, 1, [p13, d20], k_lp, complet, en, en,
+      [entite(e1, lion, p_1)], requete(q, type(v(x), lion)),
+      attendu(etablie, []),
+      'sans lexique_partiel : lion est son propre sens, repli exhaustif, aucune hypothèse (D20 inchangé)').
+cas04(p13_lion_pas_de_lion_sans_lexique_partiel, 1, [p13, d20, g3], k_lp, complet, en, en,
+      [entite(e1, lion, p_1), entite(e2, lion, p_2), neg(e2)], requete(q, type(v(x), lion)),
+      attendu(contradictoire, sans_objet),
+      'sans lexique_partiel : D20 inchangé, la négation du repli exhaustif est certaine').
+% (d) lexique_partiel(fr) n'affecte pas un texte anglais ; il affecte un texte français
+cas04(p13_lexique_partiel_fr_texte_anglais_seul, 1, [p13, d20], k_lp_fr, complet, en, en,
+      [entite(e1, lion, p_1)], requete(q, type(v(x), lion)),
+      attendu(etablie, []),
+      'lexique_partiel(fr) ne dit rien de l anglais : le repli mot(en, lion) reste celui de D20').
+cas04(p13_lexique_partiel_fr_texte_anglais_negation, 1, [p13, d20, g3], k_lp_fr, complet, en, en,
+      [entite(e1, lion, p_1), entite(e2, lion, p_2), neg(e2)], requete(q, type(v(x), lion)),
+      attendu(contradictoire, sans_objet),
+      'lexique_partiel(fr) ne touche pas la négation d un texte anglais : certaine (D20)').
+cas04(p13_lexique_partiel_fr_texte_francais_seul, 1, [p13, d20], k_lp_fr, complet, fr, fr,
+      [entite(e1, lion, p_1)], requete(q, type(v(x), lion)),
+      attendu(etablie_sous_hypotheses, [hyp(inventaire_non_exhaustif, sens_inventorie(e1, lion))]),
+      'contrôle positif de la langue : sous lexique_partiel(fr), le repli mot(fr, lion) n est pas exhaustif').
+cas04(p13_lexique_partiel_fr_texte_francais_negation, 1, [p13, d20, g3], k_lp_fr, complet, fr, fr,
+      [entite(e1, lion, p_1), entite(e2, lion, p_2), neg(e2)], requete(q, type(v(x), lion)),
+      attendu(etablie_sous_hypotheses,
+              [hyp(inventaire_non_exhaustif, sens_inventorie(e1, lion)),
+               hyp(lecture_sens, negation_autre_sens(fr, type(e1, lion)))]),
+      'sous lexique_partiel(fr), la négation d un texte français est possible par lecture').
+% (e) un mot qui a des sens/4 n'est pas touché : exhaustif attesté, ou inventaire non déclaré exhaustif
+cas04(p13_mot_avec_sens_exhaustif_lexique_partiel, 1, [p13, g1], k_lp_en, complet, en, en,
+      [entite(e1, lioness, p_1)], requete(q, type(v(x), feline)),
+      attendu(etablie, []),
+      'lioness a des sens/4 et un inventaire exhaustif attesté : lexique_partiel(en) ne le touche pas, aucune hypothèse').
+cas04(p13_mot_avec_sens_exhaustif_negation_lexique_partiel, 1, [p13, g3], k_lp_en, complet, en, en,
+      [entite(e1, lioness, p_1), entite(e2, lioness, p_2), neg(e2)], requete(q, type(v(x), lioness)),
+      attendu(contradictoire, sans_objet),
+      'la négation d un mot à inventaire exhaustif attesté reste certaine sous lexique_partiel(en)').
+cas04(p13_mot_avec_sens_non_exhaustif_lexique_partiel, 1, [p13, g1], k_lp_en, complet, en, en,
+      [entite(e1, tigress, p_1)], requete(q, type(v(x), feline)),
+      attendu(etablie_sous_hypotheses, [hyp(inventaire_non_exhaustif, sens_inventorie(e1, tigress))]),
+      'tigress a des sens/4 : sens_inventorie vient de son inventaire non déclaré exhaustif (comme c02), non de lexique_partiel ; une seule hypothèse').
+% (f) le mode n'y change rien : un mot absent de toute ressource, en attestees_seules, sous lexique_partiel(en)
+cas04(p13_lion_seul_lexique_partiel_en_attestees_seules, 1, [p13, d20], k_lp_en, attestees_seules, en, en,
+      [entite(e1, lion, p_1)], requete(q, type(v(x), lion)),
+      attendu(etablie_sous_hypotheses, [hyp(inventaire_non_exhaustif, sens_inventorie(e1, lion))]),
+      'lexique_partiel/1 ne dépend pas du mode : en attestees_seules aussi, le repli de lion n est pas exhaustif').
+
 % =================================================================================================================
 % Tranche 2 : individus et noms propres
 % =================================================================================================================
@@ -562,3 +641,14 @@ mutation04(m29, aud9_bat_seul_retenu, retirer_hypothese(inventaire_non_exhaustif
 mutation04(m30, aud9_un_bat_pas_de_bat_retenu, retirer_hypothese(lecture_sens), hypotheses).
 mutation04(m31, aud9_un_bat_pas_de_bat_retenu, retirer_hypothese(inventaire_non_exhaustif), hypotheses).
 mutation04(m32, aud9_bat_seul_retenu, verifier_avec_mode(complet), versions).
+
+% --- Correction 13 : lexique_partiel/1 ; sens_inventorie et negation_autre_sens ne peuvent pas être retirés, et le vérificateur
+% recalcule lexique_partiel/1 (même K, mêmes faits, même version, sans la déclaration) ---------------------------------------
+mutation04(m33, p13_lion_seul_lexique_partiel_en, retirer_hypothese(inventaire_non_exhaustif), hypotheses).
+mutation04(m34, p13_lion_pas_de_lion_lexique_partiel_en, retirer_hypothese(inventaire_non_exhaustif), hypotheses).
+mutation04(m35, p13_lion_pas_de_lion_lexique_partiel_en, retirer_hypothese(lecture_sens), hypotheses).
+mutation04(m36, p13_lexique_partiel_fr_texte_francais_seul, retirer_hypothese(inventaire_non_exhaustif), hypotheses).
+mutation04(m37, p13_lion_seul_lexique_partiel_en, verifier_sans_lexique_partiel, hypotheses).
+% contre-mutation : sans lexique_partiel, un sens_inventorie en trop est rejeté (l'hypothèse ne vient pas de nulle part)
+mutation04(m38, p13_lion_seul_sans_lexique_partiel,
+           ajouter_hypothese(hyp(inventaire_non_exhaustif, sens_inventorie(e1, lion))), hypotheses).
