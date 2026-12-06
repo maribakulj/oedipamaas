@@ -382,7 +382,9 @@ deux chemins, et accepte `"1.0"` ou `"1.1"` en entrée. La sortie 1.0 de `noyau-
   (`null` est réservé à `noyau-0.3`) ; `postulats` (nouveau) ; un K d'usage `tests` ne rend aucun code exploitable ;
 - `diagnostic.preuves_avant_interruption` (Q3, avec `--diagnostic`) : par code, les preuves trouvées avant l'interruption,
   vérifiées, avec la mention « calcul incomplet : d'autres solutions, peut-être sans hypothèse, n'ont pas été cherchées »,
-  hors de `codes`, de tout statut et de toute mesure ; `null` si le moteur ne les expose pas, `[]` dans un document complet ;
+  hors de `codes`, de tout statut et de toute mesure ; `[]` dans un document complet ; seules les solutions certifiées
+  sous hypothèses de la condition suffisante sont gardées, complètes (une solution vraie trouvée avant l'échéance reste perdue,
+  § 4.5 de NOYAU.md) ; ces preuves sont vérifiées seulement si le délai du document le permet, sinon `non_verifie` ;
 - la vérification est bornée : passé le délai du document, aucune vérification ne commence ; une preuve non examinée a le
   verdict `non_verifie` (C+ faux) ; un code dont une preuve est ainsi non vérifiée (et aucune rejetée) est `incomplet`, avec
   `budget_interrompu {delai_ms, phase: "verification"}` ; le document est incomplet et garde ses codes ; un appel du

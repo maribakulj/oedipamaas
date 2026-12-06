@@ -1218,6 +1218,87 @@ def test_preuves_avant_interruption_hors_de_codes_avec_la_mention(verification_b
         pytest.skip("aucun document du balayage n'a de preuve avant interruption (indisponible ou aucun délai interrompu)")
 
 
+# --- NOYAU 0.4, Q3 de bout en bout : un texte, un K d'essai, un délai simulé --------------------------------------------------
+
+PILOTE_Q3 = RACINE / "tests" / "pilote_delai_simule_q3.pl"
+
+
+@pytest.fixture(scope="module")
+def q3_de_bout_en_bout(tmp_path_factory):
+    """Le même texte et le même K d'essai deux fois : sans interruption (la référence) et avec une échéance simulée, tombée juste
+    après la première solution sous hypothèses de chaque requête (tests/pilote_delai_simule_q3.pl : voir pourquoi simulée). Chaque
+    fois, la commande publique complète : lecteur, noyau, vérificateur, sortie, avec --diagnostic."""
+    if not K_ESSAI.is_dir():
+        pytest.skip("K d'essai /home/user/donnees/k/verticale_04_attestees absent")
+    args = ["--base", BASE, "--texte", TEXTE_FR, "--k", str(K_ESSAI), "--k-essai", "--diagnostic"]
+    ref = lancer(args)
+    sim = subprocess.run(["swipl", str(PILOTE_Q3), *args], capture_output=True, text=True, cwd=RACINE, env=ENV, timeout=900)
+    for nom, p in (("référence", ref), ("simulé", sim)):
+        assert p.returncode == 0, f"{nom} : code {p.returncode}\n{p.stdout}\n{p.stderr}"
+    return json.loads(ref.stdout), json.loads(sim.stdout), tmp_path_factory.mktemp("q3")
+
+
+def test_q3_le_statut_reste_incomplet_et_le_document_aussi(q3_de_bout_en_bout):
+    """Q3, 1 : D32 tient. Les codes que la référence rend « conditionnel » sont, dans le calcul interrompu, « incomplet » : aucune
+    conclusion, pas de statut conditionnel ; le document est incomplet (cause : délai, phase : satisfaction)."""
+    ref, sim, _ = q3_de_bout_en_bout
+    cond = {c["notation"] for c in ref["codes"] if statut(c) == "conditionnel"}
+    assert cond, "la référence n'a aucun code conditionnel : le cas ne teste rien"
+    assert ref["complet"] is True and ref["diagnostic"]["preuves_avant_interruption"] == []
+    assert sim["complet"] is False and sim["interruption"] == {"cause": "delai", "phase": "satisfaction"}, sim["interruption"]
+    par_notation = {c["notation"]: c for c in sim["codes"]}
+    for n in cond:
+        assert statut(par_notation[n]) == "incomplet" and par_notation[n]["complet"] is False, (n, statut(par_notation[n]))
+        assert not exploitable(par_notation[n]), n
+    assert "conditionnel" not in {statut(c) for c in sim["codes"]}
+
+
+def test_q3_les_preuves_sont_dans_le_diagnostic_avec_la_mention(q3_de_bout_en_bout):
+    """Q3, 2 : `diagnostic.preuves_avant_interruption` rend, pour chaque notation interrompue après une preuve conditionnelle,
+    cette preuve, avec la mention « calcul incomplet » ; ce sont des preuves que la référence (sans interruption) a aussi."""
+    ref, sim, _ = q3_de_bout_en_bout
+    pai = sim["diagnostic"]["preuves_avant_interruption"]
+    assert isinstance(pai, list) and pai, "aucune preuve avant interruption rendue : le champ est vide ou null"
+    cond = {c["notation"]: c for c in ref["codes"] if statut(c) == "conditionnel"}
+    assert {e["notation"] for e in pai} == set(cond), ({e["notation"] for e in pai}, set(cond))
+    for e in pai:
+        assert set(e) == {"notation", "mention", "preuves"}, e
+        assert e["mention"] == MENTION_Q3 and e["preuves"], e
+        termes_ref = {p["terme"] for p in cond[e["notation"]]["satisfaction"]["preuves"]}
+        for p in e["preuves"]:
+            assert p["terme"] in termes_ref, ("une preuve complète du calcul complet", e["notation"])
+            assert p["hypotheses"], ("une preuve conditionnelle porte ses hypothèses", e["notation"])
+
+
+def test_q3_les_preuves_ne_sont_ni_dans_codes_ni_dans_un_statut(q3_de_bout_en_bout):
+    """Q3, 3 : hors de `codes` (aucune preuve dans le détail d'un code du calcul interrompu), de tout statut (aucun code
+    conditionnel) et de toute mesure (`couts_ms` n'a que les phases)."""
+    _, sim, _ = q3_de_bout_en_bout
+    termes = {p["terme"] for e in sim["diagnostic"]["preuves_avant_interruption"] for p in e["preuves"]}
+    assert termes
+    for c in sim["codes"]:
+        assert not (c["satisfaction"]["preuves"] and statut(c) == "incomplet"), c["notation"]
+        assert not ({p["terme"] for p in c["satisfaction"]["preuves"]} & termes), c["notation"]
+    assert "preuves_avant_interruption" not in sim["couts_ms"]
+    assert "preuves_avant_interruption" not in sim["qualification"]
+
+
+def test_q3_les_preuves_sont_verifiees(q3_de_bout_en_bout):
+    """Q3, 4 : le délai du document n'est pas passé : chaque preuve est vérifiée et acceptée (C+ : la preuve est une preuve
+    conditionnelle, la dérivation positive tient ; la certification, elle, n'est pas dite positive par une preuve sous hypothèses)."""
+    _, sim, _ = q3_de_bout_en_bout
+    for e in sim["diagnostic"]["preuves_avant_interruption"]:
+        for p in e["preuves"]:
+            assert p["verificateur"] == "accepte", (e["notation"], p["verificateur"])
+            assert p["derivation"]["positive"] is True, (e["notation"], p["derivation"])
+            assert p["certification"]["positive"] is False, (e["notation"], p["certification"])
+
+
+def test_q3_la_sortie_interrompue_est_conforme_au_validateur(q3_de_bout_en_bout):
+    ref, sim, d = q3_de_bout_en_bout
+    assert valider_lignes(d, "q3", [ref, sim]) == [[], []]
+
+
 # --- requetes_index.qlf ---------------------------------------------------------------------------------------------
 
 def base_liee(dossier):

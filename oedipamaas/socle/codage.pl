@@ -47,6 +47,15 @@
         réduction aux plus précises : l'arbre d'Iconclass est une ascendance documentaire, pas une implication
         (docs/PLAN_V1.md, I11) ; la réduction est une présentation, à part.
 
+    preuves_avant_interruption(-Liste)    (NOYAU 0.4, Q3 ; docs/NOYAU_0_4.md, l. 21-24)
+        Liste = [interrompue(Notation, G, Requete, Preuves)] : pour chaque notation dont la suffisante a été interrompue
+        (échéance ou budget) après avoir certifié des solutions sous hypothèses, ces preuves (preuve/6) : COMPLÈTES, jamais
+        partielles, non vérifiées ; G est le graphe (celui de coder/5, normalisé) et Requete la requête compilée sur lesquels
+        elles sont écrites (verificateur:verifier/6 les contrôle sur eux). Elles ne sont pas dans les codes de coder/5, dont le
+        statut reste « incomplet » (D32) ; l'appelant les vérifie à part et les rend hors de tout statut. Il s'agit du dernier
+        coder/5 : chaque appel de coder/5 repart d'une liste vide (état global, un fil à la fois). [] sans interruption ; seule
+        la condition suffisante est suivie (ni la nécessaire, ni la passe derivations(oui)).
+
     Le graphe est d'abord normalisé par les seules règles certaines de normalisation.pl (aucune à ce jour : le graphe
     est inchangé, lot 2) ; les règles hypothétiques ne servent que dans la passe des dérivations, sans jamais fonder
     un code déductif.
@@ -62,7 +71,7 @@
     parmi celles du graphe. Toute requête qui peut être établie est donc essayée ; le mode exhaustif (toutes les
     requêtes) le vérifie (tests/plunit/test_codage.pl : mêmes résultats positifs dans les deux modes).
 */
-:- module(codage, [ coder/4, coder/5, indexer/0 ]).
+:- module(codage, [ coder/4, coder/5, indexer/0, preuves_avant_interruption/1 ]).
 :- encoding(utf8).
 :- use_module(library(lists)).
 :- use_module(library(apply)).
@@ -158,6 +167,7 @@ index_inverse(K, L) :-
 
 coder(L, Fs, Mode, Resultats) :- coder(L, Fs, Mode, [], Resultats).
 coder(L, Fs, Mode, Opts, Resultats) :-
+    retractall(avant_interruption_(_)),
     indexer, k_de(L, Opts, K),
     ( memberchk(normaliser(non), Opts) -> G = Fs ; normalisation:enrichir(L, Fs, G) ),
     candidates(K, L, G, Mode, Ns),
@@ -181,9 +191,27 @@ codes(K, L, G, Ns, Ob, Resultats) :-
     findall(Q, ( member(_-(Q-_), NQs), Q \== aucune ), Suff),
     findall(Q, ( member(_-(_-Q), NQs), Q \== aucune ), Nec),
     satisfaction:satisfaire_lot(K, G, Suff, [langue_requete(L)|Ob], Rs),
+    noter_avant_interruption(G, NQs),                  % tout de suite : le lot suivant efface ce que le noyau garde
     satisfaction:satisfaire_lot(K, G, Nec, [langue_requete(L)|Ob], Rn),
     findall(Code, ( member(N-_, NQs), code(K, G, L, N, Rs, Rn, Code) ), Resultats0),
     sort(Resultats0, Resultats).
+
+% --- Les preuves trouvées avant une interruption (NOYAU 0.4, Q3) ------------------------------------------------------------
+
+:- dynamic avant_interruption_/1.            % avant_interruption_(interrompue(Notation, G, Requete, Preuves))
+
+preuves_avant_interruption(Liste) :- findall(I, avant_interruption_(I), Liste).
+
+% ce que satisfaction:preuves_interrompues/1 garde du lot de suffisantes qui vient de finir : par requête (son identifiant est
+% celui de la notation, comme pour les résultats), ses preuves complètes sous hypothèses ; chacune avec la requête qu'elle
+% prouve, pour que la vérification les retrouve
+noter_avant_interruption(G, NQs) :-
+    satisfaction:preuves_interrompues(Pis),
+    forall(member(N-Ps, Pis),
+           (   memberchk(N-(Qs-_), NQs), Qs \== aucune
+           ->  assertz(avant_interruption_(interrompue(N, G, Qs, Ps)))
+           ;   throw(error(erreur_interne(preuves_interrompues_sans_requete(N)), _))
+           )).
 
 % --- Les assertions dérivées (lot 3) ----------------------------------------------------------------------------------
 %

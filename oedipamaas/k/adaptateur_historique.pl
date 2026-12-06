@@ -135,7 +135,7 @@ adapter(K03, Options, K04) :-
 definir_adapte(K03, Ls, Os, K04) :-
     forall(member(N/A, [sens/4, concept/1, sous/2, inclus/2, exhaustif/1, fondement/2, perimetre/1, version/1,
                         cle_de_nom/2, alias/2, distincts_documentes/3, adapte/2]),
-           ( functor(Hd, N, A), K04:dynamic(N/A), catch(K04:retractall(Hd), _, true) )),
+           ( functor(Hd, N, A), K04:dynamic(N/A), K04:retractall(Hd) )),
     ( memberchk(exhaustivite(convention_d30), Os) -> Exh = true ; Exh = false ),
     ( memberchk(wolf(convention_d30), Os) -> Wolf = true ; Wolf = false ),
     assertz(K04:adapte(K03, Os)),
