@@ -155,6 +155,19 @@ gardé plus haut, pour l'histoire.
     - **Ce que ce point ne change pas.** Il ne change pas D20 pour un K intégral. La question plus générale, « le repli D20
       d'un mot absent de toute ressource est-il un inventaire clos ? », est remontée à la propriétaire. Elle touche D20,
       une décision de la propriétaire, et la directive du 06/12 sur la non-exhaustivité.
+14. **La signature d'un K suit son contenu, pas seulement sa version (§ 1.1, § 3.4 b).** La revue de sûreté du moteur
+    optimisé a montré qu'un K modifié sans changement de version gardait ses tables de session : un `etablie` au lieu
+    d'un `etablie_sous_hypotheses` sur un K construit pour l'essai. Aucun K du dépôt n'était dans ce cas.
+    - **La règle.** La signature d'un K, qui conditionne la validité de toute table de session, comprend sa version, ses
+      `lexique_partiel/1` et la génération de modification de chaque prédicat défini dans son module. Un `assertz` ou un
+      `retract` dans le module de K invalide donc ses tables, même à version égale.
+    - **L'obligation qui en découle.** Un K ne tient dans son module aucun mémo rempli pendant les requêtes ; un tel mémo
+      vit dans un module à part (pour `connaissances_k` : `connaissances_k_memo`). Sinon chaque requête changerait la
+      signature et viderait les tables, sans erreur mais sans mise en commun.
+    - **La limite.** Un K dont les règles lisent un autre module doit faire entrer l'état de ce module dans sa version.
+      L'adaptateur historique le fait : il met la génération de K03 dans sa version.
+    - **Les tables à clé non close.** Une table n'est lue ni écrite que pour une clé close : une clé à variable libre se
+      calcule sans table.
 
 ## 0. Écarts à des textes existants, et pourquoi
 
