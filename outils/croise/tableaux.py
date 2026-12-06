@@ -27,7 +27,7 @@ causes, et chaque entrée correspond à un échec.
 Tableaux, par jeu :
   1. la complétude : les issues non évaluées, par condition et par genre ; à part, les graphes que la validation des
      assertions signale (ils sont évalués quand même) ;
-  2. les issues évaluées, par condition et par genre ; la qualification (codage.pl, statut/9) ;
+  2. les issues évaluées, par condition et par genre ; la qualification (codage.pl, statut/9 en 0.3, statut/10 en 0.4) ;
   3. l'attribution, sur les positifs évalués des deux côtés, par niveau : déductive (établie), sous hypothèses,
      non établie. Le lecteur : lecteur_reference contre reference_reference ; le compilateur : reference_compilee
      contre reference_reference. Chaque passage d'un niveau à l'autre est compté et nommé ;

@@ -1,6 +1,13 @@
 /*  Le prototype vertical avec le noyau (C4, C5) : chaque texte est lu (lecteur, ancrage), normalisé, puis codé par
     les requêtes compilées (codage.pl).
         OEDIPAMAAS_ANALYSEUR=stanza swipl outils/vertical/coder.pl BASE TEXTES.json SORTIE.json [PAS [CONTROLE]]
+                                       [--k historique|DOSSIER [--k-convention d30] [--k-essai]] [--ecraser]
+    À l'interface du noyau 0.4 (docs/NOYAU_0_4.md) : codage:coder/5 avec l'option k(K), le K étant choisi comme dans les autres outils
+    de mesure (outils/noyau/choix_k.pl ; défaut : l'adaptateur du K historique, sans convention). Les hypothèses d'une preuve sont
+    des hyp(Nature, Contenu) : le compte « conditionnels_par_sens » cherche hyp(lecture_sens, sens_suppose(_, _, _)) ; comme
+    dans les mesures de 0.3, il compte les couples (code conditionnel, preuve) dont la preuve suppose un sens : un code à
+    plusieurs preuves compte pour chacune (le compte peut dépasser celui des codes conditionnels). La passe (SORTIE.json.passe.json) dit le mode du K (k_mode). Une sortie qui existe
+    n'est jamais réécrite (sauf --ecraser).
     TEXTES.json : [{k, notation, langue, positif, negatif, indetermine, variantes?}] (ou sans notation : fiches.json
     est alors lu à côté pour la retrouver par k). PAS : une fiche sur PAS. CONTROLE : une fiche sur CONTROLE est aussi
     codée en mode exhaustif : CONTROLE est le nombre de fiches contrôlées, les premières de l'échantillon ; les deux
@@ -8,7 +15,7 @@
     SORTIE.json : pour chaque fiche et chaque texte, le statut de la notation visée (etabli, candidat, ecarte,
     contradictoire, absent), à part un descendant établi (ascendance documentaire : jamais compté comme la notation
     visée, I11), les codes établis, ceux hors de la branche documentaire, et l'accord des deux modes ; et, pour la
-    mesure, le nombre de codes de chaque statut et le nombre de codes conditionnels dont une preuve suppose un sens.
+    mesure, le nombre de codes de chaque statut et le compte conditionnels_par_sens (plus haut).
     Variables d'environnement (mesure) :
       OEDIPAMAAS_NORMALISATION=non   le graphe du lecteur tel quel (codage:coder/5, normaliser(non))
       OEDIPAMAAS_DERIVATIONS=oui     la passe des assertions dérivées (lot 3 : codage:coder/5, derivations(oui)) ;
@@ -30,16 +37,23 @@
 :- use_module(library(time)).
 :- use_module(library(process)).
 :- use_module(library(readutil)).
+:- use_module('../noyau/choix_k').
 
 main :-
     get_time(D0), nb_setval(debut, D0),
     version_du_code(Co, Mod), nb_setval(commit, Co), nb_setval(arbre_modifie, Mod),   % au départ : le code chargé
-    current_prolog_flag(argv, [Base, Entree, Sortie|Opt]),
+    current_prolog_flag(argv, [Base, Entree, Sortie|Args]),
+    options_k(Args, OptsK, Opt),
     ( Opt = [P0|_] -> atom_number(P0, Pas) ; Pas = 1 ),
     ( Opt = [_, C0|_] -> atom_number(C0, Controle) ; Controle = 0 ),
+    ( Opt = [_, _, X|_] -> throw(error(usage_incorrect(arguments_inconnus([X])), _)) ; true ),
+    must_be(positive_integer, Pas), must_be(nonneg, Controle),
+    atom_concat(Sortie, '.passe.json', SortiePasse), sortie_neuve(Sortie, OptsK), sortie_neuve(SortiePasse, OptsK),
     oedipamaas:charger_base(Base),
     forall(member(F, ['/ressources.qlf', '/requetes_index']), ( atom_concat(Base, F, C), load_files(C, []) )),
     use_module(socle(codage)), codage:indexer,
+    valider_et_choisir_k(OptsK, KInfo), k_module(KInfo, Km), k_mode_json(KInfo, KMode),
+    nb_setval(k_choisi, Km), nb_setval(k_mode, KMode),
     lire(Entree, Fiches0), notations(Entree, Fiches0, Fiches1),
     findall(F, ( nth1(I, Fiches1, F), (I - 1) mod Pas =:= 0 ), Fiches2),
     tranche(Fiches2, Fiches),
@@ -55,7 +69,7 @@ main :-
 
 % La description de la passe, à côté de la sortie (SORTIE.passe.json) : de quoi la refaire et la contrôler
 passe(Entree, Pas, Fiches, _{entree: Entree, pas: Pas, tranche: Tr, fiches: Ks, reglage: Env, commit: Co,
-                             arbre_modifie: Mod, swipl: V,
+                             arbre_modifie: Mod, swipl: V, k_mode: KMode,
                              processeurs: Np, analyses: As, debut: D0, fin: D1}) :-
     findall(K, ( member(F, Fiches), K = F.k ), Ks),
     ( getenv('OEDIPAMAAS_TRANCHE', Tr0) -> atom_string(Tr0, Tr) ; Tr = "1/1" ),
@@ -64,7 +78,7 @@ passe(Entree, Pas, Fiches, _{entree: Entree, pas: Pas, tranche: Tr, fiches: Ks, 
                      getenv(Nm, Vl0), atom_string(Vl0, Vl) ), Ev), dict_pairs(Env, r, Ev),
     nb_getval(commit, Co), nb_getval(arbre_modifie, Mod),
     current_prolog_flag(version, V), current_prolog_flag(cpu_count, Np),
-    findall(A, analyse(A), As), nb_getval(debut, D0), get_time(D1).
+    findall(A, analyse(A), As), nb_getval(debut, D0), get_time(D1), nb_getval(k_mode, KMode).
 prolog_load_context_dir(D) :- source_file(main, F), file_directory_name(F, D).
 % le commit du code au départ de la passe, et si l'arbre de travail avait des modifications non commitées (alors le
 % commit ne dit pas tout le code exécuté : la passe le dit, reunir_tranches.py la refuse)
@@ -143,7 +157,8 @@ interrompu(interrompu(_, _)).
 %                            limite d'une mesure, seulement sa sécurité).
 % Res : la liste des codes, ou interrompu(Cause, Phase) (Cause : inferences | mur), ou erreur.
 coder_texte(T, L, Phrases, Mode, Res, Me) :-
-    ( getenv('OEDIPAMAAS_NORMALISATION', non) -> Opts0 = [normaliser(non)] ; Opts0 = [] ),
+    nb_getval(k_choisi, Kc),
+    ( getenv('OEDIPAMAAS_NORMALISATION', non) -> Opts0 = [k(Kc), normaliser(non)] ; Opts0 = [k(Kc)] ),
     ( getenv('OEDIPAMAAS_DERIVATIONS', oui) -> Opts = [derivations(oui)|Opts0] ; Opts = Opts0 ),
     ( getenv('OEDIPAMAAS_INFERENCES', I0), atom_number(I0, Imax) -> true ; Imax = inf ),
     ( getenv('OEDIPAMAAS_DELAI', D0), atom_number(D0, D) -> true ; D = inf ),
@@ -197,7 +212,7 @@ visee(N, R, A, Me, _{statut: St, complet: Co, necessaire: Ne, descendant_etabli:
                      conditionnels_par_sens: Nsens, derivations_par_regle: Dr, visee_derivations: Vd}) :-
     findall(S, member(code(_, S, _, _), R), Ss), msort(Ss, Ss1), clumped(Ss1, Cl), dict_pairs(Cp, c, Cl),
     aggregate_all(count, ( member(code(_, conditionnel, Ps, _), R), member(preuve(_, _, _, _, _, Hs0), Ps),
-                           memberchk(sens_suppose(_, _, _), Hs0) ), Nsens),
+                           memberchk(hyp(lecture_sens, sens_suppose(_, _, _)), Hs0) ), Nsens),
     % lot 3 : les règles des hypothèses de dérivation, sur tous les codes conditionnels par dérivation ; celles de la
     % notation visée
     findall(Rg, ( member(code(_, conditionnel_par_derivation, derivation(Hd, _), _), R), hyp_derivations(Hd, Hl),
