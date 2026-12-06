@@ -212,6 +212,9 @@ avec_session(K, Opts, Goal) :-
     ;   call(Goal)
     ).
 cache_actif :- \+ nb_current(noyau_memo, non).
+% une table ne se lit ni ne s'écrit que pour une clé close : le hachage d'une clé non close reste libre, et l'entrée écrite
+% s'unifierait ensuite avec toute clé (une catégorie libre servirait pour toutes les catégories). Sinon : le calcul seul.
+table_cle(Cle) :- cache_actif, ground(Cle).
 
 % pour les autres modules du noyau (codage.pl) : la session de K (ses tables, invalidées si K a changé) et sa signature
 ouvrir_session(K) :- verifier_session(K).
@@ -222,12 +225,20 @@ verifier_session(K) :-
     (   t_sig(K, Sig0), Sig0 == Sig -> true
     ;   purger_k(K), retractall(t_sig(K, _)), assertz(t_sig(K, Sig))
     ).
-signature_k(K, sig(V, Gs)) :-
+% La signature de K : sa version (lue d'abord : un K paresseux se charge à cet appel), la génération de chaque prédicat de
+% l'interface, et l'ensemble de ses prédicats définis dans le module (nombre et génération la plus récente : toute
+% assertion, toute rétractation, tout rechargement d'un prédicat de K, interface ou auxiliaire, la change ; un prédicat
+% effacé ou ajouté aussi).
+signature_k(K, sig(V, Gs, Tous)) :-
     K:version(V),
     findall(N/A-G, ( member(N/A, [sens/4, concept/1, sous/2, inclus/2, exhaustif/1, fondement/2, perimetre/1, retenu/3, lexique_partiel/1, cle_de_nom/2,
                                   alias/2, distincts_documentes/3]),
                      functor(H, N, A),
-                     ( predicate_property(K:H, last_modified_generation(G0)) -> G = G0 ; G = absent ) ), Gs).
+                     ( predicate_property(K:H, last_modified_generation(G0)) -> G = G0 ; G = absent ) ), Gs),
+    findall(G, ( current_predicate(_, K:H), \+ predicate_property(K:H, imported_from(_)),
+                 predicate_property(K:H, last_modified_generation(G)) ), Gens),
+    length(Gens, Nb), max_list([0|Gens], Max),
+    Tous = predicats(Nb, Max).
 % les clés des tables sont K-Fait, K-Rel-A, K-L-Cat-W, K-LT-LQ-Cat-W-T, … : des « - » emboîtés à gauche, K le plus à gauche
 purger_k(K) :-
     forall(member(Tab, [t_fond, t_pas, t_dij, t_dij_ok, t_reach, t_reach_liste, t_reach_ok, t_sens, t_noeuds, t_exh,
@@ -239,7 +250,7 @@ cle_de_k(K, Cle) :- ( nonvar(Cle), Cle = G-_ -> cle_de_k(K, G) ; Cle == K ).
 
 % cache(+Table, +Cle, -Val, :Calcul) : la valeur de la table pour la clé (close), ou le calcul (déterministe), écrit entier
 cache(Tab, Cle, Val, Calcul) :-
-    (   cache_actif
+    (   table_cle(Cle)
     ->  term_hash(Cle, H), Lu =.. [Tab, H, Cle, V0],
         (   call(Lu) -> Val = V0
         ;   once(Calcul), Ecrit =.. [Tab, H, Cle, Val], assertz(Ecrit)
@@ -373,7 +384,7 @@ cout_fin(K, _, _, _, _, k, LQ, Cat, T, N, E) :- !, ( fait_certain(K, [], sens(LQ
 cout_fin(_, _, _, _, _, _, _, _, _, _, 0).
 
 etiquettes_vers(K, S0, Ns, Cands) :-
-    (   cache_actif
+    (   table_cle(K-S0-Ns)
     ->  ensure_dij(K, S0),
         findall(N-L, ( member(N, Ns), term_hash(K-S0-N, H), t_dij(H, K-S0-N, L) ), Cands)
     ;   dij_calcul(K, S0, Pairs),
@@ -413,13 +424,13 @@ dij_pousser(Vus, C, Len, P, p(B, _, Ct), H0, H) :-
 % reach_mem(+K, +Mode, +P, +N, +S) : S est atteint depuis N (réflexivement)
 reach_mem(K, Mode, P, N, S) :-
     (   N == S -> true
-    ;   P == [], cache_actif
+    ;   P == [], table_cle(K-Mode-N-S)
     ->  ensure_reach(K, Mode, N), term_hash(K-Mode-N-S, H), t_reach(H, K-Mode-N-S, _)
     ;   reach_calcul(K, Mode, P, N, Xs), memberchk(S, Xs)
     ).
 % reach_liste(+K, +Mode, +P, +N, -Xs) : les nœuds atteints depuis N (N compris), triés
 reach_liste(K, Mode, P, N, Xs) :-
-    (   P == [], cache_actif
+    (   P == [], table_cle(K-Mode-N)
     ->  ensure_reach(K, Mode, N), term_hash(K-Mode-N, H), t_reach_liste(H, K-Mode-N, Xs)
     ;   reach_calcul(K, Mode, P, N, Xs)
     ).
