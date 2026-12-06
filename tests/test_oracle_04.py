@@ -24,7 +24,7 @@ def donnees():
 def test_cas_tranche_1(donnees):
     """Chaque cas : même statut et mêmes hypothèses que l'attendu (écrit d'après le contrat, jamais corrigé)."""
     res = Q.executer_cas(donnees, 1)
-    assert len(res) == 51  # 31 cas d'origine + 14 cas issus de l'audit (aud7, aud8, aud9) + 6 cas du point 10 (aud10 : mot retenu qui garde ses sens attestés, cas 114 et 119 de la propriété (b))
+    assert len(res) == 63  # 31 cas d'origine + 14 cas issus de l'audit (aud7, aud8, aud9) + 6 cas du point 10 (aud10 : mot retenu qui garde ses sens attestés, cas 114 et 119 de la propriété (b)) + 12 cas du point 13 (p13 : lexique_partiel/1, un K à périmètre restreint n'a pas de repli exhaustif)
     ko = [(x["id"], x["statut_oracle"], x["statut_attendu"], x["hyps_oracle"]) for x in res if not x["accord"]]
     assert not ko, ko
 

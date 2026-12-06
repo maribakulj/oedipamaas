@@ -148,6 +148,21 @@ test(cas_114_et_119_du_point_10) :-
     classe(k_aud_114, attestees_seules, [], en, chair, en, coin, lecture),
     classe(k_aud_119, attestees_seules, [], fr, chair, fr, b1, aucune),
     classe(k_aud_119, complet, [], fr, chair, fr, b1, connaissance([sens(fr, n, b1, c6)])).
+% point 13 : un mot sans sens/4 sous lexique_partiel(L) n'est pas un repli exhaustif (le modèle du banc, sans moteur) ;
+% sans lexique_partiel, ou pour une autre langue, ou pour un mot qui a des sens/4 et un exhaustif certain : D20 et § 3.3 inchangés
+test(point_13_lexique_partiel_la_negation_n_est_que_possible_par_lecture) :-
+    classe(k_lp_en, complet, [], en, lion, en, lion, lecture),
+    classe(k_lp_en, attestees_seules, [], en, lion, en, lion, lecture),
+    classe(k_lp_fr, complet, [], fr, lion, fr, lion, lecture).
+test(point_13_sans_lexique_partiel_ou_autre_langue_la_negation_est_certaine) :-
+    classe(k_lp, complet, [], en, lion, en, lion, certaine),
+    classe(k_lp_fr, complet, [], en, lion, en, lion, certaine),
+    classe(k_lp_en, complet, [], fr, lion, fr, lion, certaine).
+test(point_13_un_mot_a_sens_n_est_pas_touche_par_lexique_partiel) :-
+    classe(k_lp_en, complet, [], en, lioness, en, lioness, certaine),          % exhaustif certain
+    classe(k_lp, complet, [], en, lioness, en, lioness, certaine),
+    classe(k_lp_en, complet, [], en, tigress, en, feline, lecture),            % l'atome tigress : sens sans exhaustif, c_tigresse atteint c_felin
+    classe(k_lp, complet, [], en, tigress, en, feline, lecture).
 test(bat_absent_de_toute_ressource_d20_inchange) :-
     classe(k_aud_sans_bat, attestees_seules, [], fr, bat, fr, bat, certaine).
 

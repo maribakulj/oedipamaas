@@ -11,7 +11,7 @@
 :- module(t_modele, [ sens_mot/4, noeuds_type/4, fait_certain/3, atteint_inclus/5, classer_negation/6,
                       faits_de_lien/6, faits_non_certains_de_lien/6, hyps_connaissance_pour/3,
                       s0_du_lien/2, incompatibilites/6, atteint_sous/3, noeuds_atteints_par_sous/3,
-                      negations_du_graphe/2, inc3/5 ]).
+                      negations_du_graphe/2, inc3/5, lexique_partiel_k/2 ]).
 :- use_module(library(lists)).
 :- use_module(library(apply)).
 
@@ -68,12 +68,16 @@ cote_mot(K, L, W, Paires, exh(L, W)) :-
 
 exhaustivite_ok(_, _, oui).
 exhaustivite_ok(K, Ass, exh(L, W)) :-
-    (   \+ K:sens(L, n, W, _) -> \+ retenu_k(K, L, W)       % repli mot/2 d'un mot absent de toute ressource (D20) ;
-                                                          % le repli d'un mot RETENU n'est pas exhaustif (§ 1.4, point 9)
+    (   \+ K:sens(L, n, W, _) -> \+ retenu_k(K, L, W), \+ lexique_partiel_k(K, L)
+                                                          % repli mot/2 d'un mot absent de toute ressource (D20) ;
+                                                          % le repli d'un mot RETENU n'est pas exhaustif (§ 1.4, point 9),
+                                                          % ni celui d'un mot sans sens/4 sous lexique_partiel(L) (point 13)
     ;   K:exhaustif(sens(L, n, W)), fait_certain(K, Ass, exhaustif(sens(L, n, W)))
     ).
 % K:retenu/3 est une primitive de K 0.4 (§ 1.4) : un K qui ne l'exporte pas est une erreur, jamais un repli
 retenu_k(K, L, W) :- K:retenu(L, n, W).
+% K:lexique_partiel/1 (point 13) : un K qui ne la définit pas vaut lexique_partiel vide (le contrat l'écrit ainsi)
+lexique_partiel_k(K, L) :- catch(K:lexique_partiel(L), error(existence_error(procedure, _), _), fail).
 fait_ok(_, _, none).
 fait_ok(K, Ass, F) :- F \== none, fait_certain(K, Ass, F).
 

@@ -50,8 +50,13 @@ muter(forger_preuve(Js, Hs), preuve(I, V, R, _, _, _), preuve(I, V, R, Sigma, Js
 sous_var(v(N), v(N)) :- !.
 sous_var(T, V) :- compound(T), T =.. [_|As], member(A, As), sous_var(A, V).
 
+% les altérations qui changent le K présenté au vérificateur (la preuve reste celle du cas)
+k_altere(verifier_avec_mode(_)).
+k_altere(verifier_sans_lexique_partiel).
+
 % le K qu'on présente au vérificateur : celui du cas, ou celui d'un autre mode
 k_presente(verifier_avec_mode(M), Id, K) :- !, cas(Id, 1, _, Kn, _, _, _, _, _, _, _), k_nomme(Kn, M, K).
+k_presente(verifier_sans_lexique_partiel, Id, K) :- !, cas(Id, 1, _, Kn, Mode, _, _, _, _, _, _), k_sans_lexique_partiel(Kn, Mode, K).
 
 :- begin_tests(verificateur_acceptation).
 
@@ -59,6 +64,17 @@ test(preuves_de_la_reference_acceptees, [forall(( cas(Id, 1, _, _, _, _, _, _, _
     cas(Id, 1, _, Kn, Mode, LT, LQ, Fs, Q, _, _), k_du_cas(Kn, Mode, K), graphe_du_cas(LT, Fs, G),
     preuves_reference(K, G, Q, [langue_requete(LQ)], Ps), Ps \== [],
     forall(member(P, Ps), ( ver(K, G, Q, LQ, P, V), ( V == accepte -> true ; format(user_error, "~w : ~q~n", [Id, V]), fail ) )).
+% le harnais lui-même (point 13) : lexique_partiel/1 est déclaré par les K qui le portent, dans les deux modes, et par eux seuls
+test(harnais_declare_lexique_partiel) :-
+    k_nomme(k_lp_en, complet, K1), assertion(K1:lexique_partiel(en)), assertion(\+ K1:lexique_partiel(fr)),
+    k_nomme(k_lp_en, attestees_seules, K2), assertion(K2:lexique_partiel(en)), assertion(\+ K2:lexique_partiel(fr)),
+    k_nomme(k_lp_fr, complet, K3), assertion(K3:lexique_partiel(fr)), assertion(\+ K3:lexique_partiel(en)),
+    k_nomme(k_lp, complet, K4), assertion(\+ K4:lexique_partiel(_)),
+    k_nomme(k1, complet, K5), assertion(\+ K5:lexique_partiel(_)),
+    % l'entrée n'est pas un fait : aucun sens ni fondement de plus
+    assertion(\+ K1:sens(en, n, lion, _)), assertion(\+ ( K1:fondement(F, _), F = lexique_partiel(_) )),
+    k_sans_lexique_partiel(k_lp_en, complet, K6), assertion(\+ K6:lexique_partiel(_)), assertion(K6:sens(en, n, lioness, c_lionne)),
+    K6:version(V6), K1:version(V1), assertion(V6 == V1).
 test(ancien_appel_est_une_erreur, [throws(error(verificateur_appel_obsolete(_), _))]) :-
     preuve_du_cas(c01_lionne_exhaustive, K, G, Q, _, P), verifier(K, G, Q, P, _).
 
@@ -70,7 +86,7 @@ test(ancien_appel_est_une_erreur, [throws(error(verificateur_appel_obsolete(_), 
 test(mutation, [forall((mutation(Id, Cas0, _, _), cas(Cas0, 1, _, _, _, _, _, _, _, _, _))), nondet]) :-
     mutation(Id, Cas, Alt, Ctl),
     preuve_ou_gabarit(Cas, K0, G, Q, LQ, P),
-    (   Alt = verifier_avec_mode(_) -> k_presente(Alt, Cas, K), P2 = P
+    (   k_altere(Alt) -> k_presente(Alt, Cas, K), P2 = P
     ;   K = K0, muter(Alt, P, P2) ),
     ver(K, G, Q, LQ, P2, V),
     (   rejetee_par(V, Ctl) -> true
