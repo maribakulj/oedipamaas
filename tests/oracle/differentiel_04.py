@@ -6,13 +6,22 @@ Ce module prépare le différentiel sans l'implémenter contre le code des moteu
      `attestees_seules` ; gabarits qui éprouvent INC-1 à INC-4) ;
   2. l'export : `exporter(cas, chemin)` écrit un fichier de DONNÉES Prolog au format du harnais de cas_0_4.pl :
         k04_diff(NomK, [att(F) | prop(F) | cont(F) | post(Id, F), ...])               % K complet
-        cas_diff(Id, NomK, Mode, LT, LQ, Faits, requete(q, Formule), attendu(Statut, Hyps))
-     (graphe en marqueurs neg/1, mod/2, por/2, enon/2 ; Hyps : la liste triée de la première solution certifiable, ou
-     sans_objet). Le harnais construit K (le mode `attestees_seules` se dérive du K complet) et le graphe comme pour cas_0_4.pl ;
+        cas_diff(Id, NomK, Mode, LT, LQ, Faits, requete(q, Formule), attendu(Statut, Preuves))
+     (graphe en marqueurs neg/1, mod/2, por/2, enon/2 ; Preuves : les preuves de l'oracle, dans l'ordre standard des termes
+     `preuve/6` ; la liste vide hors `etablie` et `etablie_sous_hypotheses`). Le harnais construit K (le mode `attestees_seules` se dérive du K complet) et le graphe comme pour cas_0_4.pl ;
   3. l'appel (interface prévue, non exécutée ici) : `satisfaction:satisfaire(K, G, requete(q, F), [langue_requete(LQ)], R)` et
      `satisfaction_reference:solutions_classees(K, G, requete(q, F), [langue_requete(LQ)], Vue)` (options en dernier) ;
-     `comparer` attend {id: (statut, hypotheses)} par moteur ;
-  4. la comparaison : `comparer(oracle, moteur)` : même statut, et, pour `etablie` / `etablie_sous_hypotheses`, mêmes hypothèses.
+     
+  4. la comparaison (point 11 du contrat : « Corrections de l'orchestrateur », docs/NOYAU_0_4.md ; « première preuve » n'est
+     plus un critère). Trois mesures distinctes, par moteur :
+       (a) l'égalité des STATUTS ;
+       (b) l'égalité des ENSEMBLES de preuves (pour les résultats dont l'oracle rend des preuves : `etablie`,
+           `etablie_sous_hypotheses`) ;
+       (c) l'égalité de l'ORDRE des preuves (l'ordre standard des termes `preuve/6`, § 3.4 et § 9).
+     Le différentiel ÉCHOUE (code de sortie 1) sur toute différence de (a) ou de (b) ; (c) est rapporté seulement.
+     Une preuve est comparée sans son `Id` ni ses `Versions` (les mêmes pour toutes les preuves d'un résultat) :
+        p(Regime, Sigma, [j(Chemin, Atome, Appui)...], Hypotheses)
+     avec, pour une contrainte, le seul atome `contrainte` (l'oracle ne modélise pas le détail de leur justification).
 
 Usage : python3 differentiel_04.py [-n 500] [--graine 20261206] [--exporter CHEMIN] [--relire]
   --relire : relit l'export par le lecteur de termes et vérifie que l'oracle y rend les mêmes statuts et hypothèses (auto-test du format).
@@ -23,6 +32,7 @@ import argparse
 import ast
 import collections
 import os
+import re
 import subprocess
 import sys
 import tempfile
@@ -80,20 +90,27 @@ def faits_graphe(g: O.Graphe) -> list:
     return faits + marq
 
 
+def passages_depuis_faits(faits: list) -> dict:
+    """assertion -> passage, d'après les faits du graphe exportés (entite, nom, propriete, evenement, relation) : le graphe de
+    l'oracle ne porte pas les passages, que les preuves citent (`appui(Assertion, Entite, Passage, Lien)`)."""
+    p = {}
+    for f in faits:
+        if f[0] in ("entite", "nom", "propriete", "evenement", "relation"):
+            p[f[1]] = f[-1]
+    return p
+
+
 def attendu_de(v: Q.Vue04):
-    if v.statut == "etablie":
-        return Q.Liste(next(h for _, _, h in v.certifiables if not h))
-    if v.statut == "etablie_sous_hypotheses":
-        return Q.Liste(v.certifiables[0][2])
-    return "sans_objet"
+    """Les preuves de l'oracle, dans l'ordre standard des termes `preuve/6` (vide hors `etablie` et `etablie_sous_hypotheses`)."""
+    return Q.Liste(v.preuves)
 
 
 def resultat_oracle(c: Q.Cas04):
     try:
-        v = Q.vue(c.g, c.K, c.f, c.LT, c.LQ)
+        v = Q.vue(c.g, c.K, c.f, c.LT, c.LQ, passages=passages_depuis_faits(faits_graphe(c.g)))
         return v.statut, attendu_de(v)
     except O.MalFormee:
-        return "mal_formee", "sans_objet"
+        return "mal_formee", Q.Liste()
 
 
 def exporter(cas: list, chemin: str):
@@ -107,25 +124,10 @@ def exporter(cas: list, chemin: str):
             if nom is None:
                 nom = vus[id(kc)] = f"kd{len(vus)}"
                 f.write(f"k04_diff({nom}, [{', '.join(Q.pl(e) for e in faits_k(kc))}]).\n")
-            st, hy = resultat_oracle(c)
+            st, ps = resultat_oracle(c)
             gr = ", ".join(Q.pl(x) for x in faits_graphe(c.g))
             f.write(f"cas_diff(g{i}, {nom}, {c.mode}, {c.LT}, {c.LQ}, [{gr}], requete(q, {O.pl_formule(c.f)}), "
-                    f"attendu({st}, {Q.pl(hy)})).\n")
-
-
-def comparer(oracle: dict, moteur: dict) -> list:
-    """oracle, moteur : {id: (statut, hypotheses)} ; rend la liste des désaccords (id, oracle, moteur). Une requête mal formée est
-    une erreur du moteur."""
-    d = []
-    for i, (st, hy) in oracle.items():
-        m = moteur[i]
-        if st == "mal_formee":
-            ok = m[0] == "erreur"
-        else:
-            ok = m[0] == st and (st not in ("etablie", "etablie_sous_hypotheses") or tuple(m[1]) == tuple(hy))
-        if not ok:
-            d.append((i, (st, hy), m))
-    return d
+                    f"attendu({st}, {Q.pl(ps)})).\n")
 
 
 REP_PLUNIT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "plunit")
@@ -135,15 +137,42 @@ REP_PLUNIT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file
 # et pour chaque cas appelle les DEUX moteurs avec l'interface du contrat :
 #   satisfaction:satisfaire(K, G, requete(q, F), [langue_requete(LQ)], resultat(S, Els, Complet))
 #   satisfaction_reference:satisfaire_reference(K, G, requete(q, F), [langue_requete(LQ)], resultat(S, Els, Complet))
-# Le statut et, pour etablie / etablie_sous_hypotheses, les hypothèses de la première preuve (triées) sont comparés, en
-# Prolog, à attendu(Statut, Hyps) de l'oracle ; une exception du moteur est le statut « erreur » (celui d'une requête mal formée).
+# Il mesure, par moteur et par cas (point 11 du contrat), trois choses distinctes, et rien d'autre :
+#   (a) Statut   : le statut du moteur est celui de l'oracle (une exception du moteur est le statut « erreur », celui d'une
+#                  requête mal formée) ;
+#   (b) Ensemble : pour `etablie` et `etablie_sous_hypotheses` quand (a) tient : sort/2 des preuves du moteur = sort/2 de
+#                  celles de l'oracle ;
+#   (c) Ordre    : quand (b) tient : les preuves sont dans le même ordre (l'ordre standard des termes `preuve/6`).
+# Une preuve est comparée SANS son Id ni ses Versions (les mêmes pour toutes celles d'un résultat) :
+#   p(Regime, Sigma, Justifications, Hypotheses), le détail d'une justification de contrainte étant remplacé par `contrainte`
+# (l'oracle ne le modélise pas). Sortie : une ligne res(Moteur, Id, Statut, Ensemble, Ordre). (valeurs 1, 0 ou na) par cas, et
+# desaccord/ordre(...) pour le détail de chaque écart.
+# Les trois mesures, seules (testées à part : tests/test_oracle_04.py, test_pilote_mesures).
+PILOTE_MESURE = r"""
+projeter(preuve(_, _, Reg, Sig, Js, Hs), p(Reg, Sig, Js2, Hs)) :- !, maplist(projeter_j, Js, Js2).
+projeter(X, element_inattendu(X)).
+projeter_j(j(C, A, contrainte(_)), j(C, A, contrainte)) :- !.
+projeter_j(J, J).
+
+statut_egal(mal_formee, erreur) :- !.
+statut_egal(S, S).
+
+mesure(St0, Ps0, St, Ps, Statut, Ens, Ord) :-
+    (   statut_egal(St0, St) -> Statut = 1 ; Statut = 0 ),
+    (   Statut == 1, memberchk(St0, [etablie, etablie_sous_hypotheses])
+    ->  sort(Ps0, A), sort(Ps, B),
+        (   A == B -> Ens = 1 ; Ens = 0 ),
+        (   Ens == 1 -> ( Ps0 == Ps -> Ord = 1 ; Ord = 0 ) ; Ord = na )
+    ;   Ens = na, Ord = na ).
+
+"""
+
 PILOTE = r"""
 :- use_module(library(lists)).
 :- use_module(library(apply)).
 :- use_module(library(yall)).
 :- use_module('%(harnais)s', [construire_k/4, graphe_de/3]).
-:- use_module('%(sat)s', []).
-:- use_module('%(ref)s', []).
+%(chargements)s
 :- dynamic k04_diff/2, cas_diff/8.
 :- discontiguous k04_diff/2, cas_diff/8.
 :- consult('%(donnees)s').
@@ -161,55 +190,95 @@ graphe_cas(LT, Fs0, G) :-
     findall(alternative(Gr, [A, B]), ( member(alternative_de(A, B), Fs0), atom_concat(g_, A, Gr) ), Alts),
     append(G0, Alts, G).
 
-resultat(Moteur, K, G, Q, LQ, St, Hy) :-
+%(appels)s
+
+resultat(Moteur, K, G, Q, LQ, St, Ps) :-
     catch(( appeler(Moteur, K, G, Q, LQ, resultat(S, Els, _)),
             St = S,
-            (   memberchk(S, [etablie, etablie_sous_hypotheses]), member(preuve(_, _, _, _, _, Hs), Els)
-            ->  sort(Hs, Hy)
-            ;   Hy = sans_objet ) ),
-          _, ( St = erreur, Hy = sans_objet )), !.
-resultat(_, _, _, _, _, echec, sans_objet).
-appeler(moteur, K, G, Q, LQ, R) :- satisfaction:satisfaire(K, G, Q, [langue_requete(LQ)], R).
-appeler(reference, K, G, Q, LQ, R) :- satisfaction_reference:satisfaire_reference(K, G, Q, [langue_requete(LQ)], R).
+            (   memberchk(S, [etablie, etablie_sous_hypotheses]) -> maplist(projeter, Els, Ps) ; Ps = [] ) ),
+          _, ( St = erreur, Ps = [] )), !.
+resultat(_, _, _, _, _, echec, []).
 
-attendu_ok(mal_formee, _, erreur, _) :- !.
-attendu_ok(St, Hy, St, Hy2) :- ( memberchk(St, [etablie, etablie_sous_hypotheses]) -> msort(Hy, A), msort(Hy2, B), A == B ; true ).
-
+%(mesure)s
 pilote :-
-    forall(cas_diff(Id, Nom, Mode, LT, LQ, Faits, Q, attendu(St, Hy)),
+    forall(cas_diff(Id, Nom, Mode, LT, LQ, Faits, Q, attendu(St0, Ps0)),
            (   k_diff(Nom, Mode, K), graphe_cas(LT, Faits, G),
-               forall(member(Moteur, [moteur, reference]),
-                      (   resultat(Moteur, K, G, Q, LQ, S, H),
-                          (   attendu_ok(St, Hy, S, H) -> format("ok(~q, ~q).~n", [Moteur, Id])
-                          ;   format("desaccord(~q, ~q, oracle(~q, ~q), obtenu(~q, ~q)).~n", [Moteur, Id, St, Hy, S, H]) ) ))
+               forall(moteur(Moteur),
+                      (   resultat(Moteur, K, G, Q, LQ, S, Ps),
+                          mesure(St0, Ps0, S, Ps, Statut, Ens, Ord),
+                          format("res(~q, ~q, ~q, ~q, ~q).~n", [Moteur, Id, Statut, Ens, Ord]),
+                          (   ( Statut == 0 ; Ens == 0 )
+                          ->  format("desaccord(~q, ~q, oracle(~q, ~q), obtenu(~q, ~q)).~n", [Moteur, Id, St0, Ps0, S, Ps])
+                          ;   Ord == 0
+                          ->  format("ordre(~q, ~q, oracle(~q), obtenu(~q)).~n", [Moteur, Id, Ps0, Ps])
+                          ;   true ) ))
            )).
 :- pilote.
 """
 
+# Les moteurs appelés par défaut : (nom, fichier relatif à la racine du dépôt, appel du module).
+MOTEURS = (("moteur", "oedipamaas/socle/satisfaction.pl", "satisfaction:satisfaire"),
+           ("reference", "oedipamaas/socle/satisfaction_reference.pl", "satisfaction_reference:satisfaire_reference"))
 
-def appeler_moteurs(chemin_donnees: str):
-    """Appelle les deux moteurs sur les cas exportés ; rend (nombre de cas comparés par moteur, [lignes de désaccord])."""
-    racine = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
+def appeler_moteurs(chemin_donnees: str, moteurs=MOTEURS, racine: str = None):
+    """Appelle les moteurs sur les cas exportés ; rend (mesures, lignes) : `mesures` = {moteur: Counter} (clés : cas, statut,
+    ensemble, ordre, ensemble_total, ordre_total, ainsi que « statut_ecarts », « ensemble_ecarts », « ordre_ecarts » : les
+    identifiants), `lignes` = les lignes de détail (`desaccord(...)`, `ordre(...)`) du pilote."""
+    racine = racine or os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    chargements = "\n".join(f":- use_module('{f if os.path.isabs(f) else racine + '/' + f}', [])." for _, f, _ in moteurs)
+    appels = "\n".join(f"appeler({n}, K, G, Q, LQ, R) :- {m}(K, G, Q, [langue_requete(LQ)], R)." for n, _, m in moteurs)
+    appels += "\n" + "\n".join(f"moteur({n})." for n, _, _ in moteurs)
     with tempfile.TemporaryDirectory(prefix="diff04_") as rep:
         script = os.path.join(rep, "pilote.pl")
         with open(script, "w", encoding="utf-8") as f:
-            f.write(PILOTE % {"harnais": f"{REP_PLUNIT}/donnees_noyau04/t_harnais.pl",
-                              "sat": f"{racine}/oedipamaas/socle/satisfaction.pl",
-                              "ref": f"{racine}/oedipamaas/socle/satisfaction_reference.pl",
-                              "donnees": chemin_donnees})
+            f.write(PILOTE % {"harnais": f"{REP_PLUNIT}/donnees_noyau04/t_harnais.pl", "chargements": chargements,
+                              "appels": appels, "donnees": chemin_donnees,
+                              "mesure": PILOTE_MESURE})
         env = dict(os.environ, LANG="C.UTF-8", LC_ALL="C.UTF-8")
         r = subprocess.run(["swipl", "-g", "halt", script], capture_output=True, text=True, env=env,
                            stdin=subprocess.DEVNULL, timeout=3000)
     if r.returncode != 0:
         raise RuntimeError(r.stderr[-3000:])
-    ok = collections.Counter()
-    desaccords = []
+    mesures = {n: collections.defaultdict(list) for n, _, _ in moteurs}
+    lignes = []
     for ligne in r.stdout.splitlines():
-        if ligne.startswith("ok("):
-            ok[ligne[3:ligne.index(",")]] += 1
-        elif ligne.startswith("desaccord("):
-            desaccords.append(ligne)
-    return ok, desaccords
+        m = _LIGNE_RES.fullmatch(ligne)
+        if m:
+            moteur, cid, statut, ens, ordre = m.groups()
+            d = mesures[moteur]
+            d["cas"].append(cid)
+            if statut == "0":
+                d["statut_ecarts"].append(cid)
+            if ens != "na":
+                d["ensemble_total"].append(cid)
+                if ens == "0":
+                    d["ensemble_ecarts"].append(cid)
+            if ordre != "na":
+                d["ordre_total"].append(cid)
+                if ordre == "0":
+                    d["ordre_ecarts"].append(cid)
+        elif ligne.startswith(("desaccord(", "ordre(")):
+            lignes.append(ligne)
+    return mesures, lignes
+
+
+_LIGNE_RES = re.compile(r"res\((\w+), (\w+), ([01]), ([01]|na), ([01]|na)\)\.")
+
+
+def rapport(mesures: dict) -> tuple:
+    """Le texte des trois compteurs par moteur, et l'échec (vrai si une différence de (a) ou de (b))."""
+    echec, lignes = False, []
+    for moteur, d in mesures.items():
+        n, na, nb, nc = len(d["cas"]), len(d["statut_ecarts"]), len(d["ensemble_ecarts"]), len(d["ordre_ecarts"])
+        echec = echec or na > 0 or nb > 0
+        lignes += [f"{moteur} : {n} cas",
+                   f"  (a) statuts égaux            : {n - na}/{n}" + ("" if na == 0 else f"   ÉCARTS : {na}"),
+                   f"  (b) ensembles de preuves égaux : {len(d['ensemble_total']) - nb}/{len(d['ensemble_total'])}"
+                   + ("" if nb == 0 else f"   ÉCARTS : {nb}"),
+                   f"  (c) ordre des preuves égal   : {len(d['ordre_total']) - nc}/{len(d['ordre_total'])}"
+                   + ("" if nc == 0 else f"   (rapporté, n'échoue pas : {nc} écarts)")]
+    return "\n".join(lignes), echec
 
 
 LECTEUR_DIFF = Q.LECTEUR.replace("dump(S, 'cas', cas04(_, _, _, _, _, _, _, _, _, _, _))",
@@ -238,12 +307,12 @@ def relire(chemin: str, cas: list) -> int:
     for (_, cid, nomk, mode, LT, LQ, faits, requete, attendu) in donnees["cas"]:
         K = Q.construire_k(list(bases[nomk]), mode, nomk)
         try:
-            v = Q.vue(Q.construire_graphe(faits), K, Q.construire_requete(requete), LT, LQ)
-            st, hy = v.statut, attendu_de(v)
+            v = Q.vue(Q.construire_graphe(faits), K, Q.construire_requete(requete), LT, LQ,
+                      passages=passages_depuis_faits(faits))
+            st, ps = v.statut, attendu_de(v)
         except O.MalFormee:
-            st, hy = "mal_formee", "sans_objet"
-        att = attendu[2]
-        if (st, tuple(hy) if hy != "sans_objet" else hy) != (attendu[1], tuple(att) if att != "sans_objet" else att):
+            st, ps = "mal_formee", Q.Liste()
+        if (st, tuple(ps)) != (attendu[1], tuple(attendu[2])):
             desaccords += 1
     return desaccords
 
@@ -255,7 +324,7 @@ def main(argv=None):
     ap.add_argument("--exporter")
     ap.add_argument("--relire", action="store_true")
     ap.add_argument("--sans-moteurs", action="store_true", help="ne pas appeler les moteurs (l'oracle seul)")
-    ap.add_argument("--sortie", help="écrit les désaccords (une ligne Prolog chacun)")
+    ap.add_argument("--sortie", help="écrit le détail des écarts (une ligne Prolog chacun : desaccord(...) pour (a) et (b), ordre(...) pour (c))")
     ap.add_argument("--afficher", type=int, default=10, help="nombre de désaccords affichés")
     a = ap.parse_args(argv)
     cas = list(Q.cas_aleatoires_04(a.graine, a.n))
@@ -267,16 +336,21 @@ def main(argv=None):
         print("écrit :", a.exporter)
         if a.relire:
             print("désaccords après relecture :", relire(a.exporter, cas))
+    echec = False
     if not a.sans_moteurs:
-        ok, des = appeler_moteurs(chemin)
-        print(f"accords : {dict(ok)} ; désaccords : {len(des)}")
+        mesures, lignes = appeler_moteurs(chemin)
+        texte, echec = rapport(mesures)
+        print(texte)
         if a.sortie:
             with open(a.sortie, "w", encoding="utf-8") as f:
-                f.write("\n".join(des) + "\n")
-            print("désaccords écrits :", a.sortie)
-        for d in des[:a.afficher]:
+                f.write("\n".join(lignes) + "\n")
+            print("détail des écarts écrit :", a.sortie)
+        for d in lignes[:a.afficher]:
             print(" ", d[:600])
+        if echec:
+            print("ÉCHEC : une différence de (a) statuts ou de (b) ensembles de preuves.")
+    return 1 if echec else 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

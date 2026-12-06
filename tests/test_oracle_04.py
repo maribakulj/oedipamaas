@@ -2,6 +2,7 @@
 docs/NOYAU.md seuls) : les cas de tests/plunit/donnees_noyau04/cas_0_4.pl, la régression § 8 (i), les propriétés § 8 (ii) à
 (iv) sur 5 000 cas à graine fixe, l'export du différentiel. Aucun moteur Prolog n'est appelé (swipl ne sert que de lecteur de
 termes pour les données des cas)."""
+import os
 import shutil
 import sys
 from pathlib import Path
@@ -408,3 +409,324 @@ def test_point_10_le_generateur_produit_des_mots_retenus_avec_et_sans_sens_attes
     assert c["texte_retenu_avec_sens"] > 50 and c["texte_retenu_sans_sens"] > 30, c
     assert c["k_retenu_avec_sens"] > 100 and c["k_retenu_sans_sens"] > 100, c
     assert c["change"] > 30 and c["change_statut"] > 30, c
+
+
+# --- Points 11 et 12 du contrat (docs/NOYAU_0_4.md, « Corrections de l'orchestrateur après l'audit de sûreté ») -------------
+# Point 12 (§ 3.1) : les faits d'un chemin forment un ensemble. Point 11 (§ 3.4, § 9) : l'ordre standard des preuves.
+# Les attendus des cas minimaux m1a, m1b, m2, m3 sont tirés du contrat, jamais de la sortie d'un composant.
+
+import itertools  # noqa: E402
+import random  # noqa: E402
+import subprocess  # noqa: E402
+import tempfile  # noqa: E402
+
+
+def _k(*entrees, mode="complet"):
+    return Q.construire_k(list(entrees), mode, "t")
+
+
+def _graphe_e(*faits):
+    return Q.construire_graphe(list(faits))
+
+
+def _lien(preuve, i=0):
+    """Le lien de la i-ème justification d'une preuve projetée p(Regime, Sigma, Justifications, Hypotheses)."""
+    return preuve[3][i][3][4]
+
+
+def _sigma(preuve):
+    return [(x[1][1], x[2]) for x in preuve[2]]
+
+
+def _natures(preuve):
+    return [h[1] for h in preuve[4]]
+
+
+# Les K des cas minimaux (les mêmes faits que les cas du dossier de l'audit du différentiel).
+_KM1 = ("att", ("sens", "fr", "n", "chat", "c1")), ("att", ("sens", "fr", "n", "felin", "c2")), \
+    ("cont", ("sens", "fr", "n", "fauve", "c2")), ("att", ("exhaustif", ("sens", "fr", "n", "fauve"))), \
+    ("prop", ("sous", "c1", "c2"))
+_KM2 = ("att", ("sens", "fr", "n", "chat", "c1")), ("att", ("sens", "fr", "n", "felin", "c2")), ("prop", ("sous", "c1", "c2"))
+_KM3 = ("prop", ("sens", "fr", "n", "chair", "c7")), ("att", ("sens", "fr", "n", "chair", "c9")), \
+    ("att", ("sous", "c7", "c9")), ("att", ("exhaustif", ("sens", "fr", "n", "chair")))
+_PASSAGES = {"e1": "p_1", "e2": "p_2"}
+
+
+def _vue_min(K, graphe, requete):
+    return Q.vue(graphe, K, requete, "fr", "fr", passages=_PASSAGES)
+
+
+def test_m1a_deux_referents_ordre_des_preuves():
+    """m1a (famille F1 : deux σ). Contrat, point 11 : les preuves sont rangées dans l'ordre standard des termes `preuve/6`, non
+    par nombre d'hypothèses. Les deux référents appuient `type(x, felin)` : e1 (chat) sous deux hypothèses (le pas non attesté
+    sous(c1,c2) et un inventaire non exhaustif), e2 (fauve) sous une seule (un sens contesté). Même régime ; Sigma
+    [v(x)-e1] précède [v(x)-e2] : la preuve de e1, la plus chargée, est la première."""
+    v = _vue_min(Q.construire_k(list(_KM1)), _graphe_e(("entite", "e1", "chat", "p_1"), ("entite", "e2", "fauve", "p_2")),
+                 ("type", "x", "felin"))
+    assert v.statut == "etablie_sous_hypotheses"
+    assert [_sigma(p) for p in v.preuves] == [[("x", "e1")], [("x", "e2")]]
+    p1, p2 = v.preuves
+    assert _natures(p1) == ["connaissance_non_attestee", "inventaire_non_exhaustif"]
+    assert p1[4][0][2][1] == ("sous", "c1", "c2") and p1[4][1][2] == ("sens_inventorie", "e1", "chat")
+    assert _lien(p1) == ("couverture", "chat", "c1", Q.Liste([Q.Liste(["c1", "c2"])]))
+    assert _natures(p2) == ["connaissance_contestee"] and p2[4][0][2][1] == ("sens", "fr", "n", "fauve", "c2")
+    assert _lien(p2) == ("couverture", "fauve", "c2", Q.Liste([Q.Liste(["c2"])]))
+    assert [p[3][0][1] for p in v.preuves] == [Q.Liste(), Q.Liste()]       # atome unique : chemin []
+    assert [p[1] for p in v.preuves] == ["figuration"] * 2
+
+
+def test_m1b_meme_sigma_autre_selection():
+    """m1b (famille F2 : même σ, autre sélection). `ou([type(x,chat), type(x,felin)])`, un seul référent e1. Les deux sélections
+    lient x à e1 : deux preuves de même Sigma, ordonnées ensuite par leurs justifications, donc par le chemin de l'atome : [1]
+    (chat, sous la seule hypothèse d'inventaire) avant [2] (felin, qui y ajoute le pas non attesté)."""
+    v = _vue_min(Q.construire_k(list(_KM1)), _graphe_e(("entite", "e1", "chat", "p_1")),
+                 ("ou", [("type", "x", "chat"), ("type", "x", "felin")]))
+    assert v.statut == "etablie_sous_hypotheses" and len(v.preuves) == 2
+    assert [_sigma(p) for p in v.preuves] == [[("x", "e1")]] * 2
+    assert [p[3][0][1] for p in v.preuves] == [Q.Liste([1]), Q.Liste([2])]
+    assert [p[3][0][2][2] for p in v.preuves] == ["chat", "felin"]
+    assert [_natures(p) for p in v.preuves] == [["inventaire_non_exhaustif"],
+                                                ["connaissance_non_attestee", "inventaire_non_exhaustif"]]
+
+
+def test_m2_disjonction_de_variables_differentes():
+    """m2 (latent). `ou([type(y,chat), type(x,felin)])` : les deux branches lient des variables différentes. L'ordre standard
+    compare Sigma d'abord : v(x) précède v(y) ; la preuve de la branche felin (σ = [v(x)-e1], deux hypothèses) précède celle de
+    la branche chat (σ = [v(y)-e1], une hypothèse), contrairement à un classement par nombre d'hypothèses."""
+    v = _vue_min(Q.construire_k(list(_KM2)), _graphe_e(("entite", "e1", "chat", "p_1")),
+                 ("ou", [("type", "y", "chat"), ("type", "x", "felin")]))
+    assert v.statut == "etablie_sous_hypotheses" and len(v.preuves) == 2
+    assert [_sigma(p) for p in v.preuves] == [[("x", "e1")], [("y", "e1")]]
+    assert [p[3][0][1] for p in v.preuves] == [Q.Liste([2]), Q.Liste([1])]
+    assert [_natures(p) for p in v.preuves] == [["connaissance_non_attestee", "inventaire_non_exhaustif"],
+                                                ["inventaire_non_exhaustif"]]
+
+
+def test_m3_chemin_trivial_compte_une_fois():
+    """m3 (famille F3, point 12). chair a deux sens : c7 (proposé, non certain) et c9 (attesté), c7 sous c9 (attesté) ; la requête
+    demande le type `chair` dans la même langue. Pour S0 = c7, le chemin [c7] a pour faits {sens(fr,n,chair,c7)} : le fait
+    sens(LT,…,S0) et le fait sens(LQ,…,Sn) sont un seul fait (même mot, même langue, S0 = Sn), qui compte une fois : 1 fait non
+    certain. Le chemin [c7,c9] a {sens(c7), sous(c7,c9), sens(c9)} : 1 aussi. À égalité de faits non certains, le plus court :
+    [c7]. Le chemin canonique est [S0]. Le lien est couverture(chair, c7, [[c7], [c9]]) et l'unique hypothèse est celle du sens c7."""
+    K = Q.construire_k(list(_KM3))
+    assert K.chemin_canon("c7", "fr", "n", "chair", "fr", "chair")[0] == ("c7",)
+    assert K.chemin_canon("c9", "fr", "n", "chair", "fr", "chair")[0] == ("c9",)
+    v = _vue_min(K, _graphe_e(("entite", "e1", "chair", "p_1")), ("type", "x", "chair"))
+    assert v.statut == "etablie_sous_hypotheses" and len(v.preuves) == 1
+    p = v.preuves[0]
+    assert _lien(p) == ("couverture", "chair", "c7", Q.Liste([Q.Liste(["c7"]), Q.Liste(["c9"])]))
+    assert _natures(p) == ["connaissance_non_attestee"] and p[4][0][2][1] == ("sens", "fr", "n", "chair", "c7")
+
+
+def test_point_12_ne_confond_ni_les_langues_ni_les_mots():
+    """Le fait compte une fois seulement quand le type a le même mot ET la même langue que l'assertion et que S0 = Sn : sinon
+    deux faits distincts. Deux sens proposés pour le type (fr/felin ; en/chair) : le chemin trivial [c7] en a deux, le chemin
+    [c7,c9] un seul, et il l'emporte."""
+    att, prop = "att", "prop"
+    # autre mot, même langue : sens(fr,chair,c7) et sens(fr,felin,c7) sont deux faits
+    K = _k((prop, ("sens", "fr", "n", "chair", "c7")), (prop, ("sens", "fr", "n", "felin", "c7")),
+           (att, ("sens", "fr", "n", "felin", "c9")), (att, ("sous", "c7", "c9")))
+    assert K.chemin_canon("c7", "fr", "n", "felin", "fr", "chair")[0] == ("c7", "c9")
+    # même mot, autre langue
+    K = _k((prop, ("sens", "fr", "n", "chair", "c7")), (prop, ("sens", "en", "n", "chair", "c7")),
+           (att, ("sens", "en", "n", "chair", "c9")), (att, ("sous", "c7", "c9")))
+    assert K.chemin_canon("c7", "en", "n", "chair", "fr", "chair")[0] == ("c7", "c9")
+    # même mot, même langue : un seul fait
+    K = _k((prop, ("sens", "fr", "n", "chair", "c7")), (att, ("sens", "fr", "n", "chair", "c9")), (att, ("sous", "c7", "c9")))
+    assert K.chemin_canon("c7", "fr", "n", "chair", "fr", "chair")[0] == ("c7",)
+
+
+def _canon_exhaustif(K, s0, LQ, cat, T, LT, W):
+    """Le chemin canonique par énumération de tous les chemins simples (§ 3.1) : le plus petit dans l'ordre (nombre de faits non
+    certains de l'ENSEMBLE des faits, longueur, ordre standard de la liste des nœuds)."""
+    cibles = K.noeuds(LQ, cat, T)
+    meilleur = None
+
+    def rec(chemin):
+        nonlocal meilleur
+        n = chemin[-1]
+        if n in cibles:
+            faits = {("sous", a, b) for a, b in zip(chemin, chemin[1:])}
+            faits = {("inclus", a, b) if ("inclus", a, b) in K.fond else ("sous", a, b) for _, a, b in faits}
+            faits |= {f for f in (("sens", LT, cat, W, s0), ("sens", LQ, cat, T, n)) if f in K.fond}
+            etiquette = (sum(1 for f in faits if not K.certain(f)), len(chemin), Q.cle_standard(Q.Liste(chemin)))
+            if meilleur is None or etiquette < meilleur[0]:
+                meilleur = (etiquette, tuple(chemin))
+        for a, b in sorted(K.sous, key=lambda p: (Q.ko(p[0]), Q.ko(p[1]))):
+            if a == n and b not in chemin:
+                rec(chemin + [b])
+
+    rec([s0])
+    return None if meilleur is None else meilleur[1]
+
+
+def test_chemin_canonique_egale_l_enumeration_exhaustive():
+    """§ 3.1 : « une recherche de Dijkstra sur ces étiquettes le trouve (l'ordre est préservé par prolongement) » : sur des K
+    aléatoires (même mot et même langue le plus souvent : le cas du point 12), le chemin de l'oracle est celui de l'énumération
+    de tous les chemins simples, avec les faits en ensemble."""
+    rng = random.Random(20261206)
+    noeuds = ["c1", "c2", "c3", "c4", "c5", "c6"]
+    verifies = 0
+    for _ in range(400):
+        ent = []
+        for a, b in itertools.permutations(noeuds, 2):
+            if rng.random() < 0.3:
+                ent.append((rng.choice(["att", "att", "prop"]), ("sous", a, b)))
+        mot_t = rng.choice(["w", "w", "t"])
+        for n in noeuds:
+            if rng.random() < 0.5:
+                ent.append((rng.choice(["att", "prop"]), ("sens", "fr", "n", "w", n)))
+            if rng.random() < 0.4:
+                ent.append((rng.choice(["att", "prop"]), ("sens", rng.choice(["fr", "fr", "en"]), "n", mot_t, n)))
+        if not ent:
+            continue
+        K = _k(*ent)
+        LQ = rng.choice(["fr", "fr", "en"])
+        for s0 in sorted(K.sens_ou_mot("fr", "n", "w"), key=Q.ko):
+            if isinstance(s0, tuple):
+                continue
+            canon = K.chemin_canon(s0, LQ, "n", mot_t, "fr", "w")
+            attendu = _canon_exhaustif(K, s0, LQ, "n", mot_t, "fr", "w")
+            assert (None if canon is None else canon[0]) == attendu, (ent, s0, LQ, mot_t)
+            verifies += canon is not None
+    assert verifies > 300
+
+
+# --- le comparateur d'ordre standard (point 11) ------------------------------------------------------------------------
+
+def test_ordre_standard_documente():
+    """Var < Nombre < ... < Composé ; les composés par arité, puis nom, puis arguments ; les atomes alphabétiquement (par
+    caractère)."""
+    k = Q.cle_standard
+    assert k(Q.Var()) < k(-5) < k(0) < k(3) < k("a") < k(("a", 1))
+    # nombres : par valeur ; à valeur égale, le flottant avant l'entier
+    assert k(2) < k(2.5) < k(3) and k(1.0) < k(1) < k(2.0) < k(2)
+    # atomes : alphabétique par caractère (majuscules avant minuscules, préfixe avant extension)
+    assert k("Z") < k("a") < k("ab") < k("b") and k("a") < k("a b") < k("ab") and k("") < k("a")
+    # composés : arité, puis nom, puis arguments
+    assert k(("z", "a")) < k(("a", "a", "a"))                      # arité d'abord : 1 < 2... et 2 < 3
+    assert k(("zz", "x")) < k(("a", "x", "y")) < k(("b", "x", "y")) < k(("b", "x", "z")) < k(("b", "y", "a"))
+    assert k(("f", ("g", 1))) < k(("f", ("g", 2))) < k(("f", ("h", 0)))
+    # une liste est le composé '[|]'/2 ; [] précède tous les atomes
+    assert k(Q.Liste()) < k("") < k("a")
+    assert k(Q.Liste(["a"])) < k(Q.Liste(["b", "c"])) < k(("f", "x", "y"))       # '[|]'/2 : arité 2, nom '[|]' avant 'f'
+    # un élément de preuve : Sigma d'abord (v(x) avant v(y)), puis les justifications
+    assert k(("-", ("v", "x"), "e2")) < k(("-", ("v", "y"), "e1"))
+
+
+def _pl(t) -> str:
+    """Un terme de test en texte Prolog."""
+    if isinstance(t, Q.Var):
+        return "_"
+    if isinstance(t, Q.Chaine):
+        return '"' + str(t).replace("\\", "\\\\").replace('"', '\\"') + '"'
+    if isinstance(t, float):
+        return repr(t)
+    if isinstance(t, int):
+        return str(t)
+    if isinstance(t, Q.Liste):
+        return "[" + ", ".join(_pl(x) for x in t) + "]"
+    if isinstance(t, tuple):
+        return O.pl_atome(t[0]) + "(" + ", ".join(_pl(x) for x in t[1:]) + ")"
+    return O.pl_atome(t)
+
+
+TERMES_ORDRE = [
+    Q.Var(), -3, 0, 1, 1.0, 0.5, 2, 2.0, 7, 10, 100, -0.5,
+    "a", "b", "B", "Z", "ab", "a b", "é", "ÿ", "", "[]", "[a", "{}", "foo", "Foo", "x1", "x10", "x2",
+    Q.Chaine(""), Q.Chaine("a"), Q.Chaine("B"), Q.Chaine("zz"),
+    Q.Liste(), Q.Liste(["a"]), Q.Liste(["b", "c"]), Q.Liste(["a", "b"]), Q.Liste([1, 2]), Q.Liste([Q.Liste()]),
+    ("f", "x"), ("f", "y"), ("f", "x", "y"), ("f", "x", "x"), ("g", "a"), ("g", "a", "b"), ("e", "a", "b", "c"),
+    ("a", "z"), ("b", "a"), ("f", ("g", 1)), ("f", ("g", 2)), ("f", ("h", 0)), ("f", 1), ("f", 1.0), ("f", Q.Liste()),
+    ("-", ("v", "x"), "e1"), ("-", ("v", "x"), "e2"), ("-", ("v", "y"), "e1"),
+    ("j", Q.Liste([1]), ("type", ("v", "x"), "chat"), ("appui", "e1", "e1", "p_1", ("chemin", "chat", Q.Liste(["c1"])))),
+    ("j", Q.Liste([2]), ("type", ("v", "x"), "chat"), ("appui", "e1", "e1", "p_1", ("chemin", "chat", Q.Liste(["c1"])))),
+    ("p", "figuration", Q.Liste([("-", ("v", "x"), "e1")]), Q.Liste(), Q.Liste()),
+    ("p", "classement", Q.Liste([("-", ("v", "x"), "e1")]), Q.Liste(), Q.Liste()),
+    ("hyp", "lecture_sens", ("sens_suppose", "e1", "chat", "felin")), ("hyp", "connaissance_non_attestee", "z"),
+]
+
+
+def test_ordre_standard_contre_swipl():
+    """Le comparateur contre `msort/2` de swipl, sur des termes représentatifs : nombres (entiers, flottants, à valeur égale),
+    atomes (casse, espace, accents, vide, '[]', '{}'), chaînes, [], listes, composés (arité, nom, arguments), éléments de
+    preuve. La clé de Python et swipl rangent les mêmes termes dans le même ordre ; en cas de termes égaux, par numéro."""
+    rng = random.Random(7)
+    indexes = list(range(len(TERMES_ORDRE)))
+    rng.shuffle(indexes)
+    var_i = next(i for i, t in enumerate(TERMES_ORDRE) if isinstance(t, Q.Var))
+    with tempfile.TemporaryDirectory() as rep:
+        script = Path(rep) / "ordre.pl"
+        lignes = [":- initialization(main).", "main :- L = ["]
+        lignes.append(",\n".join(f"  {_pl(TERMES_ORDRE[i])}-{i}" for i in indexes))
+        lignes.append("  ], msort(L, S), forall(member(_-I, S), (write(I), nl)), halt.")
+        script.write_text("\n".join(lignes) + "\n", encoding="utf-8")
+        r = subprocess.run(["swipl", str(script)], capture_output=True, text=True, stdin=subprocess.DEVNULL, timeout=60,
+                           env=dict(os.environ, LANG="C.UTF-8", LC_ALL="C.UTF-8"))
+    assert r.returncode == 0, r.stderr[-2000:]
+    de_swipl = [int(x) for x in r.stdout.split()]
+    assert sorted(de_swipl) == sorted(indexes)
+    de_python = [i for i in sorted(indexes, key=lambda i: (Q.cle_standard(TERMES_ORDRE[i]), i))]
+    assert de_python == de_swipl
+    assert de_python[0] == var_i                                   # la variable précède tout
+
+
+def test_sigma_et_justifications_dans_l_ordre_des_preuves():
+    """Les preuves d'un résultat sont rendues dans l'ordre standard (`v.preuves` est trié par la clé standard, sans doublon
+    d'ordre : aucune paire n'est dans le désordre)."""
+    cas = list(Q.cas_aleatoires_04(20261206, 300))
+    vues = [Q.vue(c.g, c.K, c.f, c.LT, c.LQ) for c in cas]
+    avec = [v for v in vues if len(v.preuves) > 1]
+    assert len(avec) > 10
+    for v in avec:
+        cles = [Q.cle_standard(p) for p in v.preuves]
+        assert cles == sorted(cles)
+
+
+# --- la mesure du différentiel (point 11) : le pilote Prolog, sans moteur ---------------------------------------------------
+
+def test_pilote_mesures():
+    """Les trois mesures du pilote (a) statut, (b) ensemble, (c) ordre : le critère « première preuve » a disparu ; un même
+    ensemble dans un autre ordre n'est qu'un écart de (c)."""
+    import differentiel_04 as D
+    P1, P2, P3 = ("p(figuration, [v(x)-e1], [], []), p(figuration, [v(x)-e2], [], []), "
+                  "p(figuration, [v(x)-e3], [], [hyp(a, b)])").split("), ")
+    P1, P2, P3 = P1 + ")", P2 + ")", P3
+    cas = [
+        ("etablie_sous_hypotheses", f"[{P1}, {P2}]", "etablie_sous_hypotheses", f"[{P1}, {P2}]", "1, 1, 1"),
+        ("etablie_sous_hypotheses", f"[{P1}, {P2}]", "etablie_sous_hypotheses", f"[{P2}, {P1}]", "1, 1, 0"),
+        ("etablie_sous_hypotheses", f"[{P1}, {P2}]", "etablie_sous_hypotheses", f"[{P1}]", "1, 0, na"),
+        ("etablie_sous_hypotheses", f"[{P1}]", "etablie_sous_hypotheses", f"[{P1}, {P3}]", "1, 0, na"),
+        ("etablie_sous_hypotheses", f"[{P1}]", "etablie", f"[{P1}]", "0, na, na"),
+        ("inconnue", "[]", "inconnue", "[]", "1, na, na"),
+        ("mal_formee", "[]", "erreur", "[]", "1, na, na"),
+    ]
+    with tempfile.TemporaryDirectory() as rep:
+        script = Path(rep) / "m.pl"
+        corps = "\n".join(f"  mesure({a}, {b}, {c}, {d}, S{i}, E{i}, O{i}), format(\"~w, ~w, ~w~n\", [S{i}, E{i}, O{i}]),"
+                          for i, (a, b, c, d, _) in enumerate(cas))
+        script.write_text(":- use_module(library(lists)).\n:- use_module(library(apply)).\n" + D.PILOTE_MESURE
+                          + f":- initialization(main).\nmain :-\n{corps}\n  halt.\n", encoding="utf-8")
+        r = subprocess.run(["swipl", str(script)], capture_output=True, text=True, stdin=subprocess.DEVNULL, timeout=60,
+                           env=dict(os.environ, LANG="C.UTF-8", LC_ALL="C.UTF-8"))
+    assert r.returncode == 0, r.stderr[-2000:]
+    assert r.stdout.splitlines() == [c[4] for c in cas], (r.stdout, r.stderr[-1500:])
+
+
+def test_rapport_differentiel():
+    """Les trois compteurs ; échec sur (a) ou (b), pas sur (c)."""
+    import collections
+    import differentiel_04 as D
+    d = lambda **kw: collections.defaultdict(list, kw)
+    ok, echec = D.rapport({"m": d(cas=["g0", "g1"], ensemble_total=["g0", "g1"], ordre_total=["g0", "g1"], ordre_ecarts=["g1"])})
+    assert not echec and "(c) ordre des preuves égal   : 1/2" in ok and "(a) statuts égaux            : 2/2" in ok
+    assert D.rapport({"m": d(cas=["g0"], statut_ecarts=["g0"])})[1]
+    assert D.rapport({"m": d(cas=["g0"], ensemble_total=["g0"], ensemble_ecarts=["g0"])})[1]
+
+
+def test_export_porte_les_preuves_dans_l_ordre():
+    """`attendu(Statut, Preuves)` : les preuves de l'oracle, en ordre standard, listées pour les seuls statuts établis."""
+    import differentiel_04 as D
+    for c in itertools.islice(Q.cas_aleatoires_04(3, 40), 40):
+        st, ps = D.resultat_oracle(c)
+        assert (len(ps) > 0) == (st in ("etablie", "etablie_sous_hypotheses"))
