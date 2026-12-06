@@ -43,9 +43,13 @@ rien n'est écrit sous le nom final (les sorties du diagnostic ont le suffixe `.
 
 ## L'interface 0.4, et les deux modes (NOYAU_0_4.md, § 1 ; § 7.1 et § 7.2)
 
-L'interface de K (`connaissances_k`, `adaptateur_historique`) : `sens(L, Cat, Mot, N)`, `concept(N)`, `sous(A, B)` (= `inclus`, jamais une lexicalisation),
+L'interface de K (`connaissances_k`, `adaptateur_historique`) : `sens(L, Cat, Mot, N)`, `retenu(L, Cat, Mot)` (`connaissances_k` seulement), `concept(N)`, `sous(A, B)` (= `inclus`, jamais une lexicalisation),
 `inclus(A, B)`, `exhaustif(sens(L, Cat, Mot))`, `fondement(Fait, F)`, `perimetre(P)`, `version(V)` ; `cle_de_nom/2`, `alias/2` et
 `distincts_documentes/3` inchangés. `sens/4` ne rend jamais le mot lui-même ; un sens ouvert est `ouvert(Id)`.
+`retenu(L, Cat, Mot)` (NOYAU_0_4.md, point 9 des corrections) : dans la langue L, des sens de Mot existent dans les ressources mais ne sont pas visibles dans le mode ;
+K calcule lui-même la clé, comme pour `sens/4`. Elle est définie, pour chaque (langue, catégorie, clé) retenu, par `mot_retenu_k/5` (mode `attestees_seules`) ; elle est vide en
+mode `complet`, et l'adaptateur historique ne la définit pas (le noyau lit un K qui ne définit pas `retenu/3` comme un K sans mot retenu). Le noyau ne tient jamais
+le repli D20 d'un mot retenu pour un inventaire exhaustif.
 `F` est `attestee(Prov)`, `postulat(Id, Prov)` ou `hypothese(Nature, Prov, conditions(Langue, Perimetre))` ; `Prov` est un terme clos `prov_k(Items, Jugements)`.
 
 Le mode se lit dans le K nommé (`k_nomme/6`, dernier argument) :
@@ -56,7 +60,7 @@ Le mode se lit dans le K nommé (`k_nomme/6`, dernier argument) :
 
 L'exhaustivité (`exhaustif_k/4`) ne vient que d'une relation `exhaustivite` jugée (`config(relation_exhaustivite, rx(Etiquette, L, Cat, Cle, Sens))`),
 d'un postulat de même forme, ou d'une règle d'exhaustivité attestée (`regle_exhaustivite/7`, par ressource et par langue) ; aucune n'est attestée dans les
-configurations livrées. Invariants (valider.pl, et au chargement) : INV-X1, INV-X2, INV-K1, INV-K2, INV-K3.
+configurations livrées. Invariants (valider.pl, et au chargement) : INV-X1, INV-X2, INV-K1, INV-K2, INV-K3, INV-K4 (un mot retenu n'a ni sens visible ni exhaustif).
 
 Configurations livrées : `configs/verticale_04_attestees.pl` et `configs/verticale_04_complet.pl` (mêmes ressources, mêmes jugements et même historique que
 `verticale.pl`). Sorties : `/home/user/donnees/k/verticale_04_attestees` et `/home/user/donnees/k/verticale_04_complet`.

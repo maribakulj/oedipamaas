@@ -50,7 +50,7 @@ valider(Termes, Opts, Violations) :-
 verifier_c3(Termes, Violations) :-
     verifier_schema(Termes),
     charger_db(Termes),
-    findall(V, ( c3(V) ; modes(V) ; k1(V) ; k3(V) ; x1(V) ; x2(V) ), Vs0), sort(Vs0, Violations).
+    findall(V, ( c3(V) ; modes(V) ; k1(V) ; k3(V) ; k4(V) ; x1(V) ; x2(V) ), Vs0), sort(Vs0, Violations).
 
 option_(Opt, Opts, Defaut) :- ( memberchk(Opt, Opts) -> true ; Opt =.. [_, Defaut] ).
 
@@ -73,7 +73,7 @@ t(P) :- call(valider_db:P).
 % --- les règles ---------------------------------------------------------------------------------------------------------
 regle(Hist, Decl, Diff, V) :-
     (   r1(V) ; r2(Decl, V) ; id1(V) ; id2(V) ; id3(V) ; a1(V) ; a2(V) ; v1(V) ; v2(V)
-    ;   q1(V) ; q2(V) ; p1(V) ; j1(Hist, V) ; n1(V) ; n2(V) ; n3(V) ; c1(V) ; c3(V) ; modes(V) ; k1(V) ; k3(V) ; x1(V) ; x2(V) ; e1(V) ; e2(V)
+    ;   q1(V) ; q2(V) ; p1(V) ; j1(Hist, V) ; n1(V) ; n2(V) ; n3(V) ; c1(V) ; c3(V) ; modes(V) ; k1(V) ; k3(V) ; k4(V) ; x1(V) ; x2(V) ; e1(V) ; e2(V)
     ;   l1(Diff, V)
     ).
 
@@ -388,7 +388,7 @@ modes(V) :-
     ),
     v('INV-C3', primaire, mode(M), Det, V).
 
-% --- INV-K1, INV-K3, INV-X1, INV-X2 : les faits compilés (NOYAU_0_4.md, § 1.3) -----------------------------------------------------------
+% --- INV-K1, INV-K3, INV-K4, INV-X1, INV-X2 : les faits compilés (NOYAU_0_4.md, § 1.3) -----------------------------------------------------------
 % les faits visibles : sens(L, Cat, Cle, N), inclus(A, B), exhaustif(sens(L, Cat, Cle))
 fait_visible_compile(sens(L, Cat, Cle, C)) :- t(lexicalisation_k(C, Cat, Cle, _, L, _, _)).
 fait_visible_compile(sens(L, Cat, Cle, ouvert(Id))) :- t(ouvert_k(L, Cat, Cle, Id, _, _)).
@@ -414,6 +414,15 @@ k3(V) :-
     setof(N, noeud_compile(N), Ns), member(N, Ns), atom(N),
     (   t(lexicalisation_k(_, Cat, N, _, L, _, _)) ; t(ouvert_k(L, Cat, N, _, _, _)) ),
     v('INV-K3', primaire, N, noeud_et_mot_a_des_sens(L, Cat), V).
+
+% INV-K4 (point 9 : K:retenu/3) : un (langue, catégorie, clé) retenu (mot_retenu_k/5, que le mode attestees_seules compile, et K:retenu/3 en
+% est la lecture) n'a aucun sens visible ni aucun exhaustif
+k4(V) :-
+    t(mot_retenu_k(L, Cat, Cle, _, _)),
+    (   t(exhaustif_k(L, Cat, Cle, _)) -> Det = exhaustif_visible
+    ;   ( t(lexicalisation_k(_, Cat, Cle, _, L, _, _)) ; t(ouvert_k(L, Cat, Cle, _, _, _)) ) -> Det = sens_visible
+    ),
+    v('INV-K4', primaire, Cle, mot_retenu_et(Det, L, Cat), V).
 
 noeud_compile(C) :- t(lexicalisation_k(C, _, _, _, _, _, _)).
 noeud_compile(ouvert(Id)) :- t(ouvert_k(_, _, _, Id, _, _)).

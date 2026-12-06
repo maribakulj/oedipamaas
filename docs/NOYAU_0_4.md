@@ -121,6 +121,7 @@ gardé plus haut, pour l'histoire.
 | Primitive | Sens |
 |---|---|
 | `K:sens(L, Cat, Mot, N)` | dans la langue L, le mot Mot (catégorie `n`,`v`,`a`,`r`) a pour sens le nœud N ; K calcule lui-même la clé de recherche de Mot |
+| `K:retenu(L, Cat, Mot)` | dans la langue L, des sens de Mot existent dans les ressources mais ne sont pas visibles dans ce mode (point 9) ; vide en `complet` et pour l'adaptateur historique (un K qui ne la définit pas vaut vide) |
 | `K:concept(N)` | N est un nœud de la hiérarchie (identifiant de concept, ou sens ouvert `ouvert(Id)`) |
 | `K:sous(A, B)` | un pas vers un nœud plus général, utilisable par un lien positif ; jamais une lexicalisation |
 | `K:inclus(A, B)` | un pas d'inclusion sémantique ; `inclus(A,B) ⇒ sous(A,B)` |
@@ -157,7 +158,8 @@ SPECIFICATION_K), ou un postulat du K nommé. Jamais de l'importation d'une ress
 - **INV-X2** : la liste déclarée égale l'inventaire compilé ; sinon le fait n'est pas compilé (violation rapportée) ;
 - **INV-K1** : `fondement/2` est total et fonctionnel sur les faits visibles ;
 - **INV-K2** : `inclus(A,B) ⇒ sous(A,B)` ;
-- **INV-K3** : aucun atome n'est à la fois un nœud (`concept/1`) et un mot qui a des sens dans une langue.
+- **INV-K3** : aucun atome n'est à la fois un nœud (`concept/1`) et un mot qui a des sens dans une langue ;
+- **INV-K4** : un mot retenu (`retenu/3`) n'a aucun `sens/4` ni aucun `exhaustif/1`.
 
 ### 1.4 Ce que compilent les modes, et l'adaptateur historique
 

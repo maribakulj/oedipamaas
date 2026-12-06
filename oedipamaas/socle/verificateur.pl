@@ -6,7 +6,9 @@
         Verdict = accepte | rejete(Raisons)
     La langue de la requête est un argument : le vérificateur ne la lit pas dans la preuve (il vérifie que la preuve
     la porte). Il n'accepte qu'après avoir établi positivement chacun des points du § 6 de 0.3 et V1 à V7 du § 5 de
-    NOYAU 0.4 ; une preuve dont la forme n'est pas celle du § 4 est rejetée avant tout examen.
+    NOYAU 0.4 ; une preuve dont la forme n'est pas celle du § 4 est rejetée avant tout examen. Il recalcule aussi K:retenu/3
+    (points 7 à 9 des corrections de l'orchestrateur : INC-4 selon le § 3.3 et sur les prémisses des contraintes ; le repli
+    d'un mot retenu n'est pas exhaustif).
     Raisons de rejet (noms des contrôles) : requete, versions, langues, regime, chemins, selection, sigma, appuis,
     liens, fondements, contraintes, hypotheses, pas_d_appui_negatif, incompatibilites.
 
@@ -186,6 +188,9 @@ certain(c(K, _, _, _, _), Fait) :- fond_unique(K, Fait, F), fondement_sur(F).
 sens_du_mot(c(K, _, _, _, _), L, Cat, W, Ss) :-
     findall(N, K:sens(L, Cat, W, N), Ns), sort(Ns, S1), ( S1 == [] -> Ss = [mot(L, W)] ; Ss = S1 ).
 sans_sens_k(c(K, _, _, _, _), L, Cat, W) :- \+ K:sens(L, Cat, W, _).
+% K:retenu(L, Cat, W) : des sens de W existent dans les ressources mais ne sont pas visibles dans ce mode (NOYAU 0.4, point 9) ;
+% un K qui ne définit pas retenu/3 (mode `complet`, adaptateur historique) vaut retenu/3 vide
+retenu(K, L, Cat, W) :- predicate_property(K:retenu(_, _, _), defined), K:retenu(L, Cat, W).
 % les nœuds d'un type demandé : lui-même si K le déclare nœud (ou, en interne, noeud(N)), sinon ses sens
 noeuds(C, L, Cat, T, Ns) :-
     C = c(K, _, _, _, _),
@@ -193,12 +198,13 @@ noeuds(C, L, Cat, T, Ns) :-
     ;   K:concept(T) -> Ns = [T]
     ;   sens_du_mot(C, L, Cat, T, Ns)
     ).
-% l'inventaire des nœuds de T est certainement complet : un nœud, un repli, ou un exhaustif certain
+% l'inventaire des nœuds de T est certainement complet : un nœud, un repli (sauf celui d'un mot retenu : des sens ont été
+% retirés, l'inventaire n'est pas complet), ou un exhaustif certain
 inventaire_complet(C, L, Cat, T) :-
     C = c(K, _, _, _, _),
     (   T = noeud(_) -> true
     ;   K:concept(T) -> true
-    ;   sans_sens_k(C, L, Cat, T) -> true
+    ;   sans_sens_k(C, L, Cat, T) -> \+ retenu(K, L, Cat, T)
     ;   K:exhaustif(sens(L, Cat, T)), certain(C, exhaustif(sens(L, Cat, T)))
     ).
 
@@ -288,11 +294,19 @@ faits_cites(C, S, A, Ap, Fs) :-
     ).
 faits_cites(_, _, _, _, []).
 
+% un mot dont l'inventaire n'est ni déclaré exhaustif ni un repli innocent : des sens dans K sans exhaustif, ou le repli d'un
+% mot retenu (point 9)
+inventaire_non_exhaustif(C, L, Cat, W) :-
+    C = c(K, _, _, _, _),
+    (   sans_sens_k(C, L, Cat, W) -> retenu(K, L, Cat, W)
+    ;   \+ K:exhaustif(sens(L, Cat, W))
+    ).
+
 % les hypothèses que demande un appui cité (V5) : celles du lien (R1, R2), celles des négations possibles
 hyp_requise(C, S, A, Ap, H) :-
     mot_cite(C, S, A, Ap, Cat, W, T, O, Lien),
-    C = c(K, _, LT, _, _),
-    (   Lien = couverture(_, _, _), \+ sans_sens_k(C, LT, Cat, W), \+ K:exhaustif(sens(LT, Cat, W)),
+    C = c(_, _, LT, _, _),
+    (   Lien = couverture(_, _, _), inventaire_non_exhaustif(C, LT, Cat, W),
         H = hyp(inventaire_non_exhaustif, sens_inventorie(O, W))
     ;   Lien = chemin(_, _), H = hyp(lecture_sens, sens_suppose(O, W, T))
     ;   faits_cites(C, S, A, Ap, Fs), member(F, Fs), hyp_de_fait(C, F, H)
@@ -387,7 +401,9 @@ hyp_negation(c(K, _, _, _, _), L, Ag, connaissance(Fs), hyp(N, negation_non_etab
     ;   N = connaissance_non_attestee ).
 
 instancie(v(N), S, X) :- !, memberchk(v(N)-X, S).
-instancie(T, S, Ti) :- compound(T), !, T =.. [F|As], maplist([A, B]>>instancie(A, S, B), As, Bs), Ti =.. [F|Bs].
+% la variable S (σ) est déclarée libre, {S} : sans cela, le sens de la lambda dépend de l'ordre de chargement de yall (S devenait une
+% variable fraîche si yall était chargée avant ce module : codage.pl charge satisfaction avant lui)
+instancie(T, S, Ti) :- compound(T), !, T =.. [F|As], maplist({S}/[A, B]>>instancie(A, S, B), As, Bs), Ti =.. [F|Bs].
 instancie(T, _, T).
 
 % --- Les incompatibilités (§ 2) ------------------------------------------------------------------------------------------
@@ -421,8 +437,11 @@ inc3(C, Hs) :-
          noeuds(C, L1, Cat, T1, N1), noeuds(C, L2, Cat, T2, N2),
          \+ ( member(Sw, Ws), \+ inclut_tous(C, N1, Sw), \+ inclut_tous(C, N2, Sw) ) ).
 inclut_tous(C, Ns, Sw) :- \+ ( member(N, Ns), \+ atteint_inclus(C, tout, N, Sw) ).
-% INC-4 : en tenant pour certains les faits des hypothèses de connaissance de la preuve, aucune prémisse citée ne devient
-% niée de façon certaine, et aucune négation_non_etablie de la preuve ne trouve de couple relié par des pas certains
+% INC-4 (NOYAU 0.4, point 7 : lecture B ; point 8) : en tenant pour certains les faits des hypothèses de connaissance de la
+% preuve, (a) aucune prémisse citée ne devient niée de façon certaine : l'atome, l'assertion reformée, l'existence des
+% entités et l'événement des rôles des appuis, et l'existence des entités que citent les justifications des contraintes
+% (etablie(distinct(E1, E2)), nombre(E)) ; (b) aucune négation_non_etablie de la preuve ne devient certaine ni possible
+% par lecture (§ 3.3 : des pas inclus certains et des faits de sens certains)
 inc4(C, S, Js, Hs) :-
     C = c(K, G, LT, LQ, Ex),
     findall(F, member(hyp(_, connaissance(F, _, _)), Hs), Fs0), append(Ex, Fs0, Fs1), sort(Fs1, Fs),
@@ -432,10 +451,13 @@ inc4(C, S, Js, Hs) :-
          ;   instancie(B, S, Bg), nie_certain(C2, LT, Bg)
          ;   member(E, Es), inexistante(C2, E)
          ;   member(V, Vs), evenement_nie(C2, V) ) ),
+    \+ ( member(j(_, _, contrainte(J)), Js), entites_citees(J, Ec), member(E, Ec), inexistante(C2, E) ),
     \+ ( member(hyp(_, negation_non_etablie(L, Ag, Faits)), Hs),
          cible(C, Ag, Cat, T, _, W2), statut(C, L, Cat, T, W2, connaissance(Faits)),
-         C2 = c(_, _, LT, _, _), noeuds(C2, L, Cat, T, Ns), sens_du_mot(C2, LT, Cat, W2, Ws),
-         member(N, Ns), member(Sw, Ws), atteint_inclus(C2, certain, N, Sw) ).
+         statut(C2, L, Cat, T, W2, St2), memberchk(St2, [certaine, lecture]) ).
+% les entités dont l'existence est une prémisse citée d'une justification de contrainte
+entites_citees(etablie(distinct(E1, E2)), [E1, E2]).
+entites_citees(nombre(E), [E]).
 
 % --- La formule ------------------------------------------------------------------------------------------------------
 
