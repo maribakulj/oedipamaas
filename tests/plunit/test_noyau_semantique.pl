@@ -2,9 +2,8 @@
     est écrit d'après la spécification seule, à la main, avant d'avoir exécuté quoi que ce soit ; il est confronté au
     moteur optimisé ET au moteur de référence. Les deux moteurs peuvent partager une erreur de conception ; ce banc ne
     dépend d'aucun d'eux.  */
-:- use_module('../../oedipamaas/socle/satisfaction').
-:- use_module('../../oedipamaas/socle/satisfaction_reference').
-:- use_module('../../oedipamaas/socle/verificateur').
+:- use_module(adaptation_04).                  % 0.3 -> 0.4 : K adapté, langue_requete(fr) (adaptation_04.pl)
+:- use_module('../../oedipamaas/socle/verificateur', []).   % verifier/5 : adaptation_04.pl
 :- use_module(connaissances_essai).
 :- use_module(library(plunit)).
 :- use_module(library(lists)).

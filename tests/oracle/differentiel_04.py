@@ -3,15 +3,12 @@
 Ce module prépare le différentiel sans l'implémenter contre le code des moteurs (qu'il n'a pas lu) :
   1. le générateur : `oracle_noyau_04.cas_aleatoires_04` (deux langues, homographes interlinguistiques et cognats, fondements
      tirés : attesté, postulat, non attesté, contesté ; exhaustivités tirées ; sens ouverts ; K en modes `complet` et
-     `attestees_seules`, d'où des mots retenus (`K:retenu/3`, point 9 des corrections de l'orchestrateur : le repli d'un mot
-     retenu n'est pas exhaustif) ; gabarits qui éprouvent INC-1 à INC-4 et le point 9 (« un w », « un w … pas de w » avec w
-     retenu) ; `oracle_noyau_04.couverture_retenu` mesure ce que le point 9 change) ;
+     `attestees_seules` ; gabarits qui éprouvent INC-1 à INC-4) ;
   2. l'export : `exporter(cas, chemin)` écrit un fichier de DONNÉES Prolog au format du harnais de cas_0_4.pl :
         k04_diff(NomK, [att(F) | prop(F) | cont(F) | post(Id, F), ...])               % K complet
         cas_diff(Id, NomK, Mode, LT, LQ, Faits, requete(q, Formule), attendu(Statut, Hyps))
      (graphe en marqueurs neg/1, mod/2, por/2, enon/2 ; Hyps : la liste triée de la première solution certifiable, ou
-     sans_objet). Le harnais construit K (le mode `attestees_seules` se dérive du K complet, et `K:retenu/3` avec lui) et le
-     graphe comme pour cas_0_4.pl ;
+     sans_objet). Le harnais construit K (le mode `attestees_seules` se dérive du K complet) et le graphe comme pour cas_0_4.pl ;
   3. l'appel (interface prévue, non exécutée ici) : `satisfaction:satisfaire(K, G, requete(q, F), [langue_requete(LQ)], R)` et
      `satisfaction_reference:solutions_classees(K, G, requete(q, F), [langue_requete(LQ)], Vue)` (options en dernier) ;
      `comparer` attend {id: (statut, hypotheses)} par moteur ;
@@ -131,6 +128,90 @@ def comparer(oracle: dict, moteur: dict) -> list:
     return d
 
 
+REP_PLUNIT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "plunit")
+
+# L'interface d'appel des moteurs (ajoutée à l'implémentation : elle manquait). Le pilote charge le harnais de tests/plunit
+# (construire_k/4 et graphe_de/3 : le K et le graphe « comme le harnais », sans les relire du contrat), les données exportées,
+# et pour chaque cas appelle les DEUX moteurs avec l'interface du contrat :
+#   satisfaction:satisfaire(K, G, requete(q, F), [langue_requete(LQ)], resultat(S, Els, Complet))
+#   satisfaction_reference:satisfaire_reference(K, G, requete(q, F), [langue_requete(LQ)], resultat(S, Els, Complet))
+# Le statut et, pour etablie / etablie_sous_hypotheses, les hypothèses de la première preuve (triées) sont comparés, en
+# Prolog, à attendu(Statut, Hyps) de l'oracle ; une exception du moteur est le statut « erreur » (celui d'une requête mal formée).
+PILOTE = r"""
+:- use_module(library(lists)).
+:- use_module(library(apply)).
+:- use_module(library(yall)).
+:- use_module('%(harnais)s', [construire_k/4, graphe_de/3]).
+:- use_module('%(sat)s', []).
+:- use_module('%(ref)s', []).
+:- dynamic k04_diff/2, cas_diff/8.
+:- discontiguous k04_diff/2, cas_diff/8.
+:- consult('%(donnees)s').
+
+k_diff(Nom, Mode, M) :-
+    atomic_list_concat([kd, Nom, Mode], '_', M),
+    (   current_module(M) -> true
+    ;   k04_diff(Nom, Fs), construire_k(M, Nom, Mode, Fs)
+    ).
+
+%% le graphe, comme tests/plunit/test_noyau_semantique.pl (graphe_cas/2) : le marqueur alternative_de(A, B) devient
+%% alternative(g_A, [A, B])
+graphe_cas(LT, Fs0, G) :-
+    exclude([F]>>( F = alternative_de(_, _) ), Fs0, Fs1), graphe_de(LT, Fs1, G0),
+    findall(alternative(Gr, [A, B]), ( member(alternative_de(A, B), Fs0), atom_concat(g_, A, Gr) ), Alts),
+    append(G0, Alts, G).
+
+resultat(Moteur, K, G, Q, LQ, St, Hy) :-
+    catch(( appeler(Moteur, K, G, Q, LQ, resultat(S, Els, _)),
+            St = S,
+            (   memberchk(S, [etablie, etablie_sous_hypotheses]), member(preuve(_, _, _, _, _, Hs), Els)
+            ->  sort(Hs, Hy)
+            ;   Hy = sans_objet ) ),
+          _, ( St = erreur, Hy = sans_objet )), !.
+resultat(_, _, _, _, _, echec, sans_objet).
+appeler(moteur, K, G, Q, LQ, R) :- satisfaction:satisfaire(K, G, Q, [langue_requete(LQ)], R).
+appeler(reference, K, G, Q, LQ, R) :- satisfaction_reference:satisfaire_reference(K, G, Q, [langue_requete(LQ)], R).
+
+attendu_ok(mal_formee, _, erreur, _) :- !.
+attendu_ok(St, Hy, St, Hy2) :- ( memberchk(St, [etablie, etablie_sous_hypotheses]) -> msort(Hy, A), msort(Hy2, B), A == B ; true ).
+
+pilote :-
+    forall(cas_diff(Id, Nom, Mode, LT, LQ, Faits, Q, attendu(St, Hy)),
+           (   k_diff(Nom, Mode, K), graphe_cas(LT, Faits, G),
+               forall(member(Moteur, [moteur, reference]),
+                      (   resultat(Moteur, K, G, Q, LQ, S, H),
+                          (   attendu_ok(St, Hy, S, H) -> format("ok(~q, ~q).~n", [Moteur, Id])
+                          ;   format("desaccord(~q, ~q, oracle(~q, ~q), obtenu(~q, ~q)).~n", [Moteur, Id, St, Hy, S, H]) ) ))
+           )).
+:- pilote.
+"""
+
+
+def appeler_moteurs(chemin_donnees: str):
+    """Appelle les deux moteurs sur les cas exportés ; rend (nombre de cas comparés par moteur, [lignes de désaccord])."""
+    racine = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    with tempfile.TemporaryDirectory(prefix="diff04_") as rep:
+        script = os.path.join(rep, "pilote.pl")
+        with open(script, "w", encoding="utf-8") as f:
+            f.write(PILOTE % {"harnais": f"{REP_PLUNIT}/donnees_noyau04/t_harnais.pl",
+                              "sat": f"{racine}/oedipamaas/socle/satisfaction.pl",
+                              "ref": f"{racine}/oedipamaas/socle/satisfaction_reference.pl",
+                              "donnees": chemin_donnees})
+        env = dict(os.environ, LANG="C.UTF-8", LC_ALL="C.UTF-8")
+        r = subprocess.run(["swipl", "-g", "halt", script], capture_output=True, text=True, env=env,
+                           stdin=subprocess.DEVNULL, timeout=3000)
+    if r.returncode != 0:
+        raise RuntimeError(r.stderr[-3000:])
+    ok = collections.Counter()
+    desaccords = []
+    for ligne in r.stdout.splitlines():
+        if ligne.startswith("ok("):
+            ok[ligne[3:ligne.index(",")]] += 1
+        elif ligne.startswith("desaccord("):
+            desaccords.append(ligne)
+    return ok, desaccords
+
+
 LECTEUR_DIFF = Q.LECTEUR.replace("dump(S, 'cas', cas04(_, _, _, _, _, _, _, _, _, _, _))",
                                  "dump(S, 'cas', cas_diff(_, _, _, _, _, _, _, _))").replace(
     "dump(S, 'k04', k04(_, _))", "dump(S, 'k04', k04_diff(_, _))").replace(
@@ -173,16 +254,28 @@ def main(argv=None):
     ap.add_argument("--graine", type=int, default=20261206)
     ap.add_argument("--exporter")
     ap.add_argument("--relire", action="store_true")
+    ap.add_argument("--sans-moteurs", action="store_true", help="ne pas appeler les moteurs (l'oracle seul)")
+    ap.add_argument("--sortie", help="écrit les désaccords (une ligne Prolog chacun)")
+    ap.add_argument("--afficher", type=int, default=10, help="nombre de désaccords affichés")
     a = ap.parse_args(argv)
     cas = list(Q.cas_aleatoires_04(a.graine, a.n))
     dist = collections.Counter(resultat_oracle(c)[0] for c in cas)
     print(f"{len(cas)} cas tirés (graine {a.graine}) ; statuts de l'oracle : {dict(dist)}")
-    print("point 9 (mots retenus) :", Q.couverture_retenu(a.n, a.graine))
+    chemin = a.exporter or os.path.join(tempfile.gettempdir(), f"oedipamaas_diff04_{a.graine}_{a.n}.pl")
+    exporter(cas, chemin)
     if a.exporter:
-        exporter(cas, a.exporter)
         print("écrit :", a.exporter)
         if a.relire:
             print("désaccords après relecture :", relire(a.exporter, cas))
+    if not a.sans_moteurs:
+        ok, des = appeler_moteurs(chemin)
+        print(f"accords : {dict(ok)} ; désaccords : {len(des)}")
+        if a.sortie:
+            with open(a.sortie, "w", encoding="utf-8") as f:
+                f.write("\n".join(des) + "\n")
+            print("désaccords écrits :", a.sortie)
+        for d in des[:a.afficher]:
+            print(" ", d[:600])
 
 
 if __name__ == "__main__":

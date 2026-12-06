@@ -6,6 +6,7 @@
 :- use_module('../../oedipamaas/socle/requetes').
 :- use_module(connaissances_essai).
 :- use_module(connaissances_gen, []).          % appelé qualifié ; connaissances_essai est importé
+:- use_module(adaptation_04, [k04/3]).        % 0.3 -> 0.4 : les K de test, adaptés (adaptation_04.pl)
 :- use_module(library(plunit)).
 :- use_module(library(lists)).
 :- use_module(library(apply)).
@@ -33,7 +34,8 @@ graphe_essai(G) :-
     graphe_cas([entite(e1, lionne, p_1), entite(e2, homme, p_2), nom(n1, e2, pierre, p_3), neg(n1),
                 entite(e3, homme, p_4), nom(n2, e3, girolamo, p_5), evenement(v1, tenir, p_6), role(v1, agent, e3)], G).
 
-coder_essai(Mode, Opts, R) :- graphe_essai(G), coder(essai, G, Mode, [k(connaissances_essai), normaliser(non)|Opts], R).
+coder_essai(Mode, Opts, R) :-
+    graphe_essai(G), k04(connaissances_essai, [fr, essai], K), coder(essai, G, Mode, [k(K), normaliser(non)|Opts], R).
 
 positifs(R, Ps) :-
     findall(N-S, ( member(code(N, S, _, _), R), memberchk(S, [etabli, etablissable, candidat, conditionnel]) ), Ps0),
@@ -73,7 +75,7 @@ index_derivations :-
 entree_d('H', requete('H', et([type(v(x), arche), evenement(v(e), flotter), role(v(e), agent, v(x))])), compilee).
 entree_d('I', requete('I', et([type(v(x), arche), evenement(v(e), flotter), role(v(e), theme, v(x))])), compilee).
 arche_d(G) :- graphe_cas([entite(e1, arche, p_1), evenement(v1, flotter, p_2), role(v1, theme, e1)], G).
-coder_d(Opts, R) :- arche_d(G), coder(essai, G, indexe, [k(connaissances_essai)|Opts], R).
+coder_d(Opts, R) :- arche_d(G), k04(connaissances_essai, [fr, essai], K), coder(essai, G, indexe, [k(K)|Opts], R).
 
 :- begin_tests(codage_derivations, [setup(index_derivations)]).
 
@@ -88,9 +90,9 @@ test(conditionnel_par_derivation_avec_sa_provenance) :-
 test(les_preuves_valent_sur_le_graphe_et_les_seules_hypotheses) :-
     coder_d([derivations(oui)], R), memberchk(code('H', _, derivation(Hs, Ps), _), R),
     arche_d(G0), findall(F, member(derivation(F, _, _, _), Hs), Fs), append(G0, Fs, G1), sort(G1, G),
-    requetes_index:requete_compilee('H', essai, _, Q, _, _, _, _),
-    forall(member(P, Ps), verificateur:verifier(connaissances_essai, G, Q, P, accepte)),
-    arche_d(Gs), \+ forall(member(P, Ps), verificateur:verifier(connaissances_essai, Gs, Q, P, accepte)).
+    requetes_index:requete_compilee('H', essai, _, Q, _, _, _, _), k04(connaissances_essai, [fr, essai], K),
+    forall(member(P, Ps), verificateur:verifier(K, G, Q, essai, P, accepte)),
+    arche_d(Gs), \+ forall(member(P, Ps), verificateur:verifier(K, Gs, Q, essai, P, accepte)).
 test(le_codage_deductif_est_inchange) :-
     coder_d([], R0), coder_d([derivations(oui)], R1),
     exclude([code(_, S, _, _)]>>(S == conditionnel_par_derivation), R1, R1d),
@@ -117,11 +119,13 @@ test(indexe_egal_exhaustif_sur_des_tirages) :-
     set_random(seed(20261127)), index_genere(80),
     findall(G, ( between(1, 120, _), graphe_aleatoire(G) ), Gs),
     forall(member(G, Gs),
-           ( coder(gen, G, indexe, [k(connaissances_gen), normaliser(non)], Ri),
-             coder(gen, G, exhaustif, [k(connaissances_gen), normaliser(non)], Rx),
+           ( k04(connaissances_gen, [fr, gen], Kg),
+             coder(gen, G, indexe, [k(Kg), normaliser(non)], Ri),
+             coder(gen, G, exhaustif, [k(Kg), normaliser(non)], Rx),
              positifs(Ri, Pi), positifs(Rx, Px),
              ( Pi == Px -> true ; format(user_error, "indexé ~w, exhaustif ~w~n", [Pi, Px]), fail ) )),
-    aggregate_all(count, ( member(G, Gs), coder(gen, G, exhaustif, [k(connaissances_gen), normaliser(non)], R),
+    k04(connaissances_gen, [fr, gen], Kg2),
+    aggregate_all(count, ( member(G, Gs), coder(gen, G, exhaustif, [k(Kg2), normaliser(non)], R),
                            positifs(R, [_|_]) ), Np),
     Np > 10.
 

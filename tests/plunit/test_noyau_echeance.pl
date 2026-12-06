@@ -11,8 +11,8 @@
       4. un code interrompu a satisfaction.necessaire nul dans la sortie (sortie_noyau.pl) ;
       5. le contrôle est coopératif : aucun call_with_time_limit dans le noyau pour l'échéance.  */
 :- use_module('../../oedipamaas/socle/requetes').
-:- use_module('../../oedipamaas/socle/satisfaction').
-:- use_module('../../oedipamaas/socle/verificateur').
+:- use_module(adaptation_04).                  % 0.3 -> 0.4 : K adapté, langue_requete(fr) (adaptation_04.pl)
+:- use_module('../../oedipamaas/socle/verificateur', []).   % verifier/5 : adaptation_04.pl
 :- use_module('../../oedipamaas/socle/codage').
 :- use_module('../../oedipamaas/socle/sortie_noyau').
 :- use_module(connaissances_gen, []).
@@ -241,7 +241,8 @@ graphe_echeance(G) :-
                 entite(e3, homme, p_4), nom(n2, e3, girolamo, p_5), evenement(v1, tenir, p_6), role(v1, agent, e3)], G).
 
 coder_e(Opts, R) :-
-    graphe_echeance(G), coder(essai, G, exhaustif, [k(connaissances_essai), normaliser(non)|Opts], R).
+    graphe_echeance(G), adaptation_04:k04(connaissances_essai, [fr, essai], K),
+    coder(essai, G, exhaustif, [k(K), normaliser(non)|Opts], R).
 
 :- begin_tests(echeance_codage, [setup(index_echeance)]).
 
