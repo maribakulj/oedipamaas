@@ -199,6 +199,11 @@ def taille(g, q):
 
 
 def main():
+    if "--noyau" in sys.argv and sys.argv[sys.argv.index("--noyau") + 1] == "0.4":
+        # NOYAU 0.4 : voir differentiel_04.py (générateur, export, interface d'appel des moteurs)
+        import differentiel_04
+        i = sys.argv.index("--noyau")
+        return differentiel_04.main(sys.argv[1:i] + sys.argv[i + 2:])
     ap = argparse.ArgumentParser()
     ap.add_argument("-n", type=int, default=500)
     ap.add_argument("--graine", type=int, default=20261126)
