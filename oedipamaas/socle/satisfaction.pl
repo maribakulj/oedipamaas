@@ -21,7 +21,9 @@
         K        le module de connaissances 0.4 (docs/NOYAU_0_4.md, § 1) : sens/4, concept/1, sous/2, inclus/2,
                  exhaustif/1, fondement/2, version/1, cle_de_nom/2, alias/2, distincts_documentes/3
                  (et, facultatif, retenu/3 : K:retenu(L, Cat, Mot), des sens existent mais ne sont pas visibles ; absent,
-                 il se lit comme vide ; correction 9 : le repli mot(L, W) d'un mot retenu n'est pas exhaustif)
+                 il se lit comme vide ; correction 9 : le repli mot(L, W) d'un mot retenu n'est pas exhaustif ;
+                 et, facultatif, lexique_partiel/1 : K:lexique_partiel(L), dans la langue L un mot sans sens/4 peut avoir des
+                 sens hors du périmètre de K, son repli est traité comme celui d'un mot retenu (correction 13) ; absent, vide)
         Graphe   la liste des assertions d'un document, validée (assertions:valider/2) ; invalide : une erreur
                  graphe_invalide(Erreurs)
         Requete  requete(Id, Formule), bien formée ; sinon une erreur requete_mal_formee(Id, Erreurs)
@@ -225,6 +227,9 @@ avec_session(K, Opts, Goal) :-
     ;   call(Goal)
     ).
 cache_actif :- \+ nb_current(noyau_memo, non).
+% une table ne se lit ni ne s'écrit que pour une clé close : le hachage d'une clé non close reste libre, et l'entrée écrite
+% s'unifierait ensuite avec toute clé (une catégorie libre servirait pour toutes les catégories). Sinon : le calcul seul.
+table_cle(Cle) :- cache_actif, ground(Cle).
 
 % pour les autres modules du noyau (codage.pl) : la session de K (ses tables, invalidées si K a changé) et sa signature
 ouvrir_session(K) :- verifier_session(K).
@@ -235,12 +240,20 @@ verifier_session(K) :-
     (   t_sig(K, Sig0), Sig0 == Sig -> true
     ;   purger_k(K), retractall(t_sig(K, _)), assertz(t_sig(K, Sig))
     ).
-signature_k(K, sig(V, Gs)) :-
+% La signature de K : sa version (lue d'abord : un K paresseux se charge à cet appel), la génération de chaque prédicat de
+% l'interface, et l'ensemble de ses prédicats définis dans le module (nombre et génération la plus récente : toute
+% assertion, toute rétractation, tout rechargement d'un prédicat de K, interface ou auxiliaire, la change ; un prédicat
+% effacé ou ajouté aussi).
+signature_k(K, sig(V, Gs, Tous)) :-
     K:version(V),
-    findall(N/A-G, ( member(N/A, [sens/4, concept/1, sous/2, inclus/2, exhaustif/1, fondement/2, perimetre/1, retenu/3, cle_de_nom/2,
+    findall(N/A-G, ( member(N/A, [sens/4, concept/1, sous/2, inclus/2, exhaustif/1, fondement/2, perimetre/1, retenu/3, lexique_partiel/1, cle_de_nom/2,
                                   alias/2, distincts_documentes/3]),
                      functor(H, N, A),
-                     ( predicate_property(K:H, last_modified_generation(G0)) -> G = G0 ; G = absent ) ), Gs).
+                     ( predicate_property(K:H, last_modified_generation(G0)) -> G = G0 ; G = absent ) ), Gs),
+    findall(G, ( current_predicate(_, K:H), \+ predicate_property(K:H, imported_from(_)),
+                 predicate_property(K:H, last_modified_generation(G)) ), Gens),
+    length(Gens, Nb), max_list([0|Gens], Max),
+    Tous = predicats(Nb, Max).
 % les clés des tables sont K-Fait, K-Rel-A, K-L-Cat-W, K-LT-LQ-Cat-W-T, … : des « - » emboîtés à gauche, K le plus à gauche
 purger_k(K) :-
     forall(member(Tab, [t_fond, t_pas, t_dij, t_dij_ok, t_reach, t_reach_liste, t_reach_ok, t_sens, t_noeuds, t_exh,
@@ -252,7 +265,7 @@ cle_de_k(K, Cle) :- ( nonvar(Cle), Cle = G-_ -> cle_de_k(K, G) ; Cle == K ).
 
 % cache(+Table, +Cle, -Val, :Calcul) : la valeur de la table pour la clé (close), ou le calcul (déterministe), écrit entier
 cache(Tab, Cle, Val, Calcul) :-
-    (   cache_actif
+    (   table_cle(Cle)
     ->  term_hash(Cle, H), Lu =.. [Tab, H, Cle, V0],
         (   call(Lu) -> Val = V0
         ;   once(Calcul), Ecrit =.. [Tab, H, Cle, Val], assertz(Ecrit)
@@ -294,7 +307,8 @@ nature_faits(K, Faits, Nat) :-
 % retenu : le repli d'un mot que K dit RETENU (K:retenu(L, Cat, W) : des sens existent dans les ressources mais ne sont pas
 % visibles dans ce mode ; NOYAU 0.4, correction 9). Le repli est encore {mot(L, W)}, mais il n'est PAS exhaustif : R1 y
 % ajoute sens_inventorie(O, W), et une négation qui le touche n'est jamais certaine (au mieux negation_autre_sens). Un K sans
-% retenu/3 se lit comme si retenu/3 était vide.
+% retenu/3 se lit comme si retenu/3 était vide. Correction 13 : sous K:lexique_partiel(L), le repli de tout mot de la langue L
+% sans sens/4 est lui aussi de nature retenu ; un K sans lexique_partiel/1 se lit comme si lexique_partiel/1 était vide.
 sens_mot(K, L, Cat, W, Ss, SK) :-
     cache(t_sens, K-L-Cat-W, Ss-SK, sens_calcul(K, L, Cat, W, Ss, SK)).
 sens_calcul(K, L, Cat, W, Ss, SK) :-
@@ -303,8 +317,15 @@ sens_calcul(K, L, Cat, W, Ss, SK) :-
     ;   Ss = [mot(L, W)], ( mot_retenu(K, L, Cat, W) -> SK = retenu ; SK = repli )
     ).
 mot_retenu(K, L, Cat, W) :-
-    predicate_property(K:retenu(_, _, _), defined),
-    once(K:retenu(L, Cat, W)).
+    (   predicate_property(K:retenu(_, _, _), defined), once(K:retenu(L, Cat, W)) -> true
+    ;   lexique_partiel_k(K, L)
+    ).
+% K:lexique_partiel(L) (NOYAU 0.4, correction 13) : dans la langue L, un mot sans sens/4 peut avoir des sens hors du périmètre
+% de K. Son repli est alors traité comme celui d'un mot retenu sans sens visible (même chemin : SK = retenu). Un K qui ne la
+% définit pas vaut lexique_partiel vide.
+lexique_partiel_k(K, L) :-
+    predicate_property(K:lexique_partiel(_), defined),
+    once(K:lexique_partiel(L)).
 
 % Noeuds(L, Cat, T) : {T} si K:concept(T), sinon Sens(L, Cat, T) ; NK : noeud | k | repli. Le nœud d'une lecture
 % (au_sens) est noeud(S) : S lui-même, sans interroger K.
@@ -378,7 +399,7 @@ cout_fin(K, _, _, _, _, k, LQ, Cat, T, N, E) :- !, ( fait_certain(K, [], sens(LQ
 cout_fin(_, _, _, _, _, _, _, _, _, _, 0).
 
 etiquettes_vers(K, S0, Ns, Cands) :-
-    (   cache_actif
+    (   table_cle(K-S0-Ns)
     ->  ensure_dij(K, S0),
         findall(N-L, ( member(N, Ns), term_hash(K-S0-N, H), t_dij(H, K-S0-N, L) ), Cands)
     ;   dij_calcul(K, S0, Pairs),
@@ -418,13 +439,13 @@ dij_pousser(Vus, C, Len, P, p(B, _, Ct), H0, H) :-
 % reach_mem(+K, +Mode, +P, +N, +S) : S est atteint depuis N (réflexivement)
 reach_mem(K, Mode, P, N, S) :-
     (   N == S -> true
-    ;   P == [], cache_actif
+    ;   P == [], table_cle(K-Mode-N-S)
     ->  ensure_reach(K, Mode, N), term_hash(K-Mode-N-S, H), t_reach(H, K-Mode-N-S, _)
     ;   reach_calcul(K, Mode, P, N, Xs), memberchk(S, Xs)
     ).
 % reach_liste(+K, +Mode, +P, +N, -Xs) : les nœuds atteints depuis N (N compris), triés
 reach_liste(K, Mode, P, N, Xs) :-
-    (   P == [], cache_actif
+    (   P == [], table_cle(K-Mode-N)
     ->  ensure_reach(K, Mode, N), term_hash(K-Mode-N, H), t_reach_liste(H, K-Mode-N, Xs)
     ;   reach_calcul(K, Mode, P, N, Xs)
     ).

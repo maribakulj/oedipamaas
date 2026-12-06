@@ -61,7 +61,13 @@
 
 :- dynamic dossier_charge/1, k_version/1, k_mode/1, k_usage/1, k_manifeste/1,
            k_perimetre/1, n_sens/4, n_concept/1, n_inclus/4, n_alias/2, n_distincts/3, n_sans_appui/6, n_qualif/3, n_hdoc/2,
-           n_dist_ind/5, n_ambigue/3, n_retenu/5, n_exh/3, n_fond/2, n_lexique_partiel/1, cache_cle/2.
+           n_dist_ind/5, n_ambigue/3, n_retenu/5, n_exh/3, n_fond/2, n_lexique_partiel/1.
+
+% Le mémo des clés d'un mot (cles_du_mot/2) est rempli à la demande, pendant les requêtes : il vit dans un module à part,
+% pas dans celui de K. Le noyau tient la génération de chaque prédicat du module de K pour sa signature (satisfaction.pl,
+% signature_k/2 : une table de session n'est valable que pour la signature où elle a été calculée) ; un mémo qui y
+% serait écrit changerait cette signature à chaque mot nouveau et viderait les tables à chaque document.
+:- dynamic connaissances_k_memo:cache_cle/2.
 
 % --- le chargement -------------------------------------------------------------------------------------------------------
 charger(Dossier) :-
@@ -94,7 +100,7 @@ charger(Dossier) :-
     retractall(n_inclus(_, _, _, _)), retractall(n_alias(_, _)),
     retractall(n_distincts(_, _, _)), retractall(n_sans_appui(_, _, _, _, _, _)), retractall(n_qualif(_, _, _)),
     retractall(n_hdoc(_, _)), retractall(n_dist_ind(_, _, _, _, _)), retractall(n_ambigue(_, _, _)),
-    retractall(n_retenu(_, _, _, _, _)), retractall(n_lexique_partiel(_)), retractall(cache_cle(_, _)),
+    retractall(n_retenu(_, _, _, _, _)), retractall(n_lexique_partiel(_)), retractall(connaissances_k_memo:cache_cle(_, _)),
     memberchk(k_nomme(_, _, _, _, Perimetre, _), Faits),
     version_de_k(HK, Mode, Perimetre, Usage, V),
     assertz(k_perimetre(Perimetre)),
@@ -325,12 +331,12 @@ fusion_prov(Ps, prov_k(Items, Jugs)) :-
     findall(J, ( member(prov_k(_, Js), Ps), member(J, Js) ), Jugs0), sort(Jugs0, Jugs).
 
 cles_du_mot(W, Cles) :-
-    (   cache_cle(W, Cs) -> Cles = Cs
+    (   connaissances_k_memo:cache_cle(W, Cs) -> Cles = Cs
     ;   cle_recherche(W, K1),
         atomic_list_concat(Ps, '_', W), atomic_list_concat(Ps, ' ', W2),
         atomic_list_concat(Qs, '-', W), atomic_list_concat(Qs, ' ', W3),
         findall(K, ( member(X, [W2, W3]), X \== W, cle_recherche(X, K) ), Ks),
-        sort([K1|Ks], Cles), assertz(cache_cle(W, Cles))
+        sort([K1|Ks], Cles), assertz(connaissances_k_memo:cache_cle(W, Cles))
     ).
 
 % sous = inclus dans le K compilé : la lexicalisation n'est plus un pas (E2), et la hiérarchie documentaire n'en est pas un

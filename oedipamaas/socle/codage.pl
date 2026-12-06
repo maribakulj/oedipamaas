@@ -129,7 +129,8 @@ cles_du_graphe(K, L, G, Cs) :-
     findall(Cat-W, mot_du_graphe(G, Cat, W), CW0), sort(CW0, CW),
     findall(X, ( member(Cat-W, CW), satisfaction:noeuds_de_type(K, L, Cat, W, S0s), member(S0, S0s), atteint(K, S0, X) ), Xs0),
     sort(Xs0, Xs),
-    findall(mot(T), ( member(X, Xs), type_de_noeud(K, L, X, T) ), Cm),
+    index_inverse(K, L),                          % une fois par document : la signature de K se calcule à chaque appel
+    findall(mot(T), ( member(X, Xs), inv_noeud(K, L, X, T) ), Cm),
     append([[toujours], Cn, Cm], Cs0), sort(Cs0, Cs).
 mot_du_graphe(G, n, W) :- member(entite(_, W, _), G), atom(W), W \== nom_propre.
 mot_du_graphe(G, a, W) :- member(propriete(_, _, W, _), G), atom(W).
@@ -150,8 +151,8 @@ atteints(K, Front, Vus, Xs) :-
 % les types de l'index dont X est un nœud : l'index inverse (K, langue) -> nœud -> types, construit une fois par K et par
 % langue (un fait par couple) et refait quand K change (sa version ou ses prédicats : satisfaction:signature_de_k/2) ou quand l'index change (reindexer/0)
 :- dynamic inv_noeud/4, inv_pret/3.      % inv_noeud(K, L, Noeud, T) ; inv_pret(K, L, Signature)
-type_de_noeud(K, L, X, T) :- index_inverse(K, L), inv_noeud(K, L, X, T).
 index_inverse(K, L) :-
+    must_be(atom, K), must_be(atom, L),                  % le fait inv_pret(K, L, Sig) d'une langue libre vaudrait pour toute langue
     satisfaction:signature_de_k(K, SigK),
     ( predicate_property(cle(_, _, _), last_modified_generation(Gi)) -> true ; Gi = 0 ),     % l'index change : les types aussi
     Sig = SigK-Gi,

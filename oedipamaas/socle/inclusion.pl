@@ -233,6 +233,7 @@ k_etendu(K, Ke) :-
                                                                                   ; K:fondement(F, Fo) ) ),
                              ( perimetre(P) :- K:perimetre(P) ),
                              ( retenu(L, C, W) :- predicate_property(K:retenu(_, _, _), defined), K:retenu(L, C, W) ),
+                             ( lexique_partiel(L) :- predicate_property(K:lexique_partiel(_), defined), K:lexique_partiel(L) ),
                              ( cle_de_nom(N, C) :- ( atom(N), atom_concat('$cle:', C0, N) -> C = C0 ; K:cle_de_nom(N, C) ) ),
                              ( alias(A, B) :- K:alias(A, B) ),
                              ( distincts_documentes(A, B, S) :- K:distincts_documentes(A, B, S) ),
