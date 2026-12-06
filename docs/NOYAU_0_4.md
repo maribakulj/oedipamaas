@@ -23,6 +23,25 @@ Ils restent dans le cadre des décisions de la propriétaire du 06/12 ; ce qui r
   de toute mesure de rappel. Cela applique la demande de la propriétaire de conserver les résultats conditionnels (D32 tient :
   le statut reste `incomplet`).
 
+## Les précisions de l'orchestrateur (06/12, après la lecture du banc de tests)
+
+Six points que le contrat laissait ouverts, relevés par l'ingénieur de tests ; ils valent pour les deux moteurs, le vérificateur et l'oracle.
+1. **L'arité.** `satisfaction:solutions_classees/5` et la vue du moteur de référence prennent les options en dernier argument,
+   dont `langue_requete(LQ)` (obligatoire) : `solutions_classees(K, G, Q, Options, Vue)`. La forme `/4` de 0.3 n'existe plus pour 0.4.
+2. **Les faits de `negation_non_etablie` (§ 3.3).** `Faits` compte aussi les faits `sens(…)` des deux nœuds du couple, quand ce sont
+   des faits de K non certains (même définition des faits d'un chemin qu'au § 3.1).
+3. **INC-4 (§ 2).** « Aucune `negation_non_etablie` de la preuve ne trouve de couple relié » se lit : pour chaque négation N dont
+   l'hypothèse `negation_non_etablie(L, A, Faits)` figure dans la preuve, en tenant pour certains les faits des hypothèses
+   `connaissance(…)` de la preuve, aucun couple (n, s) de N n'est relié par des pas certains ; sinon la preuve réunit des
+   hypothèses incompatibles.
+4. **Le sens témoin S0 d'une couverture (§ 3.2).** Il n'a pas de règle propre : il fait partie de l'appui
+   (`couverture(W, S0, Chemins)`), donc du rangement des candidats (nombre d'hypothèses, puis ordre standard de
+   (Hypothèses, Appui)) ; la première combinaison conjointe (INC-1) le fixe. Le cas c28 en découle.
+5. **Les raisons de rejet (§ 5).** Une nature changée en `lecture_sens` et une hypothèse `sens_suppose` en trop sont rejetées
+   par le contrôle `hypotheses` (V1 pour la nature, V5 pour l'ensemble).
+6. **INV-X1 (§ 1.3).** Lu à la lettre : un `exhaustif` de fondement `attestee` n'a que des membres de fondement `attestee` ; un
+   inventaire dont un membre est fondé par un postulat ne peut être déclaré exhaustif que par un postulat.
+
 ## 0. Écarts à des textes existants, et pourquoi
 
 - **E1. `K:sens/3` devient `K:sens/4` (langue), et les inventaires sont par (langue, catégorie, mot)** (P4). Cela
