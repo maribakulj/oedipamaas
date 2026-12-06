@@ -5,6 +5,7 @@ docs/mesures/MESURE_INITIALE_BANCS.md).
     python3 outils/bancs/mesurer_moteur.py [--dev DIR] [--base DIR] [--sortie RESULTATS.json] [--cas ID,ID…]
                                            [--representabilite JUGEMENTS.json] [--reference REFERENCE.json]
                                            [--brut BRUT.json] [--tableaux TABLEAUX.md]
+                                           [--k historique|DOSSIER [--k-convention d30] [--k-essai]] [--ecraser]
 
 Pour chaque cas et chaque variante :
   - le graphe du lecteur (le lecteur actuel, UDPipe 1 par défaut) ;
@@ -21,6 +22,14 @@ Pour chaque cas et chaque variante :
 
 Les fichiers de cas ne sont que lus : leurs empreintes SHA-256 sont prises avant et après, et la mesure échoue si
 elles changent. Rien n'est jugé ici, et aucune référence n'est révisée d'après les sorties.
+
+Le K (NOYAU 0.4, docs/NOYAU_0_4.md, § 1 ; outils/noyau/choix_k.pl) : par défaut l'adaptateur du K historique sans convention
+(comme la commande publique) ; --k-convention d30 : les conventions D30 de la comparaison avec 0.3 ; --k DOSSIER : un K nommé,
+compilé, en attestees_seules ou en complet (--k-essai si son manifeste porte usage(tests)). versions.k_mode le dit. Chaque
+texte porte sa langue (LT) et celle de la requête (LQ : celle de la compilation de la définition, l'anglais), ses natures
+d'hypothèses et son statut inconditionnel ou conditionnel (noyau.etablissement). Une sortie qui existe n'est jamais
+réécrite (--ecraser pour le permettre) ; une paire dont la mesure échoue (noyau.etape = mesure) fait échouer l'outil, après
+avoir écrit la sortie : l'échec n'est jamais masqué.
 
 --brut : reprend une sortie du moteur déjà calculée (la sortie brute de mesurer_moteur.pl, ou un RESULTATS.json
 précédent), pour refaire les comptes (une représentabilité, une référence nouvelles) sans relancer le moteur."""
@@ -137,12 +146,12 @@ def entree(cas):
     return out
 
 
-def lancer(base, cas):
+def lancer(base, cas, options_k=()):
     env = dict(os.environ, LANG="C.UTF-8", LC_ALL="C.UTF-8")
     with tempfile.TemporaryDirectory() as t:
         e, s = pathlib.Path(t) / "entree.json", pathlib.Path(t) / "brut.json"
         e.write_text(json.dumps(entree(cas), ensure_ascii=False), encoding="utf-8")
-        p = subprocess.run(["swipl", str(ICI / "mesurer_moteur.pl"), base, str(e), str(s)], env=env,
+        p = subprocess.run(["swipl", str(ICI / "mesurer_moteur.pl"), base, str(e), str(s), *options_k], env=env,
                            capture_output=True, text=True)
         journal = [l for l in p.stderr.splitlines() if not l.startswith("Warning")]
         if p.returncode != 0 or not s.exists():
@@ -165,7 +174,7 @@ def version_moteur():
             "reglages_du_moteur": reglages,
             "moteur_modifie_localement": bool(modifs), "modifications_du_moteur": modifs.splitlines() if modifs else [],
             "outils_de_mesure": {f: hashlib.sha256((ICI / f).read_bytes()).hexdigest()
-                                 for f in ["mesurer_moteur.py", "mesurer_moteur.pl", "adaptateur_scene.pl"]}}
+                                 for f in ["mesurer_moteur.py", "mesurer_moteur.pl", "adaptateur_scene.pl", "../noyau/choix_k.pl"]}}
 
 
 def a_un_atome(faits):
@@ -269,7 +278,7 @@ def assembler(cas, brut, jugements, reference):
             if a is not None and ax is None:
                 ax = list(axes(a))
             elems.append({
-                "n": n, "langue": t["langue"], "variation": x.get("variation", "base"), "sorte": x.get("sorte"),
+                "n": n, "langue": t["langue"], "langue_requete": t.get("langue_requete"), "variation": x.get("variation", "base"), "sorte": x.get("sorte"),
                 "description": x["description"],
                 "statut_c": st, "noyau": t["noyau"], "statut_b": b, "hypotheses_b": x.get("hypotheses_attendues", []),
                 "c_contre_b": comparer(st, b), "surete_stricte_b": surete_stricte(st, b),
@@ -289,7 +298,8 @@ def assembler(cas, brut, jugements, reference):
             "id": c["id"], "famille": c["famille"], "langue": c["langue"], "sorte": c["sorte"],
             "definition": c["definition"], "extensions_requises": ext,
             "adaptateur": {k: d[k] for k in ["net", "chemin_reel", "limites", "statut_compilation", "raisons",
-                                             "famille", "suffisante", "necessaire", "faits", "phrases", "temps"]},
+                                             "famille", "suffisante", "necessaire", "faits", "phrases", "temps"]}
+                          | ({"langue_requete": d["langue_requete"]} if "langue_requete" in d else {}),
             "defauts_de_la_requete": defauts_de_la_requete(d),
             "representabilite": rep, "elements": elems,
         })
@@ -360,6 +370,13 @@ def resume(sortie):
     R["surete_stricte_a"] = (sum(bool(e["surete_stricte_a"]) for _, e in tous)
                              if any(e["statut_a"] is not None for _, e in tous) else "a_remplir")
     R["echecs_par_etape"] = cnt(e["echec"] or "aucun" for _, e in tous)
+    # NOYAU 0.4 : le statut inconditionnel ou conditionnel, et les natures d'hypothèses (par signature : l'ensemble de ses natures)
+    R["etablissement"] = cnt(e["noyau"].get("etablissement", "non_etabli") for _, e in tous)
+    R["etablissement_par_langue"] = {l: dict(collections.Counter(e["noyau"].get("etablissement", "non_etabli")
+                                                                 for _, e in tous if e["langue"] == l)) for l in ("en", "fr")}
+    R["signatures_des_hypotheses"] = cnt(" + ".join(e["noyau"].get("natures_hypotheses") or []) or "aucune"
+                                         for _, e in tous if e["noyau"].get("etablissement") == "conditionnel")
+    R["langues_de_la_requete"] = cnt(e["noyau"].get("langues", {}).get("requete", "?") for _, e in tous)
     # les inconnues : combien d'atomes de la suffisante sont satisfaits, par langue du texte
     diag = {}
     for l in ("en", "fr"):
@@ -498,7 +515,16 @@ def main():
     ap.add_argument("--reference", default=REFERENCE)
     ap.add_argument("--brut", default=None)
     ap.add_argument("--tableaux", default=None)
+    ap.add_argument("--k", default=None, help="historique (défaut) ou le dossier d'un K compilé")
+    ap.add_argument("--k-convention", dest="k_convention", default=None, choices=["d30"],
+                    help="avec le K historique : les conventions D30 de la comparaison avec 0.3")
+    ap.add_argument("--k-essai", dest="k_essai", action="store_true", help="accepte un K d'usage tests")
+    ap.add_argument("--ecraser", action="store_true", help="écrit sur une sortie qui existe (jamais par défaut)")
     a = ap.parse_args()
+    if pathlib.Path(a.sortie).exists() and not a.ecraser:
+        sys.exit(f"{a.sortie} existe : une mesure ancienne ne se réécrit pas ; choisir un nouveau fichier (--sortie), ou --ecraser")
+    options_k = (["--k", a.k] if a.k else []) + (["--k-convention", a.k_convention] if a.k_convention else []) \
+        + (["--k-essai"] if a.k_essai else [])
     avant = empreintes(a.dev)
     ids = set(a.cas.split(",")) if a.cas else None
     cas = charger_cas(a.dev, ids)
@@ -512,7 +538,7 @@ def main():
         if "cas" in b:
             debut = b.get("date", debut)
     else:
-        brut, journal = lancer(a.base, cas)
+        brut, journal = lancer(a.base, cas, options_k)
         vm = version_moteur()
     apres = empreintes(a.dev)
     if avant != apres:
@@ -537,6 +563,10 @@ def main():
     if a.tableaux:
         pathlib.Path(a.tableaux).write_text(tableaux(R, sortie), encoding="utf-8")
     print(f"{R['n_cas']} cas, {R['n_elements']} textes ; (c) : {R['statut_c']} ; (c)/(b) : {R['c_contre_b']}")
+    if not a.brut:
+        echecs = [f"{c['id']}#{e['n']}" for c in sortie for e in c["elements"] if e["noyau"].get("etape") == "mesure"]
+        if echecs:
+            sys.exit(f"la mesure a échoué pour {len(echecs)} textes (sortie écrite, journal dans son champ « journal ») : {', '.join(echecs[:10])}")
 
 
 if __name__ == "__main__":
