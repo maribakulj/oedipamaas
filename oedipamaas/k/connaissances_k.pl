@@ -1,7 +1,7 @@
 :- encoding(utf8).
 /*  Le module de connaissances du noyau 0.4 pour K compilé (docs/NOYAU_0_4.md, § 1 ; docs/SPECIFICATION_K.md, § 7.1) :
 
-        K:sens/4, K:concept/1, K:sous/2, K:inclus/2, K:exhaustif/1, K:fondement/2, K:perimetre/1, K:version/1,
+        K:sens/4, K:retenu/3, K:concept/1, K:sous/2, K:inclus/2, K:exhaustif/1, K:fondement/2, K:perimetre/1, K:version/1,
         K:cle_de_nom/2, K:alias/2, K:distincts_documentes/3 (ces trois-là inchangés en tranche 1)
 
     CHARGEMENT. `charger/1` lit la sortie de oedipamaas/k/construire.pl (manifeste.pl, k.pl, violations.pl) avec la lecture
@@ -25,12 +25,15 @@
         l'édition Prolog d'un synset de WordNet, un identifiant atomique sinon ('aat:300375726'), ou `ouvert(Id)` (mode `complet`
         seulement). Mode `attestees_seules` : un (langue, catégorie, clé) dont un sens n'est pas certain n'a AUCUN sens (mot
         retenu, lisible par `mot_retenu/5`) ; inventaires par langue (E1) ;
+      - retenu(L, Cat, Mot) : dans la langue L, des sens de Mot existent dans les ressources mais ne sont pas visibles dans ce mode
+        (point 9 des corrections de l'orchestrateur) ; K calcule lui-même la clé, comme pour sens/4. Définie pour chaque (langue,
+        catégorie, clé) retenu en `attestees_seules` ; vide en `complet`. Un mot retenu n'a ni sens/4 ni exhaustif/1 (INV-K4) ;
       - concept(N) : les nœuds ; sous(A, B) = inclus(A, B) : la lexicalisation n'est plus un pas ;
       - exhaustif(sens(L, Cat, Mot)) : uniquement d'une source déclarée (relation `exhaustivite`, postulat, règle d'exhaustivité) ;
       - fondement(Fait, F) : exactement un fondement par fait visible (attestee/1, postulat/2, hypothese/3) ; `attestees_seules`
         ne rend jamais d'hypothèse ;
       - cle_de_nom, alias, distincts_documentes : sur des clés de noms, attestés seulement (tranche 1).  */
-:- module(connaissances_k, [ sens/4, concept/1, sous/2, inclus/2, exhaustif/1, fondement/2, perimetre/1,
+:- module(connaissances_k, [ sens/4, retenu/3, concept/1, sous/2, inclus/2, exhaustif/1, fondement/2, perimetre/1,
                              cle_de_nom/2, alias/2, distincts_documentes/3, version/1,
                              charger/1, dossier_charge/1,
                              qualification/6, statut_effectif/3, hierarchie_documentaire/2, distinction_individus/5,
@@ -255,6 +258,17 @@ sens(L, Cat, W, S) :-
     \+ ( member(Cle, Cles), n_retenu(L, Cat, Cle, _, _) ),
     findall(N, ( member(Cle, Cles), n_sens(L, Cat, Cle, N) ), Ns0), sort(Ns0, Ns),
     member(S, Ns).
+
+% retenu(L, Cat, W) : dans la langue L, des sens de W existent dans les ressources mais ne sont pas visibles dans ce mode ; vide hors
+% `attestees_seules` (aucun mot_retenu_k n'est compilé) ; la clé est calculée par K, comme pour sens/4 ; le mot lui-même (atome) est
+% donné, comme pour sens/4 et exhaustif/1
+retenu(L, Cat, W) :-
+    atom(W), ensure,
+    (   nonvar(L), nonvar(Cat) -> true
+    ;   findall(L0-C0, n_retenu(L0, C0, _, _, _), Ps0), sort(Ps0, Ps), member(L-Cat, Ps)
+    ),
+    cles_du_mot(W, Cles),
+    \+ \+ ( member(Cle, Cles), n_retenu(L, Cat, Cle, _, _) ).
 
 concept(N) :- ensure, n_concept(N).
 

@@ -11,6 +11,9 @@
     K:fondement/2, les chemins canoniques, la couverture (R1) et le sens supposé (R2), les négations certaines,
     possibles par lecture et possibles par connaissance (§ 3.3), les incompatibilités INC-1 à INC-4, et la preuve 0.4
     (§ 4). Les noms propres restent ceux de 0.3 (clés, K:alias/2, K:distincts_documentes/3 ; tranche 2 pour le reste).
+    Corrections de l'orchestrateur après l'audit de sûreté (NOYAU_0_4.md, points 7 à 9) : INC-4 recalcule le classement des
+    négations non établies selon le § 3.3 et couvre les prémisses des contraintes ; un mot retenu (K:retenu/3, vide si K ne la
+    définit pas) a un repli mot(L, W) qui n'est pas exhaustif (sens_inventorie, négation au mieux possible par lecture).
 
     vue_reference(+K, +Graphe, +Requete, +Options, -Vue)    vue(Certifiables, Contradictoires, NonCertifiees, Fausses)
         Certifiables : liste de cert(Classe, Sigma, Selection), Classe = vraie | sous_hypotheses([hyp(Nature, Contenu), …])
@@ -172,6 +175,9 @@ sens_k(ctx(K, _, _, _, _), L, Cat, W, Ss) :-
     findall(N, K:sens(L, Cat, W, N), Ns), sort(Ns, S1),
     (   S1 == [] -> Ss = [mot(L, W)] ; Ss = S1 ).
 repli(ctx(K, _, _, _, _), L, Cat, W) :- \+ K:sens(L, Cat, W, _).
+% K:retenu(L, Cat, W) : des sens de W existent dans les ressources mais ne sont pas visibles dans ce mode (NOYAU 0.4, point 9) ;
+% un K qui ne définit pas retenu/3 (mode `complet`, adaptateur historique) vaut retenu/3 vide
+retenu_k(K, L, Cat, W) :- predicate_property(K:retenu(_, _, _), defined), K:retenu(L, Cat, W).
 % Noeuds(L, Cat, T) : T lui-même si c'est un nœud de K (ou, en interne, noeud(N)), sinon ses sens
 noeuds_k(C, L, Cat, T, Ns) :-
     C = ctx(K, _, _, _, _),
@@ -179,12 +185,13 @@ noeuds_k(C, L, Cat, T, Ns) :-
     ;   K:concept(T) -> Ns = [T]
     ;   sens_k(C, L, Cat, T, Ns)
     ).
-% l'inventaire des nœuds d'un type est certainement complet : un nœud, un repli, ou un exhaustif certain
+% l'inventaire des nœuds d'un type est certainement complet : un nœud, un repli (sauf celui d'un mot retenu : des sens
+% ont été retirés, l'inventaire n'est pas complet), ou un exhaustif certain
 exhaustif_certain(C, L, Cat, T) :-
     C = ctx(K, _, _, _, _),
     (   T = noeud(_) -> true
     ;   K:concept(T) -> true
-    ;   repli(C, L, Cat, T) -> true
+    ;   repli(C, L, Cat, T) -> \+ retenu_k(K, L, Cat, T)
     ;   K:exhaustif(sens(L, Cat, T)), certain(C, exhaustif(sens(L, Cat, T)))
     ).
 
@@ -235,7 +242,8 @@ liens_lex(C, Cat, W, T, O, Liens) :-
     ->  pairs_values(SPs, Chs),                                                        % R1 : la couverture
         findall(F, ( member(P, Chs), faits_chemin(C, Cat, W, T, P, Fs), member(F, Fs) ), Fs0), sort(Fs0, Fs1),
         hyps_faits(C, Fs1, Hk),
-        (   repli(C, LT, Cat, W) -> He = []
+        (   repli(C, LT, Cat, W)
+        ->  ( retenu_k(K, LT, Cat, W) -> He = [hyp(inventaire_non_exhaustif, sens_inventorie(O, W))] ; He = [] )
         ;   I = sens(LT, Cat, W),
             (   K:exhaustif(I) -> ( certain(C, exhaustif(I)) -> He = [] ; hyps_faits(C, [exhaustif(I)], He) )
             ;   He = [hyp(inventaire_non_exhaustif, sens_inventorie(O, W))]
@@ -515,17 +523,17 @@ lien_de(_, role, _, _, egal, [], nolex).
 
 % les combinaisons de candidats, dans l'ordre lexicographique des atomes ; la première qui satisfait les
 % incompatibilités INC-1 à INC-4 (hypothèses des contraintes comprises)
-choisir_candidats(C, S, Css, Hc, Co, Hs) :-
+choisir_candidats(C, S, Css, Jc, Hc, Co, Hs) :-
     findall(Co0, combinaison(Css, Co0), Cos),
     member(Co, Cos),
     findall(H, ( member(cand(_, _, _, Hx), Co), member(H, Hx) ), Hs1), append(Hc, Hs1, Hs2), sort(Hs2, Hs),
-    compatibles(C, S, Co, Hs), !.
+    compatibles(C, S, Co, Jc, Hs), !.
 combinaison([], []).
 combinaison([Cs|Css], [Cd|Co]) :- member(_-Cd, Cs), combinaison(Css, Co).
 
 % --- Les incompatibilités, d'après NOYAU 0.4, § 2 --------------------------------------------------------------------
 
-compatibles(C, S, Co, Hs) :- inc1(Co), inc2(C, S, Co), inc3(C, Hs), inc4(C, S, Co, Hs).
+compatibles(C, S, Co, Jc, Hs) :- inc1(Co), inc2(C, S, Co), inc3(C, Hs), inc4(C, S, Co, Jc, Hs).
 occurrences(Co, Os) :- findall(Oc, ( member(cand(_, Oc, _, _), Co), Oc = occ(_, _, _, _, _) ), Os).
 % INC-1 : une occurrence, un sens témoin
 inc1(Co) :- occurrences(Co, Os), forall(( member(occ(O, _, _, S1, _), Os), member(occ(O, _, _, S2, _), Os) ), S1 == S2).
@@ -550,20 +558,23 @@ inc3(C, Hs) :-
          sens_k(C, LT, Cat, W2, Ws), noeuds_k(C, L1, Cat, T1, N1), noeuds_k(C, L2, Cat, T2, N2),
          forall(member(Sw, Ws), ( inclut_tous(C, N1, Sw) ; inclut_tous(C, N2, Sw) )) ).
 inclut_tous(C, Ns, S) :- forall(member(N, Ns), atteint_inclus(C, tout, N, S)).
-% INC-4 : en tenant pour certains les faits des hypothèses de connaissance de la preuve, aucune prémisse citée ne devient
-% niée de façon certaine, et aucune négation_non_etablie ne trouve un couple relié par des pas certains
-inc4(C, S, Co, Hs) :-
+% INC-4 (NOYAU 0.4, point 7 : lecture B ; point 8) : en tenant pour certains les faits des hypothèses de connaissance de la
+% preuve, (a) aucune prémisse citée ne devient niée de façon certaine : l'atome, l'assertion reformée, l'existence des
+% entités et l'événement des rôles des appuis, et l'existence des entités que citent les justifications des contraintes
+% (etablie(distinct(E1, E2)), nombre(E)) ; (b) aucune négation_non_etablie de la preuve ne devient certaine ni possible
+% par lecture (§ 3.3 : des pas inclus certains et des faits de sens certains)
+inc4(C, S, Co, Jc, Hs) :-
     C = ctx(K, G, LT, LQ, Ex),
     findall(F, member(hyp(_, connaissance(F, _, _)), Hs), Fs0), append(Ex, Fs0, Fs1), sort(Fs1, Fs),
     C2 = ctx(K, G, LT, LQ, Fs),
     forall(member(cand(_, _, prem(A, B, Es, Vs), _), Co), premisses_non_niees(C2, S, A, B, Es, Vs)),
+    forall(( member(_-j(_, J, _), Jc), entites_justifiees(J, Ej), member(E, Ej) ), \+ existence_niee(C2, E)),
     forall(member(hyp(_, negation_non_etablie(L, Ag, Faits)), Hs),
            \+ ( touche(C, Ag, Cat, T, _, W2, _), statut_neg(C, L, Cat, T, W2, connaissance(Faits)),
-                couple_relie_certain(C2, L, Cat, T, W2) )).
-% un couple (n, s) de la négation relié par des pas inclus certains (précision 3 de l'orchestrateur)
-couple_relie_certain(C, L, Cat, T, W2) :-
-    C = ctx(_, _, LT, _, _), noeuds_k(C, L, Cat, T, Ns), sens_k(C, LT, Cat, W2, Ws),
-    member(N, Ns), member(S, Ws), atteint_inclus(C, certain, N, S), !.
+                statut_neg(C2, L, Cat, T, W2, St2), memberchk(St2, [certaine, lecture]) )).
+% les entités dont l'existence est une prémisse citée d'une justification de contrainte
+entites_justifiees(etablie(distinct(E1, E2)), [E1, E2]).
+entites_justifiees(nombre(E), [E]).
 
 % --- La certification d'une sélection ----------------------------------------------------------------------------------
 
@@ -574,7 +585,7 @@ certifiable(C, Sel, S, Cl, Co, Jc) :-
     forall(member(_-Ct, PCs), ( lies(Ct, S), contrainte_val(C, S, Ct, X), memberchk(X, [v, h]) )),
     findall(P-j(Ct, J, Hx), ( member(P-Ct, PCs), justif_contrainte(C, S, Ct, J, Hx) ), Jc),
     findall(H, ( member(_-j(_, _, Hx), Jc), member(H, Hx) ), Hc0), sort(Hc0, Hc),
-    choisir_candidats(C, S, Css, Hc, Co, Hs),
+    choisir_candidats(C, S, Css, Jc, Hc, Co, Hs),
     ( Hs == [] -> Cl = vraie ; Cl = sous_hypotheses(Hs) ).
 
 % la justification d'une contrainte certifiable et ses hypothèses : celles de l'existence des entités qu'elle cite

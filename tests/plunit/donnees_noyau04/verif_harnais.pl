@@ -14,7 +14,7 @@ mutation(Id, Cas, Alt, Ctl) :- cas_0_4:mutation04(Id, Cas, Alt, Ctl).
 % les faits d'un K nommé (une base, ou une variante)
 faits_de(Nom, Fs) :- cas_0_4:k04(Nom, Fs), !.
 faits_de(Nom, Fs) :- cas_0_4:k04_variante(Nom, Base, Retirer, Ajouter), !,
-    faits_de(Base, Fs0), exclude([F]>>memberchk(F, Retirer), Fs0, Fs1), append(Fs1, Ajouter, Fs).
+    faits_de(Base, Fs0), exclude({Retirer}/[F]>>memberchk(F, Retirer), Fs0, Fs1), append(Fs1, Ajouter, Fs).
 
 % k_du_cas(+Cas, +Nom, -Module) : le module de K du cas, dans le mode du cas
 k_du_cas(Nom, Mode, Mod) :- k_nomme(Nom, Mode, Mod).
@@ -44,7 +44,7 @@ certain_w(att(_)). certain_w(post(_, _)).
 mode_filtre(complet, Fs, Fs) :- !.
 mode_filtre(attestees_seules, Fs0, Fs) :-
     findall(L-Cat-W, ( member(X, Fs0), \+ certain_w(X), fait_de(X, sens(L, Cat, W, _), _) ), Rs0), sort(Rs0, Rs),
-    include([X]>>( certain_w(X), \+ ( fait_de(X, F, _), retenu_retire(F, Rs) ) ), Fs0, Fs).
+    include({Rs}/[X]>>( certain_w(X), \+ ( fait_de(X, F, _), retenu_retire(F, Rs) ) ), Fs0, Fs).
 retenu_retire(sens(L, Cat, W, _), Rs) :- memberchk(L-Cat-W, Rs).
 retenu_retire(exhaustif(sens(L, Cat, W)), Rs) :- memberchk(L-Cat-W, Rs).
 

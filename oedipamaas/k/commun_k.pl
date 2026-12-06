@@ -101,8 +101,9 @@ violation_e2(Prov, Detail, violation('INV-E2', primaire, Prov, Detail)).
 % --- les invariants de l'interface 0.4 d'un module K (docs/NOYAU_0_4.md, § 1.3) ----------------------------------------------------------
 %!  controler_interface(+K, +Mots, -Violations)
 %   INV-K1 (fondement/2 est total et fonctionnel sur les faits visibles : exactement une solution), INV-K2 (inclus(A,B) => sous(A,B)) et
-%   INV-K3 (aucun atome n'est à la fois un nœud, K:concept/1, et un mot qui a des sens) d'un module K (le K compilé, l'adaptateur historique,
-%   un K d'essai). Mots : une liste L-Cat-Mot, les mots dont on contrôle les faits sens/4 et exhaustif/1 ; les pas sous/inclus sont tous
+%   INV-K3 (aucun atome n'est à la fois un nœud, K:concept/1, et un mot qui a des sens) et INV-K4 (un mot retenu, K:retenu/3, n'a ni sens/4 ni
+%   exhaustif/1 ; un K qui ne définit pas retenu/3 vaut retenu/3 vide) d'un module K (le K compilé, l'adaptateur historique,
+%   un K d'essai). Mots : une liste L-Cat-Mot, les mots dont on contrôle les faits sens/4, retenu/3 et exhaustif/1 ; les pas sous/inclus sont tous
 %   énumérés. Violations : une liste triée de violation(Regle, primaire, Objet, Detail).
 controler_interface(K, Mots, Violations) :-
     findall(V, invariant_interface(K, Mots, V), Vs0), sort(Vs0, Violations).
@@ -115,6 +116,11 @@ invariant_interface(K, Mots, V) :-
         V = violation('INV-K2', primaire, inclus(A, B), sans_sous)
     ;   member(L-Cat-Mot, Mots), atom(Mot), call(K:concept(Mot)), call(K:sens(L, Cat, Mot, _)),
         V = violation('INV-K3', primaire, Mot, noeud_et_mot_a_des_sens(L, Cat))
+    ;   member(L-Cat-Mot, Mots), atom(Mot), predicate_property(K:retenu(_, _, _), defined), call(K:retenu(L, Cat, Mot)),
+        (   call(K:sens(L, Cat, Mot, _)) -> Det = sens_visible
+        ;   call(K:exhaustif(sens(L, Cat, Mot))) -> Det = exhaustif_visible
+        ),
+        V = violation('INV-K4', primaire, Mot, mot_retenu_et(Det, L, Cat))
     ).
 
 % les faits visibles contrôlés : les sens et l'exhaustivité des mots donnés, tous les pas
