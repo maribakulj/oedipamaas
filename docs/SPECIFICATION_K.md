@@ -217,7 +217,7 @@ règle déclarée et versionnée. Il ne se stocke pas à la place des jugements.
 | statut effectif | ce que la relation peut fonder |
 |---|---|
 | `attestée` | un appui certain, dans son périmètre |
-| `proposée`, ou contestée | une hypothèse seulement, de nature `connaissance_non_attestee` (`LANGAGE_REFERENCE.md`, § 3.12, L7). Elle peut ordonner des hypothèses ; elle ne peut ni établir ni exclure |
+| `proposée`, ou contestée | une hypothèse seulement, de nature `connaissance_non_attestee` pour une relation proposée, `connaissance_contestee` pour une relation contestée (§ 3.3 ; correction du 06/12, écart E5 de `NOYAU_0_4.md` : ce tableau disait `connaissance_non_attestee` dans les deux cas) (`LANGAGE_REFERENCE.md`, § 3.12, L7). Elle peut ordonner des hypothèses ; elle ne peut ni établir ni exclure |
 | `rejetée` | rien : la relation n'est pas compilée comme appui. Le rejet est compilé comme fait de qualification, pour la trace |
 
 Une relation d'origine `postulat_reference` n'est compilée que dans un K nommé qui la déclare (§ 2.5).
