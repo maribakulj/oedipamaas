@@ -2,7 +2,7 @@
     hypothétique n'introduit de prémisse par défaut. Sans donnée : seules les règles qui ne demandent pas WordNet (R1,
     R2) sont appliquées en mode explicite ; les autres sont vérifiées par leur statut.  */
 :- use_module('../../oedipamaas/socle/normalisation').
-:- use_module('../../oedipamaas/socle/satisfaction').
+:- use_module(adaptation_04).                  % 0.3 -> 0.4 : K adapté, langue_requete(fr) (adaptation_04.pl)
 :- use_module(connaissances_essai).
 :- use_module(library(plunit)).
 :- use_module(library(lists)).

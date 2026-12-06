@@ -17,7 +17,7 @@
         wolf(convention_d30)          les sens de WOLF sont fondés par le postulat 'convention:d30_wolf' (au lieu d'une hypothèse).
     Avec les deux options et une seule langue, 0.4 rend la vue de 0.3 (à la forme des hypothèses près).  */
 :- module(adaptateur_historique, [ sens/4, concept/1, sous/2, inclus/2, exhaustif/1, fondement/2, perimetre/1, version/1,
-                                   cle_de_nom/2, alias/2, distincts_documentes/3, definir_options/1, options_actives/1 ]).
+                                   cle_de_nom/2, alias/2, distincts_documentes/3, definir_options/1, options_actives/1, adapter/3 ]).
 :- use_module(library(lists)).
 :- use_module(library(apply)).
 :- use_module('../socle/noms_propres', []).
@@ -103,3 +103,75 @@ fondement_sens(fr, F) :-
 cle_de_nom(Nom, C) :- noms_propres:normaliser_nom(Nom, C).
 alias(_, _) :- fail.
 distincts_documentes(_, _, _) :- fail.
+
+% --- adapter/3 : un K au format 0.3 (K:sens/3, K:sous/2, K:inclus/2) vu comme un K 0.4 -------------------------------------------
+%
+%!  adapter(+K03, +Options, -K04)
+%   K04 est un module de K au format 0.4 (docs/NOYAU_0_4.md, § 1) sur un module K03 au format 0.3 (docs/NOYAU.md, § 2) : « sens/4 =
+%   les sens conceptuels de 0.3 » (§ 8) ; il sert à rejouer les K de test de 0.3 contre le moteur 0.4, et aux comparaisons de la
+%   propriété (i). Options : langue(L) (obligatoire, répétable : les langues de K03, les mêmes sens dans chacune), exhaustivite(convention_d30), wolf(convention_d30).
+%     sens(L, Cat, Mot, N)   les sens CONCEPTUELS de 0.3 (D30), comme sens_conceptuels/4 de 0.3 : les identifiants de concepts (entiers) de
+%                            K03:sens(Cat, Mot, N) s'il y en a, sinon tous ses sens (le mot lui-même d'un K de test) ; aucun sens dans une
+%                            autre langue
+%     sous(A, B), inclus(A, B)   ceux de K03 (K03:sous/2 : la lexicalisation et les pas qui ne sont pas des inclusions y restent, comme 0.3 les
+%                            chaînait ; K03:inclus/2) : ce n'est pas la forme 0.4 d'un K (E2), c'est la reproduction de 0.3 pour la comparaison
+%     concept(N)             integer(N)
+%     exhaustif(sens(L, Cat, Mot))   si exhaustivite(convention_d30) : chaque inventaire non vide, postulat 'convention:d30_inventaire_clos'
+%     fondement              sens : attestee(prov(historique03, K03)), ou, si L = fr, hypothese(connaissance_non_attestee, …) sauf
+%                            wolf(convention_d30) (postulat 'convention:d30_wolf') ; pas : attestee(prov(historique03, hyp))
+%   cle_de_nom/2, alias/2, distincts_documentes/3 sont ceux de K03 ; version/1 nomme K03, ses options et la génération de ses faits (un
+%   K03 modifié change la version : les tables du noyau ne servent jamais pour un autre état).
+adapter(K03, Options, K04) :-
+    must_be(atom, K03), must_be(list, Options),
+    findall(L0, member(langue(L0), Options), Ls0), sort(Ls0, Ls), Ls = [L|_], must_be(list(atom), Ls),
+    forall(member(O, Options),
+           ( ( O = langue(_) ; option_connue(O) ) -> true ; domain_error(option_de_l_adaptateur, O) )),
+    sort(Options, Os),
+    term_hash(Os, H), format(atom(K04), '~w__k04_~w_~w', [K03, L, H]),
+    (   current_module(K04), K04:adapte(K03, Os) -> true
+    ;   definir_adapte(K03, Ls, Os, K04)
+    ).
+
+definir_adapte(K03, Ls, Os, K04) :-
+    forall(member(N/A, [sens/4, concept/1, sous/2, inclus/2, exhaustif/1, fondement/2, perimetre/1, version/1,
+                        cle_de_nom/2, alias/2, distincts_documentes/3, adapte/2]),
+           ( functor(Hd, N, A), K04:dynamic(N/A), catch(K04:retractall(Hd), _, true) )),
+    ( memberchk(exhaustivite(convention_d30), Os) -> Exh = true ; Exh = false ),
+    ( memberchk(wolf(convention_d30), Os) -> Wolf = true ; Wolf = false ),
+    assertz(K04:adapte(K03, Os)),
+    assertz(K04:perimetre(historique)),
+    assertz((K04:version(V) :- adapte_version(K03, Os, V))),
+    assertz((K04:concept(N) :- integer(N))),
+    assertz((K04:sens(L1, Cat, W, S) :- memberchk(L1, Ls), atom(W), adapte_sens(K03, Cat, W, S))),
+    assertz((K04:inclus(A, B) :- K03:inclus(A, B))),
+    assertz((K04:sous(A, B) :- K03:sous(A, B))),
+    assertz((K04:cle_de_nom(Nom, C) :- K03:cle_de_nom(Nom, C))),
+    assertz((K04:alias(A, B) :- K03:alias(A, B))),
+    assertz((K04:distincts_documentes(A, B, S) :- K03:distincts_documentes(A, B, S))),
+    (   Exh == true
+    ->  assertz((K04:exhaustif(sens(L1, Cat, W)) :- memberchk(L1, Ls), atom(W), once(adapte_sens(K03, Cat, W, _))))
+    ;   true
+    ),
+    assertz((K04:fondement(sens(L1, Cat, W, S), F) :-
+                 memberchk(L1, Ls), atom(W), adapte_sens(K03, Cat, W, S), adapte_fondement_sens(L1, Wolf, K03, F))),
+    assertz((K04:fondement(inclus(A, B), attestee(prov(historique03, hyp))) :- K04:inclus(A, B))),
+    assertz((K04:fondement(sous(A, B), attestee(prov(historique03, hyp))) :- K04:sous(A, B), \+ K04:inclus(A, B))),
+    (   Exh == true
+    ->  assertz((K04:fondement(exhaustif(sens(L1, Cat, W)), postulat('convention:d30_inventaire_clos',
+                                                                       prov(convention_d30, inventaire_non_vide))) :-
+                     K04:exhaustif(sens(L1, Cat, W))))
+    ;   true
+    ).
+% les sens conceptuels de 0.3 (D30) : les identifiants (entiers) s'il y en a, sinon tous les sens ; sans doublon
+adapte_sens(K03, Cat, W, S) :-
+    findall(S0, K03:sens(Cat, W, S0), Ss0), sort(Ss0, Ss1), include(integer, Ss1, Is),
+    ( Is == [] -> Ss = Ss1 ; Ss = Is ), member(S, Ss).
+adapte_fondement_sens(fr, false, _, hypothese(connaissance_non_attestee, prov(wolf, omw_1_4), conditions(fr, historique))) :- !.
+adapte_fondement_sens(fr, true, _, postulat('convention:d30_wolf', prov(wolf, omw_1_4))) :- !.
+adapte_fondement_sens(_, _, K03, attestee(prov(historique03, K03))).
+adapte_version(K03, Os, V) :-
+    K03:version(V0),
+    findall(N/A-G, ( member(N/A, [sens/3, sous/2, inclus/2, cle_de_nom/2, alias/2, distincts_documentes/3]),
+                     functor(H, N, A), ( predicate_property(K03:H, last_modified_generation(G0)) -> G = G0 ; G = absent ) ), Gs),
+    format(atom(V), 'adapte_0_4(~w ; ~w ; ~w)', [V0, Os, Gs]).
+
