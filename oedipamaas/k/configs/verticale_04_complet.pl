@@ -6,6 +6,9 @@
 % --- ce qu'on construit --------------------------------------------------------------------------------------------------
 config(nom_de_la_configuration, 'verticale_04_complet').
 config(pivot, wordnet30).
+% le périmètre de ce K n'est pas l'intégralité de ses ressources (des sous-arbres de WordNet et de l'AAT, les lemmes d'un extrait) : le K déclare donc
+% lexique_partiel/1 pour chacune de ses langues (NOYAU_0_4.md, point 13). Obligatoire : une configuration qui ne le dit pas est refusée.
+config(perimetre_restreint, true).
 config(familles_editoriales, [wordnet, thesaurus]).      % une lecture de ces ressources est une décision éditoriale (§ 3.1)
 config(jugements, 'jugements_verticale.pl').             % relatif à ce fichier
 config(redaction_fichier, 'configs/verticale_04_complet.pl').

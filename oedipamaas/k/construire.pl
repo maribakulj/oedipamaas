@@ -166,10 +166,11 @@ construire_(CfgJ, ConfigAbs, JugAbs, JugT, SortieAbs, Diff, Opts, Code) :-
     registre_fichiers(CfgJ, ConfigAbs, JugAbs, FichiersT),
     cfg_valeur(CfgJ, pivot, Pivot), cfg_valeur(CfgJ, familles_editoriales, Editoriales),
     findall(relation_individus_k(N, E, I1, I2, Src), member(relation_individus(N, E, I1, I2, Src), CfgJ), RelIndK),
-    append([[pivot_k(Pivot), familles_editoriales_k(Editoriales)], RelIndK], Extra),
+    cfg_typee(CfgJ, perimetre_restreint, boolean, Restreint),
+    append([[pivot_k(Pivot), familles_editoriales_k(Editoriales), perimetre_restreint_k(Restreint)], RelIndK], Extra),
     termes_de_k(RessT, LicT, FichiersT, TermesImportes, Trans, Qual, [], KNommes, RStat, RPass, Extra, KSans),
     % --- K4 : compiler, sur ces seuls termes : le chargeur du noyau refait le même calcul sur k.pl, avec le même code (§ 6.3, INV-C3)
-    operation(k4_compiler, compiler([config(pivot, Pivot)|KNommes], KSans, Compile)),
+    operation(k4_compiler, compiler([config(pivot, Pivot), config(perimetre_restreint, Restreint)|KNommes], KSans, Compile)),
     append(KSans, Compile, KToutes), maplist(ordre_k, KToutes, KCles), msort(KCles, KTries), pairs_values(KTries, KTermes0),
     % --- K3 : valider --------------------------------------------------------------------------------------------------------
     findall(IdF-Sha, ( member(config(empreinte_declaree, d(Chemin, Sha)), CfgJ),
@@ -217,6 +218,8 @@ reporter_jugements_disparus(Historique, KTermes0, KTermes) :-
 charger_config(ConfigAbs, DirConfig, CfgJ, JugAbs, JugT) :-
     lire_fichier_k(ConfigAbs, config, CfgT),
     cfg_typee(CfgT, jugements, atom, JugRel),
+    % NOYAU_0_4.md, point 13 : la configuration dit si le périmètre de son K nommé est restreint ; aucune valeur par défaut (clé absente : code 2)
+    cfg_typee(CfgT, perimetre_restreint, boolean, _),
     directory_file_path(DirConfig, JugRel, JugAbs),
     lire_fichier_k(JugAbs, jugements, JugT),
     append([config(redaction_chemin, ConfigAbs), config(jugements_chemin, JugAbs)|CfgT], JugT, CfgJ).
@@ -566,12 +569,13 @@ anomalies_du_compilateur(An) :-
 
 empreinte_code(H) :- code_dir(D), empreinte_code_dir(D, H).
 code_dir(D) :- source_file(construire:main, F), file_directory_name(F, D).
-% le code du constructeur et la clé historique du noyau qu'il emploie (noms_propres.pl)
+% le code du constructeur, la clé historique du noyau qu'il emploie (noms_propres.pl) et la liste des langues traitées (protocole.pl)
 empreinte_code_dir(D, H) :-
     directory_files(D, Fs0), include([F]>>file_name_extension(_, pl, F), Fs0, Fs1), msort(Fs1, Fs),
     findall(F-Sha, ( member(F, Fs), directory_file_path(D, F, P), empreinte_fichier(P, Sha) ), Ps0),
     directory_file_path(D, '../socle/noms_propres.pl', NP), empreinte_fichier(NP, ShaNP),
-    append(Ps0, ['socle/noms_propres.pl'-ShaNP], Ps),
+    directory_file_path(D, '../socle/protocole.pl', Pr), empreinte_fichier(Pr, ShaPr),
+    append(Ps0, ['socle/noms_propres.pl'-ShaNP, 'socle/protocole.pl'-ShaPr], Ps),
     empreinte_terme(Ps, H).
 
 % --- le rapport ---------------------------------------------------------------------------------------------------------------------
@@ -596,6 +600,10 @@ ecrire_rapport(S, Cfg, KTermes, Annexes, AnomaliesH, Violations, Manifeste) :-
         ( U == tests -> format(S, '  (un jugement vient d un relecteur d essai : ce K ne sert qu aux tests)~n', []) ; true )
     ;   true ),
     ( memberchk(config(nom_de_la_configuration, N0), Cfg) -> format(S, 'Configuration : ~w~n', [N0]) ; true ),
+    (   memberchk(perimetre_restreint_k(Rs), KTermes)
+    ->  findall(LP, member(lexique_partiel_k(LP), KTermes), LPs),
+        format(S, 'Périmètre restreint : ~w ; lexique partiel (NOYAU_0_4.md, point 13 : un mot sans sens/4 peut avoir des sens hors du périmètre), langues traitées déclarées : ~w~n', [Rs, LPs])
+    ;   true ),
     format(S, '~nComptes des termes de K~n', []),
     findall(F/A-N, ( member(T, KTermes), functor(T, F, A) ), Fs0), msort(Fs0, Fs), pairs_keys_values_comptes(Fs, Cs),
     forall(member(F/A-N, Cs), format(S, '  ~w/~w : ~d~n', [F, A, N])),

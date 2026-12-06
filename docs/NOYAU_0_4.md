@@ -141,7 +141,7 @@ gardé plus haut, pour l'histoire.
       qu'aucune ressource ne le connaît. Clore son inventaire est une fermeture sans information suffisante.
     - **La primitive `K:lexique_partiel(L)`.** Un K déclare par elle que, dans la langue L, un mot sans `sens/4` peut avoir
       des sens dans des ressources hors de son périmètre.
-      - Un K compilé dont le périmètre n'est pas l'intégralité de ses ressources la déclare pour chacune de ses langues :
+      - Un K compilé dont le périmètre n'est pas l'intégralité de ses ressources la déclare pour chacune des langues traitées par le moteur (`protocole:langues/1` : fr, en), qu'elle y ait des faits ou non (une langue sans fait aurait sinon un repli D20 réputé exhaustif) :
         le K vertical, le K de la CI, tout extrait.
       - L'adaptateur historique et un K compilé sur les ressources intégrales ne la déclarent pas. Le repli D20 y reste
         celui d'un mot absent de toute ressource.
@@ -209,6 +209,7 @@ gardé plus haut, pour l'histoire.
 |---|---|
 | `K:sens(L, Cat, Mot, N)` | dans la langue L, le mot Mot (catégorie `n`,`v`,`a`,`r`) a pour sens le nœud N ; K calcule lui-même la clé de recherche de Mot |
 | `K:retenu(L, Cat, Mot)` | dans la langue L, des sens de Mot existent dans les ressources mais ne sont pas visibles dans ce mode (point 9) ; vide en `complet` et pour l'adaptateur historique (un K qui ne la définit pas vaut vide) |
+| `K:lexique_partiel(L)` | dans la langue L, un mot sans `sens/4` peut avoir des sens hors du périmètre de K (point 13) ; déclarée, par un K compilé dont le périmètre n'est pas l'intégralité de ses ressources (`config(perimetre_restreint, true)`), pour chaque langue que le noyau traite (`protocole:langues/1`), qu'elle ait ou non des faits dans K, jamais pour une autre (INV-K6) ; vide pour l'adaptateur historique et un K intégral (un K qui ne la définit pas vaut vide) |
 | `K:concept(N)` | N est un nœud de la hiérarchie (identifiant de concept, ou sens ouvert `ouvert(Id)`) |
 | `K:sous(A, B)` | un pas vers un nœud plus général, utilisable par un lien positif ; jamais une lexicalisation |
 | `K:inclus(A, B)` | un pas d'inclusion sémantique ; `inclus(A,B) ⇒ sous(A,B)` |

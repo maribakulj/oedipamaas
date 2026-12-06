@@ -22,6 +22,10 @@
     relation, d'un postulat du K nommé, ou d'une règle d'exhaustivité attestée (ressource, langue) ; jamais de l'importation d'une ressource. Une
     déclaration dont la liste ne vaut pas l'inventaire compilé n'est pas compilée (INV-X2 ; valider.pl la rapporte).
 
+    Le lexique partiel (NOYAU_0_4.md, point 13) : la configuration dit si le périmètre du K nommé est restreint (config(perimetre_restreint, Booleen),
+    obligatoire, recopiée dans le terme perimetre_restreint_k/1 de k.pl) ; s'il l'est, le compilateur émet lexique_partiel_k(L) pour chaque langue que le
+    noyau traite (protocole:langues/1), même sans fait dans le K, et K:lexique_partiel/1 en est la lecture. Aucune valeur par défaut : une configuration qui ne le dit pas est refusée.
+
     Le compilateur est une fonction des termes de k.pl : le chargeur du noyau (connaissances_k.pl) le rappelle sur les termes qu'il relit, avec le même
     code, et refuse une vue compilée qui diffère (INV-C3, § 6.3). Les termes qu'il produit sont ceux de foncteurs_compiles/1.
 
@@ -40,9 +44,10 @@
 :- use_module(lire_k).
 :- use_module(flux).
 :- use_module(cles).
+:- use_module('../socle/protocole', [langues/1]).
 
 %!  foncteurs_compiles(-Foncteurs)  les faits que le compilateur produit (et que le chargeur recalcule)
-foncteurs_compiles([ mode_k/1, inclusion_k/5, postulat_retenu_k/2, lexicalisation_k/7, mot_retenu_k/5, ouvert_k/6, exhaustif_k/4, fondement_k/2,
+foncteurs_compiles([ mode_k/1, lexique_partiel_k/1, inclusion_k/5, postulat_retenu_k/2, lexicalisation_k/7, mot_retenu_k/5, ouvert_k/6, exhaustif_k/4, fondement_k/2,
                      hierarchie_documentaire_k/4, individu_k/3, cle_ambigue_k/3, alias_k/5, distincts_k/5, distinction_individus_k/5,
                      sans_appui_k/6 ]).
 
@@ -57,6 +62,7 @@ compiler(Cfg, Termes, Compile) :-
     list_to_assoc([], B0), foldl(poser_j, Jugs, B0, JA),
     Env = env(QA, JA),
     cfg_valeur(Cfg, pivot, Pivot),
+    cfg_typee(Cfg, perimetre_restreint, boolean, Restreint),
     % --- les lexicalisations : l'inventaire de sens de chaque (langue, clé), les faits sens/4 et leurs fondements (§ 1.2, § 1.4) ------------------------
     lexicalisations(Termes, Env, Mode, Perimetre, Lex, OuvK, Retenus, FondSens, Inv),
     % un postulat qui porte sur une clé retenue est retenu avec elle (§ 7.1, règle 3) : le masquage des sens du mot rendrait sinon
@@ -90,7 +96,19 @@ compiler(Cfg, Termes, Compile) :-
     compter(compiler_mots_retenus, NR), compter(compiler_sens_ouverts_visibles, NOv),
     append([FondSens, FondInc, FondExh], Fond0), sort(Fond0, Fond),
     length(Fond, NF), compter(compiler_fondements, NF),
-    append([[mode_k(Mode)], Incs, PostRet, Lex, OuvK, Retenus, ExhK, Fond, Hd, IndsK, Ambigues, Alias, Distincts, DistInd, Sa], Compile).
+    % --- le lexique partiel (NOYAU_0_4.md, point 13) : un K à périmètre restreint le déclare pour chacune de ses langues --------------------------------
+    lexique_partiel(Restreint, LexPartiel),
+    length(LexPartiel, NLP), compter(compiler_lexique_partiel, NLP),
+    append([[mode_k(Mode)], LexPartiel, Incs, PostRet, Lex, OuvK, Retenus, ExhK, Fond, Hd, IndsK, Ambigues, Alias, Distincts, DistInd, Sa], Compile).
+
+%!  lexique_partiel(+Restreint, -LexiquePartiel)
+%   Restreint vaut `true` : lexique_partiel_k(L) pour CHAQUE langue que le noyau traite (protocole:langues/1, la source qui fait autorité), qu'elle ait ou non
+%   des faits dans le K : un K restreint sans aucun fait dans une langue rendrait sinon exhaustif le repli D20 de tous les mots de cette langue, la fermeture que
+%   le point 13 de NOYAU_0_4.md interdit ; `false` : aucune.
+lexique_partiel(false, []).
+lexique_partiel(true, LexPartiel) :-
+    protocole:langues(Ls0), sort(Ls0, Ls),
+    findall(lexique_partiel_k(L), member(L, Ls), LexPartiel).
 
 qualifs(Termes, Qs) :- findall(Q, ( member(Q, Termes), Q = qualification(_, _, _, _, _) ), Qs).
 poser_q(Q, A0, A) :- Q = qualification(Rel, _, _, _, _), put_assoc(Rel, A0, Q, A).

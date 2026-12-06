@@ -7,8 +7,8 @@
     La langue de la requête est un argument : le vérificateur ne la lit pas dans la preuve (il vérifie que la preuve
     la porte). Il n'accepte qu'après avoir établi positivement chacun des points du § 6 de 0.3 et V1 à V7 du § 5 de
     NOYAU 0.4 ; une preuve dont la forme n'est pas celle du § 4 est rejetée avant tout examen. Il recalcule aussi K:retenu/3
-    (points 7 à 9 des corrections de l'orchestrateur : INC-4 selon le § 3.3 et sur les prémisses des contraintes ; le repli
-    d'un mot retenu n'est pas exhaustif).
+    et K:lexique_partiel/1 (points 7 à 9 et 13 des corrections de l'orchestrateur : INC-4 selon le § 3.3 et sur les prémisses des
+    contraintes ; le repli d'un mot retenu, ou d'un mot sans sens/4 d'une langue à lexique partiel, n'est pas exhaustif).
     Raisons de rejet (noms des contrôles) : requete, versions, langues, regime, chemins, selection, sigma, appuis,
     liens, fondements, contraintes, hypotheses, pas_d_appui_negatif, incompatibilites.
 
@@ -215,6 +215,11 @@ sans_sens_k(c(K, _, _, _, _), L, Cat, W) :- \+ K:sens(L, Cat, W, _).
 % K:retenu(L, Cat, W) : des sens de W existent dans les ressources mais ne sont pas visibles dans ce mode (NOYAU 0.4, point 9) ;
 % un K qui ne définit pas retenu/3 (mode `complet`, adaptateur historique) vaut retenu/3 vide
 retenu(K, L, Cat, W) :- predicate_property(K:retenu(_, _, _), defined), K:retenu(L, Cat, W).
+% K:lexique_partiel(L) : dans la langue L, un mot sans sens/4 peut avoir des sens hors du périmètre de K (NOYAU 0.4, point 13) ; un K qui ne définit pas
+% lexique_partiel/1 vaut lexique_partiel vide
+lexique_partiel(K, L) :- predicate_property(K:lexique_partiel(_), defined), K:lexique_partiel(L).
+% le repli mot(L, W) d'un mot sans sens/4 n'est pas un inventaire exhaustif : le mot est retenu (point 9), ou sa langue est un lexique partiel (point 13)
+repli_ouvert(K, L, Cat, W) :- ( retenu(K, L, Cat, W) -> true ; lexique_partiel(K, L) ).
 % les nœuds d'un type demandé : lui-même si K le déclare nœud (ou, en interne, noeud(N)), sinon ses sens
 noeuds(C, L, Cat, T, Ns) :-
     C = c(K, _, _, _, _),
@@ -223,12 +228,13 @@ noeuds(C, L, Cat, T, Ns) :-
     ;   sens_du_mot(C, L, Cat, T, Ns)
     ).
 % l'inventaire des nœuds de T est certainement complet : un nœud, un repli (sauf celui d'un mot retenu : des sens ont été
-% retirés, l'inventaire n'est pas complet), ou un exhaustif certain
+% retirés ; ou d'un mot d'une langue à lexique partiel : des sens peuvent être hors du périmètre de K ; l'inventaire n'est pas complet),
+% ou un exhaustif certain
 inventaire_complet(C, L, Cat, T) :-
     C = c(K, _, _, _, _),
     (   T = noeud(_) -> true
     ;   K:concept(T) -> true
-    ;   sans_sens_k(C, L, Cat, T) -> \+ retenu(K, L, Cat, T)
+    ;   sans_sens_k(C, L, Cat, T) -> \+ repli_ouvert(K, L, Cat, T)
     ;   K:exhaustif(sens(L, Cat, T)), certain(C, exhaustif(sens(L, Cat, T)))
     ).
 
@@ -319,10 +325,10 @@ faits_cites(C, S, A, Ap, Fs) :-
 faits_cites(_, _, _, _, []).
 
 % un mot dont l'inventaire n'est ni déclaré exhaustif ni un repli innocent : des sens dans K sans exhaustif, ou le repli d'un
-% mot retenu (point 9)
+% mot retenu (point 9), ou d'un mot sans sens/4 d'une langue à lexique partiel (point 13)
 inventaire_non_exhaustif(C, L, Cat, W) :-
     C = c(K, _, _, _, _),
-    (   sans_sens_k(C, L, Cat, W) -> retenu(K, L, Cat, W)
+    (   sans_sens_k(C, L, Cat, W) -> repli_ouvert(K, L, Cat, W)
     ;   \+ K:exhaustif(sens(L, Cat, W))
     ).
 
