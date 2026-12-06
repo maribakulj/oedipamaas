@@ -118,3 +118,187 @@ def test_graine_fixe():
     a = [Q.statut(c.g, c.K, c.f, c.LT, c.LQ) for c in Q.cas_aleatoires_04(5, 50)]
     b = [Q.statut(c.g, c.K, c.f, c.LT, c.LQ) for c in Q.cas_aleatoires_04(5, 50)]
     assert a == b
+
+
+# --- Corrections 7 à 9 du contrat (docs/NOYAU_0_4.md, « Corrections de l'orchestrateur après l'audit de sûreté ») ---------
+# Le point 9 : `K:retenu(L,Cat,Mot)` ; le repli `mot(L,W)` d'un mot retenu n'est pas exhaustif (§ 1.4, § 3.2, § 3.3).
+
+def _graphe(entites, niees=()):
+    return O.Graphe(entites=tuple(entites), qualifs=tuple((e, O.Qualif("neg" if e in niees else "pos")) for e, _ in entites))
+
+
+def _k_bat(mode):
+    """`bat` a un sens proposé seulement (non attesté) : en `attestees_seules`, il est retenu et n'a aucun `sens/4`."""
+    return Q.construire_k([("prop", ("sens", "en", "n", "bat", "c_bat"))], mode)
+
+
+def _sans_retenu(K):
+    """Le même K, sans la primitive `retenu` : un K sans `retenu` vaut retenu vide (point 9), donc le repli D20."""
+    return Q.K04(K.sens, K.sous, K.inclus, K.exhaustif, K.fond, K.concepts)
+
+
+def _hyps(v):
+    return [tuple(h[2][0] for h in hs) for _, _, hs in v.certifiables]
+
+
+Q_BAT = ("type", "x", "bat")
+G_UN_BAT_PAS_DE_BAT = _graphe([("e1", "bat"), ("e2", "bat")], {"e2"})
+G_UN_BAT = _graphe([("e1", "bat")])
+
+
+def test_retenu_k_expose_la_retenue():
+    """Point 9 : `retenu` est vide en `complet` ; définie en `attestees_seules` pour chaque (langue, catégorie, clé) dont un
+    sens est retiré ; par langue (E1) ; un K sans `retenu` vaut retenu vide."""
+    assert _k_bat("complet").retenu == frozenset()
+    K = _k_bat("attestees_seules")
+    assert K.retenu == frozenset({("en", "n", "bat")}) and K.est_retenu("en", "n", "bat")
+    assert not K.est_retenu("fr", "n", "bat") and not K.est_retenu("en", "v", "bat")
+    assert K.valider() == [] and _sans_retenu(K).retenu == frozenset()
+
+
+def test_un_bat_pas_de_bat_mot_retenu_est_etablie_sous_hypotheses():
+    """Point 9 : « un bat … pas de bat », bat retenu : la négation n'est que possible par lecture ; `etablie_sous_hypotheses`
+    (et non `contradictoire`, comme avec le repli D20)."""
+    K = _k_bat("attestees_seules")
+    v = Q.vue(G_UN_BAT_PAS_DE_BAT, K, Q_BAT, "en", "en")
+    assert v.statut == "etablie_sous_hypotheses"
+    (hyps,), = [[h for _, _, h in v.certifiables]]
+    assert hyps == (("hyp", "inventaire_non_exhaustif", ("sens_inventorie", "e1", "bat")),
+                    ("hyp", "lecture_sens", ("negation_autre_sens", "en", ("type", "e1", "bat"))))
+    assert not v.contradictoires and not v.fausses
+
+
+def test_un_bat_seul_requete_de_type_bat_mot_retenu_porte_sens_inventorie():
+    """Point 9, § 3.2 : R1 sur le repli d'un mot retenu ajoute `sens_inventorie(O, W)`."""
+    v = Q.vue(G_UN_BAT, _k_bat("attestees_seules"), Q_BAT, "en", "en")
+    assert v.statut == "etablie_sous_hypotheses"
+    assert [h for _, _, h in v.certifiables] == [(("hyp", "inventaire_non_exhaustif", ("sens_inventorie", "e1", "bat")),)]
+
+
+def test_sans_retenu_le_comportement_d20_est_inchange():
+    """Point 9 : les mêmes cas sans `retenu` (K dérivé, retenu vidé) : le repli D20 est exhaustif ; « un bat … pas de bat »
+    est `contradictoire`, « un bat » seul est `etablie` sans hypothèse."""
+    K0 = _sans_retenu(_k_bat("attestees_seules"))
+    v = Q.vue(G_UN_BAT_PAS_DE_BAT, K0, Q_BAT, "en", "en")
+    assert v.statut == "contradictoire" and not v.certifiables
+    v = Q.vue(G_UN_BAT, K0, Q_BAT, "en", "en")
+    assert v.statut == "etablie" and [h for _, _, h in v.certifiables] == [()]
+
+
+def test_mot_absent_de_toute_ressource_garde_la_regle_d20():
+    """Point 9 : le repli d'un mot absent de toute ressource reste exhaustif, même si d'autres mots sont retenus."""
+    K = _k_bat("attestees_seules")
+    g = _graphe([("e1", "zzz"), ("e2", "zzz")], {"e2"})
+    assert Q.vue(g, K, ("type", "x", "zzz"), "en", "en").statut == "contradictoire"
+    assert Q.vue(_graphe([("e1", "zzz")]), K, ("type", "x", "zzz"), "en", "en").statut == "etablie"
+
+
+def test_negation_sur_mot_retenu_jamais_certaine_et_sans_connaissance():
+    """§ 3.3 (point 9) : la négation d'un mot retenu est possible par lecture quand elle serait certaine avec un repli
+    exhaustif ; jamais certaine ; aucune hypothèse de connaissance (le mode reste sans hypothèse de connaissance)."""
+    K = _k_bat("attestees_seules")
+    assert K.classer_negation("en", "n", "bat", "en", "bat") == ("lecture",)
+    assert K.classer_negation("en", "n", "bat", "en", "zzz") is None                 # aucun couple relié
+    assert _sans_retenu(K).classer_negation("en", "n", "bat", "en", "bat") == ("certaine",)
+    for g in (G_UN_BAT_PAS_DE_BAT, G_UN_BAT):
+        v = Q.vue(g, K, Q_BAT, "en", "en")
+        assert all(h[1] not in Q.NATURES_CONNAISSANCE for _, _, hs in v.certifiables for h in hs)
+    # même une négation par un mot dont le seul sens visible est retenu à la requête : le type retenu ne la rend pas certaine
+    g = _graphe([("e1", "bat"), ("e2", "bat")], {"e1"})
+    assert Q.vue(g, K, Q_BAT, "en", "en").statut == "etablie_sous_hypotheses"
+
+
+def test_inc3_ne_tient_pas_pour_exhaustif_le_repli_d_un_mot_retenu():
+    """§ 2 INC-3 (« dont l'inventaire du mot est certainement exhaustif », lu à la lettre avec le point 9) : deux
+    `negation_autre_sens` dont la négation touche un mot retenu ne sont pas incompatibles. Avec le repli D20 (sans `retenu`),
+    la négation est certaine : `contradictoire`."""
+    g = _graphe([("e1", "bat"), ("e2", "bat"), ("e3", "bat")], {"e3"})
+    q = ("et", [("type", "x", "bat"), ("type", "y", "bat")])
+    K = _k_bat("attestees_seules")
+    assert Q.vue(g, K, q, "en", "en").statut == "etablie_sous_hypotheses"
+    assert Q.vue(g, _sans_retenu(K), q, "en", "en").statut == "contradictoire"
+
+
+def test_retenu_sait_echouer(monkeypatch):
+    """Défaut injecté : le mot retenu ignoré (repli D20). Les cas du point 9 changent de statut : le test n'est pas vide."""
+    K = _k_bat("attestees_seules")
+    monkeypatch.setattr(Q.K04, "est_retenu", lambda self, L, c, w: False)
+    assert Q.vue(G_UN_BAT_PAS_DE_BAT, K, Q_BAT, "en", "en").statut == "contradictoire"
+    assert Q.vue(G_UN_BAT, K, Q_BAT, "en", "en").statut == "etablie"
+
+
+def test_le_generateur_exerce_le_point_9():
+    """Le générateur (et donc le différentiel) produit des K avec mots retenus, et des cas où `retenu` change le résultat :
+    des `sens_inventorie` de mot retenu et des négations seulement possibles par lecture."""
+    c = Q.couverture_retenu(1500, 20261206)
+    assert c["avec_retenu"] > 100 and c["difference"] > 20, c
+    assert c["sens_inventorie_retenu"] > 0 and c["negation_par_retenu"] > 0, c
+
+
+def test_k_avec_retenu_et_sens_est_invalide():
+    """Un mot retenu n'a aucun `sens/4` visible : sinon K est invalide (jamais un repli silencieux)."""
+    K = _k_bat("complet")
+    K2 = Q.K04(K.sens, K.sous, K.inclus, K.exhaustif, K.fond, K.concepts, retenu={("en", "n", "bat")})
+    assert ("retenu_avec_sens", "en", "n", "bat") in K2.valider()
+
+
+def _k_wyvern():
+    """Le K du cas c24 : wyvern -> dragon par un pas `inclus` seulement proposé, dragon -> monster attesté."""
+    return Q.construire_k([("att", ("sens", "en", "n", "wyvern", "c_w")), ("att", ("exhaustif", ("sens", "en", "n", "wyvern"))),
+                           ("att", ("sens", "en", "n", "dragon", "c_d")), ("att", ("exhaustif", ("sens", "en", "n", "dragon"))),
+                           ("att", ("sens", "en", "n", "monster", "c_m")), ("att", ("exhaustif", ("sens", "en", "n", "monster"))),
+                           ("prop", ("inclus", "c_w", "c_d")), ("att", ("inclus", "c_d", "c_m"))])
+
+
+PHI = ("inclus", "c_w", "c_d")
+
+
+def test_point_7_preuve_sans_connaissance_ne_declenche_pas_inc4():
+    """Point 7 (INC-4, lecture B) : « un wyvern, pas de dragon », type wyvern : la négation de dragon n'est que possible par
+    connaissance (`negation_non_etablie`) ; la preuve n'a aucune hypothèse de connaissance : INC-4 ne se déclenche pas
+    (la lecture littérale de la précision 3 la rendait incompatible avec elle-même) ; `etablie_sous_hypotheses`."""
+    g = _graphe([("e1", "wyvern"), ("e2", "dragon")], {"e2"})
+    v = Q.vue(g, _k_wyvern(), ("type", "x", "wyvern"), "en", "en")
+    assert v.statut == "etablie_sous_hypotheses"
+    (hyps,) = [h for _, _, h in v.certifiables]
+    assert [h[2][0] for h in hyps] == ["negation_non_etablie"] and tuple(hyps[0][2][3]) == (PHI,)
+
+
+def test_point_7_connaissance_supposee_qui_rend_la_negation_certaine_ou_possible():
+    """Point 7 : en tenant pour certains les faits des hypothèses `connaissance` de la preuve, la négation N est recalculée
+    (§ 3.3) ; si elle devient certaine ou possible par lecture, la preuve est incompatible. Cas c24 : le lien suppose PHI,
+    donc `no dragon` devient certaine pour l'assertion `wyvern` ; `non_certifiee`."""
+    g = _graphe([("e1", "wyvern"), ("e2", "dragon")], {"e2"})
+    K = _k_wyvern()
+    v = Q.vue(g, K, ("type", "x", "monster"), "en", "en")
+    assert v.statut == "non_certifiee"
+    ctx = Q.Ctx(g, K, "en", "en")
+    h_neg = ("hyp", "connaissance_non_attestee", ("negation_non_etablie", "en", ("type", "e1", "wyvern"), Q.Liste((PHI,))))
+    via = {("e2", "dragon", "n", "en", "wyvern")}
+    assert ctx.inc4_viole({h_neg: via}, []) is None                       # aucune connaissance supposée : pas de violation
+    h_conn = K.hyp_connaissance(PHI)
+    assert ctx.inc4_viole({h_neg: via, h_conn: set()}, [])[0] == "negation"
+    # le recalcul sous PHI tenu pour certain : la négation de dragon devient certaine pour l'assertion `wyvern` (§ 3.3)
+    assert K.avec_certains([PHI]).classer_negation("en", "n", "wyvern", "en", "dragon") == ("certaine",)
+
+
+def test_point_8_inc4_couvre_les_premisses_des_contraintes():
+    """Point 8 : l'existence d'une entité citée par `nombre(E)` / `distinct(E1,E2)` est une prémisse citée : INC-4 la
+    recalcule sous les faits de connaissance de la preuve, et la certification la transmet à INC-4."""
+    g = O.Graphe(entites=(("e1", "wyvern"), ("e2", "dragon"), ("e3", "wyvern")), nombres=(("e3", 1),),
+                 qualifs=(("e1", O.Qualif()), ("e2", O.Qualif("neg")), ("e3", O.Qualif())))
+    K = _k_wyvern()
+    ctx = Q.Ctx(g, K, "en", "en")
+    hyps_n, prem = ctx.hyps_existence(["e3"])
+    assert prem == [(("type", "_x", "wyvern"), {"_x": "e3"}, "en")]
+    h_conn = {K.hyp_connaissance(PHI): set()}
+    assert ctx.inc4_viole(h_conn, []) is None
+    assert ctx.inc4_viole(h_conn, prem)[0] == "premisse"
+    vus = []
+    original = Q.Ctx.inc4_viole
+    Q.Ctx.inc4_viole = lambda self, hyps, premisses: (vus.append(list(premisses)), original(self, hyps, premisses))[1]
+    try:
+        r = ctx.certification([("type", "y", "wyvern")], [("nombre", "y", 1)], {"y": "e3"})
+    finally:
+        Q.Ctx.inc4_viole = original
+    assert r is not None and vus and all(prem[0] in p for p in vus), vus

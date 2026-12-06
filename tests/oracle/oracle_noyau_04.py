@@ -15,6 +15,10 @@ Le mode 0.4 est ce module. Ce qui change, par section du contrat :
                 ordre standard)) ;
   § 3.2         R1 (couverture) / R2 (lecture supposée), hypothèses `hyp(Nature, Contenu)` ;
   § 3.3         les trois classes de négation (certaine, possible par lecture, possible par connaissance) ;
+  corr. 9       (« Corrections de l'orchestrateur après l'audit de sûreté », point 9 ; § 1.4, § 3.1 à 3.3) : la primitive
+                `K:retenu(L,Cat,Mot)` ; le repli `mot(L,W)` d'un mot retenu n'est pas exhaustif : `sens_inventorie` en R1,
+                une négation qui le touche est au mieux possible par lecture ; un K sans `retenu` vaut retenu vide ;
+  corr. 7, 8    INC-4 lu au sens du § 3.3 (négations non établies recalculées, prémisses des contraintes comprises) ;
   § 2           INC-1 à INC-4 ; § 3.4 statuts (tableau de 0.3 inchangé).
 
 Termes. Un terme Prolog est : un entier, un atome (str), un composé (tuple `(nom, arg, ...)`), une liste (`Liste`).
@@ -123,14 +127,17 @@ class K04:
     fond        : {fait: fondement}, un fait étant ('sens',L,Cat,W,N) | ('sous',A,B) | ('inclus',A,B) |
                   ('exhaustif',('sens',L,Cat,W)) ; un fondement ('attestee', Prov) | ('postulat', Id, Prov) |
                   ('hypothese', Nature, Prov, Conditions)
+    retenu      : triplets (L, Cat, Mot) (K:retenu/3, corr. 9) : des sens du mot existent dans les ressources, non visibles
+                  dans ce mode. Vide en `complet`, et par défaut (un K sans `retenu` vaut retenu vide).
     concepts    : les nœuds de la hiérarchie (K:concept/1)
     noms        : O.Connaissances pour les noms (cles, alias, distincts_documentes : inchangés en tranche 1) ;
                   None : cle_de_nom = majuscules, aucun alias ni distinction documentaire.
     """
 
     def __init__(self, sens, sous, inclus, exhaustif, fond, concepts, noms=None, perimetre="essai",
-                 version="oracle_04", mode="complet", nom="k04"):
+                 version="oracle_04", mode="complet", nom="k04", retenu=()):
         self.sens = frozenset(sens)
+        self.retenu = frozenset(retenu)
         self.sous = frozenset(sous)
         self.inclus = frozenset(inclus)
         self.exhaustif = frozenset(exhaustif)
@@ -179,6 +186,19 @@ class K04:
     # --- sens et nœuds (§ 3.1) -----------------------------------------------------------------------------
     def repli(self, L, cat, w) -> bool:
         return not self._idx.get((L, cat, w))
+
+    def est_retenu(self, L, cat, w) -> bool:
+        """K:retenu(L,Cat,Mot) (corr. 9, § 1.4) : le repli `mot(L,W)` de ce mot n'est pas exhaustif."""
+        return (L, cat, w) in self.retenu
+
+    def repli_exhaustif(self, L, cat, w) -> bool:
+        """Le repli D20 `mot(L,W)` d'un mot absent de toute ressource, certainement exhaustif (§ 3.1, § 3.3) ; jamais celui
+        d'un mot retenu (corr. 9)."""
+        return self.repli(L, cat, w) and not self.est_retenu(L, cat, w)
+
+    def inventaire_certain(self, L, cat, w) -> bool:
+        """L'inventaire de (L,Cat,W) est certainement exhaustif : un `exhaustif` certain, ou un repli D20 de mot non retenu."""
+        return self.repli_exhaustif(L, cat, w) or self.exh_certain(L, cat, w)
 
     def sens_ou_mot(self, L, cat, w) -> frozenset:
         """Sens(L, Cat, W) : {N : K:sens(L,Cat,W,N)} s'il est non vide, sinon {mot(L, W)} (D20, dans la langue)."""
@@ -270,7 +290,10 @@ class K04:
         certains (ou n = s). Possible par lecture : sinon, un couple relié par des pas `inclus` certains, ses faits de sens
         certains. Possible par connaissance seulement : sinon, un couple relié par des faits quelconques ; Faits est
         l'ensemble trié des faits non certains φ tels qu'un couple soit relié par un chemin passant par φ (accessibilité :
-        indépendante du chemin)."""
+        indépendante du chemin).
+        Corr. 9 (§ 1.4, § 3.3) : le repli `mot/2` d'un mot retenu (`K:retenu/3`) n'est pas exhaustif : une négation qui le
+        touche n'est pas certaine ; elle est possible par lecture (`negation_autre_sens`) quand elle serait certaine si le
+        repli était exhaustif ; les autres classes sont inchangées ; aucune hypothèse de connaissance n'apparaît."""
         cache = self._cache("neg")
         cle = (LA, cat, T, LT, W2)
         if cle in cache:
@@ -278,13 +301,17 @@ class K04:
         N = sorted(self.noeuds(LA, cat, T), key=ko)
         S = sorted(self.sens_ou_mot(LT, cat, W2), key=ko)
         est_noeud = (isinstance(T, tuple) and T and T[0] == "noeud") or T in self.concepts
+        # corr. 9 : le repli d'un mot retenu compte ici comme exhaustif ; si la négation est alors certaine, elle est dégradée
+        # en « possible par lecture » (ci-dessous), car elle n'est pas certaine
         cond_T = est_noeud or self.repli(LA, cat, T) or self.exh_certain(LA, cat, T)
         cond_W = self.repli(LT, cat, W2) or self.exh_certain(LT, cat, W2)
+        touche_retenu = (not est_noeud and self.est_retenu(LA, cat, T) and self.repli(LA, cat, T)) or (
+            self.est_retenu(LT, cat, W2) and self.repli(LT, cat, W2))
         ok_n = {n: self.sens_certain(LA, cat, T, n) for n in N}
         ok_s = {s: self.sens_certain(LT, cat, W2, s) for s in S}
         rel_c = {(n, s): s in self.atteint(n, True) for n in N for s in S}
         if cond_T and cond_W and all(ok_n.values()) and all(ok_s.values()) and all(rel_c.values()):
-            res = ("certaine",)
+            res = ("lecture",) if touche_retenu else ("certaine",)
         elif any(rel_c[(n, s)] and ok_n[n] and ok_s[s] for n in N for s in S):
             res = ("lecture",)
         else:
@@ -360,19 +387,20 @@ class K04:
             if f[0] == "exhaustif" and (f[1][1], f[1][2], f[1][3]) in mots:
                 continue
             gardes.add(f)
-        return self._restreint(gardes, "attestees_seules")
+        return self._restreint(gardes, "attestees_seules", retenu=mots)
 
-    def _restreint(self, gardes, mode):
+    def _restreint(self, gardes, mode, retenu=()):
         sens = {(f[1], f[2], f[3], f[4]) for f in gardes if f[0] == "sens"}
         inclus = {(f[1], f[2]) for f in gardes if f[0] == "inclus"}
         sous = {(f[1], f[2]) for f in gardes if f[0] == "sous"} | inclus
         exh = {(f[1][1], f[1][2], f[1][3]) for f in gardes if f[0] == "exhaustif"}
         concepts = {n for (_, _, _, n) in sens} | {x for p in sous for x in p}
         return K04(sens, sous, inclus, exh, {f: self.fond[f] for f in gardes}, concepts & (self.concepts | concepts),
-                   self.noms, self.perimetre, self.version, mode, self.nom)
+                   self.noms, self.perimetre, self.version, mode, self.nom, retenu)
 
     def valider(self) -> list:
-        """§ 1.3 : INV-X1, INV-K1, INV-K2, INV-K3 (INV-X2 est vrai par construction : l'inventaire est compilé)."""
+        """§ 1.3 : INV-X1, INV-K1, INV-K2, INV-K3 (INV-X2 est vrai par construction : l'inventaire est compilé) ; corr. 9 :
+        un mot retenu n'a aucun `sens/4`."""
         erreurs = []
         for f in (("sens", *s) for s in self.sens):
             if f not in self.fond:
@@ -384,6 +412,9 @@ class K04:
         for (a, b) in self.inclus:
             if (a, b) not in self.sous:
                 erreurs.append(("INV-K2", a, b))
+        for (L, c, w) in self.retenu:
+            if self._idx.get((L, c, w)):
+                erreurs.append(("retenu_avec_sens", L, c, w))       # corr. 9 : un mot retenu n'a aucun sens/4 visible
         for (L, c, w) in self.exhaustif:
             f = ("exhaustif", ("sens", L, c, w))
             if f not in self.fond:
@@ -556,7 +587,7 @@ class Ctx:
             return fs
 
         sortie = []
-        if len(atteints) == len(sens):                                       # R1
+        if len(atteints) == len(sens):                                       # R1 (§ 3.2)
             tous = []
             for s in sens:
                 for f in faits_de(s):
@@ -571,6 +602,9 @@ class Ctx:
                         hyps[K.hyp_connaissance(fx)] = set()
                 else:
                     hyps[("hyp", "inventaire_non_exhaustif", ("sens_inventorie", occ_id, W))] = set()
+            elif K.est_retenu(LT, cat, W):
+                # corr. 9 (§ 3.2) : le repli d'un mot retenu n'est pas exhaustif ; pas de fait `exhaustif` à citer
+                hyps[("hyp", "inventaire_non_exhaustif", ("sens_inventorie", occ_id, W))] = set()
             chemins = Liste(Liste(chem[s][0]) for s in sens)
             for s0 in sens:
                 sortie.append((s0, ("couverture", W, s0, chemins), dict(hyps), tuple(tous)))
@@ -788,7 +822,7 @@ class Ctx:
     # --- les incompatibilités (§ 2) ------------------------------------------------------------------------
     def inc3_viole(self, hyps: dict) -> Optional[tuple]:
         """INC-3 : deux `negation_autre_sens` sont incompatibles s'il existe une négation N qui touche les deux, dont
-        l'inventaire du mot est certainement exhaustif (ou un repli), et dont chaque sens s inclut (par des pas quelconques)
+        l'inventaire du mot est certainement exhaustif (ou un repli de mot non retenu : corr. 9), et dont chaque sens s inclut (par des pas quelconques)
         tous les nœuds du type de A1 ou tous ceux du type de A2."""
         K = self.K
         nas = [(h, v) for h, v in hyps.items() if h[1] == "lecture_sens" and h[2][0] == "negation_autre_sens"]
@@ -799,7 +833,7 @@ class Ctx:
             for (N, W2, cat, _, _) in v1:
                 if not any(v[0] == N for v in v2):
                     continue
-                if not (K.repli(self.LT, cat, W2) or K.exh_certain(self.LT, cat, W2)):
+                if not K.inventaire_certain(self.LT, cat, W2):         # corr. 9 : le repli d'un mot retenu ne l'est pas
                     continue
                 n1, n2 = K.noeuds(L1, cat, T1), K.noeuds(L2, cat, T2)
                 if all(all(s in K.atteint(n, False) for n in n1) or all(s in K.atteint(n, False) for n in n2)
@@ -1414,8 +1448,19 @@ def gabarit(rng: random.Random, K: K04, LT: str, LQ: str):
     """Un (graphe, requête) tiré selon un gabarit ; None si K n'a pas ce qu'il faut. Gabarits : `inc1` (un mot polysémique,
     deux types de sens différents, une variable), `inc2` (un sens de l'occurrence nié), `inc3` (un mot nié, polysémique,
     dont chaque sens touche l'un de deux atomes), `inc4` (une négation dont une connaissance supposée ferait l'appui),
-    `nie` (une entité niée au-dessus ou au-dessous d'une entité affirmée)."""
+    `nie` (une entité niée au-dessus ou au-dessous d'une entité affirmée), `retenu` (corr. 9, quand K a des mots retenus
+    dans la langue du texte : « un w » seul, « un w … pas de w », ou « un w … pas de u » avec un autre mot retenu u, la
+    requête portant sur le type w ou sur un nœud qui l'inclut)."""
     kind = rng.choice(("inc1", "inc2", "inc3", "inc4", "nie", "nie"))
+    ret = sorted({w for (L, c, w) in K.retenu if L == LT and c == "n"})
+    if ret and rng.random() < 0.3:
+        w = rng.choice(ret)
+        T = w if LQ == LT else _type_pour(rng, K, LQ, rng.choice(NOEUDS))
+        v = rng.choice(("seul", "nie_meme", "nie_meme", "nie_autre"))
+        if v == "seul":
+            return _graphe_entites([("e1", w)]), ("type", "x", T)
+        u = w if v == "nie_meme" else rng.choice(ret)
+        return _graphe_entites([("e1", w), ("e2", u)], {"e2"}), ("type", "x", T)
     poly = sorted(w for w in MOTS if len([n for n in K.sens_ou_mot(LT, "n", w) if not isinstance(n, tuple)]) >= 2
                   and not K.repli(LT, "n", w))
     anc = lambda n, k=(1, 2, 3): _marche(rng, K, n, k)
@@ -1697,6 +1742,34 @@ def cas_aleatoires_04(graine: int, n: int, tout_certain: bool = False):
         yield Cas04(g, K, f, LT, LQ, mode, tout_certain, K_complet)
 
 
+def couverture_retenu(n: int = 1500, graine: int = 20261206) -> dict:
+    """Corr. 9 : combien de cas tirés ont des mots retenus, et combien changent de statut ou d'hypothèses quand K est pris
+    sans `retenu` (retenu vide : le repli D20 exhaustif). Le différentiel n'exerce le point 9 que si ces comptes sont > 0."""
+    res = {"cas": 0, "avec_retenu": 0, "difference": 0, "sens_inventorie_retenu": 0, "negation_par_retenu": 0}
+    for cas in cas_aleatoires_04(graine, n):
+        if not cas.K.retenu:
+            continue
+        res["cas"] += 1
+        try:
+            v = vue(cas.g, cas.K, cas.f, cas.LT, cas.LQ)
+        except O.MalFormee:
+            continue
+        sans = copy.copy(cas.K)
+        sans.retenu = frozenset()
+        sans._caches = {}
+        v0 = vue(cas.g, sans, cas.f, cas.LT, cas.LQ)
+        res["avec_retenu"] += 1
+        diff = (v.statut, sorted(v.certifiables, key=repr)) != (v0.statut, sorted(v0.certifiables, key=repr))
+        res["difference"] += diff
+        for _, _, hyps in v.certifiables:
+            for h in hyps:
+                if h[2][0] == "sens_inventorie" and cas.K.est_retenu(cas.LT, "n", h[2][2]) and diff:
+                    res["sens_inventorie_retenu"] += 1
+                if h[2][0] == "negation_autre_sens" and diff:
+                    res["negation_par_retenu"] += 1
+    return res
+
+
 # ---------------------------------------------------------------------------------------------------------
 # 6. Le K de 0.3 vu en 0.4 (régression, § 8 (i)) et les propriétés du § 8 sur l'oracle seul
 # ---------------------------------------------------------------------------------------------------------
@@ -1928,7 +2001,7 @@ if __name__ == "__main__":
     import argparse
     import json
     ap = argparse.ArgumentParser(description="Oracle NOYAU 0.4 : cas, régression, propriétés")
-    ap.add_argument("action", choices=("cas", "regression", "proprietes", "couverture"))
+    ap.add_argument("action", choices=("cas", "regression", "proprietes", "couverture", "retenu"))
     ap.add_argument("-n", type=int, default=5000)
     ap.add_argument("--graine", type=int, default=20261206)
     ap.add_argument("--jeu", choices=("oracle", "gen"), default="oracle")
@@ -1944,5 +2017,7 @@ if __name__ == "__main__":
     elif a.action == "proprietes":
         res = proprietes(a.n, a.graine)
         print(json.dumps(res, default=str, ensure_ascii=False, indent=1))
+    elif a.action == "retenu":
+        print(couverture_retenu(a.n, a.graine))
     else:
         print(couverture_inc(a.n, a.graine))
