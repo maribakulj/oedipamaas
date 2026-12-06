@@ -126,7 +126,7 @@ piege(Prim, Cas, E) :-
     atomic_list_concat([k04_piege, Prim, Cas], '_', M),
     (   current_module(M) -> true
     ;   forall(member(N/A, [sens/4, concept/1, sous/2, inclus/2, exhaustif/1, fondement/2, perimetre/1, version/1,
-                            cle_de_nom/2, alias/2, distincts_documentes/3]),
+                            cle_de_nom/2, alias/2, distincts_documentes/3, retenu/3]),
                ( functor(H, N, A), H =.. [_|As],
                  (   N == Prim -> assertz(M:(H :- throw(time_limit_exceeded)))
                  ;   Corps =.. [N|As], assertz(M:(H :- K0:Corps)) ) ))

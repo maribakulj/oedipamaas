@@ -14,18 +14,25 @@ mutation(Id, Cas, Alt, Ctl) :- cas_0_4:mutation04(Id, Cas, Alt, Ctl).
 % les faits d'un K nommé (une base, ou une variante)
 faits_de(Nom, Fs) :- cas_0_4:k04(Nom, Fs), !.
 faits_de(Nom, Fs) :- cas_0_4:k04_variante(Nom, Base, Retirer, Ajouter), !,
-    faits_de(Base, Fs0), exclude({Retirer}/[F]>>memberchk(F, Retirer), Fs0, Fs1), append(Fs1, Ajouter, Fs).
+    faits_de(Base, Fs0), exclude(dans_la_liste(Retirer), Fs0, Fs1), append(Fs1, Ajouter, Fs).
 
 % k_du_cas(+Cas, +Nom, -Module) : le module de K du cas, dans le mode du cas
 k_du_cas(Nom, Mode, Mod) :- k_nomme(Nom, Mode, Mod).
 k_nomme(Nom, Mode, Mod) :-
     faits_de(Nom, Fs0), mode_filtre(Mode, Fs0, Fs),
     atomic_list_concat([k04v, Nom, Mode], '_', Mod),
-    construire(Mod, Nom, Mode, Fs).
+    construire(Mod, Nom, Mode, Fs), retenus_du_mode(Mode, Fs0, Mod).
 
 % k_de_faits(+Nom, +Mode, +Faits, -Module) : un K construit directement de faits att(F) | prop(F) | cont(F) | post(I, F)
 k_de_faits(Nom, Mode, Fs0, Mod) :-
-    mode_filtre(Mode, Fs0, Fs), atomic_list_concat([k04v, Nom, Mode], '_', Mod), construire(Mod, Nom, Mode, Fs).
+    mode_filtre(Mode, Fs0, Fs), atomic_list_concat([k04v, Nom, Mode], '_', Mod), construire(Mod, Nom, Mode, Fs),
+    retenus_du_mode(Mode, Fs0, Mod).
+
+% K:retenu(L, Cat, Mot) : vide en complet ; en attestees_seules, chaque (L, Cat, Mot) dont un fait sens non certain est retiré
+retenus_du_mode(attestees_seules, Fs0, Mod) :- !,
+    findall(L-Cat-W, ( member(X, Fs0), \+ certain_w(X), fait_de(X, sens(L, Cat, W, _), _) ), Rs0), sort(Rs0, Rs),
+    forall(member(L-Cat-W, Rs), assertz(Mod:retenu(L, Cat, W))).
+retenus_du_mode(_, _, _).
 
 fait_de(att(F), F, attestee(prov(essai))).
 fait_de(post(I, F), F, postulat(I, prov(essai))).
@@ -44,14 +51,17 @@ certain_w(att(_)). certain_w(post(_, _)).
 mode_filtre(complet, Fs, Fs) :- !.
 mode_filtre(attestees_seules, Fs0, Fs) :-
     findall(L-Cat-W, ( member(X, Fs0), \+ certain_w(X), fait_de(X, sens(L, Cat, W, _), _) ), Rs0), sort(Rs0, Rs),
-    include({Rs}/[X]>>( certain_w(X), \+ ( fait_de(X, F, _), retenu_retire(F, Rs) ) ), Fs0, Fs).
+    include(garde_en_attestees_seules(Rs), Fs0, Fs).
+% (sans lambda : une variable globale d'un lambda change de sens selon que library(yall) est chargée avant ce fichier ou non)
+dans_la_liste(Liste, X) :- memberchk(X, Liste).
+garde_en_attestees_seules(Rs, X) :- certain_w(X), \+ ( fait_de(X, F, _), retenu_retire(F, Rs) ).
 retenu_retire(sens(L, Cat, W, _), Rs) :- memberchk(L-Cat-W, Rs).
 retenu_retire(exhaustif(sens(L, Cat, W)), Rs) :- memberchk(L-Cat-W, Rs).
 
 construire(Mod, Nom, Mode, Fs) :-
     ( current_module(Mod) -> abolish_module_k(Mod) ; true ),
     forall(member(P/A, [sens/4, concept/1, sous/2, inclus/2, exhaustif/1, fondement/2, perimetre/1, version/1,
-                        cle_de_nom/2, alias/2, distincts_documentes/3]),
+                        cle_de_nom/2, alias/2, distincts_documentes/3, retenu/3]),
            dynamic(Mod:P/A)),
     findall(Fait-Fd, ( member(X, Fs), fait_de(X, Fait, Fd) ), FFs),
     forall(member(Fait-Fd, FFs), visibles(Mod, Fait, Fd)),
@@ -62,7 +72,7 @@ construire(Mod, Nom, Mode, Fs) :-
     assertz((Mod:cle_de_nom(Nm, C) :- upcase_atom(Nm, C))).
 abolish_module_k(Mod) :-
     forall(member(P/A, [sens/4, concept/1, sous/2, inclus/2, exhaustif/1, fondement/2, perimetre/1, version/1,
-                        cle_de_nom/2, alias/2, distincts_documentes/3]),
+                        cle_de_nom/2, alias/2, distincts_documentes/3, retenu/3]),
            ( functor(H, P, A), retractall(Mod:H) )).
 visibles(Mod, Fait, Fd) :-
     (   Fait = inclus(A, B) -> assertz(Mod:inclus(A, B)), assertz(Mod:sous(A, B))

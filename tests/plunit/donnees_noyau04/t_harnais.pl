@@ -96,7 +96,7 @@ k_module(Nom, Mode, M) :-
 reconstruire_k(M, Nom, Mode, Fs) :-
     (   current_module(M)
     ->  forall(member(N/A, [sens/4, concept/1, sous/2, inclus/2, exhaustif/1, fondement/2, perimetre/1, version/1,
-                            cle_de_nom/2, alias/2, distincts_documentes/3, designe/3, distincts/3]),
+                            cle_de_nom/2, alias/2, distincts_documentes/3, designe/3, distincts/3, retenu/3]),
                ( functor(H, N, A), catch(retractall(M:H), _, true) ))
     ;   true
     ),
@@ -105,14 +105,21 @@ reconstruire_k(M, Nom, Mode, Fs) :-
 construire_k(M, Nom, Mode, Fs) :-
     visibles(Mode, Fs, Vis),
     forall(member(N/A, [sens/4, concept/1, sous/2, inclus/2, exhaustif/1, fondement/2, perimetre/1, version/1,
-                        cle_de_nom/2, alias/2, distincts_documentes/3, designe/3, distincts/3]),
+                        cle_de_nom/2, alias/2, distincts_documentes/3, designe/3, distincts/3, retenu/3]),
            dynamic(M:N/A)),
     assertz(M:perimetre(essai)),
     assertz(M:version(essai_0_4(Nom, Mode))),
     assertz(M:(cle_de_nom(X, C) :- upcase_atom(X, C))),
     forall(member(E, Vis), enregistrer(M, E)),
     findall(N, ( member(E, Vis), fait_f(E, F), noeud_de(F, N) ), Ns0), sort(Ns0, Ns),
-    forall(member(N, Ns), assertz(M:concept(N))).
+    forall(member(N, Ns), assertz(M:concept(N))),
+    % K:retenu(L, Cat, Mot) : vide en complet ; en attestees_seules, chaque (L, Cat, Mot) retenu (point 9 des corrections)
+    forall(retenus(Mode, Fs, L-C-W), assertz(M:retenu(L, C, W))).
+
+% les mots retenus : ceux dont un fait sens non certain est retiré du mode attestees_seules (aucun en complet)
+retenus(attestees_seules, Fs, L-C-W) :-
+    findall(R, ( member(E, Fs), \+ certain_f(E), fait_f(E, sens(L0, C0, W0, _)), R = L0-C0-W0 ), R0),
+    sort(R0, Rs), member(L-C-W, Rs).
 
 enregistrer(M, E) :-
     fait_f(E, F), fondement_de(E, F, Fo),
@@ -399,6 +406,16 @@ manuelle(c21_griffon_pas_conteste, monster, couverture(griffin, c_griffon, [[c_g
          [hyp(connaissance_contestee, connaissance(inclus(c_griffon, c_monstre), prov(essai, [j_essai_1, j_essai_2]), conditions(toutes, essai)))]).
 manuelle(c23_negation_incertaine_touche_positif, wyvern, couverture(wyvern, c_wyvern, [[c_wyvern]]),
          [hyp(connaissance_non_attestee, negation_non_etablie(en, type(e1, wyvern), [inclus(c_wyvern, c_dragon_monstre)]))]).
+% les cas de l'audit de sûreté (corrections 7 et 9) : la preuve correcte, d'après le contrat (§ 3.2, § 3.3, point 9)
+manuelle(aud7_a1_negation_sens_propose, lioness, couverture(lioness, c_lionne, [[c_lionne]]),
+         [hyp(connaissance_non_attestee, negation_non_etablie(en, type(e1, lioness), [sens(en,n,beast,c_lionne)]))]).
+manuelle(aud7_a2_negation_sens_conteste, lioness, couverture(lioness, c_lionne, [[c_lionne]]),
+         [hyp(connaissance_contestee, negation_non_etablie(en, type(e1, lioness), [sens(en,n,beast,c_felin)]))]).
+manuelle(aud9_bat_seul_retenu, bat, couverture(bat, mot(fr, bat), [[mot(fr, bat)]]),
+         [hyp(inventaire_non_exhaustif, sens_inventorie(e1, bat))]).
+manuelle(aud9_un_bat_pas_de_bat_retenu, bat, couverture(bat, mot(fr, bat), [[mot(fr, bat)]]),
+         [hyp(inventaire_non_exhaustif, sens_inventorie(e1, bat)), hyp(lecture_sens, negation_autre_sens(fr, type(e1, bat)))]).
+manuelle(aud9_bat_seul_sans_retenu, bat, couverture(bat, mot(fr, bat), [[mot(fr, bat)]]), []).
 manuelle(c28_chat_couverture, feline, couverture(cat, c_chat, [[c_chat, c_felin], [c_felin]]), []).
 manuelle(c31_lexicalisation_proposee_cote_requete, lion, couverture(lioness, c_lionne, [[c_lionne, c_lion]]), [H]) :-
     connaiss(sens(fr, n, lion, c_lion), fr, H).

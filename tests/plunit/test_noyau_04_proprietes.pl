@@ -100,14 +100,19 @@ pb_preuve_g(K, _, LT, LQ, preuve(_, _, _, _, Js, Hs), P) :-
         P = r2_sans_sens_suppose(O, W, T)
     ;   member(hyp(lecture_sens, sens_suppose(O, W, T)), Hs),
         \+ ( member(j(O, W, T, Lien), Ls), Lien = chemin(_, _) ), P = sens_suppose_sans_r2(O, W, T)
-    ;   member(j(O, W, _, couverture(_, _, _)), Ls), \+ K:exhaustif(sens(LT, n, W)), K:sens(LT, n, W, _),
+    ;   member(j(O, W, _, couverture(_, _, _)), Ls), inventaire_non_clos(K, LT, W),
         \+ memberchk(hyp(inventaire_non_exhaustif, sens_inventorie(O, W)), Hs), P = r1_sans_sens_inventorie(O, W)
     ;   member(hyp(inventaire_non_exhaustif, sens_inventorie(O, W)), Hs),
-        \+ ( member(j(O, W, _, couverture(_, _, _)), Ls), \+ K:exhaustif(sens(LT, n, W)), K:sens(LT, n, W, _) ),
+        \+ ( member(j(O, W, _, couverture(_, _, _)), Ls), inventaire_non_clos(K, LT, W) ),
         P = sens_inventorie_en_trop(O, W)
     ;   % R1 / R2 : couverture si chaque sens a un chemin (recalculé), exactement un chemin par sens, dont un qui part de S0
         member(j(O, W, T, Lien), Ls), pb_lien(K, LT, LQ, W, T, Lien, Pb), P = lien(O, Pb)
     ).
+
+% R1 sans exhaustivité certaine déclarée : un mot qui a des sens sans exhaustif, ou un mot RETENU (§ 1.4, correction 9 :
+% son repli mot(L, W) n'est pas exhaustif)
+inventaire_non_clos(K, LT, W) :-
+    \+ K:exhaustif(sens(LT, n, W)), ( K:sens(LT, n, W, _) ; K:retenu(LT, n, W) ), !.
 
 lien_lexical(couverture(W, _, _), W).
 lien_lexical(chemin(W, _), W).
