@@ -14,11 +14,12 @@
          Un fait inclus(A,B) rend aussi sous(A,B) visible (INV-K2) ; son fondement est celui de inclus(A,B).
          concept(N) pour tout N cible d'un sens/4 ou argument d'un sous/inclus ; perimetre(essai) ;
          version(essai_0_4(Nom, Mode)) ; cle_de_nom(Nom, C) :- upcase_atom(Nom, C).
-         Il exporte aussi retenu/3 (§ 1.4 et point 9 des corrections après l'audit de sûreté) : vide en mode complet ; en
-         mode attestees_seules, retenu(L, Cat, W) pour chaque (L, Cat, W) dont un fait sens est retiré (mot retenu).
+         Il exporte aussi retenu/3 (§ 1.4 et points 9 et 10 des corrections après l'audit de sûreté) : vide en mode complet ;
+         en mode attestees_seules, retenu(L, Cat, W) pour chaque (L, Cat, W) dont un fait sens est retiré (mot retenu).
        k04_variante(Nom, Base, Retirer, Ajouter) : les faits de Base, moins Retirer, plus Ajouter.
-       Mode attestees_seules : le constructeur retire les faits non certains ; pour chaque (L, Cat, W) dont un fait sens
-       est retiré, il retire tous ses faits sens et son exhaustif (mot retenu, par langue) ; un inclus retiré retire son sous.
+       Mode attestees_seules : le constructeur retire les faits non certains ; un (L, Cat, W) dont un fait sens est retiré
+       est un mot retenu : il GARDE ses sens certains (att, post) et perd ses sens non certains (prop, cont) et tout son
+       exhaustif (point 10 ; INV-K4) ; un inclus retiré retire son sous.
     2. Le graphe : comme tests/plunit/test_noyau_semantique.pl (marqueurs neg/1, mod/2, por/2, enon/2 ; qualificatifs
        par défaut : pos, affirme, represente, auteur), plus texte("x") et doc(LT, inconnu).
     3. L'appel : satisfaction:satisfaire(K, G, Q, [langue_requete(LQ)], R), et de même le moteur de référence et l'oracle.
@@ -171,8 +172,9 @@ cas04(c15_dragon_sens_propose, 1, [p2, g1], k1, complet, fr, fr,
       'le statut de la connaissance (proposée) et l application à l occurrence (sens supposé) sont deux hypothèses').
 cas04(c16_dragon_attestees_seules, 1, [p8], k1, attestees_seules, fr, fr,
       [entite(e1, dragon, p_1)], requete(q, type(v(x), monstre)),
-      attendu(inconnue, sans_objet),
-      'mode conservateur : un seul sens proposé retient tout le mot').
+      attendu(etablie_sous_hypotheses, [hyp(inventaire_non_exhaustif, sens_inventorie(e1, dragon))]),
+      % ancien attendu : attendu(inconnue, sans_objet), « un seul sens proposé retient tout le mot » ; remplacé par le point 10 (06/12)
+      'point 10 : dragon est retenu mais garde son sens attesté c_dragon_monstre (pas certain vers monstre) ; sans exhaustif, R1 porte sens_inventorie ; aucune hypothèse de connaissance').
 cas04(c17_agneau_negation_incertaine, 1, [g3], k1, complet, fr, fr,
       [entite(e1, agnelet, p_1), entite(e2, agneau, p_2), neg(e2)], requete(q, type(v(x), agnelet)),
       attendu(etablie_sous_hypotheses, [hyp(lecture_sens, negation_autre_sens(fr, type(e1, agnelet)))]),
@@ -323,8 +325,10 @@ cas04(aud8_b2_premisse_appui, 1, [g4], k_aud_b, complet, en, en,
       'contre-épreuve de b1 et b3 : sans contrainte, la prémisse de l appui est niée de façon certaine sous exhaustif(w) (INC-4, déjà couvert)').
 
 % --- Correction 9 : un mot retenu n est pas un repli exhaustif (§ 1.4, § 3.1 à 3.3) --------------------------------------
-% bat (fr) : un sens attesté, un sens proposé ; en attestees_seules le mot est retenu : K:retenu(fr, n, bat), aucun sens/4.
-k04(k_aud_bat, [att(sens(fr,n,bat,c_chauve_souris)), prop(sens(fr,n,bat,c_batte))]).
+% bat (fr) : un seul sens, PROPOSÉ ; en attestees_seules le mot est retenu et n a AUCUN sens visible (point 10 : il garde
+% ses sens attestés, bat n en a pas) : K:retenu(fr, n, bat), aucun sens/4, le repli mot(fr, bat) non exhaustif.
+% (Avant le point 10, bat avait aussi un sens attesté c_chauve_souris, retiré à tort ; ce K est devenu k_aud_bat_att, plus bas.)
+k04(k_aud_bat, [prop(sens(fr,n,bat,c_batte))]).
 % le même K, sans bat : D20 s applique à bat comme à un mot absent de toute ressource (un AUTRE mot, lion, est retenu)
 k04(k_aud_sans_bat, [att(sens(fr,n,chat,c_chat)), att(exhaustif(sens(fr,n,chat))), prop(sens(fr,n,lion,c_lion))]).
 cas04(aud9_un_bat_pas_de_bat_retenu, 1, [p8, g3], k_aud_bat, attestees_seules, fr, fr,
@@ -345,6 +349,79 @@ cas04(aud9_bat_seul_sans_retenu, 1, [d20], k_aud_sans_bat, attestees_seules, fr,
       [entite(e1, bat, p_1)], requete(q, type(v(x), bat)),
       attendu(etablie, []),
       'bat absent de toute ressource : mot(fr, bat) est son propre sens, aucune hypothèse (D20 inchangé)').
+
+% --- Point 10 : un mot retenu garde ses sens attestés (§ 1.4, INV-K4) ------------------------------------------------------
+% bat (fr) : un sens attesté (c_chauve_souris, qui a un pas certain vers c_mammifere), un sens proposé. En attestees_seules
+% le mot est retenu mais garde c_chauve_souris, sans exhaustif : en R1 il ajoute sens_inventorie (§ 3.2), et une négation qui
+% le touche n est jamais certaine (§ 3.3).
+k04(k_aud_bat_att, [att(sens(fr,n,bat,c_chauve_souris)), prop(sens(fr,n,bat,c_batte)),
+                    att(inclus(c_chauve_souris,c_mammifere)),
+                    att(sens(fr,n,mammifere,c_mammifere)), att(exhaustif(sens(fr,n,mammifere)))]).
+cas04(aud10_bat_sens_atteste_appui, 1, [p8, g1], k_aud_bat_att, attestees_seules, fr, fr,
+      [entite(e1, bat, p_1)], requete(q, type(v(x), mammifere)),
+      attendu(etablie_sous_hypotheses, [hyp(inventaire_non_exhaustif, sens_inventorie(e1, bat))]),
+      'bat retenu garde son sens attesté c_chauve_souris : le lien R1 passe par lui (pas de repli mot/2), sans exhaustivité certaine : sens_inventorie, et aucune hypothèse de connaissance').
+cas04(aud10_bat_sens_atteste_meme_noeud, 1, [p8, g1], k_aud_bat_att, attestees_seules, fr, fr,
+      [entite(e1, bat, p_1)], requete(q, type(v(x), bat)),
+      attendu(etablie_sous_hypotheses, [hyp(inventaire_non_exhaustif, sens_inventorie(e1, bat))]),
+      'le type bat se lit sur le sens attesté visible de bat ; l inventaire visible de bat n est pas exhaustif (retenu) : sens_inventorie').
+cas04(aud10_un_bat_pas_de_bat_sens_atteste, 1, [p8, g3], k_aud_bat_att, attestees_seules, fr, fr,
+      [entite(e1, bat, p_1), entite(e2, bat, p_2), neg(e2)], requete(q, type(v(x), bat)),
+      attendu(etablie_sous_hypotheses,
+              [hyp(inventaire_non_exhaustif, sens_inventorie(e1, bat)),
+               hyp(lecture_sens, negation_autre_sens(fr, type(e1, bat)))]),
+      'la négation de bat touche e1 par le sens attesté visible, mais l inventaire de bat n est pas exhaustif : possible par lecture, jamais certaine (§ 3.3, point 10) ; pas contradictoire').
+
+% --- Point 10 : les deux contre-exemples de la propriété (b) d origine (test_noyau_04_audit.pl, décalage 202) ----------------
+% Les faits sont ceux du générateur : donnees(202, Ds), nth1(114, Ds, D) et nth1(119, Ds, D), graine 20261206.
+% Cas 114 : « a chair … no coin ». coin a un sens attesté c7, partagé avec chair, et un sens proposé c1. En attestees_seules
+% coin est retenu mais garde c7 : la négation est possible par lecture (negation_autre_sens). Défaut avant le point 10 :
+% coin perdait aussi c7, la négation ne touchait plus rien, et le statut était etablie.
+k04(k_aud_114, [
+    prop(inclus(c1,c7)), prop(inclus(c1,c8)), att(inclus(c4,c6)), cont(inclus(c6,c7)), att(inclus(c6,c8)),
+    att(sous(c1,c6)), prop(sens(en,n,a1,c2)), att(sens(en,n,a2,c8)), att(exhaustif(sens(en,n,a2))),
+    prop(sens(en,n,a3,c3)), att(sens(en,n,a4,c3)), att(exhaustif(sens(en,n,a4))), att(sens(en,n,chair,c7)),
+    att(exhaustif(sens(en,n,chair))), att(sens(en,n,coin,c7)), prop(sens(en,n,coin,c1)),
+    prop(exhaustif(sens(en,n,coin))), post(p_alea,sens(en,n,pain,c7)), post(p_exh,exhaustif(sens(en,n,pain))),
+    att(sens(fr,n,b1,c1)), prop(sens(fr,n,b1,c4)), cont(sens(fr,n,b1,c5)), att(sens(fr,n,b3,c2)),
+    prop(exhaustif(sens(fr,n,b3))), post(p_alea,sens(fr,n,chair,c6)), post(p_exh,exhaustif(sens(fr,n,chair))),
+    att(sens(fr,n,coin,c2)), prop(exhaustif(sens(fr,n,coin))), att(sens(fr,n,pain,c6)), att(sens(fr,n,pain,c2)),
+    att(exhaustif(sens(fr,n,pain)))
+]).
+cas04(aud10_cas114_chair_pas_de_coin, 1, [p8, g3], k_aud_114, attestees_seules, en, en,
+      [entite(e1,chair,p_1), entite(e2,coin,p_2), neg(e2)], requete(q, type(v(z), chair)),
+      attendu(etablie_sous_hypotheses, [hyp(lecture_sens, negation_autre_sens(en, type(e1, chair)))]),
+      'cas 114 de la propriété (b) : coin retenu garde son sens attesté c7, partagé avec chair ; la négation est possible par lecture (point 10)').
+% Cas 119 : « … pas de b1 ». b1 n a qu un sens CONTESTÉ (c6), qui atteint chair (c6, attesté). En complet, la négation est
+% possible par connaissance (negation_non_etablie, de nature contestée). En attestees_seules, b1 n a aucun sens visible : le
+% repli mot(fr, b1) n est relié à aucun nœud de chair, la négation ne touche rien, le statut est etablie. Différence légitime,
+% pas un défaut : une connaissance incertaine absente ne peut pas affaiblir une négation (convention de D20 et D30).
+k04(k_aud_119, [
+    prop(inclus(c1,c3)), cont(inclus(c2,c3)), cont(inclus(c4,c8)), att(inclus(c5,c8)), post(p_alea,inclus(c6,c7)),
+    att(sous(c2,c5)), att(sous(c3,c6)), prop(sens(en,n,a1,c3)), att(sens(en,n,a1,c4)), att(sens(en,n,a1,c1)),
+    prop(exhaustif(sens(en,n,a1))), post(p_alea,sens(en,n,a2,c5)), post(p_exh,exhaustif(sens(en,n,a2))),
+    att(sens(en,n,a3,c2)), prop(sens(en,n,a3,c3)), att(sens(en,n,chair,c5)), att(exhaustif(sens(en,n,chair))),
+    post(p_alea,sens(en,n,coin,c1)), post(p_alea,sens(en,n,coin,c5)), prop(exhaustif(sens(en,n,coin))),
+    cont(sens(en,n,pain,c3)), att(sens(en,n,pain,c5)), prop(exhaustif(sens(en,n,pain))), cont(sens(fr,n,b1,c6)),
+    cont(exhaustif(sens(fr,n,b1))), prop(sens(fr,n,b2,c5)), att(sens(fr,n,b2,c4)), cont(sens(fr,n,b2,c1)),
+    prop(exhaustif(sens(fr,n,b2))), att(sens(fr,n,b3,c7)), prop(sens(fr,n,b3,c4)), prop(sens(fr,n,b3,c3)),
+    prop(exhaustif(sens(fr,n,b3))), att(sens(fr,n,chair,c6)), att(exhaustif(sens(fr,n,chair))),
+    att(sens(fr,n,coin,c2)), att(sens(fr,n,coin,c4)), prop(exhaustif(sens(fr,n,coin))), att(sens(fr,n,pain,c2)),
+    att(sens(fr,n,pain,c6)), prop(exhaustif(sens(fr,n,pain)))
+]).
+cas04(aud10_cas119_pas_de_b1_attestees_seules, 1, [p8, g3], k_aud_119, attestees_seules, fr, fr,
+      [entite(e1,b1,p_1), entite(e2,chair,p_2), entite(e3,b3,p_3), entite(e4,b1,p_4), neg(e4)],
+      requete(q, type(v(z), chair)),
+      attendu(etablie, []),
+      'cas 119 de la propriété (b) : b1 retenu sans sens visible, son repli mot(fr, b1) n atteint pas chair : la négation ne touche rien ; etablie (différence légitime avec complet)').
+% (En complet, e3 (b3) offrirait une seconde substitution z = e3, par le sens proposé c3 et le pas c3 -> c6 : le harnais n admet
+% qu une solution certifiable par cas ; e3 est donc ôté ici, sans effet sur la négation de b1 qui touche l atome de e2.)
+cas04(aud10_cas119_pas_de_b1_complet, 1, [p8, g3], k_aud_119, complet, fr, fr,
+      [entite(e1,b1,p_1), entite(e2,chair,p_2), entite(e4,b1,p_4), neg(e4)],
+      requete(q, type(v(z), chair)),
+      attendu(etablie_sous_hypotheses,
+              [hyp(connaissance_contestee, negation_non_etablie(fr, type(e2, chair), [sens(fr,n,b1,c6)]))]),
+      'cas 119 en complet : le sens contesté de b1 (c6) atteint chair : la négation est possible par connaissance seulement ; nature contestée').
 
 % =================================================================================================================
 % Tranche 2 : individus et noms propres

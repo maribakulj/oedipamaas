@@ -32,10 +32,13 @@ test(invariants_des_k_de_test) :-
 test(mode_attestees_seules_ne_garde_que_le_certain) :-
     k_module(k1, attestees_seules, K),
     findall(F, ( K:fondement(F, Fo), \+ t_harnais:certain(Fo) ), Hors), assertion(Hors == []),
-    % « lion » (fr) a un sens proposé : tout le mot (fr) est retenu ; « lion » (en) reste
-    assertion(\+ K:sens(fr, n, lion, _)), assertion(K:sens(en, n, lion, c_lion)),
-    % « dragon » (fr) : un sens attesté, un sens proposé : retenu en entier ; « agneau » de même
-    assertion(\+ K:sens(fr, n, dragon, _)), assertion(\+ K:sens(fr, n, agneau, _)),
+    % point 10 : « lion » (fr) n a qu un sens proposé : retenu, aucun sens visible ; « lion » (en) reste
+    assertion(\+ K:sens(fr, n, lion, _)), assertion(K:retenu(fr, n, lion)), assertion(K:sens(en, n, lion, c_lion)),
+    % « dragon » (fr) : un sens attesté, un sens proposé : retenu, mais il GARDE son sens attesté et perd le proposé ; « agneau » de même
+    assertion(K:retenu(fr, n, dragon)), assertion(K:sens(fr, n, dragon, c_dragon_monstre)), assertion(\+ K:sens(fr, n, dragon, c_dragon_soldat)),
+    assertion(K:retenu(fr, n, agneau)), assertion(K:sens(fr, n, agneau, c_agneau_animal)), assertion(\+ K:sens(fr, n, agneau, c_agneau_viande)),
+    % un mot retenu n a aucun exhaustif (INV-K4)
+    assertion(\+ K:exhaustif(sens(fr, n, dragon))), assertion(\+ K:exhaustif(sens(fr, n, agneau))),
     % un inclus retiré retire son sous
     assertion(\+ K:inclus(c_reptile_fabuleux, c_dragon_monstre)), assertion(\+ K:sous(c_reptile_fabuleux, c_dragon_monstre)).
 test(mode_complet_rend_les_fondements) :-

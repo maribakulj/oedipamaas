@@ -75,15 +75,14 @@ fondement_de(cont(_), F, hypothese(connaissance_contestee, prov(essai, [j_essai_
     langue_fait(F, L).
 fondement_de(post(I, _), _, postulat(I, prov(essai))).
 
-% les faits visibles selon le mode (cas_0_4.pl : « le constructeur retire les faits non certains ; pour chaque (L, Cat, W)
-% dont un fait sens est retiré, il retire tous ses faits sens et son exhaustif (mot retenu, par langue) ; un inclus retiré
-% retire son sous »)
+% les faits visibles selon le mode (docs/NOYAU_0_4.md, point 10 des corrections, § 1.4 : un mot retenu, c'est-à-dire dont un
+% fait sens non certain est retiré, GARDE ses sens certains (att, post) et perd ses sens incertains (prop, cont) ainsi que
+% tout exhaustif ; il est déclaré retenu/3 ; un inclus non certain retiré retire son sous)
 visibles(complet, Fs, Fs).
 visibles(attestees_seules, Fs, Vis) :-
     findall(L-C-W, ( member(E, Fs), \+ certain_f(E), fait_f(E, sens(L, C, W, _)) ), R0), sort(R0, Retenus),
-    findall(E, ( member(E, Fs), certain_f(E), fait_f(E, F), \+ retenu(F, Retenus) ), Vis).
-retenu(sens(L, C, W, _), Retenus) :- memberchk(L-C-W, Retenus).
-retenu(exhaustif(sens(L, C, W)), Retenus) :- memberchk(L-C-W, Retenus).
+    findall(E, ( member(E, Fs), certain_f(E), fait_f(E, F), \+ exhaustif_retenu(F, Retenus) ), Vis).
+exhaustif_retenu(exhaustif(sens(L, C, W)), Retenus) :- memberchk(L-C-W, Retenus).
 
 % le module de K pour un K nommé et un mode (créé une fois)
 k_module(Nom, Mode, M) :-
@@ -248,7 +247,7 @@ versions_de(K, G, LT, LQ, Vs) :-
     Vs = [noyau('noyau 0.4'), connaissances(Vk), graphe(H), langues(LT, LQ)].
 
 % =================================================================================================================
-% Les invariants de K (INV-K1, K2, K3, X1) vérifiés sur les K de test eux-mêmes : ils ne dépendent d'aucune implémentation
+% Les invariants de K (INV-K1, K2, K3, K4, X1) vérifiés sur les K de test eux-mêmes : ils ne dépendent d'aucune implémentation
 % =================================================================================================================
 
 problemes_invariants_k(K, Pbs) :-
@@ -258,7 +257,10 @@ problemes_invariants_k(K, Pbs) :-
     findall(inv_x1(F), ( K:exhaustif(F), K:fondement(exhaustif(F), Fo), certain(Fo), F = sens(L, C, W),
                          K:sens(L, C, W, N), K:fondement(sens(L, C, W, N), Fn), \+ certain(Fn) ), P4),
     findall(inv_x2(F), ( K:exhaustif(F), F = sens(L, C, W), \+ K:sens(L, C, W, _) ), P5),
-    append([P1, P2, P3, P4, P5], Pbs).
+    % INV-K4 (point 10) : un mot retenu n'a aucun exhaustif, et ses sens visibles sont tous certains
+    findall(inv_k4(exhaustif(F)), ( K:retenu(L, C, W), F = sens(L, C, W), K:exhaustif(F) ), P6),
+    findall(inv_k4(sens(L, C, W, N)), ( K:retenu(L, C, W), K:sens(L, C, W, N), K:fondement(sens(L, C, W, N), Fn), \+ certain(Fn) ), P7),
+    append([P1, P2, P3, P4, P5, P6, P7], Pbs).
 visible(K, F) :- ( K:sens(L, C, W, N), F = sens(L, C, W, N) ; K:sous(A, B), F = sous(A, B) ;
                    K:inclus(A, B), F = inclus(A, B) ; K:exhaustif(I), F = exhaustif(I) ).
 
@@ -414,6 +416,13 @@ manuelle(aud7_a2_negation_sens_conteste, lioness, couverture(lioness, c_lionne, 
 manuelle(aud9_bat_seul_retenu, bat, couverture(bat, mot(fr, bat), [[mot(fr, bat)]]),
          [hyp(inventaire_non_exhaustif, sens_inventorie(e1, bat))]).
 manuelle(aud9_un_bat_pas_de_bat_retenu, bat, couverture(bat, mot(fr, bat), [[mot(fr, bat)]]),
+         [hyp(inventaire_non_exhaustif, sens_inventorie(e1, bat)), hyp(lecture_sens, negation_autre_sens(fr, type(e1, bat)))]).
+% point 10 : bat retenu garde son sens attesté c_chauve_souris : le lien est une couverture par ce sens, avec sens_inventorie
+manuelle(aud10_bat_sens_atteste_appui, mammifere, couverture(bat, c_chauve_souris, [[c_chauve_souris, c_mammifere]]),
+         [hyp(inventaire_non_exhaustif, sens_inventorie(e1, bat))]).
+manuelle(aud10_bat_sens_atteste_meme_noeud, bat, couverture(bat, c_chauve_souris, [[c_chauve_souris]]),
+         [hyp(inventaire_non_exhaustif, sens_inventorie(e1, bat))]).
+manuelle(aud10_un_bat_pas_de_bat_sens_atteste, bat, couverture(bat, c_chauve_souris, [[c_chauve_souris]]),
          [hyp(inventaire_non_exhaustif, sens_inventorie(e1, bat)), hyp(lecture_sens, negation_autre_sens(fr, type(e1, bat)))]).
 manuelle(aud9_bat_seul_sans_retenu, bat, couverture(bat, mot(fr, bat), [[mot(fr, bat)]]), []).
 manuelle(c28_chat_couverture, feline, couverture(cat, c_chat, [[c_chat, c_felin], [c_felin]]), []).

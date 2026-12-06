@@ -35,8 +35,9 @@ cas04(o_01_sens_ouvert_complet, 1, [p2], k_ouvert, complet, en, en,
       'le sens ouvert n atteint rien : R2 ; le chemin cité part du sens attesté c_a, aucun fait non certain dessus').
 cas04(o_02_sens_ouvert_attestees_seules, 1, [p8], k_ouvert, attestees_seules, en, en,
       [entite(e1, w, p_1)], requete(q, type(v(x), c_b)),
-      attendu(inconnue, sans_objet),
-      'mode conservateur : un sens non attesté retient tout le mot, repli mot(en, w), aucun lien').
+      attendu(etablie_sous_hypotheses, [hyp(inventaire_non_exhaustif, sens_inventorie(e1, w))]),
+      % ancien attendu : attendu(inconnue, sans_objet), « un sens non attesté retient tout le mot, repli mot(en, w) » ; remplacé par le point 10 (06/12)
+      'point 10 : w est retenu (son sens ouvert est invisible) mais garde son sens attesté c_a, qui atteint c_b par un pas certain ; sans exhaustif, R1 porte sens_inventorie').
 
 % D20 dans la langue ; deux langues sur un même atome
 k04(k_langues, [
