@@ -2,15 +2,21 @@
 
     La chaîne : importer (WordNet 3.0, WOLF, DBnary français, AAT), transformer, qualifier, valider, compiler ; puis les assertions portent sur l'INTERFACE K 0.4
     (sens/4, concept/1, sous/2, inclus/2, exhaustif/1, fondement/2, perimetre/1, version/1) et sur les termes compilés. K est construit par la commande
-    `swipl oedipamaas/k/construire.pl --config ... --sortie ...` ; si la sortie existe et que son manifeste correspond à la configuration, aux jugements et au code
-    courants, elle est relue sans reconstruire. Les ressources sont des données non fiables hors du dépôt (/home/user/donnees/). Sans elles, l'unité ÉCHOUE (son setup lève
-    une erreur qui nomme les fichiers absents) : une unité sautée ne compte jamais comme réussie. Seule la variable d'environnement OEDIPAMAAS_K_SAUTER la saute,
-    explicitement, avec un message « SAUTÉ, NON RÉUSSI » sur la sortie d'erreur.
+    `swipl oedipamaas/k/construire.pl --config ... --sortie ...`, MAIS CE TEST NE LE CONSTRUIT JAMAIS ET N'ÉCRIT JAMAIS SOUS /home/user/donnees/ (deux incidents en
+    sont venus : une reconstruction lancée par un test, sous les données, quand le code de K avait changé). Il LIT le K déjà construit :
+        - par défaut dans /home/user/donnees/k/{verticale_04_attestees, verticale_04_complet} ;
+        - dans $OEDIPAMAAS_K_VERTICALE_DIR/{verticale_04_attestees, verticale_04_complet} si cette variable est définie (un K construit ailleurs).
+    Si le K lu est absent, ou périmé (le manifeste ne correspond plus à la configuration, aux jugements et au code courants), l'unité ÉCHOUE, avec un message
+    qui donne la commande de reconstruction à lancer À LA MAIN, et le dossier de sortie : jamais de repli silencieux, jamais de reconstruction.
+    Les ressources sont des données non fiables hors du dépôt (/home/user/donnees/). Seule la variable d'environnement OEDIPAMAAS_K_SAUTER saute l'unité,
+    explicitement, avec un message « SAUTÉ, NON RÉUSSI » sur la sortie d'erreur (une unité sautée ne compte jamais comme réussie).
 
     ADAPTATION 0.4 (justifiée dans SYNTHESE.md) : en 0.3, ce fichier consommait K par le noyau (`satisfaire(connaissances_k, ...)`, `coder`), c'est-à-dire sens/3, et l'inventaire
     d'un mot était l'union des langues. En 0.4 le noyau change (tranche 1, autre branche) et l'inventaire est PAR LANGUE (E1) : chaque assertion « le noyau n'établit rien » devient
     l'assertion équivalente sur l'interface de K : un mot retenu n'a aucun sens/4 dans sa langue (mode attestees_seules), un sens hypothétique est visible avec son fondement
-    (mode complet), un sens ouvert est `ouvert(Id)`. Les preuves du noyau (statuts, hypothèses de connaissance) sont celles du banc du noyau, pas de K.  */
+    (mode complet), un sens ouvert est `ouvert(Id)`.
+    POINT 10 : un mot retenu garde ses sens attestés (visibles, de fondement attestee), perd ses sens non certains, n'a aucun exhaustif/1 et est déclaré retenu/3 ;
+    la phrase ci-dessus « un mot retenu n'a aucun sens/4 » vaut seulement pour un mot dont aucun sens n'est attesté. Les preuves du noyau (statuts, hypothèses de connaissance) sont celles du banc du noyau, pas de K.  */
 :- use_module('../../oedipamaas/k/connaissances_k').
 :- use_module('../../oedipamaas/k/construire', [empreintes_courantes/4]).
 :- use_module('../../oedipamaas/k/lire_k').
@@ -18,17 +24,20 @@
 :- use_module(library(plunit)).
 :- use_module(library(lists)).
 :- use_module(library(apply)).
-:- use_module(library(process)).
 :- use_module(library(readutil)).
 :- encoding(utf8).
 
-dossier_k(attestees_seules, '/home/user/donnees/k/verticale_04_attestees').
-dossier_k(complet, '/home/user/donnees/k/verticale_04_complet').
+% la racine des K lus : $OEDIPAMAAS_K_VERTICALE_DIR, sinon /home/user/donnees/k (lecture seule)
+racine_k(R) :-
+    (   getenv('OEDIPAMAAS_K_VERTICALE_DIR', R0), R0 \== '' -> R = R0 ; R = '/home/user/donnees/k' ).
+nom_sortie_k(attestees_seules, verticale_04_attestees).
+nom_sortie_k(complet, verticale_04_complet).
+dossier_k(Mode, D) :- racine_k(R), nom_sortie_k(Mode, N), directory_file_path(R, N, D).
 config_k(attestees_seules, C) :- source_file(construire:main, F), file_directory_name(F, D), directory_file_path(D, 'configs/verticale_04_attestees.pl', C).
 config_k(complet, C) :- source_file(construire:main, F), file_directory_name(F, D), directory_file_path(D, 'configs/verticale_04_complet.pl', C).
 construire_pl(P) :- source_file(construire:main, P).
 
-% --- la sortie : relue si son manifeste correspond, sinon construite -----------------------------------------------------
+% --- la sortie : relue si son manifeste correspond ; sinon l'unité échoue (JAMAIS de construction ici) ------------------------
 sortie_a_jour(Mode, Dossier) :-
     directory_file_path(Dossier, 'manifeste.pl', FM), directory_file_path(Dossier, 'k.pl', FK),
     exists_file(FM), exists_file(FK),
@@ -36,39 +45,42 @@ sortie_a_jour(Mode, Dossier) :-
     catch(lire_termes(FM, manifeste, M), _, fail),
     memberchk(empreinte_configuration(HCfg), M), memberchk(empreinte_jugements(HJug), M), memberchk(empreinte_code(HCode), M).
 
+% la commande de reconstruction, à lancer à la main (le test ne la lance jamais)
+commande_de_reconstruction(Mode, Dossier, Commande) :-
+    config_k(Mode, C), construire_pl(P),
+    format(atom(Commande), 'LC_ALL=C.UTF-8 swipl ~w --config ~w --sortie ~w', [P, C, Dossier]).
+
+% le message de l'échec : une erreur nommée, imprimée en clair par plunit (prolog:error_message//1), avec la commande à lancer à la main
+:- multifile prolog:error_message//1.
+prolog:error_message(k_verticale_perime(Mode, Dossier, Etat, commande(Commande))) -->
+    [ 'test_k_verticale : le K ~w (~w) est ~w.'-[Mode, Dossier, Etat], nl,
+      '  Ce test ne reconstruit JAMAIS K et n\'écrit jamais sous /home/user/donnees/.', nl,
+      '  À LANCER À LA MAIN, puis relancer le test :', nl,
+      '    ~w'-[Commande], nl,
+      '  (dossier de sortie : ~w ; pour un K construit ailleurs, le construire dans <D>/<nom du dossier de sortie> et lancer le test avec OEDIPAMAAS_K_VERTICALE_DIR=<D>)'-[Dossier] ].
+
+k_perime(Mode, Dossier) :-
+    (   exists_directory(Dossier) -> Etat = 'périmé (son manifeste ne correspond plus à la configuration, aux jugements ou au code courants) ou incomplet'
+    ;   Etat = 'absent' ),
+    commande_de_reconstruction(Mode, Dossier, Commande),
+    throw(error(k_verticale_perime(Mode, Dossier, Etat, commande(Commande)), _)).
+
 preparer_k(Mode) :-
     dossier_k(Mode, D),
-    (   sortie_a_jour(Mode, D) -> true
-    ;   config_k(Mode, C), construire_pl(P),
-        process_create(path(swipl), [P, '--config', C, '--sortie', D],
-                       [environment(['LC_ALL'='C.UTF-8']), stdout(pipe(O)), stderr(pipe(E)), process(Pid)]),
-        read_string(O, _, _), read_string(E, _, Err), close(O), close(E),
-        process_wait(Pid, Statut),
-        (   memberchk(Statut, [exit(0), exit(1)]) -> true      % 1 : des violations rapportées (les signalements du § 6.4)
-        ;   format(user_error, "construction de K : ~w~n~s~n", [Statut, Err]), fail
-        )
-    ),
+    (   sortie_a_jour(Mode, D) -> true ; k_perime(Mode, D) ),
     connaissances_k:charger(D).
 
-% sans les ressources (données non fiables, hors du dépôt), l'unité échoue : elle n'est jamais passée en silence. OEDIPAMAAS_K_SAUTER la
-% saute explicitement (avec un message), pour une machine qui n'a pas les données.
-ressources_k_presentes :-
-    exists_file('/home/user/donnees/ressources/aat/explicit.zip'),
-    exists_file('/home/user/donnees/ressources/dbnary/fr_dbnary_ontolex.ttl.bz2'),
-    exists_file('/home/user/donnees/WordNet-3.0/dict/data.noun'),
-    exists_file('/home/user/donnees/ressources/omw/omw-1.4/fra/wn-data-fra.tab').
+% sans K à jour, l'unité échoue : elle n'est jamais passée en silence. OEDIPAMAAS_K_SAUTER la saute explicitement (avec un message), pour une
+% machine qui n'a pas ces données.
+k_a_jour_pour_tous :- forall(member(Mode, [attestees_seules, complet]), ( dossier_k(Mode, D), sortie_a_jour(Mode, D) )).
 unite_a_executer :-
-    (   ressources_k_presentes -> true
+    (   k_a_jour_pour_tous -> true
     ;   getenv('OEDIPAMAAS_K_SAUTER', _)
-    ->  format(user_error, "test_k_verticale : ressources absentes de /home/user/donnees : SAUTÉ, NON RÉUSSI (OEDIPAMAAS_K_SAUTER)~n", []), fail
-    ;   true      % l'unité s'exécute, et son setup échoue
+    ->  format(user_error, "test_k_verticale : K absent ou périmé : SAUTÉ, NON RÉUSSI (OEDIPAMAAS_K_SAUTER)~n", []), fail
+    ;   true      % l'unité s'exécute, et son setup échoue avec la commande de reconstruction
     ).
-preparer_unite(Mode) :-
-    (   ressources_k_presentes -> preparer_k(Mode)
-    ;   throw(error(ressources_absentes('/home/user/donnees : AAT, DBnary, WordNet 3.0, WOLF (OMW 1.4)'), _))
-    ).
-preparer_attestees :- preparer_unite(attestees_seules).
-preparer_complet :- preparer_unite(complet).
+preparer_attestees :- preparer_k(attestees_seules).
+preparer_complet :- preparer_k(complet).
 
 termes_de(Mode, Ts) :- dossier_k(Mode, D), directory_file_path(D, 'k.pl', FK), lire_termes(FK, k, Ts).
 manifeste_de(Mode, M) :- dossier_k(Mode, D), directory_file_path(D, 'manifeste.pl', FM), lire_termes(FM, manifeste, M).
@@ -90,23 +102,45 @@ test(lion_est_un_felin_par_la_regle_de_passage) :-
     connaissances_k:fondement(inclus(102129165, 102127808), attestee(prov_k(Items, _))), Items = [rel(_)|_],
     connaissances_k:provenance_de_inclusion(102129165, 102127808, Regle, _-prov(F, _, IdO)),
     Regle == 'regle:hyperonymie_vers_inclusion_0_1', atom(F), IdO \== ''.
-% « dragon » (en) a des sens attestés (09494388, le dragon des bestiaires) et un sens hors de l'extrait : retenu, aucun sens/4 ; « dragon » (fr) aussi (E1 : par langue)
-test(un_mot_a_un_sens_atteste_et_d_autres_non_certains_n_a_aucun_sens) :-
-    sens_de(en, dragon, []), sens_de(fr, dragon, []),
-    connaissances_k:mot_retenu(en, n, dragon, Att, Non), memberchk('wn30:09494388-n', Att), Non \== [],
-    connaissances_k:mot_retenu(fr, n, dragon, Att2, Non2), memberchk('wn30:09494388-n', Att2), Non2 \== [].
-% « lion » est polysémique (sens hors de l'extrait) : retenu dans les deux langues, aucune certitude
-test(un_lion_n_a_aucun_sens_visible) :-
-    sens_de(en, lion, []), sens_de(fr, lion, []),
-    connaissances_k:mot_retenu(en, n, lion, Att, Non), memberchk('wn30:02129165-n', Att), Non \== [].
+% POINT 10 (docs/NOYAU_0_4.md, § 1.4, INV-K4) : un mot retenu GARDE ses sens attestés et perd ses sens non attestés, contestés ou ouverts ; il est
+% déclaré retenu/3 et n'a aucun exhaustif/1. « dragon » (en) a des sens attestés (09494388, le dragon des bestiaires) et un sens hors de l'extrait : retenu,
+% visible seulement par ses sens attestés ; « dragon » (fr) aussi (E1 : par langue).
+noeud_de_identifiant(Id, N) :-       % 'wn30:09494388-n' -> 109494388 ; les autres identifiants (aat:...) sont des nœuds tels quels
+    (   atom(Id), sub_atom(Id, 0, 5, _, 'wn30:'), sub_atom(Id, 5, 8, _, Chiffres), atom_number(Chiffres, Num) -> N is 100000000 + Num
+    ;   N = Id ).
+% un mot retenu : ses sens attestés sont visibles, aucun de ses sens non attestés ne l'est, aucun exhaustif
+mot_retenu_garde_ses_sens_attestes(L, Cle) :-
+    connaissances_k:mot_retenu(L, n, Cle, Att, Non), Att \== [], Non \== [],
+    connaissances_k:retenu(L, n, Cle),
+    sens_de(L, Cle, Ss),
+    forall(member(Id, Att), ( noeud_de_identifiant(Id, N), memberchk(N, Ss) )),
+    forall(member(Id, Non), ( noeud_de_identifiant(Id, N), \+ memberchk(N, Ss), \+ memberchk(ouvert(Id), Ss) )),
+    forall(member(S, Ss), connaissances_k:fondement(sens(L, n, Cle, S), attestee(_))),
+    \+ connaissances_k:exhaustif(sens(L, n, Cle)).
+test(un_mot_a_un_sens_atteste_et_d_autres_non_certains_garde_le_sens_atteste) :-
+    mot_retenu_garde_ses_sens_attestes(en, dragon), mot_retenu_garde_ses_sens_attestes(fr, dragon),
+    connaissances_k:mot_retenu(en, n, dragon, Att, _), memberchk('wn30:09494388-n', Att), connaissances_k:sens(en, n, dragon, 109494388),
+    connaissances_k:mot_retenu(fr, n, dragon, Att2, _), memberchk('wn30:09494388-n', Att2), connaissances_k:sens(fr, n, dragon, 109494388).
+% « lion » est polysémique (sens hors de l'extrait) : retenu dans les deux langues ; il garde ses sens attestés
+test(un_lion_garde_ses_sens_attestes) :-
+    mot_retenu_garde_ses_sens_attestes(en, lion),
+    connaissances_k:mot_retenu(en, n, lion, Att, _), memberchk('wn30:02129165-n', Att), connaissances_k:sens(en, n, lion, 102129165),
+    ( connaissances_k:mot_retenu(fr, n, lion, _, _) -> mot_retenu_garde_ses_sens_attestes(fr, lion) ; true ).
+% INV-K4 sur tout K lu : un mot retenu n'a aucun exhaustif/1, et ses sens/4 visibles sont tous certains
+test(inv_k4_tout_mot_retenu_n_a_aucun_exhaustif_et_que_des_sens_certains) :-
+    findall(L-Cat-Cle, connaissances_k:mot_retenu(L, Cat, Cle, _, _), Ms), Ms \== [],
+    forall(member(L-Cat-Cle, Ms),
+           ( \+ connaissances_k:exhaustif(sens(L, Cat, Cle)),
+             forall(connaissances_k:sens(L, Cat, Cle, S), connaissances_k:fondement(sens(L, Cat, Cle, S), attestee(_))) )).
 % « animal skin » : un seul sens, attesté : visible, de fondement attestee ; aucune hypothèse
 test(un_lemme_de_wordnet_a_un_seul_sens_est_visible_et_atteste) :-
     sens_de(en, 'animal skin', [114758842]), \+ connaissances_k:mot_retenu(_, n, 'animal skin', _, _),
     connaissances_k:fondement(sens(en, n, 'animal skin', 114758842), attestee(_)),
     \+ ( connaissances_k:fondement(sens(en, n, 'animal skin', 114758842), hypothese(_, _, _)) ).
-% le cas « agneau » : le sens 102412440 est attesté (adjudication), les autres sens de la clé sont seulement proposés : retenu, ni établi ni écarté
-test(agneau_un_sens_atteste_les_autres_proposes_est_retenu) :-
-    sens_de(fr, agneau, []), connaissances_k:mot_retenu(fr, n, agneau, Att, _), memberchk('wn30:02412440-n', Att).
+% le cas « agneau » : le sens 102412440 est attesté (adjudication), les autres sens de la clé sont seulement proposés : retenu (point 10 : il garde le sens attesté)
+test(agneau_un_sens_atteste_les_autres_proposes_est_retenu_et_garde_le_sens_atteste) :-
+    mot_retenu_garde_ses_sens_attestes(fr, agneau),
+    connaissances_k:mot_retenu(fr, n, agneau, Att, _), memberchk('wn30:02412440-n', Att), connaissances_k:sens(fr, n, agneau, 102412440).
 % une preuve existe pour un mot visible : « dragons », libellé anglais de l'AAT
 test(le_libelle_aat_visible_a_un_fondement_et_la_version_distingue_ce_k) :-
     sens_de(en, dragons, ['aat:300375726']),
@@ -119,7 +153,8 @@ test(l_instance_n_est_pas_une_inclusion) :-
     forall(( member(inclusion_k(_, _, Regle, Rel, _), Ts), sub_atom(Regle, 0, _, _, 'regle:') ),
            memberchk(relation(Rel, hyperonymie, _, lecture, ressource_externe, _), Ts)).
 test(une_lexicalisation_proposee_n_est_pas_visible_et_reste_connue) :-
-    sens_de(fr, serpent, []),
+    \+ connaissances_k:sens(fr, n, serpent, 101726692),
+    \+ ( connaissances_k:sens(fr, n, serpent, S), \+ connaissances_k:fondement(sens(fr, n, serpent, S), attestee(_)) ),
     once(connaissances_k:qualification(_, lexicalisation, [e(wolf, _, '01726692-n/serpent'), 'wn30:01726692-n'], proposee, normal, connaissance_non_attestee)),
     \+ connaissances_k:sens(fr, n, serpent, 101726692).
 test(le_jugement_d_un_autre_perimetre_ne_s_applique_pas) :-
@@ -185,11 +220,13 @@ test(aucune_hypothese_aucun_ouvert_aucun_exhaustif) :-
     termes_de(attestees_seules, Ts),
     \+ member(fondement_k(_, hypothese(_, _, _)), Ts), \+ member(ouvert_k(_, _, _, _, _, _), Ts), \+ member(exhaustif_k(_, _, _, _), Ts),
     \+ connaissances_k:exhaustif(_).
-% E1 : des (langue, clé) sont libérés de l'union des langues de 0.3 ; l'anglais garde des sens visibles, le français aucun (WOLF n'est que proposé)
+% E1 : des (langue, clé) sont libérés de l'union des langues de 0.3 ; l'anglais garde des sens visibles ; en français (WOLF n'est que proposé), tout sens
+% visible est attesté (point 10 : un mot retenu garde ses sens attestés, par exemple agneau par adjudication)
 test(e1_des_inventaires_par_langue_sont_liberes) :-
     manifeste_de(attestees_seules, M), memberchk(comptes(compiler_e1_langue_cle_liberes, N), M), N > 0,
     termes_de(attestees_seules, Ts),
-    once(member(lexicalisation_k(_, _, _, _, en, _, _), Ts)), \+ member(lexicalisation_k(_, _, _, _, fr, _, _), Ts).
+    once(member(lexicalisation_k(_, _, _, _, en, _, _), Ts)),
+    forall(connaissances_k:sens(fr, n, W, S), connaissances_k:fondement(sens(fr, n, W, S), attestee(_))).
 test(la_sortie_ne_contient_que_les_signalements_attendus) :-
     dossier_k(attestees_seules, D), directory_file_path(D, 'violations.pl', FV), lire_termes(FV, violations, Vs),
     forall(member(violation(R, _, _, _), Vs), memberchk(R, ['INV-N1', 'INV-N2', 'INV-N3', 'INV-ID3'])).

@@ -46,17 +46,16 @@ langue_du_fait(exhaustif(designe(L, _)), L) :- !.
 langue_du_fait(_, toutes).
 certain_w(att(_)). certain_w(post(_, _)).
 
-% attestees_seules : seuls les faits certains ; un (L, Cat, W) dont un fait sens est retiré perd tous ses sens et son
-% exhaustif (mot retenu, par langue) ; un inclus retiré retire son sous
+% attestees_seules : seuls les faits certains (docs/NOYAU_0_4.md, point 10, § 1.4) ; un (L, Cat, W) dont un fait sens
+% non certain est retiré (mot retenu) GARDE ses sens certains (att, post) et perd tout exhaustif ; un inclus retiré retire son sous
 mode_filtre(complet, Fs, Fs) :- !.
 mode_filtre(attestees_seules, Fs0, Fs) :-
     findall(L-Cat-W, ( member(X, Fs0), \+ certain_w(X), fait_de(X, sens(L, Cat, W, _), _) ), Rs0), sort(Rs0, Rs),
     include(garde_en_attestees_seules(Rs), Fs0, Fs).
 % (sans lambda : une variable globale d'un lambda change de sens selon que library(yall) est chargée avant ce fichier ou non)
 dans_la_liste(Liste, X) :- memberchk(X, Liste).
-garde_en_attestees_seules(Rs, X) :- certain_w(X), \+ ( fait_de(X, F, _), retenu_retire(F, Rs) ).
-retenu_retire(sens(L, Cat, W, _), Rs) :- memberchk(L-Cat-W, Rs).
-retenu_retire(exhaustif(sens(L, Cat, W)), Rs) :- memberchk(L-Cat-W, Rs).
+garde_en_attestees_seules(Rs, X) :- certain_w(X), \+ ( fait_de(X, F, _), exhaustif_retenu(F, Rs) ).
+exhaustif_retenu(exhaustif(sens(L, Cat, W)), Rs) :- memberchk(L-Cat-W, Rs).
 
 construire(Mod, Nom, Mode, Fs) :-
     ( current_module(Mod) -> abolish_module_k(Mod) ; true ),
