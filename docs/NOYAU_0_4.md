@@ -115,6 +115,19 @@ gardé plus haut, pour l'histoire.
       La propriété d'origine (b), « jamais plus fort, même avec une négation », n'est pas une conséquence du contrat. Les
       deux contre-exemples restent comme cas unitaires : 114 avec son attendu corrigé, 119 avec la différence déclarée.
 
+11. **L'ordre des preuves (§ 3.4, § 9).** L'audit du différentiel (06/12) a montré que les 27 désaccords entre la
+    référence et l'oracle venaient seulement de l'ordre des preuves dans `resultat/3`. Les trois composants donnent les
+    mêmes preuves.
+    - **Ordre d'une sortie.** Les preuves d'un résultat sont rendues dans l'**ordre standard des termes `preuve/6`**. C'est
+      l'ordre du moteur optimisé actuel. Le moteur de référence et l'oracle rangent leurs preuves de la même façon, et
+      « la première preuve » du § 9 est la première dans cet ordre.
+    - **Comparaison.** Le différentiel compare les ensembles de preuves entiers, puis l'ordre, en deux mesures distinctes.
+      Un accord sur la première preuve seule n'est plus un critère.
+12. **Les faits d'un chemin forment un ensemble (§ 3.1).** Quand le type T a le même mot et la même langue que
+    l'assertion, et que S0 = Sn, les faits `sens(LT,Cat,W,S0)` et `sens(LQ,Cat,T,Sn)` sont un seul et même fait. Il compte
+    une fois dans le nombre de faits non certains. Le chemin canonique est donc `[S0]`, et non un chemin plus long. C'est
+    la lecture de la référence ; le moteur optimisé et l'oracle sont corrigés en ce sens.
+
 ## 0. Écarts à des textes existants, et pourquoi
 
 - **E1. `K:sens/3` devient `K:sens/4` (langue), et les inventaires sont par (langue, catégorie, mot)** (P4). Cela
