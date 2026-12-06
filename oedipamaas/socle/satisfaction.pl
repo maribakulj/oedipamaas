@@ -37,6 +37,15 @@
 
     satisfaire_lot(+K, +Graphe, +Requetes, +Options, -Resultats)   les requêtes d'un même document, une échéance commune
 
+    preuves_interrompues(-Liste) : NOYAU 0.4, Q3. Pour le dernier appel de satisfaire/5 ou de satisfaire_lot/5, Liste =
+        [Id-Preuves] : chaque requête que l'échéance ou le budget a interrompue sans conclusion (resultat(incomplet, …,
+        incomplet)) et pour laquelle le calcul avait déjà certifié des solutions sous hypothèses ; Preuves : leurs preuves
+        (preuve/6), COMPLÈTES (une solution certifiée entière, jamais une substitution partielle), non vérifiées. Elles ne
+        changent ni le résultat ni le statut : le résultat de la requête reste resultat(incomplet, …, incomplet) (D32), et ces
+        preuves n'en font jamais partie. Les solutions « vraies » trouvées avant une échéance restent perdues (§ 4.5 de
+        NOYAU.md, gardé tel quel : Q3 ne parle que des conditionnelles). Chaque appel de satisfaire/5 ou de satisfaire_lot/5
+        repart d'une liste vide : à lire avant l'appel suivant (état global, un fil à la fois).
+
     solutions_classees(+K, +Graphe, +Requete, +Options, -Vue) : la vue que le moteur de référence doit reproduire exactement
         vue(Certifiables, Contradictoires, NonCertifiees, Fausses)
           Certifiables   [cert(Classe, Sigma, Selection)] ; Classe : vraie | sous_hypotheses([hyp(Nature, Contenu), …])
@@ -61,7 +70,7 @@
 */
 :- module(satisfaction, [ satisfaire/5, satisfaire_lot/5, solutions_classees/5, version_noyau/1,
                           budget/1, empreinte/2, oublier_tables/0, noeuds_de_type/5,
-                          ouvrir_session/1, signature_de_k/2 ]).
+                          ouvrir_session/1, signature_de_k/2, preuves_interrompues/1 ]).
 :- encoding(utf8).
 :- use_module(library(lists)).
 :- use_module(library(apply)).
@@ -76,7 +85,12 @@
 version_noyau('noyau 0.4').
 budget(300000).                  % appuis examinés par requête
 
+% NOYAU 0.4, Q3 : les preuves conditionnelles complètes trouvées avant une interruption, par requête (voir preuves_interrompues/1)
+:- dynamic interrompue_/2.       % interrompue_(IdRequete, Preuves)
+preuves_interrompues(Liste) :- findall(Id-Ps, interrompue_(Id, Ps), Liste).
+
 satisfaire(K, G, Q, Opts, R) :-
+    retractall(interrompue_(_, _)),
     ( nonvar(Q), Q = requete(Id, F) -> true ; throw(error(requete_mal_formee(inconnu, [pas_une_requete(Q)]), _)) ),
     options_valides(Opts),
     avec_session(K, Opts, satisfaire_(K, G, Id, F, Opts, R)).
@@ -108,6 +122,7 @@ option_valide(memo(X)) :- memberchk(X, [oui, non]).
 % commune à toutes les requêtes du lot. temps(S), accepté comme avant, n'est pas honoré ici : une limite relative serait
 % recalculée à chaque requête.
 satisfaire_lot(K, G, Qs, Opts, Rs) :-
+    retractall(interrompue_(_, _)),
     ( is_list(Qs) -> true ; throw(error(requetes_pas_une_liste(Qs), _)) ),
     options_valides(Opts),
     avec_session(K, Opts, satisfaire_lot_(K, G, Qs, Opts, Rs)).
@@ -1015,9 +1030,23 @@ minimales(Ss0, Ms) :- sort(Ss0, Ss), findall(S, ( member(S, Ss), \+ ( member(T, 
 resoudre(K, M, Id, F, Opts, Resultat) :-
     poser_langues(M, Opts),
     retractall(M:echeance(_)),
+    retractall(M:cert(_)),                        % le module sert à toute la liste : aucune certification de la requête d'avant (Q3)
     ( memberchk(echeance(T), Opts) -> assertz(M:echeance(T)) ; true ),
     catch(( controler_echeance(M), resoudre_(K, M, Id, F, Opts, Resultat) ),
-          temps_depasse, Resultat = resultat(incomplet, [temps_depasse], incomplet)).
+          temps_depasse,
+          ( Resultat = resultat(incomplet, [temps_depasse], incomplet), noter_interrompue(K, M, Id, F) )).
+
+% NOYAU 0.4, Q3 : une requête interrompue (échéance, ou budget épuisé sans solution vraie) garde, à part, les preuves des
+% solutions sous hypothèses qu'elle avait déjà certifiées. M:cert/1 ne reçoit une solution qu'une fois sa certification
+% finie : ces preuves sont complètes, jamais partielles. La mise en forme se fait hors échéance et hors budget (ils sont
+% levés dans M : la requête est finie) ; elle ne change pas le résultat, que l'appelant a déjà fixé.
+noter_interrompue(K, M, Id, F) :-
+    retractall(M:echeance(_)), retractall(M:limite(_)),
+    findall(C, ( M:cert(C), C = cert(sous_hypotheses(_), _, _) ), Cs0), sort(Cs0, Cs),
+    (   Cs == [] -> true
+    ;   regime(F, Rg), maplist(preuve(K, M, Id, Rg), Cs, Ps0), sort(Ps0, Ps),
+        assertz(interrompue_(Id, Ps))
+    ).
 
 resoudre_(K, M, Id, F, Opts, resultat(Statut, Elements, Complet)) :-
     (   catch(( vue(K, M, F, Opts, Vue), Complet = complet ), budget_epuise, ( Complet = incomplet, Vue = epuise ))
@@ -1030,7 +1059,7 @@ resoudre_(K, M, Id, F, Opts, resultat(Statut, Elements, Complet)) :-
         % un calcul interrompu n'établit que ce qu'il a trouvé de vrai : « sous hypothèses » dirait « aucune vraie »,
         % une conclusion négative qu'il ne peut pas tirer (D32)
         (   memberchk(cert(vraie, _, _), Cert), statut_certifie(K, M, Id, F, Cert, Statut, Elements) -> true
-        ;   Statut = incomplet, partiel(K, M, F, P), Elements = [P]
+        ;   Statut = incomplet, partiel(K, M, F, P), Elements = [P], noter_interrompue(K, M, Id, F)
         )
     ;   Vue = vue(Cert, Cmin, NCmin, Fmin),
         (   statut_certifie(K, M, Id, F, Cert, Statut, Elements) -> true

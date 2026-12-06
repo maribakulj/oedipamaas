@@ -18,6 +18,9 @@
 :- use_module('../../oedipamaas/socle/verificateur').
 :- use_module('../../oedipamaas/socle/assertions').
 :- use_module('donnees_noyau04/verif_harnais').
+:- use_module('../../oedipamaas/socle/codage', []).
+:- use_module(adaptation_04, [k04/3]).
+:- use_module(connaissances_essai, []).
 :- use_module(library(plunit)).
 :- use_module(library(lists)).
 :- use_module(library(apply)).
@@ -151,42 +154,11 @@ test(une_preuve_rejetee_reste_rejetee_apres_l_echeance) :-
     verdict_note(P, V), nb_getval(verification_sautee, Sautee),
     assertion(V == "rejete"), assertion(Sautee == false).
 
-% un appel du vérificateur déjà commencé n'est JAMAIS interrompu : l'échéance passe pendant l'appel, qui va à son terme
 % Q3 : les preuves avant interruption suivent la même règle, sans exception : aucune vérification ne commence après l'échéance
-% (pas de demi-durée en plus) ; elles sont alors rapportées « non_verifie ». Le moteur 0.4 expose codage:preuves_avant_interruption/1 ;
-% ici un fait d'essai le remplace, retiré ensuite.
-avec_preuves_interrompues(Liste, Goal) :-
-    (   current_predicate(codage:preuves_avant_interruption/1) -> Existe = oui ; Existe = non ),
-    (   Existe == oui -> true ; dynamic(codage:preuves_avant_interruption/1) ),
-    retractall(codage:preuves_avant_interruption(_)), assertz(codage:preuves_avant_interruption(Liste)),
-    setup_call_cleanup(true, once(Goal), ( retractall(codage:preuves_avant_interruption(_)) )).
+% (pas de demi-durée en plus) ; elles sont alors rapportées « non_verifie ». Ces tests sont dans le groupe suivant
+% (preuves_avant_interruption), qui fait tourner le vrai codage et le vrai prédicat codage:preuves_avant_interruption/1.
 
-test(preuves_avant_interruption_apres_l_echeance_ne_sont_pas_verifiees) :-
-    cas_etabli(Id), !, preuve_du_cas(Id, K, G, Q, LQ, P),
-    oedipamaas:remettre_couts, vider_memo_graphes,
-    get_time(T), Passee is T - 0.001,                    % l'échéance vient de passer : pas de délai de grâce
-    Codes = [code('11A2', incomplet, [temps_depasse], annexe(incomplet, incomplet))],
-    avec_preuves_interruptes_([interrompue('11A2', G, Q, [P])], K, LQ, Codes, Passee, Avant),
-    taille_memo_graphes(N), verdict_note(P, V),
-    assertion(Avant == [pi('11A2', [P])]), assertion(N == 0), assertion(V == "non_verifie").
-
-test(preuves_avant_interruption_avant_l_echeance_sont_verifiees) :-   % contrôle négatif : l'échéance n'est pas passée
-    cas_etabli(Id), !, preuve_du_cas(Id, K, G, Q, LQ, P),
-    oedipamaas:remettre_couts, vider_memo_graphes,
-    get_time(T), Future is T + 60.0,
-    Codes = [code('11A2', incomplet, [budget], annexe(incomplet, incomplet))],
-    avec_preuves_interruptes_([interrompue('11A2', G, Q, [P])], K, LQ, Codes, Future, Avant),
-    taille_memo_graphes(N), verdict_note(P, V),
-    assertion(Avant == [pi('11A2', [P])]), assertion(N == 1), assertion(V == "accepte").
-
-test(preuves_avant_interruption_d_un_document_complet_sont_vides) :-
-    oedipamaas:remettre_couts, get_time(T),
-    Codes = [code('11A2', etabli, [], annexe(complet, etablie))],
-    avec_preuves_interruptes_([], aucun, fr, Codes, T, Avant), assertion(Avant == []).
-
-avec_preuves_interruptes_(Liste, K, LQ, Codes, Echeance, Avant) :-
-    avec_preuves_interrompues(Liste, oedipamaas:preuves_avant_interruption(K, LQ, Codes, Echeance, Avant)).
-
+% un appel du vérificateur déjà commencé n'est JAMAIS interrompu : l'échéance passe pendant l'appel, qui va à son terme
 test(un_appel_en_cours_n_est_jamais_interrompu) :-
     P = preuve(p_lent, [], r, [], [], []),
     oedipamaas:remettre_couts, get_time(T), Limite is T + 0.2, nb_setval(verification_limite, Limite),
@@ -214,6 +186,198 @@ test(remettre_couts_efface_les_verdicts_et_l_echeance) :-
     nb_getval(verification_sautee, S), assertion(S == false).
 
 :- end_tests(verification_bornee).
+
+% ------------------------------------------------------------------------------------------------------------------
+% NOYAU 0.4, Q3 : les preuves conditionnelles trouvées avant une interruption (docs/NOYAU_0_4.md, l. 21-24)
+%
+% SPÉCIFICATION : elles sont rendues dans diagnostic.preuves_avant_interruption, vérifiées, avec la mention « calcul incomplet »,
+% hors de `codes`, de tout statut et de toute mesure de rappel ; le statut reste « incomplet » (D32). La vérification est bornée :
+% aucune vérification ne commence après l'échéance du document, et une preuve non vérifiée reste « non_verifie ».
+%
+% Ces tests font tourner le vrai codage (codage:coder/5) et le vrai fournisseur codage:preuves_avant_interruption/1 : aucun
+% prédicat n'est fabriqué. Le moteur n'a pas de point d'arrêt à une date donnée ; l'interruption est SIMULÉE de façon
+% déterministe : une enveloppe de satisfaction:certifiable/5 (appelé une fois par solution certifiée) met l'échéance de la
+% requête dans le passé juste après sa première solution sous hypothèses : le prochain appui examiné lève temps_depasse. Une
+% échéance déjà passée à un point d'appui donné : la requête a certifié une solution entière, puis l'échéance tombe.
+% L'index des requêtes est synthétique (deux requêtes) ; il remplace celui du processus le temps du test, et tout est rétabli
+% ensuite (index, enveloppe, état du codage, tables du noyau, mémo des graphes).
+
+index_q3_source(Fichier) :-
+    tmp_file_stream(utf8, Fichier0, S0), close(S0), file_name_extension(Fichier0, pl, Fichier),
+    rename_file(Fichier0, Fichier),
+    setup_call_cleanup(open(Fichier, write, S, [encoding(utf8)]),
+        ( format(S, ":- module(requetes_index, [requete_compilee/8]).~n", []),
+          forall(entree_q3(N, Su),
+                 format(S, "requete_compilee(~q, essai, classe, ~q, aucune, compilee, [], f).~n", [N, Su])) ),
+        close(S)).
+entree_q3('P', requete('P', type(v(x), fruit))).
+entree_q3('Q', requete('Q', et([type(v(x), fruit), type(v(y), forme)]))).
+
+installer_q3(Avant-Fichier) :-
+    (   current_predicate(requetes_index:requete_compilee/8)
+    ->  findall(f(A, B, C, D, E, F, G, H), requetes_index:requete_compilee(A, B, C, D, E, F, G, H), Avant)
+    ;   Avant = aucun
+    ),
+    index_q3_source(Fichier),
+    load_files(Fichier, [redefine_module(true), silent(true)]), retablir_codage.
+
+% l'état que le codage et le noyau gardent d'un calcul : l'index des clés, l'index inverse des types, la liste des preuves
+% avant interruption, les tables de K, le mémo des graphes du vérificateur
+retablir_codage :-
+    retractall(codage:cle(_, _, _)), retractall(codage:indexe),
+    retractall(codage:inv_noeud(_, _, _, _)), retractall(codage:inv_pret(_, _, _)),
+    retractall(codage:avant_interruption_(_)),
+    satisfaction:oublier_tables, vider_memo_graphes.
+
+retablir_q3(Avant-Fichier) :-
+    unload_file(Fichier), delete_file(Fichier),
+    (   Avant == aucun -> true
+    ;   index_depuis_faits(Avant, F2), load_files(F2, [redefine_module(true), silent(true)]), delete_file(F2)
+    ),
+    retablir_codage.
+index_depuis_faits(Fs, Fichier) :-
+    tmp_file_stream(utf8, Fichier0, S0), close(S0), file_name_extension(Fichier0, pl, Fichier), rename_file(Fichier0, Fichier),
+    setup_call_cleanup(open(Fichier, write, S, [encoding(utf8)]),
+        ( format(S, ":- module(requetes_index, [requete_compilee/8]).~n", []),
+          forall(member(F, Fs), ( F =.. [_|As], T =.. [requete_compilee|As], format(S, "~q.~n", [T]) )) ),
+        close(S)).
+
+index_du_processus(Fs) :-
+    (   current_predicate(requetes_index:requete_compilee/8)
+    ->  findall(f(A, B, C, D, E, F, G, H), requetes_index:requete_compilee(A, B, C, D, E, F, G, H), Fs)
+    ;   Fs = aucun
+    ).
+
+avec_q3(Goal) :- setup_call_cleanup(installer_q3(Etat), once(Goal), retablir_q3(Etat)).
+
+% « pomme » : un fruit ou un objet ; « poire » : un fruit ou une forme. Chaque solution de P et de Q est sous hypothèse de sens
+graphe_q3(G) :-
+    graphe_du_cas(fr, [entite(e1, pomme, p_1), entite(e2, pomme, p_2), entite(e3, poire, p_3), entite(e4, poire, p_4)], G).
+
+% l'échéance simulée
+avec_echeance_simulee(Goal) :-
+    setup_call_cleanup(
+        wrap_predicate(satisfaction:certifiable(_, M, _, _, Cl), echeance_q3, W,
+                       ( call(W),
+                         (   nonvar(Cl), Cl = sous_hypotheses(_)
+                         ->  get_time(T), Passee is T - 1.0, retractall(M:echeance(_)), assertz(M:echeance(Passee))
+                         ;   true
+                         ))),
+        once(Goal),
+        unwrap_predicate(satisfaction:certifiable/5, echeance_q3)).
+
+% un document interrompu : le calcul réel (échéance du document lointaine, puis simulée tombée), ses codes et ses preuves
+document_interrompu(K, G, Codes, Liste) :-
+    graphe_q3(G), k04(connaissances_essai, [fr, essai], K),
+    get_time(T0), Loin is T0 + 3600.0,
+    avec_echeance_simulee(codage:coder(essai, G, indexe, [k(K), normaliser(non), echeance(Loin)], Codes)),
+    codage:preuves_avant_interruption(Liste).
+
+:- begin_tests(preuves_avant_interruption, [ setup(( oedipamaas:remettre_couts, oedipamaas:installer_verdicts )),
+                                            cleanup(oedipamaas:retirer_verdicts) ]).
+
+% le fournisseur du moteur existe et rien ne le fabrique : il est exporté par codage, défini par lui (aucune clause dynamique d'essai)
+test(le_fournisseur_est_celui_du_moteur) :-
+    assertion(predicate_property(codage:preuves_avant_interruption(_), defined)),
+    assertion(\+ predicate_property(codage:preuves_avant_interruption(_), dynamic)),
+    assertion(\+ predicate_property(codage:preuves_avant_interruption(_), foreign)).
+
+% BOUT EN BOUT, les quatre exigences de Q3 sur un document interrompu après des preuves conditionnelles
+test(un_document_interrompu_rend_ses_preuves_conditionnelles_verifiees_hors_des_codes) :-
+    avec_q3(( oedipamaas:remettre_couts, document_interrompu(K, G, Codes, Liste),
+              get_time(T), Future is T + 60.0,
+              oedipamaas:preuves_avant_interruption(K, essai, Codes, Future, Avant),
+              findall(H-V, oedipamaas:verdict_preuve(H, V), Verdicts),
+              sortie_noyau:preuves_avant_interruption_json(Verdicts, Avant, Json),
+              Liste = [_, _],
+              % 1. le statut est « incomplet » (D32), pour chaque notation interrompue, et le document est incomplet
+              assertion(forall(member(code(_, S, _, annexe(C, _)), Codes), ( S == incomplet, C == incomplet ))),
+              assertion(Codes = [code('P', _, _, _), code('Q', _, _, _)]),
+              % 2. la preuve est dans le diagnostic : une entrée par notation, avec la mention « calcul incomplet »
+              assertion(Avant = [pi('P', [_]), pi('Q', [_])]),
+              assertion(Json = [_{notation: "P", mention: _, preuves: [_]}, _{notation: "Q", mention: _, preuves: [_]}]),
+              sortie_noyau:mention_calcul_incomplet(Mention),
+              assertion(forall(member(E, Json), get_dict(mention, E, Mention))),
+              % 3. elle n'est ni dans les codes ni dans un statut : ni dans le détail d'un code, ni comme statut
+              assertion(forall(member(pi(_, Ps), Avant),
+                               forall(member(P, Ps), \+ sub_term(P, Codes)))),
+              assertion(\+ ( member(code(_, S2, _, _), Codes), memberchk(S2, [etabli, etablissable, candidat, conditionnel]) )),
+              % 4. elle est vérifiée : le vérificateur l'a acceptée (verdict noté « accepte »), et il l'accepte sur le graphe et la requête rendus
+              assertion(forall(member(pi(_, Ps), Avant), forall(member(P, Ps), verdict_note(P, "accepte")))),
+              assertion(forall(member(E, Json), ( get_dict(preuves, E, Pjs), forall(member(Pj, Pjs), get_dict(verificateur, Pj, "accepte")) ))),
+              forall(member(interrompue(N, G1, Q1, Ps1), Liste),
+                     ( assertion(G1 == G), forall(member(P, Ps1), assertion(verificateur:verifier(K, G1, Q1, essai, P, accepte))),
+                       assertion(memberchk(N, ['P', 'Q'])) )) )).
+
+test(une_preuve_avant_interruption_est_complete_jamais_partielle) :-
+    avec_q3(( document_interrompu(_, _, _, Liste),
+              memberchk(interrompue('Q', _, _, Ps), Liste),
+              assertion(Ps = [_|_]),
+              forall(member(P, Ps), assertion(P = preuve('Q', _, _, [v(x)-_, v(y)-_], [_, _], [_, _]))) )).
+
+test(preuves_avant_interruption_apres_l_echeance_ne_sont_pas_verifiees) :-
+    avec_q3(( document_interrompu(K, _, Codes, _),
+              oedipamaas:remettre_couts, vider_memo_graphes,
+              get_time(T), Passee is T - 0.001,                    % l'échéance vient de passer : pas de délai de grâce
+              oedipamaas:preuves_avant_interruption(K, essai, Codes, Passee, Avant),
+              taille_memo_graphes(N), nb_getval(verification_sautee, Sautee),
+              assertion(Avant = [pi('P', [_]), pi('Q', [_])]),    % elles sont rendues, mais non vérifiées
+              assertion(N == 0),                                  % le vérificateur, appelé, aurait validé (et mémorisé) le graphe
+              assertion(forall(member(pi(_, Ps), Avant), forall(member(P, Ps), verdict_note(P, "non_verifie")))),
+              assertion(Sautee == true) )).
+
+test(preuves_avant_interruption_avant_l_echeance_sont_verifiees) :-   % contrôle négatif : l'échéance n'est pas passée
+    avec_q3(( document_interrompu(K, _, Codes, _),
+              oedipamaas:remettre_couts, vider_memo_graphes,
+              get_time(T), Future is T + 60.0,
+              oedipamaas:preuves_avant_interruption(K, essai, Codes, Future, Avant),
+              taille_memo_graphes(N), nb_getval(verification_sautee, Sautee),
+              assertion(Avant = [pi('P', [_]), pi('Q', [_])]),
+              assertion(N == 1),                                  % un seul graphe validé, pour les deux notations
+              assertion(forall(member(pi(_, Ps), Avant), forall(member(P, Ps), verdict_note(P, "accepte")))),
+              assertion(Sautee == false) )).
+
+test(preuves_avant_interruption_d_un_document_complet_sont_vides) :-
+    avec_q3(( graphe_q3(G), k04(connaissances_essai, [fr, essai], K), oedipamaas:remettre_couts, get_time(T),
+              Loin is T + 3600.0,
+              codage:coder(essai, G, indexe, [k(K), normaliser(non), echeance(Loin)], Codes),
+              assertion(forall(member(code(_, S, _, annexe(C, _)), Codes), ( S == conditionnel, C == complet ))),
+              codage:preuves_avant_interruption(Liste), assertion(Liste == []),
+              oedipamaas:preuves_avant_interruption(K, essai, Codes, T, Avant), assertion(Avant == []) )).
+
+test(un_document_interrompu_sans_preuve_trouvee_a_une_liste_vide) :-   % l'échéance est passée avant la première solution
+    avec_q3(( graphe_q3(G), k04(connaissances_essai, [fr, essai], K), oedipamaas:remettre_couts, get_time(T),
+              Passee is T - 1.0,
+              codage:coder(essai, G, indexe, [k(K), normaliser(non), echeance(Passee)], Codes),
+              assertion(forall(member(code(_, S, [temps_depasse], annexe(incomplet, _)), Codes), S == incomplet)),
+              assertion(Codes = [_, _]),
+              codage:preuves_avant_interruption(Liste), assertion(Liste == []),
+              oedipamaas:preuves_avant_interruption(K, essai, Codes, T, Avant), assertion(Avant == []) )).
+
+test(un_budget_epuise_apres_une_preuve_conditionnelle_la_rend_aussi) :-   % interruption réelle, sans simulation
+    avec_q3(( graphe_q3(G), k04(connaissances_essai, [fr, essai], K), oedipamaas:remettre_couts, get_time(T),
+              Future is T + 60.0,
+              codage:coder(essai, G, indexe, [k(K), normaliser(non), budget(1)], Codes),
+              assertion(forall(member(code(_, S, _, annexe(incomplet, _)), Codes), S == incomplet)),
+              assertion(\+ ( member(code(_, _, D, _), Codes), sub_term(preuve(_, _, _, _, _, _), D) )),
+              oedipamaas:preuves_avant_interruption(K, essai, Codes, Future, Avant),
+              assertion(Avant = [pi('P', [_])]),                  % Q n'a rien certifié avec un seul appui : rien à rendre pour elle
+              assertion(forall(member(pi(_, Ps), Avant), forall(member(P, Ps), verdict_note(P, "accepte")))) )).
+
+% aucun état global derrière les tests : ni l'enveloppe, ni l'index synthétique, ni la liste des preuves du codage
+test(les_tests_ne_laissent_aucun_etat_global) :-
+    assertion(\+ current_predicate_wrapper(satisfaction:certifiable(_, _, _, _, _), echeance_q3, _, _)),
+    index_du_processus(Avant),
+    avec_q3(document_interrompu(_, _, _, _)),
+    index_du_processus(Apres),
+    assertion(\+ current_predicate_wrapper(satisfaction:certifiable(_, _, _, _, _), echeance_q3, _, _)),
+    assertion(Apres == Avant),                              % l'index du processus est celui d'avant (absent, ou ce qu'un autre groupe y a mis)
+    assertion(\+ codage:avant_interruption_(_)),
+    assertion(\+ codage:indexe),
+    assertion(\+ codage:cle(_, _, _)),
+    taille_memo_graphes(N), assertion(N == 0).
+
+:- end_tests(preuves_avant_interruption).
 
 % ------------------------------------------------------------------------------------------------------------------
 % le .qlf de requetes_index.pl (point 5), sur une base synthétique

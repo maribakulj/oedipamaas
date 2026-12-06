@@ -811,7 +811,7 @@ document_du_calcul(Ctx, Vs, Doc, Res, Delai, PhaseCourante, _, _, L) :-
 
 % diagnostic (protocole 1.1) : {sans_suffisante, preuves_avant_interruption}. sans_suffisante : la liste, ou null (document
 % interrompu : non calculée) ; preuves_avant_interruption (NOYAU 0.4, Q3) : [] pour un document complet, ou sans preuve trouvée avant
-% l'interruption ; null : indisponible (le moteur ne les expose pas) ; sinon la liste, code par code, vérifiée, avec la mention
+% l'interruption ; sinon la liste, code par code, vérifiée, avec la mention
 % « calcul incomplet ». Le diagnostic n'est écrit que si l'option le demande, ou s'il porte des preuves avant interruption
 % (des résultats conditionnels que le calcul interrompu a trouvés : ils ne se perdent pas, sans jamais entrer dans codes).
 diagnostic_de_sortie(Diag, SansSuff, Avant, Dg) :-
@@ -862,9 +862,7 @@ calcul_noyau_(Ctx, Doc, Phrases, Budget, Delai, _, Res) :-
         preuves_avant_interruption(K.module, L, Codes, Echeance, Avant0),
         findall(H-V, verdict_preuve(H, V), Verdicts),
         codes_vers_json(L, reglage(Budget, Delai, EnRetard, Verdicts), Codes, KCtx, sortie(Js, Ecartes, SansSuff, Complet)),
-        (   Avant0 == null -> Avant = null
-        ;   preuves_avant_interruption_json(Verdicts, Avant0, Avant)
-        ),
+        preuves_avant_interruption_json(Verdicts, Avant0, Avant),
         (   ( EnRetard \== [] ; Sautee == true ) -> Cause = "delai" ; Cause = "budget" ),
         ( Sautee == true -> Phase = "verification" ; Phase = "satisfaction" ),
         Res = ok(Js, Ecartes, SansSuff, Complet, Cause, Phase, Avant)
@@ -872,23 +870,21 @@ calcul_noyau_(Ctx, Doc, Phrases, Budget, Delai, _, Res) :-
 
 % --- Les preuves trouvées avant une interruption (NOYAU 0.4, Q3) -----------------------------------------------------------------
 %
-% Le moteur les expose par codage:preuves_avant_interruption(-Liste) (à fournir : voir SYNTHESE) : Liste = [interrompue(Notation, G,
-% Requete, Preuves)], pour chaque requête que l'interruption a arrêtée, les preuves (non vérifiées) trouvées avant, G le graphe et
-% Requete la requête compilée sur lesquels elles sont écrites. Tant que le moteur ne l'expose pas, le champ vaut null (indisponible).
+% Le moteur les expose par codage:preuves_avant_interruption(-Liste) : Liste = [interrompue(Notation, G, Requete, Preuves)], pour
+% chaque requête que l'interruption (échéance ou budget) a arrêtée après avoir certifié des solutions sous hypothèses : leurs
+% preuves complètes (jamais partielles), non vérifiées, G le graphe et Requete la requête compilée sur lesquels elles sont écrites.
 % La commande vérifie chaque preuve (verificateur:verifier/6, noté comme les autres) tant que l'échéance du document n'est pas
 % passée ; passée l'échéance, aucune vérification ne commence, sans exception : les preuves non examinées sont « non_verifie ».
-% Rend null (indisponible), [] (aucune : le document est complet, ou sans preuve trouvée) ou [pi(Notation, Preuves)].
+% Rend [] (aucune : le document est complet, ou sans preuve trouvée) ou [pi(Notation, Preuves)]. Un moteur qui n'exposerait
+% pas le prédicat lèverait une erreur d'existence : jamais un null qui masquerait le manque.
 preuves_avant_interruption(K, LQ, Codes, Echeance, Avant) :-
     (   \+ forall(member(code(_, _, _, annexe(Co, _)), Codes), Co == complet)
-    ->  (   current_predicate(codage:preuves_avant_interruption/1)
-        ->  codage:preuves_avant_interruption(Liste),
-            nb_setval(verification_limite, Echeance),
-            findall(pi(N, Ps),
-                    ( member(interrompue(N, G, Q, Ps), Liste), Ps = [_|_],
-                      forall(member(P, Ps), ignore(verificateur:verifier(K, G, Q, LQ, P, accepte))) ),
-                    Avant)
-        ;   Avant = null
-        )
+    ->  codage:preuves_avant_interruption(Liste),
+        nb_setval(verification_limite, Echeance),
+        findall(pi(N, Ps),
+                ( member(interrompue(N, G, Q, Ps), Liste), Ps = [_|_],
+                  forall(member(P, Ps), ignore(verificateur:verifier(K, G, Q, LQ, P, accepte))) ),
+                Avant)
     ;   Avant = []
     ).
 
