@@ -127,12 +127,25 @@ def empreintes(d):
 
 
 def charger_cas(d, ids=None):
+    """Les cas du dossier d : seuls les fichiers *.json qui sont des listes de cas. Un JSON d'une autre forme (par exemple
+    cas/K.json, la définition d'un K, un dictionnaire) n'est pas un fichier de cas : il est ignoré, et le message sur
+    stderr le nomme (pas de repli silencieux). Un fichier de cas mal formé (JSON invalide, élément qui n'est pas un cas
+    avec id, langue, description, definition et variantes) reste une erreur."""
     cas = []
     for f in sorted(os.listdir(d)):
-        if f.endswith(".json"):
-            for c in json.loads((pathlib.Path(d) / f).read_text(encoding="utf-8")):
-                if ids is None or c["id"] in ids:
-                    cas.append(c)
+        if not f.endswith(".json"):
+            continue
+        chemin = pathlib.Path(d) / f
+        contenu = json.loads(chemin.read_text(encoding="utf-8"))
+        if not isinstance(contenu, list):
+            print(f"{chemin} ignoré : ce n'est pas une liste de cas (JSON de type {type(contenu).__name__})",
+                  file=sys.stderr)
+            continue
+        for i, c in enumerate(contenu):
+            if not isinstance(c, dict) or not {"id", "langue", "description", "definition", "variantes"} <= c.keys():
+                sys.exit(f"{chemin} : l'élément {i} n'est pas un cas (id, langue, description, definition, variantes)")
+            if ids is None or c["id"] in ids:
+                cas.append(c)
     return cas
 
 
