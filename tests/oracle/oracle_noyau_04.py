@@ -18,6 +18,9 @@ Le mode 0.4 est ce module. Ce qui change, par section du contrat :
   corr. 9       (« Corrections de l'orchestrateur après l'audit de sûreté », point 9 ; § 1.4, § 3.1 à 3.3) : la primitive
                 `K:retenu(L,Cat,Mot)` ; le repli `mot(L,W)` d'un mot retenu n'est pas exhaustif : `sens_inventorie` en R1,
                 une négation qui le touche est au mieux possible par lecture ; un K sans `retenu` vaut retenu vide ;
+  corr. 11      l'ordre des preuves d'un résultat : l'ordre standard des termes `preuve/6` (`cle_standard`, `Vue04.preuves`) ;
+  corr. 12      les faits d'un chemin forment un ensemble : sens(LT,Cat,W,S0) et sens(LQ,Cat,T,Sn) ne font qu'un fait quand le
+                type a le même mot et la même langue que l'assertion et que S0 = Sn (`chemin_canon`) ;
   corr. 7, 8    INC-4 lu au sens du § 3.3 (négations non établies recalculées, prémisses des contraintes comprises) ;
   § 2           INC-1 à INC-4 ; § 3.4 statuts (tableau de 0.3 inchangé).
 
@@ -81,6 +84,56 @@ def ko(t):
     if isinstance(t, tuple):
         return (5, len(t) - 1, t[0]) + tuple(ko(a) for a in t[1:])
     raise TypeError(t)
+
+
+class Chaine(str):
+    """Une chaîne Prolog (type « string » de SWI-Prolog), à ne pas confondre avec un atome (`str`)."""
+    __slots__ = ()
+
+
+class Var:
+    """Une variable Prolog non liée, pour l'ordre standard ; deux variables se comparent par leur numéro de création."""
+    __slots__ = ("n",)
+    _compteur = itertools.count()
+
+    def __init__(self):
+        self.n = next(Var._compteur)
+
+
+def cle_standard(t):
+    """Point 11 (docs/NOYAU_0_4.md, « Corrections », § 3.4, § 9) : la clé de l'ordre standard des termes de SWI-Prolog
+    (compare/3, msort/2, sort/2), pour ordonner les termes `preuve/6` d'un résultat. Termes : entier ou flottant, `Var`,
+    atome (`str`), `Chaine`, composé (tuple `(nom, arg, ...)`), liste (`Liste`, composé `'[|]'/2`, `[]` à part).
+    Règles de la documentation de SWI-Prolog (section « Standard Order of Terms ») :
+      - les nombres se comparent par valeur ; à valeur égale, le flottant précède l'entier ;
+      - les atomes se comparent alphabétiquement, par point de code (l'ordre de `str` de Python) ;
+      - un composé se compare par arité, puis par nom (comme un atome), puis par arguments de gauche à droite.
+    LECTURE (mesurée contre `swipl` 11.0.0, test_ordre_standard_contre_swipl) : la documentation range « Var < Nombre <
+    Atome < Chaîne < Composé » ; ce SWI-Prolog range les chaînes AVANT les atomes (Var < Nombre < Chaîne < [] < Atome <
+    Composé), et `[]`, qui n'est pas un atome, avant tous les atomes (même avant '', mais après toute chaîne). C'est
+    l'ordre mesuré que reproduit cette clé : c'est celui du moteur. Les termes des preuves n'ont ni chaîne ni flottant."""
+    if isinstance(t, bool):
+        raise TypeError(t)
+    if isinstance(t, Var):
+        return (0, t.n)
+    if isinstance(t, (int, float)):
+        return (1, t, 0 if isinstance(t, float) else 1)
+    if isinstance(t, Chaine):
+        return (2, str(t))
+    if isinstance(t, str):
+        return (4, t)
+    if isinstance(t, Liste):
+        if not t:
+            return (3,)
+        return (5, 2, "[|]", cle_standard(t[0]), cle_standard(Liste(t[1:])))
+    if isinstance(t, tuple):
+        return (5, len(t) - 1, t[0]) + tuple(cle_standard(a) for a in t[1:])
+    raise TypeError(t)
+
+
+def trier_standard(termes) -> list:
+    """`msort/2` : les termes dans l'ordre standard, doublons gardés (tri stable)."""
+    return sorted(termes, key=cle_standard)
 
 
 def triee(termes) -> tuple:
@@ -242,18 +295,23 @@ class K04:
         return cache[cle]
 
     # --- chemins canoniques (§ 3.1) ------------------------------------------------------------------------
-    def chemin_canon(self, s0, LQ, cat, T):
+    def chemin_canon(self, s0, LQ, cat, T, LT=None, W=None):
         """Le chemin canonique de s0 vers les nœuds de T (langue LQ) : le plus petit, dans l'ordre (nombre de faits
         non certains, longueur, ordre standard de la liste des nœuds), des chemins simples [s0, ..., Sn] par les pas K:sous
-        avec Sn dans Noeuds(LQ,Cat,T). Dijkstra sur ces étiquettes : l'ordre est préservé par prolongement. Les faits
-        comptés : les pas (nommés `inclus` si K:inclus, sinon `sous`) et le fait sens(LQ,Cat,T,Sn) s'il y en a un ;
-        le fait sens(LT,Cat,W,s0), commun à tous les chemins de s0, ne départage rien.
+        avec Sn dans Noeuds(LQ,Cat,T). Dijkstra sur ces étiquettes : l'ordre est préservé par prolongement.
+        § 3.1 + corr. 12 : les faits d'un chemin forment un ENSEMBLE : les pas (nommés `inclus` si K:inclus, sinon `sous`),
+        sens(LT,Cat,W,S0) et sens(LQ,Cat,T,Sn) quand ce sont des faits de K. Si le type T a le même mot et la même langue
+        que l'assertion (LT = LQ, W = T) et que S0 = Sn, ces deux faits n'en font qu'un : il compte une fois, et le chemin
+        canonique est [S0]. Le fait sens(LT,Cat,W,s0) (donné par LT et W ; omis : aucun) s'ajoute à tout chemin de s0 : il
+        ne départage que par cette identification, car les pas ne le contiennent pas (l'ordre reste préservé par
+        prolongement : la partie d'étiquette qui dépend de l'extrémité Sn est calculée après la recherche).
         Rend (chemin: tuple de nœuds, pas: tuple de faits, fait_final: fait ou None), ou None."""
         cache = self._cache("canon")
-        cle = (s0, LQ, cat, T)
+        cle = (s0, LQ, cat, T, LT, W)
         if cle in cache:
             return cache[cle]
         cibles = self.noeuds(LQ, cat, T)
+        f0 = ("sens", LT, cat, W, s0) if LT is not None and ("sens", LT, cat, W, s0) in self.fond else None
         regles = {}
         tas = [(0, 1, (ko(s0),), (s0,), ())]
         while tas:
@@ -274,7 +332,8 @@ class K04:
             nc, ln, cles, chemin, pas = regles[t]
             fin = ("sens", LQ, cat, T, t)
             fin = fin if fin in self.fond else None
-            etiquette = (nc + (1 if fin is not None and not self.certain(fin) else 0), ln, cles)
+            ensemble = {f for f in (f0, fin) if f is not None}              # corr. 12 : un ensemble de faits
+            etiquette = (nc + sum(1 for f in ensemble if not self.certain(f)), ln, cles)
             if meilleur is None or etiquette < meilleur[0]:
                 meilleur = (etiquette, chemin, pas, fin)
         resultat = None if meilleur is None else (meilleur[1], meilleur[2], meilleur[3])
@@ -506,8 +565,9 @@ class Ctx:
     """Tout ce qu'une évaluation partage : graphe, K 0.4, langues LT (de doc/2) et LQ (option `langue_requete/1`), et les
     interrupteurs de diagnostic (INC-3, INC-4, ... : tous vrais par défaut ; ils servent aux tests de régression)."""
 
-    def __init__(self, g: O.Graphe, K: K04, LT: str, LQ: str, inc=(1, 2, 3, 4), choix: str = "premier"):
+    def __init__(self, g: O.Graphe, K: K04, LT: str, LQ: str, inc=(1, 2, 3, 4), choix: str = "premier", passages=None):
         self.g, self.K, self.LT, self.LQ, self.inc = g, K, LT, LQ, tuple(inc)
+        self.passages = passages or {}      # assertion -> passage (le graphe de l'oracle n'en porte pas) ; absent : « p »
         self.choix = choix      # 'premier' : la première combinaison conjointe (§ 3.2) ; 'min' : la moins chargée (diagnostic)
         self.memo = {}
 
@@ -578,7 +638,7 @@ class Ctx:
         K, LT, LQ = self.K, self.LT, self.LQ
         cat, T = categorie(atome), type_demande(atome)
         sens = sorted(K.sens_ou_mot(LT, cat, W), key=ko)
-        chem = {s: K.chemin_canon(s, LQ, cat, T) for s in sens}
+        chem = {s: K.chemin_canon(s, LQ, cat, T, LT, W) for s in sens}
         atteints = [s for s in sens if chem[s] is not None]
         if not atteints:
             return []
@@ -590,7 +650,7 @@ class Ctx:
             if f0 in K.fond:
                 fs.append(f0)
             fs.extend(pas)
-            if fin is not None:
+            if fin is not None and fin not in fs:                            # corr. 12 : un ensemble de faits
                 fs.append(fin)
             return fs
 
@@ -1003,8 +1063,77 @@ class Ctx:
 @dataclass
 class Vue04(O.Vue):
     """La vue de 0.3 (statut, certifiables [(selection, sigma, hypotheses)], contradictoires, non_certifiees, fausses), plus
-    `details` : pour chaque certifiable, les candidats retenus (liens, S0, faits cités)."""
+    `details` : pour chaque certifiable, les candidats retenus (liens, S0, faits cités) ;
+    `preuves` : les preuves du résultat (point 11), dans l'ordre standard des termes `preuve/6` (voir `preuves_du_resultat`)."""
     details: list = field(default_factory=list)
+    preuves: list = field(default_factory=list)
+
+
+def terme_formule(f):
+    """Un atome ou une contrainte de l'oracle, en terme (variables v(Nom)) : le format de `Atome` dans `j(Chemin, Atome, Appui)`
+    (docs/NOYAU.md, § 5)."""
+    V = lambda v: ("v", v)
+    t = f[0]
+    if t in ("type", "propriete", "evenement"):
+        return (t, V(f[1]), f[2])
+    if t == "nom":
+        return ("nom", V(f[1]), Liste(f[2]))
+    if t == "role":
+        return ("role", V(f[1]), f[2], V(f[3]))
+    if t == "relation":
+        return ("relation", V(f[1]), f[2], V(f[3]))
+    if t == "genre":
+        return ("genre", f[1])
+    if t in ("meme", "distincts"):
+        return (t, V(f[1]), V(f[2]))
+    if t == "nombre":
+        return ("nombre", V(f[1]), f[2])
+    raise ValueError(f)
+
+
+def preuve_projetee(ctx: Ctx, regime: str, sel, sigma, hyps, combi):
+    """Une preuve du résultat, au format `preuve/6` (docs/NOYAU_0_4.md, § 4) SANS `Id` ni `Versions` (les mêmes pour toutes les
+    preuves d'un résultat, donc sans effet sur leur ordre) :
+        p(Regime, Sigma, Justifications, Hypotheses)
+    Sigma : [v(X)-Valeur, ...] ; Justifications : [j(Chemin, Atome, Appui), ...] dans l'ordre de la formule, Appui =
+    appui(Assertion, Entite, Passage, Lien) pour un atome ; pour une contrainte, le seul atome `contrainte` (l'oracle ne modélise
+    pas le détail de sa justification : cette partie n'est pas comparée). Hypotheses : la liste triée (sort/2)."""
+    sg = trier_standard(("-", ("v", v), x) for v, x in sigma)
+    candidats = iter(combi)
+    js = []
+    for chemin, x in sel:
+        if O.est_atome(x):
+            c = next(candidats)
+            _, a, entite, _, lien = c.appui
+            # le passage d'un rôle est celui de son événement (les deux moteurs le citent ainsi : un rôle n'a pas de passage propre)
+            passage = ctx.passages.get(a[1] if isinstance(a, tuple) else a, "p")
+            js.append(("j", Liste(chemin), terme_formule(x), ("appui", _terme_assertion(a), entite, passage, _atome_si_nul(lien))))
+        else:
+            js.append(("j", Liste(chemin), terme_formule(x), "contrainte"))
+    return ("p", regime, Liste(sg), Liste(js), Liste(hyps))
+
+
+def _atome_si_nul(terme):
+    """Un composé sans argument (`('egal',)`) est l'atome `egal` (pas le composé `egal()`), pour l'ordre et pour l'export."""
+    return terme[0] if isinstance(terme, tuple) and not isinstance(terme, Liste) and len(terme) == 1 else terme
+
+
+def _terme_assertion(a):
+    return a if isinstance(a, (str, int)) else ("role",) + tuple(a[1:])
+
+
+def preuves_du_resultat(ctx: Ctx, f, statut: str, sols, details) -> list:
+    """Point 11 (docs/NOYAU_0_4.md, « Corrections » 11 ; § 3.4, § 9) : les preuves d'un résultat, rangées dans l'ordre standard
+    des termes `preuve/6`. Un résultat `etablie` rend les solutions sans hypothèse ; `etablie_sous_hypotheses`, toutes les solutions
+    certifiables (elles ont toutes une hypothèse) ; les autres statuts n'ont pas de preuve. (Le contrat ne dit pas quelles solutions
+    un résultat `etablie` rend : on retient celles que rendent les deux moteurs actuels, sans hypothèse.)"""
+    if statut not in ("etablie", "etablie_sous_hypotheses"):
+        return []
+    atomes = [x for _, x in O.feuilles(f) if O.est_atome(x)]
+    regime = "classement" if atomes and all(x[0] == "genre" for x in atomes) else "figuration"
+    res = [preuve_projetee(ctx, regime, sel, sg, hyps, combi) for (sel, sg, hyps), combi in zip(sols, details)
+           if statut == "etablie_sous_hypotheses" or not hyps]
+    return trier_standard(res)
 
 
 def solutions_certifiables(ctx: Ctx, f) -> tuple:
@@ -1025,13 +1154,13 @@ def solutions_certifiables(ctx: Ctx, f) -> tuple:
 
 
 def vue(g: O.Graphe, K: K04, requete, LT: str, LQ: str, ancrage: bool = True, inc=(1, 2, 3, 4),
-        choix: str = "premier") -> Vue04:
+        choix: str = "premier", passages=None) -> Vue04:
     """§ 4.4 de 0.3 : mêmes substitutions, mêmes classes, même tableau des statuts ; une requête mal formée lève `O.MalFormee`."""
     f = requete
     defaut = O.defaut_de_forme(f)
     if defaut:
         raise O.MalFormee(defaut)
-    ctx = Ctx(g, K, LT, LQ, inc, choix)
+    ctx = Ctx(g, K, LT, LQ, inc, choix, passages)
     sols, details = solutions_certifiables(ctx, f)
     contra, fausses, vraies_nc = [], [], []
     for sigma in O.substitutions_partielles(g, f):
@@ -1057,7 +1186,7 @@ def vue(g: O.Graphe, K: K04, requete, LT: str, LQ: str, ancrage: bool = True, in
         s = "ecartee"
     else:
         s = "inconnue"
-    return Vue04(s, sols, contra, vraies_nc, fausses, details)
+    return Vue04(s, sols, contra, vraies_nc, fausses, details, preuves_du_resultat(ctx, f, s, sols, details))
 
 
 def statut(g, K, requete, LT, LQ, **kw) -> str:
