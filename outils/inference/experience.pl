@@ -5,6 +5,16 @@
     (couche, famille, ressource, statut, sources), ses qualificatifs (ceux de sa source) et un identifiant « x_… » ;
     les preuves du noyau disent ensuite lesquelles une conclusion cite.
         swipl outils/inference/experience.pl BASE WN MS.pl FAITS.json REQUETES.json CIBLES.json SORTIE.json
+                                             [--k historique|DOSSIER [--k-convention d30] [--k-essai]] [--ecraser]
+    À l'interface du noyau 0.4 (docs/NOYAU_0_4.md) : satisfaction:satisfaire/5 avec l'option obligatoire langue_requete(LQ), K à
+    sens/4 (une seule instance pour les deux langues). Le K : l'adaptateur du K historique (défaut ; avec --k-convention d30,
+    les conventions de la comparaison avec 0.3), ou un K nommé, compilé, en attestees_seules ou en complet (outils/noyau/choix_k.pl
+    en donne les options). La langue du texte LT est celle de la fiche (FAITS.json, doc/2 du graphe) ; celle des requêtes LQ est
+    le champ « langue » de la requête de référence (à défaut, LT : la règle de codage.pl, source dite dans la sortie). Un mot du
+    graphe se lit dans LT, un mot de la requête dans LQ. Une sortie qui existe n'est jamais réécrite (sauf --ecraser).
+    Sortie : la liste [{k, genre, notation, configurations, langues, k_mode}] ; chaque configuration garde ses champs et ajoute
+    etablissement (inconditionnel | conditionnel | non_etabli) et natures_hypotheses ; hypotheses_de_sens porte désormais toutes
+    les hypothèses de la preuve (hyp(Nature, Contenu), connaissances comprises).
     WN : le dossier des fichiers Prolog de WordNet 3.0 (wn_ent.pl, wn_cs.pl, wn_sim.pl, wn_mp.pl, wn_hyp.pl,
     wn_der.pl, wn_at.pl, wn_ppl.pl) ; MS.pl : les liens morphosémantiques (outils/inference/morphosemantique.py) ;
     FAITS.json : les graphes de référence en assertions (outils/graphes/vers_faits.py) ; REQUETES.json : les requêtes
@@ -53,38 +63,44 @@
 :- prolog_load_context(directory, D), atom_concat(D, '/../../oedipamaas/socle', S), asserta(user:file_search_path(socle, S)).
 :- use_module(socle(oedipamaas)).
 :- use_module(library(json)).
-:- dynamic compteur/1, k_anglais/1.
-:- discontiguous ajout/6.
+:- use_module('../noyau/choix_k').
+:- dynamic compteur/1.
+:- discontiguous ajout/7.
 
 % chaque couche seule, les trois premières ensemble, les quatre ensemble, et les quatre moins chacune (l'ablation)
 configurations([base-[], c-[c], l-[l], s-[s], d-[d], cls-[c, l, s], clsd-[c, l, s, d],
                 lsd-[l, s, d], csd-[c, s, d], cld-[c, l, d]]).
 
 main :-
-    current_prolog_flag(argv, [Base, Wn, Ms, Faits, Reqs, Cibles, Sortie|_]),
+    current_prolog_flag(argv, [Base, Wn, Ms, Faits, Reqs, Cibles, Sortie|Args]),
+    options_k(Args, Opts, Rest),
+    ( Rest == [] -> true ; throw(error(usage_incorrect(arguments_inconnus(Rest)), _)) ),
+    sortie_neuve(Sortie, Opts),
     oedipamaas:charger_base(Base),
     atom_concat(Base, '/ressources.qlf', R), load_files(R, []),
     use_module(socle(codage)), use_module(socle(satisfaction)),
+    valider_et_choisir_k(Opts, KInfo), k_module(KInfo, K), k_mode_json(KInfo, Km),
     forall(member(F, [wn_ent, wn_cs, wn_sim, wn_mp, wn_hyp, wn_der, wn_at, wn_ppl, wn_g]),
            ( atomic_list_concat([Wn, '/', F, '.pl'], P), load_files(wn:P, [silent(true)]) )),
     load_files(wn:Ms, [silent(true)]),
-    codage:k(en, Ken), retractall(k_anglais(_)), asserta(k_anglais(Ken)),
     maplist(lire, [Faits, Reqs, Cibles], [Fs, Qs, Cs]),
     ( getenv('OEDIPAMAAS_INFERENCES', I0) -> atom_number(I0, Imax) ; Imax = 1000000000 ),
     configurations(Confs),
-    findall(J, ( member(C, Cs), evaluer_texte(Imax, Confs, Fs, Qs, C, J) ), Js),
+    findall(J, ( member(C, Cs), evaluer_texte(Imax, Confs, K, Km, Fs, Qs, C, J) ), Js),
     setup_call_cleanup(open(Sortie, write, S, [encoding(utf8)]), json_write_dict(S, Js, [width(140)]), close(S)),
     length(Js, N), format("~d textes~n", [N]).
 
 lire(F, J) :- setup_call_cleanup(open(F, read, S, [encoding(utf8)]), json_read_dict(S, J), close(S)).
 
-evaluer_texte(Imax, Confs, Fs, Qs, C, _{k: K, genre: G, notation: N, configurations: Rs}) :-
+evaluer_texte(Imax, Confs, Kn, Km, Fs, Qs, C, _{k: K, genre: G, notation: N, configurations: Rs,
+                                                 langues: _{texte: LT, requete: LQ, source_requete: SLQ}, k_mode: Km}) :-
     K = C.k, G = C.genre,
-    once(( member(F, Fs), F.k =:= K, F.genre == G )), atom_string(La, F.langue),
+    once(( member(F, Fs), F.k =:= K, F.genre == G )), atom_string(LT, F.langue),
     once(( member(Q0, Qs), Q0.k =:= K )), N = Q0.notation,
+    (   get_dict(langue, Q0, Lq0) -> atom_string(LQ, Lq0), SLQ = requete ; LQ = LT, SLQ = texte ),
     term_string(Q, Q0.suffisante), Q = requete(_, Formule),
-    maplist(fait, F.faits, G0), codage:k(La, Kn),
-    findall(Nom-V, ( member(Nom-Couches, Confs), configuration(Imax, Kn, La, G0, Q, Formule, Couches, V) ), Ps),
+    maplist(fait, F.faits, G0),
+    findall(Nom-V, ( member(Nom-Couches, Confs), configuration(Imax, Kn, LT, LQ, G0, Q, Formule, Couches, V) ), Ps),
     dict_pairs(Rs, r, Ps).
 
 fait(["texte", T], texte(T)) :- !.
@@ -96,17 +112,18 @@ arg_json(L, As) :- is_list(L), !, maplist(arg_json, L, As).
 
 % --- une configuration ---------------------------------------------------------------------------------------------
 
-configuration(Imax, K, La, G0, Q, F, Couches, _{statut: St, conclusion: Co, citees: Cj, ajoutees: Na,
-                                              par_regle: Pr, hypotheses_de_sens: Hj, manquants: Mj}) :-
+configuration(Imax, K, LT, LQ, G0, Q, F, Couches, _{statut: St, conclusion: Co, citees: Cj, ajoutees: Na,
+                                                    par_regle: Pr, hypotheses_de_sens: Hj, manquants: Mj,
+                                                    etablissement: Et, natures_hypotheses: Nj}) :-
     retractall(compteur(_)), asserta(compteur(0)),
     mots_requete(F, Mots),
-    findall(A, ( member(C, Couches), ajout(C, K, La, G0, Mots, A) ), As0),
+    findall(A, ( member(C, Couches), ajout(C, K, LT, LQ, G0, Mots, A) ), As0),
     sort(As0, As),
     findall(X, ( member(ajout(Fs, _), As), member(X, Fs) ), Nouveaux),
     append(G0, Nouveaux, G),
     length(As, Na),
     findall(Rg, member(ajout(_, prov(Rg, _, _, _, _)), As), Rgs0), msort(Rgs0, Rgs), compter(Rgs, Pr),
-    catch(call_with_inference_limit(satisfaction:satisfaire(K, G, Q, Res), Imax, I), E,
+    catch(call_with_inference_limit(satisfaction:satisfaire(K, G, Q, [langue_requete(LQ)], Res), Imax, I), E,
           ( print_message(error, E), I = erreur )),
     (   I == inference_limit_exceeded -> St = interrompu, Els = []
     ;   I == erreur -> St = erreur, Els = []
@@ -116,13 +133,13 @@ configuration(Imax, K, La, G0, Q, F, Couches, _{statut: St, conclusion: Co, cite
     ->  ids_cites(Els, Ids),
         findall(P, ( member(ajout(Fs, P), As), cite_un(Fs, Ids) ), Ps0), sort(Ps0, Ps),
         maplist(prov_json, Ps, Cj),
-        findall(H, ( member(preuve(_, _, _, _, _, Hs), Els), member(H0, Hs), format(string(H), "~q", [H0]) ), Hj0),
-        sort(Hj0, Hj),
+        hypotheses_chaines(Els, Hj), natures_hypotheses(Els, Nj),
         (   St == etablie, \+ member(prov(_, _, _, hypothese, _), Ps) -> Co = deductive
         ;   Co = sous_hypotheses
         )
-    ;   Cj = [], Hj = [], Co = non_etablie
+    ;   Cj = [], Hj = [], Nj = [], Co = non_etablie
     ),
+    etablissement(St, Et),
     ( memberchk(partiel(_, Manq), Els) -> findall(Ms, ( member(_-A, Manq), format(string(Ms), "~q", [A]) ), Mj) ; Mj = [] ).
 
 compter([], _{}).
@@ -158,7 +175,9 @@ mot(et(L), M) :- member(X, L), mot(X, M).
 mot(ou(L), M) :- member(X, L), mot(X, M).
 mot(non(X), M) :- mot(X, M).
 
-sens(K, C, W, Ss) :- findall(S, ( K:sens(C, W, S), integer(S) ), Ss0), sort(Ss0, Ss).
+% les sens (entiers : synsets de WordNet ; les liens des couches sont ceux de WordNet) d'un mot dans sa langue (K:sens/4) ; un mot du
+% graphe se lit dans la langue du texte, un mot de la requête dans celle de la requête
+sens(K, L, C, W, Ss) :- findall(S, ( K:sens(L, C, W, S), integer(S) ), Ss0), sort(Ss0, Ss).
 % le statut d'un lien d'un mot source vers une cible : certain si TOUS ses sens l'ont (supervaluation, D30)
 statut_lien(SsSource, Lies, Implication, St) :-
     (   Implication == oui, SsSource \== [], forall(member(S, SsSource), memberchk(S, Lies)) -> St = certain
@@ -167,40 +186,40 @@ statut_lien(SsSource, Lies, Implication, St) :-
 
 % --- C : canonisation ------------------------------------------------------------------------------------------------
 
-ajout(c, K, _, G, Mots, ajout([evenement(Id, V, P)|Qs], prov(c_nominalisation, f1, morphosemantique, St, N-V))) :-
+ajout(c, K, LT, LQ, G, Mots, ajout([evenement(Id, V, P)|Qs], prov(c_nominalisation, f1, morphosemantique, St, N-V))) :-
     member(entite(E, N, P), G), N \== nom_propre, member(v-V, Mots),
-    sens(K, n, N, Sn), sens(K, v, V, Sv), Sn \== [], Sv \== [],
+    sens(K, LT, n, N, Sn), sens(K, LQ, v, V, Sv), Sn \== [], Sv \== [],
     findall(X, ( member(X, Sn), member(Y, Sv), member(R, [event, state]), wn:ms(R, Y, X) ), L0), sort(L0, L), L \== [],
     statut_lien(Sn, L, oui, St), nouvel_id(c, Id), qualifs(G, E, Id, Qs).
-ajout(c, K, _, G, Mots, ajout([entite(Id, N, P)|Qs], prov(c_evenement_nom, f1, morphosemantique, St, W-N))) :-
+ajout(c, K, LT, LQ, G, Mots, ajout([entite(Id, N, P)|Qs], prov(c_evenement_nom, f1, morphosemantique, St, W-N))) :-
     member(evenement(Ev, W, P), G), member(n-N, Mots),
-    sens(K, v, W, Sv), sens(K, n, N, Sn), Sn \== [], Sv \== [],
+    sens(K, LT, v, W, Sv), sens(K, LQ, n, N, Sn), Sn \== [], Sv \== [],
     findall(Y, ( member(X, Sn), member(Y, Sv), member(R, [event, state]), wn:ms(R, Y, X) ), L0), sort(L0, L), L \== [],
     statut_lien(Sv, L, oui, St), nouvel_id(c, Id), qualifs(G, Ev, Id, Qs).
-ajout(c, K, _, G, Mots, ajout([evenement(Id, V, P), role(Id, Role, E)|Qs],
+ajout(c, K, LT, LQ, G, Mots, ajout([evenement(Id, V, P), role(Id, Role, E)|Qs],
                                prov(c_nom_de_role, f1, morphosemantique, hypothese, N-V-Role))) :-
     member(entite(E, N, P), G), N \== nom_propre, member(v-V, Mots),
-    sens(K, n, N, Sn), sens(K, v, V, Sv), Sn \== [], Sv \== [],
+    sens(K, LT, n, N, Sn), sens(K, LQ, v, V, Sv), Sn \== [], Sv \== [],
     role_morpho(R, Role), once(( member(X, Sn), member(Y, Sv), wn:ms(R, Y, X) )),
     nouvel_id(c, Id), qualifs(G, E, Id, Qs).
-ajout(c, K, _, G, Mots, ajout([propriete(Id, X, A, P)|Qs], prov(c_etat, f1, wordnet_der_at, St, N-A))) :-
+ajout(c, K, LT, LQ, G, Mots, ajout([propriete(Id, X, A, P)|Qs], prov(c_etat, f1, wordnet_der_at, St, N-A))) :-
     member(entite(E, N, P), G), N \== nom_propre, member(relation(_, E, R, X, _), G), memberchk(R, [of, de]),
-    member(a-A, Mots), sens(K, n, N, Sn), sens(K, a, A, Sa), Sn \== [], Sa \== [],
+    member(a-A, Mots), sens(K, LT, n, N, Sn), sens(K, LQ, a, A, Sa), Sn \== [], Sa \== [],
     findall(S, ( member(S, Sn), member(T, Sa), ( wn:der(S, _, T, _) ; wn:der(T, _, S, _) ; wn:at(S, T) ) ), L0),
     sort(L0, L), L \== [], statut_lien(Sn, L, oui, St), nouvel_id(c, Id), qualifs(G, E, Id, Qs).
 
-ajout(c, K, _, G, Mots, ajout([entite(Id, N, P), coref(Id, X)|Qs],
+ajout(c, K, LT, LQ, G, Mots, ajout([entite(Id, N, P), coref(Id, X)|Qs],
                                prov(c_role_vers_nom, f1, morphosemantique, hypothese, W-Role-N))) :-
     member(evenement(Ev, W, P), G), member(role(Ev, Role, X), G), member(n-N, Mots),
-    sens(K, v, W, Sv), sens(K, n, N, Sn), Sn \== [], Sv \== [],
+    sens(K, LT, v, W, Sv), sens(K, LQ, n, N, Sn), Sn \== [], Sv \== [],
     role_morpho(R, Role), once(( member(Y, Sv), member(Z, Sn), wn:ms(R, Y, Z) )),
     nouvel_id(c, Id), qualifs(G, X, Id, Qs).
 
-ajout(c, K, _, G, Mots, ajout([entite(Id, N, P), relation(Ir, Id, R, X, P)|Qs], prov(c_etat_inverse, f1, wordnet_der_at, St, A-N))) :-
-    member(propriete(Q, X, A, P), G), member(n-N, Mots), sens(K, a, A, Sa), sens(K, n, N, Sn), Sn \== [], Sa \== [],
+ajout(c, K, LT, LQ, G, Mots, ajout([entite(Id, N, P), relation(Ir, Id, R, X, P)|Qs], prov(c_etat_inverse, f1, wordnet_der_at, St, A-N))) :-
+    member(propriete(Q, X, A, P), G), member(n-N, Mots), sens(K, LT, a, A, Sa), sens(K, LQ, n, N, Sn), Sn \== [], Sa \== [],
     findall(S, ( member(S, Sa), member(T, Sn), ( wn:der(S, _, T, _) ; wn:der(T, _, S, _) ; wn:at(T, S) ) ), L0),
     sort(L0, L), L \== [], statut_lien(Sa, L, oui, St),
-    ( K = connaissances_fr -> R = de ; R = of ),
+    ( LT == fr -> R = de ; R = of ),
     nouvel_id(c, Id), nouvel_id(c, Ir), qualifs(G, Q, Id, Q1), qualifs(G, Q, Ir, Q2), append(Q1, Q2, Qs).
 
 role_morpho(agent, agent). role_morpho(undergoer, patient). role_morpho(instrument, instrument).
@@ -208,17 +227,17 @@ role_morpho(location, lieu). role_morpho(vehicle, instrument). role_morpho(by_me
 
 % --- L : connaissances lexicales -------------------------------------------------------------------------------------
 
-ajout(l, K, _, G, Mots, ajout([propriete(Id, E, T, P)|Qs], prov(l_similaire, f1, wordnet_similar_to, hypothese, A-T))) :-
+ajout(l, K, LT, LQ, G, Mots, ajout([propriete(Id, E, T, P)|Qs], prov(l_similaire, f1, wordnet_similar_to, hypothese, A-T))) :-
     member(propriete(Q, E, A, P), G), member(a-T, Mots), A \== T,
-    sens(K, a, A, Sa), sens(K, a, T, St), Sa \== [], St \== [],
+    sens(K, LT, a, A, Sa), sens(K, LQ, a, T, St), Sa \== [], St \== [],
     once(( member(X, Sa), member(Y, St), similaires(X, Y) )),
     nouvel_id(l, Id), qualifs(G, Q, Id, Qs).
-ajout(l, K, La, G, Mots, ajout([entite(Id, H, P), coref(Id, E)|Qs], prov(l_compose, f1, tete_du_compose, hypothese, N-H))) :-
-    member(entite(E, N, P), G), N \== nom_propre, sub_atom(N, _, _, _, ' '), sens(K, n, N, []),
-    atomic_list_concat(Ws, ' ', N), ( La == en -> last(Ws, H) ; Ws = [H|_] ),
-    member(n-H, Mots), sens(K, n, H, Sh), Sh \== [],
+ajout(l, K, LT, _, G, Mots, ajout([entite(Id, H, P), coref(Id, E)|Qs], prov(l_compose, f1, tete_du_compose, hypothese, N-H))) :-
+    member(entite(E, N, P), G), N \== nom_propre, sub_atom(N, _, _, _, ' '), sens(K, LT, n, N, []),
+    atomic_list_concat(Ws, ' ', N), ( LT == en -> last(Ws, H) ; Ws = [H|_] ),
+    member(n-H, Mots), sens(K, LT, n, H, Sh), Sh \== [],
     nouvel_id(l, Id), qualifs(G, E, Id, Qs).
-ajout(l, _, _, G, Mots, ajout([nom(Id, E, Al, P)|Qs], prov(l_nom_partiel, desambiguisation, alias_de_la_requete, hypothese, Nm-Al))) :-
+ajout(l, _, _, _, G, Mots, ajout([nom(Id, E, Al, P)|Qs], prov(l_nom_partiel, desambiguisation, alias_de_la_requete, hypothese, Nm-Al))) :-
     member(nom(Ni, E, Nm, P), G), member(nom-Als, Mots), member(Al, Als),
     downcase_atom(Nm, Nm1), downcase_atom(Al, Al1), Nm1 \== Al1,
     atomic_list_concat(Tn, ' ', Nm1), atomic_list_concat(Ta, ' ', Al1),
@@ -231,27 +250,27 @@ similaires(X, Y) :- wn:sim(X, Z), wn:sim(Y, Z), !.        % deux satellites d'un
 
 % --- S : raisonnement situationnel -------------------------------------------------------------------------------
 
-ajout(s, K, _, G, Mots, ajout([evenement(Id, V, P)|Rs], prov(s_implication, Fa, Re, St, W-V))) :-
+ajout(s, K, LT, LQ, G, Mots, ajout([evenement(Id, V, P)|Rs], prov(s_implication, Fa, Re, St, W-V))) :-
     member(evenement(Ev, W, P), G), member(v-V, Mots), W \== V,
-    sens(K, v, W, Sw), sens(K, v, V, Sv), Sw \== [], Sv \== [],
+    sens(K, LT, v, W, Sw), sens(K, LQ, v, V, Sv), Sw \== [], Sv \== [],
     member(Rel-Fa-Re, [ent-f2-wordnet_entailment, cs-f4-wordnet_cause]),
     findall(X, ( member(X, Sw), member(Y, Sv), Rel == ent, wn:ent(X, Y)
                ; member(X, Sw), member(Y, Sv), Rel == cs, wn:cs(X, Y) ), L0), sort(L0, L), L \== [],
     statut_lien(Sw, L, oui, St), nouvel_id(s, Id), qualifs(G, Ev, Id, Qs),
     findall(role(Id, R2, X2), ( member(role(Ev, R1, X2), G), roles_impliques(Rel, R1, R2) ), Rr),
     append(Rr, Qs, Rs).
-ajout(s, K, _, G, Mots, ajout([evenement(Id, V, P), role(Id, theme, E)|Qs], prov(s_etat_evenement, f4, Re, St, A-V))) :-
+ajout(s, K, LT, LQ, G, Mots, ajout([evenement(Id, V, P), role(Id, theme, E)|Qs], prov(s_etat_evenement, f4, Re, St, A-V))) :-
     member(propriete(Q, E, A, P), G), member(v-V, Mots),
-    sens(K, a, A, Sa), sens(K, v, V, Sv), Sa \== [], Sv \== [],
+    sens(K, LT, a, A, Sa), sens(K, LQ, v, V, Sv), Sa \== [], Sv \== [],
     (   findall(X, ( member(X, Sa), member(Y, Sv), etat_de(X, Y) ), L0),
         sort(L0, L), L \== [] -> statut_lien(Sa, L, oui, St), Re = wordnet_der_ppl_morphosemantique
     ;   once(( member(X, Sa), similaires(X, Z), member(Y, Sv), etat_de(Z, Y) )),
         St = hypothese, Re = wordnet_similar_to_der
     ),
     nouvel_id(s, Id), qualifs(G, Q, Id, Qs).
-ajout(s, K, _, G, Mots, ajout([entite(Id, T, P), relation(Ir, E, of, Id, P)|Qs], prov(s_partie_tout, f3, wordnet_meronymie, hypothese, N-T))) :-
+ajout(s, K, LT, LQ, G, Mots, ajout([entite(Id, T, P), relation(Ir, E, of, Id, P)|Qs], prov(s_partie_tout, f3, wordnet_meronymie, hypothese, N-T))) :-
     member(entite(E, N, P), G), N \== nom_propre, member(n-T, Mots), N \== T,
-    sens(K, n, N, Sn), sens(K, n, T, St), Sn \== [], St \== [],
+    sens(K, LT, n, N, Sn), sens(K, LQ, n, T, St), Sn \== [], St \== [],
     once(( member(X, Sn), member(Y, St), partie_de(X, Y, 3) )),
     nouvel_id(s, Id), nouvel_id(s, Ir), qualifs(G, E, Id, Q1), qualifs(G, E, Ir, Q2), append(Q1, Q2, Qs).
 
@@ -270,7 +289,7 @@ partie_de(X, Y, N) :- N > 1, N1 is N - 1, wn:mp(X, Z), ( wn:hyp(Z, Y) ; partie_d
 
 % --- D : classification par définition (les gloses de WordNet 3.0) ----------------------------------------------------
 % Un nom T de la requête ; pour chacun de ses sens, sa glose (wn_g.pl). Les mots pleins de la glose sont pris en
-% anglais (K anglais) : le premier nom est le genre, les autres mots pleins la différence. Une entité E du graphe est
+% anglais (les sens de K en anglais) : le premier nom est le genre, les autres mots pleins la différence. Une entité E du graphe est
 % classée T si un sens de sa tête est le genre ou l'un de ses hyponymes (sous/2 de K), et si assez de mots de la
 % différence (le tiers, un au moins) ont un sens commun avec un mot du voisinage de E : ses propriétés, les têtes des
 % entités qu'une relation relie à E ou qui lui sont coréférentes, les prédicats des événements où E a un rôle, et les
@@ -283,37 +302,37 @@ vides([the, a, an, of, and, or, to, in, on, with, by, for, that, which, who, who
        very, more, most, such, into, than, this, these, those, has, have, having, not, no, etc, e, g, i,
        can, could, may, might, must, shall, should, will, would, do, does, did]).
 
-ajout(d, K, _, G, Mots, ajout([entite(Id, T, P), coref(Id, E)|Qs], prov(d_definition, f1, wordnet_gloses, hypothese, T-S-Vus))) :-
-    k_anglais(Ken), member(n-T, Mots), sens(K, n, T, St), St \== [],
-    member(S, St), wn:g(S, Glose), mots_de_glose(Ken, Glose, [Genre|Diff]),
-    member(entite(E, H, P), G), H \== nom_propre, H \== T, sens(K, n, H, Sh), Sh \== [],
-    sens(Ken, n, Genre, Sg), once(( member(X, Sh), member(Y, Sg), sous_ou_egal(K, X, Y, 6) )),
-    voisinage(K, G, E, Sv),
-    findall(W, ( member(W, Diff), sens_tous(Ken, W, Sw), member(Z, Sw), memberchk(Z, Sv) ), Vus0), sort(Vus0, Vus),
+ajout(d, K, LT, LQ, G, Mots, ajout([entite(Id, T, P), coref(Id, E)|Qs], prov(d_definition, f1, wordnet_gloses, hypothese, T-S-Vus))) :-
+    member(n-T, Mots), sens(K, LQ, n, T, St), St \== [],
+    member(S, St), wn:g(S, Glose), mots_de_glose(K, Glose, [Genre|Diff]),
+    member(entite(E, H, P), G), H \== nom_propre, H \== T, sens(K, LT, n, H, Sh), Sh \== [],
+    sens(K, en, n, Genre, Sg), once(( member(X, Sh), member(Y, Sg), sous_ou_egal(K, X, Y, 6) )),
+    voisinage(K, LT, G, E, Sv),
+    findall(W, ( member(W, Diff), sens_tous(K, en, W, Sw), member(Z, Sw), memberchk(Z, Sv) ), Vus0), sort(Vus0, Vus),
     length(Diff, Nd), length(Vus, Nv), Nv >= max(1, Nd // 3),
     nouvel_id(d, Id), qualifs(G, E, Id, Qs).
 
-mots_de_glose(Ken, Glose, [Genre|Diff]) :-
+mots_de_glose(K, Glose, [Genre|Diff]) :-
     ( sub_atom(Glose, B, _, _, ';') -> sub_atom(Glose, 0, B, _, G1) ; G1 = Glose ),
     downcase_atom(G1, G2), split_string(G2, " ,()'\".:-", " ,()'\".:-", Ts0),
-    vides(Vs), findall(A, ( member(T0, Ts0), T0 \== "", atom_string(A0, T0), \+ memberchk(A0, Vs), lemme_anglais(Ken, A0, A) ), Ts),
-    once(( append(_, [Genre|Reste], Ts), sens(Ken, n, Genre, [_|_]) )),
+    vides(Vs), findall(A, ( member(T0, Ts0), T0 \== "", atom_string(A0, T0), \+ memberchk(A0, Vs), lemme_anglais(K, A0, A) ), Ts),
+    once(( append(_, [Genre|Reste], Ts), sens(K, en, n, Genre, [_|_]) )),
     findall(W, ( member(W, Reste), W \== Genre ), Diff0), sort(Diff0, Diff).
 
-lemme_anglais(Ken, A, A) :- once(( member(C, [n, v, a]), sens(Ken, C, A, [_|_]) )), !.
-lemme_anglais(Ken, A, L) :- member(Suf-Rep, [s-'', es-'', ies-y, ed-'', ing-'', d-'']), atom_concat(R0, Suf, A),
-    atom_concat(R0, Rep, L), L \== '', once(( member(C, [n, v, a]), sens(Ken, C, L, [_|_]) )), !.
+lemme_anglais(K, A, A) :- once(( member(C, [n, v, a]), sens(K, en, C, A, [_|_]) )), !.
+lemme_anglais(K, A, L) :- member(Suf-Rep, [s-'', es-'', ies-y, ed-'', ing-'', d-'']), atom_concat(R0, Suf, A),
+    atom_concat(R0, Rep, L), L \== '', once(( member(C, [n, v, a]), sens(K, en, C, L, [_|_]) )), !.
 
-sens_tous(K, W, Ss) :- findall(S, ( member(C, [n, v, a]), K:sens(C, W, S), integer(S) ), Ss0), sort(Ss0, Ss).
+sens_tous(K, L, W, Ss) :- findall(S, ( member(C, [n, v, a]), K:sens(L, C, W, S), integer(S) ), Ss0), sort(Ss0, Ss).
 
 sous_ou_egal(_, X, X, _) :- !.
 sous_ou_egal(K, X, Y, N) :- N > 0, K:sous(X, Z), N1 is N - 1, sous_ou_egal(K, Z, Y, N1), !.
 
 % les sens du voisinage de E (et de ses hyperonymes proches, deux pas : « lion » touche « animal ») ; seules les
 % assertions admissibles comptent (affirmées, non niées, de l'image) : un indice nié ou modalisé n'en est pas un
-voisinage(K, G, E, Sv) :-
+voisinage(K, LT, G, E, Sv) :-
     findall(W-C, ( mot_voisin(G, E, W, C, Ids), forall(member(I, Ids), admissible(G, I)) ), Ws),
-    findall(S, ( member(W-C, Ws), K:sens(C, W, S0), integer(S0), sous_ou_egal_liste(K, S0, 2, S) ), Sv0), sort(Sv0, Sv).
+    findall(S, ( member(W-C, Ws), K:sens(LT, C, W, S0), integer(S0), sous_ou_egal_liste(K, S0, 2, S) ), Sv0), sort(Sv0, Sv).
 sous_ou_egal_liste(_, S, _, S).
 sous_ou_egal_liste(K, S, N, T) :- N > 0, K:sous(S, U), N1 is N - 1, sous_ou_egal_liste(K, U, N1, T).
 mot_voisin(G, E, W, a, [I]) :- member(propriete(I, E, W, _), G).
