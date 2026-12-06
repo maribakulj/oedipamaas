@@ -157,7 +157,8 @@ construire_(CfgJ, ConfigAbs, JugAbs, JugT, SortieAbs, Diff, Opts, Code) :-
     append(RessT, TermesImportes, EntreeT),
     operation(k2_transformer, transformer(CfgJ, EntreeT, Trans)),
     % --- qualifier -------------------------------------------------------------------------------------------------------
-    cfg_termes(CfgJ, k_nomme/6, KNommes), cfg_termes(CfgJ, regle_statut/3, RStat), cfg_termes(CfgJ, regle_passage/7, RPass),
+    cfg_termes(CfgJ, k_nomme/6, KNommes), cfg_termes(CfgJ, regle_statut/3, RStat), cfg_termes(CfgJ, regle_passage/7, RPassP),
+    cfg_termes(CfgJ, regle_exhaustivite/7, RExh), append(RPassP, RExh, RPass),
     append([EntreeT, Trans, KNommes, RStat, RPass], PourQualifier),
     operation(k3_qualifier, qualifier(CfgJ, PourQualifier, Qual0)),
     partition(est_violation, Qual0, VioQual, Qual),
@@ -514,7 +515,7 @@ manifeste(Cfg, KTermes, Annexes, AnomaliesH, Fichiers, JugT, Violations, sortie_
     include([T]>>( T = ressource(_, _, _, _, _, _) ), KTermes, Ress),
     include([T]>>( T = licence(_, _, _, _, _) ), KTermes, Lics),
     include([T]>>( T = regle_statut(_, _, _) ), KTermes, RStat),
-    include([T]>>( T = regle_passage(_, _, _, _, _, _, _) ), KTermes, RPass),
+    include([T]>>( T = regle_passage(_, _, _, _, _, _, _) ; T = regle_exhaustivite(_, _, _, _, _, _, _) ), KTermes, RPass),
     findall(index(N, V, Sh, L), member(index(N, V, Sh, L), Annexes), Index),
     findall(hors_extraction(R, M, Ra, N), member(hors_extraction(R, M, Ra, N), Annexes), Hors),
     findall(anomalie(R, N, De), member(anomalie(R, N, De), Annexes), An0),
@@ -588,7 +589,7 @@ ecrire_rapport(S, Cfg, KTermes, Annexes, AnomaliesH, Violations, Manifeste) :-
     format(S, 'Rapport de construction de K (spécification ~w ; ~w)~n~n', [VS, VC]),
     format(S, 'Empreinte de K : ~w~n', [HK]),
     (   memberchk(mode(M), Manifeste)
-    ->  format(S, 'Mode : ~w (§ 7.1 : seules les relations attestées, sur des jugements recevables, sont des appuis ; un mot n est visible que si tout son inventaire de sens est attesté)~n', [M])
+    ->  format(S, 'Mode : ~w (NOYAU_0_4.md, § 1.4 ; attestees_seules : seuls les faits certains, un (langue, catégorie, clé) n est visible que si tout son inventaire de sens est attesté ; complet : toutes les relations non rejetées, avec leur fondement, et les sens ouverts ouvert(Id))~n', [M])
     ;   true ),
     (   memberchk(usage(U), Manifeste)
     ->  format(S, 'Usage : ~w~n', [U]),
@@ -600,20 +601,24 @@ ecrire_rapport(S, Cfg, KTermes, Annexes, AnomaliesH, Violations, Manifeste) :-
     forall(member(F/A-N, Cs), format(S, '  ~w/~w : ~d~n', [F, A, N])),
     format(S, '~nComptes de la construction~n', []),
     forall(member(comptes(K, N), Manifeste), format(S, '  ~w : ~w~n', [K, N])),
-    compte(compiler_mots_retenus, Retenus), compte(compiler_cles_plusieurs_langues, Plusieurs),
+    compte(compiler_mots_retenus, Retenus), compte(compiler_e1_langue_cle_liberes, Liberes), compte(compiler_sens_ouverts_visibles, OuvVis),
     compte(compiler_alias_distinctions_bloques_cle_ambigue, Bloques),
     compte(compiler_alias_distinctions_bloques_par_un_lemme, BloquesLemme),
-    format(S, '~nMode attestees_seules (§ 7.1)~n', []),
-    format(S, '  mots retenus hors du noyau (inventaire de sens non attesté) : ~d~n', [Retenus]),
-    format(S, '  clés dont l inventaire mêle plusieurs langues : ~d~n', [Plusieurs]),
+    format(S, '~nInventaires de sens (NOYAU_0_4.md, E1 : par langue)~n', []),
+    format(S, '  (langue, clé) retenus hors du noyau (mode attestees_seules ; inventaire de sens non attesté) : ~d~n', [Retenus]),
+    forall(( member(L1, [en, fr]), compte(compiler_mots_retenus_langue(L1), NRL) ), format(S, '    langue ~w : ~d retenus~n', [L1, NRL])),
+    format(S, '  (langue, clé) libérés par E1 (inventaire tout certain dans sa langue, non certain dans une autre de la même clé) : ~d~n', [Liberes]),
+    forall(( member(L1, [en, fr]), compte(compiler_e1_liberes(L1), NLL) ), format(S, '    langue ~w : ~d libérés~n', [L1, NLL])),
     compte(compiler_sens_ouverts, SensOuverts), compte(compiler_postulats_retenus, PostRet),
-    format(S, '  sens ouverts, non attestés (hors de l extrait, ou entrées et sens de DBnary sans lexicalisation non rejetée) : ~d~n', [SensOuverts]),
+    format(S, '  sens ouverts, non attestés (hors de l extrait, ou entrées et sens de DBnary sans lexicalisation non rejetée) : ~d (visibles : ~d)~n', [SensOuverts, OuvVis]),
     format(S, '  postulats retenus avec une clé retenue : ~d~n', [PostRet]),
-    (   findall(M1, ( member(M1, KTermes), M1 = mot_retenu_k(_, _, _, _) ), Ms1), length(Ms1, NR1),
-        findall(M1, ( member(M1, Ms1), M1 = mot_retenu_k(_, _, [], _) ), Ms0), length(Ms0, NR0),
-        findall(L1, member(lexicalisation_k(_, _, L1, _, _, _, _), KTermes), Ls1), sort(Ls1, Ls),
-        length(Ls, NV)
-    ->  format(S, '  clés visibles du noyau (tout leur inventaire est attesté) : ~d ; clés retenues : ~d (dont ~d sans aucun sens attesté)~n', [NV, NR1, NR0])
+    compte(compiler_exhaustifs, NExh), compte(compiler_exhaustivites_non_conformes, NExhNC),
+    format(S, '  exhaustifs compilés : ~d (déclarations non conformes à l inventaire, INV-X2 : ~d)~n', [NExh, NExhNC]),
+    findall(Fo, member(fondement_k(_, Fo), KTermes), Fos),
+    forall(member(Cl, [attestee, postulat, connaissance_non_attestee, connaissance_contestee]),
+           ( aggregate_all(count, ( member(Fo, Fos), fondement_classe(Fo, Cl) ), NFo), format(S, '  fondements ~w : ~d~n', [Cl, NFo]) )),
+    (   findall(L1-Ck, member(lexicalisation_k(_, _, Ck, _, L1, _, _), KTermes), Ls1), sort(Ls1, Ls), length(Ls, NV)
+    ->  format(S, '  (langue, clé) visibles du noyau : ~d~n', [NV])
     ;   true ),
     format(S, '  alias ou distinctions bloqués par une clé ambiguë : ~d (dont ~d par un lemme d une ressource importée)~n',
            [Bloques, BloquesLemme]),
@@ -636,6 +641,10 @@ ecrire_rapport(S, Cfg, KTermes, Annexes, AnomaliesH, Violations, Manifeste) :-
     findall(Re-Na, member(violation(Re, Na, _, _), Violations), Pv0), pairs_regles(Pv0, Pv),
     forall(member(Re-(Pr/De/Si), Pv), format(S, '  ~w : ~d primaires, ~d dérivées, ~d signalements~n', [Re, Pr, De, Si])),
     format(S, '~nLe détail de chaque violation est dans violations.pl.~n', []).
+
+fondement_classe(attestee(_), attestee).
+fondement_classe(postulat(_, _), postulat).
+fondement_classe(hypothese(N, _, _), N).
 
 pairs_keys_values_comptes(Fs, Cs) :- msort(Fs, Ss), group_pairs_by_key_(Ss, Cs).
 group_pairs_by_key_([], []).
