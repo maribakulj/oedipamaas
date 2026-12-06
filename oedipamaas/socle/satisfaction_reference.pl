@@ -18,7 +18,7 @@
     vue_reference(+K, +Graphe, +Requete, +Options, -Vue)    vue(Certifiables, Contradictoires, NonCertifiees, Fausses)
         Certifiables : liste de cert(Classe, Sigma, Selection), Classe = vraie | sous_hypotheses([hyp(Nature, Contenu), …])
     statut_reference(+K, +Graphe, +Requete, +Options, -Statut)
-    preuves_reference(+K, +Graphe, +Requete, +Options, -Preuves)    une preuve 0.4 par solution certifiable
+    preuves_reference(+K, +Graphe, +Requete, +Options, -Preuves)    une preuve 0.4 par solution certifiable, dans l ordre standard de preuve/6
     satisfaire_reference(+K, +Graphe, +Requete, +Options, -resultat(Statut, Preuves, complet))
     Options : [langue_requete(LQ)], obligatoire ; toute autre option est une erreur options_invalides(...).
     vue_reference/4 et statut_reference/4 (l'appel de 0.3, sans options) lèvent options_invalides : jamais de langue
@@ -77,7 +77,8 @@ vue_et_preuves(K, G, requete(Id, F), Opts, vue(Cert, Cmin, NCmin, Fmin), Preuves
     findall(cert(Cl, S, Sel)-Pr,
             ( selection(F, [], Sel0), sort(Sel0, Sel), vars_atomes(Sel, VsS), totale(G, F, VsS, S0), sort(S0, S),
               certifiable(C, Sel, S, Cl, Co, Jc), preuve(C, Id, F, S, Sel, Cl, Co, Jc, Pr) ), Cp0),
-    sort(Cp0, Cp), pairs_keys_values(Cp, Cert, Preuves),
+    sort(Cp0, Cp), pairs_keys_values(Cp, Cert, Preuves0),
+    sort(Preuves0, Preuves),                                  % NOYAU 0.4, point 11 : l'ordre standard des termes preuve/6
     findall(S-V, ( partielle(G, F, Vs, S0), sort(S0, S), ancree(C, F, S), valeur(C, F, S, V) ), SVs),
     findall(S, member(S-(1-1), SVs), Cs), minimales(Cs, Cmin),
     findall(S, ( member(S-(1-0), SVs), \+ ( member(cert(_, S2, _), Cert), inclus(S2, S) ) ), NCs), minimales(NCs, NCmin),
@@ -198,13 +199,12 @@ exhaustif_certain(C, L, Cat, T) :-
 % un pas (A, B) se nomme inclus(A, B) si K:inclus(A, B), sinon sous(A, B)
 nom_pas(K, A, B, F) :- K:sous(A, B), ( K:inclus(A, B) -> F = inclus(A, B) ; F = sous(A, B) ).
 
-% les chemins simples de sous, de S0 jusqu'à un nœud de Ns
-chemin_simple(K, S0, Ns, Ch) :- chemin_simple_(K, [S0], Ns, Ch).
-chemin_simple_(K, Rev, Ns, Ch) :-
-    Rev = [X|_],
-    (   memberchk(X, Ns), reverse(Rev, Ch)
-    ;   K:sous(X, Y), \+ memberchk(Y, Rev), chemin_simple_(K, [Y|Rev], Ns, Ch)
-    ).
+% l'accessibilité par sous : un nœud de Ns est atteint depuis S0 (réflexif) ; un chemin simple existe si et seulement si
+% un chemin existe, le calcul ne les énumère pas (§ 3.1)
+atteint_sous(K, S0, Ns) :- fermeture_sous(K, [S0], [S0], Atteints), member(N, Ns), memberchk(N, Atteints), !.
+fermeture_sous(K, Front, Vus, Atteints) :-
+    findall(Y, ( member(X, Front), K:sous(X, Y), \+ memberchk(Y, Vus) ), Ys0), sort(Ys0, Ys),
+    (   Ys == [] -> Atteints = Vus ; append(Vus, Ys, Vus1), fermeture_sous(K, Ys, Vus1, Atteints) ).
 % les faits d'un chemin : les pas, sens(LT, …, S0) et sens(LQ, …, Sn) quand ce sont des faits de K
 faits_chemin(C, Cat, W, T, Ch, Fs) :-
     C = ctx(K, _, LT, LQ, _), Ch = [S0|_], last(Ch, Sn),
@@ -212,12 +212,32 @@ faits_chemin(C, Cat, W, T, Ch, Fs) :-
 fait_chemin(K, LT, _, Cat, W, _, _, S0, _, sens(LT, Cat, W, S0)) :- K:sens(LT, Cat, W, S0).
 fait_chemin(K, _, LQ, Cat, _, T, _, _, Sn, sens(LQ, Cat, T, Sn)) :- T \= noeud(_), K:sens(LQ, Cat, T, Sn).
 fait_chemin(K, _, _, _, _, _, Ch, _, _, F) :- append(_, [A, B|_], Ch), nom_pas(K, A, B, F).
-% le chemin canonique : le plus petit (faits non certains, longueur, ordre standard de la liste)
+% le chemin canonique : le plus petit (faits non certains, longueur, ordre standard de la liste) des chemins simples de
+% sous, de S0 jusqu'à un nœud de Ns. Une recherche de Dijkstra le trouve (§ 3.1), sans énumérer les chemins : l'ordre est
+% préservé par prolongement, et un chemin qui revient sur un nœud est battu par le chemin sans la boucle. L'étiquette
+% d'un chemin est k(NC, Len, Ch) : NC compte ses pas non certains. Pour un nœud d'arrivée n, le plus petit chemin de S0 à n
+% selon cette étiquette est aussi le plus petit selon l'ordre complet, car les faits sens(LT, …, S0) et sens(LQ, …, n) ne
+% dépendent que des extrémités ; le plus petit d'entre eux selon l'ordre complet est le chemin canonique.
 chemin_canonique(C, Cat, W, T, Ns, S0, P) :-
-    C = ctx(K, _, _, _, _),
-    findall(k(NC, Len, P0), ( chemin_simple(K, S0, Ns, P0), faits_chemin(C, Cat, W, T, P0, Fs),
+    dijkstra(C, [k(0, 1, [S0])], [], Fixes),
+    findall(k(NC, Len, P0), ( member(N, Ns), member(N-k(_, _, P0), Fixes), faits_chemin(C, Cat, W, T, P0, Fs),
                               include(non_certain(C), Fs, NCs), length(NCs, NC), length(P0, Len) ), L),
     L \== [], msort(L, [k(_, _, P)|_]).
+% dijkstra(C, File, Fixes0, Fixes) : File, les étiquettes à examiner, triées ; Fixes, les couples Noeud-Etiquette
+% définitifs (la plus petite étiquette qui atteint le nœud)
+dijkstra(_, [], Fixes, Fixes).
+dijkstra(C, [Et|File], Fixes0, Fixes) :-
+    Et = k(NC, Len, Ch), last(Ch, X),
+    (   memberchk(X-_, Fixes0)
+    ->  dijkstra(C, File, Fixes0, Fixes)
+    ;   C = ctx(K, _, _, _, _),
+        findall(k(NC1, Len1, Ch1),
+                ( nom_pas(K, X, Y, F), \+ memberchk(Y-_, Fixes0), Y \== X,
+                  ( non_certain(C, F) -> NC1 is NC + 1 ; NC1 = NC ),
+                  Len1 is Len + 1, append(Ch, [Y], Ch1) ), Prolongements),
+        append(File, Prolongements, File1), msort(File1, File2),
+        dijkstra(C, File2, [X-Et|Fixes0], Fixes)
+    ).
 
 % l'inclusion : des pas inclus certains (Mode = certain) ou tous (Mode = tout) ; réflexive
 atteint_inclus(C, Mode, N, S) :- fermeture_inclus(C, Mode, [N], [N], Ns), memberchk(S, Ns).
@@ -232,7 +252,7 @@ pas_inclus(C, tout, X, Y) :- C = ctx(K, _, _, _, _), K:inclus(X, Y).
 % un sens au moins du mot atteint le type (la valeur de Belnap compte tout lien positif)
 positif(C, Cat, W, T) :-
     C = ctx(K, _, LT, LQ, _), sens_k(C, LT, Cat, W, Ss), noeuds_k(C, LQ, Cat, T, Ns),
-    member(S0, Ss), once(chemin_simple(K, S0, Ns, _)).
+    member(S0, Ss), atteint_sous(K, S0, Ns).
 
 % liens_lex(C, Cat, W, T, O, Liens) : les liens lien(Lien, Hypotheses, S0) d'un appui d'occurrence O, de mot W, vers T
 liens_lex(C, Cat, W, T, O, Liens) :-
