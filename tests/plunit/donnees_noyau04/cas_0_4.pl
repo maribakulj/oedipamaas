@@ -14,6 +14,8 @@
          Un fait inclus(A,B) rend aussi sous(A,B) visible (INV-K2) ; son fondement est celui de inclus(A,B).
          concept(N) pour tout N cible d'un sens/4 ou argument d'un sous/inclus ; perimetre(essai) ;
          version(essai_0_4(Nom, Mode)) ; cle_de_nom(Nom, C) :- upcase_atom(Nom, C).
+         Il exporte aussi retenu/3 (§ 1.4 et point 9 des corrections après l'audit de sûreté) : vide en mode complet ; en
+         mode attestees_seules, retenu(L, Cat, W) pour chaque (L, Cat, W) dont un fait sens est retiré (mot retenu).
        k04_variante(Nom, Base, Retirer, Ajouter) : les faits de Base, moins Retirer, plus Ajouter.
        Mode attestees_seules : le constructeur retire les faits non certains ; pour chaque (L, Cat, W) dont un fait sens
        est retiré, il retire tous ses faits sens et son exhaustif (mot retenu, par langue) ; un inclus retiré retire son sous.
@@ -234,6 +236,117 @@ cas04(c26_deux_negations_autre_sens_compatibles, 1, [g4], k1_bat_ouvert, complet
       'inventaire de bat non exhaustif : une lecture inconnue évite les deux atomes').
 
 % =================================================================================================================
+% Tranche 1 : les cas de l'audit de sûreté (corrections 7, 8 et 9 de docs/NOYAU_0_4.md). Attendus écrits d'après le
+% contrat (§ 1.4, § 2, § 3.1 à 3.3 et les corrections), jamais d'après une sortie. Les K de ce bloc sont petits et
+% propres à chaque cas (ils ne reprennent pas k1).
+% =================================================================================================================
+
+% --- Correction 7 : INC-4 lit la négation au sens du § 3.3 (faits de connaissance tenus pour certains) -----------------
+% a1 : « pas de beast » ne nie lioness que par un sens PROPOSÉ de beast (n = s, aucun pas) ; une preuve sans hypothèse de
+% connaissance ne déclenche jamais INC-4 au titre de ses négations non établies (correction 7, « Conséquence »).
+k04(k_aud_a1, [att(sens(en,n,lioness,c_lionne)), att(exhaustif(sens(en,n,lioness))),
+               prop(sens(en,n,beast,c_lionne))]).
+cas04(aud7_a1_negation_sens_propose, 1, [g3, g4], k_aud_a1, complet, en, en,
+      [entite(e1, lioness, p_1), entite(e2, beast, p_2), neg(e2)], requete(q, type(v(x), lioness)),
+      attendu(etablie_sous_hypotheses,
+              [hyp(connaissance_non_attestee, negation_non_etablie(en, type(e1, lioness), [sens(en,n,beast,c_lionne)]))]),
+      'pas de beast : le seul sens de beast est proposé ; negation possible par connaissance seulement (§ 3.3), sans hypothèse de connaissance dans la preuve : INC-4 ne joue pas').
+% a2 : de même avec un pas inclus attesté (n != s) et un sens CONTESTÉ du mot nié : la nature de l'hypothèse est contestée
+k04(k_aud_a2, [att(sens(en,n,lioness,c_lionne)), att(exhaustif(sens(en,n,lioness))), att(inclus(c_lionne,c_felin)),
+               cont(sens(en,n,beast,c_felin))]).
+cas04(aud7_a2_negation_sens_conteste, 1, [g3, g4], k_aud_a2, complet, en, en,
+      [entite(e1, lioness, p_1), entite(e2, beast, p_2), neg(e2)], requete(q, type(v(x), lioness)),
+      attendu(etablie_sous_hypotheses,
+              [hyp(connaissance_contestee, negation_non_etablie(en, type(e1, lioness), [sens(en,n,beast,c_felin)]))]),
+      'le pas c_lionne -> c_felin est attesté, le sens de beast est contesté : seulement possible par connaissance, de nature contestée (un Fait contesté)').
+% a3 : contre-épreuve toute certaine : le sens de beast est attesté et l inventaire exhaustif : la négation est certaine
+k04(k_aud_a3, [att(sens(en,n,lioness,c_lionne)), att(exhaustif(sens(en,n,lioness))), att(inclus(c_lionne,c_felin)),
+               att(sens(en,n,beast,c_felin)), att(exhaustif(sens(en,n,beast)))]).
+cas04(aud7_a3_negation_toute_certaine, 1, [g3], k_aud_a3, complet, en, en,
+      [entite(e1, lioness, p_1), entite(e2, beast, p_2), neg(e2)], requete(q, type(v(x), lioness)),
+      attendu(contradictoire, sans_objet),
+      'contre-épreuve de a1 et a2 : tout est attesté et exhaustif, la négation est certaine (contradiction interne, comme c18)').
+% a7 : la preuve suppose vraie la lexicalisation proposée de w ; sous elle, « pas de v » (sens attesté, inventaire de v non
+% déclaré) ne nie plus w que par lecture : INC-4 (correction 7 : « certaine ou possible par lecture »)
+k04(k_aud_a7, [prop(sens(en,n,w,c1)), att(sens(en,n,v,c1))]).
+cas04(aud7_a7_negation_devient_lecture, 1, [g4], k_aud_a7, complet, en, en,
+      [entite(e1, w, p_1), entite(e2, v, p_2), neg(e2)], requete(q, type(v(x), w)),
+      attendu(non_certifiee, sans_objet),
+      'la preuve cite connaissance(sens(w, c1)) ; tenue pour certaine, la negation_non_etablie devient negation_autre_sens : hypothèses incompatibles (INC-4)').
+% a7c : contre-épreuve de a7, tout certain : la négation est certaine, contradiction
+k04(k_aud_a7c, [att(sens(en,n,w,c1)), att(exhaustif(sens(en,n,w))), att(sens(en,n,v,c1)), att(exhaustif(sens(en,n,v)))]).
+cas04(aud7_a7c_toute_certaine, 1, [g3], k_aud_a7c, complet, en, en,
+      [entite(e1, w, p_1), entite(e2, v, p_2), neg(e2)], requete(q, type(v(x), w)),
+      attendu(contradictoire, sans_objet),
+      'contre-épreuve de a7 : w et v ont le même sens attesté, les deux inventaires sont exhaustifs et attestés').
+% a8 : la connaissance de la preuve rend la négation CERTAINE (par un sens et une exhaustivité proposés, cités par le lien)
+k04(k_aud_a8, [prop(sens(en,n,w,c1)), prop(exhaustif(sens(en,n,w))),
+               att(sens(en,n,v,c1)), att(exhaustif(sens(en,n,v)))]).
+cas04(aud7_a8_negation_devient_certaine, 1, [g4], k_aud_a8, complet, en, en,
+      [entite(e1, w, p_1), entite(e2, v, p_2), neg(e2)], requete(q, type(v(x), w)),
+      attendu(non_certifiee, sans_objet),
+      'la preuve cite connaissance(sens(w, c1)) et connaissance(exhaustif(w)) ; tenues pour certaines, pas de v nie e1 de façon certaine : incompatible (INC-4)').
+% a9 : la connaissance de la preuve (un pas CONTESTÉ) rend la négation certaine ; même forme que c24, nature contestée
+k04(k_aud_a9, [att(sens(en,n,puppy,c_chiot)), att(exhaustif(sens(en,n,puppy))), cont(inclus(c_chiot,c_chien)),
+               att(inclus(c_chien,c_canide)),
+               att(sens(en,n,dog,c_chien)), att(exhaustif(sens(en,n,dog))),
+               att(sens(en,n,canid,c_canide)), att(exhaustif(sens(en,n,canid)))]).
+cas04(aud7_a9_negation_certaine_par_pas_conteste, 1, [g4], k_aud_a9, complet, en, en,
+      [entite(e1, puppy, p_1), entite(e2, dog, p_2), neg(e2)], requete(q, type(v(x), canid)),
+      attendu(non_certifiee, sans_objet),
+      'le lien suppose le pas contesté c_chiot -> c_chien ; tenu pour certain, pas de dog nie la prémisse type(e1, puppy) de façon certaine (INC-4)').
+
+% --- Correction 8 : INC-4 couvre les prémisses des contraintes (existence d un porteur) ---------------------------------
+k04(k_aud_b, [att(sens(en,n,lioness,c_lionne)), att(exhaustif(sens(en,n,lioness))),
+              att(sens(en,n,w,c1)), prop(exhaustif(sens(en,n,w))),
+              att(sens(en,n,v,c1)), att(exhaustif(sens(en,n,v)))]).
+% b1 : la preuve suppose exhaustif(w) (couverture de y) ; sous elle, « pas de v » (même sens c1, coréférent à e1) nie
+% l existence de e1, citée par la contrainte distinct(e1, e2), de façon certaine
+cas04(aud8_b1_premisse_distinct, 1, [g4], k_aud_b, complet, en, en,
+      [entite(e5, lioness, p_1), entite(e1, w, p_2), entite(e3, v, p_3), neg(e3), coref(e5, e1), coref(e1, e3),
+       entite(e2, w, p_4), distinct(e1, e2)],
+      requete(q, et([type(v(x), lioness), type(v(y), w), distincts(v(x), v(y))])),
+      attendu(non_certifiee, sans_objet),
+      'l existence de e1, prémisse citée de distincts(x, y), devient niée de façon certaine sous exhaustif(w) : INC-4 (correction 8)').
+% b3 : de même pour nombre(x, 2) : l entité qui porte le nombre
+cas04(aud8_b3_premisse_nombre, 1, [g4], k_aud_b, complet, en, en,
+      [entite(e5, lioness, p_1), entite(e1, w, p_2), entite(e3, v, p_3), neg(e3), coref(e5, e1), coref(e1, e3),
+       entite(e2, w, p_4), nombre(e1, 2)],
+      requete(q, et([type(v(x), lioness), type(v(y), w), nombre(v(x), 2)])),
+      attendu(non_certifiee, sans_objet),
+      'l existence du porteur de nombre(x, 2) devient niée de façon certaine sous exhaustif(w) : INC-4 (correction 8)').
+% b2 : contre-épreuve, la même négation sur la prémisse d un APPUI (sans contrainte) : INC-4 la voyait déjà
+cas04(aud8_b2_premisse_appui, 1, [g4], k_aud_b, complet, en, en,
+      [entite(e1, w, p_2), entite(e3, v, p_3), neg(e3), coref(e1, e3)],
+      requete(q, type(v(x), w)),
+      attendu(non_certifiee, sans_objet),
+      'contre-épreuve de b1 et b3 : sans contrainte, la prémisse de l appui est niée de façon certaine sous exhaustif(w) (INC-4, déjà couvert)').
+
+% --- Correction 9 : un mot retenu n est pas un repli exhaustif (§ 1.4, § 3.1 à 3.3) --------------------------------------
+% bat (fr) : un sens attesté, un sens proposé ; en attestees_seules le mot est retenu : K:retenu(fr, n, bat), aucun sens/4.
+k04(k_aud_bat, [att(sens(fr,n,bat,c_chauve_souris)), prop(sens(fr,n,bat,c_batte))]).
+% le même K, sans bat : D20 s applique à bat comme à un mot absent de toute ressource (un AUTRE mot, lion, est retenu)
+k04(k_aud_sans_bat, [att(sens(fr,n,chat,c_chat)), att(exhaustif(sens(fr,n,chat))), prop(sens(fr,n,lion,c_lion))]).
+cas04(aud9_un_bat_pas_de_bat_retenu, 1, [p8, g3], k_aud_bat, attestees_seules, fr, fr,
+      [entite(e1, bat, p_1), entite(e2, bat, p_2), neg(e2)], requete(q, type(v(x), bat)),
+      attendu(etablie_sous_hypotheses,
+              [hyp(inventaire_non_exhaustif, sens_inventorie(e1, bat)),
+               hyp(lecture_sens, negation_autre_sens(fr, type(e1, bat)))]),
+      'le repli mot(fr, bat) d un mot retenu n est pas exhaustif : sens_inventorie (§ 3.2), la négation n est que possible par lecture (§ 3.3) ; aucune hypothèse de connaissance. 0.4 avant correction : contradictoire').
+cas04(aud9_bat_seul_retenu, 1, [p8, g1], k_aud_bat, attestees_seules, fr, fr,
+      [entite(e1, bat, p_1)], requete(q, type(v(x), bat)),
+      attendu(etablie_sous_hypotheses, [hyp(inventaire_non_exhaustif, sens_inventorie(e1, bat))]),
+      'bat retenu : le repli est un lien R1 sans exhaustivité certaine, donc sens_inventorie ; jamais etablie en mode conservateur quand complet est conditionnel').
+cas04(aud9_un_bat_pas_de_bat_sans_retenu, 1, [d20, g3], k_aud_sans_bat, attestees_seules, fr, fr,
+      [entite(e1, bat, p_1), entite(e2, bat, p_2), neg(e2)], requete(q, type(v(x), bat)),
+      attendu(contradictoire, sans_objet),
+      'bat absent de toute ressource (K:retenu(fr, n, bat) faux) : D20 inchangé, le repli est exhaustif, la négation est certaine').
+cas04(aud9_bat_seul_sans_retenu, 1, [d20], k_aud_sans_bat, attestees_seules, fr, fr,
+      [entite(e1, bat, p_1)], requete(q, type(v(x), bat)),
+      attendu(etablie, []),
+      'bat absent de toute ressource : mot(fr, bat) est son propre sens, aucune hypothèse (D20 inchangé)').
+
+% =================================================================================================================
 % Tranche 2 : individus et noms propres
 % =================================================================================================================
 k04(k2, [
@@ -326,3 +439,49 @@ mutation04(m18, t2_04_pierre_plusieurs_individus, retirer_hypothese(designation)
 mutation04(m19, t2_05_cle_sans_individu, retirer_hypothese(designation), hypotheses).
 mutation04(m20, t2_06_david_goliath_distincts,
            remplacer_contrainte(documentaire(i_david, i_goliath, bible), documentaire(i_david, i_pierre_apotre, bible)), contraintes).
+
+% --- Mutations des cas de l'audit de sûreté (corrections 7, 8, 9) : tranche 1 ---------------------------------------------
+% correction 7 : la preuve correcte de a1 et a2 (negation_non_etablie sans hypothèse de connaissance) puis altérée
+mutation04(m21, aud7_a1_negation_sens_propose, retirer_hypothese(connaissance_non_attestee), hypotheses).
+mutation04(m22, aud7_a2_negation_sens_conteste, changer_nature(connaissance_contestee, connaissance_non_attestee), hypotheses).
+mutation04(m23, aud7_a1_negation_sens_propose,
+           remplacer_hypothese(hyp(connaissance_non_attestee, negation_non_etablie(en, type(e1, lioness), []))), hypotheses).
+% correction 7 : les preuves que le moteur doit REFUSER de certifier (INC-4), forgées d'après le § 3.2 et le § 3.3 ; le
+% vérificateur les rejette par les incompatibilités
+mutation04(m24, aud7_a7_negation_devient_lecture,
+           forger_preuve([j([], type(v(x), w), appui(e1, e1, p_1, couverture(w, c1, [[c1]])))],
+                         [hyp(connaissance_non_attestee, connaissance(sens(en,n,w,c1), prov(essai), conditions(en, essai))),
+                          hyp(inventaire_non_exhaustif, sens_inventorie(e1, w)),
+                          hyp(connaissance_non_attestee, negation_non_etablie(en, type(e1, w), [sens(en,n,w,c1)]))]),
+           incompatibilites).
+mutation04(m25, aud7_a8_negation_devient_certaine,
+           forger_preuve([j([], type(v(x), w), appui(e1, e1, p_1, couverture(w, c1, [[c1]])))],
+                         [hyp(connaissance_non_attestee, connaissance(sens(en,n,w,c1), prov(essai), conditions(en, essai))),
+                          hyp(connaissance_non_attestee, connaissance(exhaustif(sens(en,n,w)), prov(essai), conditions(en, essai))),
+                          hyp(connaissance_non_attestee, negation_non_etablie(en, type(e1, w), [sens(en,n,w,c1)]))]),
+           incompatibilites).
+mutation04(m26, aud7_a9_negation_certaine_par_pas_conteste,
+           forger_preuve([j([], type(v(x), canid), appui(e1, e1, p_1, couverture(puppy, c_chiot, [[c_chiot, c_chien, c_canide]])))],
+                         [hyp(connaissance_contestee, connaissance(inclus(c_chiot, c_chien), prov(essai, [j_essai_1, j_essai_2]), conditions(toutes, essai))),
+                          hyp(connaissance_contestee, negation_non_etablie(en, type(e1, puppy), [inclus(c_chiot, c_chien)]))]),
+           incompatibilites).
+% correction 8 : les prémisses des contraintes distinct/2 et nombre/2
+mutation04(m27, aud8_b1_premisse_distinct,
+           forger_preuve([j([1], type(v(x), lioness), appui(e5, e5, p_1, couverture(lioness, c_lionne, [[c_lionne]]))),
+                          j([2], type(v(y), w), appui(e2, e2, p_4, couverture(w, c1, [[c1]]))),
+                          j([3], distincts(v(x), v(y)), contrainte(etablie(distinct(e1, e2))))],
+                         [hyp(connaissance_non_attestee, connaissance(exhaustif(sens(en,n,w)), prov(essai), conditions(en, essai))),
+                          hyp(lecture_sens, negation_autre_sens(en, type(e1, w)))]),
+           incompatibilites).
+mutation04(m28, aud8_b3_premisse_nombre,
+           forger_preuve([j([1], type(v(x), lioness), appui(e5, e5, p_1, couverture(lioness, c_lionne, [[c_lionne]]))),
+                          j([2], type(v(y), w), appui(e2, e2, p_4, couverture(w, c1, [[c1]]))),
+                          j([3], nombre(v(x), 2), contrainte(nombre(e1)))],
+                         [hyp(connaissance_non_attestee, connaissance(exhaustif(sens(en,n,w)), prov(essai), conditions(en, essai))),
+                          hyp(lecture_sens, negation_autre_sens(en, type(e1, w)))]),
+           incompatibilites).
+% correction 9 : le mot retenu ; sens_inventorie et negation_autre_sens ne peuvent pas être retirés, et K:retenu/3 est recalculé
+mutation04(m29, aud9_bat_seul_retenu, retirer_hypothese(inventaire_non_exhaustif), hypotheses).
+mutation04(m30, aud9_un_bat_pas_de_bat_retenu, retirer_hypothese(lecture_sens), hypotheses).
+mutation04(m31, aud9_un_bat_pas_de_bat_retenu, retirer_hypothese(inventaire_non_exhaustif), hypotheses).
+mutation04(m32, aud9_bat_seul_retenu, verifier_avec_mode(complet), versions).

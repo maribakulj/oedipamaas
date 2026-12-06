@@ -68,9 +68,12 @@ cote_mot(K, L, W, Paires, exh(L, W)) :-
 
 exhaustivite_ok(_, _, oui).
 exhaustivite_ok(K, Ass, exh(L, W)) :-
-    (   \+ K:sens(L, n, W, _) -> true                       % repli mot/2
+    (   \+ K:sens(L, n, W, _) -> \+ retenu_k(K, L, W)       % repli mot/2 d'un mot absent de toute ressource (D20) ;
+                                                          % le repli d'un mot RETENU n'est pas exhaustif (§ 1.4, point 9)
     ;   K:exhaustif(sens(L, n, W)), fait_certain(K, Ass, exhaustif(sens(L, n, W)))
     ).
+% K:retenu/3 est une primitive de K 0.4 (§ 1.4) : un K qui ne l'exporte pas est une erreur, jamais un repli
+retenu_k(K, L, W) :- K:retenu(L, n, W).
 fait_ok(_, _, none).
 fait_ok(K, Ass, F) :- F \== none, fait_certain(K, Ass, F).
 

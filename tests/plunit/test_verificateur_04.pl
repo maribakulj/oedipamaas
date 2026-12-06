@@ -66,8 +66,8 @@ test(ancien_appel_est_une_erreur, [throws(error(verificateur_appel_obsolete(_), 
 
 :- begin_tests(verificateur_mutations_0_4).
 
-% le banc du § 5, tel qu'écrit dans cas_0_4.pl (tranche 1 : m01 à m16)
-test(mutation, [forall((mutation(Id, _, _, _), Id @=< m16, Id @>= m01)), nondet]) :-
+% le banc du § 5, tel qu'écrit dans cas_0_4.pl (tranche 1 : m01 à m16, puis m21 à m32 de l'audit de sûreté ; m17 à m20 sont de tranche 2)
+test(mutation, [forall((mutation(Id, Cas0, _, _), cas(Cas0, 1, _, _, _, _, _, _, _, _, _))), nondet]) :-
     mutation(Id, Cas, Alt, Ctl),
     preuve_ou_gabarit(Cas, K0, G, Q, LQ, P),
     (   Alt = verifier_avec_mode(_) -> k_presente(Alt, Cas, K), P2 = P
