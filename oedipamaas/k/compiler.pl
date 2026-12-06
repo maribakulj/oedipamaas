@@ -4,7 +4,8 @@
 
     Deux modes (NOYAU_0_4.md, § 1.4), lus dans le K nommé :
     - `attestees_seules` (mode conservateur de référence) : seuls les faits certains sont visibles ; un (langue, catégorie, clé) dont un sens est
-      non attesté, contesté ou ouvert n'a aucun sens visible (mot_retenu_k/5, PAR LANGUE : écart E1) ; fondement_k/2 ne rend jamais une hypothèse ;
+      non attesté, contesté ou ouvert est un mot retenu (mot_retenu_k/5, PAR LANGUE : écart E1) : il garde ses sens attestés et ceux que fonde un
+      postulat (NOYAU_0_4.md, point 10), perd les autres et tout exhaustif ; fondement_k/2 ne rend jamais une hypothèse ;
     - `complet` : toutes les relations non rejetées sont visibles, avec leur fondement ; un sens ouvert est le nœud ouvert(Id) (ouvert_k/6), sans
       aucun pas, jamais attesté, qui compte dans l'inventaire. Le rejet n'est compilé que comme trace (sans_appui_k/6).
 
@@ -168,8 +169,8 @@ fondement_ouvert(Ouvs, Cond, hypothese(connaissance_non_attestee, prov_k(Items, 
 %     ouvert (« licorne » a quatre sens, une entrée « Lion » de nom propre n'en a aucun aligné). Les entrées de traduction ne sont pas
 %     des sens : ce sont des preuves du pivot. Seules les entrées nominales comptent pour la catégorie n.
 %   - Chaque fait sens(Langue, n, Cle, Concept) a un fondement (§ 1.2). Mode attestees_seules : si un seul est hypothétique ou ouvert, le
-%     (langue, clé) n'a AUCUN sens visible : mot_retenu_k/5 (fait de qualification, compté au rapport) ; sinon chaque lexicalisation attestée
-%     est un appui (lexicalisation_k). Mode complet : tout fait non rejeté est visible, et chaque sens ouvert est ouvert_k.
+%     (langue, clé) est retenu : mot_retenu_k/5 (fait de qualification, compté au rapport) ; il garde ses sens certains (attestés ou
+%     fondés par un postulat : point 10) et n'a aucun exhaustif ; chaque lexicalisation attestée est un appui (lexicalisation_k). Mode complet : tout fait non rejeté est visible, et chaque sens ouvert est ouvert_k.
 lexicalisations(Termes, Env, Mode, Perimetre, Lex, OuvK, Retenus, FondK, Inv) :-
     findall(e(R, V, I)-info(F, K, L, A),
             ( member(E, Termes), E = entree(R, V, I, F, _, A), cle_de_l_entree(E, K),
@@ -234,14 +235,14 @@ groupe_retenu(attestees_seules, Faits, Ouverts) :-
     ;   member(f(_, Fond, _), Faits), \+ memberchk(Fond, [attestee(_), postulat(_, _)]) -> true
     ).
 
-emis(Mode, L-Cat-Cle, Faits, Ouverts, Lx) :-
-    \+ groupe_retenu(Mode, Faits, Ouverts),
+% un groupe retenu garde ses sens certains (attestés ou fondés par un postulat : point 10) ; fondement_visible écarte les autres, et il n'a aucun ouvert
+% visible (ouverts_emis ne rend rien en attestees_seules)
+emis(Mode, L-Cat-Cle, Faits, _Ouverts, Lx) :-
     member(f(C, Fond, Lxs), Faits), fondement_visible(Mode, Fond),
     member(lx(Rel, Forme, _, Prov, Cls), Lxs), visible_selon(Mode, Cls),
     Lx = lexicalisation_k(C, Cat, Cle, Forme, L, Rel, Prov).
 ouverts_emis(complet, L-Cat-Cle, _, Ouverts, ouvert_k(L, Cat, Cle, Id, R, Prov)) :- member(o(Id, R, Prov, _), Ouverts).
-fondement_emis(Mode, L-Cat-Cle, Faits, Ouverts, fondement_k(sens(L, Cat, Cle, C), Fond)) :-
-    \+ groupe_retenu(Mode, Faits, Ouverts),
+fondement_emis(Mode, L-Cat-Cle, Faits, _Ouverts, fondement_k(sens(L, Cat, Cle, C), Fond)) :-
     member(f(C, Fond, _), Faits), fondement_visible(Mode, Fond).
 fondement_emis(complet, L-Cat-Cle, _, Ouverts, fondement_k(sens(L, Cat, Cle, ouvert(Id)), Fond)) :- member(o(Id, _, _, Fond), Ouverts).
 mot_retenu(attestees_seules, L-Cat-Cle, Faits, Ouverts, mot_retenu_k(L, Cat, Cle, Att, Non)) :-

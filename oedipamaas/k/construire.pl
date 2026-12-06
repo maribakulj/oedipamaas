@@ -589,7 +589,7 @@ ecrire_rapport(S, Cfg, KTermes, Annexes, AnomaliesH, Violations, Manifeste) :-
     format(S, 'Rapport de construction de K (spécification ~w ; ~w)~n~n', [VS, VC]),
     format(S, 'Empreinte de K : ~w~n', [HK]),
     (   memberchk(mode(M), Manifeste)
-    ->  format(S, 'Mode : ~w (NOYAU_0_4.md, § 1.4 ; attestees_seules : seuls les faits certains, un (langue, catégorie, clé) n est visible que si tout son inventaire de sens est attesté ; complet : toutes les relations non rejetées, avec leur fondement, et les sens ouverts ouvert(Id))~n', [M])
+    ->  format(S, 'Mode : ~w (NOYAU_0_4.md, § 1.4 ; attestees_seules : seuls les faits certains ; un (langue, catégorie, clé) dont un sens n est pas certain est retenu et ne garde que ses sens certains (point 10) ; complet : toutes les relations non rejetées, avec leur fondement, et les sens ouverts ouvert(Id))~n', [M])
     ;   true ),
     (   memberchk(usage(U), Manifeste)
     ->  format(S, 'Usage : ~w~n', [U]),
@@ -605,7 +605,7 @@ ecrire_rapport(S, Cfg, KTermes, Annexes, AnomaliesH, Violations, Manifeste) :-
     compte(compiler_alias_distinctions_bloques_cle_ambigue, Bloques),
     compte(compiler_alias_distinctions_bloques_par_un_lemme, BloquesLemme),
     format(S, '~nInventaires de sens (NOYAU_0_4.md, E1 : par langue)~n', []),
-    format(S, '  (langue, clé) retenus hors du noyau (mode attestees_seules ; inventaire de sens non attesté) : ~d~n', [Retenus]),
+    format(S, '  (langue, clé) retenus (mode attestees_seules ; inventaire de sens non attesté ; seuls les sens certains restent visibles) : ~d~n', [Retenus]),
     forall(( member(L1, [en, fr]), compte(compiler_mots_retenus_langue(L1), NRL) ), format(S, '    langue ~w : ~d retenus~n', [L1, NRL])),
     format(S, '  (langue, clé) libérés par E1 (inventaire tout certain dans sa langue, non certain dans une autre de la même clé) : ~d~n', [Liberes]),
     forall(( member(L1, [en, fr]), compte(compiler_e1_liberes(L1), NLL) ), format(S, '    langue ~w : ~d libérés~n', [L1, NLL])),

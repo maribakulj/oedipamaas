@@ -363,7 +363,7 @@ incoherent(inclusion_k, inclusion_k(A, B, Regle, Rel, _), Rel, Det) :-
     ).
 incoherent(lexicalisation_k, lexicalisation_k(C, Cat, Cle, _, L, Rel, _), Rel, Det) :-
     (   \+ t(relation(Rel, lexicalisation, [_, C], _, ressource_externe, _)) -> Det = relation_de_lexicalisation_attendue
-    ;   t(mot_retenu_k(L, Cat, Cle, _, _)) -> Det = mot_retenu_et_visible
+    ;   t(mot_retenu_k(L, Cat, Cle, _, _)), \+ fondement_certain(sens(L, Cat, Cle, C)) -> Det = mot_retenu_et_visible_non_certain
     ).
 incoherent(hierarchie_documentaire_k, hierarchie_documentaire_k(E, P, Rel, _), Rel, relation_de_hierarchie_documentaire_attendue) :-
     \+ t(relation(Rel, hierarchie_documentaire, [E, P, _], lecture, ressource_externe, _)).
@@ -415,14 +415,18 @@ k3(V) :-
     (   t(lexicalisation_k(_, Cat, N, _, L, _, _)) ; t(ouvert_k(L, Cat, N, _, _, _)) ),
     v('INV-K3', primaire, N, noeud_et_mot_a_des_sens(L, Cat), V).
 
-% INV-K4 (point 9 : K:retenu/3) : un (langue, catégorie, clé) retenu (mot_retenu_k/5, que le mode attestees_seules compile, et K:retenu/3 en
-% est la lecture) n'a aucun sens visible ni aucun exhaustif
+% INV-K4 (points 9 et 10 : K:retenu/3) : un (langue, catégorie, clé) retenu (mot_retenu_k/5, que le mode attestees_seules compile, et K:retenu/3 en
+% est la lecture) n'a aucun exhaustif, et ses sens visibles sont tous certains (fondement attestee/1 ou postulat/2 ; ni sens ouvert, ni hypothèse)
 k4(V) :-
     t(mot_retenu_k(L, Cat, Cle, _, _)),
     (   t(exhaustif_k(L, Cat, Cle, _)) -> Det = exhaustif_visible
-    ;   ( t(lexicalisation_k(_, Cat, Cle, _, L, _, _)) ; t(ouvert_k(L, Cat, Cle, _, _, _)) ) -> Det = sens_visible
+    ;   t(ouvert_k(L, Cat, Cle, _, _, _)) -> Det = sens_ouvert_visible
+    ;   t(lexicalisation_k(C, Cat, Cle, _, L, _, _)), \+ fondement_certain(sens(L, Cat, Cle, C)) -> Det = sens_visible_non_certain(C)
     ),
     v('INV-K4', primaire, Cle, mot_retenu_et(Det, L, Cat), V).
+
+% un fait dont le fondement compilé est certain (attestee/1 ou postulat/2) ; un fait sans fondement n'est pas certain (INV-K1 le rapporte)
+fondement_certain(Fait) :- t(fondement_k(Fait, Fo)), ( Fo = attestee(_) ; Fo = postulat(_, _) ), !.
 
 noeud_compile(C) :- t(lexicalisation_k(C, _, _, _, _, _, _)).
 noeud_compile(ouvert(Id)) :- t(ouvert_k(_, _, _, Id, _, _)).

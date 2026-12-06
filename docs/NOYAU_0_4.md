@@ -197,8 +197,9 @@ SPECIFICATION_K), ou un postulat du K nommé. Jamais de l'importation d'une ress
 ### 1.4 Ce que compilent les modes, et l'adaptateur historique
 
 - **`attestees_seules`** (gardé, mode conservateur de référence, P8) : seuls les faits certains sont visibles ; un
-  (langue, catégorie, clé) dont un sens est non attesté, contesté ou ouvert n'a aucun `sens/4` (mot retenu, **par
-  langue** : E1). `fondement/2` ne rend jamais `hypothese/3`. Une preuve faite avec lui n'a donc aucune hypothèse de
+  (langue, catégorie, clé) dont un sens est non attesté, contesté ou ouvert est un mot retenu, **par langue** (E1) :
+  il ne garde que ses `sens/4` certains, n'a aucun `exhaustif` et est déclaré `retenu/3` (points 9 et 10 ; d'abord :
+  « n'a aucun `sens/4` »). `fondement/2` ne rend jamais `hypothese/3`. Une preuve faite avec lui n'a donc aucune hypothèse de
   connaissance (un test le vérifie).
 - **`complet`** (nouveau) : toutes les relations non rejetées sont visibles, avec leur fondement. Un sens ouvert
   (SPECIFICATION_K § 7.1 : une entrée sans lexicalisation non rejetée) est le nœud `ouvert(Id)`, sans aucun pas : il

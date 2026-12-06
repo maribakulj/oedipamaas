@@ -46,21 +46,23 @@ rien n'est écrit sous le nom final (les sorties du diagnostic ont le suffixe `.
 L'interface de K (`connaissances_k`, `adaptateur_historique`) : `sens(L, Cat, Mot, N)`, `retenu(L, Cat, Mot)` (`connaissances_k` seulement), `concept(N)`, `sous(A, B)` (= `inclus`, jamais une lexicalisation),
 `inclus(A, B)`, `exhaustif(sens(L, Cat, Mot))`, `fondement(Fait, F)`, `perimetre(P)`, `version(V)` ; `cle_de_nom/2`, `alias/2` et
 `distincts_documentes/3` inchangés. `sens/4` ne rend jamais le mot lui-même ; un sens ouvert est `ouvert(Id)`.
-`retenu(L, Cat, Mot)` (NOYAU_0_4.md, point 9 des corrections) : dans la langue L, des sens de Mot existent dans les ressources mais ne sont pas visibles dans le mode ;
+`retenu(L, Cat, Mot)` (NOYAU_0_4.md, points 9 et 10 des corrections) : dans la langue L, des sens de Mot existent dans les ressources mais ne sont pas visibles dans le mode ;
 K calcule lui-même la clé, comme pour `sens/4`. Elle est définie, pour chaque (langue, catégorie, clé) retenu, par `mot_retenu_k/5` (mode `attestees_seules`) ; elle est vide en
 mode `complet`, et l'adaptateur historique ne la définit pas (le noyau lit un K qui ne définit pas `retenu/3` comme un K sans mot retenu). Le noyau ne tient jamais
-le repli D20 d'un mot retenu pour un inventaire exhaustif.
+le repli D20 d'un mot retenu pour un inventaire exhaustif, et un mot retenu qui garde des sens attestés passe par les règles ordinaires (sans `exhaustif`, R1 ajoute
+`sens_inventorie`, et une négation n'est jamais certaine).
 `F` est `attestee(Prov)`, `postulat(Id, Prov)` ou `hypothese(Nature, Prov, conditions(Langue, Perimetre))` ; `Prov` est un terme clos `prov_k(Items, Jugements)`.
 
 Le mode se lit dans le K nommé (`k_nomme/6`, dernier argument) :
 - `attestees_seules` : seuls les faits certains ; **inventaire par langue** (E1) : un (langue, catégorie, clé) dont un sens est non attesté, contesté ou
-  ouvert n'a aucun sens et est compilé `mot_retenu_k(Langue, Cat, Cle, Att, Non)` ; `fondement/2` ne rend jamais d'hypothèse ; aucun `ouvert_k` ;
+  ouvert est un **mot retenu**, compilé `mot_retenu_k(Langue, Cat, Cle, Att, Non)` : il **garde ses sens attestés et ceux que fonde un postulat**
+  (`Att`), perd ses sens non attestés, contestés ou ouverts (`Non`) et tout `exhaustif` (point 10) ; `fondement/2` ne rend jamais d'hypothèse ; aucun `ouvert_k` ;
 - `complet` : toutes les relations non rejetées avec leur fondement ; un sens ouvert est le nœud `ouvert(Id)` (`ouvert_k/6`), sans aucun pas, qui compte
   dans l'inventaire ; le rejet n'est compilé que comme trace (`sans_appui_k/6`).
 
 L'exhaustivité (`exhaustif_k/4`) ne vient que d'une relation `exhaustivite` jugée (`config(relation_exhaustivite, rx(Etiquette, L, Cat, Cle, Sens))`),
 d'un postulat de même forme, ou d'une règle d'exhaustivité attestée (`regle_exhaustivite/7`, par ressource et par langue) ; aucune n'est attestée dans les
-configurations livrées. Invariants (valider.pl, et au chargement) : INV-X1, INV-X2, INV-K1, INV-K2, INV-K3, INV-K4 (un mot retenu n'a ni sens visible ni exhaustif).
+configurations livrées. Invariants (valider.pl, et au chargement) : INV-X1, INV-X2, INV-K1, INV-K2, INV-K3, INV-K4 (un mot retenu n'a aucun exhaustif, et ses sens visibles sont tous certains).
 
 Configurations livrées : `configs/verticale_04_attestees.pl` et `configs/verticale_04_complet.pl` (mêmes ressources, mêmes jugements et même historique que
 `verticale.pl`). Sorties : `/home/user/donnees/k/verticale_04_attestees` et `/home/user/donnees/k/verticale_04_complet`.
@@ -77,7 +79,8 @@ invisibles ne suffit pas : un mot qui a un sens attesté et d'autres sens propos
 1. **Seules les relations attestées et non contestées sont des appuis, sur des jugements recevables** (INV-Q1 : source nommée,
    méthode autre que `aucune`). Un jugement non recevable ne fonde aucun statut ; il est écarté par le qualifier, refusé par le
    compilateur (INV-C3) et par le chargeur.
-2. **Un mot n'est visible du noyau que si tout son inventaire de sens est attesté.** L'inventaire d'une clé de recherche est
+2. **Un mot dont tout l'inventaire de sens n'est pas attesté est un mot retenu, qui ne garde que ses sens certains** (NOYAU_0_4.md, point 10 ; avant lui, le mot
+   perdait tous ses sens, y compris l'attesté, ce qui jetait une connaissance attestée). L'inventaire d'une clé de recherche est
    l'ensemble de ses lexicalisations, toutes ressources et toutes langues confondues, hormis les rejetées, **calculé sur les
    ressources lues en entier, pas sur l'extrait**. Il comprend aussi :
    - ses **sens hors de l'extrait** (`sens_ouvert_k/6` : une ligne de WOLF, un synset de WordNet, un concept de l'AAT hors du
@@ -89,14 +92,18 @@ invisibles ne suffit pas : un mot qui a un sens attesté et d'autres sens propos
    - les clés de l'AAT qui sont des mots français (« sphinx », « triton »).
 
    Les passages sur les ressources entières se font par flux, avec pour seul index la liste triée des clés de l'extrait.
-   Si un seul sens est proposé, contesté ou ouvert, la (langue, clé) n'a aucun sens dans `K:sens/4` : elle est compilée en
+   Si un seul sens est proposé, contesté ou ouvert, la (langue, clé) est compilée en
    `mot_retenu_k(Langue, Cat, Cle, SensAttestes, SensNonAttestes)` (lisible par `connaissances_k:mot_retenu/5` et `qualification/6`),
-   comptée au rapport. Un tel mot ne fonde rien, ni positif ni négatif : c'est plus faible que le § 3.4, où il fonderait une
-   hypothèse. (En 0.4, `sens/4` ne rend jamais le mot lui-même : le repli est fait par le noyau.)
+   comptée au rapport. `K:sens/4` ne rend que ses sens certains (`SensAttestes`, attestés ou fondés par un postulat) ; elle n'a aucun `exhaustif/1`. Un mot retenu
+   sans aucun sens certain n'a donc aucun sens visible : le noyau prend le repli D20 non exhaustif du point 9. Un mot retenu qui garde des sens attestés ne fonde
+   rien de certain par l'inventaire : sans `exhaustif`, R1 ajoute `sens_inventorie` et une négation qui le touche n'est pas certaine. C'est plus faible que le § 3.4,
+   où le mot fonderait une hypothèse. (En 0.4, `sens/4` ne rend jamais le mot lui-même : le repli est fait par le noyau.)
    Dans la sortie de la verticale, aucun mot FRANÇAIS n'est monosémique dans ces ressources : les clés visibles du noyau
    sont toutes anglaises (des lemmes de WordNet et des libellés de l'AAT dont aucune ressource lue en entier ne connaît un autre
-   sens, par exemple « artiodactyl »), et aucune clé française de l'extrait n'est visible (« lion », « félin », « licorne », « agneau »,
-   « dragon », « aigle », « serpent » sont retenues). C'est un résultat, non une lacune (voir `rapport.txt`). Reste la limite
+   sens, par exemple « artiodactyl »), et aucune clé française de l'extrait n'est tout attestée (« lion », « félin », « licorne », « agneau »,
+   « dragon », « aigle », « serpent » sont retenues). Depuis le point 10, quatre de ces mots français retenus gardent un ou deux sens attestés
+   (« licorne », « félin », « dragon », « agneau » ; 404 mots français retenus au total, dont 400 sans aucun sens attesté) ; les autres n'ont aucun sens
+   visible. C'est un résultat, non une lacune (voir `rapport.txt`). Reste la limite
    déclarée : un sens qu'aucune ressource lue ne connaît n'entre pas dans l'inventaire.
 3. **Les postulats complets du K nommé restent visibles** (INV-P1 : énoncé, justification, version, cas, au moins un contre-exemple,
    cité par le K nommé). Un postulat incomplet est une violation primaire et n'est pas compilé. C'est l'exception à « seul

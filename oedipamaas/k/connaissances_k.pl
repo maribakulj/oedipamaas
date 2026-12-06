@@ -23,11 +23,12 @@
     Ce que le noyau voit (sens/4 ne rend JAMAIS le mot lui-même : le repli D20 est fait par le noyau) :
       - sens(L, Cat, Mot, N) : dans la langue L, les sens du mot ; K calcule la clé de recherche ; un nœud est l'entier de
         l'édition Prolog d'un synset de WordNet, un identifiant atomique sinon ('aat:300375726'), ou `ouvert(Id)` (mode `complet`
-        seulement). Mode `attestees_seules` : un (langue, catégorie, clé) dont un sens n'est pas certain n'a AUCUN sens (mot
-        retenu, lisible par `mot_retenu/5`) ; inventaires par langue (E1) ;
+        seulement). Mode `attestees_seules` : un (langue, catégorie, clé) dont un sens n'est pas certain est un mot
+        retenu (lisible par `mot_retenu/5`) : il garde ses sens attestés et ceux que fonde un postulat, et perd les autres (point 10) ;
+        inventaires par langue (E1) ;
       - retenu(L, Cat, Mot) : dans la langue L, des sens de Mot existent dans les ressources mais ne sont pas visibles dans ce mode
         (point 9 des corrections de l'orchestrateur) ; K calcule lui-même la clé, comme pour sens/4. Définie pour chaque (langue,
-        catégorie, clé) retenu en `attestees_seules` ; vide en `complet`. Un mot retenu n'a ni sens/4 ni exhaustif/1 (INV-K4) ;
+        catégorie, clé) retenu en `attestees_seules` ; vide en `complet`. Un mot retenu n'a aucun exhaustif/1, et ses sens/4 visibles sont tous certains (INV-K4, point 10) ;
       - concept(N) : les nœuds ; sous(A, B) = inclus(A, B) : la lexicalisation n'est plus un pas ;
       - exhaustif(sens(L, Cat, Mot)) : uniquement d'une source déclarée (relation `exhaustivite`, postulat, règle d'exhaustivité) ;
       - fondement(Fait, F) : exactement un fondement par fait visible (attestee/1, postulat/2, hypothese/3) ; `attestees_seules`
@@ -250,12 +251,12 @@ ensure :-
     ).
 
 % --- l'interface du noyau (docs/NOYAU_0_4.md, § 1.1) ---------------------------------------------------------------------
-% sens/4 ne rend jamais le mot lui-même ; un (langue, catégorie, clé) retenu n'a aucun sens (il n'est pas compilé : mot_retenu/5)
+% sens/4 ne rend jamais le mot lui-même ; un (langue, catégorie, clé) retenu ne garde que ses sens certains (point 10 ; les autres ne sont pas
+% compilés : mot_retenu/5 les nomme)
 sens(L, Cat, W, S) :-
     atom(W), ensure,
     langue_categorie(L, Cat),
     cles_du_mot(W, Cles),
-    \+ ( member(Cle, Cles), n_retenu(L, Cat, Cle, _, _) ),
     findall(N, ( member(Cle, Cles), n_sens(L, Cat, Cle, N) ), Ns0), sort(Ns0, Ns),
     member(S, Ns).
 
