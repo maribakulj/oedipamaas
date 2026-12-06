@@ -51,6 +51,15 @@ K calcule lui-même la clé, comme pour `sens/4`. Elle est définie, pour chaque
 mode `complet`, et l'adaptateur historique ne la définit pas (le noyau lit un K qui ne définit pas `retenu/3` comme un K sans mot retenu). Le noyau ne tient jamais
 le repli D20 d'un mot retenu pour un inventaire exhaustif, et un mot retenu qui garde des sens attestés passe par les règles ordinaires (sans `exhaustif`, R1 ajoute
 `sens_inventorie`, et une négation n'est jamais certaine).
+`lexique_partiel(L)` (NOYAU_0_4.md, point 13) : dans la langue L, un mot sans `sens/4` peut avoir des sens dans des ressources hors du périmètre de K. Un K compilé dont le périmètre
+n'est pas l'intégralité de ses ressources la déclare pour chaque langue que le noyau traite (`protocole:langues/1`, aujourd'hui fr et en), qu'elle ait ou non des faits dans K
+(compilée en `lexique_partiel_k(L)`, lue par `connaissances_k`) ; l'adaptateur historique ne la
+définit pas, et un K qui ne la définit pas vaut vide. Le noyau traite alors le repli D20 d'un mot sans `sens/4` comme celui d'un mot retenu : en R1 il ajoute `sens_inventorie`, et
+une négation qui le touche est au plus possible par lecture. **La configuration le dit** : `config(perimetre_restreint, true|false)` est obligatoire (une configuration qui ne le dit
+pas est refusée, code 2 ; aucune valeur par défaut), déclarée `true` par les configurations verticales (extraits de WordNet, de WOLF, de DBnary et de l'AAT). Le compilateur la recopie
+dans `perimetre_restreint_k(B)` (terme de `k.pl`, relu par le chargeur, qui recalcule `lexique_partiel_k/1` avec le reste de la vue). Invariant INV-K6 (`valider.pl`, et au chargement sur
+l'interface) : `lexique_partiel_k(L)` n'est déclaré que pour une langue que le noyau traite, et, avec `perimetre_restreint_k`, pour chacune d'elles si le périmètre est restreint
+(même sans fait dans cette langue : sinon le repli D20 de tous ses mots resterait exhaustif), pour aucune sinon.
 `F` est `attestee(Prov)`, `postulat(Id, Prov)` ou `hypothese(Nature, Prov, conditions(Langue, Perimetre))` ; `Prov` est un terme clos `prov_k(Items, Jugements)`.
 
 Le mode se lit dans le K nommé (`k_nomme/6`, dernier argument) :

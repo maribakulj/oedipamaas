@@ -148,7 +148,7 @@ test(le_mode_connu_est_accepte) :- base_run(R), verifie(R, charge_au_chargement(
 % RECEVABLES ». Le compilateur reçoit ici des termes écrits à la main, dont une qualification qui prétend `attestee` sur un jugement
 % non recevable (ce que le qualifier ne produit jamais : la défense du compilateur est la seconde, derrière lui).
 % =====================================================================================================================
-cfg_compil([config(pivot, wordnet30), k_nomme(k_essai, [wolf], [attestee], [], p, attestees_seules)]).
+cfg_compil([config(pivot, wordnet30), config(perimetre_restreint, true), k_nomme(k_essai, [wolf], [attestee], [], p, attestees_seules)]).
 termes_compil(Source, Methode, [E, R, Q, J]) :-
     E = entree(wolf, v, 's1/lion', lion, prov(f, ligne(2), 's1/lion'), [langue-fr]),
     R = relation(r1, lexicalisation, [e(wolf, v, 's1/lion'), 'wn30:1-n'], lecture, ressource_externe, prov(f, ligne(2), 's1/lion')),

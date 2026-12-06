@@ -1,7 +1,7 @@
 :- encoding(utf8).
 /*  Le module de connaissances du noyau 0.4 pour K compilé (docs/NOYAU_0_4.md, § 1 ; docs/SPECIFICATION_K.md, § 7.1) :
 
-        K:sens/4, K:retenu/3, K:concept/1, K:sous/2, K:inclus/2, K:exhaustif/1, K:fondement/2, K:perimetre/1, K:version/1,
+        K:sens/4, K:retenu/3, K:lexique_partiel/1, K:concept/1, K:sous/2, K:inclus/2, K:exhaustif/1, K:fondement/2, K:perimetre/1, K:version/1,
         K:cle_de_nom/2, K:alias/2, K:distincts_documentes/3 (ces trois-là inchangés en tranche 1)
 
     CHARGEMENT. `charger/1` lit la sortie de oedipamaas/k/construire.pl (manifeste.pl, k.pl, violations.pl) avec la lecture
@@ -29,12 +29,16 @@
       - retenu(L, Cat, Mot) : dans la langue L, des sens de Mot existent dans les ressources mais ne sont pas visibles dans ce mode
         (point 9 des corrections de l'orchestrateur) ; K calcule lui-même la clé, comme pour sens/4. Définie pour chaque (langue,
         catégorie, clé) retenu en `attestees_seules` ; vide en `complet`. Un mot retenu n'a aucun exhaustif/1, et ses sens/4 visibles sont tous certains (INV-K4, point 10) ;
+      - lexique_partiel(L) : dans la langue L, un mot sans sens/4 peut avoir des sens dans des ressources hors du périmètre de K (point 13 des
+        corrections de l'orchestrateur) ; déclarée pour chaque langue que le noyau traite (protocole:langues/1), même sans fait dans K, par un K compilé dont le
+        périmètre n'est pas l'intégralité de ses ressources (la configuration le dit : config(perimetre_restreint, true)), jamais pour une autre langue (INV-K6) ; vide sinon. Le noyau traite alors
+        le repli D20 d'un mot sans sens/4 comme celui d'un mot retenu : il n'est pas exhaustif ;
       - concept(N) : les nœuds ; sous(A, B) = inclus(A, B) : la lexicalisation n'est plus un pas ;
       - exhaustif(sens(L, Cat, Mot)) : uniquement d'une source déclarée (relation `exhaustivite`, postulat, règle d'exhaustivité) ;
       - fondement(Fait, F) : exactement un fondement par fait visible (attestee/1, postulat/2, hypothese/3) ; `attestees_seules`
         ne rend jamais d'hypothèse ;
       - cle_de_nom, alias, distincts_documentes : sur des clés de noms, attestés seulement (tranche 1).  */
-:- module(connaissances_k, [ sens/4, retenu/3, concept/1, sous/2, inclus/2, exhaustif/1, fondement/2, perimetre/1,
+:- module(connaissances_k, [ sens/4, retenu/3, lexique_partiel/1, concept/1, sous/2, inclus/2, exhaustif/1, fondement/2, perimetre/1,
                              cle_de_nom/2, alias/2, distincts_documentes/3, version/1,
                              charger/1, dossier_charge/1,
                              qualification/6, statut_effectif/3, hierarchie_documentaire/2, distinction_individus/5,
@@ -57,7 +61,7 @@
 
 :- dynamic dossier_charge/1, k_version/1, k_mode/1, k_usage/1, k_manifeste/1,
            k_perimetre/1, n_sens/4, n_concept/1, n_inclus/4, n_alias/2, n_distincts/3, n_sans_appui/6, n_qualif/3, n_hdoc/2,
-           n_dist_ind/5, n_ambigue/3, n_retenu/5, n_exh/3, n_fond/2, cache_cle/2.
+           n_dist_ind/5, n_ambigue/3, n_retenu/5, n_exh/3, n_fond/2, n_lexique_partiel/1, cache_cle/2.
 
 % --- le chargement -------------------------------------------------------------------------------------------------------
 charger(Dossier) :-
@@ -90,7 +94,7 @@ charger(Dossier) :-
     retractall(n_inclus(_, _, _, _)), retractall(n_alias(_, _)),
     retractall(n_distincts(_, _, _)), retractall(n_sans_appui(_, _, _, _, _, _)), retractall(n_qualif(_, _, _)),
     retractall(n_hdoc(_, _)), retractall(n_dist_ind(_, _, _, _, _)), retractall(n_ambigue(_, _, _)),
-    retractall(n_retenu(_, _, _, _, _)), retractall(cache_cle(_, _)),
+    retractall(n_retenu(_, _, _, _, _)), retractall(n_lexique_partiel(_)), retractall(cache_cle(_, _)),
     memberchk(k_nomme(_, _, _, _, Perimetre, _), Faits),
     version_de_k(HK, Mode, Perimetre, Usage, V),
     assertz(k_perimetre(Perimetre)),
@@ -181,6 +185,7 @@ refus_c3_j1(Id) :- throw(error(k_lecture('INV-J1', chargement(jugement(Id)), jug
 verifier_vue_recalculee(Faits) :-
     (   findall(P, member(pivot_k(P), Faits), [Pivot]) -> true ; refus_c3(vue_recalculee, pivot_k_absent_ou_multiple) ),
     (   findall(E, member(familles_editoriales_k(E), Faits), [Editoriales]) -> true ; refus_c3(vue_recalculee, familles_editoriales_k_absentes_ou_multiples) ),
+    (   findall(B, member(perimetre_restreint_k(B), Faits), [Restreint]) -> true ; refus_c3(vue_recalculee, perimetre_restreint_k_absent_ou_multiple) ),
     (   include(est_k_nomme, Faits, [KNomme]) -> true
     ;   refus_c3(vue_recalculee, k_nomme_absent_ou_multiple) ),
     KNomme = k_nomme(_, _, _, _, Perimetre, _),
@@ -194,7 +199,7 @@ verifier_vue_recalculee(Faits) :-
     foncteurs_compiles(Fs),
     exclude(est_compile(Fs), Faits, Entrees),
     include(est_compile(Fs), Faits, Lus0), sort(Lus0, Lus),
-    compiler([config(pivot, Pivot), KNomme], Entrees, Calc0), sort(Calc0, Calc),
+    compiler([config(pivot, Pivot), config(perimetre_restreint, Restreint), KNomme], Entrees, Calc0), sort(Calc0, Calc),
     (   Lus == Calc -> true
     ;   difference_k(Lus, Calc, Manque2, EnPlus2),
         refus_c3(vue_recalculee, vue_compilee_differente(en_trop_dans_k(Manque2), absents_de_k(EnPlus2))) ).
@@ -220,6 +225,7 @@ poser(ouvert_k(L, Cat, Cle, Id, _, _)) :- !,
     poser_noeud(ouvert(Id)),
     (   n_sens(L, Cat, Cle, ouvert(Id)) -> true ; assertz(n_sens(L, Cat, Cle, ouvert(Id))) ).
 poser(mot_retenu_k(L, Cat, Cle, Att, Non)) :- !, assertz(n_retenu(L, Cat, Cle, Att, Non)).
+poser(lexique_partiel_k(L)) :- !, ( n_lexique_partiel(L) -> true ; assertz(n_lexique_partiel(L)) ).
 poser(exhaustif_k(L, Cat, Cle, _)) :- !,
     (   n_exh(L, Cat, Cle) -> true ; assertz(n_exh(L, Cat, Cle)) ).
 poser(fondement_k(Fait, F)) :- !, fait_du_noyau(Fait, Fait1), assertz(n_fond(Fait1, F)).
@@ -270,6 +276,10 @@ retenu(L, Cat, W) :-
     ),
     cles_du_mot(W, Cles),
     \+ \+ ( member(Cle, Cles), n_retenu(L, Cat, Cle, _, _) ).
+
+% lexique_partiel(L) : dans la langue L, un mot sans sens/4 peut avoir des sens dans des ressources hors du périmètre de K (point 13) ; compilé pour chaque
+% langue de K quand sa configuration déclare un périmètre restreint (lexique_partiel_k/1), sinon aucune clause : vide
+lexique_partiel(L) :- ensure, n_lexique_partiel(L).
 
 concept(N) :- ensure, n_concept(N).
 

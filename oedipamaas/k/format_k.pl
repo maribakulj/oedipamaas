@@ -131,6 +131,15 @@ schema(k, sens_ouvert_k/6, [texte, atom, atom, atom, texte, prov]).
 % ce que la vue du noyau recalculée par le chargeur demande en plus (§ 6.3) :
 schema(k, pivot_k/1, [texte]).
 schema(k, familles_editoriales_k/1, [liste(atom)]).
+% perimetre_restreint_k(Booleen) : la configuration déclare si le périmètre du K nommé est restreint, c'est-à-dire n'est pas l'intégralité de ses
+% ressources (NOYAU_0_4.md, point 13) : `true` pour un extrait (les configurations verticales, celle de la CI, tout extrait), `false` pour un K compilé sur
+% les ressources intégrales. Aucune valeur par défaut : une configuration qui ne le dit pas est refusée. Le chargeur le relit pour recalculer lexique_partiel_k/1.
+schema(k, perimetre_restreint_k/1, [bool]).
+type(bool, true).
+type(bool, false).
+% lexique_partiel_k(Langue) : dans cette langue, un mot sans sens/4 peut avoir des sens hors du périmètre du K (NOYAU_0_4.md, point 13) ; compilé pour chaque
+% langue que le noyau traite (protocole:langues/1), même sans fait dans le K, quand perimetre_restreint_k(true), jamais pour une autre langue ; lu par K:lexique_partiel/1
+schema(k, lexique_partiel_k/1, [atom]).
 schema(k, relation_individus_k/5, [texte, espece_i, texte, texte, atom]).
 % postulat_retenu_k(Postulat, ClesRetenues) : un postulat qui porte sur une clé retenue est retenu avec elle (§ 7.1, règle 3)
 schema(k, postulat_retenu_k/2, [texte, liste(atom)]).

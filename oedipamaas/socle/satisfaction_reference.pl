@@ -13,7 +13,9 @@
     (§ 4). Les noms propres restent ceux de 0.3 (clés, K:alias/2, K:distincts_documentes/3 ; tranche 2 pour le reste).
     Corrections de l'orchestrateur après l'audit de sûreté (NOYAU_0_4.md, points 7 à 9) : INC-4 recalcule le classement des
     négations non établies selon le § 3.3 et couvre les prémisses des contraintes ; un mot retenu (K:retenu/3, vide si K ne la
-    définit pas) a un repli mot(L, W) qui n'est pas exhaustif (sens_inventorie, négation au mieux possible par lecture).
+    définit pas) a un repli mot(L, W) qui n'est pas exhaustif (sens_inventorie, négation au mieux possible par lecture). Point 13 :
+    le repli d'un mot sans sens/4, dans une langue L que K déclare K:lexique_partiel(L) (vide si K ne la définit pas), est traité
+    comme celui d'un mot retenu.
 
     vue_reference(+K, +Graphe, +Requete, +Options, -Vue)    vue(Certifiables, Contradictoires, NonCertifiees, Fausses)
         Certifiables : liste de cert(Classe, Sigma, Selection), Classe = vraie | sous_hypotheses([hyp(Nature, Contenu), …])
@@ -179,6 +181,11 @@ repli(ctx(K, _, _, _, _), L, Cat, W) :- \+ K:sens(L, Cat, W, _).
 % K:retenu(L, Cat, W) : des sens de W existent dans les ressources mais ne sont pas visibles dans ce mode (NOYAU 0.4, point 9) ;
 % un K qui ne définit pas retenu/3 (mode `complet`, adaptateur historique) vaut retenu/3 vide
 retenu_k(K, L, Cat, W) :- predicate_property(K:retenu(_, _, _), defined), K:retenu(L, Cat, W).
+% K:lexique_partiel(L) : dans la langue L, un mot sans sens/4 peut avoir des sens hors du périmètre de K (NOYAU 0.4, point 13) ; un K qui ne définit pas
+% lexique_partiel/1 vaut lexique_partiel vide
+lexique_partiel_k(K, L) :- predicate_property(K:lexique_partiel(_), defined), K:lexique_partiel(L).
+% le repli mot(L, W) d'un mot sans sens/4 n'est pas un inventaire exhaustif : le mot est retenu (point 9), ou sa langue est un lexique partiel (point 13)
+repli_ouvert(K, L, Cat, W) :- ( retenu_k(K, L, Cat, W) -> true ; lexique_partiel_k(K, L) ).
 % Noeuds(L, Cat, T) : T lui-même si c'est un nœud de K (ou, en interne, noeud(N)), sinon ses sens
 noeuds_k(C, L, Cat, T, Ns) :-
     C = ctx(K, _, _, _, _),
@@ -187,12 +194,13 @@ noeuds_k(C, L, Cat, T, Ns) :-
     ;   sens_k(C, L, Cat, T, Ns)
     ).
 % l'inventaire des nœuds d'un type est certainement complet : un nœud, un repli (sauf celui d'un mot retenu : des sens
-% ont été retirés, l'inventaire n'est pas complet), ou un exhaustif certain
+% ont été retirés ; ou d'un mot d'une langue à lexique partiel : des sens peuvent être hors du périmètre de K ; l'inventaire n'est pas complet),
+% ou un exhaustif certain
 exhaustif_certain(C, L, Cat, T) :-
     C = ctx(K, _, _, _, _),
     (   T = noeud(_) -> true
     ;   K:concept(T) -> true
-    ;   repli(C, L, Cat, T) -> \+ retenu_k(K, L, Cat, T)
+    ;   repli(C, L, Cat, T) -> \+ repli_ouvert(K, L, Cat, T)
     ;   K:exhaustif(sens(L, Cat, T)), certain(C, exhaustif(sens(L, Cat, T)))
     ).
 
@@ -263,7 +271,7 @@ liens_lex(C, Cat, W, T, O, Liens) :-
         findall(F, ( member(P, Chs), faits_chemin(C, Cat, W, T, P, Fs), member(F, Fs) ), Fs0), sort(Fs0, Fs1),
         hyps_faits(C, Fs1, Hk),
         (   repli(C, LT, Cat, W)
-        ->  ( retenu_k(K, LT, Cat, W) -> He = [hyp(inventaire_non_exhaustif, sens_inventorie(O, W))] ; He = [] )
+        ->  ( repli_ouvert(K, LT, Cat, W) -> He = [hyp(inventaire_non_exhaustif, sens_inventorie(O, W))] ; He = [] )
         ;   I = sens(LT, Cat, W),
             (   K:exhaustif(I) -> ( certain(C, exhaustif(I)) -> He = [] ; hyps_faits(C, [exhaustif(I)], He) )
             ;   He = [hyp(inventaire_non_exhaustif, sens_inventorie(O, W))]

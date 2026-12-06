@@ -61,6 +61,7 @@ v_aat('essai, Last-Modified 17/10/2026').
 config_de_base([
     config(nom_de_la_configuration, 'essai synthetique'),
     config(pivot, wordnet30),
+    config(perimetre_restreint, true),
     config(familles_editoriales, [wordnet, thesaurus]),
     config(jugements, 'jugements.pl'),
     config(redaction_fichier, 'config.pl'),

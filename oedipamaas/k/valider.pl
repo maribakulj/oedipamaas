@@ -36,6 +36,7 @@
 :- use_module(cles).
 :- use_module(commun_k).
 :- use_module(flux).
+:- use_module('../socle/protocole', [langues/1]).
 
 valider(Termes, Opts, Violations) :-
     verifier_schema(Termes),
@@ -50,7 +51,7 @@ valider(Termes, Opts, Violations) :-
 verifier_c3(Termes, Violations) :-
     verifier_schema(Termes),
     charger_db(Termes),
-    findall(V, ( c3(V) ; modes(V) ; k1(V) ; k3(V) ; k4(V) ; x1(V) ; x2(V) ), Vs0), sort(Vs0, Violations).
+    findall(V, ( c3(V) ; modes(V) ; k1(V) ; k3(V) ; k4(V) ; k6(V) ; x1(V) ; x2(V) ), Vs0), sort(Vs0, Violations).
 
 option_(Opt, Opts, Defaut) :- ( memberchk(Opt, Opts) -> true ; Opt =.. [_, Defaut] ).
 
@@ -73,7 +74,7 @@ t(P) :- call(valider_db:P).
 % --- les règles ---------------------------------------------------------------------------------------------------------
 regle(Hist, Decl, Diff, V) :-
     (   r1(V) ; r2(Decl, V) ; id1(V) ; id2(V) ; id3(V) ; a1(V) ; a2(V) ; v1(V) ; v2(V)
-    ;   q1(V) ; q2(V) ; p1(V) ; j1(Hist, V) ; n1(V) ; n2(V) ; n3(V) ; c1(V) ; c3(V) ; modes(V) ; k1(V) ; k3(V) ; k4(V) ; x1(V) ; x2(V) ; e1(V) ; e2(V)
+    ;   q1(V) ; q2(V) ; p1(V) ; j1(Hist, V) ; n1(V) ; n2(V) ; n3(V) ; c1(V) ; c3(V) ; modes(V) ; k1(V) ; k3(V) ; k4(V) ; k6(V) ; x1(V) ; x2(V) ; e1(V) ; e2(V)
     ;   l1(Diff, V)
     ).
 
@@ -424,6 +425,19 @@ k4(V) :-
     ;   t(lexicalisation_k(C, Cat, Cle, _, L, _, _)), \+ fondement_certain(sens(L, Cat, Cle, C)) -> Det = sens_visible_non_certain(C)
     ),
     v('INV-K4', primaire, Cle, mot_retenu_et(Det, L, Cat), V).
+
+% INV-K6 (point 13 : K:lexique_partiel/1) : lexique_partiel_k(L) n'est déclaré que pour une langue que le noyau traite (protocole:langues/1) ; et, quand la
+% configuration dit son périmètre (perimetre_restreint_k/1), il l'est pour chaque langue traitée si le périmètre est restreint (qu'elle ait ou non des faits dans
+% le K), pour aucune sinon
+k6(V) :-
+    protocole:langues(Ls),
+    (   t(lexique_partiel_k(L)), \+ memberchk(L, Ls),
+        v('INV-K6', primaire, lexique_partiel(L), langue_non_traitee, V)
+    ;   t(perimetre_restreint_k(true)), member(L, Ls), \+ t(lexique_partiel_k(L)),
+        v('INV-K6', primaire, lexique_partiel(L), perimetre_restreint_sans_lexique_partiel, V)
+    ;   t(perimetre_restreint_k(false)), t(lexique_partiel_k(L)),
+        v('INV-K6', primaire, lexique_partiel(L), lexique_partiel_sans_perimetre_restreint, V)
+    ).
 
 % un fait dont le fondement compilé est certain (attestee/1 ou postulat/2) ; un fait sans fondement n'est pas certain (INV-K1 le rapporte)
 fondement_certain(Fait) :- t(fondement_k(Fait, Fo)), ( Fo = attestee(_) ; Fo = postulat(_, _) ), !.

@@ -16,6 +16,7 @@
 :- use_module(format_k).
 :- use_module(cles, [blanc/1]).
 :- use_module(library(ordsets)).
+:- use_module('../socle/protocole', [langues/1]).
 
 % Cfg est la liste des termes lus dans la configuration (lire_k, schéma config).
 cfg_valeur(Cfg, Cle, V) :-
@@ -102,7 +103,7 @@ violation_e2(Prov, Detail, violation('INV-E2', primaire, Prov, Detail)).
 %!  controler_interface(+K, +Mots, -Violations)
 %   INV-K1 (fondement/2 est total et fonctionnel sur les faits visibles : exactement une solution), INV-K2 (inclus(A,B) => sous(A,B)) et
 %   INV-K3 (aucun atome n'est à la fois un nœud, K:concept/1, et un mot qui a des sens) et INV-K4 (un mot retenu, K:retenu/3, n'a aucun
-%   exhaustif/1, et ses sens/4 visibles sont tous certains : point 10 ; un K qui ne définit pas retenu/3 vaut retenu/3 vide) d'un module K (le K compilé, l'adaptateur historique,
+%   exhaustif/1, et ses sens/4 visibles sont tous certains : point 10 ; un K qui ne définit pas retenu/3 vaut retenu/3 vide) et INV-K6 (K:lexique_partiel(L) n'est déclaré que pour une langue que le noyau traite, protocole:langues/1 : point 13 ; un K qui ne définit pas lexique_partiel/1 vaut vide) d'un module K (le K compilé, l'adaptateur historique,
 %   un K d'essai). Mots : une liste L-Cat-Mot, les mots dont on contrôle les faits sens/4, retenu/3 et exhaustif/1 ; les pas sous/inclus sont tous
 %   énumérés. Violations : une liste triée de violation(Regle, primaire, Objet, Detail).
 controler_interface(K, Mots, Violations) :-
@@ -121,6 +122,8 @@ invariant_interface(K, Mots, V) :-
         ;   call(K:sens(L, Cat, Mot, N)), \+ fondement_certain_k(K, sens(L, Cat, Mot, N)) -> Det = sens_visible_non_certain(N)
         ),
         V = violation('INV-K4', primaire, Mot, mot_retenu_et(Det, L, Cat))
+    ;   predicate_property(K:lexique_partiel(_), defined), call(K:lexique_partiel(L)), langues(Ls), \+ memberchk(L, Ls),
+        V = violation('INV-K6', primaire, lexique_partiel(L), langue_non_traitee)
     ).
 
 % un fait visible dont le fondement est certain (attestee/1 ou postulat/2) ; sans fondement, ou à fondement hypothétique : non certain
