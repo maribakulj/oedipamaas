@@ -1,0 +1,161 @@
+1|supra-naturelle
+11|religion
+11|religion chrétienne
+11D|Christ
+11D3|adulte
+11D3|barbe
+11D3|imberbe
+11D32|type
+11D3281|femme
+11D3283|ange
+11D33|groupe
+11D331|Marie (Vierge)
+11D3311|jeune mariée
+11D3311|mariée
+11F|Marie (Vierge)
+11F24|asseoir
+11F243|Chasse à la licorne
+11F243|chasser
+11F243|chasseuse
+11F243|dévotion
+11F243|licorne
+11F243|vierge
+11G|ange
+11G1|choeur
+11G1|hiérarchie
+11G1|neuf
+11G192|adulte
+11G192|jeune homme
+11G1926|arme
+11G2|ciel
+11H|saint
+11H(FOURTEEN HOLY HELPERS)|Acace (St)
+11H(FOURTEEN HOLY HELPERS)|Barbe (Ste)
+11H(FOURTEEN HOLY HELPERS)|Blaise (St)
+11H(FOURTEEN HOLY HELPERS)|Catherine d'Alexandrie (Ste)
+11H(FOURTEEN HOLY HELPERS)|Christophe (St)
+11H(FOURTEEN HOLY HELPERS)|Cyriaque de Rome (St)
+11H(FOURTEEN HOLY HELPERS)|Denis (St)
+11H(FOURTEEN HOLY HELPERS)|Erasme (St)
+11H(FOURTEEN HOLY HELPERS)|Eustache (St)
+11H(FOURTEEN HOLY HELPERS)|Georges (St)
+11H(FOURTEEN HOLY HELPERS)|Gilles (St)
+11H(FOURTEEN HOLY HELPERS)|Gui (St)
+11H(FOURTEEN HOLY HELPERS)|Marguerite (Ste)
+11H(FOURTEEN HOLY HELPERS)|Pantaléon (St)
+11H(FOURTEEN HOLY HELPERS)|Saints Auxiliaires
+11H(FOURTEEN HOLY HELPERS)|aide
+11H(FOURTEEN HOLY HELPERS)|quatorze
+11H(GEORGE)|Georges (St)
+11H(GEORGE)|bannière
+11H(GEORGE)|bouclier
+11H(GEORGE)|briser
+11H(GEORGE)|casser
+11H(GEORGE)|cheval
+11H(GEORGE)|croix
+11H(GEORGE)|dragon
+11H(GEORGE)|lance
+11H(GEORGE)|martyr
+11H(GEORGE)|rouge
+11H(GEORGE)|soldat
+11H(JEROME)|Jérôme (St)
+11H(JEROME)|chapeau
+11H(JEROME)|crucifix
+11H(JEROME)|crâne
+11H(JEROME)|ermite
+11H(JEROME)|insignes du cardinal
+11H(JEROME)|lion
+11H(JEROME)|livre
+11H(JEROME)|pierre
+11H(JEROME)|sablier
+11I3|Matthias (St)
+11I3|Paul (St)
+11I3|apôtre
+11I3|douze
+11I3|groupe
+11I3|livre
+11I3|rouleau
+11I3|substitution
+11I4|livre
+11I4|rouleau
+11I4|évangéliste
+11I42|bête
+11I42|bêtes de l'Apocalypse
+11I42|quatre
+11I42|symbole
+11I426|Tétramorphe
+11I426|aile
+11I426|figure humaine
+11I426|six
+11I4261|aigle
+11I4261|boeuf
+11I4261|lion
+11I4261|monstre
+11I4261|tête
+11I4261|tête (animal)
+11I5|Docteur de l'Église
+11I51|Ambroise (St)
+11I51|Augustin (St)
+11I51|Grégoire le Grand (St)
+11I51|Jérôme (St)
+11I51|cardinal
+11I51|pape
+11I51|quatre
+11I51|Église d'Occident
+11I51|Église latine
+11I51|évêque
+11P|Église
+11P11|Ecclesia
+11P11|bannière
+11P11|calice
+11P11|personnification
+11P112|Christ
+11P112|agneau
+11P112|jeune mariée
+11P112|mariée
+11P112|sponsus-sponsa
+11P3|clergé
+11P3|dignitaire
+11P3|fonctionnaire
+11P3|occupations humaines
+11P3|organisation
+11P31|Église catholique romaine
+11P312|ordre
+11P312|sacré
+11P3121|prêtre
+11P315|communauté
+11P315|monastère
+11P315|ordre
+11P3153|couvent
+11P31531|hiérarchie
+11P315311|abbesse
+11P315311|abbé
+11P34|Protestantisme
+11P342|assemblée
+11P36|mouvements en marge de l'Église
+11P361|secte
+11P3612|assemblée
+11Q|Dieu
+11Q|culte
+11Q2|Oratione
+11Q2|Preghiere
+11Q2|Ripa
+11Q2|prier
+11Q3|ascète
+11Q33|désert
+11Q331|ermite
+11Q4|mysticisme
+11Q41|contemplation
+11Q6|piété
+11Q61|donner
+11Q61|ex voto
+11Q61|voeu
+13|magique
+13|occultisme
+13A|phénomène
+13A1|esprit (génie)
+13A1|fantôme
+13B|sorcellerie
+13B4|sorcier
+13B4|sorcière
+13B46|invisibilité

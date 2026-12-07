@@ -55,3 +55,8 @@ Les tests construisent une petite base Iconclass et n'utilisent que des descript
 ## Sources et licences
 
 Iconclass (CC0), Wikidata (CC0), modèles de phrases sous licence Apache-2.0 ou MIT, SWI-Prolog (BSD-2).
+
+Le dépôt est sous licence MIT, **sauf `tests/donnees_ci/`** : ces petits extraits de ressources (Iconclass, WordNet 3.0, WOLF, DBnary,
+AAT) servent à tester la chaîne complète dans la CI et gardent chacun leur licence propre (CC0, licence de Princeton, CeCILL-C,
+CC BY-SA 4.0, ODC-By 1.0), dite dans `tests/donnees_ci/LICENCES.md` et dans le dossier de chacun. Les modèles d'UDPipe
+(CC BY-NC-SA 4.0) ne sont pas dans le dépôt : la CI les télécharge depuis leur source officielle.
