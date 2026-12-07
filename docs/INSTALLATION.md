@@ -101,51 +101,80 @@ plus à son empreinte (le sha1 des octets de la source est toujours recalculé e
 pour le chargement au lieu de 0,34 s ; aucun contrôle par la taille ni la date). Il n'est
 jamais utilisé périmé en silence ; un dossier en lecture seule fait charger la source, avec un avertissement.
 
-### L'index des requêtes compilées : le produire, et ce que la commande en contrôle
+### La chaîne de la base : la produire, et ce que la commande en contrôle
 
-`requetes_index.pl` (une requête compilée par notation et par langue : 81 394 faits) est le produit de `outils/requetes/compiler_tout.pl`,
-et sa sortie dépend du code qui le compile (`requetes_iconclass.pl`, `definitions.pl`, `libelles_iconclass.pl`…). Il se produit, ou se
-reconstruit après toute modification de ce code, dans le dossier de la base :
+Trois fichiers de la base sont le produit d'un programme du dépôt, en chaîne : leur contenu dépend du code qui les produit et de leurs
+entrées.
+
+| maillon | programme | entrées (fichiers de la base lus) |
+|---|---|---|
+| `libelles_lus.pl` : les libellés d'Iconclass analysés (parties, analyse syntaxique, type) | `outils/definitions/lire_libelles.pl` | `iconclass.qlf`, `wordnet.qlf` ; Stanza (D18), ou UDPipe 1 avec `OEDIPAMAAS_LIBELLES_UDPIPE=1` |
+| `definitions_index.pl` : les définitions, statuts et sens de chaque notation | `outils/definitions/compiler_definitions.pl` | `libelles_lus.pl`, `ressources.qlf`, `iconclass.qlf`, `wordnet.qlf` |
+| `requetes_index.pl` : une requête compilée par notation et par langue (81 394 faits) | `outils/requetes/compiler_tout.pl` | `definitions_index.pl`, `libelles_lus.pl`, `ressources.qlf`, `iconclass.qlf`, `wordnet.qlf` |
+
+**Les produire** : un seul script, dans l'ordre, dans le dossier de la base (`iconclass.qlf`, `wordnet.qlf` et `ressources.qlf` y sont
+déjà : « Base compilée », ci-dessus) :
 
 ```bash
 export LANG=C.UTF-8 LC_ALL=C.UTF-8
-swipl outils/requetes/compiler_tout.pl $B          # 1 à 2 minutes (4 cœurs) ; $B/requetes_index.pl et $B/requetes_index.code.empreinte
-swipl outils/requetes/compiler_tout.pl $B 2000     # les 2 000 premières notations seulement (une mesure de temps, un essai)
+swipl outils/base/reconstruire_chaine.pl $B             # à partir du premier maillon périmé ou absent ; rien si tout est à jour
+swipl outils/base/reconstruire_chaine.pl $B --tout      # les trois maillons
+swipl outils/base/reconstruire_chaine.pl $B --depuis=requetes_index      # ou definitions_index, libelles_lus
+swipl outils/base/reconstruire_chaine.pl $B --controle  # ne reconstruit rien : dit les maillons périmés (code de sortie 1 s'il y en a)
+swipl outils/base/reconstruire_chaine.pl $B --udpipe    # libellés lus par UDPipe 1 (la CI : OEDIPAMAAS_UDPIPE, OEDIPAMAAS_MODELES)
 ```
 
-Entrées : la base (`ressources.qlf`, `libelles_lus`, `definitions_index`, produits avant ; `libelles_lus` et `definitions_index`
-se refont quand `libelles_iconclass.pl` ou `definitions.pl` change : `outils/definitions/`, non contrôlé ici) et le code du dépôt. Pour
-garder l'ancien index (une référence), ne pas écraser le dossier : construire un dossier de liens vers les fichiers de la base, avec
-son propre `requetes_index.pl`.
+Le script supprime les dérivés du maillon qu'il refait (`.code.empreinte`, `.qlf`, et le `.pl` si c'est un lien : le fichier vers lequel
+il pointe n'est jamais écrit), lance son programme (une étape qui échoue arrête tout, code 1), puis contrôle la chaîne obtenue comme le
+fait la commande. Durées (4 cœurs) : `requetes_index` 1 à 2 minutes, `definitions_index` quelques minutes, `libelles_lus` des heures avec
+Stanza (139 000 libellés ; mesuré : plus de 3 minutes par lot de 500 sur une machine chargée). Pour pouvoir refaire `libelles_lus` après
+un changement du seul code de prétraitement ou de typologie (`libelles_iconclass.pl`), sans changer d'analyseur,
+`OEDIPAMAAS_LIBELLES_ANALYSES=ANCIEN/libelles_lus.pl` réemploie les analyses de l'ancien fichier pour tout texte déjà analysé (même langue,
+même texte prétraité) et n'analyse que les textes nouveaux : 25 secondes, aucun texte nouveau, lors de la mesure du 07/12 (l'analyseur
+doit être le même : l'outil ne le vérifie pas ; le paramètre est enregistré dans l'empreinte). Pour garder une ancienne chaîne (une
+référence), ne pas écraser le dossier : construire un dossier de liens vers les fichiers de la base, avec ses propres maillons.
 
-`compiler_tout.pl` écrit, en plus de l'index, `requetes_index.code.empreinte` : le sha256 de l'index, le sha256 de chaque fichier
-source du dépôt chargé par le programme de compilation (déterminé par `source_file/1` à la fin de l'exécution, restreint au dépôt, trié
-par chemin relatif ; aucune liste n'est écrite à la main) et l'empreinte globale de cette liste. Ces fichiers comprennent le compilateur
-(`requetes_iconclass.pl`, `definitions.pl`, `libelles_iconclass.pl`, `arbre.pl`, `raisonnement.pl`…) mais aussi `oedipamaas.pl`, qui charge
-la base pour lui : toute modification d'un de ces fichiers rend l'index refusé tant qu'il n'est pas recompilé.
+**L'empreinte.** Chaque programme écrit, avec son produit, `PRODUIT.code.empreinte` : le sha256 du produit, de chaque fichier source
+du dépôt que le programme a chargé (`source_file/1` à la fin de l'exécution, restreint au dépôt, trié par chemin relatif ; aucune liste
+écrite à la main ; plus le script de Stanza), de chaque fichier de la base qu'il a lu (ses entrées, dont les maillons amont), les
+paramètres (l'analyseur, la limite) et l'empreinte globale. Ces fichiers comprennent le compilateur (`requetes_iconclass.pl`,
+`definitions.pl`, `libelles_iconclass.pl`, `arbre.pl`, `raisonnement.pl`…) mais aussi `oedipamaas.pl`, qui charge la base pour lui : toute
+modification d'un de ces fichiers rend le maillon refusé tant qu'il n'est pas refait.
 
-**Le contrôle.** Au chargement de l'index pour la commande et le codage (`oedipamaas:charger_noyau/3`, point d'entrée unique ;
-`codage.pl` et `sortie_noyau.pl` ne chargent rien, ils lisent ce que ce point d'entrée a chargé), la commande compare cette empreinte au
-code du dépôt qu'elle charge, fichier par fichier, avant de charger quoi que ce soit. Elle **refuse** l'index (code de sortie 2,
-`index_perime` ; hors de la commande, l'exception `error(index_perime(Raison, Texte), _)`) :
+**Le contrôle.** Au chargement pour la commande et le codage (`oedipamaas:charger_noyau/3`, point d'entrée unique ; `codage.pl` et
+`sortie_noyau.pl` ne chargent rien, ils lisent ce que ce point d'entrée a chargé), la commande compare l'empreinte de chacun des trois
+maillons présents dans la base (0,5 à 1 s à chaque lancement : le sha256 de ~300 Mo) au code du dépôt qu'elle charge et aux fichiers de
+la base, avant de charger quoi que ce soit. Elle **refuse** (code de sortie 2, `index_perime` ; hors de la commande, l'exception
+`error(index_perime(Maillons, Texte), _)`) :
 
-- si un fichier de la liste a changé ou a disparu : le message nomme chaque fichier et la commande de reconstruction ;
-- si l'index n'a pas d'empreinte de code (un index d'avant ce contrôle), si elle est illisible ou altérée, ou si `requetes_index.pl` n'est
-  plus celui que l'empreinte décrit (l'index a été remplacé).
+- si un fichier du code ou une entrée a changé ou disparu : le message nomme le maillon, chaque fichier (« `base:NOM` » pour une entrée) et
+  la commande de reconstruction ; un maillon amont refait sans son aval rend l'aval périmé (ses entrées ont changé) ;
+- si un maillon n'a pas d'empreinte de code (un produit d'avant ce contrôle), si elle est illisible ou altérée, ou si son `.pl` n'est plus
+  celui qu'elle décrit (remplacé) ;
+- si `requetes_index.pl` manque : erreur d'existence (il est chargé) ; un maillon amont absent est refusé par l'aval, qui l'a lu.
 
-Pas de repli : un index refusé n'est jamais servi. **Dérogation**, pour une expérience seulement (par exemple rejouer une mesure sur un
-ancien index) :
+Pas de repli : une chaîne refusée n'est jamais servie. **Dérogation**, pour une expérience seulement (par exemple rejouer une mesure sur
+l'ancienne chaîne) :
 
 ```bash
 OEDIPAMAAS_INDEX_PERIME=accepter swipl oedipamaas/socle/commande.pl --base $B ...
 ```
 
-L'index est alors servi, un avertissement est écrit sur la sortie d'erreur, et chaque résultat porte `versions.reglages.index_perime`
-(une chaîne qui dit pourquoi, protocole 1.1 : champ facultatif, absent d'un résultat obtenu avec un index à jour, même si la variable est
-posée). Toute autre valeur de la variable est une erreur. Le contrôle ne porte que sur la commande : les outils qui chargent l'index
-directement (`outils/vertical/coder.pl`, `outils/graphes/coder_graphes.pl`, `outils/croise/croiser.pl`) ne le font pas. `versions.regles`
-n'empreint pas le compilateur (la commande ne l'exécute pas) : l'index est identifié par `versions.base`, et son lien avec le code par ce
-contrôle. Tests : `tests/plunit/test_index_fraicheur.pl`.
+La chaîne est alors servie, un avertissement est écrit sur la sortie d'erreur, et chaque résultat porte `versions.reglages.index_perime`
+(une chaîne qui dit quels maillons et pourquoi ; protocole 1.1 : champ facultatif, absent d'un résultat obtenu avec une chaîne à jour,
+même si la variable est posée). Toute autre valeur de la variable est une erreur. `versions.regles` n'empreint pas le compilateur de la
+chaîne (la commande ne l'exécute pas) : la chaîne est identifiée par `versions.base` (le sha256 de l'index) et son lien avec le code par
+ce contrôle. Tests : `tests/plunit/test_index_fraicheur.pl`.
+
+**Limites.** (1) Le contrôle ne porte que sur la commande : les outils qui chargent l'index directement (`outils/vertical/coder.pl`,
+`outils/graphes/coder_graphes.pl`, `outils/croise/croiser.pl`) ne le font pas. (2) Les autres fichiers de la base qui dépendent du code
+du dépôt ne sont pas contrôlés : `lexique_index`, `propres_index`, `cles_index`, `alternatives_index`, `gabarits_index`, `cadres_index`
+(`oedipamaas/socle/construire_base.py`, par Janus) et `sujets_index` (`outils/sujets/construire.pl`) ne servent qu'au raisonneur
+historique (T1/T2) et à ses outils Python, jamais à la commande du noyau ; `iconclass.*`, `wordnet.*`, `ressources.*` sont des
+conversions de ressources externes (`compiler_iconclass`, `compiler_wordnet`, `compiler_ressources`, Python) : leurs empreintes entrent
+dans celles des maillons comme entrées, mais leur propre code de conversion n'est pas empreint. (3) Les fichiers de la base sont
+empreints à la fin de l'exécution : une modification du code pendant l'exécution d'un programme producteur y est enregistrée telle qu'elle
+est à la fin. (4) `compiler_tout.pl` est dans la liste : un moteur distribué sans `outils/` verrait ses maillons refusés (« absent »).
 
 ## Ressources de langue (D17)
 

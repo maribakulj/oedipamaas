@@ -411,19 +411,22 @@ charger_noyau(Base, Langues, KInfo) :-
     installer_mesures,
     echauffer_noyau(Langues, KInfo).
 
-% --- L'index a été produit par le code chargé ------------------------------------------------------------------------------------
+% --- La chaîne de la base a été produite par le code chargé -----------------------------------------------------------------------
 %
 % Le point d'entrée unique du chargement de l'index pour la commande et le codage est charger_noyau/3 ; il appelle d'abord
 % controler_index_requetes/1 (la commande lance charger_noyau/3 pour tout lot qui a un document valide ; codage.pl et
-% sortie_noyau.pl ne chargent rien, ils lisent requetes_index:requete_compilee/8 que charger_noyau/3 a chargé). L'index porte
-% l'empreinte du code qui l'a compilé (requetes_index.code.empreinte, écrit par outils/requetes/compiler_tout.pl : empreinte_code.pl) ;
-% si elle diffère du code du dépôt chargé, ou si l'index n'en porte pas (un index antérieur au contrôle), l'index est REFUSÉ :
-% l'exception error(index_perime(Raison, Texte), _) (la commande : code de sortie 2, « index_perime ») nomme les fichiers qui
-% diffèrent et la commande de reconstruction. Aucun repli.
+% sortie_noyau.pl ne chargent rien, ils lisent requetes_index:requete_compilee/8 que charger_noyau/3 a chargé). Trois fichiers de la
+% base sont produits, en chaîne, par du code du dépôt : libelles_lus.pl -> definitions_index.pl -> requetes_index.pl ; chacun porte
+% l'empreinte du code qui l'a produit et de ses entrées (PRODUIT.code.empreinte, écrit par son programme : empreinte_code.pl). Si
+% un maillon présent dans la base diffère du code du dépôt chargé ou de ses entrées, ou n'a pas d'empreinte (un produit antérieur au
+% contrôle), la chaîne est REFUSÉE : l'exception error(index_perime(Maillons, Texte), _) (la commande : code de sortie 2,
+% « index_perime ») nomme les maillons, les fichiers qui diffèrent et la commande de reconstruction. Aucun repli. requetes_index.pl
+% doit exister (il est chargé) ; les deux autres maillons sont contrôlés s'ils sont dans la base (une base qui ne garde que l'index les
+% a perdus : ses entrées, que l'index enregistre, le disent alors « absent » et le refusent).
 %
-% Dérogation, pour une expérience : OEDIPAMAAS_INDEX_PERIME=accepter. L'index est alors servi, un avertissement est écrit sur la
+% Dérogation, pour une expérience : OEDIPAMAAS_INDEX_PERIME=accepter. La chaîne est alors servie, un avertissement est écrit sur la
 % sortie d'erreur, et chaque résultat de la commande porte versions.reglages.index_perime (protocole 1.1 : champ facultatif ; docs/
-% NOYAU_0_4.md, § 7). Toute autre valeur non vide de la variable est une erreur (domain_error). Un index à jour n'est jamais marqué,
+% NOYAU_0_4.md, § 7). Toute autre valeur non vide de la variable est une erreur (domain_error). Une chaîne à jour n'est jamais marquée,
 % même si la variable est posée.
 
 :- multifile prolog:message//1.
@@ -435,17 +438,16 @@ controler_index_requetes(Base) :-
     index_perime_accepte(Accepte),
     directory_file_path(Base, 'requetes_index.pl', Src),
     (   exists_file(Src) -> true ; throw(error(existence_error(file, Src), context(controler_index_requetes/1, 'requetes_index.pl de la base'))) ),
-    empreinte_requetes(Base, ShaSource0), atom_string(ShaSource, ShaSource0),
     racine_du_depot(Racine),
-    controler_code_index(Base, Racine, ShaSource, Verdict),
-    (   Verdict == ok -> true
-    ;   Verdict = perime(Raison),
-        texte_du_refus(Base, Raison, Texte),
+    controler_chaine(Base, Racine, Maillons),
+    (   Maillons == [] -> true
+    ;   texte_du_refus(Base, Maillons, Texte),
         (   Accepte == true
-        ->  marque_de_derogation(Raison, Marque),
+        ->  maillons_en_chaine(Maillons, Chaine),
+            format(string(Marque), "accepté malgré : ~w", [Chaine]),
             nb_setval(index_perime, Marque),
             format(user_error, "avertissement : OEDIPAMAAS_INDEX_PERIME=accepter : ~s~n", [Texte])
-        ;   throw(error(index_perime(Raison, Texte), context(controler_index_requetes/1, Texte)))
+        ;   throw(error(index_perime(Maillons, Texte), context(controler_index_requetes/1, Texte)))
         )
     ).
 
@@ -457,12 +459,6 @@ index_perime_accepte(Accepte) :-
         )
     ;   Accepte = false
     ).
-
-% la marque que la sortie porte (versions.reglages.index_perime) : une chaîne non vide, qui dit pourquoi l'index n'est pas celui du code
-marque_de_derogation(fichiers_differents(Ds), M) :- !,
-    findall(L, ( member(R-E, Ds), format(string(L), "~w (~w)", [R, E]) ), Ls),
-    atomic_list_concat(Ls, ', ', Liste), format(string(M), "accepté malgré : fichiers différents : ~w", [Liste]).
-marque_de_derogation(Raison, M) :- format(string(M), "accepté malgré : ~w", [Raison]).
 
 % --- requetes_index par son .qlf -------------------------------------------------------------------------------------------------
 %
