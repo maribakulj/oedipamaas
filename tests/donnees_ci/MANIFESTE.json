@@ -1,0 +1,501 @@
+{
+ "comptes": {
+  "aat": {
+   "aretes": 200,
+   "concepts": 91,
+   "lignes_sujets": 273,
+   "lignes_termes": 683,
+   "termes_ouverts": 287
+  },
+  "dbnary": {
+   "cles_cibles": 530,
+   "entrees": 307,
+   "liens_traduction_sens": 431,
+   "traductions_vers_l_anglais": 629
+  },
+  "iconclass": {
+   "cibles": 335,
+   "commit": "0595358b0e6e1635f254124ca37db49091102614",
+   "familles_de_cles": [
+    "11k",
+    "23k",
+    "25Fk",
+    "25Gk",
+    "25Hk",
+    "25Ik",
+    "2k",
+    "31A45k",
+    "31k",
+    "32Bk",
+    "34k",
+    "3k",
+    "41B3k",
+    "41Cm",
+    "41Cn",
+    "41Dk",
+    "41k",
+    "43Ak",
+    "43Ck",
+    "44Ak",
+    "44Gk",
+    "45k",
+    "46Ck",
+    "47k",
+    "48k",
+    "49Bk",
+    "49k",
+    "4k",
+    "61Ak",
+    "6k",
+    "7k",
+    "91k",
+    "92k",
+    "93k",
+    "96Ak",
+    "98k",
+    "9k"
+   ],
+   "notations": 707
+  },
+  "wolf": {
+   "lignes": 4562
+  },
+  "wordnet": {
+   "amorces_anglaises": 328,
+   "amorces_wolf": 433,
+   "cles_de_k": 530,
+   "sens_ouverts_nominaux": 367,
+   "synsets": 1359,
+   "synsets_de_k": 106
+  }
+ },
+ "entrees": {
+  "oedipamaas/k/configs/ci.pl (graines, racines, profondeur, membres)": "84c0ee1860549932ce816e6748e55fa058190d7ba982f5bc1873f9188cc26fe9",
+  "outils/ci/entrees/notations_cibles.txt": "94baac43fdd1ce83149ce9a25621860f663347f0a04dc6028755313a13f69f53",
+  "textes/descriptions.jsonl": "087a22a0d84ae362e26a1950d92701f5a6e34688a561ef472d91f7ee091f17f0"
+ },
+ "extraits": {
+  "aat/explicit.zip": {
+   "octets": 144863,
+   "sha256": "3ee1b0bf2f8357cfeabe43bc0c6a45c2b954a76ce579d8eea5610e0f0ef6303f"
+  },
+  "dbnary/fr_dbnary_enhancement.ttl.bz2": {
+   "octets": 2880,
+   "sha256": "7713c23af4e1fa84ed41a2b37b74f391d46f1c88b7d99bc36463a68d6ba8cfcf"
+  },
+  "dbnary/fr_dbnary_lime.ttl.bz2": {
+   "octets": 985,
+   "sha256": "637a0d5e94729bd68089843f200186d51ce54ead05d3b3a2b9766aa727092622"
+  },
+  "dbnary/fr_dbnary_ontolex.ttl.bz2": {
+   "octets": 20951,
+   "sha256": "cb8db7c8844761e0adcf0960e3a4c27e8c2045dfe80b4fbbf3c0ae9d9800a206"
+  },
+  "iconclass/COMMIT": {
+   "octets": 41,
+   "sha256": "0879c340ac0d7ce258569b4fa07b739d9b524241e078108237defb8e42828039"
+  },
+  "iconclass/LICENSE": {
+   "octets": 7048,
+   "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499"
+  },
+  "iconclass/keys.txt": {
+   "octets": 11816,
+   "sha256": "03d68bac09b9669c329582e237c39838412980cb9adb161b334243ef19505cf4"
+  },
+  "iconclass/kw/en/kw_en_0_1.txt": {
+   "octets": 2967,
+   "sha256": "14db77724af8b9fdb0745c13032e22b40f059b3a589514fc84dc4895fa1c274c"
+  },
+  "iconclass/kw/en/kw_en_2_3.txt": {
+   "octets": 4104,
+   "sha256": "7ad4903e30625d20769926ecb4d850301ec619efb2db5831f8b4a67a3e0416f0"
+  },
+  "iconclass/kw/en/kw_en_4.txt": {
+   "octets": 8479,
+   "sha256": "f8c64f27d30c5b25407997700c75d2e1761d4397583ff66c1cdd7ce354afdb59"
+  },
+  "iconclass/kw/en/kw_en_5_6_7_8.txt": {
+   "octets": 852,
+   "sha256": "bb21a3ee04873bbc944cee1a6dabc9f7ee10c67f01cfc5aeb2594c2af05e2250"
+  },
+  "iconclass/kw/en/kw_en_9.txt": {
+   "octets": 707,
+   "sha256": "4e291cb03801df11566fc14fcbea216fd980aa6dfaec311e6ba4e2693dce1768"
+  },
+  "iconclass/kw/en/kw_en_keys.txt": {
+   "octets": 39458,
+   "sha256": "7ca29ff60614bb2b68faa423001ff2ad569c3c0d73e225e5849dd7635b3938a5"
+  },
+  "iconclass/kw/fr/kw_fr_0_1.txt": {
+   "octets": 3110,
+   "sha256": "d87c47688c0e015a8da8bc2c1865533ab8ec679d7dabaaf65dcb6eeeeddcb54f"
+  },
+  "iconclass/kw/fr/kw_fr_2_3.txt": {
+   "octets": 4315,
+   "sha256": "b981dfbe3a2e5e0ba508e708d5921e6e5ef2fa0e04508823376a6bbb9839ffd5"
+  },
+  "iconclass/kw/fr/kw_fr_4.txt": {
+   "octets": 8977,
+   "sha256": "739ce0a01424d8a6d81111c407bcadcdf3a55e91ef7907df42a59f871f6c848b"
+  },
+  "iconclass/kw/fr/kw_fr_5_6_7_8.txt": {
+   "octets": 894,
+   "sha256": "7cb23ef05cd044ac123cae09c50762b47f0a5efc162517bdeb9e363f8c714bdc"
+  },
+  "iconclass/kw/fr/kw_fr_9.txt": {
+   "octets": 757,
+   "sha256": "3b7cde9bcdfeb3f596a353df1c679af22cd303c142d6804d846782fb926dfff7"
+  },
+  "iconclass/kw/fr/kw_fr_keys.txt": {
+   "octets": 42752,
+   "sha256": "376408ce58f29f7daeef097eebac49d5e6d2ad37b53672ce1fa21ce4f9ccd0f1"
+  },
+  "iconclass/notations.txt": {
+   "octets": 42933,
+   "sha256": "c3e9a3d66e6a90f4ecef5ab2b9b5cbd717e9d928369a7e10f278c7f662dc5284"
+  },
+  "iconclass/txt/en/txt_en_0_1.txt": {
+   "octets": 3566,
+   "sha256": "c79f2f76401fb5716f976a1a00963edfdddf1fdf2e69102ca02afd252b111578"
+  },
+  "iconclass/txt/en/txt_en_2_3.txt": {
+   "octets": 7262,
+   "sha256": "ee362d407ac7ed49650fa4724a7e067504b90125280ae4442456e07606c5d64a"
+  },
+  "iconclass/txt/en/txt_en_4.txt": {
+   "octets": 12256,
+   "sha256": "ddbf1d749b2137e3521aeb84a68111f2e30c35e4269be305bbe5dc2f9e54d378"
+  },
+  "iconclass/txt/en/txt_en_5_6_7_8.txt": {
+   "octets": 1617,
+   "sha256": "4db7124c68c123c71b1adb61f5e8d9787e40350b7c67bcfe1004e5909e2a9d53"
+  },
+  "iconclass/txt/en/txt_en_9.txt": {
+   "octets": 1243,
+   "sha256": "cb8b44ace6abb5b0ea5752c0a4db587585e7581aa80f8360ca78eff28f8704d6"
+  },
+  "iconclass/txt/en/txt_en_keys.txt": {
+   "octets": 66785,
+   "sha256": "9e4d233591d282c708fee80495b4f8f48dc5e78ddda995aa8ce113f57b408760"
+  },
+  "iconclass/txt/fr/txt_fr_0_1.txt": {
+   "octets": 3878,
+   "sha256": "1fe8b336a587b2c0c6401bdb7a391d7d5003e0295a3c826215ea37ed4ae6a620"
+  },
+  "iconclass/txt/fr/txt_fr_2_3.txt": {
+   "octets": 7794,
+   "sha256": "298174819ca29c432d82212620efaa2fd4d2ea478121f28eaa744773bf2c289e"
+  },
+  "iconclass/txt/fr/txt_fr_4.txt": {
+   "octets": 13814,
+   "sha256": "862d13b1ad2e23fd81b556cb74f58b9d6130dd277f49c8717ad87899ceda77f7"
+  },
+  "iconclass/txt/fr/txt_fr_5_6_7_8.txt": {
+   "octets": 1828,
+   "sha256": "e1e2f4ebeb17d376f7f4d6da02a2d1abb2d5c9201a9ac211dd3f98de636f96f8"
+  },
+  "iconclass/txt/fr/txt_fr_9.txt": {
+   "octets": 1445,
+   "sha256": "47b7d1ff1b13837a6c70b7975587b871d8d6cb111653fb38786d6e02bed36a3f"
+  },
+  "iconclass/txt/fr/txt_fr_keys.txt": {
+   "octets": 74828,
+   "sha256": "208329106ab8fa4740247efcd7ff975060ee4e586e08d7bd724f7f9db63f793a"
+  },
+  "wolf/LICENSE": {
+   "octets": 31900,
+   "sha256": "3cc8a6f74249a041a4ae4ce708bdfeff8fa7e9cd0b97ef7d3fab139087f73e51"
+  },
+  "wolf/wn-data-fra.tab": {
+   "octets": 134367,
+   "sha256": "fd5b9ccd7897c02b2fde63000283f707f2afcd1a65b61e194fedf5824f604180"
+  },
+  "wordnet/LICENSE": {
+   "octets": 1625,
+   "sha256": "7731175a77952e259390b496fab905e57118b8d19ad3a8383c67eee724ff443f"
+  },
+  "wordnet/dict/adj.exc": {
+   "octets": 29,
+   "sha256": "6b885359520d0106fc72cef5d61a81ca0447a91689dae20fb019058ed528a85a"
+  },
+  "wordnet/dict/adv.exc": {
+   "octets": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "wordnet/dict/data.noun": {
+   "octets": 472245,
+   "sha256": "b6fbdd861922676939c7425568c34997161d24c06a029edee5115755d113c74c"
+  },
+  "wordnet/dict/data.verb": {
+   "octets": 207117,
+   "sha256": "7bfd65fbfe245aba5349051cc7a2c5f307e8d42e5479d88acdf5b745cb541d1e"
+  },
+  "wordnet/dict/lexnames": {
+   "octets": 803,
+   "sha256": "4767e2a1c6e68c1a93aa6b7c4ef7ebe9a815b50d7d5aac2788696f2cf3633bf1"
+  },
+  "wordnet/dict/noun.exc": {
+   "octets": 10,
+   "sha256": "1de6e33dff23c083d0a1176513f9369121531ca19a5b506a2327d09aa2ea3e14"
+  },
+  "wordnet/dict/verb.exc": {
+   "octets": 100,
+   "sha256": "c142be9357a47203d46bab1e7dea60ade39903285ef828e193d7707c23d42eb4"
+  },
+  "wordnet/prolog/wn_der.pl": {
+   "octets": 14702,
+   "sha256": "3b7ff220a0109ef1ca896744812e066b6a28b2e9b5aefe7dd37745437fefa54c"
+  },
+  "wordnet/prolog/wn_hyp.pl": {
+   "octets": 31174,
+   "sha256": "75f54bb64011f8e2d7431a501b6f0581b8bf204578699a1f8ac4fa7d58ef667b"
+  },
+  "wordnet/prolog/wn_ins.pl": {
+   "octets": 1066,
+   "sha256": "5ab4b72c7194d76c87e3c58425ebb01501b78e8f4cf01b5e67995abec5c52b63"
+  },
+  "wordnet/prolog/wn_mm.pl": {
+   "octets": 75,
+   "sha256": "c9d493031953827b3a5add7724bcaa8732de404d07a1f0a05438596e05f361d7"
+  },
+  "wordnet/prolog/wn_mp.pl": {
+   "octets": 525,
+   "sha256": "c2cb17e5d519b8a08f17ce06bb3bf401289167c3556c7a03c8d49234a1d0f099"
+  },
+  "wordnet/prolog/wn_ms.pl": {
+   "octets": 50,
+   "sha256": "d30305dec2c365fcb83cc7a74634376bdef838df84b7105f23d2e5ccdde0c5e4"
+  },
+  "wordnet/prolog/wn_per.pl": {
+   "octets": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "wordnet/prolog/wn_s.pl": {
+   "octets": 101126,
+   "sha256": "abacaac7d3de0af2ad5a1b9479eb85aa34c686e407219fe69e7b320c62fbf701"
+  },
+  "wordnet/prolog/wn_sim.pl": {
+   "octets": 260,
+   "sha256": "3a89e406daeba6a39a185c6a4f8c1b2db265cbcb26f11df879989e043a801d38"
+  }
+ },
+ "extraits_contenu_decompresse": {
+  "dbnary/fr_dbnary_enhancement.ttl.bz2": "31a7608948518d7211cd691d980d167dc1b1a583914cfbf5ae45245e15a37254",
+  "dbnary/fr_dbnary_lime.ttl.bz2": "801c29d0e8cb7e6424baa446daabe99d990fe72388ca51e1c6874f4454e320eb",
+  "dbnary/fr_dbnary_ontolex.ttl.bz2": "c2ff296ec2445a00bbbf75cc74803f6a9946c45ed00f82964d9957d77bcc9ef6"
+ },
+ "licences": "voir LICENCES.md de chaque dossier",
+ "octets_total": 1542379,
+ "script": "extraire_donnees_ci 1",
+ "sources": {
+  "WordNet-3.0/LICENSE": {
+   "octets": 1625,
+   "sha256": "7731175a77952e259390b496fab905e57118b8d19ad3a8383c67eee724ff443f"
+  },
+  "WordNet-3.0/dict/adj.exc": {
+   "octets": 23019,
+   "sha256": "8824cc24bbedd797b9702316b27f07cd4c2b76b629539f0a1276f03926758016"
+  },
+  "WordNet-3.0/dict/adv.exc": {
+   "octets": 85,
+   "sha256": "e7291461b629abfe63301bbe1998cee09fd575ed7107abd7ea9763adb05bf0a8"
+  },
+  "WordNet-3.0/dict/data.noun": {
+   "octets": 15300280,
+   "sha256": "489f145e0f68877c0be5bd0eb4117adaaac52f38f6204eb8d85dbe2158b614cc"
+  },
+  "WordNet-3.0/dict/data.verb": {
+   "octets": 2772517,
+   "sha256": "7fff397e93b4fb152fdaee116747cf1c40d7badedccb4b63f5503e8e962d9102"
+  },
+  "WordNet-3.0/dict/lexnames": {
+   "octets": 803,
+   "sha256": "4767e2a1c6e68c1a93aa6b7c4ef7ebe9a815b50d7d5aac2788696f2cf3633bf1"
+  },
+  "WordNet-3.0/dict/noun.exc": {
+   "octets": 38301,
+   "sha256": "2b5d675c380b39ecf595af9fa9d4e7feb1d58c643b0bff08c40ed5bfe41fab7a"
+  },
+  "WordNet-3.0/dict/verb.exc": {
+   "octets": 38033,
+   "sha256": "dbbcf9a601b2d77e934e413b91d90e88ec7f933a8b77cfc00602a923b891b42c"
+  },
+  "iconclass-data/LICENSE": {
+   "octets": 7048,
+   "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499"
+  },
+  "iconclass-data/keys.txt": {
+   "octets": 18071,
+   "sha256": "ed58140fceb956f978af09dd051b3eeea5c1c31a4af1bc92161f63adc1177dd7"
+  },
+  "iconclass-data/kw/en/kw_en_0_1.txt": {
+   "octets": 709291,
+   "sha256": "3e90e567e2bb856a6899a9c795b972bc7892eb433122731c2638b79bf5d50031"
+  },
+  "iconclass-data/kw/en/kw_en_2_3.txt": {
+   "octets": 100601,
+   "sha256": "590d1c8210e27cff6ec0989b98d2e1551867c974bcb405d7851fe7c0109553f7"
+  },
+  "iconclass-data/kw/en/kw_en_4.txt": {
+   "octets": 160721,
+   "sha256": "f34954dc5eaf34f279461775070c5676e6dfb8ea168b0902ed13692860e2ba56"
+  },
+  "iconclass-data/kw/en/kw_en_5_6_7_8.txt": {
+   "octets": 307389,
+   "sha256": "def29055291c42d94395e44e59b62850626b5bf47e4714c20358c7696f7715d1"
+  },
+  "iconclass-data/kw/en/kw_en_9.txt": {
+   "octets": 443214,
+   "sha256": "1ac85be461468faa796c1037f6a2d86e43f67f3edbbb16ef0979f6f549d1670d"
+  },
+  "iconclass-data/kw/en/kw_en_keys.txt": {
+   "octets": 51765,
+   "sha256": "33af72fc9c84e56ec1b8cccd7e2f2b8402db24d504de4c2254614d9e6e1434a1"
+  },
+  "iconclass-data/kw/en/kw_en_refs.txt": {
+   "octets": 198103,
+   "sha256": "0427550c1df416bf1716aa23933e56601640c7581833888ff6fe6d4f950d6760"
+  },
+  "iconclass-data/kw/fr/kw_fr_0_1.txt": {
+   "octets": 739000,
+   "sha256": "d58f2e3f15622277534cd4c9ece4fe364964e980d7aff4f012241584ed93d4c0"
+  },
+  "iconclass-data/kw/fr/kw_fr_2_3.txt": {
+   "octets": 105659,
+   "sha256": "a094e4aa5afeb3187e4cf8747543f2c98d6617513b9be5eeefef4228dfd6f196"
+  },
+  "iconclass-data/kw/fr/kw_fr_4.txt": {
+   "octets": 172953,
+   "sha256": "ebb8a50ef49e705462baa9ccbdd0e3d3f2fbd65458abf74cbce6992355025234"
+  },
+  "iconclass-data/kw/fr/kw_fr_5_6_7_8.txt": {
+   "octets": 321880,
+   "sha256": "971fa22d966b4f11882cd9eeb5c0b81a897a58ee501c772130e72f05f67b835d"
+  },
+  "iconclass-data/kw/fr/kw_fr_9.txt": {
+   "octets": 491392,
+   "sha256": "8e69d4f58dd7d13218bbba8c3529da2b873f5ee359855b8b27555ce303b5b3c6"
+  },
+  "iconclass-data/kw/fr/kw_fr_keys.txt": {
+   "octets": 55715,
+   "sha256": "8a9fc9bd0ff050b79ded9fc55fea362cd1f7fdb6fd298e922f2eb28eca9b0f7b"
+  },
+  "iconclass-data/kw/fr/kw_fr_refs.txt": {
+   "octets": 217985,
+   "sha256": "9bbd548dee6da41b1fac653e9e7e862f7036932543cea62d5c7c4be7886112ee"
+  },
+  "iconclass-data/notations.txt": {
+   "octets": 1519033,
+   "sha256": "465e5e0ed1ebac0aa2137ee74a86d2be61da6429e57eb5c621ae14d79d1fd0e3"
+  },
+  "iconclass-data/txt/en/txt_en_0_1.txt": {
+   "octets": 1521856,
+   "sha256": "09c5275b6bfc683356f5f6b2fe04284a49605bac55000fb6ec9341b21f179eea"
+  },
+  "iconclass-data/txt/en/txt_en_2_3.txt": {
+   "octets": 222187,
+   "sha256": "065a76a0857f5580cdab3a6df358c3cbe202d4f4a6415ecb0910dba40311d47c"
+  },
+  "iconclass-data/txt/en/txt_en_4.txt": {
+   "octets": 242887,
+   "sha256": "bc656d05373026011bdbfe0baf62e88001dd62954854b06683e5da7c745e72c9"
+  },
+  "iconclass-data/txt/en/txt_en_5_6_7_8.txt": {
+   "octets": 487265,
+   "sha256": "dc8b282082acf58df1590886c44f9bbccf9256de4dab29c7f07dc640619c5edb"
+  },
+  "iconclass-data/txt/en/txt_en_9.txt": {
+   "octets": 724308,
+   "sha256": "f7e3bde1ae2ed93d107a46b650feea2f6abc82d98db91d18e533d7d0efb100db"
+  },
+  "iconclass-data/txt/en/txt_en_keys.txt": {
+   "octets": 96496,
+   "sha256": "709ef9465b09bb2ecea13f45612fd51ebb3a60e6d2ae4cbbc26fc324f19610f1"
+  },
+  "iconclass-data/txt/fr/txt_fr_0_1.txt": {
+   "octets": 1606671,
+   "sha256": "41be763f5d7586d6a2d730cf9d21033908108e15f96ec2cf633d6f6acf70920d"
+  },
+  "iconclass-data/txt/fr/txt_fr_2_3.txt": {
+   "octets": 240190,
+   "sha256": "a841dbe942b3248e704bb2d87a179e07207b1ba0cb84ae07b8c136744be37c0e"
+  },
+  "iconclass-data/txt/fr/txt_fr_4.txt": {
+   "octets": 274739,
+   "sha256": "a095a82dbdeb304d715459a967beae21d2e91b1dce50595cc62e0aaeefa8ad30"
+  },
+  "iconclass-data/txt/fr/txt_fr_5_6_7_8.txt": {
+   "octets": 527077,
+   "sha256": "37e04979965410545b685d41e670954187c1110f2ee6f3cc0abe2d6030be57a9"
+  },
+  "iconclass-data/txt/fr/txt_fr_9.txt": {
+   "octets": 791366,
+   "sha256": "e0581547b27d14255b554fbe980f9d6445c0f8c7d3b98da2d9914124fa100d33"
+  },
+  "iconclass-data/txt/fr/txt_fr_keys.txt": {
+   "octets": 108060,
+   "sha256": "eac7d89f7762506e8492729a980ebff2d2cef2857da2c56d24c7e5cee510e4e3"
+  },
+  "prolog/wn_der.pl": {
+   "octets": 2241877,
+   "sha256": "29df7f4d8875118055ad329afcb1db96b820f5a814b6ff8a0c3fdf974956dba2"
+  },
+  "prolog/wn_hyp.pl": {
+   "octets": 2316314,
+   "sha256": "fe43dae45b7cb7ce4aed60b658c34affe829ead8b405cb79f03bda34c92619c9"
+  },
+  "prolog/wn_ins.pl": {
+   "octets": 223002,
+   "sha256": "bad118939ed35bd2d9fa0804cc23fe503e6b6351e93fddffcd39be880e51726b"
+  },
+  "prolog/wn_mm.pl": {
+   "octets": 307325,
+   "sha256": "4c2fb9705f81027d221cfc04996df3aea474be8dceed23cdb1b6778d0012bcc0"
+  },
+  "prolog/wn_mp.pl": {
+   "octets": 227425,
+   "sha256": "f6ef64cce795603bc37e3ff439c10bae3643ac009c4a3332823741b510ae50e5"
+  },
+  "prolog/wn_ms.pl": {
+   "octets": 19925,
+   "sha256": "bec3d26dc798df4abfe18620b544499006bb179400c9da0973b79da0dd0fedf5"
+  },
+  "prolog/wn_per.pl": {
+   "octets": 337392,
+   "sha256": "e1888f778e1fb3c772faa49b904f718ab0c976ec2b0021c2ab6cc21fb61bbc38"
+  },
+  "prolog/wn_s.pl": {
+   "octets": 7494480,
+   "sha256": "28d09e9b5780e81f3d7d8078689c93f61a2017c45794cfeca66c7cfc5a3ba44d"
+  },
+  "prolog/wn_sim.pl": {
+   "octets": 556036,
+   "sha256": "306fb084c6fd60eb71cdc1fb90cb14eba13b74db9ff721f4d3b199a5782906e3"
+  },
+  "ressources/aat/explicit.zip": {
+   "octets": 139113763,
+   "sha256": "8330c9f3015d068a9d3fafc504d3711e76b952824dbedbeb8119955f46a764e5"
+  },
+  "ressources/dbnary/fr_dbnary_enhancement.ttl.bz2": {
+   "octets": 1803393,
+   "sha256": "d0918cfb7e55e44e57cdf292708dad74a5c65c98011cbe1e603bd86b91892df2"
+  },
+  "ressources/dbnary/fr_dbnary_lime.ttl.bz2": {
+   "octets": 2738645,
+   "sha256": "d8a7a058ca65c42f9d864e3274243f64a3e5ed5259c7a7163558993b0bb9af8b"
+  },
+  "ressources/dbnary/fr_dbnary_ontolex.ttl.bz2": {
+   "octets": 117521463,
+   "sha256": "405ede1470335cc53c623604e98a015c80b6e06b6a5fb5c7429d1368cbe31278"
+  },
+  "ressources/omw/omw-1.4/fra/LICENSE": {
+   "octets": 31900,
+   "sha256": "3cc8a6f74249a041a4ae4ce708bdfeff8fa7e9cd0b97ef7d3fab139087f73e51"
+  },
+  "ressources/omw/omw-1.4/fra/wn-data-fra.tab": {
+   "octets": 3269384,
+   "sha256": "0e6a4761389f6bcf30872a477e5a6c00d6f4f1e5fc73b58d8bd7be68699dc648"
+  }
+ }
+}

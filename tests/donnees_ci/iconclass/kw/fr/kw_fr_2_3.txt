@@ -1,0 +1,294 @@
+2|nature
+21|cinq
+21|quatre
+21|éléments
+21D|eau
+22|phénomène
+22|phénomène naturel
+22A|matière
+22A0|allégorie
+22C|lumière
+22C5|reflet
+22C5|réflexion
+23|temps
+23K|abattage des arbres
+23K|abattre
+23K|activités
+23K|battage
+23K|cochon
+23K|cuire
+23K|douze
+23K|fauconnerie
+23K|fénaison
+23K|greffer
+23K|mois
+23K|moisson
+23K|occupations humaines
+23K|paysage
+23K|pressoir à vin
+23K|ramasser
+23K|récolte
+23K|semer
+23K|tonneau de vin
+23K|travail
+23K|vendange
+23K|vignoble
+23K|élaguer
+23K11|janvier
+23K12|février
+23K13|Mars
+23K21|avril
+23K22|mai
+23K23|juin
+23K31|juillet
+23K32|août
+23K33|septembre
+23K41|octobre
+23K42|novembre
+23K43|décembre
+23O|douze
+23O|signe
+23O|zodiaque
+23O3|eté
+23O32|Leo
+23O32|Lion
+23O32|juillet
+23U|chronologie
+23U2|chronomètre
+23U2|instrument
+23U2|mesurer
+23U25|montre
+24|ciel
+24|corps célestes
+24D|étoile
+24D1|constellation
+25|monde
+25|terre
+25A|atlas
+25A|carte
+25A9|cartographie
+25A91|arpentage
+25A91|géodésie
+25F|animal
+25F2|mammifère
+25F23|prédateur
+25F23(LION)|lion
+25F23(WOLF)|loup
+25F3|oiseau
+25F33|oiseau de proie
+25F33(EAGLE)|aigle
+25F4|reptile
+25F41|lézard
+25F41|saurien
+25F42|serpent
+25F9|forme
+25F9|monstre
+25G|plante
+25G3|arbre
+25G4|herbe
+25H|paysage
+25H|paysage idéal
+25H1|zone tempérée
+25H11|montagne
+25H113|colline
+25H1131|butte
+25H1131|coteau
+25H1131|tertre
+25H115|fosse
+25H115|trou
+25H16|champ
+25H16|plaine
+25H2|eaux
+25H2|paysage avec étendues d'eau
+25H21|cours d'eau
+25H212|ruisseau
+25H23|marine (peinture)
+25H23|mer
+25H231|phénomène
+25H2314|courant
+25H2324|détroit
+25H2324|étroit
+25I|paysage
+25I1|cité idéale
+25I1|veduta
+25I1|ville
+25I14|route
+25I14|route publique
+25I143|quai
+25I144|place
+25I144|rond-point
+25I144|square
+25I145|canal
+25I1451|pont
+25I1451|rivière
+25I14511|bâtiment
+25I14511|magasin
+25I14511|édifice
+26|phénomène
+26|phénomène météorologies
+26|temps
+29|fantaisie
+29|surréalité
+29A|animal
+29A|imitation
+3|être humain
+31|biologie
+31A|Corpo humano
+31A|Ripa
+31A|corps
+31A|femme
+31A|figure humaine
+31A|homme
+31A|nu
+31A2|anatomie
+31A21|os
+31A21|squelette
+31A211|crâne
+31A22|membre
+31A221|tête
+31A2212|oeil
+31A222|buste
+31A222|poitrine
+31A2224|épaule
+31A224|bras
+31A2245|main
+31A225|jambe
+31A2252|genou
+31A2255|pied
+31A22551|talon
+31A23|position
+31A231|debout
+31A231|jambe
+31A2313|un
+31A25|bras
+31A25|geste
+31A25|main
+31A25|position
+31A253|tête
+31A253|visage
+31A2534|oeil
+31A254|saisir
+31A254|toucher
+31A255|doigt
+31A2554|pouce
+31A2556|index
+31A2556|médius
+31A27|mouvement
+31A271|en avant
+31A2711|marcher
+31A27112|courir
+31A2733|porter
+31A27331|soutenir
+31A2735|être jeté
+31A2741|jetter
+31A2743|frapper
+31A2748|pousser
+31A276|air (dans l')
+31A2761|monter
+31A28|ombre
+31A3|cinq
+31A3|sens (les)
+31A31|regarder
+31A31|vue
+31A35|toucher
+31A351|toucher agréable
+31A352|toucher désagréable
+31A41|difformité
+31A41|infirme
+31A41|maladie
+31A415|estropié
+31A4155|attelle-étrier
+31A45|Mostri
+31A45|animal
+31A45|forme
+31A45|monstre
+31A454|reptile
+31A4541|lézard
+31A5|hygiène
+31A5|soin
+31A51|toilette (faire la)
+31A511|miroir
+31A5111|admiration
+31A5111|beauté
+31A5111|contemplation
+31A51111|reflet
+31A513|se maquiller
+31A554|habiller
+31A559|déshabiller
+31A559|habiller
+31A7|sexe
+31A72|féminin
+31A721|féminité
+31B|esprit
+31B1|dormir
+31B19|reposer
+31B2|vision
+31B8|fou
+31B8|imbécile
+31B8|nigaud
+31D|vie
+31D|âge
+31D11|petite enfance
+31D112|enfant
+31D1121|petit enfant
+31D11212|fille
+31D11222|fille
+31D12|jeune homme
+31D13|fille
+31D13|jeune
+31D15|adulte
+31D15|femme
+31D150|Age Adulte
+31D150|féminité
+31D8|nom
+31E|mort
+31E4|ressusciter
+31F|Mort
+31F1|symbole
+31F11|crâne
+31F12|os
+31F3|danse macabre
+31F3|danser
+31F3|surprendre
+31G|âme
+31G3|mort
+31G32|voyager
+32B|nationalité
+32B|race humaine
+32B36|aborigène
+32B36|homme primitif
+32B381|mulâtre
+32B382|Eurasien
+32B382|métis
+32B383|mestizo
+32B383|métis
+33|relations
+33A|amabilité
+33A|non-agressive
+33A5|Freundschaftsbild
+33A5|ami
+33A53|bras dessus, bras dessous
+33A7|prochain
+33A7|voisin
+33A71|partenaire
+33B|agression
+33B|colère
+33B3|combattre
+33C2|amoureux
+33C22|rencontrer
+33C221|attendre
+33C23|couple
+33C231|bras dessus, bras dessous
+33C5|occupations humaines
+33C5|prostitution
+33C55|maquereau
+33C551|homme du Milieu
+33C551|jules
+34|animal
+34|occupations humaines
+34B|animal domestique
+34B1|à l'intérieur
+34B11|chien
+34B12|chat
+34B121|souris
+34F|bête sauvage
