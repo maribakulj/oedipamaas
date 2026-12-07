@@ -149,7 +149,9 @@ test(le_mode_connu_est_accepte) :- base_run(R), verifie(R, charge_au_chargement(
 % non recevable (ce que le qualifier ne produit jamais : la défense du compilateur est la seconde, derrière lui).
 % =====================================================================================================================
 cfg_compil([config(pivot, wordnet30), config(perimetre_restreint, true), k_nomme(k_essai, [wolf], [attestee], [], p, attestees_seules)]).
-termes_compil(Source, Methode, [E, R, Q, J]) :-
+termes_compil(Source, Methode, [E, C, R, Q, J]) :-
+    % le concept visé est un terme de K (sa catégorie `n` fonde le groupe : donnée imposée par la décision du 07/12, catégorie du concept)
+    C = concept('wn30:1-n', wolf, v, prov(f, ligne(1), 'wn30:1-n'), [categorie-n]),
     E = entree(wolf, v, 's1/lion', lion, prov(f, ligne(2), 's1/lion'), [langue-fr]),
     R = relation(r1, lexicalisation, [e(wolf, v, 's1/lion'), 'wn30:1-n'], lecture, ressource_externe, prov(f, ligne(2), 's1/lion')),
     Q = qualification(r1, attestee, normal, [j1], []),

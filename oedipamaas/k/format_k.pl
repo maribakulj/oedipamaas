@@ -15,7 +15,8 @@
                       terme_canonique/2,     % +Terme, -Atome
                       empreinte_terme/2,     % +Terme, -Sha256Hex
                       empreinte_ajout/3,     % +EmpreintePrecedente, +Jugements, -Empreinte  (la chaîne de l'historique)
-                      ordre_k/2              % +Terme, -Cle d'ordre (déterminisme de l'écriture)
+                      ordre_k/2,             % +Terme, -Cle d'ordre (déterminisme de l'écriture)
+                      ordonner_termes_k/2    % +ListeDeListesDeTermes, -Termes triés (le même ordre, sans les paires)
                     ]).
 :- discontiguous type/2, schema/3.
 :- use_module(library(lists)).
@@ -250,7 +251,9 @@ terme_valide(Fichier, T, Err) :-
         ;   Err = terme_inattendu(N/A)
         )
     ).
-type_ok(Ty, Arg) :- catch(type(Ty, Arg), _, fail), !.
+% une erreur de ressource (pile, mémoire) n'est pas « le terme est mal typé » : elle est relancée, jamais convertie en refus de la donnée
+% (un refus INV-C2 sur une ligne bien formée, faute de mémoire, a masqué la vraie cause à l'échelle de l'AAT et de DBnary entiers)
+type_ok(Ty, Arg) :- catch(type(Ty, Arg), E, ( E = error(resource_error(_), _) -> throw(E) ; fail )), !.
 
 % --- l'écriture canonique ---------------------------------------------------------------------------------------------
 options_ecriture([quoted(true), ignore_ops(true), max_depth(0), spacing(standard), character_escapes(true)]).
@@ -264,8 +267,33 @@ empreinte_terme(T, Hex) :-
 % l'empreinte d'un état de l'historique : celle de la précédente et des jugements ajoutés (la chaîne ne se refait pas sans qu'on le voie)
 empreinte_ajout(Precedente, Jugements, H) :- empreinte_terme(ajout_de(Precedente, Jugements), H).
 
-% l'ordre d'écriture : par schéma puis ordre standard
-ordre_k(T, N-T) :- functor(T, F, A), findall(F/A, schema(k, F/A, _), L0), ( nth1(N, L0, F/A) -> true ; N = 9999 ).
+% l'ordre d'écriture : les termes d'un foncteur du schéma de k.pl d'abord (rang 1), puis ceux des autres foncteurs (rang 9999), chaque
+% groupe dans l'ordre standard des termes. (Ce n'est PAS un rang par foncteur selon l'ordre des clauses de schema/3 : le calcul d'origine,
+% `findall(F/A, schema(k, F/A, _), L0)` avec F et A déjà liés par le terme, ne retient que le foncteur du terme lui-même, d'où le rang 1.
+% Les k.pl et les empreintes déjà produits en dépendent : on garde ce comportement, un test le fixe.)
+:- dynamic ordre_cache/3.
+% (le rang d'un foncteur est calculé une fois : refaire le findall pour chaque terme coûte plus que tout le reste sur quelques
+% millions de termes)
+ordre_k(T, N-T) :-
+    functor(T, F, A),
+    (   ordre_cache(F, A, N0) -> N = N0
+    ;   (   schema(k, F/A, _) -> N0 = 1 ; N0 = 9999 ),
+        assertz(ordre_cache(F, A, N0)), N = N0
+    ).
+
+%!  ordonner_termes_k(+Listes, -Termes)
+%   Les termes de toutes les listes, dans l'ordre d'écriture : c'est exactement la concaténation des listes suivie de
+%   `maplist(ordre_k), msort, pairs_values`, sans la liste des paires `Rang-Terme` : les termes du schéma, triés ensemble dans
+%   l'ordre standard, puis les autres, triés de même (sur des millions de termes, les paires et la concaténation doublaient la mémoire).
+ordonner_termes_k(Listes, Termes) :-
+    termes_du_rang(Listes, 1, Schema0), msort(Schema0, Schema),
+    termes_du_rang(Listes, 9999, Autres0), msort(Autres0, Autres),
+    append(Schema, Autres, Termes).
+
+termes_du_rang([], _, []).
+termes_du_rang([L|Ls], R, Ts) :-
+    include(a_le_rang_(R), L, T1), termes_du_rang(Ls, R, T2), append(T1, T2, Ts).
+a_le_rang_(R, T) :- ordre_k(T, R-_).
 
 % --- les intermédiaires des jointures par tri et fusion (lignes `clé TAB terme`) ---------------------------------------
 schema(interm, ent/5, [atom, atom, atom, atom, liste(atom)]).     % entrée DBnary retenue : iri, étiquette, catégorie, catégorie dbnary, sens

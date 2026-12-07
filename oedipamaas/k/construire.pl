@@ -74,14 +74,29 @@ main :-
 
 main_construire(Argv) :-
     (   options_cli(Argv, Config, Sortie, D) -> true
-    ;   format(user_error, 'usage : swipl construire.pl --config CONFIG.pl --sortie DOSSIER [--diffusion interne|publique] [--initialiser-historique]~n', []),
+    ;   format(user_error, 'usage : swipl construire.pl --config CONFIG.pl --sortie DOSSIER [--diffusion interne|publique] [--initialiser-historique] [--reserver-pile]~n', []),
         halt(2)
     ),
     ( memberchk('--initialiser-historique', Argv) -> Init = true ; Init = false ),
+    ( memberchk('--reserver-pile', Argv) -> reserver_pile_globale ; true ),
     (   catch(construire(Config, Sortie, [diffusion(D), initialiser_historique(Init)], Code), E, true)
     ->  (   var(E) -> halt(Code) ; sortie_erreur(E) )
     ;   sortie_erreur(construire_a_echoue)
     ).
+
+%!  reserver_pile_globale
+%   Porte la pile globale à sa taille de travail dès le début (`--reserver-pile`, pour les ressources entières : K complet). La pile
+%   globale double quand elle manque de place, et le doublement demande l'ancienne et la nouvelle ensemble ; tard dans la
+%   construction, quand le tas des atomes et des faits est grand, ce doublement dépasse la mémoire permise alors que les données
+%   utiles y tiennent. La pile est portée, tant que le tas est petit, à la plus grande puissance de deux qui tient dans les deux
+%   tiers de `stack_limit` (2 Go pour `--stack-limit=3g`), puis jamais rendue (aucun trim_stacks ensuite : le ramasse-miettes ne
+%   réduit pas la pile). Sans effet sur le contenu de K.
+reserver_pile_globale :-
+    current_prolog_flag(stack_limit, Limite),
+    Cible0 is Limite * 2 // 3, Cible is 2 ** floor(log(Cible0) / log(2)),
+    N is Cible // 2 // 24 + 100000,
+    (   length(_, N), fail ; true ),
+    garbage_collect.
 
 % --option VALEUR ou --option=VALEUR
 options_cli(Argv, Config, Sortie, Diff) :-
@@ -171,7 +186,7 @@ construire_(CfgJ, ConfigAbs, JugAbs, JugT, SortieAbs, Diff, Opts, Code) :-
     termes_de_k(RessT, LicT, FichiersT, TermesImportes, Trans, Qual, [], KNommes, RStat, RPass, Extra, KSans),
     % --- K4 : compiler, sur ces seuls termes : le chargeur du noyau refait le même calcul sur k.pl, avec le même code (§ 6.3, INV-C3)
     operation(k4_compiler, compiler([config(pivot, Pivot), config(perimetre_restreint, Restreint)|KNommes], KSans, Compile)),
-    append(KSans, Compile, KToutes), maplist(ordre_k, KToutes, KCles), msort(KCles, KTries), pairs_values(KTries, KTermes0),
+    ordonner_termes_k([KSans, Compile], KTermes0),
     % --- K3 : valider --------------------------------------------------------------------------------------------------------
     findall(IdF-Sha, ( member(config(empreinte_declaree, d(Chemin, Sha)), CfgJ),
                        (   id_declare(FichiersT, Chemin, IdF) -> true
@@ -212,7 +227,7 @@ reporter_jugements_disparus(Historique, KTermes0, KTermes) :-
     findall(J, ( member(J, Historique), \+ memberchk(J, KTermes0) ), Perdus),
     (   Perdus == [] -> KTermes = KTermes0
     ;   length(Perdus, N), compter(construire_jugements_reportes, N),
-        append(KTermes0, Perdus, Tous), maplist(ordre_k, Tous, Cles), msort(Cles, Tries), pairs_values(Tries, KTermes)
+        ordonner_termes_k([KTermes0, Perdus], KTermes)
     ).
 
 charger_config(ConfigAbs, DirConfig, CfgJ, JugAbs, JugT) :-
@@ -287,12 +302,25 @@ processus_vivant(Pid) :- format(atom(D), '/proc/~w', [Pid]), exists_directory(D)
 
 % --- le temps et la mémoire de chaque opération ---------------------------------------------------------------------------
 operation(Nom, Goal) :-
+    garbage_collect,      % la pile propre au départ : le ramasse-miettes automatique ne passe pas toujours avant un dépassement
+    (   getenv('OEDIPAMAAS_K_SUIVI', _)
+    ->  statistics(globalused, GU0), format(user_error, 'SUIVI debut ~w : pile utile ~D Ko~n', [Nom, GU0 // 1024])
+    ;   true
+    ),
     statistics(walltime, [W0, _]), statistics(cputime, C0),
     (   call(Goal) -> true ; throw(error(k_lecture('INTERNE', operation(Nom), l_operation_a_echoue), _)) ),
     statistics(walltime, [W1, _]), statistics(cputime, C1),
     W is (W1 - W0) / 1000.0, C is C1 - C0,
     pic_memoire_ko(Pic),
-    assertz(perf(Nom, W, C, Pic)).
+    assertz(perf(Nom, W, C, Pic)),
+    % le ramasse-miettes après chaque opération, la pile n'étant PAS rendue (trim_stacks) : la pile globale ne se réduit plus d'elle-même,
+    % et rendue, elle devrait redoubler plus tard, quand le tas est grand (voir reserver_pile_globale/0)
+    garbage_collect,
+    (   getenv('OEDIPAMAAS_K_SUIVI', _)      % le suivi de la construction (longue sur les ressources entières), sur la sortie d'erreur
+    ->  statistics(globalused, GU), statistics(global, GA),
+        format(user_error, 'SUIVI ~w : ~1f s mur, ~1f s cpu, pic ~D Ko, pile utile ~D Ko / ~D Ko~n', [Nom, W, C, Pic, GU // 1024, GA // 1024])
+    ;   true
+    ).
 
 pic_memoire_ko(Pic) :-
     catch(( read_file_to_string('/proc/self/status', S, []), split_string(S, "\n", "", Ls),
@@ -439,24 +467,21 @@ mettre_de_cote(Dossier) :-
            ;   true )).
 
 % --- l'assemblage -------------------------------------------------------------------------------------------------------------
-termes_de_k(RessT, LicT, FichiersT, Importes, Trans, Qual, Compile, KNommes, RStat, RPass, Extra, KTermes) :-
-    % les entrées, une fois marquées par le transformer ; les relations de toutes provenances
-    include([T]>>( T = entree(_, _, _, _, _, _) ), Trans, EntreesT),
-    include([T]>>( T = relation(_, _, _, _, _, _) ), Importes, RelImp),
-    include([T]>>( T = relation(_, _, _, _, _, _) ), Trans, RelTr),
-    include([T]>>( T = relation(_, _, _, _, _, _) ), Qual, RelQ),
-    include([T]>>( T = concept(_, _, _, _, _) ), Importes, Concepts),
-    include([T]>>( T = sens_ouvert_k(_, _, _, _, _, _) ), Importes, SensOuverts),
-    exclude([T]>>( T = entree(_, _, _, _, _, _) ; T = relation(_, _, _, _, _, _) ; T = concept(_, _, _, _, _) ), Trans, AutresT),
-    exclude([T]>>( T = relation(_, _, _, _, _, _) ), Qual, QualAutres),
-    append([RessT, LicT, FichiersT, EntreesT, Concepts, SensOuverts, RelImp, RelTr, RelQ, AutresT, QualAutres, Compile,
-            KNommes, RStat, RPass, Extra], Tous),
-    maplist(ordre_k, Tous, Cles), msort(Cles, Tries), pairs_values(Tries, KTermes).
+% les termes qui s'unifient au motif, dans l'ordre (include/3 avec une lambda yall copie la lambda à chaque terme : sur quelques
+% millions de termes, c'est le coût dominant de l'assemblage)
+a_le_foncteur(F/A, T) :- functor(T, F, A).
+est_relation_concept_ou_sens_ouvert(T) :-
+    (   a_le_foncteur(relation/6, T) ; a_le_foncteur(concept/5, T) ; a_le_foncteur(sens_ouvert_k/6, T) ), !.
 
+termes_de_k(RessT, LicT, FichiersT, Importes, Trans, Qual, Compile, KNommes, RStat, RPass, Extra, KTermes) :-
+    % de ce que les importeurs ont lu, seuls les relations, les concepts et les sens ouverts (les entrées sont celles que le
+    % transformer a marquées, dans Trans) ; de Trans et de Qual, tout ; puis l'ordre d'écriture
+    include(est_relation_concept_ou_sens_ouvert, Importes, DesImporteurs),
+    ordonner_termes_k([RessT, LicT, FichiersT, DesImporteurs, Trans, Qual, Compile, KNommes, RStat, RPass, Extra], KTermes).
 % --- les sorties ----------------------------------------------------------------------------------------------------------------
 ecrire_sorties(Cfg, Dossier, KTermes, Annexes, AnomaliesH, Violations, Fichiers, JugT, Suffixe, InfoH) :-
     nom_sortie('k.pl', Suffixe, NK), nom_sortie('violations.pl', Suffixe, NV), nom_sortie('manifeste.pl', Suffixe, NM),
-    include([T]>>( T = jugement(_, _, _, _, _, _, _, _, _, _) ), KTermes, JugAll),
+    include(a_le_foncteur(jugement/10), KTermes, JugAll),
     ecrire_atomique(Dossier, NK, k, KTermes),
     ecrire_atomique(Dossier, NV, violations, Violations),
     directory_file_path(Dossier, NK, KPl), empreinte_fichier(KPl, ShaK), size_file(KPl, OctK),
