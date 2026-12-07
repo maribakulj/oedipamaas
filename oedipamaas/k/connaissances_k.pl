@@ -53,7 +53,7 @@
 :- use_module(lire_k).
 :- use_module(cles).
 :- use_module(commun_k).
-:- use_module(valider, [verifier_c3/2]).
+:- use_module(valider, [verifier_c3_termes_lus/2]).
 :- use_module(compiler, [compiler/3, foncteurs_compiles/1]).
 :- use_module(qualifier, [calculer_qualifications/4]).
 :- use_module(historique, [verifier_etat_nomme/4]).
@@ -83,8 +83,11 @@ charger(Dossier) :-
     verifier_empreinte(Man, 'violations.pl', FV, Lus),
     verifier_violations(Man, Violations),
     verifier_mode_et_usage(Man, Faits, Mode, Usage),
-    % INV-C3 revérifié : l'empreinte n'est pas une authentification
-    verifier_c3(Faits, ViosC3),
+    % INV-C3 revérifié : l'empreinte n'est pas une authentification. Faits vient de lire_fichier_k(FK, k, Faits), qui a contrôlé chaque terme contre
+    % le schéma k (INV-C2) : le contrôle de schéma n'est pas refait (valider:verifier_c3_termes_lus/2 en donne la preuve).
+    garbage_collect,
+    verifier_c3_termes_lus(Faits, ViosC3),
+    garbage_collect,
     (   ViosC3 == [] -> true
     ;   ViosC3 = [violation(Regle, _, Objet, Detail)|_],
         throw(error(k_lecture(Regle, chargement(Objet), appui_refuse(Detail)), _))
@@ -93,6 +96,7 @@ charger(Dossier) :-
     verifier_jugements_contre_historique(Man, Faits),
     % la vue du noyau est recalculée par le code même du compilateur : une vue compilée qui diffère est refusée (INV-C3)
     verifier_vue_recalculee(Faits),
+    garbage_collect,
     memberchk(empreinte_k(HK), Man),
     retractall(dossier_charge(_)), retractall(k_version(_)), retractall(k_mode(_)), retractall(k_usage(_)),
     retractall(k_manifeste(_)),
@@ -113,7 +117,9 @@ charger(Dossier) :-
     ;   Vios = [violation(Regle, _, Objet, Detail)|_],
         retractall(dossier_charge(_)),
         throw(error(k_lecture(Regle, chargement(Objet), Detail), _))
-    ).
+    ),
+    % les piles et le tas de la lecture et du recalcul sont rendus au système (sur le K Iconclass : pic de 6,6 Go sans ramasse-miettes entre les étapes)
+    trim_stacks, garbage_collect, trim_heap.
 
 controler_interface_chargee(Vios) :-
     findall(L-Cat-Cle, ( n_sens(L, Cat, Cle, _) ; n_retenu(L, Cat, Cle, _, _) ; n_exh(L, Cat, Cle) ), Ms0), sort(Ms0, Mots),

@@ -78,11 +78,12 @@ compiler(Cfg, Termes, Compile) :-
     individus_k(Cfg, Termes, Env, IndsK, Ambigues, Alias, Distincts, DistInd),
     % --- ce qui n'est pas un appui : la qualification, pour la trace ------------------------------------------------------------------
     findall(Rel, ( member(inclusion_k(_, _, _, Rel, _), Incs) ; member(lexicalisation_k(_, _, _, _, _, Rel, _), Lex) ), Emis0),
-    sort(Emis0, Emis),
+    % Emis : arbre assoc (get_assoc, logarithmique) et non liste ordonnée (ord_memberchk, linéaire par appel : quadratique sur un K de ~600 000 faits)
+    sort(Emis0, Emis1), ensemble_assoc(Emis1, Emis),
     findall(sans_appui_k(Rel, Esp, Args, Statut, Etat, Nature),
             ( member(relation(Rel, Esp, Args, _, ressource_externe, _), Termes),
               get_assoc(Rel, QA, qualification(Rel, Statut, Etat, _, _)),
-              \+ appui_permis(Rel, Env), \+ ord_memberchk(Rel, Emis),
+              \+ appui_permis(Rel, Env), \+ get_assoc(Rel, Emis, _),
               nature_sans_appui(Statut, Etat, Nature) ),
             Sa0),
     sort(Sa0, Sa),
@@ -378,8 +379,8 @@ mot_retenu(attestees_seules, L-Cat-Cle, Faits, Ouverts, mot_retenu_k(L, Cat, Cle
 % les comptes de l'écart E1 : un (langue, clé) est « libéré » s'il est tout certain dans sa langue alors qu'un inventaire d'une autre langue de la même
 % clé ne l'est pas (l'union des langues de 0.3 l'aurait retenu)
 compter_inventaires(Res, Retenus) :-
-    findall(Cle, ( member((_-_-Cle)-r(Fs, _, _, _, _, Os), Res), non_certain(Fs, Os) ), Ks0), sort(Ks0, KsUnion),
-    findall(L-Cle, ( member((L-_-Cle)-r(Fs, Faits, _, _, _, Os), Res), Faits \== [], \+ non_certain(Fs, Os), ord_memberchk(Cle, KsUnion) ), Lib0),
+    findall(Cle, ( member((_-_-Cle)-r(Fs, _, _, _, _, Os), Res), non_certain(Fs, Os) ), Ks0), sort(Ks0, KsUnion0), ensemble_assoc(KsUnion0, KsUnion),
+    findall(L-Cle, ( member((L-_-Cle)-r(Fs, Faits, _, _, _, Os), Res), Faits \== [], \+ non_certain(Fs, Os), get_assoc(Cle, KsUnion, _) ), Lib0),
     sort(Lib0, Lib),
     length(Lib, NLib), compter(compiler_e1_langue_cle_liberes, NLib),
     findall(L, member(L-_, Lib), Ls0), sort(Ls0, LsLib),
@@ -387,6 +388,12 @@ compter_inventaires(Res, Retenus) :-
     findall(L, member((L-_-_)-_, Res), Lg0), sort(Lg0, Langues),
     forall(member(L, Langues),
            ( aggregate_all(count, member(mot_retenu_k(L, _, _, _, _), Retenus), NR), compter(compiler_mots_retenus_langue(L), NR) )).
+
+% un ensemble (liste ordonnée sans doublon, ce que rend sort/2) en arbre assoc : l'appartenance par get_assoc/3 coûte O(log n) au lieu de
+% O(n). Précondition : l'ensemble est clos, ou sort d'un findall/3 dont les variables sont renommées (c'est le cas aux deux appels) ; alors
+% get_assoc/3 a la même appartenance que ord_memberchk/2 (comparaison standard, sans unification). Avec des variables partagées avec la
+% sonde ([X] et sonde X), ord_memberchk/2 réussit et get_assoc/3 échoue : ne pas l'employer hors de cette précondition.
+ensemble_assoc(Ens, Assoc) :- findall(E-true, member(E, Ens), Ps), list_to_assoc(Ps, Assoc).
 
 non_certain(_, Ouverts) :- Ouverts \== [], !.
 non_certain(Faits, _) :- member(f(_, Fond, _), Faits), \+ memberchk(Fond, [attestee(_), postulat(_, _)]), !.

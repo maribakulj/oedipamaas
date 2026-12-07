@@ -427,7 +427,7 @@ qu'aucun objet soit fautif : deux formes de même clé, une forme suspecte, un d
 | INV-N2 | une collision qui change un vote est rapportée avec le vote. Elle change le vote dès qu'elle change ses entrées, même à l'intérieur d'une seule famille |
 | INV-N3 | une forme suspecte est signalée et gardée |
 | INV-C1 | tout fait compilé porte l'identifiant de sa provenance, que le manifeste résout jusqu'au fichier lu (avec son empreinte), à la ligne ou au nœud, et à l'`id_origine` ; un vote compilé cite ses entrées |
-| INV-C2 | le lecteur du module compilé vérifie l'arité de chaque fait, et refuse un fait inattendu (code 2) |
+| INV-C2 | le lecteur du module compilé vérifie l'arité de chaque fait, et refuse un fait inattendu (code 2). Un terme de K est clos : le lecteur refuse tout terme qui contient une variable (erreur de schéma `non_clos`), car des types à unification de tête (méthode, origine, localisation, statut, booléen, espèce d'individus) réussiraient sur une variable (07/12, décision de l'orchestrateur) |
 | INV-C3 | aucun fait n'est compilé comme appui si son statut effectif ne le permet pas (§ 3.4) |
 | INV-E1 | un ensemble attendu non vide qui est vide est une violation primaire (code 1). Les ensembles attendus sont déclarés par ressource : ses entrées, ses alignements, les lignes d'un fichier. Un K dont aucune relation n'est attestée n'est pas un ensemble vide fautif : K0-d30, tout en `proposée`, doit pouvoir se construire |
 | INV-E2 | une forme d'origine vide ou faite seulement d'espaces est une violation primaire |
