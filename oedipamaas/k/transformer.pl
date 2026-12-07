@@ -16,7 +16,7 @@
     La règle du pivot de DBnary (version 0.1) : une traduction anglaise d'une entrée nominale française désigne le concept
     WordNet dont l'un des lemmes a la même clé de recherche que sa forme écrite (les traits de soulignement des
     lemmes WordNet étant des espaces). C'est une méthode automatique : `proposee`.  */
-:- module(transformer, [ transformer/3, regle_pivot_dbnary/1, regle_wolf/1, cle_de_l_entree/2 ]).
+:- module(transformer, [ transformer/3, regle_pivot_dbnary/1, regle_wolf/1, cle_de_l_entree/2, alignements_dbnary/4 ]).
 :- use_module(library(lists)).
 :- use_module(library(apply)).
 :- use_module(library(pairs)).
@@ -102,8 +102,13 @@ alignements_dbnary(Entrees, Pivot, VPivot, Als) :-
     % les traductions de chaque entrée nominale
     findall(E-Tr, ( member(entree(dbnary_fr, _, Tr, F, _, A), Entrees), memberchk(traduction_de-E, A), memberchk(langue-en, A),
                     atom(F) ), TrPaires),
-    findall(E, ( member(entree(dbnary_fr, _, E, _, _, A), Entrees), memberchk(langue-fr, A), memberchk(categorie-noun, A) ), Es0),
-    sort(Es0, Es),
+    % les entrées nominales : leur identité E, et l'IRI de l'entrée lue (le bloc de la provenance) que citent les traductions (`traduction_de`) ;
+    % pour une entrée à une étiquette, E est l'IRI ; pour une étiquette d'une entrée à plusieurs étiquettes (importer_dbnary.pl), E est
+    % IRI/forme exacte, et ses traductions sont celles de l'entrée
+    findall(E-Iri, ( member(entree(dbnary_fr, _, E, _, Prov, A), Entrees), memberchk(langue-fr, A), memberchk(categorie-noun, A),
+                     (   Prov = prov(_, bloc(Iri0), _) -> Iri = Iri0 ; Iri = E ) ), EIs0),
+    sort(EIs0, EIs1), group_pairs_by_key(EIs1, EIs2), findall(E-I1, member(E-[I1|_], EIs2), EIs),
+    pairs_keys(EIs, Es), list_to_assoc(EIs, IriDe),
     % Les index (au lieu d'un parcours de toutes les entrées pour chaque entrée, quadratique) : entrée -> ses traductions (dans
     % l'ordre des entrées), traduction -> ses formes écrites, entrée -> sa version (la première entrée de cette identité)
     keysort(TrPaires, TrPairesTriees), group_pairs_by_key(TrPairesTriees, TrGroupes), list_to_assoc(TrGroupes, TrParEntree),
@@ -118,7 +123,8 @@ alignements_dbnary(Entrees, Pivot, VPivot, Als) :-
     findall(al(Id, dbnary_fr, V, E, Pivot, VPivot, C, alignement_automatique(Regle), proposee, Via),
             ( member(E, Es),
               get_assoc(E, VersionDe, V),
-              (   get_assoc(E, TrParEntree, Trs) -> true ; Trs = [] ),
+              get_assoc(E, IriDe, IriE),
+              (   get_assoc(IriE, TrParEntree, Trs) -> true ; Trs = [] ),
               findall(C-Tr, ( member(Tr, Trs), get_assoc(Tr, FormesDeTr, Fts), member(Ft, Fts),
                               cle_recherche(Ft, K), get_assoc(K, Index, Cs), member(C, Cs) ), CTs0),
               sort(CTs0, CTs), pairs_keys(CTs, Cs1), sort(Cs1, Cs2), member(C, Cs2),

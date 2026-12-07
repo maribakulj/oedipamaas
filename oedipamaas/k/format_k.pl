@@ -233,6 +233,8 @@ schema(config, regle_statut/3, [texte, atom, atom]).
 schema(config, k_nomme/6, [texte, liste(atom), liste(atom), liste(atom), atom, atom]).
 schema(config, ressource/6, [texte, atom, atom, texte, atom, atom]).
 schema(config, licence/5, [texte, atom, atom, atom, atom]).
+% les graines d'une extraction par graines de lemmes (outils/k/graines_iconclass.pl) : graine(Langue, Categorie, Lemme)
+schema(graines, graine/3, [atom, atom, atom]).
 % jugements écrits à la main, lus à part
 schema(jugements, jugement/10, [texte, terme, statut, source_j, methode_j, atom, atom, atom, atom, liste(atom)]).
 
@@ -297,6 +299,7 @@ a_le_rang_(R, T) :- ordre_k(T, R-_).
 
 % --- les intermédiaires des jointures par tri et fusion (lignes `clé TAB terme`) ---------------------------------------
 schema(interm, ent/5, [atom, atom, atom, atom, liste(atom)]).     % entrée DBnary retenue : iri, étiquette, catégorie, catégorie dbnary, sens
+schema(interm, ent/6, [atom, atom, atom, atom, liste(atom), atom]).   % idem pour une entrée à plusieurs étiquettes : la sixième est l'identité de l'étiquette (IRI/forme)
 schema(interm, trad/4, [atom, atom, atom, atom]).                 % traduction : iri, entrée traduite, forme écrite, langue
 schema(interm, tr_lien/3, [atom, atom, atom]).                    % traduction retenue : iri, entrée, forme
 schema(interm, tr_sens/1, [atom]).                                % le sens que lie l'enrichissement

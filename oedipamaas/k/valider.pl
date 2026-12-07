@@ -398,10 +398,16 @@ jugement_effectif_refuse(Id, Det) :-
     ->  Det = jugement_non_recevable(Id)
     ).
 
+% la règle de passage d'une inclusion : attestée sur des jugements recevables ; en mode `complet` (décision de l'orchestrateur du 07/12, NOYAU_0_4.md, § 1.2),
+% elle peut aussi être proposée ou contestée, jamais rejetée (le fondement de l'inclusion est alors une hypothèse, que le chargeur recalcule)
+regle_de_passage_admise(Regle) :-
+    t(qualification(Regle, attestee, normal, Eff, _)), \+ ( member(I, Eff), jugement_effectif_refuse(I, _) ), !.
+regle_de_passage_admise(Regle) :-
+    t(mode_k(complet)), t(qualification(Regle, S, Et, _, _)), \+ ( S == rejetee, Et \== contestee ).
 % le fait doit être celui de sa relation : l'espèce et les arguments
 incoherent(inclusion_k, inclusion_k(A, B, Regle, Rel, _), Rel, Det) :-
     (   \+ t(relation(Rel, hyperonymie, [A, B], lecture, ressource_externe, _)) -> Det = relation_de_l_espece_hyperonymie_attendue
-    ;   \+ ( t(qualification(Regle, attestee, normal, Eff, _)), \+ ( member(I, Eff), jugement_effectif_refuse(I, _) ) )
+    ;   \+ regle_de_passage_admise(Regle)
     ->  Det = regle_de_passage_non_attestee(Regle)
     ;   \+ domaine_de_la_regle(A, B) -> Det = hors_du_domaine_de_la_regle
     ).

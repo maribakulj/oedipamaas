@@ -144,11 +144,28 @@ change rien.
 
 ## La règle de passage de l'hyperonymie vers l'inclusion
 
-« L'hyperonymie nominale de WordNet 3.0, hors instances, vaut inclusion. » C'est une connaissance qualifiée : elle ne s'applique que
-si son statut effectif est `attestee`, et le fait compilé (`inclusion_k/5`) cite la règle. Son domaine est vérifié : la relation est
-de l'espèce `hyperonymie` (jamais `instance`, `@i` de WordNet), les deux concepts sont nominaux et de la ressource pivot dans sa
-version déclarée. Une règle attestée qui ne s'applique à aucune relation est rapportée (compte et avertissement). Une hiérarchie
-documentaire (`broader` de l'AAT) n'y passe jamais.
+« L'hyperonymie nominale de WordNet 3.0, hors instances, vaut inclusion. » C'est une connaissance qualifiée, et le fait compilé
+(`inclusion_k/5`) cite la règle. Son domaine est vérifié : la relation est de l'espèce `hyperonymie` (jamais `instance`, `@i` de WordNet),
+les deux concepts sont nominaux et de la ressource pivot dans sa version déclarée. Une règle utilisable qui ne s'applique à aucune relation
+est rapportée (compte et avertissement). Une hiérarchie documentaire (`broader` de l'AAT) n'y passe jamais.
+
+**Le statut de la règle selon le mode** (décision de l'orchestrateur du 07/12, NOYAU_0_4 § 1.2 ; `regle_de_passage_utilisable/5` et
+`conjonction_de_classes/3` de `compiler.pl`) :
+
+- `attestees_seules` : rien ne change. La règle et la relation doivent être attestées (et non contestées, sur des jugements recevables) ;
+  seules les inclusions certaines sont visibles.
+- `complet` : l'inclusion est compilée quand la relation d'hyperonymie ET la règle ne sont pas rejetées. Son fondement (`fondement_k(inclus(A,B), F)`)
+  est la **conjonction** des deux statuts : `attestee` si les deux sont attestées (et non contestées) ; `hypothese(connaissance_contestee, …)`
+  si l'une est contestée ; `hypothese(connaissance_non_attestee, …)` sinon ; aucun fait si l'une est rejetée. La provenance (`prov_k(Items, Jugements)`)
+  cite la relation (`rel(R)`) et, quand la règle est elle-même non attestée ou contestée, la règle (`regle(Id)`) et ses jugements ; une règle attestée
+  n'est pas répétée dans la provenance (le fait compilé la cite déjà), ce qui laisse les K dont la règle est attestée par un jugement identiques à l'octet.
+  Si deux relations donnent le même `inclus(A,B)`, la règle des faits à plusieurs relations (§ 1.2) s'applique sur les classes ainsi conjointes
+  (INV-K1 : un seul fondement). INV-K2 (`inclus ⇒ sous`) tient avec le même fondement ; le validateur (`regle_de_passage_admise/1`) accepte une règle
+  proposée ou contestée, jamais rejetée, en mode `complet` seulement.
+- Une inclusion hypothétique n'est **jamais un pas certain** : le noyau ne lit que le fondement (`certain/2` de `satisfaction_reference.pl` et du
+  vérificateur : `attestee/1` ou `postulat/2`), et seule la conjonction de deux attestations donne `attestee/1`. L'exhaustivité (INV-X1, § 1.3) ne dépend
+  d'aucune inclusion (elle se compile de l'inventaire de sens), et la négation certaine (§ 3.3) ne suit que des pas `inclus` certains : elle n'est pas affaiblie.
+  Sans jugement (K « Iconclass » : aucun jugement, règle `proposee`), toutes les inclusions de WordNet sont donc des hypothèses `connaissance_non_attestee`.
 
 ## Les jugements de la configuration
 
@@ -204,7 +221,7 @@ individus) ne sont protégés que par la cohérence des empreintes, qui n'est pa
 pas lus : la catégorie `r` du noyau est la relation), WOLF entier, DBnary français entier et l'AAT entier. Il n'a **aucun jugement**
 (`jugements_complet.pl` est vide) et déclare un historique vide (`historique(aucun, Raison)`) : il n'a donc pas `usage(tests)`, et tout
 y est au statut automatique de la règle du statut effectif (la règle de passage de l'hyperonymie est elle-même `proposee` : sans
-jugement qui l'atteste, aucune `inclusion_k` n'est un appui). Il ne sert qu'à mesurer l'échelle et ce que le noyau y voit.
+jugement qui l'atteste, aucune `inclusion_k` n'est un appui, mais en mode `complet` chacune est une hypothèse, voir la section de la règle de passage). Il ne sert qu'à mesurer l'échelle et ce que le noyau y voit.
 
 Quatre options de configuration, toutes avec une valeur par défaut qui est le comportement de la verticale (la verticale reconstruite
 est identique à l'octet) :
@@ -227,9 +244,44 @@ le compilateur, le validateur et l'écriture de `k.pl` (1,3 Go, 5,9 millions de 
 quand le processus ne porte que les données de l'étape (le manifeste et le rapport ne sont pas mesurés à cette échelle) ; la construction entière dans UN processus dépasse cette borne (le tas laissé par
 les importations : atomes, fragmentation). Ce qui reste est une décision d'architecture (étapes en processus séparés), non prise ici.
 
+## K à périmètre « Iconclass » : `configs/iconclass_04.pl`
+
+    swipl --stack-limit=3g oedipamaas/k/construire.pl --reserver-pile --config oedipamaas/k/configs/iconclass_04.pl --sortie /home/user/donnees/k/iconclass_04
+
+`iconclass_04.pl` (K `k_iconclass_0_4`, mode **`complet`**, `config(perimetre_restreint, true)` : un extrait, donc `lexique_partiel(fr)` et
+`lexique_partiel(en)`) donne au français des sens pour ses noms, ses verbes et ses adjectifs. C'est le périmètre P1 de l'étude de périmètre
+(`/home/user/donnees/k/etude_perimetre_fr/ETUDE.md`). Mêmes ressources et mêmes licences que `complet.pl`, aucun jugement, historique vide déclaré, **aucun postulat** (ceux de la verticale sont des exemples d'essai : `tenir` y serait un nœud et un mot français qui a des sens, INV-K3).
+
+Les **graines** sont les lemmes (fr et en ; noms, verbes, adjectifs ; toutes les catégories d'un lemme) des libellés et des définitions de toutes les notations
+Iconclass de la base : `swipl outils/k/graines_iconclass.pl --base /home/user/donnees/base --sortie /home/user/donnees/k/iconclass_04/graines` écrit
+`graines.pl` (des `graine(Langue, Categorie, Lemme).`, triés, sans doublon), `graines.pl.sha256` et `decomptes.tsv`. La configuration déclare son empreinte
+(`config(empreinte_declaree, …)`, INV-R2) ; le fichier est une ressource `graines_iconclass` (famille `redaction`).
+
+L'extraction (`perimetre_graines.pl`, appelée par `importer_tout/4` quand `config(graines_fichier, F)` est déclarée) : G1 est l'ensemble des concepts visés par
+une lexicalisation dont l'entrée a la langue et l'une des clés d'une graine (WordNet, WOLF, le pivot de DBnary, l'AAT) ; S est G1 et ses **ancêtres**
+(hyperonymie, instance, hiérarchie documentaire) ; rien ne descend. WOLF suit les concepts de WordNet ; DBnary, les clés des entrées de l'extrait.
+
+Options de configuration (toutes avec une valeur par défaut qui est le comportement des configurations existantes) :
+
+| option | valeurs | défaut |
+|---|---|---|
+| `graines_fichier` | le fichier de graines (active l'extraction par graines) | aucun |
+| `wordnet_extraction` | `selection` (avec `graines_fichier`) en plus de `graines`, `tout` | `graines` |
+| `aat_extraction` | `selection` (avec `graines_fichier`) en plus de `sous_arbre`, `tout` | `sous_arbre` |
+| `sens_ouverts_categories` | une partie de `[n, v, a]`, `n` obligatoire : les catégories où WordNet et WOLF cherchent les sens ouverts | `[n]` |
+
+**Identité des entrées DBnary à plusieurs étiquettes** (SPECIFICATION_K.md, § 2.2, comme un littéral de WOLF dans son synset) : une entrée dont l'IRI porte plusieurs
+formes françaises distinctes devient une entrée par étiquette, d'identité `IRI/forme exacte` ; une entrée à une seule étiquette garde son IRI. La provenance
+reste le bloc de l'entrée, et ses traductions (`traduction_de`) sont celles de l'entrée. Cela supprime les 21 violations INV-ID2 du K complet.
+
 ## Tests
 
 `tests/plunit/test_k_chaine.pl` (opérations, sur des entrées fabriquées), `tests/plunit/test_k_invariants.pl` (boîte noire, d'après
 la spécification) et `tests/plunit/test_k_verticale.pl` (de bout en bout, sur l'interface 0.4, dans les deux modes ; relit la
 sortie si son manifeste correspond à la configuration, aux jugements et au code courants, sinon la reconstruit) et `tests/plunit/test_k_adaptateur.pl`
 (l'adaptateur du K historique, sur une base d'essai).
+
+`tests/plunit/test_k_echelle.pl` (les extensions d'échelle, sur des ressources inventées) et `tests/plunit/test_k_iconclass.pl` (le K « Iconclass » :
+le script des graines, leur déterminisme et leur empreinte, la clôture vers les ancêtres, les sens ouverts n, v, a, l'identité des entrées DBnary à plusieurs
+étiquettes, la configuration livrée, les inclusions hypothétiques du mode complet ; sur des ressources inventées, sauf la lecture de la configuration livrée) ;
+`tests/plunit/test_k_inclusion_complet.pl` (la règle de passage en mode `complet` : la conjonction des statuts de la relation et de la règle, `attestees_seules` inchangé, une inclusion hypothétique n'est jamais certaine).
