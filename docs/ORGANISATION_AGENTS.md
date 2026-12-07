@@ -288,3 +288,27 @@ Chaque tâche importante y est inscrite, avec :
 | 07/12 | tâche Prolog sans commit, raisonnement gelé (rôle lu dans le fichier) | prolog-engineer | Sonnet (42) | high | — | — |
 | 07/12 | expérimentation Python de mesure, sans code de production | python-engineer | Sonnet (19) | high | — | en cours |
 | 07/12 | journal des délégations du 06/12 au 07/12 | data-operator | Haiku | low | — | — |
+| 07/12 | tests de négation nue (cas Q1) d'après la spécification | test-engineer | Sonnet (92) | high | — | worktree `/home/user/oedipamaas-neg-wt` (`tests/plunit/donnees_noyau04/cas_negation_nue_04.pl`) |
+| 07/12 | revue de la correction F1/S2, lecture seule | code-reviewer | Sonnet (132) | high | — | /tmp/claude-0/-home-user-oedipamaas/d0859811-5c3e-5c8f-a763-617b9258ee72/scratchpad/code-reviewer_f1/REVUE.md |
+| 07/12 | étude en lecture seule : index des requêtes périmé | prolog-engineer | Sonnet (139) | high | — | /tmp/claude-0/-home-user-oedipamaas/d0859811-5c3e-5c8f-a763-617b9258ee72/scratchpad/prolog-engineer_index_requetes/ETUDE.md |
+| 07/12 | construction du K Iconclass (P1), corrections C1, D1, C2 | prolog-engineer | Sonnet (542) | high | — | réponse seule, aucun fichier cité |
+| 07/12 | contrôle de fraîcheur de l'index, sans modifier la base | prolog-engineer | Sonnet (303) | high | — | /tmp/claude-0/-home-user-oedipamaas/d0859811-5c3e-5c8f-a763-617b9258ee72/scratchpad/prolog-engineer_index_fraicheur/RAPPORT.md |
+| 07/12 | tests de spécification F1/S2 d'après la spécification | test-engineer | Sonnet (138) | high | — | /tmp/claude-0/-home-user-oedipamaas/d0859811-5c3e-5c8f-a763-617b9258ee72/scratchpad/test-engineer_f1/RAPPORT.md |
+| 07/12 | revue de sûreté ciblée du K Iconclass | semantic-auditor | Opus (132) | high | — | /tmp/claude-0/-home-user-oedipamaas/d0859811-5c3e-5c8f-a763-617b9258ee72/scratchpad/semantic-auditor_k_iconclass/REVUE.md |
+| 07/12 | qualification empirique avec le K Iconclass, mesure | python-engineer | Sonnet (275) | high | oui : trois points remontés (dont la conditionnelle co-022#0, à examiner) | `/home/user/donnees/bancs_phase1/v3/mesure_noyau04_3eccd53/` |
+| 07/12 | étude de la qualité des hypothèses du K Iconclass, mesure | python-engineer | Sonnet (319) | high | — | `/home/user/donnees/bancs_phase1/v3/etude_hypotheses_kic/LISEZMOI.md` |
+| 07/12 | diagnostic de co-022#0 (participe composé), proposition | prolog-engineer | Sonnet (169) | high | — | `/home/user/donnees/bancs_phase1/v3/diagnostic_co022/LISEZMOI.md` |
+| 07/12 | inventaire mécanique des fichiers de base non contrôlés | data-operator | Haiku (42) | low | — | `/home/user/donnees/integration_noyau04/inventaire_base_fraicheur.md` |
+| 07/12 | implémentation de R-ANT dans le lecteur | prolog-engineer | Sonnet (129) | high | oui : prémisse E7 fausse, à trancher | worktree `/home/user/oedipamaas-ant-wt` ; mesures `/tmp/claude-0/-home-user-oedipamaas/d0859811-5c3e-5c8f-a763-617b9258ee72/scratchpad/prolog-engineer_r_ant/mesure/` |
+| 07/12 | tests de spécification R-ANT, indépendants de l'implémentation | test-engineer | Sonnet (96) | high | — | `/home/user/oedipamaas-ant-wt/tests/plunit/test_anteriorite_spec.pl` |
+| 07/12 | revue ciblée de R-ANT (vocabulaire fermé des assertions) | semantic-auditor | Opus (110) | high | oui : décision sur le point 1 (invariant), à trancher | `/home/user/donnees/bancs_phase1/v3/diagnostic_co022/REVUE_R_ANT.md` |
+| 07/12 | corrections de R-ANT après revue | prolog-engineer | Sonnet (59) | high | — | /tmp/claude-0/-home-user-oedipamaas/d0859811-5c3e-5c8f-a763-617b9258ee72/scratchpad/prolog-engineer_r_ant2/mesure/resultats_c4_ant2.json |
+| 07/12 | compléments de tests de spécification R-ANT après revue | test-engineer | Sonnet (89) | high | — | /tmp/claude-0/-home-user-oedipamaas/d0859811-5c3e-5c8f-a763-617b9258ee72/scratchpad/test-engineer_r_ant2/ |
+| 07/12 | causes de l'explosion de sélectivité c5, mesure | python-engineer | Sonnet (137) | high | — | `/home/user/donnees/bancs_phase1/v3/etude_selectivite_c5/` |
+| 07/12 | étude instrumentée du chargeur du K Iconclass | prolog-engineer | Sonnet (224) | high | — | `/home/user/donnees/k/etude_chargeur_iconclass/LISEZMOI.md` |
+| 07/12 | adaptation de la CI « chaîne complète » à 0.4 | prolog-engineer | Sonnet (88) | high | — | réponse seule ; `tests/plunit/test_k_ci.pl` modifié, aucun fichier de rapport cité |
+| 07/12 | correctifs de performance (A) du chargeur de K | prolog-engineer | Sonnet (187) | high | — | worktree `/home/user/oedipamaas-perfk-wt` ; mesures `/tmp/claude-0/-home-user-oedipamaas/d0859811-5c3e-5c8f-a763-617b9258ee72/scratchpad/prolog-engineer_perf_k/` |
+| 07/12 | échec du job tests de la PR 31, lecture seule | ci-investigator | Haiku (11) | low | — | /tmp/claude-0/-home-user-oedipamaas/d0859811-5c3e-5c8f-a763-617b9258ee72/scratchpad/ci-investigator_pr31/ci.md |
+| 07/12 | revue ciblée des correctifs de performance de K | semantic-auditor | Opus (56) | high | oui : E1, défaut préexistant du lecteur (termes non clos), à décider | `/home/user/donnees/k/etude_chargeur_iconclass/REVUE_PERF_K.md` |
+| 07/12 | suites de la revue de performance de K et termes non clos | prolog-engineer | Sonnet (91) | high | — | worktree `/home/user/oedipamaas-perfk-wt` ; mesures `/tmp/claude-0/-home-user-oedipamaas/d0859811-5c3e-5c8f-a763-617b9258ee72/scratchpad/prolog-engineer_perf_k2/` |
+| 07/12 | journal des délégations du 07/12 | data-operator | Haiku (non compté : session en cours) | low | — | `docs/ORGANISATION_AGENTS.md` § 7 (worktree `/home/user/oedipamaas-n04-wt`) |
