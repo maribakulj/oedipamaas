@@ -193,6 +193,28 @@ Cinq questions de lecture en sont sorties. Aucune ne change le contrat ; elles f
 - **N5. Le contenu de `Partiel` n'est pas normatif.** NOYAU.md, § 4.4 en donne le sens (« quels atomes ont un appui
   positif quelque part »), non le format. Il n'est pas testé et ne sert à aucune conclusion.
 
+## Les inclusions d'un K en mode `complet` (décision de l'orchestrateur, 07/12)
+
+Un K sans jugement (le K Iconclass) n'avait aucune inclusion : la règle de passage hyperonymie → inclusion y reste
+`proposee`, et le compilateur n'en tirait rien. Or le § 1.2 permet à tout fait visible, `inclus/2` et `sous/2` compris, le
+fondement `hypothese(…)`, et la directive du 06/12 veut qu'une connaissance incertaine devienne une hypothèse explicite.
+
+- **I1. En mode `complet`, une inclusion issue d'une règle de passage est compilée** dès que la relation et la règle ne
+  sont pas rejetées. Son fondement est la conjonction de leurs statuts : `attestee` si les deux sont attestées et non
+  contestées ; `connaissance_contestee` si l'une est contestée ; `connaissance_non_attestee` sinon ; aucun fait si l'une
+  est rejetée. La provenance cite la relation, et la règle quand elle n'est pas attestée.
+- **I2. Le statut de la relation se calcule d'abord par la règle des faits à plusieurs relations du § 1.2**, puis se
+  combine avec la règle. Une relation attestée et une autre rejetée pour le même pas donnent donc
+  `connaissance_contestee`, même sous une règle proposée : la contradiction n'est pas perdue.
+- **I3. Une inclusion hypothétique n'est jamais un pas certain** (§ 3.3) : elle ne relie rien pour une négation, ne
+  fonde aucune exhaustivité, et ne mène à aucune conclusion inconditionnelle.
+- **I4. En mode `attestees_seules`, rien ne change** : seules les inclusions à relation et règle attestées sont visibles.
+- **I5. Le validateur de K le contrôle de façon indépendante** : en mode `complet`, une inclusion dont la règle ou la
+  relation n'est pas attestée doit avoir un fondement hypothétique, sinon c'est une violation primaire.
+- Un jugement d'essai (`fixture_*`) qui atteste la règle, comme dans la verticale, n'est pas une validation scientifique :
+  ses conclusions restent marquées `usage(tests)`. Le K Iconclass n'en a aucun ; toutes ses conclusions qui passent par la
+  hiérarchie sont donc conditionnelles.
+
 ## 0. Écarts à des textes existants, et pourquoi
 
 - **E1. `K:sens/3` devient `K:sens/4` (langue), et les inventaires sont par (langue, catégorie, mot)** (P4). Cela
