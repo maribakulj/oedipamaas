@@ -27,7 +27,7 @@ d'une relation. Tous sont uniques dans le document.
 | `role(V, Role, E)` | le rôle de `E` dans `V` : `agent`, `patient`, `theme`, `instrument`, `destinataire`, `lieu` ; actif et passif ramenés aux mêmes rôles |
 | `relation(A, E1, Rel, E2, P)` | relation orientée : `E1` est le sujet, `E2` l'objet (`tient`, `regarde`, `a_cote_de`, `sur`) |
 | `polarite(A, Pol)` | `pos` (affirmé) ou `neg` (nié) |
-| `modalite(A, Mod)` | `affirme`, `probable`, `possible`, `traditionnel` (« traditionnellement identifié »), `ancien` (« autrefois attribué »), `non_affirme` (mentionné sans être affirmé : l'objet d'un verbe nié, « il ne regarde pas le livre »), `titre` (dit seulement par le titre de l'œuvre : un indice, jamais une preuve) |
+| `modalite(A, Mod)` | `affirme`, `probable`, `possible`, `traditionnel` (« traditionnellement identifié »), `ancien` (« autrefois attribué »), `anterieur` (événement dit antérieur au moment figuré par la grammaire du texte : participe composé, plus-que-parfait, subordonnée d'antériorité ; ni affirmé au moment figuré, ni nié ; voir « L'antériorité » ci-dessous), `non_affirme` (mentionné sans être affirmé : l'objet d'un verbe nié, « il ne regarde pas le livre »), `titre` (dit seulement par le titre de l'œuvre : un indice, jamais une preuve) |
 | `portee(A, Por)` | `represente` (ce que l'image montre), `oeuvre` (l'objet : technique, état, support), `autre_oeuvre`, `source` (un texte, un récit), `histoire` (provenance, attribution), `non_ancre` (le texte ne rattache pas l'énoncé à l'image : biographie, style, commentaire ; défaut hors des descriptions visuelles, REFONTE F1) |
 | `enonciateur(A, Qui)` | `auteur` (l'auteur du texte) ou `cite(X)` (une autorité citée) |
 | `alternative(G, [A1, A2, …])` | hypothèses mutuellement exclusives (au moins deux) |
@@ -49,6 +49,42 @@ Une assertion `A` peut fonder un code **établi** si et seulement si :
 
 Une assertion `polarite(A, neg)` de portée `represente` peut **contredire** un candidat. Une **absence de mention** ne
 contredit jamais rien. Les autres assertions ne servent qu'aux candidats.
+
+## L'antériorité (`modalite anterieur`)
+
+Décision de l'orchestrateur du 07/12 (règle R-ANT ; diagnostic : `LISEZMOI.md` et `DECISION_R_ANT.md` du dossier
+`diagnostic_co022` des bancs de phase 1). Le lecteur (`interpretation.pl`, `modalise/5`, tous les genres, avec ou sans
+`OEDIPAMAAS_REFONTE`) écrit `modalite(V, anterieur)` pour un événement dont le verbe T est un participe passé actif sous
+une marque explicite (`having`, `had` ; `ayant`, l'infinitif passé « avoir dansé », `avait`, `eut`), un participe présent
+sous « had been » (plus-que-parfait progressif, où « been » n'est pas un passif), ou le verbe d'une subordonnée introduite
+par `after` / `après`, passif parfait compris (« after the nail had been drawn by N »), sauf un présent fini : lui-même
+(« After X draws …, Y lowers … » reste présent) ou par un auxiliaire fini au présent autre que `have` / `avoir`
+(« after she is dancing », « after the nail is drawn », « après que le clou est retiré »). Un verbe conjoint (`conj`) qui
+n'a ni auxiliaire propre ni sujet propre, de même forme verbale et de même temps que sa tête, partage la marque de sa tête
+(« having danced and sung », « après avoir dansé et chanté », « After N drew the nail and lowered the body ») ; un conjoint
+qui a son sujet ou son auxiliaire est lu pour lui-même. Le parfait présent actif hors subordonnée `after`/`après`
+(`has danced`, `a dansé`), tout passif parfait hors de ces subordonnées (`has been V-ed`, `a été V-é`, `ayant été V-é`),
+« être » + participe, le participe présent, le présent et le futur ne sont pas marqués.
+
+- Invariant : R-ANT ne crée aucun appui. Elle retire du moment figuré les appuis, positifs comme négatifs, des événements
+  que le texte dit antérieurs, car le noyau ne compte un événement que si sa modalité est `affirme` (sans aucune
+  modification du noyau). Le statut peut donc passer de `contradictoire` à un autre statut : « The woman, not having
+  danced, dances » est `etablie` (ne pas avoir dansé avant ne contredit pas danser au moment figuré) ; « After the woman
+  danced, she does not dance and she sings » est `ecartee` (la négation est celle du texte au moment figuré, non celle de
+  la règle). L'ancien `contradictoire` confondait deux moments.
+- Elle ne produit aucune négation : la polarité est celle du texte, aucune assertion négative n'est ajoutée ; sur un texte
+  sans négation, le statut visé est `inconnue`, jamais `ecartee`.
+- Elle ne se transmet pas aux dépendants du verbe (`modalite_jeton/3` ne la connaît pas ; advcl, obj, obl, xcomp, ccomp) ;
+  la coordination ci-dessus n'est pas un héritage ; une modalité déjà autre qu'`affirme` (`possible`, `ancien`,
+  `non_affirme`…) est conservée ; les entités et les noms gardent leurs qualificatifs ; un autre événement de même lemme,
+  non marqué, reste présent. Une portée `histoire` posée par `mondes.pl` est conservée, les deux coexistent.
+- Décidé (E7, option B) : le compilateur de requêtes (`requetes_iconclass.pl`, `raison/5`) écrit la raison
+  `construction_modale(M)` pour toute modalité autre qu'`affirme` d'un libellé ; une définition dont un verbe est lui-même
+  antérieur (« after having slain the dog ») est donc lue comme modale, sans exception pour `anterieur`. Son statut effectif
+  est `non_prise_en_charge` (`requetes_iconclass.pl`, `statut`), et `codage` ne retient que les définitions `compilee` ou
+  `partielle` : elle ne sert pas, ce qui est du côté sûr. Une condition `evenement` simple ne dit pas l'antériorité du
+  libellé ; la perte de couverture est assumée, et la cible reste `ancrage/2`, qui rendra ces définitions exprimables.
+- Valeur remplaçable plus tard, sans perte, par `ancrage(V, accompli)`.
 
 ## Validation
 
