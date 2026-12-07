@@ -389,8 +389,10 @@ compter_inventaires(Res, Retenus) :-
     forall(member(L, Langues),
            ( aggregate_all(count, member(mot_retenu_k(L, _, _, _, _), Retenus), NR), compter(compiler_mots_retenus_langue(L), NR) )).
 
-% un ensemble (liste ordonnée sans doublon, ce que rend sort/2) en arbre assoc : l'appartenance par get_assoc/3 a la même sémantique que
-% ord_memberchk/2 (comparaison standard, sans unification) et coûte O(log n) au lieu de O(n)
+% un ensemble (liste ordonnée sans doublon, ce que rend sort/2) en arbre assoc : l'appartenance par get_assoc/3 coûte O(log n) au lieu de
+% O(n). Précondition : l'ensemble est clos, ou sort d'un findall/3 dont les variables sont renommées (c'est le cas aux deux appels) ; alors
+% get_assoc/3 a la même appartenance que ord_memberchk/2 (comparaison standard, sans unification). Avec des variables partagées avec la
+% sonde ([X] et sonde X), ord_memberchk/2 réussit et get_assoc/3 échoue : ne pas l'employer hors de cette précondition.
 ensemble_assoc(Ens, Assoc) :- findall(E-true, member(E, Ens), Ps), list_to_assoc(Ps, Assoc).
 
 non_certain(_, Ouverts) :- Ouverts \== [], !.

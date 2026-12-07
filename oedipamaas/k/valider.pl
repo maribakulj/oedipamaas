@@ -63,8 +63,10 @@ verifier_c3(Termes, Violations) :-
 %   lire_fichier_k/3 avec le schéma `k`. Elle couvre exactement les mêmes termes et le même contrôle que verifier_schema/1 :
 %   lire_fichier_k/3 -> lire_suite/4 -> lire_un_terme/4 -> lire_terme_valide/4 appelle, pour CHAQUE terme de la liste rendue et avant de
 %   l'y mettre, terme_valide(k, T, Err) et refuse (INV-C2) tout Err \== [] ; verifier_schema/1 appelle terme_valide(k, T, Err) sur ces mêmes
-%   termes, avec le même refus. terme_valide/3 est pur (il ne dépend que des schémas, statiques, et ne lie aucune variable : les types ne
-%   réussissent que sur des termes clos). La liste n'est pas modifiée entre la lecture et ce contrôle, la copie de nb_setval/2 est égale.
+%   termes, avec le même refus. terme_valide/3 est pur : il ne dépend que des clauses statiques de schema/3 et de type/2, et le contrôle
+%   des types est fait sous \+ (type_ok/2), donc ne lie aucune variable du terme. Il refuse aussi tout terme non clos (`non_clos`, INV-C2),
+%   car des types à unification de tête (methode, origine, loc, statut, bool, espece_i) réussiraient sur une variable.
+%   La liste n'est pas modifiée entre la lecture et ce contrôle, la copie de nb_setval/2 est égale.
 %   Pour tout autre terme, appeler verifier_c3/2.
 verifier_c3_termes_lus(Termes, Violations) :-
     charger_db(Termes),

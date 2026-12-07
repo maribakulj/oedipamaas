@@ -239,10 +239,13 @@ schema(graines, graine/3, [atom, atom, atom]).
 schema(jugements, jugement/10, [texte, terme, statut, source_j, methode_j, atom, atom, atom, atom, liste(atom)]).
 
 %!  terme_valide(+Fichier, +Terme, -Erreur)
-%   Erreur = [] si le terme est admis (foncteur/arité déclarés, types respectés), sinon la raison.
+%   Erreur = [] si le terme est admis (foncteur/arité déclarés, types respectés, terme CLOS), sinon la raison. Un terme de K est toujours
+%   clos (SPECIFICATION_K, INV-C2) : plusieurs types s'écrivent par unification de tête (methode, origine, loc, statut, bool, espece_i) et
+%   réussiraient sur une variable ; `non_clos` la refuse, pour tous les schémas (aucun fichier de K n'a de variable légitime).
 terme_valide(Fichier, T, Err) :-
     (   var(T) -> Err = variable
     ;   \+ callable(T) -> Err = non_appelable(T)
+    ;   \+ ground(T) -> Err = non_clos
     ;   functor(T, N, A),
         (   schema(Fichier, N/A, Types)
         ->  T =.. [_|Args],
