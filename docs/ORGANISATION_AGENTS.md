@@ -217,3 +217,74 @@ Chaque tâche importante y est inscrite, avec :
 | 28/11 | audit des langages : étude comparative et expérimentation Python / Prolog | researcher | Sonnet (92) | high | 5 points remontés (`AUDIT_LANGAGES.md` § 7.3) | `docs/AUDIT_LANGAGES.md` |
 | 28/11 | archivage des pilotes et de l'audit sur `donnees/banc-graphes` | data-operator | Haiku | low | — | commit 5279353 ; un fichier de 22 Mo exclu, régénérable |
 | 28/11 | audit des langages : arbitrage | orchestrateur | Opus | — | — | `docs/ARCHITECTURE_LANGAGES.md` |
+| 29/11 | état de la CI des PR 21 à 26 | ci-investigator | Haiku (38) | low | — | — |
+| 29/11 | implémentation des décisions du 29/11 | python-engineer | Sonnet (178) | high | — | — |
+| 29/11 | tests d'après les décisions du 29/11 | test-engineer | Sonnet (167) | high | — | — |
+| 29/11 | annotation isolée B2 (rq) | semantic-annotator | Sonnet (21) | high | — | — |
+| 29/11 | annotation isolée B2 (ep) | semantic-annotator | Sonnet (11) | high | — | — |
+| 29/11 | annotation isolée B2 (mn) | semantic-annotator | Sonnet (17) | high | — | — |
+| 29/11 | inventaire des licences et lettres | researcher | Sonnet (261) | high | — | — |
+| 29/11 | intégration, étape 2 | prolog-engineer | Sonnet (419) | high | reprise après limite d'usage | — |
+| 29/11 | tests de protocole et de bout en bout | test-engineer | Sonnet (248) | high | reprise après limite d'usage | — |
+| 29/11 | tranche verticale K | prolog-engineer | Sonnet (934) | high | reprise après limite d'usage | — |
+| 29/11 | tests d'invariants de K | test-engineer | Sonnet (521) | high | reprise après limite d'usage | — |
+| 29/11 | révision de 38 tests contredits | test-engineer | Sonnet (167) | high | — | — |
+| 29/11 | remplacement de la licence du #22 | python-engineer | Sonnet (96) | high | — | — |
+| 29/11 | corrections de licence sur la branche de données | data-operator | Haiku (21) | low | — | — |
+| 29/11 | revue des changements d'interpréteur du 29/11 | code-reviewer | Sonnet (105) | high | — | — |
+| 29/11 | audit de sûreté du 29/11 | semantic-auditor | Opus (106) | high | reprise après limite d'usage | — |
+| 29/11 | revue, intégration étape 2 | code-reviewer | Sonnet (140) | high | reprise après limite d'usage | — |
+| 29/11 | exposition à la certification, étape 2 | semantic-auditor | Opus (214) | high | reprise après limite d'usage | — |
+| 29/11 | sûreté de la tranche K | semantic-auditor | Opus (234) | high | reprise après limite d'usage | — |
+| 29/11 | revue de la tranche verticale K | code-reviewer | Sonnet (110) | high | reprise après limite d'usage | — |
+| 29/11 | arbitrage à l'aveugle des désaccords A/B2 | semantic-auditor | Opus (79) | high | — | — |
+| 06/12 | profil instrumenté des performances | prolog-engineer | Sonnet (37) | high | — | — |
+| 06/12 | extraction des lignes manquantes du journal des délégations | data-operator (déduit) | Haiku (23) | low | — | — |
+| 06/12 | réadjudication à l'aveugle de 27 désaccords d'annotation | semantic-auditor (déduit) | Opus (39) | high | — | — |
+| 06/12 | contrat NOYAU 0.4 : architecture formelle | formal-architect (déduit) | Opus (88) | high | — | — |
+| 06/12 | adjudication de référence des bancs v3 | semantic-auditor (déduit) | Opus (104) | high | — | — |
+| 06/12 | second adjudicateur de référence des bancs v3 | semantic-auditor (déduit) | Opus (101) | high | — | — |
+| 06/12 | tests de NOYAU 0.4 (rôle test-engineer) | test-engineer | Sonnet (102) | high | — | — |
+| 06/12 | application de décisions d'adjudication à une référence de banc | data-operator (déduit) | Haiku (22) | low | — | — |
+| 06/12 | tâche Prolog NOYAU 0.4 (rôle lu dans le fichier d'agent) | prolog-engineer | Sonnet (78) | high | — | — |
+| 06/12 | tâche Python NOYAU 0.4 (rôle lu dans le fichier d'agent) | python-engineer | Sonnet (85) | high | — | — |
+| 06/12 | tâche Python sur le moteur hors ligne (lecteur, K) | python-engineer (déduit) | Sonnet (283) | high | — | — |
+| 06/12 | tâche Prolog : commande publique et interface du moteur | prolog-engineer (déduit) | Sonnet (495) | high | — | — |
+| 06/12 | tâche Prolog NOYAU 0.4 (rôle lu dans le fichier d'agent) | prolog-engineer | Sonnet (252) | high | — | — |
+| 06/12 | remplacement de l'enveloppe du délai doux par un délai explicite | prolog-engineer (déduit) | Sonnet (263) | high | — | — |
+| 06/12 | vérification des justifications des 11 mutants survivants de K | test-engineer (déduit) | Sonnet (208) | high | — | — |
+| 06/12 | petite tâche ciblée sur K (worktree k-mutants) | prolog-engineer (déduit) | Sonnet (21) | high | — | — |
+| 06/12 | revue de sûreté de NOYAU 0.4, tranche 1 | semantic-auditor (déduit) | Opus (119) | high | — | — |
+| 06/12 | oracle indépendant de NOYAU 0.4, corrections 7 à 9 | python-engineer (déduit) | Sonnet (49) | high | — | — |
+| 06/12 | tests de NOYAU 0.4 issus de l'audit de sûreté | test-engineer (déduit) | Sonnet (94) | high | — | — |
+| 06/12 | commande publique et protocole JSON de NOYAU 0.4, tranche 1 | prolog-engineer (déduit) | Sonnet (337) | high | reprise après limite d'usage | — |
+| 06/12 | corrections 7 à 9 de NOYAU 0.4 et défaut du vérificateur | prolog-engineer (déduit) | Sonnet (145) | high | — | — |
+| 06/12 | oracle indépendant de NOYAU 0.4, point 10 | python-engineer (déduit) | Sonnet (39) | high | — | — |
+| 06/12 | tests de NOYAU 0.4, point 10, et isolement de test_k_verticale | test-engineer (déduit) | Sonnet (121) | high | — | — |
+| 06/12 | point 10 de NOYAU 0.4 côté K, référence et vérificateur | prolog-engineer (déduit) | Sonnet (76) | high | — | — |
+| 06/12 | alignement de neuf tests d'invariants de K sur le point 10 | test-engineer (déduit) | Sonnet (44) | high | — | — |
+| 06/12 | tranche 1 de NOYAU 0.4 dans le moteur optimisé | prolog-engineer (déduit) | Sonnet (622) | high | reprise après limite d'usage | — |
+| 06/12 | adjudication de 27 désaccords référence, oracle, moteur optimisé | semantic-auditor (déduit) | Opus (86) | high | — | — |
+| 06/12 | différentiel de régression 0.3 contre les moteurs 0.4 | python-engineer (déduit) | Sonnet (103) | high | — | — |
+| 06/12 | outils de mesure passés à l'interface du noyau 0.4 | python-engineer (déduit) | Sonnet (100) | high | — | — |
+| 06/12 | chemin canonique du moteur optimisé, point 12 de NOYAU 0.4 | prolog-engineer (déduit) | Sonnet (54) | high | — | — |
+| 06/12 | moteur de référence de NOYAU 0.4 rendu polynomial | prolog-engineer (déduit) | Sonnet (90) | high | — | — |
+| 06/12 | revue de code de l'intégration NOYAU 0.4 avant PR | code-reviewer (déduit) | Sonnet (162) | high | — | — |
+| 06/12 | oracle indépendant et différentiel, points 11 et 12 | python-engineer (déduit) | Sonnet (123) | high | — | — |
+| 06/12 | qualification empirique de NOYAU 0.4 sur les bancs de développement | python-engineer (déduit) | Sonnet (153) | high | — | — |
+| 06/12 | point 13 de NOYAU 0.4 dans le moteur optimisé | prolog-engineer (déduit) | Sonnet (32) | high | — | — |
+| 06/12 | oracle indépendant de NOYAU 0.4, point 13 | python-engineer (déduit) | Sonnet (52) | high | — | — |
+| 06/12 | revue de sûreté du moteur optimisé de NOYAU 0.4 | semantic-auditor (déduit) | Opus (175) | high | — | — |
+| 06/12 | cas d'acceptation du point 13 de NOYAU 0.4 | test-engineer (déduit) | Sonnet (78) | high | — | — |
+| 06/12 | deux fragilités de la mise en commun du moteur optimisé | prolog-engineer | Sonnet (90) | high | — | — |
+| 06/12 | décision Q3 de NOYAU 0.4 et deux constats de revue | prolog-engineer (déduit) | Sonnet (120) | high | — | — |
+| 06/12 | outils périmés passés à l'interface 0.4, constats I3 et I4 | python-engineer (déduit) | Sonnet (202) | high | — | — |
+| 06/12 | point 13 de NOYAU 0.4 dans K, référence et vérificateur | prolog-engineer (déduit) | Sonnet (214) | high | — | — |
+| 06/12 | tests d'après la spécification, sans modifier le code (rôle test-engineer) | test-engineer | Sonnet (107) | high | — | — |
+| 06/12 | requalification NOYAU 0.4 sur le banc v3, correction d'un outil | python-engineer | Sonnet (75) | high | — | — |
+| 06/12 | étude en lecture seule de la première cause d'omission du moteur | prolog-engineer | Sonnet (160) | high | — | — |
+| 07/12 | construction de K sur les ressources intégrales, mesures | prolog-engineer (déduit) | Sonnet (892) | high | reprise après limite d'usage | — |
+| 07/12 | tâche Prolog sans commit (rôle lu dans le fichier d'agent) | prolog-engineer | Sonnet (37) | high | — | en cours |
+| 07/12 | tâche Prolog sans commit, raisonnement gelé (rôle lu dans le fichier) | prolog-engineer | Sonnet (42) | high | — | — |
+| 07/12 | expérimentation Python de mesure, sans code de production | python-engineer | Sonnet (19) | high | — | en cours |
+| 07/12 | journal des délégations du 06/12 au 07/12 | data-operator | Haiku | low | — | — |
