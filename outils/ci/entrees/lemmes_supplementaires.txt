@@ -1,0 +1,10 @@
+# Lemmes que les règles de candidats d'extraire_donnees_ci.py ne retrouvent pas depuis la forme du texte (formes irrégulières).
+# Une ligne : la langue (en | fr), puis le lemme.
+fr tenir
+fr porter
+fr déployer
+fr entourer
+fr terrasser
+fr coucher
+fr poser
+fr regarder

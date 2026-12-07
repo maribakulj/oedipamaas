@@ -1,0 +1,546 @@
+4|civilisation
+4|culture
+4|société
+41|matérialité
+41A|logement
+41A1|architecture
+41A1|architecture civique
+41A1|bâtiment
+41A1|édifice
+41A2|intérieur
+41A2|maison
+41A25|chambre
+41A3|annexe
+41A3|extérieur
+41A3|maison
+41A3|partie
+41A5|annexe
+41A5|bâtiment
+41A5|dépendances
+41A5|édifice
+41A51|cour (d'immeuble)
+41A54|barrière
+41A54|enclos
+41A54|mur
+41A54|palissades
+41A542|porte
+41A6|jardin
+41A7|mobilier
+41A7|ménage
+41A711|table
+41A713|tissu
+41A713|vaisselle
+41A763|literie
+41A7634|couverture
+41A81|meubler
+41A82|déplacer
+41B3|lampe
+41B3|lumière
+41B31|bougie
+41B312|applique (éclairage)
+41B312|bougeoir mural
+41C|aliments
+41C|nutrition
+41C11|manger
+41C111|donner
+41C111|nourrir
+41C111|nourriture
+41C12|boire
+41C121|boisson
+41C121|donner
+41C26|préparatifs
+41C26|préparer
+41C26|repas
+41C264|battre
+41C264|lisser
+41C3|vaisselle
+41C34|service (vaisselle)
+41C34|service de table
+41C343|plateau
+41C35|décoration
+41C351|milieu de table
+41C351|milieu-de-table
+41C351|surtout
+41C6|nature morte
+41C6|nourriture
+41C69|viande
+41D|habiller
+41D1|mode
+41D1|occupations humaines
+41D12|présentation d'une collection
+41D12|spectacle
+41D121|mannequin
+41D121|modèle (modèle d'artiste)
+41D2|costume
+41D2|vêtements
+41D233|chausette
+41D233|chaussure
+41D233|jambe
+41D2331|bas
+41D2331|chaussette
+41D26|accessoires
+41D264|fermoir
+41D265|ornement
+41D2653|bord
+41D2653|galon (garniture)
+41D2653|ruban
+42|famille
+42|progéniture
+42A5|enfant
+42A5|fille
+42A5|garçon
+42A56|éduquer
+42B|enfant
+42B|parents
+42B74|groupe
+42B741|père
+42B741|père et enfant
+42B7412|fille
+42B7412|père et fille
+42B742|mère
+42B742|mère et enfant
+42B7422|fille
+42B7422|mère et fille
+42D7|adultère
+42D7|maîtresse
+42D7|sigisbée
+42F|ménage
+42F3|tâche
+42F32|outil
+42F5|personnel
+42F5|serviteur
+42F52|femme de ménage
+42G2|degré
+42G2|génération
+42G2|liens de parenté
+42G2|relations
+42G211|parents
+42G212|enfant
+42G2122|fille
+43|amusement
+43|récréation
+43A|fête
+43A|se réjouir
+43A3|foire
+43A3|fête foraine
+43A3|kermesse
+43A3|occupations humaines
+43A37|cirque
+43A37|spectacle
+43A374|animal
+43A374|dressage
+43A3744|lion
+43A3744|tigre
+43A3746|chien
+43A4|bateau
+43A4|eaux
+43A4|fêtes publiques
+43A4|mer
+43A42|accueil public
+43A42|entrer
+43A42|entrée solennelle
+43A42|joyeuse entrée
+43A42|parade
+43A42|recevoir quelqu'un
+43A42|spectacle fastueux
+43A42|triomphe
+43A425|décoration
+43A425|illumination
+43A425|lampe
+43A425|rue
+43A425|square
+43B|loisirs
+43B8|collection
+43B8|exposition
+43B8|spectacle
+43C2|exercice
+43C2|jeux
+43C2|sport
+43C2|vitesse
+43C214|marcher
+43C214|randonner
+43C218|animal
+43C218|course
+43C2181|chien
+43C7|enfant
+43C7|jeux
+43C7|jeux d'enfants
+43C7|jouer
+43C711|jeu de course
+43C71111|courir
+43C71112|attraper
+43C72|jouet
+43C724|cerf-volant
+43C724|voler (dans l'air)
+43C78|jouet
+43C8|champ
+43C8|sport
+43C8|terrain
+44A|symbole
+44A|état
+44A1|armoiries
+44A11|devise
+44B|Auttorità o Potestà
+44B|Politica
+44B|Ripa
+44B|gouvernement
+44B|occupations humaines
+44B|état
+44B1|souverain
+44B12|devant
+44B12|roi
+44B12|événement royal
+44B127|sujet
+44B15|courtiser
+44B15|famille
+44B15|famille royale
+44B151|dynastie
+44B1512|enfant
+44B15122|princesse
+44B19|insigne
+44B19|insignes de souveraineté
+44B19|joyaux de la couronne
+44B192|bâton
+44B192|sceptre
+44B1921|bras
+44B1921|justice
+44B1921|main
+44C|citoyen
+44C|droits
+44C|droits civiques
+44D|administration
+44D|occupations humaines
+44D3|limite
+44E|occupations humaines
+44E|service
+44E|services publics
+44E1|eau
+44E1|fournir
+44E13|aqueduc
+44E131|conduites
+44F|révolution
+44F51|comploter
+44F51|conspiration
+44F6|gouvernement
+44F7|gouvernement
+44F741|peur
+44F741|règne de terreur
+44F741|terreur
+44F7412|informer
+44G|justice
+44G|loi
+44G|occupations humaines
+44G1|procès
+44G15|témoin
+44G152|document
+45|affaires militaires
+45|occupations humaines
+45B|soldat
+45B6|quartier libre
+45B84|assemblée
+45B84|commémoration
+45B84|réunion
+45C|fournir
+45C|équipement
+45C1|arme
+45C17|explosif
+45C17|projectile
+45C2|costume
+45C3|nourriture
+45D3|rang
+45D31|soldat
+45D313|hussard
+45D313|soldat (simple)
+45D313|soldat à cheval
+45E1|communication
+45M|civil (contraire de militaire)
+45M|non-combattants
+45M2|soldat
+46A|communauté
+46A1|stratification
+46A1|stratification sociale
+46A12|chevalerie
+46A12|classe
+46A12|noblesse
+46A12|patriciat
+46A125|chevalier
+46A1253|cérémonie
+46A1253|faire chevalier
+46A12532|armer un chevalier
+46A125321|habiller
+46A16|classe
+46A16|richesse
+46A163|protection
+46A1631|dépôt
+46A17|classe
+46A17|classe ouvrière
+46A17|ouvrier
+46A17|ouvrière
+46A170|travail
+46A2|contraste
+46A2|contraste social
+46A23|devant
+46A23|importance
+46A23|impuissance
+46A23|infériorité
+46A23|insignifiance
+46A23|puissance
+46A23|supériorité
+46A5|communication
+46A5|langage
+46A54|sourd-muet
+46A6|conseil d'administration
+46A6|organisation
+46A61|conseil (comité)
+46A61|directeur
+46A62|adhésion
+46A63|assemblée
+46A8|logement
+46A8|vie
+46A82|communauté idéal
+46A82|nature
+46A82|retourner
+46B|affaires
+46B|commerce
+46B|finance
+46B|occupations humaines
+46B|économie
+46B31|argent
+46B311|pièce de monnaie
+46B4|négocier
+46B411|acheter
+46B44|payer
+46C|trafic
+46C|transporter
+46C1|terre
+46C12|force
+46C121|porter
+46C127|porter
+46C13|animal
+46C13|bête de somme
+46C13|ongulé
+46C131|monter à cheval
+46C1318|cheval
+46C1318|mouvement
+46C13181|marcher
+46C15|chemin de fer
+46C15|train
+46C155|abri
+46C155|gare
+46C1551|plate-forme
+46C2|eaux
+46C2|marine (peinture)
+46C22|bateau
+46C22|port
+46C2231|embarcadère
+46C2231|quai
+46C271|marin
+46C2712|châtiment
+46C2712|discipline
+46C29|accident
+46C29|maladie
+46C29|mort
+46C292|naufragé
+46C292|noyer
+46C2923|par dessus bord
+46C2923|tomber
+46C29231|être jeté
+46C3|air (dans l')
+46C3|aviation
+46C3|voler (dans l'air)
+46C36|avion
+46E2|poste
+46E223|colis
+46E223|paquet
+46E3|animal
+46E3|messager
+46E31|chien
+47|industrie
+47|métiers
+47|occupations humaines
+47C|traiter
+47C2|déplacer
+47C23|étaler
+47C24|transporter
+47C2431|pousser
+47C2434|jetter
+47C52|consolider
+47C521|presser
+47C59|rendre rugueux
+47D8|outil
+47D8(PLANE)|plane
+47F|production
+47F13|modèle
+47F3|entreposage
+47F3|produit
+47F31|bâtiment
+47F31|dépôt (bâtiment)
+47F31|entrepôt
+47F31|silo
+47F31|édifice
+47G|construction
+47G33|décoration
+47G331|toit
+47G5|matériaux de construction
+47G6|machine
+47G6|outil
+47H|industrie textile
+47H|textile (industrie)
+47H6|tissu
+47I|ferme
+47I1|agriculture
+47I13|croître
+47I13|fermier
+47I134|bouturer
+47I134|couper
+47I134|greffer
+47I1342|lier
+47I136|couvrir
+47I2|fermier
+47I2|élevage
+47I2|élevage de bétail
+47I21|animal
+47I21|animal domestique
+47I21|bétail
+47I21|ongulé
+47I213|mouton
+47I2132|brebis
+47I2133|agneau
+47I22|bétail
+47I221|berger
+47I221|bergère
+47I221|gardien de troupeaux
+47I221|gardienne de troupeaux
+47I221|vacher
+47I221|vachère
+47I2212|agneau
+47I2212|mouton
+47I2212|porter sur les épaules
+47I5|croître
+47I5|fleur
+47I53|orangerie
+47I53|serre
+48|art
+48A|public
+48A7|expliquer
+48A7|lire à haute voix
+48A7|montrer
+48A7|oeuvre d'art
+48A71|spectacle
+48B|artiste
+48B22|famille
+48B23|club
+48C|artiste
+48C|occupations humaines
+48C1|architecture
+48C14|oeuvre d'art
+48C143|architecture idéale
+48C143|vision
+48C1432|maquette
+48C1432|modèle
+48C161|colonne
+48C1613|base
+48C51|enluminure
+48C51|miniature
+48C51|peinture
+48C514|oeuvre d'art
+48C52|dessin
+48C524|esquisse
+48C524|oeuvre d'art
+48C7|musique
+48C73|instrument de musique
+48C733|instrument à clavier
+48C7334|orgue
+48C735|instrument à vent
+48C7352|corne
+48C7352|cornet à pistons
+48C7352|souffler
+48C7352|trombone
+48C7352|trompette
+48C7352|tuba
+48C75|instrument de musique
+48C75|musicien
+48C7512|contemplation
+48C8|oeuvre d'art
+48C8|scène (théâtre)
+48C81|équipement
+48C9|fiction
+48C9|littérature
+48C91|poète
+48C91|écrivain
+48C911|écrire
+48C9112|dicter
+49|occupations humaines
+49|savoir
+49|science
+49B|enfant
+49B|enseigner
+49B|école
+49B2|classe
+49B2|école primaire
+49B4|université
+49B41|organisation
+49B412|conseil (comité)
+49B412|dignitaire
+49C1|Artes Liberales
+49C1|arts libéraux
+49C1|sept
+49C16|facultés
+49C16|quatre
+49C16|quatre facultés
+49C3|philosophe
+49C3|savant
+49D|mathématiques
+49D1|arithmétique
+49D121|addition
+49D3|géométrie
+49D3|planimétrie
+49D31|point
+49D32|ligne
+49D321|ligne droite
+49D3214|juste milieu
+49D3214|sectio aurea
+49D3214|section
+49D3214|section dorée
+49D36|cercle
+49E3|chimie
+49E39|alchimie
+49E394|substance
+49F|biologie
+49F1|botanique
+49F1|plante
+49G|médecine
+49G3|examen
+49G3|traitement
+49G35|opération
+49G4|hôpital
+49G41|chambre
+49G41|salle (hôpital)
+49G9|folklore
+49G9|illégal
+49G9|médecine populaire
+49G91|charlatan
+49G91|marché
+49G91|saltimbanco
+49G91|saltimbanque
+49L1|alphabet
+49L1|lettre (caractère)
+49L11|écrire
+49L11|écriture
+49L6|accessoires
+49L6|accessoires d'écriture
+49L64|surface destinée à l'écriture
+49L644|tableau (support d'écriture)
+49L6441|tableau (noir)
+49M|fabrication
+49M|fabrication de livre
+49M3|imprimé
+49M32|livre
+49M32|livre fermé
+49M32|livre ouvert
+49M4|décoration
+49M43|page
+49M43|page de titre
+49M431|devise
+49M431|marque
+49M431|marque d'imprimeur
