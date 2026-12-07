@@ -153,6 +153,37 @@ dérivés (recalculés) et les jugements (chaîne d'historique). Les faits d'ent
 individus) ne sont protégés que par la cohérence des empreintes, qui n'est pas une authentification : une altération recalculée
 (un `sens_ouvert_k` retiré, par exemple) ne se détecte qu'avec `--verifier`.
 
+## K à l'échelle des ressources entières : `configs/complet.pl`
+
+    swipl --stack-limit=4g oedipamaas/k/construire.pl --config oedipamaas/k/configs/complet.pl --sortie /home/user/donnees/k/complet_essai
+
+`complet.pl` (K `k_complet_0_1`, mode `attestees_seules`) lit WordNet 3.0 en entier (noms, verbes, adjectifs ; les adverbes ne sont
+pas lus : la catégorie `r` du noyau est la relation), WOLF entier, DBnary français entier et l'AAT entier. Il n'a **aucun jugement**
+(`jugements_complet.pl` est vide) et déclare un historique vide (`historique(aucun, Raison)`) : il n'a donc pas `usage(tests)`, et tout
+y est au statut automatique de la règle du statut effectif (la règle de passage de l'hyperonymie est elle-même `proposee` : sans
+jugement qui l'atteste, aucune `inclusion_k` n'est un appui). Il ne sert qu'à mesurer l'échelle et ce que le noyau y voit.
+
+Quatre options de configuration, toutes avec une valeur par défaut qui est le comportement de la verticale (la verticale reconstruite
+est identique à l'octet) :
+
+| option | valeurs | défaut |
+|---|---|---|
+| `wordnet_extraction` | `graines` (les synsets de départ et leurs ancêtres), `tout` | `graines` |
+| `wordnet_autres_fichiers` | `[f(v, Fichier), f(a, Fichier)]` : les verbes et les adjectifs (`data.verb`, `data.adj`) | aucun |
+| `dbnary_entrees` | `cles` (les entrées dont la clé est une clé de l'extrait), `toutes` | `cles` |
+| `aat_extraction` | `sous_arbre` (racines et profondeur), `tout` | `sous_arbre` |
+
+La pile par défaut de SWI-Prolog (1 Go) ne suffit pas aux ressources entières : lancer avec `--stack-limit=3g` et `--reserver-pile` (la
+pile globale est portée dès le début à 2 Go, la plus grande puissance de deux qui tient dans les deux tiers de la limite, et n'est plus
+rendue : son doublement tardif, quand le tas est grand, demande l'ancienne et la nouvelle ensemble). `OEDIPAMAAS_K_SUIVI=1` écrit sur la
+sortie d'erreur le temps, le pic de mémoire et la pile utile de chaque opération au fur et à mesure. La mesure de chaque opération
+(temps, pic de mémoire) est dans `rapport.txt`.
+
+**État de la construction (mesuré, rapport d'échelle de l'ingénieur Prolog) :** les quatre importations, le transformeur, le qualifieur,
+le compilateur, le validateur et l'écriture de `k.pl` (1,3 Go, 5,9 millions de termes) et de `violations.pl` passent chacun sous 6,5 Go d'espace d'adressage
+quand le processus ne porte que les données de l'étape (le manifeste et le rapport ne sont pas mesurés à cette échelle) ; la construction entière dans UN processus dépasse cette borne (le tas laissé par
+les importations : atomes, fragmentation). Ce qui reste est une décision d'architecture (étapes en processus séparés), non prise ici.
+
 ## Tests
 
 `tests/plunit/test_k_chaine.pl` (opérations, sur des entrées fabriquées), `tests/plunit/test_k_invariants.pl` (boîte noire, d'après

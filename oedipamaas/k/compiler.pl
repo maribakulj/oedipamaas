@@ -42,19 +42,16 @@ foncteurs_compiles([ mode_k/1, inclusion_k/5, postulat_retenu_k/2, lexicalisatio
 compiler(Cfg, Termes, Compile) :-
     memberchk(k_nomme(_, _, _, PostulatsDeclares, _, Mode), Cfg),
     (   mode_k(Mode) -> true ; throw(error(k_lecture('INV-C3', mode(Mode), 'mode de compilation inconnu'), _)) ),
-    qualifs(Termes, Qs),
-    findall(J, ( member(J, Termes), J = jugement(_, _, _, _, _, _, _, _, _, _) ), Jugs),
-    list_to_assoc([], A0), foldl(poser_q, Qs, A0, QA),
-    list_to_assoc([], B0), foldl(poser_j, Jugs, B0, JA),
-    Env = env(QA, JA),
+    environnement(Termes, Env), Env = env(QA, _),
     % --- la règle de passage, et son domaine --------------------------------------------------------------------------
     cfg_valeur(Cfg, pivot, Pivot),
+    domaine_de_la_regle(Termes, Pivot, Domaine),
     findall(Inc-HorsDomaine,
             ( member(regle_passage(RId, _, _, _, hyperonymie, inclusion, _), Termes),
               appui_permis(RId, Env),
               member(relation(Rel, hyperonymie, [A, B], lecture, ressource_externe, Prov), Termes),
               appui_permis(Rel, Env),
-              (   dans_le_domaine(Termes, Pivot, A, B)
+              (   dans_le_domaine(Domaine, A, B)
               ->  Inc = inclusion_k(A, B, RId, Rel, Prov), HorsDomaine = non
               ;   Inc = rien, HorsDomaine = oui ) ),
             IncDs),
@@ -115,8 +112,29 @@ postulat_sur_cle_retenue(A, B, ClesRetenues, Cs) :-
     findall(K, ( member(X, [A, B]), atom(X), cle_recherche(X, K), memberchk(K, ClesRetenues) ), Cs0), sort(Cs0, Cs), Cs \== [].
 
 qualifs(Termes, Qs) :- findall(Q, ( member(Q, Termes), Q = qualification(_, _, _, _, _) ), Qs).
-poser_q(Q, A0, A) :- Q = qualification(Rel, _, _, _, _), put_assoc(Rel, A0, Q, A).
-poser_j(J, A0, A) :- J = jugement(Id, _, _, _, _, _, _, _, _, _), put_assoc(Id, A0, J, A).
+% l'environnement des statuts : les qualifications et les jugements, indexés (un prédicat à part : leurs listes intermédiaires meurent avec lui)
+environnement(Termes, env(QA, JA)) :-
+    qualifs(Termes, Qs),
+    maplist(paire_q, Qs, PQs), assoc_derniere_gagne(PQs, QA),
+    findall(J, ( member(J, Termes), J = jugement(_, _, _, _, _, _, _, _, _, _) ), Jugs),
+    maplist(paire_j, Jugs, PJs), assoc_derniere_gagne(PJs, JA).
+
+paire_q(Q, Rel-Q) :- Q = qualification(Rel, _, _, _, _).
+paire_j(J, Id-J) :- J = jugement(Id, _, _, _, _, _, _, _, _, _).
+
+%!  assoc_derniere_gagne(+Paires, -Assoc)
+%   L'arbre des paires Clé-Valeur ; si une clé revient, la dernière valeur l'emporte (comme des put_assoc/4 successifs). Les
+%   put_assoc/4 d'un foldl/4 sur des centaines de milliers de clés gardent chaque version intermédiaire de l'arbre tant que le foldl
+%   n'est pas fini (une pile globale de plusieurs Go) : un tri stable puis la construction de l'arbre d'un coup, sans version perdue.
+assoc_derniere_gagne(Paires, Assoc) :-
+    keysort(Paires, Triees), derniere_de_chaque_cle(Triees, Uniques), list_to_assoc(Uniques, Assoc).
+derniere_de_chaque_cle([], []).
+derniere_de_chaque_cle([K-V|T], R) :- derniere_de_chaque_cle_(T, K, V, R).
+derniere_de_chaque_cle_([], K, V, [K-V]).
+derniere_de_chaque_cle_([K2-V2|T], K, V, R) :-
+    (   K2 == K -> derniere_de_chaque_cle_(T, K, V2, R)
+    ;   R = [K-V|R1], derniere_de_chaque_cle_(T, K2, V2, R1)
+    ).
 
 %!  appui_permis(+Relation, +Env)  (INV-C3, INV-Q1)
 %   Le statut effectif est `attestee` et non contesté, et il est fondé sur des jugements recevables : source nommée, méthode
@@ -126,11 +144,16 @@ appui_permis(Rel, env(QA, JA)) :-
     forall(member(Id, Eff), ( get_assoc(Id, JA, J), jugement_recevable(J) )).
 
 % le domaine de la règle de passage : l'hyperonymie nominale de la ressource pivot (WordNet 3.0), dans sa version déclarée,
-% hors instances (l'espèce `instance` ne passe jamais) : les deux extrémités sont des concepts nominaux du pivot
-dans_le_domaine(Termes, Pivot, A, B) :-
-    member(ressource(Pivot, V, _, _, _, _), Termes),
-    member(concept(A, Pivot, V, _, AA), Termes), memberchk(categorie-n, AA),
-    member(concept(B, Pivot, V, _, AB), Termes), memberchk(categorie-n, AB), !.
+% hors instances (l'espèce `instance` ne passe jamais) : les deux extrémités sont des concepts nominaux du pivot.
+% Un index calculé une fois (les versions déclarées du pivot, et les couples (concept, version) nominaux) : le parcours de tous les
+% termes pour chaque hyperonymie serait quadratique.
+domaine_de_la_regle(Termes, Pivot, domaine(Versions, Idx)) :-
+    findall(V, member(ressource(Pivot, V, _, _, _, _), Termes), Versions),
+    findall((A-V)-n, ( member(concept(A, Pivot, V, _, AA), Termes), memberchk(categorie-n, AA) ), P0),
+    sort(P0, P1), list_to_assoc(P1, Idx).
+
+dans_le_domaine(domaine(Versions, Idx), A, B) :-
+    member(V, Versions), get_assoc(A-V, Idx, _), get_assoc(B-V, Idx, _), !.
 
 nature_sans_appui(rejetee, _, rejet) :- !.
 nature_sans_appui(_, contestee, connaissance_contestee) :- !.
@@ -149,28 +172,69 @@ nature_sans_appui(_, _, connaissance_non_attestee).
 %   - Si un seul est proposé, contesté ou ouvert : la clé n'a AUCUN sens visible. Elle est un fait de qualification, mot_retenu_k,
 %     avec ses sens attestés et non attestés ; elle ne fonde rien, ni positif ni négatif, et elle est comptée au rapport.
 lexicalisations(Termes, Env, Lex, Retenus) :-
-    findall(e(R, V, I)-info(F, K, L, A),
-            ( member(E, Termes), E = entree(R, V, I, F, _, A), cle_de_l_entree(E, K),
-              ( memberchk(langue-L0, A) -> L = L0 ; L = inconnue ) ),
-            EI0), list_to_assoc([], EI00), foldl(poser_entree, EI0, EI00, EI),
-    findall(Cle-lx(C, Rel, Forme, Langue, Prov, Cls),
-            ( member(relation(Rel, lexicalisation, [E, C], _, ressource_externe, Prov), Termes),
-              get_assoc(E, EI, info(Forme, Cle, Langue, _)),
-              classe(Rel, Env, Cls), Cls \== rejetee ),
-            CLx0),
-    keysort(CLx0, CLx), group_pairs_by_key(CLx, Groupes),
-    sens_ouverts(Termes, EI, Env, Ouverts),
+    setup_call_cleanup(indexer_entrees(Termes),
+                       lexicalisations_(Termes, Env, Lex, Retenus),
+                       retractall(ei(_, _, _, _, _, _, _))).
+
+lexicalisations_(Termes, Env, Lex, Retenus) :-
+    groupes_de_lexicalisations(Termes, Env, Groupes),
+    sens_ouverts(Termes, Env, Ouverts),
     pairs_keys(Groupes, ClesLx), pairs_keys(Ouverts, ClesOu), append(ClesLx, ClesOu, ClesTous0), sort(ClesTous0, ClesTous),
-    findall(Res, ( member(Cle, ClesTous),
-                   ( memberchk(Cle-Ls, Groupes) -> true ; Ls = [] ),
-                   findall(O, member(Cle-O, Ouverts), Os), inventaire(Cle, Ls, Os, Res) ), Res0),
-    findall(L, member(res(L, _, _), Res0), LL), append(LL, Lex0), sort(Lex0, Lex),
-    findall(M, member(res(_, M, _), Res0), Ms0), exclude(==(rien), Ms0, Retenus),
-    aggregate_all(count, member(res(_, _, plusieurs), Res0), NPl), compter(compiler_cles_plusieurs_langues, NPl),
+    % les groupes par clé, indexés (la recherche de chaque clé dans les listes entières serait quadratique) ; Ouverts est trié
+    list_to_assoc(Groupes, GA), group_pairs_by_key(Ouverts, OGroupes), list_to_assoc(OGroupes, OA),
+    inventaires(ClesTous, GA, OA, LL, Retenus, NPl),
+    append(LL, Lex0), sort(Lex0, Lex),
+    compter(compiler_cles_plusieurs_langues, NPl),
     aggregate_all(count, member(_-_, Ouverts), NO), compter(compiler_sens_ouverts, NO).
 
-% (un prédicat nommé, non une lambda yall : voir qualifier.pl)
-poser_entree(K-V, A0, A1) :- put_assoc(K, A0, V, A1).
+% l'inventaire de chaque clé, dans l'ordre des clés : les lexicalisations des clés visibles (une liste par clé), les mots retenus, et le
+% nombre de clés qui ont des sens dans plusieurs langues. Une seule récursion, sans la liste intermédiaire des `res/3` copiée deux fois
+% par des findall/3 (sur les clés de toutes les ressources entières, c'était le pic de mémoire du compilateur).
+% (par lots, avec un ramasse-miettes explicite entre deux lots : sur des centaines de milliers de clés, le déclenchement automatique laisse la
+% pile se remplir de déchets jusqu'à sa borne puis lève une erreur de pile alors que les données vivantes n'en tiennent que la moitié)
+inventaires(Cles, GA, OA, LL, Retenus, NPl) :- inventaires_par_lots(Cles, GA, OA, 0, NPl, LL, Retenus).
+
+inventaires_par_lots([], _, _, N, N, [], []) :- !.
+inventaires_par_lots(Cles, GA, OA, N0, N, LL, Retenus) :-
+    (   length(Lot, 25000), append(Lot, Reste, Cles) -> true ; Lot = Cles, Reste = [] ),
+    garbage_collect,
+    inventaires(Lot, GA, OA, 0, NL, LL1, Ret1),
+    N1 is N0 + NL,
+    append(LL1, LL2, LL), append(Ret1, Ret2, Retenus),
+    inventaires_par_lots(Reste, GA, OA, N1, N, LL2, Ret2).
+inventaires([], _, _, N, N, [], []).
+inventaires([Cle|Cles], GA, OA, N0, N, LL, Retenus) :-
+    ( get_assoc(Cle, GA, Ls) -> true ; Ls = [] ),
+    ( get_assoc(Cle, OA, Os) -> true ; Os = [] ),
+    inventaire(Cle, Ls, Os, res(LexK, Ms, Mix)),
+    (   Mix == plusieurs -> N1 is N0 + 1 ; N1 = N0 ),
+    LL = [LexK|LL1], append(Ms, Retenus1, Retenus),
+    inventaires(Cles, GA, OA, N1, N, LL1, Retenus1).
+
+% L'index des entrées par identité e(R,V,I) -> info(Forme, Cle, Langue, Sens), où Sens est [sens-Ss] pour une entrée qui déclare ses sens
+% (DBnary) et [] sinon : seuls ces sens sont consultés plus loin. Il est dans la base de clauses (ei/7, indexée sur l'identité) et non
+% sur la pile : sur les ressources entières, il y a plus d'un million d'entrées, et la pile (bornée) n'a pas la place de cet index à
+% côté des termes de K. Si une identité revient, la dernière entrée l'emporte.
+:- dynamic ei/7.
+indexer_entrees(Termes) :-
+    retractall(ei(_, _, _, _, _, _, _)),
+    forall(( member(E, Termes), E = entree(R, V, I, F, _, A) ),
+           (   cle_de_l_entree(E, K),
+               ( memberchk(langue-L0, A) -> L = L0 ; L = inconnue ),
+               ( memberchk(sens-Ss, A) -> Sn = [sens-Ss] ; Sn = [] ),
+               retractall(ei(R, V, I, _, _, _, _)),
+               assertz(ei(R, V, I, F, K, L, Sn)) )).
+
+info_entree(R, V, I, info(F, K, L, Sn)) :- ei(R, V, I, F, K, L, Sn), !.
+
+% les lexicalisations non rejetées, par clé : [Cle-[lx(Concept, Relation, Forme, Langue, Prov, Classe)...]...]
+groupes_de_lexicalisations(Termes, Env, Groupes) :-
+    findall(Cle-lx(C, Rel, Forme, Langue, Prov, Cls),
+            ( member(relation(Rel, lexicalisation, [E, C], _, ressource_externe, Prov), Termes),
+              E = e(R, V, I), info_entree(R, V, I, info(Forme, Cle, Langue, _)),
+              classe(Rel, Env, Cls), Cls \== rejetee ),
+            CLx0),
+    keysort(CLx0, CLx), group_pairs_by_key(CLx, Groupes).
 
 classe(Rel, Env, Cls) :-
     Env = env(QA, _),
@@ -182,43 +246,65 @@ classe(Rel, Env, Cls) :-
     ).
 
 % les sens ouverts, par clé : Cle-ouvert(Id, Langue)
-sens_ouverts(Termes, EI, Env, Ouverts) :-
+sens_ouverts(Termes, Env, Ouverts) :-
     findall(Cle-ouvert(Id, Langue), member(sens_ouvert_k(_, Cle, _, Langue, Id, _), Termes), Hors),
-    findall(Cle-ouvert(S, fr), sens_dbnary_ouvert(Termes, EI, Env, Cle, S), Db),
+    index_lexicalisations(Termes, Idx),
+    findall(Cle-ouvert(S, fr), sens_dbnary_ouvert(Termes, Idx, Env, Cle, S), Db),
     append(Hors, Db, Os0), sort(Os0, Ouverts).
+
+% L'index des lexicalisations par entrée : e(R,V,I) -> [Relation-Concept] (les relations de lexicalisation d'une ressource externe
+% dont le premier argument est cette entrée), et des alignements : e(R,V,I)-Concept -> [Via]. Sans eux, chaque entrée DBnary
+% parcourrait tous les termes de K (quadratique).
+index_lexicalisations(Termes, idx(Rels, Als)) :-
+    findall(e(R, V, I)-(Rel-C), member(relation(Rel, lexicalisation, [e(R, V, I), C], _, ressource_externe, _), Termes), P0),
+    keysort(P0, P1), group_pairs_by_key(P1, P2), list_to_assoc(P2, Rels),
+    findall((e(R, V, I)-C)-Via, member(alignement(_, R, V, I, _, _, C, _, _, Via), Termes), Q0),
+    keysort(Q0, Q1), group_pairs_by_key(Q1, Q2), list_to_assoc(Q2, Als).
 
 % un sens d'une entrée DBnary nominale (non une traduction) que ne couvre aucune lexicalisation non rejetée de cette entrée.
 % Une entrée sans aucun sens déclaré compte pour un sens ouvert si aucune lexicalisation non rejetée ne la porte.
-sens_dbnary_ouvert(Termes, EI, Env, Cle, Sens) :-
+sens_dbnary_ouvert(Termes, idx(Rels, AlIdx), Env, Cle, Sens) :-
     member(entree(R, V, I, _, _, A), Termes), \+ memberchk(traduction_de-_, A), memberchk(sens-Ss, A),
     ( memberchk(categorie-Cat, A) -> memberchk(Cat, [noun, properNoun, inconnue]) ; true ),
-    get_assoc(e(R, V, I), EI, info(_, Cle, _, _)),
+    info_entree(R, V, I, info(_, Cle, _, _)),
+    (   get_assoc(e(R, V, I), Rels, RCs) -> true ; RCs = [] ),
     findall(C-Via,
-            ( member(relation(Rel, lexicalisation, [e(R, V, I), C], _, ressource_externe, _), Termes),
+            ( member(Rel-C, RCs),
               classe(Rel, Env, Cls), Cls \== rejetee,
-              member(alignement(_, R, V, I, _, _, C, _, _, Via), Termes) ),
+              get_assoc(e(R, V, I)-C, AlIdx, Vias), member(Via, Vias) ),
             Alignes),
     (   Ss == []
     ->  Alignes == [], Sens = I
     ;   findall(S, ( member(_-Via, Alignes), member(T, Via),
-                     get_assoc(e(R, V, T), EI, info(_, _, _, At)), memberchk(sens-Sts, At), member(S, Sts) ),
+                     info_entree(R, V, T, info(_, _, _, At)), memberchk(sens-Sts, At), member(S, Sts) ),
                 Couverts),
         member(Sens, Ss), \+ memberchk(Sens, Couverts)
     ).
 
-% inventaire(+Cle, +Lexicalisations, +SensOuverts, -res(LexicalisationsK, MotRetenu|rien, une|plusieurs))
-inventaire(Cle, Ls, Os, res(LexK, Retenu, Mix)) :-
+% inventaire(+Cle, +Lexicalisations, +SensOuverts, -res(LexicalisationsK, MotsRetenus, une|plusieurs))
+% MotsRetenus : [] si tout l'inventaire est attesté, sinon un mot_retenu_k par catégorie que l'inventaire de la clé contient (une
+% seule, `n`, dans un K de noms : celui de la verticale). L'inventaire est celui de la CLÉ, toutes catégories confondues (§ 7.1,
+% règle 2 : « l'ensemble de ses lexicalisations ») : un verbe proposé retient aussi les noms attestés de la même clé, dans chaque
+% catégorie qui en a un sens, et jamais l'inverse.
+inventaire(Cle, Ls, Os, res(LexK, Retenus, Mix)) :-
     findall(L, member(lx(_, _, _, L, _, _), Ls), Lgs0), findall(L, member(ouvert(_, L), Os), Lgo), append(Lgs0, Lgo, Lgs1), sort(Lgs1, Lgs),
     ( Lgs = [_, _|_] -> Mix = plusieurs ; Mix = une ),
     findall(C, member(lx(C, _, _, _, _, attestee), Ls), Att0), sort(Att0, Att),
     findall(C, ( member(lx(C, _, _, _, _, Cl), Ls), Cl \== attestee ), Non0),
     findall(Id, member(ouvert(Id, _), Os), Op), append(Non0, Op, Non1), sort(Non1, Non),
     (   Non == []
-    ->  Retenu = rien,
-        findall(lexicalisation_k(C, n, Cle, Forme, Langue, Rel, Prov), member(lx(C, Rel, Forme, Langue, Prov, attestee), Ls), LexK0),
+    ->  Retenus = [],
+        findall(lexicalisation_k(C, Cat, Cle, Forme, Langue, Rel, Prov),
+                ( member(lx(C, Rel, Forme, Langue, Prov, attestee), Ls), categorie_du_concept(C, Cat) ), LexK0),
         sort(LexK0, LexK)
-    ;   Retenu = mot_retenu_k(n, Cle, Att, Non), LexK = []
+    ;   findall(Cat, ( ( member(C, Att) ; member(C, Non) ), categorie_du_concept(C, Cat) ), Cats0), sort(Cats0, Cats),
+        findall(mot_retenu_k(Cat, Cle, Att, Non), member(Cat, Cats), Retenus), LexK = []
     ).
+
+% la catégorie du noyau d'un identifiant de sens : le suffixe d'un concept WordNet (`wn30:00001740-v` : v, a, n), `n` pour tout autre
+% (l'AAT, un sens de DBnary, un concept nominal)
+categorie_du_concept(C, Cat) :-
+    (   atom(C), atom_concat('wn30:', Reste, C), sub_atom(Reste, _, 1, 0, P), memberchk(P, [n, v, a]) -> Cat = P ; Cat = n ).
 
 % --- les individus -----------------------------------------------------------------------------------------------------
 % Une clé est ambiguë si plusieurs individus de K la portent, ou si elle est aussi la clé du noyau d'une forme d'origine d'une
@@ -230,10 +316,13 @@ individus_k(_Cfg, Termes, Env, IndsK, Ambigues, Alias, Distincts, DistInd) :-
             IndsK),
     findall(C-I, ( member(individu_k(I, _, Cs), IndsK), member(C, Cs) ), CI0), sort(CI0, CI),
     group_pairs_by_key(CI, Gs),
-    findall(C-R, ( member(entree(R, _, _, F, _, _), Termes), atom(F), cle_noyau:cle_de_nom(F, C) ), CR1),
-    % les sens hors de l'extrait comptent aussi : un lemme qu'une ressource lue en entier porte hors de l'extrait rend la clé ambiguë
-    findall(C-R, ( member(sens_ouvert_k(R, _, F, _, _, _), Termes), atom(F), cle_noyau:cle_de_nom(F, C) ), CR2),
-    append(CR1, CR2, CR0), sort(CR0, CR),
+    (   Gs == []
+    ->  CR = []           % aucun individu : aucune clé à rendre ambiguë (et la clé du noyau de chaque forme n'est pas calculée pour rien)
+    ;   findall(C-R, ( member(entree(R, _, _, F, _, _), Termes), atom(F), cle_noyau:cle_de_nom(F, C) ), CR1),
+        % les sens hors de l'extrait comptent aussi : un lemme qu'une ressource lue en entier porte hors de l'extrait rend la clé ambiguë
+        findall(C-R, ( member(sens_ouvert_k(R, _, F, _, _, _), Termes), atom(F), cle_noyau:cle_de_nom(F, C) ), CR2),
+        append(CR1, CR2, CR0), sort(CR0, CR)
+    ),
     findall(cle_ambigue_k(C, Is, Causes),
             ( member(C-Is, Gs),
               findall(Ca, ( ( Is = [_, _|_], Ca = individus_de_k ) ; member(C-R, CR), Ca = lemme(R) ), Causes0),
@@ -294,8 +383,7 @@ ecrire_atomique(Dossier, Nom, Schema, Termes) :-
     setup_call_cleanup(open(Tmp, write, S, [encoding(utf8)]),
                        forall(member(T, Termes), ecrire_terme(S, T)),
                        close(S)),
-    lire_termes(Tmp, Schema, Relus),
-    (   Relus == Termes -> true
+    (   fichier_egal_aux_termes(Tmp, Schema, Termes) -> true
     ;   delete_file(Tmp),
         throw(error(k_lecture('INV-C2', fichier(Final), aller_retour_different), _))
     ),

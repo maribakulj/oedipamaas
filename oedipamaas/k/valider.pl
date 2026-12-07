@@ -31,6 +31,7 @@
 :- use_module(library(lists)).
 :- use_module(library(apply)).
 :- use_module(library(pairs)).
+:- use_module(library(assoc)).
 :- use_module(library(ordsets)).
 :- use_module(format_k).
 :- use_module(cles).
@@ -39,12 +40,16 @@
 
 valider(Termes, Opts, Violations) :-
     verifier_schema(Termes),
+    % la base de clauses va prendre de la mémoire hors des piles : ramasse-miettes d'abord (la pile est laissée à sa taille :
+    % la rendre obligerait à la redoubler plus tard, en gardant l'ancienne et la nouvelle ensemble)
+    garbage_collect,
     charger_db(Termes),
     option_(historique(Hist), Opts, []),
     option_(declarees(Decl), Opts, []),
     option_(diffusion(Diff), Opts, interne),
     findall(V, regle(Hist, Decl, Diff, V), Vs0),
     sort(Vs0, Violations),
+    liberer_db,
     length(Violations, N), compter(valider_violations, N).
 
 verifier_c3(Termes, Violations) :-
@@ -63,9 +68,23 @@ verifier_schema(Termes) :-
                ) )).
 
 % --- la base indexée -----------------------------------------------------------------------------------------------------
+% Seuls les foncteurs que les règles interrogent (t/1, directement ou par fait_compile/4) sont rangés dans la base : les autres
+% (sens_ouvert_k, sans_appui_k, individus...) ne sont lus par aucune règle, et sur les ressources entières ils font plusieurs
+% centaines de milliers de clauses de plus. Un test (tests/plunit/test_k_echelle.pl) compare cette liste aux t(foncteur(...)) du source.
+foncteurs_interroges([ ressource/6, licence/5, fichier/5, entree/6, cle/5, concept/5, alignement/10, relation/6, vote/6,
+                       qualification/5, jugement/10, postulat/6, k_nomme/6, mode_k/1, mot_retenu_k/4,
+                       inclusion_k/5, lexicalisation_k/7, hierarchie_documentaire_k/4, alias_k/5, distincts_k/5,
+                       distinction_individus_k/5 ]).
+
 charger_db(Termes) :-
     forall(schema(k, F/A, _), ( functor(M, F, A), dynamic(valider_db:F/A), retractall(valider_db:M) )),
-    forall(member(T, Termes), assertz(valider_db:T)).
+    foncteurs_interroges(Fs),
+    forall(( member(T, Termes), functor(T, F, A), memberchk(F/A, Fs) ), assertz(valider_db:T)).
+
+% la base indexée rendue dès que les règles ont tourné (sur les ressources entières, elle fait près de 2 Go de tas, que l'écriture de
+% k.pl qui suit n'a plus à partager)
+liberer_db :-
+    forall(schema(k, F/A, _), ( functor(M, F, A), retractall(valider_db:M) )).
 
 % t(+Motif) : un terme de K qui s'unifie au motif (l'équivalent de member/2 sur la liste, indexé)
 t(P) :- call(valider_db:P).
@@ -118,10 +137,30 @@ id1(V) :-
     t(entree(R, Ve, '', _, _, _)),
     v('INV-ID1', primaire, e(R, Ve, ''), id_origine_vide, V).
 
-% les entrées de même identité, groupées : (R-Ve-I) -> [contenu-IdFichier]
+% les entrées de même identité (R-Ve-I), groupées : (R-Ve-I) -> [contenu-IdFichier], pour les seules identités portées par au moins
+% deux entrées (INV-ID2 et INV-ID3 ne lisent que celles-là : un groupe d'une entrée n'a ni contenus différents ni occurrence
+% au-delà de la première). Les identités répétées sont cherchées d'abord, sur les seules identités ; les contenus (attributs
+% compris) ne sont copiés que pour elles, au lieu des millions d'entrées d'un K entier.
 groupes_d_entrees(Gs) :-
-    findall((R-Ve-I)-(contenu(F, A)-IdF), t(entree(R, Ve, I, F, prov(IdF, _, _), A)), Ps0), keysort(Ps0, Ps),
-    group_pairs_by_key(Ps, Gs).
+    findall(R-Ve-I, t(entree(R, Ve, I, _, _, _)), Ids0), msort(Ids0, Ids),
+    identites_repetees(Ids, Rep),
+    (   Rep == [] -> Gs = []
+    ;   findall(Id-true, member(Id, Rep), RP), list_to_assoc(RP, RA),
+        findall((R-Ve-I)-(contenu(F, A)-IdF),
+                ( t(entree(R, Ve, I, F, prov(IdF, _, _), A)), get_assoc(R-Ve-I, RA, _) ), Ps0),
+        keysort(Ps0, Ps), group_pairs_by_key(Ps, Gs)
+    ).
+
+% les éléments d'une liste triée qui y figurent au moins deux fois (une fois chacun, dans l'ordre)
+identites_repetees([], []).
+identites_repetees([X|T], Rep) :- repetees_apres(T, X, Rep).
+repetees_apres([], _, []).
+repetees_apres([Y|T], X, Rep) :-
+    (   Y == X -> Rep = [X|Rep1], sauter_egaux(T, X, T1), identites_repetees(T1, Rep1)
+    ;   repetees_apres(T, Y, Rep)
+    ).
+sauter_egaux([Y|T], X, T1) :- Y == X, !, sauter_egaux(T, X, T1).
+sauter_egaux(T, _, T).
 
 id2(V) :-
     groupes_d_entrees(Gs),
@@ -211,6 +250,9 @@ famille(R, F) :- ( t(ressource(R, _, _, F0, _, _)) -> F = F0 ; F = inconnue ).
 
 v1(V) :-
     votes_attendus(Attendus),
+    % les couples (clé, concept) attendus, en arbre : « ce vote n'est attendu par personne » ne parcourt pas la liste entière pour chaque
+    % vote (centaines de milliers de votes sur les ressources entières)
+    findall((K0-C0)-vrai, member(att(K0, C0, _, _), Attendus), PairesAtt), list_to_assoc(PairesAtt, AttenduA),
     (   member(att(K, C, Es, Fs), Attendus),
         (   \+ t(vote(_, K, C, _, _, _))
         ->  v('INV-V1', primaire, couple(K, C), vote_absent, V)
@@ -221,7 +263,7 @@ v1(V) :-
                 v('INV-V1', primaire, vote(Id), familles(attendues(Fs), enregistrees(Fs2)), V)
             )
         )
-    ;   t(vote(Id, K, C, _, _, _)), \+ member(att(K, C, _, _), Attendus),
+    ;   t(vote(Id, K, C, _, _, _)), \+ get_assoc(K-C, AttenduA, _),
         v('INV-V1', primaire, vote(Id), vote_sans_alignement(K, C), V)
     ;   % toujours rapportée : un vote qui cite une entrée orpheline, qu'il en cite d'autres de la même famille ou non
         t(vote(Id, _, _, Es1, _, _)), member(E, Es1), r1_primaire(E),
