@@ -13,6 +13,9 @@
 % --- ce qu'on construit --------------------------------------------------------------------------------------------------
 config(nom_de_la_configuration, 'ci 0.1').
 config(pivot, wordnet30).
+% un EXTRAIT des ressources (tests/donnees_ci/) : le périmètre n'est pas l'intégralité de ce que les ressources diraient ; le K déclare donc
+% lexique_partiel/1 pour chacune des langues du noyau (NOYAU_0_4.md, point 13, INV-K6) ; donc vrai.
+config(perimetre_restreint, true).
 config(familles_editoriales, [wordnet, thesaurus]).      % une lecture de ces ressources est une décision éditoriale (§ 3.1)
 config(jugements, 'jugements_ci.pl').                    % relatif à ce fichier
 config(redaction_fichier, 'configs/ci.pl').

@@ -83,9 +83,13 @@ volumineuses. Elle a deux jobs.
 - `chaine-complete-sur-extraits` : la chaîne complète sur de petits extraits **redistribuables** (`tests/donnees_ci/`, moins de 2 Mo ;
   la licence de chacun est dans son dossier et dans `tests/donnees_ci/LICENCES.md`) : base compilée
   (`outils/ci/construire_base_ci.sh`), K (`swipl oedipamaas/k/construire.pl --config oedipamaas/k/configs/ci.pl --sortie DOSSIER`,
-  lancé depuis la racine du dépôt), lecteur UDPipe, commande publique sur dix descriptions (cinq françaises, cinq anglaises, écrites
-  pour ce jeu), validateur du protocole, preuves vérifiées. Elle ne dit rien de la justesse ni de la couverture des codes.
-  Un prérequis absent y est un échec (`OEDIPAMAAS_CI_CHAINE=1`), jamais un saut.
+  lancé depuis la racine du dépôt), lecteur UDPipe, commande publique (noyau 0.4, protocole 1.1) sur dix descriptions (cinq françaises,
+  cinq anglaises, écrites pour ce jeu), validateur du protocole, preuves vérifiées. Elle ne dit rien de la justesse ni de la couverture
+  des codes. Un prérequis absent y est un échec (`OEDIPAMAAS_CI_CHAINE=1`), jamais un saut. Le jeu étant un extrait, le K de la CI déclare
+  `perimetre_restreint` (un lexique partiel pour le français et l'anglais) et porte `usage(tests)` (la commande ne l'accepte qu'avec
+  `--k-essai`) ; les trois maillons dérivés du code de la base de la CI (`libelles_lus`, `definitions_index`, `requetes_index`) sont produits
+  par `outils/base/reconstruire_chaine.pl --tout --udpipe`, puis contrôlés (`--controle`), et le lot est refusé (`index_perime`) si l'un manque
+  de son empreinte de code.
 
 Le lecteur : les modèles d'UDPipe (CC BY-NC-SA 4.0) ne se redistribuent pas. Le job compile UDPipe depuis son commit épinglé
 (`a0e72fc`, mis en cache) et télécharge les deux modèles depuis LINDAT à chaque exécution, avec contrôle de l'empreinte SHA-256

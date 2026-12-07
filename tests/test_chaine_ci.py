@@ -1,6 +1,6 @@
 """La chaîne complète sur les EXTRAITS redistribuables de tests/donnees_ci/ (jamais sur les ressources intégrales).
 
-    base compilée (outils/ci/construire_base_ci.sh)  ->  lecteur (UDPipe)  ->  commande publique (noyau 0.3)  ->  protocole 1.0
+    base compilée (outils/ci/construire_base_ci.sh)  ->  lecteur (UDPipe)  ->  commande publique (noyau 0.4)  ->  protocole 1.1
 
 Ce que ce test établit, et ce qu'il ne dit pas :
   - il établit que la chaîne fonctionne de bout en bout sur dix descriptions (cinq françaises, cinq anglaises) : la base se
@@ -9,8 +9,11 @@ Ce que ce test établit, et ce qu'il ne dit pas :
   - il ne dit RIEN de la justesse des codes rendus ni de la couverture : l'Iconclass, WordNet et WOLF sont des extraits, les
     libellés d'Iconclass sont lus par UDPipe 1 (la base intégrale utilise Stanza), les liens morphosémantiques de Princeton ne
     sont pas redistribués. La qualification se fait sur la campagne intégrale (outils/campagne_integrale.sh).
-  - le français : la commande lit WOLF (connaissances_fr) et rend des codes ; K, lui, ne fait voir aucun mot français au noyau en
-    mode `attestees_seules` (tests/plunit/test_k_ci.pl, qui le constate sans l'affaiblir).
+  - le français : la commande lit WOLF (K historique par défaut) et rend des codes ; le K de la CI (construit depuis les mêmes extraits,
+    usage `tests`, accepté par `--k-essai` seulement) est lu par un lot distinct ; ses sens français visibles sont ceux que ses jugements
+    d'essai attestent (tests/plunit/test_k_ci.pl, qui le constate sans l'affaiblir).
+  - la chaîne de fraîcheur de la base (docs/INSTALLATION.md, « La chaîne de la base ») : la commande n'accepte la base de la CI que si ses
+    trois maillons portent l'empreinte du code qui les a produits ; une chaîne périmée est refusée (`index_perime`, code 2), sans dérogation.
 
 Les valeurs attendues viennent du protocole (docs/INTEGRATION_NOYAU.md), jamais de la sortie du moteur.
 
@@ -34,6 +37,7 @@ CONSTRUIRE_BASE = RACINE / "outils" / "ci" / "construire_base_ci.sh"
 COMMANDE = RACINE / "oedipamaas" / "socle" / "commande.pl"
 PROTOCOLE_PL = RACINE / "oedipamaas" / "socle" / "protocole.pl"
 ENV = {**os.environ, "LANG": "C.UTF-8", "LC_ALL": "C.UTF-8"}
+ENV.pop("OEDIPAMAAS_INDEX_PERIME", None)        # la dérogation (chaîne périmée acceptée) n'a pas sa place ici : la chaîne de la CI est contrôlée en entier
 OBLIGATOIRE = os.environ.get("OEDIPAMAAS_CI_CHAINE") == "1"
 
 # les modèles de docs/INSTALLATION.md (UD 2.5, LINDAT) : leur empreinte
@@ -139,7 +143,7 @@ def test_la_commande_sur_le_lot_rend_le_code_0_et_une_ligne_par_document(chaine)
     p, lignes, _ = chaine["lot"][0]
     assert p.returncode == 0, p.stdout + p.stderr
     assert [l["document"] for l in lignes] == [d["id"] for d in chaine["entree"]]
-    assert all(l["protocole"] == "1.0" for l in lignes)
+    assert all(l["protocole"] == "1.1" for l in lignes)      # NOYAU_0_4.md, § 7
     assert all(l["erreur"] is None for l in lignes), [(l["document"], l["erreur"]) for l in lignes if l["erreur"]]
     # le récapitulatif sur la sortie standard : dix documents, aucune erreur
     recap = json.loads(p.stdout.strip().splitlines()[-1])
@@ -147,7 +151,7 @@ def test_la_commande_sur_le_lot_rend_le_code_0_et_une_ligne_par_document(chaine)
     # § 3 : SORTIE.manifeste.json (comptes, versions, coûts par phase)
     manifeste = json.loads(chaine["lot"][0][2].with_suffix(".manifeste.json").read_text(encoding="utf-8"))
     assert manifeste["documents"] == 10 and manifeste["erreurs"] == 0 and manifeste["incomplets"] == 0
-    assert manifeste["protocole"] == "1.0"
+    assert manifeste["protocole"] == "1.1"
 
 
 def test_toute_sortie_est_conforme_au_validateur_du_protocole(chaine):
@@ -159,13 +163,18 @@ def test_toute_sortie_est_conforme_au_validateur_du_protocole(chaine):
 
 
 def test_la_sortie_dit_ce_qu_elle_est(chaine):
-    """§ 3, E9 : la qualification est obligatoire ; le noyau 0.3 se dit non qualifié pour la production."""
+    """§ 3, E9 : la qualification est obligatoire ; le noyau 0.4 se dit non qualifié pour la production (NOYAU_0_4.md, § 7 :
+    `raisonneur` noyau-0.4, `versions.k_mode`, `versions.langues` ; `versions.reglages.index_perime` absent d'une chaîne à jour)."""
+    langue_de = {d["id"]: d["langue"] for d in chaine["entree"]}
     for l in chaine["lot"][0][1]:
-        assert l["raisonneur"] == "noyau-0.3"
+        assert l["raisonneur"] == "noyau-0.4"
         assert "non qualifié pour la production" in l["qualification"]
         assert isinstance(l["complet"], bool)
         v = l["versions"]
-        assert v["noyau"] == "noyau 0.3"
+        assert v["noyau"] == "noyau 0.4"
+        assert v["k_mode"]["mode"] == "historique" and v["k_mode"]["usage"] == "normal"      # le K par défaut : l'adaptateur historique
+        assert v["langues"]["texte"] == langue_de[l["document"]] and v["langues"]["requete"] == langue_de[l["document"]]
+        assert "index_perime" not in v["reglages"]
         assert "udpipe" in v["analyseur"]
         # le lecteur est celui dont l'empreinte est déclarée (docs/INSTALLATION.md)
         for sha in MODELES_ATTENDUS.values():
@@ -177,7 +186,7 @@ def test_le_mode_texte_donne_une_ligne_sur_la_sortie_standard(chaine):
     p = lancer(["--base", str(chaine["base"]), "--texte", "A hermit prays beside a sleeping lion.", "--langue", "en"])
     assert p.returncode == 0, p.stdout + p.stderr
     ligne = json.loads(p.stdout.strip().splitlines()[-1])
-    assert ligne["protocole"] == "1.0" and ligne["erreur"] is None
+    assert ligne["protocole"] == "1.1" and ligne["erreur"] is None
     assert valider_lignes(chaine["dossier"], "texte", [ligne]) == [[]]
 
 
@@ -241,6 +250,46 @@ def test_chaque_notation_rendue_existe_dans_la_base_de_la_ci(chaine):
         for c in l["codes"]:
             base = c["notation"]
             assert f"n('{base}')." in texte or "(" in base, f"{l['document']} : {base} n'est pas dans l'extrait d'Iconclass"
+
+
+# --- 2 bis. la fraîcheur de la chaîne, et le K de la CI --------------------------------------------------------------------------
+
+@pytest.mark.parametrize("maillon", ["libelles_lus", "definitions_index", "requetes_index"])
+def test_une_chaine_dont_un_maillon_n_a_pas_son_empreinte_de_code_est_refusee(chaine, maillon):
+    """docs/INSTALLATION.md, « La chaîne de la base » : la commande refuse (`index_perime`, code 2) un maillon sans PRODUIT.code.empreinte ;
+    la base de la CI, elle, porte les trois (la construction l'a contrôlée) et a été acceptée par le lot."""
+    for m in ("libelles_lus", "definitions_index", "requetes_index"):
+        assert (chaine["base"] / f"{m}.code.empreinte").is_file(), f"{m}.code.empreinte manquant dans la base de la CI"
+    copie = chaine["dossier"] / f"base_sans_{maillon}"
+    shutil.copytree(chaine["base"], copie)
+    (copie / f"{maillon}.code.empreinte").unlink()
+    p = lancer(["--base", str(copie), "--texte", "A lion.", "--langue", "en"])
+    assert p.returncode == 2, (maillon, p.returncode, p.stderr[-500:])
+    assert "index_perime" in p.stderr and f"{maillon}.code.empreinte" in p.stderr
+
+
+def test_le_lot_avec_le_k_de_la_ci_est_refuse_sans_k_essai_et_conforme_avec(chaine):
+    """Le K construit depuis les extraits (oedipamaas/k/configs/ci.pl) porte usage(tests) : la commande le refuse sans `--k-essai`
+    (`k_d_essai_refuse`, code 2) ; avec, le lot est traité, conforme au protocole, et chaque ligne dit son K, son mode et son usage."""
+    k = chaine["dossier"] / "k_ci"
+    r = subprocess.run(["swipl", str(RACINE / "oedipamaas" / "k" / "construire.pl"), "--config", "oedipamaas/k/configs/ci.pl",
+                        "--sortie", str(k)], capture_output=True, text=True, cwd=RACINE, env=ENV, timeout=900)
+    assert r.returncode == 0, r.stdout[-2000:] + r.stderr[-2000:]
+    entree = DONNEES / "textes" / "descriptions.jsonl"
+    sans = lancer(["--base", str(chaine["base"]), "--k", str(k), "--texte", "A lion.", "--langue", "en"])
+    assert sans.returncode == 2 and "k_d_essai_refuse" in sans.stderr, (sans.returncode, sans.stderr[-500:])
+    sortie = chaine["dossier"] / "sortie_k_ci.jsonl"
+    p = lancer(["--base", str(chaine["base"]), "--k", str(k), "--k-essai", "--entree", str(entree), "--sortie", str(sortie)])
+    assert p.returncode == 0, p.stdout + p.stderr
+    lignes = lire_jsonl(sortie)
+    assert [l["document"] for l in lignes] == [d["id"] for d in chaine["entree"]]
+    assert all(l["erreur"] is None for l in lignes)
+    assert valider_lignes(chaine["dossier"], "lot_k_ci", lignes) == [[] for _ in lignes]
+    for l in lignes:
+        v = l["versions"]
+        assert v["k"].startswith("k_ci_0_1 ; noyau 0.4 ; "), v["k"]
+        assert v["k_mode"] == {"mode": "attestees_seules", "options": [], "usage": "tests"}, v["k_mode"]
+        assert "index_perime" not in v["reglages"]
 
 
 # --- 3. le français : l'état actuel, dit tel quel ---------------------------------------------------------------------------

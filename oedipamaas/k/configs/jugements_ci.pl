@@ -3,8 +3,9 @@
 % Ce sont des jugements D'ESSAI : leurs sources (`fixture_*`) sont des relecteurs de test, pas des personnes, et le K construit porte
 % donc usage(tests). Ils ne disent rien de la justesse des connaissances ; ils font passer à la chaîne chacune de ses règles de
 % qualification (attestation concordante, rejet, contestation, adjudication, autre périmètre) sur de vraies lignes de WOLF et de DBnary.
-% Choisis pour ne PAS rendre visibles les mots français : l'inventaire d'un mot comprend tous ses sens, dans les ressources lues en
-% entier (§ 7.1, règle 2), et aucun mot de ces extraits n'a tous les siens attestés par ces jugements.
+% Aucun mot de ces extraits n'a tous ses sens attestés par ces jugements : chaque mot attesté reste un mot retenu (§ 7.1, règle 2). Depuis la 0.4
+% (NOYAU_0_4.md, point 10), un mot retenu garde ses sens attestés : lion, félin, licorne et agneau (par adjudication) ont donc un sens français visible,
+% et lui seul ; aucun autre sens français n'est visible (tests/plunit/test_k_ci.pl).
 
 % une attestation, avec un second avis concordant : le français « lion » désigne le lion (félin)
 jugement(j_lion, lexicalisation(wolf, '02129165-n/lion', 'wn30:02129165-n'), attestee, personne(fixture_a), relecture_de_test,
