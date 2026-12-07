@@ -169,6 +169,30 @@ gardé plus haut, pour l'histoire.
     - **Les tables à clé non close.** Une table n'est lue ni écrite que pour une clé close : une clé à variable libre se
       calcule sans table.
 
+## Lectures de l'orchestrateur sur la négation nue (07/12, après le banc `test_negation_nue_04`)
+
+Le banc de la négation nue (une négation d'un type sans coréférence : « pas de lionne ») a été écrit d'après le contrat.
+Cinq questions de lecture en sont sorties. Aucune ne change le contrat ; elles fixent sa lecture.
+
+- **N1. Un individu nommé n'échappe pas à une négation nue.** « Elsa, une lionne ; pas de lionne » : la négation nue
+  porte sur tout référent de sa classe (NOYAU.md, § 1.1), nommé ou non. La décision de la propriétaire du 06/12 (« un
+  individu nommé ne ferme pas le domaine ; le monde reste ouvert par défaut ») dit qu'un nom ne clôt pas le domaine des
+  individus. Elle ne dit pas qu'un individu nommé est soustrait à une négation que le texte énonce. Le texte est donc
+  contradictoire sur Elsa, comme sur tout référent.
+- **N2. La réfutation reste locale.** Le noyau réfute référent par référent (§ 4.4 de NOYAU.md, `refutation(Sigma, …)`) ;
+  il ne rend pas de réfutation globale (σ vide) pour une requête à variable. La réfutation globale du langage de
+  référence (`LANGAGE_REFERENCE.md`, § 3.13, D1) reste propre à ce langage. Les rapprocher serait un changement de
+  contrat, non décidé.
+- **N3. Le même mot polysémique, affirmé et nié, ne donne pas une négation certaine.** « un lion ; pas de lion », avec
+  deux sens non reliés : le couple des deux sens distincts n'est pas relié, donc la négation n'est pas certaine (§ 3.3,
+  « pour chaque couple (n, s) »). C'est la supervaluation de D30 : rien dans le texte n'établit que les deux occurrences
+  ont le même sens. Le statut est `etablie_sous_hypotheses` avec `negation_autre_sens`, non `contradictoire`.
+- **N4. INC-2 emploie la classe « certaine » du § 3.3.** « L'assertion de chaque occurrence, prise au sens S0, n'est pas
+  niée de façon certaine » : « de façon certaine » est la classe certaine du § 3.3, appliquée au nœud S0. « un puma ;
+  pas de félin » (félin exhaustif attesté) viole INC-2 au sens S0 du puma : le statut est `non_certifiee`.
+- **N5. Le contenu de `Partiel` n'est pas normatif.** NOYAU.md, § 4.4 en donne le sens (« quels atomes ont un appui
+  positif quelque part »), non le format. Il n'est pas testé et ne sert à aucune conclusion.
+
 ## 0. Écarts à des textes existants, et pourquoi
 
 - **E1. `K:sens/3` devient `K:sens/4` (langue), et les inventaires sont par (langue, catégorie, mot)** (P4). Cela
