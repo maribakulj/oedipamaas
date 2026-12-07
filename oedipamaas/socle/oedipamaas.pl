@@ -24,6 +24,9 @@
     dossier de modèles, --stanza DOSSIER ou OEDIPAMAAS_STANZA (aucun chemin par défaut) ; OEDIPAMAAS_REFONTE,
     OEDIPAMAAS_SURETE (le lecteur). BASE : le dossier de la base compilée (iconclass.qlf, wordnet.qlf, ressources.qlf,
     requetes_index.pl, que charger_requetes/2 charge par un requetes_index.qlf du même dossier : régénéré s'il est périmé).
+    L'index doit avoir été compilé par le code chargé (requetes_index.code.empreinte, outils/requetes/compiler_tout.pl) : sinon la
+    commande le refuse (index_perime, code 2), sauf OEDIPAMAAS_INDEX_PERIME=accepter (une expérience : chaque résultat porte alors
+    versions.reglages.index_perime ; docs/INSTALLATION.md).
     (ce module est aussi une bibliothèque : analyser_documents/3 est l'ancien chemin T1/T2, inchangé ; commande.pl n'est
     que le point d'entrée)
 */
@@ -31,6 +34,7 @@
                         texte_et_titre/3,      % +Document, -Texte analysé, -Fin du titre (0 sans titre)
                         main/1,                % +Argv : la commande (socle/commande.pl)
                         charger_requetes/2,    % +Base, -Statut : requetes_index par son .qlf (valide, ou régénéré)
+                        controler_index_requetes/1,  % +Base : l'index a été produit par le code chargé, ou refus (index_perime)
                         code_de_sortie/2       % +Lignes, -Code : 1 si un document est en erreur_interne ou sortie_non_conforme
                       ]).
 :- encoding(utf8).
@@ -60,6 +64,7 @@
 :- use_module(library(solution_sequences)).
 :- use_module(protocole).
 :- use_module(sortie_noyau).
+:- use_module(empreinte_code).
 
 
 version_moteur('1.0.0-j1').
@@ -266,9 +271,11 @@ executer(Opts, Code) :-
     % (code 2), avant tout document
     ( Raisonneur == noyau -> choisir_k(Opts, KInfo) ; KInfo = aucun ),
     Ctx = ctx{base: Base, raisonneur: Raisonneur, genre: G, budget: Budget, delai: Delai, diagnostic: Diag, k: KInfo},
-    catch(lancer(Mode, L, Ctx, Code),
-          error(existence_error(reglage, Nom), _),
-          echec_d_usage("le réglage ~w est requis (--stanza DOSSIER)", [Nom])).
+    catch(catch(lancer(Mode, L, Ctx, Code),
+                error(existence_error(reglage, Nom), _),
+                echec_d_usage("le réglage ~w est requis (--stanza DOSSIER)", [Nom])),
+          error(index_perime(_, TexteRefus), _),
+          echec_nomme(index_perime, "~s", [TexteRefus])).
 
 % --- Le K du noyau -------------------------------------------------------------------------------------------------------------
 %
@@ -392,6 +399,7 @@ mesure_mur(Goal, Ms) :- get_time(T0), once(Goal), get_time(T1), Ms is round((T1 
 charger_noyau(Base) :- charger_noyau(Base, [], aucun).
 charger_noyau(Base, Langues) :- charger_noyau(Base, Langues, aucun).
 charger_noyau(Base, Langues, KInfo) :-
+    controler_index_requetes(Base),
     charger_ressources(Base),
     (   current_predicate(requetes_index:requete_compilee/8) -> true
     ;   directory_file_path(Base, 'ressources.qlf', R), load_files(R, [redefine_module(true)]),
@@ -402,6 +410,59 @@ charger_noyau(Base, Langues, KInfo) :-
     codage:indexer,
     installer_mesures,
     echauffer_noyau(Langues, KInfo).
+
+% --- L'index a été produit par le code chargé ------------------------------------------------------------------------------------
+%
+% Le point d'entrée unique du chargement de l'index pour la commande et le codage est charger_noyau/3 ; il appelle d'abord
+% controler_index_requetes/1 (la commande lance charger_noyau/3 pour tout lot qui a un document valide ; codage.pl et
+% sortie_noyau.pl ne chargent rien, ils lisent requetes_index:requete_compilee/8 que charger_noyau/3 a chargé). L'index porte
+% l'empreinte du code qui l'a compilé (requetes_index.code.empreinte, écrit par outils/requetes/compiler_tout.pl : empreinte_code.pl) ;
+% si elle diffère du code du dépôt chargé, ou si l'index n'en porte pas (un index antérieur au contrôle), l'index est REFUSÉ :
+% l'exception error(index_perime(Raison, Texte), _) (la commande : code de sortie 2, « index_perime ») nomme les fichiers qui
+% diffèrent et la commande de reconstruction. Aucun repli.
+%
+% Dérogation, pour une expérience : OEDIPAMAAS_INDEX_PERIME=accepter. L'index est alors servi, un avertissement est écrit sur la
+% sortie d'erreur, et chaque résultat de la commande porte versions.reglages.index_perime (protocole 1.1 : champ facultatif ; docs/
+% NOYAU_0_4.md, § 7). Toute autre valeur non vide de la variable est une erreur (domain_error). Un index à jour n'est jamais marqué,
+% même si la variable est posée.
+
+:- multifile prolog:message//1.
+prolog:message(error(index_perime(_, Texte), _)) --> [ 'index_perime : ~s'-[Texte] ].
+
+controler_index_requetes(Base) :-
+    must_be(atom, Base),
+    nb_setval(index_perime, aucun),
+    index_perime_accepte(Accepte),
+    directory_file_path(Base, 'requetes_index.pl', Src),
+    (   exists_file(Src) -> true ; throw(error(existence_error(file, Src), context(controler_index_requetes/1, 'requetes_index.pl de la base'))) ),
+    empreinte_requetes(Base, ShaSource0), atom_string(ShaSource, ShaSource0),
+    racine_du_depot(Racine),
+    controler_code_index(Base, Racine, ShaSource, Verdict),
+    (   Verdict == ok -> true
+    ;   Verdict = perime(Raison),
+        texte_du_refus(Base, Raison, Texte),
+        (   Accepte == true
+        ->  marque_de_derogation(Raison, Marque),
+            nb_setval(index_perime, Marque),
+            format(user_error, "avertissement : OEDIPAMAAS_INDEX_PERIME=accepter : ~s~n", [Texte])
+        ;   throw(error(index_perime(Raison, Texte), context(controler_index_requetes/1, Texte)))
+        )
+    ).
+
+% la variable d'environnement : absente ou vide = refuser ; « accepter » = passer outre ; toute autre valeur est une erreur
+index_perime_accepte(Accepte) :-
+    (   getenv('OEDIPAMAAS_INDEX_PERIME', V), V \== ''
+    ->  (   V == accepter -> Accepte = true
+        ;   domain_error('OEDIPAMAAS_INDEX_PERIME : « accepter » (ou absente)', V)
+        )
+    ;   Accepte = false
+    ).
+
+% la marque que la sortie porte (versions.reglages.index_perime) : une chaîne non vide, qui dit pourquoi l'index n'est pas celui du code
+marque_de_derogation(fichiers_differents(Ds), M) :- !,
+    findall(L, ( member(R-E, Ds), format(string(L), "~w (~w)", [R, E]) ), Ls),
+    atomic_list_concat(Ls, ', ', Liste), format(string(M), "accepté malgré : fichiers différents : ~w", [Liste]).
+marque_de_derogation(Raison, M) :- format(string(M), "accepté malgré : ~w", [Raison]).
 
 % --- requetes_index par son .qlf -------------------------------------------------------------------------------------------------
 %
@@ -686,8 +747,9 @@ versions_du_chemin(Ctx, Vs, V0) :-
 % tout réglage qui change la sortie (E10) : OEDIPAMAAS_REFONTE, OEDIPAMAAS_SURETE, OEDIPAMAAS_ANCRAGE (v1 : l'ancien ancrage),
 % OEDIPAMAAS_SANS_SENS (sans la couche de sens, T1/T2), OEDIPAMAAS_SENS_EN (premier : un seul sens de WordNet, mesure),
 % le genre par défaut, le budget, le délai et la garde dure
-reglages(Ctx, _{refonte: Refonte, genre_par_defaut: G, surete: Surete, budget: B, delai_ms: D, garde_ms: Garde,
-                delai_doux: DelaiDoux, ancrage: Ancrage, sans_sens: SansSens, sens_en: SensEn}) :-
+reglages(Ctx, Reglages) :-
+    R0 = _{refonte: Refonte, genre_par_defaut: G, surete: Surete, budget: B, delai_ms: D, garde_ms: Garde,
+           delai_doux: DelaiDoux, ancrage: Ancrage, sans_sens: SansSens, sens_en: SensEn},
     % le délai doux est transmis au noyau (l'option echeance(T) de satisfaire_lot/5) ; la baseline n'a pas de délai doux
     ( get_dict(raisonneur, Ctx, noyau) -> DelaiDoux = "noyau" ; DelaiDoux = "aucun" ),
     ( getenv('OEDIPAMAAS_ANCRAGE', v1) -> Ancrage = "v1" ; Ancrage = "defaut" ),
@@ -699,10 +761,15 @@ reglages(Ctx, _{refonte: Refonte, genre_par_defaut: G, surete: Surete, budget: B
     (   getenv('OEDIPAMAAS_SURETE', V), V \== ''
     ->  atomic_list_concat(As, ',', V), maplist([A, S]>>atom_string(A, S), As, Surete)
     ;   Surete = []
-    ).
+    ),
+    % l'index accepté par dérogation (OEDIPAMAAS_INDEX_PERIME=accepter) marque chaque résultat ; absent sinon (champ facultatif)
+    (   nb_current(index_perime, Marque), Marque \== aucun -> Reglages = R0.put(index_perime, Marque) ; Reglages = R0 ).
 
 % les règles du chemin du noyau : l'empreinte des sources du lecteur, du noyau, du vérificateur et de la commande, et celle
 % de l'index des requêtes compilées de la base (qui n'a pas de manifeste)
+% Les sources du compilateur de l'index (requetes_iconclass.pl, definitions.pl, libelles_iconclass.pl, arbre.pl, compiler_tout.pl…)
+% n'y sont pas : la commande ne les exécute pas, elle lit l'index qu'elles ont produit (identifié par `requetes`). Le lien entre l'index et
+% ce code est contrôlé au chargement (controler_index_requetes/1 : requetes_index.code.empreinte), non par cette empreinte.
 regles_noyau(Base, _{regles: Regles, requetes: Req}) :-
     module_property(oedipamaas, file(F)), file_directory_name(F, Dir),
     file_directory_name(Dir, Racine), directory_file_path(Racine, k, DirK),

@@ -465,6 +465,10 @@ pas `alias` (dans les deux sens). Comme au § 3.2 :
 `noyau-0.3`) ; `qualification.postulats` (nouveau) liste les postulats employés par ses preuves (une conclusion par
 convention reste identifiable). Exploitabilité inchangée : un `conditionnel` n'est jamais exploitable automatiquement.
 
+Champ facultatif : `versions.reglages.index_perime` (chaîne non vide), présent seulement quand la commande a servi, par la dérogation
+`OEDIPAMAAS_INDEX_PERIME=accepter`, un index des requêtes que le code chargé n'a pas compilé (la chaîne dit pourquoi) ; absent
+sinon. Un client qui ne le connaît pas l'ignore (champ ajouté : version mineure). Voir `docs/INSTALLATION.md`.
+
 ## 8. Les tranches
 
 **Tranche 1** (langue, `fondement/2`, exhaustivité ; `sens`, `sous`, `inclus`).

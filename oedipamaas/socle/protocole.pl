@@ -5,7 +5,8 @@
     Deux versions. La 1.1 est celle que la commande écrit (raisonneur « noyau-0.4 », ou « historique-t1t2 ») ; la 1.0
     (raisonneur « noyau-0.3 », ou « historique-t1t2 ») reste valide : un document dit sa version par `protocole`, et il est
     contrôlé selon elle. Ce que la 1.1 ajoute (version mineure : champs ajoutés, vocabulaire étendu) : versions.k_mode et
-    versions.langues ; des hypothèses {nature, contenu} dont celles de connaissance portent aussi fait, provenance,
+    versions.langues ; versions.reglages.index_perime (facultatif : l'index servi n'est pas celui que le code chargé compile,
+    par dérogation) ; des hypothèses {nature, contenu} dont celles de connaissance portent aussi fait, provenance,
     conditions ; la liste fermée de six natures ; qualification.connaissances_non_attestees et connaissances_contestees en
     listes (null reste réservé à noyau-0.3) ; qualification.postulats ; diagnostic.preuves_avant_interruption (Q3).
 
@@ -342,7 +343,7 @@ versions_noyau(D, Ch, X, E) :-
 % les réglages : le délai, le budget et la garde sont toujours donnés ; la garde vaut 2 * delai_ms + 5000 (4e précision) ;
 % les autres réglages qui changent la sortie (E10) sont facultatifs
 c_reglages(Ch, R, E) :-
-    objet(Ch, R, [refonte, genre_par_defaut, surete, budget, delai_ms, garde_ms, delai_doux], [ancrage, sans_sens, sens_en], E).
+    objet(Ch, R, [refonte, genre_par_defaut, surete, budget, delai_ms, garde_ms, delai_doux], [ancrage, sans_sens, sens_en, index_perime], E).
 c_reglages(Ch, R, E) :- enfant(Ch, R, delai_doux, c_delai_doux, E).
 c_reglages(Ch, R, E) :- enfant(Ch, R, refonte, t_bool, E).
 c_reglages(Ch, R, E) :- enfant(Ch, R, genre_par_defaut, genre_ch, E).
@@ -357,6 +358,9 @@ c_reglages(Ch, R, E) :-
 c_reglages(Ch, R, E) :- enfant(Ch, R, ancrage, t_chaine, E).
 c_reglages(Ch, R, E) :- enfant(Ch, R, sans_sens, t_bool, E).
 c_reglages(Ch, R, E) :- enfant(Ch, R, sens_en, t_chaine, E).
+% index_perime : présent seulement si la commande a servi un index que le code chargé n'a pas compilé (OEDIPAMAAS_INDEX_PERIME=accepter) ;
+% la chaîne dit pourquoi (oedipamaas.pl, controler_index_requetes/1)
+c_reglages(Ch, R, E) :- enfant(Ch, R, index_perime, t_chaine, E).
 genre_ch(Ch, X, E) :- genres(Gs), t_vocabulaire(Gs, Ch, X, E).
 % le délai doux : transmis au noyau (échéance de satisfaire_lot/5), ou aucun (la baseline : interruption dure)
 c_delai_doux(Ch, X, E) :- t_vocabulaire_chaines(["noyau", "aucun"], Ch, X, E).
