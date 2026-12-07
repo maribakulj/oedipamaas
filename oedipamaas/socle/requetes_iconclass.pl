@@ -28,7 +28,9 @@
     « hermit reading » ; un lemme de verbe qui n'est pas un lemme verbal, « spinn »). Chaque correction est tracée dans les
     raisons : gerondif_reecrit(Forme, Lemme) rend la compilation partielle (une réécriture n'est pas une lecture littérale) ;
     lemme_corrige(Forme, Avant, Apres) est une NOTE (analyse_corrigee:note/1) : elle ne rend pas la compilation partielle, une
-    compilation « compilee » peut donc porter des notes.
+    compilation « compilee » peut donc porter des notes. Quand la règle s'abstient (le nom pourrait être le patient du
+    gérondif, ou la réécriture perdrait une condition : analyse_corrigee/4), l'analyse d'origine est lue et la trace
+    gerondif_non_reecrit(patient_possible | perte(Liste)) est aussi une note.
 */
 :- module(requetes_iconclass, [ compiler/3 ]).
 :- encoding(utf8).
@@ -131,10 +133,55 @@ compiler_(N, L, classe, classe, F, Fn, Rs) :- !,
     findall(R, ( member(Cs-_-S, Alts), mots_non_couverts(L, [phrase(S)], Cs, Rm), member(R, Rm) ), Rs1),
     append([Rs0, Rs1, Rg, Rp], Rs2), sort(Rs2, Rs).
 
-partie(N, L, Net, Ph) :- libelles_lus:partie(N, L, 1, _, Net, _, Ph0), !, analyse_corrigee(L, Ph0, Ph).
+partie(N, L, Net, Ph) :- libelles_lus:partie(N, L, 1, _, Net, _, Ph0), !, analyse_corrigee(L, Net, Ph0, Ph).
 
-% l'analyse du libellé, corrigée avant d'être lue (analyse_corrigee.pl : gérondif étiqueté nom, lemme verbal)
-analyse_corrigee(L, Ph0, Ph) :- analyse_corrigee:corriger_analyse(L, Ph0, Ph).
+% l'analyse du libellé, corrigée avant d'être lue (analyse_corrigee.pl : gérondif étiqueté nom, lemme verbal). Une
+% réécriture de gérondif ne doit perdre aucune condition (C1) : chaque mot plein du libellé (nom, verbe, adjectif) et chaque
+% préposition qui portait un lien doit contribuer à la requête comme avant ou mieux. Sinon la règle s'abstient pour la
+% définition entière : l'analyse d'origine est gardée (le lemme verbal seul est corrigé), avec la trace
+% gerondif_non_reecrit(perte(Liste)) ; Liste dit les mots et les liens perdus
+analyse_corrigee(L, Net, Ph0, Ph) :-
+    analyse_corrigee:corriger_analyse(L, Ph0, Ph1),
+    (   analyse_corrigee:gerondifs_reecrits(Ph1)
+    ->  analyse_corrigee:sans_gerondif(Ph0, Ph1, none, PhS),
+        contributions(L, Net, PhS, Avant),
+        (   catch(contributions(L, Net, Ph1, Apres), _, fail)
+        ->  pertes_de_contribution(Avant, Apres, Pertes)
+        ;   Pertes = [lecture_impossible]
+        ),
+        (   Pertes == [] -> Ph = Ph1
+        ;   analyse_corrigee:sans_gerondif(Ph0, Ph1, Pertes, Ph)
+        )
+    ;   Ph = Ph1
+    ).
+
+% les contributions d'une lecture : les mots pleins couverts par un atome (m(Début), le début du mot en caractères, qui ne
+% change pas par la réécriture), les prépositions et conjonctions qui portent un lien de relation, avec le complément qu'elles
+% relient (r(Mot, Complément)), les rôles et leur participant (ro(Rôle, Participant)). Les variables se nomment par le mot
+% (e_1_5 : le mot 5 de la phrase 1) : elles ne changent pas par la réécriture
+contributions(L, Net, Ph, Cts) :-
+    graphe(_, L, Net, Ph, Fs), graphe_requete(Fs, Ph, all, Cs, _),
+    findall(m(D)-F, ( member(phrase(Ms), Ph), member(M, Ms), M = mot(_, F, _, C, _, _, _, D, _),
+                      memberchk(C, ['NOUN', 'VERB', 'ADJ', 'PROPN']), \+ definitions:mot_ferme(F), \+ metalangage_mot(F),
+                      mot_couvert(L, Ph, Cs, M) ), Ms0),
+    findall(r(R, E)-R, ( member(relation(_, R, E), Cs), atom(R) ), Rs0),
+    findall(ro(R, E)-R, member(role(_, R, E), Cs), Ro0),
+    append([Ms0, Rs0, Ro0], Cts0), sort(Cts0, Cts).
+mot_couvert(L, Ph, Cs, M) :-
+    (   definitions:lemme(L, M, W), \+ \+ ( couvert(Cs, W) ; couvert_soude(Ph, Cs, W) ; singulier_de(L, W, Sg), couvert(Cs, Sg) )
+    ->  true
+    ;   M = mot(_, F, _, _, _, _, _, _, _), downcase_atom(F, Wf), couvert(Cs, Wf)
+    ).
+
+% ce qui contribuait avant et ne contribue plus après ; une préposition dont le lien est lu comme un rôle du MÊME complément
+% (« in the wilderness » : relation -> rôle lieu de wilderness) contribue toujours
+pertes_de_contribution(Avant, Apres, Pertes) :-
+    findall(P, ( member(C-P, Avant), \+ memberchk(C-_, Apres), \+ remplace(C, Apres) ), Ps),
+    sort(Ps, Pertes).
+remplace(r(P, E), Apres) :- role_de_preposition(P, Ro), memberchk(ro(Ro, E)-_, Apres).
+role_de_preposition(P, lieu) :- interpretation:lieu_case(P).
+role_de_preposition(P, instrument) :- interpretation:instrument_case(P).
+role_de_preposition(P, agent) :- interpretation:agent_case(P).
 
 graphe(_, L, Net, Ph, Fs) :- interpretation:interpreter(Net, L, description, Ph, Fs).
 
@@ -302,13 +349,13 @@ noms(N, L, Ks) :- definitions:definition(N, L, def(_, Ex, _, _, _)), member(un_d
 % les aspects d'une notation à personne (« - miraculous activities and events ») : le graphe de chaque partie de gabarit
 aspects(N, L, Gs, Rs) :-
     findall(F-Ra, ( libelles_lus:partie(N, L, R, gabarit, Net, _, Ph0), R > 1, \+ definitions:lettres_doublees(Net),
-                    analyse_corrigee(L, Ph0, Ph), graphe(N, L, Net, Ph, Fs), graphe_requete(Fs, Ph, all, Cs, Ra0), Cs \== [],
+                    analyse_corrigee(L, Net, Ph0, Ph), graphe(N, L, Net, Ph, Fs), graphe_requete(Fs, Ph, all, Cs, Ra0), Cs \== [],
                     et_ou_un(Cs, F), Ra = [aspect_non_lie_a_la_personne|Ra0] ), Ps),
     pairs_keys_values(Ps, Gs0, Rss), renommer_aspects(Gs0, 1, Gs), append(Rss, Rs1),
     % une partie de gabarit dont la lecture ne donne aucune condition (« ~ cold », un adjectif seul) n'est pas lue :
     % la requête n'en dit pas tout
     findall(aspect_non_lu(Net), ( libelles_lus:partie(N, L, R, gabarit, Net, _, Ph0), R > 1,
-                                  \+ definitions:lettres_doublees(Net), analyse_corrigee(L, Ph0, Ph),
+                                  \+ definitions:lettres_doublees(Net), analyse_corrigee(L, Net, Ph0, Ph),
                                   graphe(N, L, Net, Ph, Fs),
                                   graphe_requete(Fs, Ph, all, [], _),
                                   mots_non_couverts(L, Ph, [], [_|_]) ), Rs2),

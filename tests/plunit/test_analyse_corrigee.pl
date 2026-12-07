@@ -7,6 +7,7 @@
     Les cas positifs : les défauts nommés par l'étude (dc-007, dc-008, mn-001, mn-018, pi-018, pi-014, rq-018…). Les cas
     négatifs : « painting », « wedding », « building », « clothing », un gérondif dans une composition réellement nominale
     (« wedding feast », « oil painting », « bird watching »), un nom qui n'est pas un agent, deux lemmes, aucun lemme.  */
+:- use_module(library(yall)).   % chargé avant, comme dans le moteur : la correction ne doit pas dépendre des lambdas
 :- use_module('../../oedipamaas/socle/analyse_corrigee').
 :- use_module('../../oedipamaas/socle/requetes_iconclass').
 :- use_module('../../oedipamaas/socle/interpretation').
@@ -14,7 +15,7 @@
 :- use_module(library(lists)).
 :- encoding(utf8).
 
-:- dynamic wordnet:s/6, wordnet:lexfile/2, wordnet:hyp/2, wordnet:ins/2, wordnet:exc/3, ressources:wolf/2,
+:- dynamic wordnet:s/6, wordnet:lexfile/2, wordnet:hyp/2, wordnet:ins/2, wordnet:exc/3, wordnet:fr/3, ressources:wolf/2,
            libelles_lus:partie/7.
 
 % le petit lexique : s(synset, numéro du mot, mot, catégorie, rang du sens, occurrences), lexfile(synset, fichier), exc(cat, forme, lemme)
@@ -25,7 +26,7 @@ lexique([
     s(209, 1, paint, v, 1, 5), s(210, 1, build, v, 1, 5), s(211, 1, spin, v, 1, 5), s(212, 1, flog, v, 1, 5),
     s(213, 1, enthrone, v, 1, 5), s(214, 1, slay, v, 1, 5), s(215, 1, clothe, v, 1, 5), s(216, 1, dry, v, 1, 5),
     s(217, 1, dream, v, 1, 5), s(218, 1, worship, v, 1, 5), s(219, 1, preach, v, 1, 5), s(220, 1, watch, v, 1, 5),
-    s(221, 1, close, v, 1, 5), s(222, 1, carve, v, 1, 5), s(223, 1, dye, v, 1, 5),
+    s(221, 1, close, v, 1, 5), s(222, 1, carve, v, 1, 5), s(223, 1, dye, v, 1, 5), s(224, 1, hunt, v, 1, 5), s(225, 1, burn, v, 1, 5), s(227, 1, sail, v, 1, 5), s(227, 2, cruise, v, 1, 5),
     exc(v, dove, dive), exc(v, dropping, drop), s(222, 2, dive, v, 1, 5), exc(v, dying, die), exc(v, spinning, spin), exc(v, slain, slay), exc(v, flogged, flog), exc(v, worshipping, worship),
     % noms agents (premier sens : une personne ou un animal)
     s(301, 1, hermit, n, 1, 5), lexfile(301, 'noun.person'), s(302, 1, centaur, n, 1, 5), lexfile(302, 'noun.person'),
@@ -41,7 +42,18 @@ lexique([
     s(322, 1, 'Diana', n, 1, 5), lexfile(322, 'noun.person'), s(323, 1, droppings, n, 1, 5), lexfile(323, 'noun.substance'),
     s(324, 1, dove, n, 1, 5), lexfile(324, 'noun.animal'), s(325, 1, clothes, n, 1, 5), lexfile(325, 'noun.artifact'),
     s(326, 1, drop, v, 1, 5), s(327, 1, slain, n, 1, 5), lexfile(327, 'noun.group'),
-    s(319, 1, king, n, 1, 5), lexfile(319, 'noun.person'),
+    s(319, 1, king, n, 1, 5), lexfile(319, 'noun.person'), s(343, 1, banquet, n, 1, 5), lexfile(343, 'noun.event'), s(344, 1, mark, n, 1, 5), lexfile(344, 'noun.artifact'), s(345, 1, 'Roland', n, 1, 5), lexfile(345, 'noun.person'),
+    % noms propres : personnes au premier sens (WordNet les écrit avec la majuscule) ; « Paris » : la ville d'abord ; « Mark » : sens commun d'abord
+    s(330, 1, 'Salome', n, 1, 5), lexfile(330, 'noun.person'), s(331, 1, 'Herod', n, 1, 5), lexfile(331, 'noun.person'),
+    s(332, 1, 'Jerome', n, 1, 5), lexfile(332, 'noun.person'), s(333, 1, 'John', n, 1, 5), lexfile(333, 'noun.person'),
+    s(334, 1, 'Baptist', n, 1, 5), lexfile(334, 'noun.person'), s(335, 1, 'Evangelist', n, 1, 5), lexfile(335, 'noun.person'),
+    s(336, 1, 'Paris', n, 1, 5), lexfile(336, 'noun.location'), s(337, 2, 'Paris', n, 2, 5), lexfile(337, 'noun.person'),
+    s(338, 1, 'Mark', n, 1, 5), lexfile(338, 'noun.person'),
+    s(339, 1, wizard, n, 1, 5), lexfile(339, 'noun.artifact'), s(340, 2, wizard, n, 2, 5), lexfile(340, 'noun.person'),
+    s(341, 1, lion, n, 1, 5), lexfile(341, 'noun.animal'), s(342, 2, lion, n, 2, 5), lexfile(342, 'noun.person'),
+    % les cadres verbaux (fr(synset, numéro du mot, cadre) ; 0 : tous les mots du synset) : 2 « Somebody ----s », 8 « Somebody ----s something »
+    fr(201, 0, 8), fr(202, 0, 8), fr(203, 0, 2), fr(204, 0, 2), fr(205, 0, 2), fr(206, 0, 2), fr(209, 0, 8), fr(217, 0, 2),
+    fr(219, 0, 2), fr(219, 0, 8), fr(224, 0, 8), fr(225, 1, 8), fr(227, 2, 8),
     % noms en -ing
     s(401, 1, reading, n, 1, 5), lexfile(401, 'noun.cognition'), s(402, 1, shooting, n, 1, 5), lexfile(402, 'noun.act'),
     s(403, 1, dying, n, 1, 5), lexfile(403, 'noun.time'), s(404, 1, standing, n, 1, 5), lexfile(404, 'noun.state'),
@@ -54,8 +66,10 @@ lexique([
     s(418, 1, 'writing desk', n, 1, 5), lexfile(418, 'noun.artifact') ]).
 
 avec_lexique :-
-    forall(member(F, [s/6, lexfile/2, hyp/2, ins/2, exc/3]), ( F = N/A, functor(H, N, A), retractall(wordnet:H) )),
+    forall(member(F, [s/6, lexfile/2, hyp/2, ins/2, exc/3, fr/3]), ( F = N/A, functor(H, N, A), retractall(wordnet:H) )),
     lexique(Fs), forall(member(F, Fs), assertz(wordnet:F)).
+% le même lexique sans les cadres verbaux : la base de WordNet du moteur n'a pas wordnet:fr/3 (doute, la règle s'abstient)
+sans_cadres :- retractall(wordnet:fr(_, _, _)).
 
 % une phrase : liste de Forme-Lemme-Categorie-Tete-Relation (les positions en caractères sont fictives : 10 par mot)
 analyse(Specs, [phrase(Ms)]) :-
@@ -139,28 +153,26 @@ test(pi014_deux_compounds_noms_propres) :-
     corrige(Ph0, Ph), mot_(Ph, 5, mot(_, _, stand, 'VERB', _, 1, acl, _, _)), mot_(Ph, 1, mot(_, _, _, _, _, 0, root, _, _)),
     mot_(Ph, 4, mot(_, _, _, _, _, 1, flat, _, _)).
 
-% rq-018 « John the Baptist preaching » : le gérondif est en appos du premier nom propre ; « Baptist » le prend en acl
+% rq-018 « John the Baptist preaching » : le gérondif est en appos du premier nom propre ; « Baptist » le prend en acl. « preach » a
+% un cadre transitif dans WordNet (le test de ce cas : unité agent_et_patient) ; la structure est donc vérifiée avec « kneeling »
 test(rq018_apposition) :-
     analyse([f('John', 'John', 'PROPN', 0, root), f(the, the, 'DET', 4, det), f('Baptist', 'Baptist', 'PROPN', 4, compound),
-            f(preaching, preaching, 'NOUN', 1, appos)], Ph0),
-    corrige(Ph0, Ph), mot_(Ph, 4, mot(_, _, preach, 'VERB', _, 3, acl, _, _)), mot_(Ph, 3, mot(_, _, _, _, _, 1, appos, _, _)),
+            f(kneeling, kneeling, 'NOUN', 1, appos)], Ph0),
+    corrige(Ph0, Ph), mot_(Ph, 4, mot(_, _, kneel, 'VERB', _, 3, acl, _, _)), mot_(Ph, 3, mot(_, _, _, _, _, 1, appos, _, _)),
     mot_(Ph, 2, mot(_, _, _, _, _, 3, det, _, _)).
 
 % un nom commun dont le premier sens est une personne est un agent possible
 test(personne_nom_commun) :-
     analyse([f(man, man, 'NOUN', 2, compound), f(dying, die, 'NOUN', 0, root)], Ph0),
     corrige(Ph0, Ph), mot_(Ph, 2, mot(_, _, die, 'VERB', _, 1, acl, _, _)).
-% un nom propre inconnu de WordNet est un agent possible ; un nom propre qui y est une personne aussi
-test(nom_propre_inconnu) :-
-    analyse([f('Belial', 'Belial', 'PROPN', 2, compound), f(dancing, dancing, 'NOUN', 0, root)], Ph0),
-    corrige(Ph0, Ph), mot_(Ph, 2, mot(_, _, dance, 'VERB', _, 1, acl, _, _)).
+% un nom propre dont WordNet fait une personne au premier sens est un agent possible
 test(nom_propre_personne_dans_wordnet) :-
     analyse([f('Diana', 'Diana', 'PROPN', 2, compound), f(dancing, dancing, 'NOUN', 0, root)], Ph0),
     corrige(Ph0, Ph), mot_(Ph, 2, mot(_, _, dance, 'VERB', _, 1, acl, _, _)).
 
 % la correction ne dépend pas du nombre de gérondifs : deux phrases d'une analyse, deux réécritures
 test(deux_phrases) :-
-    analyse([f(hermit, hermit, 'NOUN', 2, compound), f(reading, reading, 'NOUN', 0, root)], [P1]),
+    ph_dc007([P1]),
     analyse([f(knight, knight, 'NOUN', 2, compound), f(dreaming, dreaming, 'NOUN', 0, root)], [P2]),
     corrige([P1, P2], [phrase(A), phrase(B)]),
     memberchk(mot(2, _, read, 'VERB', _, 1, acl, _, _), A), memberchk(mot(2, _, dream, 'VERB', _, 1, acl, _, _), B).
@@ -193,8 +205,8 @@ test(oil_reading) :- nul([f(oil, oil, 'NOUN', 2, compound), f(reading, reading, 
 test(tonsure_standing_nmod) :-
     nul([f(priest, priest, 'NOUN', 0, root), f(with, with, 'ADP', 5, case), f(a, a, 'DET', 5, det), f(tonsure, tonsure, 'NOUN', 5, compound),
          f(standing, standing, 'NOUN', 1, nmod)]).
-% un animal n'est pas un agent retenu : « bird hunting », « bird dying » disent autre chose que « un oiseau qui chasse »
-test(animal_pas_agent) :- nul([f(bird, bird, 'NOUN', 2, compound), f(dying, die, 'NOUN', 0, root)]).
+% « bird hunting » : l'oiseau est un animal (agent possible), mais « hunt » est transitif et le gérondif n'a pas de dépendant :
+% l'oiseau peut être le patient (la chasse aux oiseaux) ; voir l'unité agent_et_patient
 % un nom propre que WordNet réduit à une date ou à un lieu n'est pas un agent (« Friday evening », « Rome burning »)
 test(date_pas_agent) :- nul([f('Friday', 'Friday', 'PROPN', 2, compound), f(dancing, dancing, 'NOUN', 0, root)]).
 test(lieu_pas_agent) :- nul([f('Rome', 'Rome', 'PROPN', 2, compound), f(dancing, dancing, 'NOUN', 0, root)]).
@@ -202,6 +214,10 @@ test(lieu_pas_agent) :- nul([f('Rome', 'Rome', 'PROPN', 2, compound), f(dancing,
 test(terme_d_une_preposition) :-
     nul([f('Francis', 'Francis', 'PROPN', 0, root), f(of, of, 'ADP', 4, case), f('Assisi', 'Assisi', 'PROPN', 4, compound),
          f(preaching, preaching, 'NOUN', 1, nmod)]).
+% le même cas avec un nom qui est un agent et un gérondif intransitif : seule la préposition écarte la règle
+test(terme_d_une_preposition_agent_possible) :-
+    nul([f('Francis', 'Francis', 'PROPN', 0, root), f(of, of, 'ADP', 4, case), f('Herod', 'Herod', 'PROPN', 4, compound),
+         f(kneeling, kneeling, 'NOUN', 1, nmod)]).
 % un nom dont WordNet lexicalise le pluriel (« droppings ») est un nom : « man dropping »
 test(pluriel_lexicalise) :- nul([f(man, man, 'NOUN', 2, compound), f(dropping, dropping, 'NOUN', 0, root)]).
 % un composé que WordNet lexicalise (ici « man watching », fictif ; « bird watching » dans WordNet) est un nom
@@ -307,3 +323,190 @@ test(traces_par_segment, Rs == [lemme_corrige(spinning, spinn, spin)]) :-
     analyse_corrigee:reecritures(Ph, [0], Rs).
 
 :- end_tests(traces).
+
+% --- C1 : la réécriture ne perd aucune condition ----------------------------------------------------------------------------
+
+:- begin_tests(perte_de_condition).
+
+% la définition entière : l'analyse corrigée par requetes_iconclass:analyse_corrigee/4 (la réécriture, puis la comparaison des contributions)
+corrigee(Specs, Texte, Ph0, Ph) :-
+    analyse(Specs, Ph0), avec_lexique, nb_setval(definitions_langue, en),
+    requetes_iconclass:analyse_corrigee(en, Texte, Ph0, Ph).
+mot_trait(Ph, I, K, V) :- mot_(Ph, I, mot(_, _, _, _, Tr, _, _, _, _)), memberchk(K=V, Tr).
+
+% « hermit reading in the wilderness » : « in » devient le rôle lieu, rien n'est perdu : la réécriture est gardée
+test(rien_de_perdu_la_reecriture_est_gardee) :-
+    corrigee([f(hermit, hermit, 'NOUN', 2, compound), f(reading, reading, 'NOUN', 0, root), f(in, in, 'ADP', 5, case),
+              f(the, the, 'DET', 5, det), f(wilderness, wilderness, 'NOUN', 2, nmod)], 'hermit reading in the wilderness', _, Ph),
+    mot_trait(Ph, 2, 'Reecrit', gerondif), \+ mot_trait(Ph, 2, 'NonReecrit', _).
+
+% « hermit reading in the wilderness, kneeling » : « kneeling », participe d'un gérondif nom, était une propriété ; sous un
+% verbe le lecteur ne la lit plus : un mot plein perdu, la règle s'abstient pour la définition entière
+test(mot_plein_perdu_abstention) :-
+    corrigee([f(hermit, hermit, 'NOUN', 2, compound), f(reading, reading, 'NOUN', 0, root), f(in, in, 'ADP', 5, case),
+              f(the, the, 'DET', 5, det), f(wilderness, wilderness, 'NOUN', 2, nmod), f(',', ',', 'PUNCT', 7, punct),
+              f(kneeling, kneel, 'VERB', 2, acl)], 'hermit reading in the wilderness, kneeling', Ph0, Ph),
+    Ph = [phrase(Ms)], Ph0 = [phrase(Ms0)],
+    \+ mot_trait(Ph, 2, 'Reecrit', gerondif),
+    mot_(Ph, 2, mot(2, reading, reading, 'NOUN', _, 0, root, _, _)),          % l'analyse d'origine est rendue
+    mot_trait(Ph, 2, 'NonReecrit', perte(Pertes)), memberchk(kneeling, Pertes),
+    maplist([A, B]>>( A = mot(I, F, L, C, _, H, R, D, Fi), B = mot(I, F, L, C, _, H, R, D, Fi) ), Ms0, Ms).
+% la trace est une note : l'abstention rend la compilation à ce qu'elle était sans la règle
+test(mot_plein_perdu_trace) :-
+    corrigee([f(hermit, hermit, 'NOUN', 2, compound), f(reading, reading, 'NOUN', 0, root), f(in, in, 'ADP', 5, case),
+              f(the, the, 'DET', 5, det), f(wilderness, wilderness, 'NOUN', 2, nmod), f(',', ',', 'PUNCT', 7, punct),
+              f(kneeling, kneel, 'VERB', 2, acl)], 'hermit reading in the wilderness, kneeling', _, Ph),
+    analyse_corrigee:reecritures(Ph, all, Rs),
+    memberchk(gerondif_non_reecrit(perte(P)), Rs), memberchk(kneeling, P),
+    \+ memberchk(gerondif_reecrit(_, _), Rs),
+    analyse_corrigee:note(gerondif_non_reecrit(perte(P))).
+
+% « Salome dancing during the banquet » : la préposition « during » portait le lien (relation) et ne porte plus rien sous un verbe
+test(preposition_perdue_abstention) :-
+    corrigee([f('Salome', 'Salome', 'PROPN', 2, compound), f(dancing, dancing, 'NOUN', 0, root), f(during, during, 'ADP', 5, case),
+              f(the, the, 'DET', 5, det), f(banquet, banquet, 'NOUN', 2, nmod)], 'Salome dancing during the banquet', _, Ph),
+    mot_(Ph, 2, mot(2, dancing, dancing, 'NOUN', _, 0, root, _, _)),
+    mot_trait(Ph, 2, 'NonReecrit', perte(Pertes)), memberchk(during, Pertes), \+ memberchk(banquet, Pertes).
+% « Salome dancing by the banquet » : l'agent existe après la réécriture (Salome), mais « by » ne donne aucun rôle à « banquet » :
+% le rôle d'un autre participant ne remplace pas le lien perdu
+test(preposition_perdue_malgre_un_autre_role_de_meme_classe) :-
+    corrigee([f('Salome', 'Salome', 'PROPN', 2, compound), f(dancing, dancing, 'NOUN', 0, root), f(by, by, 'ADP', 5, case),
+              f(the, the, 'DET', 5, det), f(banquet, banquet, 'NOUN', 2, nmod)], 'Salome dancing by the banquet', _, Ph),
+    mot_(Ph, 2, mot(2, dancing, dancing, 'NOUN', _, 0, root, _, _)),
+    mot_trait(Ph, 2, 'NonReecrit', perte(Pertes)), memberchk(by, Pertes).
+% la même phrase avec « before » : le lien devient un rôle... « before » est une préposition de lieu ; rien n'est perdu
+test(preposition_de_lieu_gardee) :-
+    corrigee([f('Salome', 'Salome', 'PROPN', 2, compound), f(dancing, dancing, 'NOUN', 0, root), f(before, before, 'ADP', 4, case),
+              f('Herod', 'Herod', 'PROPN', 2, nmod)], 'Salome dancing before Herod', _, Ph),
+    mot_trait(Ph, 2, 'Reecrit', gerondif).
+
+% l'abstention vaut pour la définition entière : un autre gérondif réécrit sans perte est rendu à l'analyse d'origine, tracé de même
+test(abstention_de_la_definition_entiere) :-
+    corrigee([f('Salome', 'Salome', 'PROPN', 2, compound), f(dancing, dancing, 'NOUN', 0, root), f(during, during, 'ADP', 5, case),
+              f(the, the, 'DET', 5, det), f(banquet, banquet, 'NOUN', 2, nmod), f(',', ',', 'PUNCT', 9, punct),
+              f(hermit, hermit, 'NOUN', 8, compound), f(reading, reading, 'NOUN', 2, conj)],
+             'Salome dancing during the banquet, hermit reading', _, Ph),
+    \+ mot_trait(Ph, 2, 'Reecrit', gerondif), \+ mot_trait(Ph, 8, 'Reecrit', gerondif).
+
+% un adjectif perdu (« bearded » : une propriété du gérondif nom, plus lue sous un verbe) est un mot plein perdu
+test(adjectif_perdu_abstention) :-
+    corrigee([f(hermit, hermit, 'NOUN', 2, compound), f(reading, reading, 'NOUN', 0, root), f(in, in, 'ADP', 5, case),
+              f(the, the, 'DET', 5, det), f(wilderness, wilderness, 'NOUN', 2, nmod), f(',', ',', 'PUNCT', 7, punct),
+              f(bearded, bearded, 'ADJ', 2, amod)], 'hermit reading in the wilderness, bearded', _, Ph),
+    mot_trait(Ph, 2, 'NonReecrit', perte(Pertes)), memberchk(bearded, Pertes).
+
+% deux gérondifs : l'un écarté (patient possible), l'autre réécrit puis rendu pour une perte : chacun garde sa trace
+test(patient_possible_et_perte_dans_une_definition) :-
+    corrigee([f(hermit, hermit, 'NOUN', 2, compound), f(hunting, hunting, 'NOUN', 0, root), f(',', ',', 'PUNCT', 5, punct),
+              f('Salome', 'Salome', 'PROPN', 5, compound), f(dancing, dancing, 'NOUN', 2, conj), f(during, during, 'ADP', 8, case),
+              f(the, the, 'DET', 8, det), f(banquet, banquet, 'NOUN', 5, nmod)],
+             'hermit hunting, Salome dancing during the banquet', _, Ph),
+    mot_trait(Ph, 2, 'NonReecrit', patient_possible), mot_trait(Ph, 5, 'NonReecrit', perte(_)),
+    \+ mot_trait(Ph, 5, 'Reecrit', gerondif), \+ mot_trait(Ph, 2, 'Reecrit', gerondif).
+
+% une analyse que la règle ne touche pas n'est pas comparée : la sortie est l'entrée
+test(rien_a_comparer) :-
+    corrigee([f(a, a, 'DET', 2, det), f(hermit, hermit, 'NOUN', 0, root)], 'a hermit', Ph0, Ph), Ph == Ph0.
+
+:- end_tests(perte_de_condition).
+
+% --- C2 : un agent possible est une garde positive ; le nom ne doit pas pouvoir être le patient -----------------------------------
+
+:- begin_tests(agent_et_patient).
+
+% le nom devant un gérondif intransitif (sans dépendant) : réécrit
+rec(Specs, Ph) :- analyse(Specs, Ph0), corrige(Ph0, Ph).
+reecrit(Specs) :- rec(Specs, Ph), mot_(Ph, 2, mot(_, _, _, 'VERB', Tr, _, acl, _, _)), memberchk('Reecrit'=gerondif, Tr).
+abstenu(Specs, Raison) :-
+    analyse(Specs, Ph0), corrige(Ph0, Ph), Ph = [phrase(Ms)], Ph0 = [phrase(Ms0)],
+    maplist([mot(I, F, L, C, _, H, R, D, Fi), mot(I, F, L, C, _, H, R, D, Fi)]>>true, Ms, Ms0),
+    mot_(Ph, 2, mot(_, _, _, 'NOUN', Tr, _, _, _, _)), memberchk('NonReecrit'=Raison, Tr).
+sans_trace(Specs) :- analyse(Specs, Ph0), corrige(Ph0, Ph), Ph == Ph0.
+
+% (a) l'agent : premier sens (rang 1) personne ou animal
+test(personne_rang_1) :- reecrit([f(hermit, hermit, 'NOUN', 2, compound), f(dying, die, 'NOUN', 0, root)]).
+test(animal_rang_1_gerondif_intransitif) :- reecrit([f(lion, lion, 'NOUN', 2, compound), f(dying, die, 'NOUN', 0, root)]).
+test(nom_propre_personne_rang_1) :- reecrit([f('Mark', 'Mark', 'PROPN', 2, compound), f(dying, die, 'NOUN', 0, root)]).
+% un nom propre absent de WordNet (« Gibeon », « Zoar ») : le doute, la règle se tait, sans trace
+test(nom_propre_absent_de_wordnet) :-
+    sans_trace([f('Gibeon', 'Gibeon', 'PROPN', 2, compound), f(dying, die, 'NOUN', 0, root)]).
+test(nom_commun_absent_de_wordnet) :-
+    sans_trace([f(gibbet, gibbet, 'NOUN', 2, compound), f(dying, die, 'NOUN', 0, root)]).
+% un nom dont un autre sens passe d'abord (« Paris » : la ville ; « wizard » : l'artéfact) : le doute
+test(sens_plus_frequent_hors_personne_nom_propre) :-
+    sans_trace([f('Paris', 'Paris', 'PROPN', 2, compound), f(dying, die, 'NOUN', 0, root)]).
+test(sens_plus_frequent_hors_personne_nom_commun) :-
+    sans_trace([f(wizard, wizard, 'NOUN', 2, compound), f(dying, die, 'NOUN', 0, root)]).
+% un titre ne dit pas l'agent : le nom propre qui le suit le dit ; sans lui, le doute
+test(titre_seul) :- sans_trace([f('St', 'St', 'PROPN', 2, compound), f(dying, die, 'NOUN', 0, root)]).
+test(titre_et_nom_inconnu) :-
+    sans_trace([f('St', 'St', 'PROPN', 3, compound), f('Gibeon', 'Gibeon', 'PROPN', 1, flat), f(dying, die, 'NOUN', 0, root)]).
+test(titre_et_nom_connu) :-
+    rec([f('St', 'St', 'PROPN', 3, compound), f('Jerome', 'Jerome', 'PROPN', 1, flat), f(dying, die, 'NOUN', 0, root)], Ph),
+    mot_(Ph, 3, mot(_, _, die, 'VERB', Tr, 1, acl, _, _)), memberchk('Reecrit'=gerondif, Tr).
+% plusieurs modificateurs : chacun doit être un agent possible
+test(deux_compounds_dont_un_inconnu) :-
+    sans_trace([f('Gibeon', 'Gibeon', 'PROPN', 3, compound), f('John', 'John', 'PROPN', 3, compound), f(dying, die, 'NOUN', 0, root)]).
+
+% la forme cherchée : le lemme, sinon la forme (lemme erroné de l'analyseur) ; pour un nom propre la majuscule d'abord, sinon la minuscule
+test(forme_quand_le_lemme_est_inconnu) :- reecrit([f(hermit, hermitt, 'NOUN', 2, compound), f(dying, die, 'NOUN', 0, root)]).
+test(nom_propre_connu_en_minuscules) :- reecrit([f('Hermit', 'Hermit', 'PROPN', 2, compound), f(dying, die, 'NOUN', 0, root)]).
+% « Mark » (la personne) n'est pas « mark » (l'artéfact) : la majuscule décide
+test(nom_propre_avec_sa_majuscule_d_abord) :- reecrit([f('Mark', 'Mark', 'PROPN', 2, compound), f(dying, die, 'NOUN', 0, root)]).
+test(nom_commun_mark_est_un_artefact) :- sans_trace([f(mark, mark, 'NOUN', 2, compound), f(dying, die, 'NOUN', 0, root)]).
+
+% (b) le patient : « witch burning », « bird hunting » : transitif, sans dépendant
+test(transitif_sans_dependant_est_patient_possible) :-
+    abstenu([f(hermit, hermit, 'NOUN', 2, compound), f(hunting, hunting, 'NOUN', 0, root)], patient_possible).
+test(animal_transitif_sans_dependant) :-
+    abstenu([f(lion, lion, 'NOUN', 2, compound), f(hunting, hunting, 'NOUN', 0, root)], patient_possible).
+% le gérondif a son propre dépendant : objet, complément prépositionnel
+test(objet_propre) :-
+    reecrit([f(hermit, hermit, 'NOUN', 2, compound), f(hunting, hunting, 'NOUN', 0, root), f(a, a, 'DET', 4, det), f(bird, bird, 'NOUN', 2, obj)]).
+test(complement_prepositionnel_propre) :-
+    reecrit([f(hermit, hermit, 'NOUN', 2, compound), f(hunting, hunting, 'NOUN', 0, root), f(in, in, 'ADP', 4, case), f(wilderness, wilderness, 'NOUN', 2, nmod)]).
+test(complement_oblique_propre) :-
+    reecrit([f(hermit, hermit, 'NOUN', 2, compound), f(hunting, hunting, 'NOUN', 0, root), f(in, in, 'ADP', 4, case), f(wilderness, wilderness, 'NOUN', 2, obl)]).
+test(complement_adverbial_propre) :-
+    reecrit([f(hermit, hermit, 'NOUN', 2, compound), f(hunting, hunting, 'NOUN', 0, root), f(there, there, 'ADV', 2, advmod)]).
+% une ponctuation, un déterminant, une conjonction ne sont pas des dépendants propres
+test(ponctuation_n_est_pas_un_dependant) :-
+    abstenu([f(hermit, hermit, 'NOUN', 2, compound), f(hunting, hunting, 'NOUN', 0, root), f(',', ',', 'PUNCT', 2, punct)], patient_possible).
+% le verbe n'a aucun cadre transitif dans WordNet : le nom ne peut pas être le patient
+test(verbe_intransitif_sans_dependant) :- reecrit([f(hermit, hermit, 'NOUN', 2, compound), f(kneeling, kneeling, 'NOUN', 0, root)]).
+test(verbe_a_cadre_transitif_parmi_d_autres) :-       % « preach » : cadres 2 et 8
+    abstenu([f(hermit, hermit, 'NOUN', 2, compound), f(preaching, preaching, 'NOUN', 0, root)], patient_possible).
+% un cadre qui vaut pour le seul mot numéro 2 du synset (« cruise » et non « sail ») ; un cadre du mot 1 (« burn »)
+test(cadre_d_un_seul_mot_du_synset_est_transitif) :-
+    abstenu([f(hermit, hermit, 'NOUN', 2, compound), f(cruising, cruising, 'NOUN', 0, root)], patient_possible).
+test(cadre_d_un_autre_mot_du_synset_n_est_pas_le_sien) :-
+    reecrit([f(hermit, hermit, 'NOUN', 2, compound), f(sailing, sailing, 'NOUN', 0, root)]).
+test(cadre_du_premier_mot) :-
+    abstenu([f(hermit, hermit, 'NOUN', 2, compound), f(burning, burning, 'NOUN', 0, root)], patient_possible).
+% sans cadres verbaux dans la base, le doute reste : seul un dépendant propre permet de réécrire
+test(sans_cadres_sans_dependant) :-
+    analyse([f(hermit, hermit, 'NOUN', 2, compound), f(kneeling, kneeling, 'NOUN', 0, root)], Ph0),
+    avec_lexique, sans_cadres, analyse_corrigee:corriger_analyse(en, Ph0, Ph),
+    mot_(Ph, 2, mot(_, _, _, 'NOUN', Tr, _, _, _, _)), memberchk('NonReecrit'=patient_possible, Tr).
+test(sans_cadres_avec_dependant) :-
+    analyse([f(hermit, hermit, 'NOUN', 2, compound), f(kneeling, kneeling, 'NOUN', 0, root), f(before, before, 'ADP', 5, case),
+             f(a, a, 'DET', 5, det), f(crucifix, crucifix, 'NOUN', 2, nmod)], Ph0),
+    avec_lexique, sans_cadres, analyse_corrigee:corriger_analyse(en, Ph0, Ph),
+    mot_(Ph, 2, mot(_, _, kneel, 'VERB', _, 1, acl, _, _)).
+
+% la trace : une note (l'analyse d'origine est gardée, la compilation reste ce qu'elle était)
+test(trace_patient_possible) :-
+    rec([f(hermit, hermit, 'NOUN', 2, compound), f(hunting, hunting, 'NOUN', 0, root)], Ph),
+    analyse_corrigee:reecritures(Ph, all, Rs), Rs == [gerondif_non_reecrit(patient_possible)],
+    analyse_corrigee:note(gerondif_non_reecrit(patient_possible)).
+% seul le gérondif écarté porte la trace, aucun autre mot de la phrase
+test(seul_le_gerondif_ecarte_est_marque) :-
+    rec([f(a, a, 'DET', 3, det), f(hermit, hermit, 'NOUN', 3, compound), f(hunting, hunting, 'NOUN', 0, root), f(',', ',', 'PUNCT', 3, punct)], Ph),
+    Ph = [phrase(Ms)],
+    findall(I, ( member(mot(I, _, _, _, Tr, _, _, _, _), Ms), memberchk('NonReecrit'=_, Tr) ), Is), Is == [3],
+    forall(( member(mot(_, _, _, _, Tr, _, _, _, _), Ms), memberchk('NonReecrit'=X, Tr) ), ground(X)).
+test(l_abstention_est_stable) :-         % un second passage ne réécrit pas ce qui a été écarté
+    rec([f(hermit, hermit, 'NOUN', 2, compound), f(hunting, hunting, 'NOUN', 0, root)], Ph1),
+    avec_lexique, analyse_corrigee:corriger_analyse(en, Ph1, Ph2), Ph2 == Ph1.
+
+:- end_tests(agent_et_patient).

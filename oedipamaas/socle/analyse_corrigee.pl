@@ -24,19 +24,31 @@
          personne, corps, groupe), et WordNet n'en lexicalise pas le pluriel (« droppings ») : « painting », « building »,
          « drawing », « carving », « clothing » sont des noms ;
       3. il a pour dépendant un nom en compound qui le précède immédiatement (le dernier mot avant lui est de ce
-         sous-arbre), et ce nom est un agent possible : un nom propre que WordNet ne réduit pas à un lieu ou à une date
-         (« Friday evening », « Rome burning » sont écartés), ou un nom commun dont le PREMIER sens dans WordNet est une
-         personne (hermit, centaur, dragon, knight) ; un animal n'est pas retenu (« bird hunting », « cattle driving » :
-         l'animal est le complément) ; avec plusieurs modificateurs en compound (« St John the Evangelist standing »),
-         tous sont des noms propres ;
+         sous-arbre), et ce nom est un agent possible (garde positive, C2 a) : WordNet le connaît et son PREMIER sens
+         (rang 1, le plus fréquent) est une personne ou un animal. Un nom que WordNet ne connaît pas (« Gibeon »), ou dont
+         un autre sens passe d'abord (« Paris » : la ville ; « Friday », « Rome »), n'est pas retenu. Un titre (« St »,
+         « Saint ») est sauté : le nom propre qui le suit (son flat) est jugé. Avec plusieurs modificateurs en compound
+         (« St John the Evangelist standing »), tous sont des noms propres et chacun est jugé de même ;
       4. le composé « nom + mot » (écrit avec espace, soudé ou à trait d'union) n'est pas un nom de WordNet (« bird
          watching ») ;
       5. le mot n'est pas lui-même modificateur d'un composé (« wedding feast » : le mot est dépendant, non tête) ;
       6. le mot n'a pas de préposition (case) avant le groupe nominal : « St. Francis of Assisi preaching » (le nom en compound
          est le terme de « of » ; le sujet de « preaching » est Francis, non Assisi) et « priest with a tonsure standing ».
+      7. le nom ne peut pas être le PATIENT du gérondif (C2 b : « witch burning », « slave trading », « bird hunting »
+         disent le brûlage des sorcières, le commerce des esclaves, la chasse aux oiseaux) : le gérondif a son propre
+         dépendant (un objet, un complément prépositionnel ou adverbial : obj, iobj, obl, nmod, advmod, xcomp, ccomp), ou son
+         verbe n'a aucun cadre transitif dans WordNet (wordnet:fr/3, numéros de cadre 5, 8 à 11, 14 à 21, 24, 25, 30, 31).
+         La base de WordNet du moteur n'a pas les cadres verbaux : tant que wordnet:fr/3 n'y est pas, le doute reste et seul
+         le dépendant propre permet de réécrire. Sinon le mot garde l'analyse d'origine et le trait NonReecrit=patient_possible.
+      8. la réécriture ne perd aucune condition (C1) : cette condition-là n'est pas vérifiée ici mais par
+         requetes_iconclass:analyse_corrigee/4, qui compare les contributions de la lecture avant et après (mots pleins,
+         prépositions qui portaient un lien, rôles) ; une perte rend l'analyse d'origine pour la définition ENTIÈRE, avec le
+         trait NonReecrit=perte(Liste) sur les gérondifs que la règle avait réécrits (sans_gerondif/4).
 
     La trace : le mot réécrit porte le trait « Reecrit=gerondif » ; requetes_iconclass.pl en fait une raison de la
     compilation (gerondif_reecrit/2), qui garde la définition partielle : une réécriture n'est pas une lecture littérale.
+    Une abstention (7 ou 8) porte « NonReecrit=patient_possible » ou « NonReecrit=perte(Liste) » ; requetes_iconclass.pl en fait
+    une NOTE (gerondif_non_reecrit/1), qui ne change pas le statut : la compilation est celle d'avant la règle.
 
     S2 -- le lemme d'un verbe qui n'est pas un lemme verbal (étude, § 4, S2 : « spinn », « worshipp », « flogge »,
     « enthron », « slain », « cloth »). Un mot VERB dont le lemme n'est pas un verbe de WordNet reçoit le lemme verbal
@@ -52,15 +64,18 @@
     changé. Les lemmes verbaux de WordNet ne jugent que l'anglais.
 
     reecritures(+Phrases, ?Debuts, -Raisons) : les traces d'une analyse corrigée (gerondif_reecrit(Forme, Lemme),
-    lemme_corrige(Forme, Avant, Apres)) ; Debuts : all, ou la liste des débuts de mots (positions en caractères) à retenir.
+    lemme_corrige(Forme, Avant, Apres), gerondif_non_reecrit(patient_possible | perte(Liste))) ; Debuts : all, ou la liste des débuts de mots (positions en caractères) à retenir.
 */
-:- module(analyse_corrigee, [ corriger_analyse/3, reecritures/3, lemmes_verbaux/2, note/1 ]).
+:- module(analyse_corrigee, [ corriger_analyse/3, reecritures/3, lemmes_verbaux/2, note/1,
+                              gerondifs_reecrits/1, sans_gerondif/4 ]).
 :- encoding(utf8).
 :- use_module(library(lists)).
 :- use_module(library(apply)).
 
 % une note de compilation n'est pas une raison de statut : elle trace une correction déterministe
 note(lemme_corrige(_, _, _)).
+% l'abstention de la règle F1 rend l'analyse d'origine : la compilation est celle d'avant la règle, la trace n'en change pas le statut
+note(gerondif_non_reecrit(_)).
 
 corriger_analyse(en, Ph0, Ph) :- !, maplist(phrase_corrigee, Ph0, Ph).
 corriger_analyse(_, Ph, Ph).
@@ -72,13 +87,25 @@ phrase_corrigee(phrase(Ms0), phrase(Ms)) :-
 % --- F1 : les gérondifs étiquetés noms ---------------------------------------------------------------------------------
 
 gerondifs(Ms0, Ms) :-
-    (   member(G, Ms0), candidat(Ms0, G, Plan)
-    ->  reecrire(Ms0, Plan, Ms1), gerondifs(Ms1, Ms)
+    (   member(G, Ms0), \+ non_reecrit(G), candidat(Ms0, G, Plan)
+    ->  (   Plan = plan(IG, V, _, _, _), patient_possible(Ms0, IG, V)
+        ->  marquer(Ms0, IG, patient_possible, Ms1)
+        ;   reecrire(Ms0, Plan, Ms1)
+        ),
+        gerondifs(Ms1, Ms)
     ;   Ms = Ms0
     ).
 
+non_reecrit(mot(_, _, _, _, Tr, _, _, _, _)) :- memberchk('NonReecrit'=_, Tr).
+marquer([], _, _, []).
+marquer([mot(I, F, L, C, Tr, H, R, D, Fi)|Ms0], I, Raison, [mot(I, F, L, C, ['NonReecrit'=Raison|Tr], H, R, D, Fi)|Ms]) :- !,
+    marquer(Ms0, I, Raison, Ms).
+marquer([M|Ms0], I, Raison, [M|Ms]) :- marquer(Ms0, I, Raison, Ms).
+
 % Plan = plan(IG, V, IN, Autres, Ig0) : le gérondif d'identifiant IG, son lemme verbal V, la nouvelle tête nominale IN,
-% les autres modificateurs en compound (réduits à des noms propres), le premier identifiant de la chaîne nominale
+% les autres modificateurs en compound (réduits à des noms propres), le premier identifiant de la chaîne nominale.
+% candidat/3 dit le DOMAINE de la règle ; l'abstention qui reste (le nom pourrait être le patient du gérondif) est
+% patient_possible/3
 candidat(Ms, mot(IG, F, _, 'NOUN', _, HG, RG, _, _), plan(IG, V, IN, Autres, Debut)) :-
     sub_atom(F, _, 3, 0, ing),
     lemme_verbal_de_gerondif(F, V),
@@ -92,9 +119,10 @@ candidat(Ms, mot(IG, F, _, 'NOUN', _, HG, RG, _, _), plan(IG, V, IN, Autres, Deb
     (   member(C, Cs0), C = mot(IC, _, _, _, _, _, _, _, _), sous_arbre(Ms, IC, S), memberchk(IP, S) -> true ),
     (   Cs1 == []
     ->  Autres = [],
-        agent_possible(CN, FN, LN),
+        agents_possibles(Ms, [mot(IN, FN, LN, CN, [], 0, compound, 0, 0)]),
         \+ compose_lexicalise(FN, LN, F)
     ;   forall(member(mot(_, _, _, CC, _, _, _, _, _), [mot(IN, FN, LN, CN, _, _, _, _, _)|Cs1]), CC == 'PROPN'),
+        agents_possibles(Ms, [mot(IN, FN, LN, CN, [], 0, compound, 0, 0)|Cs1]),
         findall(IA, member(mot(IA, _, _, _, _, _, _, _, _), Cs1), Autres)
     ),
     findall(I, ( member(C, [mot(IN, FN, LN, CN, _, _, _, _, _)|Cs1]), C = mot(IC, _, _, _, _, _, _, _, _),
@@ -102,6 +130,38 @@ candidat(Ms, mot(IG, F, _, 'NOUN', _, HG, RG, _, _), plan(IG, V, IN, Autres, Deb
     min_list(Is0, Debut),
     \+ memberchk(HG, Is0),
     \+ ( member(mot(Ic, _, _, _, _, IG, Rc, _, _), Ms), Ic < Debut, rel_de_base(Rc, case) ).
+
+% les modificateurs sont des agents possibles ; un titre (« St », « Saint ») ne dit pas qui est l'agent : le nom propre qui le suit
+% (son flat) le dit, et il faut qu'il y en ait un
+agents_possibles(Ms, Mods) :-
+    findall(N, ( member(mot(I, F, L, C, _, _, _, _, _), Mods),
+                 (   C == 'PROPN', titre(F) -> member(mot(_, Ff, Lf, Cf, _, I, Rf, _, _), Ms), rel_de_base(Rf, flat), \+ titre(Ff),
+                                 N = n(Cf, Ff, Lf)
+                 ;   N = n(C, F, L) ) ), Ns),
+    Ns = [_|_],
+    forall(member(n(C, F, L), Ns), agent_possible(C, F, L)).
+
+titre(F) :- downcase_atom(F, W), memberchk(W, ['st', 'st.', 'saint', 'saints', 'sts', 'sts.']).
+
+% C2 (b) : le nom pourrait être le PATIENT du gérondif (« witch burning », « slave trading », « hermit killing »), sauf si
+% le gérondif a son propre dépendant (un objet, un complément prépositionnel ou adverbial : « hermit reading in the
+% wilderness »), ou si son verbe n'a aucun cadre transitif dans WordNet. Les cadres verbaux (wordnet:fr/3) ne sont pas
+% dans la base de WordNet du moteur : sans eux, le doute reste et seul le dépendant propre permet de réécrire
+patient_possible(Ms, IG, V) :-
+    \+ dependant_propre(Ms, IG),
+    (   cadres_connus -> cadre_transitif(V) ; true ).
+
+cadres_connus :- current_predicate(wordnet:fr/3), wordnet:fr(_, _, _), !.
+
+dependant_propre(Ms, IG) :-
+    member(mot(_, _, _, _, _, IG, R, _, _), Ms), rel_de_base(R, Rb),
+    memberchk(Rb, [obj, iobj, obl, nmod, advmod, xcomp, ccomp]), !.
+
+% un cadre de phrase transitif de WordNet (numéros des cadres : 5 « Something ----s something Adjective/Noun »,
+% 8 à 11 « Somebody ----s something/somebody », 14 à 21, 24, 25, 30, 31 : un objet direct) pour un sens du verbe
+cadre_transitif(V) :-
+    wordnet:s(S, W, V, v, _, _), ( wordnet:fr(S, 0, Fr) ; wordnet:fr(S, W, Fr) ),
+    memberchk(Fr, [5, 8, 9, 10, 11, 14, 15, 16, 17, 18, 19, 20, 21, 24, 25, 30, 31]), !.
 
 % le sous-arbre d'un mot : lui et ses descendants
 sous_arbre(Ms, I, S) :- sous_arbre_([I], Ms, [I], S).
@@ -113,19 +173,21 @@ sous_arbre_([I|Is], Ms, Acc, S) :-
 
 rel_de_base(R0, R) :- ( sub_atom(R0, B, _, _, ':') -> sub_atom(R0, 0, B, _, R) ; R = R0 ).
 
-% un agent possible : un nom propre qui n'est pas, dans WordNet, un lieu ou une date seulement (« Friday evening », « Rome
-% burning »), ou un nom commun dont le PREMIER sens est une personne. Un animal n'en est pas un : « bird hunting », « cattle
-% driving » disent la chasse aux oiseaux, la conduite du bétail (l'animal y est le complément, non le sujet)
-agent_possible('PROPN', F, _) :- !, \+ propre_non_agent(F).
-agent_possible('NOUN', F, L) :-
-    (   premier_sens_personne(L) -> true ; premier_sens_personne(F) ).
-premier_sens_personne(M) :-
-    downcase_atom(M, W),
-    wordnet:s(S, _, W, n, 1, _), wordnet:lexfile(S, 'noun.person'), !.
-% un nom propre que WordNet connaît (avec sa majuscule) et dont aucun sens n'est une personne
-propre_non_agent(F) :-
-    wordnet:s(_, _, F, n, _, _),
-    \+ ( wordnet:s(S, _, F, n, _, _), wordnet:lexfile(S, 'noun.person') ), !.
+% C2 (a) : un agent possible. Le nom est connu de WordNet, l'un de ses sens est une personne ou un animal, et aucun sens d'un
+% autre fichier lexicographique n'est plus fréquent que le premier d'entre eux : le PREMIER sens du nom (le rang 1 : WordNet
+% range les sens par fréquence) est une personne ou un animal. Un nom que WordNet ne connaît pas (« Gibeon », « Zoar »), ou
+% dont un autre sens passe d'abord (« Paris » : la ville), n'est pas retenu : dans le doute, la règle ne s'applique pas.
+% La forme cherchée : pour un nom commun le lemme, sinon la forme, en minuscules ; pour un nom propre le lemme ou la forme avec
+% leur majuscule, sinon en minuscules (WordNet distingue « Mark » et « mark »).
+agent_possible(Cat, F, L) :-
+    formes_cherchees(Cat, F, L, Ws),
+    member(W, Ws), wordnet:s(_, _, W, n, _, _), !,
+    premier_sens(W, Lf), memberchk(Lf, ['noun.person', 'noun.animal']).
+formes_cherchees('NOUN', F, L, Ws) :- !, downcase_atom(L, Ld), downcase_atom(F, Fd), list_to_set([Ld, Fd], Ws).
+formes_cherchees(_, F, L, Ws) :- downcase_atom(L, Ld), downcase_atom(F, Fd), list_to_set([L, F, Ld, Fd], Ws).
+% le fichier lexicographique du sens de rang le plus bas (le plus fréquent) du nom W
+premier_sens(W, Lf) :-
+    findall(N-S, wordnet:s(S, _, W, n, N, _), Ps), msort(Ps, [_-S0|_]), wordnet:lexfile(S0, Lf), !.
 
 % un composé de deux noms que WordNet lexicalise : un seul nom, non un nom et un gérondif
 compose_lexicalise(FN, LN, G) :-
@@ -196,11 +258,30 @@ lemmes_verbaux(Forme, Vs) :-
 regle_v(s, '').   regle_v(ies, y).  regle_v(es, e).   regle_v(es, '').
 regle_v(ed, e).   regle_v(ed, '').  regle_v(ing, e).  regle_v(ing, '').
 
+% --- C1 : l'abstention d'une définition dont la réécriture perd une condition -----------------------------------------------
+
+% la réécriture a-t-elle touché un gérondif ?
+gerondifs_reecrits(Ph) :- member(phrase(Ms), Ph), member(mot(_, _, _, _, Tr, _, _, _, _), Ms), memberchk('Reecrit'=gerondif, Tr), !.
+
+% sans_gerondif(+Phrases0, +PhrasesCorrigees, +Pertes, -Phrases) : l'analyse d'origine (S2 seul) ; les gérondifs que la règle
+% avait réécrits portent la trace NonReecrit=perte(Pertes) (Pertes == none : aucune trace, c'est la référence des mesures) ;
+% ceux que la règle avait écartés (patient_possible) gardent leur trace
+sans_gerondif(Ph0, PhF, Pertes, Ph) :- maplist(phrase_sans(Pertes), Ph0, PhF, Ph).
+phrase_sans(Pertes, phrase(Ms0), phrase(MsF), phrase(Ms)) :-
+    maplist(mot_sans(Pertes, MsF), Ms0, Ms1), maplist(lemme_du_verbe, Ms1, Ms).
+mot_sans(Pertes, MsF, mot(I, F, L, C, Tr, H, R, D, Fi), mot(I, F, L, C, Tr1, H, R, D, Fi)) :-
+    memberchk(mot(I, _, _, _, TrF, _, _, _, _), MsF),
+    (   memberchk('Reecrit'=gerondif, TrF), Pertes \== none -> Tr1 = ['NonReecrit'=perte(Pertes)|Tr]
+    ;   memberchk('NonReecrit'=X, TrF) -> Tr1 = ['NonReecrit'=X|Tr]
+    ;   Tr1 = Tr
+    ).
+
 % --- Les traces -------------------------------------------------------------------------------------------------------
 
 reecritures(Ph, Debuts, Rs) :-
     findall(R, ( member(phrase(Ms), Ph), member(mot(_, F, L, _, Tr, _, _, D, _), Ms),
                  ( Debuts == all -> true ; memberchk(D, Debuts) ),
                  (   memberchk('Reecrit'=gerondif, Tr), R = gerondif_reecrit(F, L)
+                 ;   memberchk('NonReecrit'=X, Tr), R = gerondif_non_reecrit(X)
                  ;   memberchk('LemmeOrigine'=A, Tr), R = lemme_corrige(F, A, L) ) ), Rs0),
     sort(Rs0, Rs).
