@@ -21,6 +21,18 @@
       mondes         chaque événement d'un texte est requalifié selon sa propre entrée (défaut annexe, mondes.pl) ;
       proprietes     deux propriétés générées (graine fixe OEDIPAMAAS_GRAINE_ANTERIORITE, nombre OEDIPAMAAS_CAS_ANTERIORITE).
 
+    Deuxième tranche (DECISION_R_ANT.md, « Après la revue ciblée », R1 à R7, et précisions 1 à 6), en fin de fichier :
+      anteriorite_r2_r4         R2 (passif parfait sous after / après marqué ; présent fini sous after / après, simple, progressif,
+                                passif : non marqué), R3 (« had been dancing »), R4 (coordination : le conjoint sans auxiliaire ni
+                                sujet propre partage la marque ; sinon lu pour lui-même) ;
+      anteriorite_r1_lecteur    CE-A et CE-B lus : polarité conservée, modalité anterieur sur l'événement marqué et nié (précision 1) ;
+      anteriorite_r1_noyau      CE-A (`etablie`, preuve acceptée par le vérificateur) et CE-B (`ecartee`) au niveau du noyau, K fictif,
+                                avec les contre-épreuves sans antériorité (`contradictoire`) ; propriété générée avec négations ;
+      anteriorite_r1_bout_en_bout  lecteur puis noyau ; anteriorite_r1_negations_generees  générateur du lecteur avec négations ;
+      anteriorite_e7_compilation   E7 (B) : requetes_iconclass:compiler/4 sur un libellé antérieur (libellés écrits à la main) ;
+      anteriorite_precision_5   REFONTE, genres autres que description : `histoire` et `anterieur` coexistent.
+    Graine OEDIPAMAAS_GRAINE_ANTERIORITE, nombre de cas OEDIPAMAAS_CAS_ANTERIORITE (communs aux générateurs).
+
     Points que la spécification ne tranche pas, donc non testés : voir le rapport de l'ingénieur de tests.  */
 :- use_module('../../oedipamaas/socle/interpretation').
 :- use_module('../../oedipamaas/socle/assertions').
@@ -926,3 +938,580 @@ test(deux_lectures_identiques) :-
              assertion(F1 == F2) )).
 
 :- end_tests(anteriorite_proprietes).
+
+% =================================================================================================================
+% DEUXIÈME TRANCHE : décisions R1 à R7 (DECISION_R_ANT.md, « Après la revue ciblée ») et précisions 1 à 6
+% =================================================================================================================
+%
+% Les attendus viennent de la décision, jamais d'une sortie du code :
+%   R1  l'invariant : R-ANT ne crée aucun appui ; elle retire du moment figuré les appuis, positifs comme négatifs, des
+%       événements que le texte dit antérieurs. CE-A (« The woman, not having danced, dances ») : `etablie` ; CE-B
+%       (« After the woman danced, she does not dance and she sings ») : `ecartee`.
+%   R2  le passif parfait sous after / après est marqué ; tout présent fini sous after / après (simple, progressif, passif)
+%       ne l'est pas.
+%   R3  « had been dancing » est marqué par `had`, sous after ou non (ce n'est pas un passif).
+%   R4  un verbe conjoint sans auxiliaire propre ni sujet propre partage la marque de sa tête ; sinon il est lu pour lui-même.
+%   E7 (B) : un libellé qui contient un événement antérieur compile en `non_prise_en_charge`, raison construction_modale(anterieur).
+% Les analyses en dépendances sont écrites à la main, comme plus haut.
+
+suite_en([ w(j, 'Joseph', 'Joseph', 'PROPN', [], l, nsubj), w(l, lowers, lower, 'VERB', ['VerbForm'='Fin', 'Tense'='Pres'], 0, root),
+           w(t2, the, the, 'DET', [], bd, det), w(bd, body, body, 'NOUN', [], l, obj) ]).
+suite_fr([ w(j, 'Joseph', 'Joseph', 'PROPN', [], l, nsubj), w(l, descend, descendre, 'VERB', ['VerbForm'='Fin', 'Tense'='Pres'], 0, root),
+           w(t2, le, le, 'DET', [], bd, det), w(bd, corps, corps, 'NOUN', [], l, obj) ]).
+suite_recoit([ w(r, receives, receive, 'VERB', ['VerbForm'='Fin', 'Tense'='Pres'], 0, root),
+               w(la, the, the, 'DET', [], he, det), w(he, head, head, 'NOUN', [], r, obj) ]).
+part_pass(['VerbForm'='Part', 'Tense'='Past', 'Voice'='Pass']).
+
+% ===== marqueur2(Id, Langue, Phrases, Marques, Autres) : Marques portent anterieur, Autres gardent pos / affirme =====
+% --- R2 : le passif parfait sous after / après est marqué (précision 3)
+marqueur2(r2_en_after_nail_had_been_drawn_by, en,
+    [[ w(af, 'After', after, 'SCONJ', [], v, mark), w(t1, the, the, 'DET', [], n, det), w(n, nail, nail, 'NOUN', [], v, 'nsubj:pass'),
+       w(h, had, have, 'AUX', ['VerbForm'='Fin', 'Tense'='Past'], v, aux), w(b, been, be, 'AUX', ['VerbForm'='Part'], v, 'aux:pass'),
+       w(v, drawn, draw, 'VERB', Pp, l, advcl), w(by, by, by, 'ADP', [], nc, case), w(nc, 'Nicodemus', 'Nicodemus', 'PROPN', [], v, 'obl:agent') | S ]],
+    [v], [l]) :- part_pass(Pp), suite_en(S).
+marqueur2(r2_en_after_nail_has_been_drawn_by, en,
+    [[ w(af, 'After', after, 'SCONJ', [], v, mark), w(t1, the, the, 'DET', [], n, det), w(n, nail, nail, 'NOUN', [], v, 'nsubj:pass'),
+       w(h, has, have, 'AUX', ['VerbForm'='Fin', 'Tense'='Pres'], v, aux), w(b, been, be, 'AUX', ['VerbForm'='Part'], v, 'aux:pass'),
+       w(v, drawn, draw, 'VERB', Pp, l, advcl), w(by, by, by, 'ADP', [], nc, case), w(nc, 'Nicodemus', 'Nicodemus', 'PROPN', [], v, 'obl:agent') | S ]],
+    [v], [l]) :- part_pass(Pp), suite_en(S).
+marqueur2(r2_en_after_having_been_beaten, en,
+    [[ w(af, 'After', after, 'SCONJ', [], v, mark), w(h, having, have, 'AUX', ['VerbForm'='Ger'], v, aux),
+       w(b, been, be, 'AUX', ['VerbForm'='Part'], v, 'aux:pass'), w(v, beaten, beat, 'VERB', Pp, l, advcl) | S ]],
+    [v], [l]) :- part_pass(Pp), suite_en(S).
+marqueur2(r2_fr_apres_que_clou_avait_ete_retire, fr,
+    [[ w(ap, 'Après', après, 'ADP', [], v, mark), w(qu, que, que, 'SCONJ', [], ap, fixed),
+       w(t1, le, le, 'DET', [], n, det), w(n, clou, clou, 'NOUN', [], v, 'nsubj:pass'),
+       w(h, avait, avoir, 'AUX', ['VerbForm'='Fin', 'Tense'='Imp'], v, aux), w(b, été, être, 'AUX', ['VerbForm'='Part'], v, 'aux:pass'),
+       w(v, retiré, retirer, 'VERB', Pp, l, advcl), w(pa, par, par, 'ADP', [], nc, case), w(nc, 'Nicodème', 'Nicodème', 'PROPN', [], v, 'obl:agent') | S ]],
+    [v], [l]) :- part_pass(Pp), suite_fr(S).
+marqueur2(r2_fr_apres_que_clou_a_ete_retire, fr,
+    [[ w(ap, 'Après', après, 'ADP', [], v, mark), w(qu, que, que, 'SCONJ', [], ap, fixed),
+       w(t1, le, le, 'DET', [], n, det), w(n, clou, clou, 'NOUN', [], v, 'nsubj:pass'),
+       w(h, a, avoir, 'AUX', ['VerbForm'='Fin', 'Tense'='Pres'], v, 'aux:tense'), w(b, été, être, 'AUX', ['VerbForm'='Part'], v, 'aux:pass'),
+       w(v, retiré, retirer, 'VERB', Pp, l, advcl), w(pa, par, par, 'ADP', [], nc, case), w(nc, 'Nicodème', 'Nicodème', 'PROPN', [], v, 'obl:agent') | S ]],
+    [v], [l]) :- part_pass(Pp), suite_fr(S).
+marqueur2(r2_fr_apres_avoir_ete_battu, fr,
+    [[ w(ap, 'Après', après, 'ADP', [], v, mark), w(h, avoir, avoir, 'AUX', ['VerbForm'='Inf'], v, 'aux:tense'),
+       w(b, été, être, 'AUX', ['VerbForm'='Part'], v, 'aux:pass'), w(v, battu, battre, 'VERB', Pp, l, advcl) | S ]],
+    [v], [l]) :- part_pass(Pp), suite_fr(S).
+% --- R3 : « had been dancing » est marqué par `had` (ce n'est pas un passif), sous after ou non
+marqueur2(r3_en_had_been_dancing, en,
+    [[ w(s, 'Salome', 'Salome', 'PROPN', [], v, nsubj), w(h, had, have, 'AUX', ['VerbForm'='Fin', 'Tense'='Past'], v, aux),
+       w(b, been, be, 'AUX', ['VerbForm'='Part'], v, aux), w(v, dancing, dance, 'VERB', ['VerbForm'='Part', 'Tense'='Pres'], 0, root) | Cl ]],
+    [v], []) :- en_devant_herod(v, Cl).
+marqueur2(r3_en_after_had_been_dancing, en,
+    [[ w(af, 'After', after, 'SCONJ', [], v, mark), w(s, 'Salome', 'Salome', 'PROPN', [], v, nsubj),
+       w(h, had, have, 'AUX', ['VerbForm'='Fin', 'Tense'='Past'], v, aux), w(b, been, be, 'AUX', ['VerbForm'='Part'], v, aux),
+       w(v, dancing, dance, 'VERB', ['VerbForm'='Part', 'Tense'='Pres'], l, advcl), w(cb, before, before, 'ADP', [], hr, case),
+       w(hr, 'Herod', 'Herod', 'PROPN', [], v, obl) | S ]],
+    [v], [l]) :- suite_en(S).
+% --- R4 : la coordination : un conjoint sans auxiliaire ni sujet propre partage la marque de sa tête
+marqueur2(r4_en_having_danced_and_sung, en,
+    [[ w(s, 'Salome', 'Salome', 'PROPN', [], r, nsubj), w(h, having, have, 'AUX', ['VerbForm'='Ger'], v, aux),
+       w(v, danced, dance, 'VERB', ['VerbForm'='Part', 'Tense'='Past'], r, advcl), w(c, and, and, 'CCONJ', [], sg, cc),
+       w(sg, sung, sing, 'VERB', ['VerbForm'='Part', 'Tense'='Past'], v, conj) | R ]], [v, sg], [r]) :- suite_recoit(R).
+marqueur2(r4_fr_apres_avoir_danse_et_chante, fr,
+    [[ w(ap, 'Après', après, 'ADP', [], v, mark), w(h, avoir, avoir, 'AUX', ['VerbForm'='Inf'], v, 'aux:tense'),
+       w(v, dansé, danser, 'VERB', ['VerbForm'='Part', 'Tense'='Past'], r, advcl), w(c, et, et, 'CCONJ', [], sg, cc),
+       w(sg, chanté, chanter, 'VERB', ['VerbForm'='Part', 'Tense'='Past'], v, conj),
+       w(s, 'Salomé', 'Salomé', 'PROPN', [], r, nsubj), w(r, reçoit, recevoir, 'VERB', ['VerbForm'='Fin', 'Tense'='Pres'], 0, root),
+       w(la, la, le, 'DET', [], he, det), w(he, tête, tête, 'NOUN', [], r, obj) ]], [v, sg], [r]).
+marqueur2(r4_fr_ayant_danse_et_chante, fr,
+    [[ w(h, ayant, avoir, 'AUX', ['VerbForm'='Part', 'Tense'='Pres'], v, 'aux:tense'),
+       w(v, dansé, danser, 'VERB', ['VerbForm'='Part', 'Tense'='Past'], r, advcl), w(c, et, et, 'CCONJ', [], sg, cc),
+       w(sg, chanté, chanter, 'VERB', ['VerbForm'='Part', 'Tense'='Past'], v, conj),
+       w(s, 'Salomé', 'Salomé', 'PROPN', [], r, nsubj), w(r, reçoit, recevoir, 'VERB', ['VerbForm'='Fin', 'Tense'='Pres'], 0, root),
+       w(la, la, le, 'DET', [], he, det), w(he, tête, tête, 'NOUN', [], r, obj) ]], [v, sg], [r]).
+marqueur2(r4_fr_apres_que_a_danse_et_chante, fr,
+    [[ w(ap, 'Après', après, 'ADP', [], v, mark), w(qu, que, que, 'SCONJ', [], ap, fixed), w(s, 'Salomé', 'Salomé', 'PROPN', [], v, nsubj),
+       w(h, a, avoir, 'AUX', ['VerbForm'='Fin', 'Tense'='Pres'], v, 'aux:tense'),
+       w(v, dansé, danser, 'VERB', ['VerbForm'='Part', 'Tense'='Past'], r, advcl), w(c, et, et, 'CCONJ', [], sg, cc),
+       w(sg, chanté, chanter, 'VERB', ['VerbForm'='Part', 'Tense'='Past'], v, conj),
+       w(b, devant, devant, 'ADP', [], hr, case), w(hr, 'Hérode', 'Hérode', 'PROPN', [], v, obl),
+       w(fo, la, le, 'DET', [], ff, det), w(ff, foule, foule, 'NOUN', [], r, nsubj),
+       w(r, applaudit, applaudir, 'VERB', ['VerbForm'='Fin', 'Tense'='Pres'], 0, root) ]], [v, sg], [r]).
+marqueur2(r4_en_after_drew_and_lowered, en,
+    [[ w(af, 'After', after, 'SCONJ', [], v, mark), w(n, 'Nicodemus', 'Nicodemus', 'PROPN', [], v, nsubj),
+       w(v, drew, draw, 'VERB', ['VerbForm'='Fin', 'Tense'='Past'], r, advcl), w(t1, the, the, 'DET', [], nl, det), w(nl, nail, nail, 'NOUN', [], v, obj),
+       w(c, and, and, 'CCONJ', [], lw, cc), w(lw, lowered, lower, 'VERB', ['VerbForm'='Fin', 'Tense'='Past'], v, conj),
+       w(t3, the, the, 'DET', [], bd, det), w(bd, body, body, 'NOUN', [], lw, obj),
+       w(j, 'Joseph', 'Joseph', 'PROPN', [], r, nsubj), w(r, weeps, weep, 'VERB', ['VerbForm'='Fin', 'Tense'='Pres'], 0, root) ]],
+    [v, lw], [r]).
+marqueur2(r4_en_had_danced_and_sung_racine, en,
+    [[ w(s, 'Salome', 'Salome', 'PROPN', [], v, nsubj), w(h, had, have, 'AUX', ['VerbForm'='Fin', 'Tense'='Past'], v, aux),
+       w(v, danced, dance, 'VERB', ['VerbForm'='Part', 'Tense'='Past'], 0, root), w(c, and, and, 'CCONJ', [], sg, cc),
+       w(sg, sung, sing, 'VERB', ['VerbForm'='Part', 'Tense'='Past'], v, conj),
+       w(cb, before, before, 'ADP', [], hr, case), w(hr, 'Herod', 'Herod', 'PROPN', [], v, obl) ]], [v, sg], []).
+% R4, limites : un conjoint avec son propre auxiliaire (ici `is`, présent) ou son propre sujet est lu pour lui-même
+marqueur2(r4_en_conjoint_avec_auxiliaire_propre, en,
+    [[ w(t, 'The', the, 'DET', [], wo, det), w(wo, woman, woman, 'NOUN', [], r, nsubj), w(h, having, have, 'AUX', ['VerbForm'='Ger'], v, aux),
+       w(v, danced, dance, 'VERB', ['VerbForm'='Part', 'Tense'='Past'], r, advcl), w(c, and, and, 'CCONJ', [], sg, cc),
+       w(i, is, be, 'AUX', ['VerbForm'='Fin', 'Tense'='Pres'], sg, aux),
+       w(sg, holding, hold, 'VERB', ['VerbForm'='Part', 'Tense'='Pres'], v, conj), w(t3, the, the, 'DET', [], ch, det), w(ch, child, child, 'NOUN', [], sg, obj),
+       w(r, weeps, weep, 'VERB', ['VerbForm'='Fin', 'Tense'='Pres'], 0, root) ]], [v], [sg, r]).
+marqueur2(r4_en_conjoint_avec_sujet_propre_present, en,
+    [[ w(af, 'After', after, 'SCONJ', [], v, mark), w(n, 'Nicodemus', 'Nicodemus', 'PROPN', [], v, nsubj),
+       w(v, drew, draw, 'VERB', ['VerbForm'='Fin', 'Tense'='Past'], r, advcl), w(t1, the, the, 'DET', [], nl, det), w(nl, nail, nail, 'NOUN', [], v, obj),
+       w(c, and, and, 'CCONJ', [], lw, cc), w(j, 'Joseph', 'Joseph', 'PROPN', [], lw, nsubj),
+       w(lw, lowers, lower, 'VERB', ['VerbForm'='Fin', 'Tense'='Pres'], v, conj), w(t3, the, the, 'DET', [], bd, det), w(bd, body, body, 'NOUN', [], lw, obj),
+       w(m, 'Mary', 'Mary', 'PROPN', [], r, nsubj), w(r, weeps, weep, 'VERB', ['VerbForm'='Fin', 'Tense'='Pres'], 0, root) ]],
+    [v], [lw, r]).
+
+% ===== non_marqueur2(Id, Langue, Phrases, Evenements) : tous gardent pos / affirme / represente / auteur =====
+% --- R2 : tout présent fini sous after / après n'est pas marqué (simple, progressif, passif ; précision 4)
+non_marqueur2(r2_en_after_is_dancing, en,
+    [[ w(af, 'After', after, 'SCONJ', [], v, mark), w(s, 'Salome', 'Salome', 'PROPN', [], v, nsubj),
+       w(i, is, be, 'AUX', ['VerbForm'='Fin', 'Tense'='Pres'], v, aux), w(v, dancing, dance, 'VERB', ['VerbForm'='Part', 'Tense'='Pres'], l, advcl),
+       w(cb, before, before, 'ADP', [], hr, case), w(hr, 'Herod', 'Herod', 'PROPN', [], v, obl) | S ]], [v, l]) :- suite_en(S).
+non_marqueur2(r2_en_after_woman_is_holding_child, en,
+    [[ w(af, 'After', after, 'SCONJ', [], v, mark), w(t0, the, the, 'DET', [], wo, det), w(wo, woman, woman, 'NOUN', [], v, nsubj),
+       w(i, is, be, 'AUX', ['VerbForm'='Fin', 'Tense'='Pres'], v, aux), w(v, holding, hold, 'VERB', ['VerbForm'='Part', 'Tense'='Pres'], l, advcl),
+       w(t1, the, the, 'DET', [], ch, det), w(ch, child, child, 'NOUN', [], v, obj) | S ]], [v, l]) :- suite_en(S).
+non_marqueur2(r2_en_after_nail_is_drawn_by, en,
+    [[ w(af, 'After', after, 'SCONJ', [], v, mark), w(t1, the, the, 'DET', [], n, det), w(n, nail, nail, 'NOUN', [], v, 'nsubj:pass'),
+       w(i, is, be, 'AUX', ['VerbForm'='Fin', 'Tense'='Pres'], v, 'aux:pass'), w(v, drawn, draw, 'VERB', Pp, l, advcl),
+       w(by, by, by, 'ADP', [], nc, case), w(nc, 'Nicodemus', 'Nicodemus', 'PROPN', [], v, 'obl:agent') | S ]], [v, l]) :- part_pass(Pp), suite_en(S).
+non_marqueur2(r2_fr_apres_que_clou_est_retire, fr,
+    [[ w(ap, 'Après', après, 'ADP', [], v, mark), w(qu, que, que, 'SCONJ', [], ap, fixed),
+       w(t1, le, le, 'DET', [], n, det), w(n, clou, clou, 'NOUN', [], v, 'nsubj:pass'),
+       w(i, est, être, 'AUX', ['VerbForm'='Fin', 'Tense'='Pres'], v, 'aux:pass'), w(v, retiré, retirer, 'VERB', Pp, l, advcl),
+       w(pa, par, par, 'ADP', [], nc, case), w(nc, 'Nicodème', 'Nicodème', 'PROPN', [], v, 'obl:agent') | S ]], [v, l]) :- part_pass(Pp), suite_fr(S).
+% hors after : le passif parfait n'est pas marqué (précision 3, seconde phrase)
+non_marqueur2(r2_en_nail_has_been_drawn_hors_after, en,
+    [[ w(t1, the, the, 'DET', [], n, det), w(n, nail, nail, 'NOUN', [], v, 'nsubj:pass'),
+       w(h, has, have, 'AUX', ['VerbForm'='Fin', 'Tense'='Pres'], v, aux), w(b, been, be, 'AUX', ['VerbForm'='Part'], v, 'aux:pass'),
+       w(v, drawn, draw, 'VERB', Pp, 0, root), w(by, by, by, 'ADP', [], nc, case), w(nc, 'Nicodemus', 'Nicodemus', 'PROPN', [], v, 'obl:agent') ]], [v]) :-
+    part_pass(Pp).
+% R3 : « has been dancing » (parfait présent progressif) hors after n'est pas marqué (D1 : le parfait présent est exclu)
+non_marqueur2(r3_en_has_been_dancing_hors_after, en,
+    [[ w(s, 'Salome', 'Salome', 'PROPN', [], v, nsubj), w(h, has, have, 'AUX', ['VerbForm'='Fin', 'Tense'='Pres'], v, aux),
+       w(b, been, be, 'AUX', ['VerbForm'='Part'], v, aux), w(v, dancing, dance, 'VERB', ['VerbForm'='Part', 'Tense'='Pres'], 0, root) | Cl ]], [v]) :-
+    en_devant_herod(v, Cl).
+% R4 : la coordination de verbes non marqués : aucun des deux
+non_marqueur2(r4_en_dances_and_sings, en,
+    [[ w(s, 'Salome', 'Salome', 'PROPN', [], v, nsubj), w(v, dances, dance, 'VERB', ['VerbForm'='Fin', 'Tense'='Pres'], 0, root),
+       w(c, and, and, 'CCONJ', [], sg, cc), w(sg, sings, sing, 'VERB', ['VerbForm'='Fin', 'Tense'='Pres'], v, conj) ]], [v, sg]).
+non_marqueur2(r4_fr_danse_et_chante, fr,
+    [[ w(s, 'Salomé', 'Salomé', 'PROPN', [], v, nsubj), w(v, danse, danser, 'VERB', ['VerbForm'='Fin', 'Tense'='Pres'], 0, root),
+       w(c, et, et, 'CCONJ', [], sg, cc), w(sg, chante, chanter, 'VERB', ['VerbForm'='Fin', 'Tense'='Pres'], v, conj) ]], [v, sg]).
+non_marqueur2(r4_en_has_danced_and_sung, en,
+    [[ w(s, 'Salome', 'Salome', 'PROPN', [], v, nsubj), w(h, has, have, 'AUX', ['VerbForm'='Fin', 'Tense'='Pres'], v, aux),
+       w(v, danced, dance, 'VERB', ['VerbForm'='Part', 'Tense'='Past'], 0, root), w(c, and, and, 'CCONJ', [], sg, cc),
+       w(sg, sung, sing, 'VERB', ['VerbForm'='Part', 'Tense'='Past'], v, conj),
+       w(cb, before, before, 'ADP', [], hr, case), w(hr, 'Herod', 'Herod', 'PROPN', [], v, obl) ]], [v, sg]).
+non_marqueur2(r4_en_after_draws_and_lowers, en,
+    [[ w(af, 'After', after, 'SCONJ', [], v, mark), w(n, 'Nicodemus', 'Nicodemus', 'PROPN', [], v, nsubj),
+       w(v, draws, draw, 'VERB', ['VerbForm'='Fin', 'Tense'='Pres'], r, advcl), w(t1, the, the, 'DET', [], nl, det), w(nl, nail, nail, 'NOUN', [], v, obj),
+       w(c, and, and, 'CCONJ', [], lw, cc), w(lw, lowers, lower, 'VERB', ['VerbForm'='Fin', 'Tense'='Pres'], v, conj),
+       w(t3, the, the, 'DET', [], bd, det), w(bd, body, body, 'NOUN', [], lw, obj),
+       w(j, 'Joseph', 'Joseph', 'PROPN', [], r, nsubj), w(r, weeps, weep, 'VERB', ['VerbForm'='Fin', 'Tense'='Pres'], 0, root) ]], [v, lw, r]).
+
+id_marqueur2(Id) :- marqueur2(Id, _, _, _, _).
+id_non_marqueur2(Id) :- non_marqueur2(Id, _, _, _).
+
+% ----- R1, lecteur : « The woman, not having danced, dances » et « After the woman danced, she does not dance and she sings »
+texte_ce_a([[ w(t, 'The', the, 'DET', [], wo, det), w(wo, woman, woman, 'NOUN', [], r, nsubj),
+              w(nt, not, not, 'PART', [], v, advmod), w(h, having, have, 'AUX', ['VerbForm'='Ger'], v, aux),
+              w(v, danced, dance, 'VERB', ['VerbForm'='Part', 'Tense'='Past'], r, advcl),
+              w(r, dances, dance, 'VERB', ['VerbForm'='Fin', 'Tense'='Pres'], 0, root) ]]).
+texte_ce_b([[ w(af, 'After', after, 'SCONJ', [], v, mark), w(t1, the, the, 'DET', [], w1, det), w(w1, woman, woman, 'NOUN', [], v, nsubj),
+              w(v, danced, dance, 'VERB', ['VerbForm'='Fin', 'Tense'='Past'], r, advcl), w(c1, ',', ',', 'PUNCT', [], r, punct),
+              w(sh, she, she, 'PRON', [], r, nsubj), w(d, does, do, 'AUX', ['VerbForm'='Fin', 'Tense'='Pres'], r, aux),
+              w(nt, not, not, 'PART', [], r, advmod), w(r, dance, dance, 'VERB', ['VerbForm'='Inf'], 0, root),
+              w(c, and, and, 'CCONJ', [], sg, cc), w(sh2, she, she, 'PRON', [], sg, nsubj),
+              w(sg, sings, sing, 'VERB', ['VerbForm'='Fin', 'Tense'='Pres'], r, conj) ]]).
+
+% ===== les tests du lecteur, deuxième tranche =====
+:- begin_tests(anteriorite_r2_r4, [setup(env_propre)]).
+
+% R2, R3, R4 : les événements marqués portent anterieur ; les autres restent présents (pos / affirme / represente / auteur)
+test(marques, [forall(id_marqueur2(Id__))]) :-
+    marqueur2(Id__, L, Ph, Ms, _),
+    lire(description, L, Ph, Fs, Pos),
+    forall(member(M, Ms),
+           (   evt(Fs, Pos, M, V)
+           ->  (   marque(Fs, V) -> true ; format(user_error, "~w : l'événement de ~w n'est pas antérieur~n", [Id__, M]), fail )
+           ;   format(user_error, "~w : pas d'événement pour ~w~n", [Id__, M]), fail )).
+test(autres_evenements_presents, [forall(id_marqueur2(Id__))]) :-
+    marqueur2(Id__, L, Ph, _, As),
+    lire(description, L, Ph, Fs, Pos),
+    forall(member(A, As),
+           (   evt(Fs, Pos, A, V)
+           ->  (   defaut(Fs, V) -> true ; format(user_error, "~w : ~w n'a pas les qualificatifs par défaut~n", [Id__, A]), fail )
+           ;   format(user_error, "~w : pas d'événement pour ~w~n", [Id__, A]), fail )).
+test(seuls_les_marques_portent_anterieur, [forall(id_marqueur2(Id__))]) :-
+    marqueur2(Id__, L, Ph, Ms, _),
+    lire(description, L, Ph, Fs, Pos),
+    findall(V, member(modalite(V, anterieur), Fs), Vs0), sort(Vs0, Vs),
+    findall(V, ( member(M, Ms), evt(Fs, Pos, M, V) ), Ms1), sort(Ms1, Ms2),
+    assertion(Vs == Ms2).
+test(sans_negation_et_valide, [forall(id_marqueur2(Id__))]) :-
+    marqueur2(Id__, L, Ph, _, _),
+    lire(description, L, Ph, Fs, _), sans_negation(Fs), assertions:valider(Fs, E), assertion(E == []), assertion(un_seul_de_chaque(Fs)).
+test(tous_les_genres_avec_et_sans_refonte, [forall(( id_marqueur2(Id__), genre_ant(G), member(R, [non, '1']) ))]) :-
+    marqueur2(Id__, L, Ph, Ms, As),
+    avec_refonte(R, lire(G, L, Ph, Fs, Pos)),
+    forall(member(M, Ms), ( evt(Fs, Pos, M, V), memberchk(polarite(V, pos), Fs), memberchk(modalite(V, anterieur), Fs) )),
+    forall(member(A, As), ( evt(Fs, Pos, A, V2), memberchk(polarite(V2, pos), Fs), memberchk(modalite(V2, affirme), Fs) )).
+test(deterministe, [forall(id_marqueur2(Id__))]) :-
+    marqueur2(Id__, L, Ph, _, _),
+    lire(description, L, Ph, F1, _), lire(description, L, Ph, F2, _), assertion(F1 == F2).
+
+% les non-marqueurs : rien n'est marqué
+test(non_marqueurs_inchanges, [forall(id_non_marqueur2(Id__))]) :-
+    non_marqueur2(Id__, L, Ph, Es),
+    lire(description, L, Ph, Fs, Pos),
+    forall(member(E, Es),
+           (   evt(Fs, Pos, E, V)
+           ->  (   defaut(Fs, V) -> true ; format(user_error, "~w : ~w n'a pas les qualificatifs par défaut~n", [Id__, E]), fail )
+           ;   format(user_error, "~w : pas d'événement pour ~w~n", [Id__, E]), fail )),
+    assertion(sans_anterieur(Fs)), assertion(sans_negation(Fs)).
+test(non_marqueurs_tous_genres_avec_refonte, [forall(( id_non_marqueur2(Id__), genre_ant(G), member(R, [non, '1']) ))]) :-
+    non_marqueur2(Id__, L, Ph, _),
+    avec_refonte(R, lire(G, L, Ph, Fs, _)), assertion(sans_anterieur(Fs)), assertion(sans_negation(Fs)).
+
+% R2 contre-épreuve : le même passif parfait, hors after, n'est pas marqué ; sous after il l'est (la subordonnée est le marqueur)
+test(passif_parfait_marque_seulement_sous_after) :-
+    marqueur2(r2_en_after_nail_has_been_drawn_by, L, Ph1, [M], _), non_marqueur2(r2_en_nail_has_been_drawn_hors_after, L, Ph2, [N]),
+    lire(description, L, Ph1, F1, P1), evt(F1, P1, M, V1), assertion(marque(F1, V1)),
+    lire(description, L, Ph2, F2, P2), evt(F2, P2, N, V2), assertion(defaut(F2, V2)).
+
+:- end_tests(anteriorite_r2_r4).
+
+% =================================================================================================================
+% R1 : le lecteur, la négation, et la précision 1 (l'événement marqué et nié garde sa polarité, devient anterieur)
+% =================================================================================================================
+
+:- begin_tests(anteriorite_r1_lecteur, [setup(env_propre)]).
+
+% CE-A : « The woman, not having danced, dances » : danced nié et antérieur ; dances présent, non nié
+test(ce_a_evenement_nie_et_anterieur) :-
+    texte_ce_a(Ph), lire(description, en, Ph, Fs, Pos), evt(Fs, Pos, v, V),
+    assertion(memberchk(polarite(V, neg), Fs)), assertion(memberchk(modalite(V, anterieur), Fs)), assertion(memberchk(enonciateur(V, auteur), Fs)).
+test(ce_a_evenement_principal_present) :-
+    texte_ce_a(Ph), lire(description, en, Ph, Fs, Pos), evt(Fs, Pos, r, V), assertion(defaut(Fs, V)).
+test(ce_a_seule_la_negation_du_texte) :-
+    texte_ce_a(Ph), lire(description, en, Ph, Fs, Pos), evt(Fs, Pos, v, V),
+    findall(A, member(polarite(A, neg), Fs), Ns), assertion(Ns == [V]),
+    findall(A, member(modalite(A, anterieur), Fs), As), assertion(As == [V]),
+    assertions:valider(Fs, E), assertion(E == []).
+% CE-B : « After the woman danced, she does not dance and she sings »
+test(ce_b_subordonnee_anterieure_positive) :-
+    texte_ce_b(Ph), lire(description, en, Ph, Fs, Pos), evt(Fs, Pos, v, V),
+    assertion(memberchk(polarite(V, pos), Fs)), assertion(memberchk(modalite(V, anterieur), Fs)).
+test(ce_b_la_negation_du_texte_est_au_moment_figure) :-
+    texte_ce_b(Ph), lire(description, en, Ph, Fs, Pos), evt(Fs, Pos, r, V),
+    assertion(memberchk(polarite(V, neg), Fs)), assertion(memberchk(modalite(V, affirme), Fs)),
+    assertion(memberchk(portee(V, represente), Fs)).
+test(ce_b_le_conjoint_a_son_propre_sujet_il_est_lu_pour_lui_meme) :-
+    texte_ce_b(Ph), lire(description, en, Ph, Fs, Pos), evt(Fs, Pos, sg, V), assertion(defaut(Fs, V)).
+test(ce_b_une_seule_assertion_negative_et_une_seule_marque) :-
+    texte_ce_b(Ph), lire(description, en, Ph, Fs, Pos), evt(Fs, Pos, r, Vr), evt(Fs, Pos, v, Vv),
+    findall(A, member(polarite(A, neg), Fs), Ns), assertion(Ns == [Vr]),
+    findall(A, member(modalite(A, anterieur), Fs), As), assertion(As == [Vv]).
+% précision 1, limite : sans négation du texte, rien n'est nié
+test(sans_negation_dans_le_texte_aucune_assertion_neg) :-
+    marqueur(en_having, L, Ph, _, _), lire(description, L, Ph, Fs, _), sans_negation(Fs).
+% la négation d'un événement non marqué ne change pas non plus sa modalité
+test(negation_non_marquee_reste_affirme) :-
+    Ph = [[ w(s, 'Salome', 'Salome', 'PROPN', [], v, nsubj), w(d, does, do, 'AUX', ['VerbForm'='Fin', 'Tense'='Pres'], v, aux),
+            w(nt, not, not, 'PART', [], v, advmod), w(v, dance, dance, 'VERB', ['VerbForm'='Inf'], 0, root) ]],
+    lire(description, en, Ph, Fs, Pos), evt(Fs, Pos, v, V),
+    assertion(memberchk(modalite(V, affirme), Fs)), assertion(sans_anterieur(Fs)).
+% D6 sous after, négation : « After Nicodemus does not draw the nail » : présent fini, non marqué
+test(after_present_fini_nie_non_marque) :-
+    suite_en(S),
+    Ph = [[ w(af, 'After', after, 'SCONJ', [], v, mark), w(n, 'Nicodemus', 'Nicodemus', 'PROPN', [], v, nsubj),
+            w(i, does, do, 'AUX', ['VerbForm'='Fin', 'Tense'='Pres'], v, aux), w(nt, not, not, 'PART', [], v, advmod),
+            w(v, draw, draw, 'VERB', ['VerbForm'='Inf'], l, advcl), w(t1, the, the, 'DET', [], nl, det), w(nl, nail, nail, 'NOUN', [], v, obj) | S ]],
+    lire(description, en, Ph, Fs, Pos), evt(Fs, Pos, v, V),
+    assertion(memberchk(modalite(V, affirme), Fs)), assertion(sans_anterieur(Fs)).
+
+:- end_tests(anteriorite_r1_lecteur).
+
+% =================================================================================================================
+% R1, au niveau du noyau, avec un K fictif : CE-A et CE-B, la preuve acceptée par le vérificateur
+% =================================================================================================================
+%
+% K fictif : `dance`, `sing`, `woman`, un sens chacun, inventaire attesté exhaustif (aucune hypothèse d'inventaire).
+
+:- multifile t_harnais:k04/2.
+t_harnais:k04(k_anteriorite2,
+              [ att(sens(en, v, dance, c_danser)), att(exhaustif(sens(en, v, dance))),
+                att(sens(en, v, sing, c_chanter)), att(exhaustif(sens(en, v, sing))),
+                att(sens(en, n, woman, c_femme)), att(exhaustif(sens(en, n, woman))) ]).
+
+% noyau2(+Faits, -Statut, -K, -Graphe) : le moteur optimisé et le moteur de référence s'accordent sur le statut
+noyau2(Faits, Statut, K, G) :-
+    t_harnais:k_module(k_anteriorite2, complet, K), t_harnais:graphe_de(en, Faits, G), requete_danse(Q),
+    t_harnais:appeler_optimise(K, G, Q, en, resultat(Statut, _, Cpl)), assertion(Cpl == complet),
+    t_harnais:statut_de_reference(K, G, Q, en, Sref), assertion(Sref == Statut).
+
+agent(V, Id) :- Id = [evenement(V, dance, p_v), role(V, agent, e1)].
+ev(V, P, Id) :- Id = [evenement(V, dance, P), role(V, agent, e1)].
+chante(V, P, Id) :- Id = [evenement(V, sing, P), role(V, agent, e1)].
+
+% CE-A au niveau du graphe : v1 « n'a pas dansé » (antérieur), v2 danse
+ce_a_faits(Ant, Faits) :-
+    ev(v1, p_2, E1), ev(v2, p_3, E2),
+    ( Ant == oui -> Ms = [neg(v1), mod(v1, anterieur)] ; Ms = [neg(v1)] ),
+    append([[entite(e1, woman, p_1)], E1, E2, Ms], Faits).
+% CE-B : v1 danse (antérieur), v3 ne danse pas, v4 chante
+ce_b_faits(Ant, Faits) :-
+    ev(v1, p_2, E1), ev(v3, p_3, E3), chante(v4, p_4, E4),
+    ( Ant == oui -> Ms = [mod(v1, anterieur), neg(v3)] ; Ms = [neg(v3)] ),
+    append([[entite(e1, woman, p_1)], E1, E3, E4, Ms], Faits).
+
+:- begin_tests(anteriorite_r1_noyau, [setup(env_propre)]).
+
+% positif : CE-A avec l'antériorité est `etablie`, et le vérificateur accepte la preuve
+test(ce_a_etablie) :-
+    ce_a_faits(oui, F), noyau2(F, S, _, _), assertion(S == etablie).
+test(ce_a_preuve_acceptee_par_le_verificateur) :-
+    ce_a_faits(oui, F), noyau2(F, _, K, G), requete_danse(Q),
+    t_harnais:appeler_optimise(K, G, Q, en, resultat(_, Els, _)), t_harnais:preuves_de(Els, Ps), assertion(Ps \== []),
+    forall(member(P, Ps), ( t_harnais:verifier_preuve(K, G, Q, en, P, V), assertion(V == accepte) )).
+% négatif (contre-épreuve) : sans l'antériorité, `contradictoire`, et la preuve établie n'est pas acceptée sur ce graphe
+test(ce_a_sans_anteriorite_contradictoire) :-
+    ce_a_faits(non, F), noyau2(F, S, _, _), assertion(S == contradictoire).
+test(ce_a_la_preuve_n_est_pas_valide_sans_l_anteriorite) :-
+    ce_a_faits(oui, F1), noyau2(F1, _, K, G1), requete_danse(Q),
+    t_harnais:appeler_optimise(K, G1, Q, en, resultat(_, Els, _)), t_harnais:preuves_de(Els, Ps), assertion(Ps \== []),
+    ce_a_faits(non, F0), t_harnais:graphe_de(en, F0, G0),
+    forall(member(P, Ps), ( t_harnais:verifier_preuve(K, G0, Q, en, P, V), assertion(V = rejete(_)) )).
+% limite : l'événement antérieur nié n'a pas de rôle
+test(ce_a_evenement_nie_sans_role) :-
+    ev(v2, p_3, E2),
+    append([[entite(e1, woman, p_1), evenement(v1, dance, p_2), neg(v1), mod(v1, anterieur)], E2], F),
+    noyau2(F, S, _, _), assertion(S == etablie).
+test(ce_b_ecartee) :-
+    ce_b_faits(oui, F), noyau2(F, S, _, _), assertion(S == ecartee).
+test(ce_b_sans_anteriorite_contradictoire) :-
+    ce_b_faits(non, F), noyau2(F, S, _, _), assertion(S == contradictoire).
+% E2 : l'événement antérieur nié, seul, n'établit ni n'écarte rien
+test(anterieur_nie_seul_inconnue) :-
+    ev(v1, p_2, E1), append([[entite(e1, woman, p_1)], E1, [neg(v1), mod(v1, anterieur)]], F),
+    noyau2(F, S, _, _), assertion(S == inconnue).
+
+% propriété générée (graine OEDIPAMAAS_GRAINE_ANTERIORITE, nombre OEDIPAMAAS_CAS_ANTERIORITE) : événements d'un seul lemme, de
+% polarité (pos, neg) et de modalité (affirme, anterieur) tirées. Modèle (docs/NOYAU.md, § 1 et § 4.4) : un appui positif exige
+% un événement pos et affirme, un appui négatif un événement neg et affirme.
+%   - appui positif sans appui négatif : `etablie` ; les deux : `contradictoire` ; aucun appui : `inconnue` ;
+%     appui négatif seul : `ecartee` ou `inconnue`, jamais un statut positif ;
+%   - R-ANT ne crée aucun appui : si le statut avec l'antériorité a un appui positif (etablie, contradictoire), le même graphe
+%     sans antériorité (les antérieurs remis à `affirme`) en a un aussi ; sans événement antérieur, aucun changement.
+evenements_tires(Evs) :-
+    random_between(1, 5, K), length(Evs, K),
+    maplist([E]>>( random_member(Pol, [pos, neg]), random_member(Mod, [affirme, anterieur]), E = Pol-Mod ), Evs).
+faits_evenements(Evs, Faits) :-
+    findall(F, ( nth1(I, Evs, Pol-Mod), atom_concat(v, I, V), atom_concat(p_, I, P0), P = P0,
+                 ( F = evenement(V, dance, P) ; F = role(V, agent, e1)
+                 ; Pol == neg, F = neg(V) ; Mod == anterieur, F = mod(V, anterieur) ) ), Fs),
+    Faits = [entite(e1, woman, p_0)|Fs].
+modele_statuts(Evs, Ss) :-
+    (   memberchk(pos-affirme, Evs) -> P = oui ; P = non ), (   memberchk(neg-affirme, Evs) -> N = oui ; N = non ),
+    (   P-N == oui-oui -> Ss = [contradictoire] ; P == oui -> Ss = [etablie] ; N == oui -> Ss = [ecartee, inconnue] ; Ss = [inconnue] ).
+sans_marque(Evs, Evs0) :- maplist([Pol-_, Pol-affirme]>>true, Evs, Evs0).
+positif(S) :- memberchk(S, [etablie, etablie_sous_hypotheses, contradictoire]).
+
+proprietes_noyau(Decalage) :-
+    graine_ant(S0), S is S0 + Decalage, nombre_cas_ant(N),
+    format(user_error, "anteriorite R1 noyau : graine ~w (OEDIPAMAAS_GRAINE_ANTERIORITE), décalage ~w, ~w cas~n", [S0, Decalage, N]),
+    set_random(seed(S)),
+    findall(Evs, ( between(1, N, _), evenements_tires(Evs) ), Cas),
+    findall(Evs-Pb,
+            ( member(Evs, Cas), faits_evenements(Evs, F), noyau2(F, St, _, _), modele_statuts(Evs, Ss),
+              sans_marque(Evs, Evs0), faits_evenements(Evs0, F0), noyau2(F0, St0, _, _),
+              (   \+ memberchk(St, Ss) -> Pb = statut_hors_modele(St, Ss)
+              ;   positif(St), \+ positif(St0) -> Pb = appui_cree(St0, St)
+              ;   \+ memberchk(_-anterieur, Evs), St \== St0 -> Pb = changement_sans_anterieur(St0, St) ) ),
+            Pbs),
+    signaler(anteriorite_r1_noyau, Pbs), Pbs == [],
+    % le générateur éprouve chaque branche du modèle
+    forall(member(Cle, [[contradictoire], [etablie], [inconnue], [ecartee, inconnue]]),
+           ( findall(x, ( member(E2, Cas), modele_statuts(E2, Cle) ), L), L \== [] )),
+    % et au moins un cas dont l'antériorité change le statut (CE-A ou CE-B se rencontrent)
+    findall(x, ( member(E3, Cas), modele_statuts(E3, S3), sans_marque(E3, E30), modele_statuts(E30, S30), S3 \== S30 ), Ch), Ch \== [].
+
+test(propriete_statut_selon_le_modele_graine_fixe) :- proprietes_noyau(0).
+test(propriete_statut_selon_le_modele_seconde_graine) :- proprietes_noyau(104729).
+
+:- end_tests(anteriorite_r1_noyau).
+
+% =================================================================================================================
+% R1, bout en bout : le lecteur, puis le noyau (K fictif)
+% =================================================================================================================
+
+bout_en_bout(Specs, Statut) :-
+    lire(description, en, Specs, Fs, _),
+    t_harnais:k_module(k_anteriorite2, complet, K), requete_danse_seule(Q),
+    t_harnais:appeler_optimise(K, Fs, Q, en, resultat(Statut, Els, Cpl)), assertion(Cpl == complet),
+    t_harnais:statut_de_reference(K, Fs, Q, en, Sref), assertion(Sref == Statut),
+    t_harnais:preuves_de(Els, Ps),
+    forall(member(P, Ps), ( t_harnais:verifier_preuve(K, Fs, Q, en, P, V), assertion(V == accepte) )).
+requete_danse_seule(requete(q, evenement(v(e), dance))).
+
+:- begin_tests(anteriorite_r1_bout_en_bout, [setup(env_propre)]).
+
+test(ce_a_bout_en_bout_etablie) :- texte_ce_a(Ph), bout_en_bout(Ph, S), assertion(S == etablie).
+test(ce_b_bout_en_bout_ecartee) :- texte_ce_b(Ph), bout_en_bout(Ph, S), assertion(S == ecartee).
+% limite : « Having danced, she dances » : un seul événement positif non marqué : etablie
+test(ayant_danse_puis_danse_etablie) :-
+    texte_e6(Ph), bout_en_bout(Ph, S), assertion(memberchk(S, [etablie, etablie_sous_hypotheses])).
+% E2 : « Salome, having danced before Herod, receives the head » ne répond pas à `dance` : inconnue
+test(ayant_danse_seul_inconnue) :-
+    texte_e5(Ph), bout_en_bout(Ph, S), assertion(S == inconnue).
+
+:- end_tests(anteriorite_r1_bout_en_bout).
+
+% =================================================================================================================
+% R1, générateur du lecteur avec négations : R-ANT n'ajoute aucun appui, la polarité est celle du texte
+% =================================================================================================================
+%
+% Les formes anglaises de la grammaire précédente, avec `not` (advmod du verbe, avant lui) sauf les présents simples (qui
+% demandent do-support). Attendu : polarité neg ; modalité anterieur ssi la construction est marquée (D1 a, D6, R2, R3), sinon
+% affirme ; la principale reste pos / affirme ; les appuis du lecteur sont ceux des événements neg ou pos affirme, aucun appui
+% n'est créé (l'ensemble des appuis est inclus dans celui de la lecture où les antérieurs seraient remis à `affirme`).
+
+formes_neg([prog, has, had, having, pass_has, pass_having, after_has, after_had, after_ing, after_having]).
+
+avec_not(Ph0, Ph) :-
+    append(Pre, [V|Post], Ph0), V = w(v, _, _, _, _, _, _), !,
+    append(Pre, [w(nt, not, not, 'PART', [], v, advmod), V|Post], Ph).
+
+cas_neg_aleatoire(cas(Forme, Marquee, [Ph], Princ, Genre, Refonte)) :-
+    formes_neg(Fs), random_member(Forme, Fs), forme_en(Forme, Marquee),
+    random_member(Genre, [description, cartel, notice, savant]), random_member(Refonte, [non, '1']),
+    random_member(Vb, [verbe(dance, dances, danced, dancing), verbe(kiss, kisses, kissed, kissing),
+                       verbe(hold, holds, held, holding), verbe(carry, carries, carried, carrying)]),
+    random_member(Sujet, [salome, femme]), random_member(Compl, [obl, obj]),
+    phrase_en(Forme, Vb, Sujet, Compl, non, non, Ph0, Princ), avec_not(Ph0, Ph).
+
+appuis_evenements(Fs, As) :-
+    findall(V-Pol, ( member(evenement(V, _, _), Fs), memberchk(polarite(V, Pol), Fs), memberchk(modalite(V, affirme), Fs) ), As0),
+    sort(As0, As).
+
+verifier_cas_neg(Idx, cas(Forme, Marquee, Ph, Princ, Genre, Refonte), Pbs) :-
+    catch(( avec_refonte(Refonte, lire(Genre, en, Ph, Fs, Pos)),
+            evt(Fs, Pos, v, V),
+            maplist([F0, F]>>( F0 = modalite(A, anterieur) -> F = modalite(A, affirme) ; F = F0 ), Fs, Fs0),
+            appuis_evenements(Fs, Ap), appuis_evenements(Fs0, Ap0),
+            findall(P,
+                    (   \+ memberchk(polarite(V, neg), Fs), P = polarite_non_neg
+                    ;   findall(A, member(polarite(A, neg), Fs), Ns), Ns \== [V], P = autre_negation(Ns)
+                    ;   Marquee == oui, \+ memberchk(modalite(V, anterieur), Fs), P = non_marque
+                    ;   Marquee == non, \+ memberchk(modalite(V, affirme), Fs), P = marque_a_tort
+                    ;   Marquee == oui, memberchk(V-_, Ap), P = appui_garde_par_un_anterieur
+                    ;   Marquee == non, \+ memberchk(V-neg, Ap), P = appui_negatif_perdu
+                    ;   \+ ord_subset(Ap, Ap0), P = appui_cree
+                    ;   Princ \== aucune, evt(Fs, Pos, Princ, Vm), \+ ( memberchk(polarite(Vm, pos), Fs), memberchk(modalite(Vm, affirme), Fs) ), P = principale_alteree
+                    ;   \+ un_seul_de_chaque(Fs), P = qualificatif_pas_unique
+                    ;   assertions:valider(Fs, E), E \== [], P = invalide(E)
+                    ), Pbs0), Pbs1 = Pbs0 ),
+          Err, Pbs1 = [exception(Err)]),
+    (   Pbs1 == [] -> Pbs = [] ; Pbs = [cas(Idx, Forme, Genre, Refonte)-Pbs1] ).
+
+proprietes_negations(Decalage) :-
+    graine_ant(S0), S is S0 + Decalage, nombre_cas_ant(N),
+    format(user_error, "anteriorite R1 lecteur avec négations : graine ~w (OEDIPAMAAS_GRAINE_ANTERIORITE), décalage ~w, ~w cas~n", [S0, Decalage, N]),
+    set_random(seed(S)),
+    findall(C, ( between(1, N, _), once(cas_neg_aleatoire(C)) ), Cas),
+    findall(Pb, ( nth1(I, Cas, C), verifier_cas_neg(I, C, Pbs), member(Pb, Pbs) ), Tous),
+    signaler(anteriorite_negations, Tous), Tous == [],
+    findall(x, member(cas(_, oui, _, _, _, _), Cas), M1), M1 \== [],
+    findall(x, member(cas(_, non, _, _, _, _), Cas), M2), M2 \== [].
+
+:- begin_tests(anteriorite_r1_negations_generees, [setup(env_propre)]).
+test(negations_graine_fixe) :- proprietes_negations(0).
+test(negations_seconde_graine) :- proprietes_negations(15485863).
+test(negations_couvrent_toutes_les_formes) :-
+    graine_ant(S0), set_random(seed(S0)),
+    findall(F, ( between(1, 300, _), once(cas_neg_aleatoire(cas(F, _, _, _, _, _))) ), Fs0), sort(Fs0, Fs),
+    formes_neg(Tous), msort(Tous, T1), assertion(Fs == T1).
+:- end_tests(anteriorite_r1_negations_generees).
+
+% =================================================================================================================
+% E7 (B) : un libellé qui contient un événement antérieur compile en `non_prise_en_charge`, construction_modale(anterieur)
+% =================================================================================================================
+%
+% Sans K Iconclass : requetes_iconclass:compiler/4 lit les libellés dans libelles_lus:partie/7 (ici deux faits écrits à la main,
+% retirés à la fin) ; l'arbre des notations est vide (iconclass:n/1, iconclass:enfant/3 dynamiques, sans fait).
+
+:- dynamic iconclass:n/1, iconclass:enfant/3, libelles_lus:partie/7, wordnet:s/6, wordnet:lexfile/2, wordnet:hyp/2,
+           wordnet:ins/2, wordnet:exc/3, ressources:wolf/2, sujets:ferme/2.
+
+phrase_libelle_en(Ph) :-
+    Ph = [phrase([mot(1, after, after, 'SCONJ', [], 3, mark, 0, 5), mot(2, having, have, 'AUX', ['VerbForm'='Ger'], 3, aux, 6, 12),
+                  mot(3, slain, slay, 'VERB', ['Tense'='Past', 'VerbForm'='Part'], 0, root, 13, 18),
+                  mot(4, the, the, 'DET', [], 5, det, 19, 22), mot(5, dog, dog, 'NOUN', [], 3, obj, 23, 26)])].
+phrase_libelle_fr(Ph) :-
+    Ph = [phrase([mot(1, après, après, 'ADP', [], 3, mark, 0, 5), mot(2, avoir, avoir, 'AUX', ['VerbForm'='Inf'], 3, 'aux:tense', 6, 11),
+                  mot(3, tué, tuer, 'VERB', ['Tense'='Past', 'VerbForm'='Part'], 0, root, 12, 15),
+                  mot(4, le, le, 'DET', [], 5, det, 16, 18), mot(5, chien, chien, 'NOUN', [], 3, obj, 19, 24)])].
+% le même libellé sans événement antérieur : « man slaying the dog » (gérondif, non marqué)
+phrase_libelle_temoin(Ph) :-
+    Ph = [phrase([mot(1, the, the, 'DET', [], 2, det, 0, 3), mot(2, man, man, 'NOUN', [], 0, root, 4, 7),
+                  mot(3, slaying, slay, 'VERB', ['VerbForm'='Ger'], 2, acl, 8, 15),
+                  mot(4, the, the, 'DET', [], 5, det, 16, 19), mot(5, dog, dog, 'NOUN', [], 3, obj, 20, 23)])].
+
+compiler_libelle(N, L, Net, Ph, Comp) :-
+    abolish_all_tables, retractall(libelles_lus:partie(_, _, _, _, _, _, _)),
+    assertz(libelles_lus:partie(N, L, 1, propre, Net, [], Ph)),
+    b_setval(definitions_langue, L),
+    call_cleanup(requetes_iconclass:compiler(N, L, Comp), retractall(libelles_lus:partie(_, _, _, _, _, _, _))).
+
+:- begin_tests(anteriorite_e7_compilation, [setup(env_propre)]).
+
+test(libelle_anglais_non_prise_en_charge, [true(R == non_prise_en_charge)]) :-
+    phrase_libelle_en(Ph), compiler_libelle('99A1(TEST)', en, 'after having slain the dog', Ph, compilation(_, _, _, _, _, R, _, _)).
+test(libelle_anglais_raison_construction_modale_anterieur) :-
+    phrase_libelle_en(Ph), compiler_libelle('99A2(TEST)', en, 'after having slain the dog', Ph, compilation(_, _, _, _, _, _, Rs, _)),
+    assertion(memberchk(construction_modale(anterieur), Rs)).
+test(libelle_francais_non_prise_en_charge) :-
+    phrase_libelle_fr(Ph), compiler_libelle('99A3(TEST)', fr, 'après avoir tué le chien', Ph, compilation(_, _, _, _, _, R, Rs, _)),
+    assertion(R == non_prise_en_charge), assertion(memberchk(construction_modale(anterieur), Rs)).
+% aucun `anterieur` n'entre dans une condition : ni dans la requête suffisante, ni dans la nécessaire
+test(aucun_anterieur_dans_les_conditions) :-
+    phrase_libelle_en(Ph), compiler_libelle('99A4(TEST)', en, 'after having slain the dog', Ph, compilation(_, _, _, Suff, Nec, _, _, _)),
+    assertion(\+ contient_terme(Suff, anterieur)), assertion(\+ contient_terme(Nec, anterieur)),
+    assertion(contient_terme(Suff, slay)).
+% contre-épreuve : le libellé sans événement antérieur n'est pas rejeté pour cette raison
+test(temoin_sans_anteriorite_pas_de_construction_modale) :-
+    phrase_libelle_temoin(Ph), compiler_libelle('99A5(TEST)', en, 'the man slaying the dog', Ph, compilation(_, _, _, _, _, R, Rs, _)),
+    assertion(\+ ( member(construction_modale(_), Rs) )), assertion(R \== non_prise_en_charge).
+% la raison ne vient que de l'antériorité : le libellé sans modalité autre n'a aucune raison modale
+test(raison_modale_unique) :-
+    phrase_libelle_en(Ph), compiler_libelle('99A6(TEST)', en, 'after having slain the dog', Ph, compilation(_, _, _, _, _, _, Rs, _)),
+    findall(M, member(construction_modale(M), Rs), Ms), assertion(Ms == [anterieur]).
+
+:- end_tests(anteriorite_e7_compilation).
+
+% =================================================================================================================
+% Précision 5 : sous REFONTE, genres autres que `description`, une portée `histoire` posée par mondes.pl est conservée
+% =================================================================================================================
+%
+% mondes.pl (en-tête, point 2) : une proposition finie au passé est du monde réel (portée `histoire`), sauf un verbe de création
+% (pont : `oeuvre`). « After Nicodemus lowered the body, Joseph weeps » : `lowered` est fini au passé, non créateur ; il est marqué
+% par la subordonnée after (précision 2) : les deux coexistent.
+
+texte_p5([[ w(af, 'After', after, 'SCONJ', [], v, mark), w(n, 'Nicodemus', 'Nicodemus', 'PROPN', [], v, nsubj),
+            w(v, lowered, lower, 'VERB', ['VerbForm'='Fin', 'Tense'='Past'], r, advcl), w(t1, the, the, 'DET', [], bd, det), w(bd, body, body, 'NOUN', [], v, obj),
+            w(j, 'Joseph', 'Joseph', 'PROPN', [], r, nsubj), w(r, weeps, weep, 'VERB', ['VerbForm'='Fin', 'Tense'='Pres'], 0, root) ]]).
+
+:- begin_tests(anteriorite_precision_5, [setup(env_propre)]).
+
+test(histoire_et_anterieur_coexistent, [forall(member(G__, [cartel, notice, savant]))]) :-
+    texte_p5(Ph), avec_refonte('1', lire(G__, en, Ph, Fs, Pos)), evt(Fs, Pos, v, V), evt(Fs, Pos, r, Vr),
+    assertion(memberchk(modalite(V, anterieur), Fs)), assertion(memberchk(portee(V, histoire), Fs)),
+    assertion(memberchk(polarite(V, pos), Fs)), assertion(un_seul_de_chaque(Fs)),
+    assertion(memberchk(modalite(Vr, affirme), Fs)), assertion(memberchk(portee(Vr, represente), Fs)).
+% négatif : sans REFONTE, aucune portée n'est requalifiée, l'antériorité reste
+test(sans_refonte_pas_de_histoire_mais_anterieur) :-
+    texte_p5(Ph), lire(cartel, en, Ph, Fs, Pos), evt(Fs, Pos, v, V),
+    assertion(memberchk(modalite(V, anterieur), Fs)), assertion(memberchk(portee(V, represente), Fs)).
+% limite : en `description` (jamais ancré), la portée reste represente
+test(description_portee_inchangee_avec_refonte) :-
+    texte_p5(Ph), avec_refonte('1', lire(description, en, Ph, Fs, Pos)), evt(Fs, Pos, v, V),
+    assertion(memberchk(modalite(V, anterieur), Fs)), assertion(memberchk(portee(V, represente), Fs)).
+
+:- end_tests(anteriorite_precision_5).

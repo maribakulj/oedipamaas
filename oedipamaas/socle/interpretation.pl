@@ -552,21 +552,53 @@ modalise(Ts, _, Fs, A, anterieur) :-
     memberchk(evenement(A, _, passage_de(T)), Fs),
     evenement_anterieur(Ts, T), !.
 
-% Le verbe T d'un événement est antérieur (D1 (a)) dans l'un de ces cas, jamais sous un passif parfait
-% (« has been V-ed », « a été V-é », « ayant été V-é », D1) ni pour « être » + participe (D5) :
+% Le verbe T d'un événement est antérieur (D1 (a)) par une marque qui lui est propre, ou, s'il est un conjoint sans
+% groupe verbal propre, par la marque de sa tête (R4). Hors des subordonnées « after » / « après », jamais sous un passif
+% parfait (« has been V-ed », « a été V-é », « ayant été V-é », D1) ni pour « être » + participe (D5) :
 %   - T est un participe passé actif sous « having » ou « had » (en), « ayant », « avoir » (infinitif passé), « avait »
-%     ou « eut » (plus-que-parfait, passé antérieur) (fr) ; le parfait présent (has/have, a/ont) n'est pas marqué ;
-%   - T est le verbe d'une subordonnée introduite par « after » / « après », sauf s'il est un présent fini (D6 : la
-%     narration continue « After X draws …, Y lowers … » n'est pas marquée).
-evenement_anterieur(Ts, T) :-
+%     ou « eut » (plus-que-parfait, passé antérieur) (fr), ou un participe présent sous « had been » / « having been »
+%     (plus-que-parfait progressif, R3 : « been » n'y est pas un passif) ; le parfait présent (has/have, a/ont) n'est pas
+%     marqué ;
+%   - T est le verbe d'une subordonnée introduite par « after » / « après », passif parfait compris (précision 3), sauf
+%     s'il est un présent fini (D6, R2) : lui-même (« After X draws … »), ou par un auxiliaire fini au présent autre que
+%     « have » / « avoir » (« is dancing », « is drawn », « est retiré ») ; « has drawn » reste marqué.
+evenement_anterieur(Ts, T) :- marque_propre(Ts, T), !.
+evenement_anterieur(Ts, T) :- conjoint_sans_groupe_propre(Ts, T, H), evenement_anterieur(Ts, H), !.
+
+marque_propre(Ts, T) :-
     T = t(S, I, _, _, 'VERB', _, _, _, _, _),
-    \+ passif_parfait(Ts, T),
-    (   trait(T, 'VerbForm', 'Part'), \+ trait(T, 'Tense', 'Pres'), \+ passif(Ts, T),
-        enfant(Ts, S, I, aux, A), auxiliaire_d_anteriorite(A)
+    (   \+ passif_parfait(Ts, T),
+        (   trait(T, 'VerbForm', 'Part'), \+ trait(T, 'Tense', 'Pres'), \+ passif(Ts, T),
+            enfant(Ts, S, I, aux, A), auxiliaire_d_anteriorite(A)
+        ;   participe_progressif(T), \+ passif(Ts, T),
+            enfant(Ts, S, I, aux, B), forme_de(B, been),
+            enfant(Ts, S, I, aux, A), auxiliaire_d_anteriorite(A)
+        )
     ;   enfant(Ts, S, I, mark, M), M = t(_, _, Fo, _, _, _, _, _, _, _), downcase_atom(Fo, F),
         memberchk(F, [after, 'après', 'apres']),
-        \+ ( trait(T, 'VerbForm', 'Fin'), trait(T, 'Tense', 'Pres') )
+        \+ present_fini(Ts, T)
     ), !.
+
+% R4 : un verbe conjoint (`conj`) qui n'a ni auxiliaire propre ni sujet propre, et de même forme verbale et de même temps
+% que sa tête, partage le groupe verbal de celle-ci (« having danced and sung », « After X drew the nail and lowered the
+% body ») ; un conjoint dont la forme finie diffère de celle de sa tête (« Salome, having danced, receives ») est lu pour
+% lui-même. Ce n'est pas un héritage au sens d'E3 : advcl, obj, obl, xcomp et ccomp ne sont pas concernés.
+conjoint_sans_groupe_propre(Ts, T, Hd) :-
+    T = t(S, I, _, _, 'VERB', _, H, R, _, _), H > 0, rel_de_base(R, conj),
+    \+ enfant(Ts, S, I, aux, _), \+ enfant(Ts, S, I, nsubj, _), \+ enfant(Ts, S, I, csubj, _),
+    jeton(Ts, S, H, Hd), Hd = t(_, _, _, _, 'VERB', _, _, _, _, _),
+    \+ ( member(N, ['VerbForm', 'Tense']), trait(T, N, V1), trait(Hd, N, V2), V1 \== V2 ).
+
+% un présent fini (D6) : T lui-même, ou un auxiliaire fini au présent autre que « have » / « avoir » (« is dancing »)
+present_fini(_, T) :- trait(T, 'VerbForm', 'Fin'), trait(T, 'Tense', 'Pres'), !.
+present_fini(Ts, T) :-
+    T = t(S, I, _, _, _, _, _, _, _, _), enfant(Ts, S, I, aux, A), A = t(_, _, _, L, _, _, _, _, _, _),
+    \+ memberchk(L, [have, avoir]), trait(A, 'VerbForm', 'Fin'), trait(A, 'Tense', 'Pres'), !.
+
+participe_progressif(T) :- trait(T, 'VerbForm', 'Ger'), !.
+participe_progressif(T) :- trait(T, 'VerbForm', 'Part'), trait(T, 'Tense', 'Pres').
+
+forme_de(t(_, _, Fo, _, _, _, _, _, _, _), F) :- downcase_atom(Fo, F).
 
 % « having », « had » ; « ayant », « avoir » (infinitif passé), « avait », « avaient », « eut » : la forme de l'auxiliaire
 % « avoir » / « have » qui marque l'antériorité (pas has/have/a/ont, ni les futurs et conditionnels)
@@ -577,10 +609,14 @@ auxiliaire_d_anteriorite(A) :-
     ;   trait(A, 'VerbForm', 'Fin'), L == avoir, trait(A, 'Tense', 'Imp')
     ), !.
 
-% un passif parfait : un auxiliaire « have » / « avoir » sous un passif (« has been drawn », « a été retiré »)
+% un passif parfait : un auxiliaire « have » / « avoir » sous un passif (« has been drawn », « a été retiré ») ; « been »
+% sous un participe présent est un progressif (« had been dancing »), non un passif (R3)
 passif_parfait(Ts, T) :-
     T = t(S, I, _, _, _, _, _, _, _, _),
-    ( passif(Ts, T) ; enfant(Ts, S, I, X), X = t(_, _, Fo, _, _, _, _, _, _, _), downcase_atom(Fo, F), memberchk(F, [been, 'été']) ),
+    (   passif(Ts, T)
+    ;   \+ participe_progressif(T),
+        enfant(Ts, S, I, X), forme_de(X, F), memberchk(F, [been, 'été'])
+    ),
     enfant(Ts, S, I, aux, A), A = t(_, _, _, L, _, _, _, _, _, _), memberchk(L, [have, avoir]), !.
 
 modalite_jeton(Ts, T, non_affirme) :- argument_non_affirme(Ts, T), !.

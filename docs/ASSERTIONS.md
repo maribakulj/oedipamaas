@@ -55,21 +55,35 @@ contredit jamais rien. Les autres assertions ne servent qu'aux candidats.
 Décision de l'orchestrateur du 07/12 (règle R-ANT ; diagnostic : `LISEZMOI.md` et `DECISION_R_ANT.md` du dossier
 `diagnostic_co022` des bancs de phase 1). Le lecteur (`interpretation.pl`, `modalise/5`, tous les genres, avec ou sans
 `OEDIPAMAAS_REFONTE`) écrit `modalite(V, anterieur)` pour un événement dont le verbe T est un participe passé actif sous
-une marque explicite (`having`, `had` ; `ayant`, l'infinitif passé « avoir dansé », `avait`, `eut`), ou le verbe d'une
-subordonnée introduite par `after` / `après` (sauf un présent fini : « After X draws …, Y lowers … » reste présent). Le
-parfait présent actif hors subordonnée `after`/`après` (`has danced`, `a dansé`), tout passif parfait (`has been V-ed`,
-`a été V-é`, `ayant été V-é`), « être » + participe, le participe présent, le présent et le futur ne sont pas marqués.
+une marque explicite (`having`, `had` ; `ayant`, l'infinitif passé « avoir dansé », `avait`, `eut`), un participe présent
+sous « had been » (plus-que-parfait progressif, où « been » n'est pas un passif), ou le verbe d'une subordonnée introduite
+par `after` / `après`, passif parfait compris (« after the nail had been drawn by N »), sauf un présent fini : lui-même
+(« After X draws …, Y lowers … » reste présent) ou par un auxiliaire fini au présent autre que `have` / `avoir`
+(« after she is dancing », « after the nail is drawn », « après que le clou est retiré »). Un verbe conjoint (`conj`) qui
+n'a ni auxiliaire propre ni sujet propre, de même forme verbale et de même temps que sa tête, partage la marque de sa tête
+(« having danced and sung », « après avoir dansé et chanté », « After N drew the nail and lowered the body ») ; un conjoint
+qui a son sujet ou son auxiliaire est lu pour lui-même. Le parfait présent actif hors subordonnée `after`/`après`
+(`has danced`, `a dansé`), tout passif parfait hors de ces subordonnées (`has been V-ed`, `a été V-é`, `ayant été V-é`),
+« être » + participe, le participe présent, le présent et le futur ne sont pas marqués.
 
-- Le noyau ne compte un événement que si sa modalité est `affirme` : un événement `anterieur` n'est pas un appui, sans
-  aucune modification du noyau.
-- Elle ne nie jamais : la polarité est celle du texte, aucune assertion négative n'est produite ; le statut visé est
-  `inconnue`, jamais `ecartee`.
-- Elle ne se transmet pas aux dépendants du verbe (`modalite_jeton/3` ne la connaît pas) ; une modalité déjà autre
-  qu'`affirme` (`possible`, `ancien`, `non_affirme`…) est conservée ; les entités et les noms gardent leurs qualificatifs ;
-  un autre événement de même lemme, non marqué, reste présent.
-- Point ouvert (E7) : le compilateur de requêtes (`requetes_iconclass.pl`, `raison/5`) écrit la raison
+- Invariant : R-ANT ne crée aucun appui. Elle retire du moment figuré les appuis, positifs comme négatifs, des événements
+  que le texte dit antérieurs, car le noyau ne compte un événement que si sa modalité est `affirme` (sans aucune
+  modification du noyau). Le statut peut donc passer de `contradictoire` à un autre statut : « The woman, not having
+  danced, dances » est `etablie` (ne pas avoir dansé avant ne contredit pas danser au moment figuré) ; « After the woman
+  danced, she does not dance and she sings » est `ecartee` (la négation est celle du texte au moment figuré, non celle de
+  la règle). L'ancien `contradictoire` confondait deux moments.
+- Elle ne produit aucune négation : la polarité est celle du texte, aucune assertion négative n'est ajoutée ; sur un texte
+  sans négation, le statut visé est `inconnue`, jamais `ecartee`.
+- Elle ne se transmet pas aux dépendants du verbe (`modalite_jeton/3` ne la connaît pas ; advcl, obj, obl, xcomp, ccomp) ;
+  la coordination ci-dessus n'est pas un héritage ; une modalité déjà autre qu'`affirme` (`possible`, `ancien`,
+  `non_affirme`…) est conservée ; les entités et les noms gardent leurs qualificatifs ; un autre événement de même lemme,
+  non marqué, reste présent. Une portée `histoire` posée par `mondes.pl` est conservée, les deux coexistent.
+- Décidé (E7, option B) : le compilateur de requêtes (`requetes_iconclass.pl`, `raison/5`) écrit la raison
   `construction_modale(M)` pour toute modalité autre qu'`affirme` d'un libellé ; une définition dont un verbe est lui-même
-  antérieur (« after having slain the dog ») est donc lue comme modale. Décision de l'orchestrateur attendue.
+  antérieur (« after having slain the dog ») est donc lue comme modale, sans exception pour `anterieur`. Son statut effectif
+  est `non_prise_en_charge` (`requetes_iconclass.pl`, `statut`), et `codage` ne retient que les définitions `compilee` ou
+  `partielle` : elle ne sert pas, ce qui est du côté sûr. Une condition `evenement` simple ne dit pas l'antériorité du
+  libellé ; la perte de couverture est assumée, et la cible reste `ancrage/2`, qui rendra ces définitions exprimables.
 - Valeur remplaçable plus tard, sans perte, par `ancrage(V, accompli)`.
 
 ## Validation
