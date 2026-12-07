@@ -23,11 +23,19 @@
         `(p)` ou `(ip)`, n'est pas une partie du lemme (wninput(5WN)) : il est retiré du lemme, jamais de l'identifiant ; les
         cadres verbaux (`+ f_num w_num`) qui suivent les pointeurs d'un verbe sont lus et ignorés.
 
+    EXTENSION « PAR GRAINES DE LEMMES » (périmètre Iconclass ; déclarée dans la configuration, sans elle rien ne change) :
+      - `config(wordnet_extraction, selection)` : l'extrait est un ensemble de synsets donné, `config(selection_wordnet, [wn30:OFFSET-POS, ...])`
+        (calculé par perimetre_graines.pl : les synsets dont un lemme a la clé d'une graine, ceux que visent WOLF, DBnary et l'AAT pour ses
+        graines, et leurs ancêtres par @ et @i), dans les trois fichiers (noms, verbes, adjectifs). Mêmes termes que pour le sous-arbre ;
+      - `config(sens_ouverts_categories, [n, v, a])` : les sens ouverts (sens_ouverts_wordnet/4) se cherchent dans ces catégories (défaut : [n],
+        qui est le comportement de la verticale) ; les fichiers des verbes et des adjectifs sont ceux de `wordnet_autres_fichiers` ;
+      - graines_wordnet/7 : le passage de lecture des graines (synsets de départ, arêtes de l'hyperonymie et de l'instance, lemmes du pivot).
+
     Sorties (termes de K) :
       concept(wn30:OFFSET-n, wordnet30, V, prov, [categorie-n, glose-G, lemmes-[...]])
       entree(wordnet30, V, 'wn30:OFFSET-n/lemme', lemme, prov, [concept-..., categorie-n, lex_id-N])
       relation(Id, hyperonymie | instance, [Enfant, Parent], lecture, ressource_externe, prov)  */
-:- module(importer_wordnet, [ importer_wordnet/3, sens_ouverts_wordnet/4 ]).    % +Cfg, -Termes, -ConceptsSelectionnes
+:- module(importer_wordnet, [ importer_wordnet/3, sens_ouverts_wordnet/4, graines_wordnet/7 ]).    % +Cfg, -Termes, -ConceptsSelectionnes
 :- use_module(library(lists)).
 :- use_module(library(apply)).
 :- use_module(library(assoc)).
@@ -44,7 +52,7 @@ importer_wordnet(Cfg, Termes, Concepts) :-
     cfg_typee(Cfg, wordnet_fichier, atom, Fichier),
     cfg_typee(Cfg, wordnet_version, atom, Version),
     cfg_option(Cfg, wordnet_extraction, graines, Ext),
-    must_be(oneof([graines, tout]), Ext),
+    must_be(oneof([graines, tout, selection]), Ext),
     cfg_option(Cfg, wordnet_autres_fichiers, [], Autres), valider_autres(Autres),
     retractall(parent(_, _, _)), retractall(graine(_)), retractall(wn_terme(_)), retractall(wn_concept(_)),
     id_fichier(wordnet30, Fichier, IdF),
@@ -63,18 +71,26 @@ importer_wordnet(Cfg, Termes, Concepts) :-
         fichiers_lus(L2), memberchk(fichier_lu(Fichier, H2, _), L2),
         (   H1 == H2 -> true ; erreur_lecture('INV-R2', Fichier, 'les deux passages n ont pas lu les memes octets') ),
         findall(Id, ( member(O, Sel), id_wn_n(O, Id) ), ConceptsN)
-    ;   % tout le fichier nominal : un seul passage, tous les synsets sont l'extrait
-        lire_lignes(fichier(Fichier), [encodage(utf8)], passe2(tout, Version, IdF, Fichier, n)),
+    ;   % tout le fichier nominal : un seul passage, tous les synsets sont l'extrait ; ou la sélection donnée (Ext == selection)
+        selecteur(Ext, Cfg, Selecteur),
+        lire_lignes(fichier(Fichier), [encodage(utf8)], passe2(Selecteur, Version, IdF, Fichier, n)),
         findall(C, wn_concept(C), Cs0), sort(Cs0, ConceptsN),
         length(ConceptsN, NS), compter(wordnet_synsets_retenus, NS),
         exiger_non_vide('INV-E1', 'wordnet_synsets', NS)
     ),
     retractall(wn_concept(_)),
-    forall(member(f(Pos, F), Autres), importer_autre(Pos, F, Version)),
+    ( Ext == graines -> SelAutres = tout ; selecteur(Ext, Cfg, SelAutres) ),
+    forall(member(f(Pos, F), Autres), importer_autre(Pos, F, Version, SelAutres)),
     findall(C, wn_concept(C), Sup0), sort(Sup0, Sup),
     append(ConceptsN, Sup, Concepts),
     findall(T, wn_terme(T), Termes),
     retractall(parent(_, _, _)), retractall(graine(_)), retractall(wn_terme(_)), retractall(wn_concept(_)).
+
+% le sélecteur de synsets des passages « tout » : `tout` (aucune sélection), ou `sel(Assoc)` (les identifiants wn30:OFFSET-POS de la sélection donnée)
+selecteur(tout, _, tout).
+selecteur(selection, Cfg, sel(Assoc)) :-
+    cfg_typee(Cfg, selection_wordnet, list(atom), Ids),
+    findall(Id-t, member(Id, Ids), Ps), list_to_assoc(Ps, Assoc).
 
 valider_autres(Autres) :-
     must_be(list, Autres),
@@ -85,9 +101,9 @@ valider_autres(Autres) :-
     (   N == N1 -> true ; erreur_config(wordnet_autres_fichiers, categorie_en_double) ).
 
 % une catégorie hors des noms : tous ses synsets, un seul passage
-importer_autre(Pos, Fichier, Version) :-
+importer_autre(Pos, Fichier, Version, Selecteur) :-
     id_fichier(wordnet30, Fichier, IdF),
-    lire_lignes(fichier(Fichier), [encodage(utf8)], passe2(tout, Version, IdF, Fichier, Pos)),
+    lire_lignes(fichier(Fichier), [encodage(utf8)], passe2(Selecteur, Version, IdF, Fichier, Pos)),
     aggregate_all(count, ( wn_concept(C), sub_atom(C, _, 1, 0, Pos) ), N),
     compter(wordnet_synsets_autres_categories, N),
     exiger_non_vide('INV-E1', wordnet_synsets_autres_categories, N).
@@ -169,8 +185,8 @@ cloture_([O|Reste], Vus, S) :-
 passe2(_, _, _, _, _, _, Ligne) :- sub_string(Ligne, 0, 1, _, " "), !.
 passe2(Sel, Version, IdF, Fichier, Pos, N, Ligne) :-
     analyser(Pos, Fichier, N, Ligne, synset(O, Mots, Ptrs, Glose)),
-    (   Sel == tout -> compter(wordnet_synsets_lus) ; true ),
-    (   ( Sel == tout ; ord_memberchk(O, Sel) )
+    (   ( Sel == tout ; Sel = sel(_) ) -> compter(wordnet_synsets_lus) ; true ),
+    (   synset_selectionne(Sel, Pos, O)
     ->  id_wn_pos(O, Pos, Concept),
         findall(MA, ( member(M-_, Mots), atom_string(MA, M) ), Lemmes),
         P = prov(IdF, ligne(N), Concept),
@@ -189,6 +205,10 @@ passe2(Sel, Version, IdF, Fichier, Pos, N, Ligne) :-
     ;   true
     ).
 
+synset_selectionne(tout, _, _) :- !.
+synset_selectionne(sel(Assoc), Pos, O) :- !, id_wn_pos(O, Pos, C), get_assoc(C, Assoc, _).
+synset_selectionne(Sel, _, O) :- ord_memberchk(O, Sel).
+
 relation_wn(Sym, Pos, Enfant, PO, P, relation(Id, Espece, [Enfant, Parent], lecture, ressource_externe, P)) :-
     id_wn_pos(PO, Pos, Parent),
     ( Sym == '@' -> Espece = hyperonymie ; Espece = instance ),
@@ -204,19 +224,73 @@ sens_ouverts_wordnet(Cfg, Cles, Concepts, Termes) :-
     cfg_typee(Cfg, wordnet_fichier, atom, Fichier),
     findall(C-t, member(C, Concepts), Cps), sort(Cps, Cps1), list_to_assoc(Cps1, Sel),
     findall(K-t, member(K, Cles), Ps), list_to_assoc(Ps, Index),
-    id_fichier(wordnet30, Fichier, IdF),
+    cfg_option(Cfg, sens_ouverts_categories, [n], Cats), must_be(list(oneof([n, v, a])), Cats),
+    (   memberchk(n, Cats) -> true ; erreur_config(sens_ouverts_categories, la_categorie_n_est_obligatoire) ),
+    cfg_option(Cfg, wordnet_autres_fichiers, [], Autres),
+    findall(Pos-F, ( member(Pos, Cats), ( Pos == n -> F = Fichier ; memberchk(f(Pos, F), Autres) -> true
+                                        ; erreur_config(sens_ouverts_categories, fichier_de_la_categorie_non_declare(Pos)) ) ),
+            Fichiers),
     retractall(wn_ouvert(_)),
-    lire_lignes(fichier(Fichier), [encodage(utf8)], passe_ouverte(Sel, Index, IdF, Fichier)),
-    fichiers_lus(L), memberchk(fichier_lu(Fichier, _, _), L),
+    forall(member(Pos-F, Fichiers),
+           (   id_fichier(wordnet30, F, IdF),
+               lire_lignes(fichier(F), [encodage(utf8)], passe_ouverte(Pos, Sel, Index, IdF, F)),
+               fichiers_lus(L), memberchk(fichier_lu(F, _, _), L) )),
     findall(T, wn_ouvert(T), Termes), retractall(wn_ouvert(_)),
     length(Termes, N), compter(wordnet_sens_ouverts, N).
 
-passe_ouverte(_, _, _, _, _, Ligne) :- sub_string(Ligne, 0, 1, _, " "), !.
-passe_ouverte(Sel, Index, IdF, Fichier, N, Ligne) :-
-    analyser(n, Fichier, N, Ligne, synset(O, Mots, _, _)),
-    id_wn_n(O, Concept),
+passe_ouverte(_, _, _, _, _, _, Ligne) :- sub_string(Ligne, 0, 1, _, " "), !.
+passe_ouverte(Pos, Sel, Index, IdF, Fichier, N, Ligne) :-
+    analyser(Pos, Fichier, N, Ligne, synset(O, Mots, _, _)),
+    id_wn_pos(O, Pos, Concept),
     (   get_assoc(Concept, Sel, _) -> true
     ;   forall(( member(M-_, Mots), atom_string(MA, M), atomic_list_concat(Ps, '_', MA), atomic_list_concat(Ps, ' ', MA2),
                  cle_recherche(MA2, Cle), get_assoc(Cle, Index, _) ),
                assertz(wn_ouvert(sens_ouvert_k(wordnet30, Cle, MA, en, Concept, prov(IdF, ligne(N), Concept)))))
     ).
+
+% --- la lecture des graines (perimetre_graines.pl) ------------------------------------------------------------------------------
+%!  graines_wordnet(+Cfg, +ClesEn, +ClesTraductions, -Graines, -EntreesPivot, -Aretes, -Existants)
+%   Un passage sur chacun des trois fichiers (noms, et verbes et adjectifs de `wordnet_autres_fichiers`), sans rien émettre de K :
+%     - Graines : les identifiants wn30:OFFSET-POS des synsets dont un lemme a l'une des clés de ClesEn (une liste ordonnée de clés de recherche ;
+%       le lemme lu comme les entrées : les traits de soulignement sont des espaces), toutes catégories ;
+%     - EntreesPivot : les entrées nominales (synthétiques, de la forme de celles de l'importation) dont le lemme a l'une des clés de
+%       ClesTraductions : l'index du pivot de DBnary (transformer.pl) ;
+%     - Aretes : Enfant-Parent, l'hyperonymie (@) et l'instance (@i) des noms, l'hyperonymie (@) des verbes ;
+%     - Existants : tous les identifiants de synsets lus.
+:- dynamic g_graine/1, g_pivot/1, g_arete/2, g_existant/1.
+graines_wordnet(Cfg, ClesEn, ClesTrad, Graines, EntreesPivot, Aretes, Existants) :-
+    cfg_typee(Cfg, wordnet_fichier, atom, Fichier),
+    cfg_typee(Cfg, wordnet_version, atom, Version),
+    cfg_option(Cfg, wordnet_autres_fichiers, [], Autres), valider_autres(Autres),
+    findall(K-t, member(K, ClesEn), P1), list_to_assoc(P1, IdxEn),
+    findall(K-t, member(K, ClesTrad), P2), list_to_assoc(P2, IdxTr),
+    retractall(g_graine(_)), retractall(g_pivot(_)), retractall(g_arete(_, _)), retractall(g_existant(_)),
+    findall(Pos-F, member(f(Pos, F), Autres), Fs),
+    forall(member(Pos-F, [n-Fichier|Fs]),
+           (   id_fichier(wordnet30, F, IdF),
+               lire_lignes(fichier(F), [encodage(utf8)], ligne_graine(Pos, IdxEn, IdxTr, Version, IdF, F)),
+               compter(wordnet_graines_fichiers_lus) )),
+    findall(C, g_graine(C), G0), sort(G0, Graines),
+    findall(E, g_pivot(E), EntreesPivot),
+    findall(E-P, g_arete(E, P), A0), sort(A0, Aretes),
+    findall(C, g_existant(C), X0), sort(X0, Existants),
+    retractall(g_graine(_)), retractall(g_pivot(_)), retractall(g_arete(_, _)), retractall(g_existant(_)).
+
+ligne_graine(_, _, _, _, _, _, _, Ligne) :- sub_string(Ligne, 0, 1, _, " "), !.
+ligne_graine(Pos, IdxEn, IdxTr, Version, IdF, Fichier, N, Ligne) :-
+    analyser(Pos, Fichier, N, Ligne, synset(O, Mots, Ptrs, _)),
+    id_wn_pos(O, Pos, Concept),
+    assertz(g_existant(Concept)),
+    forall(member(_-PO, Ptrs), ( id_wn_pos(PO, Pos, Parent), assertz(g_arete(Concept, Parent)) )),
+    forall(( member(M-Lex, Mots), atom_string(MA, M), cle_du_lemme_wn(MA, Cle) ),
+           (   ( get_assoc(Cle, IdxEn, _) -> ( g_graine(Concept) -> true ; assertz(g_graine(Concept)) ) ; true ),
+               (   Pos == n, get_assoc(Cle, IdxTr, _)
+               ->  atomic_list_concat([Concept, '/', MA], Ide),
+                   assertz(g_pivot(entree(wordnet30, Version, Ide, MA, prov(IdF, ligne(N), Ide),
+                                          [concept-Concept, categorie-n, langue-en, lex_id-Lex])))
+               ;   true )
+           )).
+
+% la clé d'un lemme de WordNet : les traits de soulignement sont des espaces (cles.pl, cle_de_l_entree/2)
+cle_du_lemme_wn(Lemme, Cle) :-
+    atomic_list_concat(Ps, '_', Lemme), atomic_list_concat(Ps, ' ', L2), cle_recherche(L2, Cle).

@@ -43,6 +43,7 @@
 :- use_module(importer_wolf).
 :- use_module(importer_dbnary).
 :- use_module(importer_aat).
+:- use_module(perimetre_graines).
 :- use_module(transformer).
 :- use_module(qualifier).
 :- use_module(valider).
@@ -256,7 +257,14 @@ empreintes_courantes(Config, HCfg, HJug, HCode) :-
     empreinte_terme(Eff, HCfg), empreinte_terme(JugT, HJug), empreinte_code(HCode).
 
 %!  importer_tout(+Cfg, +Interm, -TermesImportes, -Annexes)  K1 : les quatre lecteurs, en flux
-importer_tout(CfgJ, Interm, TermesImportes, Annexes) :-
+importer_tout(CfgJ0, Interm, TermesImportes, Annexes) :-
+    % l'extraction par graines de lemmes (`config(graines_fichier, F)`, perimetre_graines.pl) : la sélection de WordNet et de l'AAT est calculée
+    % d'abord, puis lue par leurs importeurs (`wordnet_extraction` et `aat_extraction` valent `selection`) ; sans cette option, rien ne change
+    (   cfg_option(CfgJ0, graines_fichier, aucun, GF), GF \== aucun
+    ->  operation(k1_perimetre_graines, selection_par_graines(CfgJ0, Interm, selection(SelWn, SelAat))),
+        CfgJ = [config(selection_wordnet, SelWn), config(selection_aat, SelAat)|CfgJ0]
+    ;   CfgJ = CfgJ0
+    ),
     operation(k1_wordnet, importer_wordnet(CfgJ, TWn, Concepts)),
     operation(k1_wolf, importer_wolf(CfgJ, Concepts, TWolf)),
     operation(k1_aat, importer_aat(CfgJ, Interm, TAat)),
@@ -316,11 +324,25 @@ operation(Nom, Goal) :-
     % le ramasse-miettes après chaque opération, la pile n'étant PAS rendue (trim_stacks) : la pile globale ne se réduit plus d'elle-même,
     % et rendue, elle devrait redoubler plus tard, quand le tas est grand (voir reserver_pile_globale/0)
     garbage_collect,
+    rendre_le_tas,
     (   getenv('OEDIPAMAAS_K_SUIVI', _)      % le suivi de la construction (longue sur les ressources entières), sur la sortie d'erreur
-    ->  statistics(globalused, GU), statistics(global, GA),
-        format(user_error, 'SUIVI ~w : ~1f s mur, ~1f s cpu, pic ~D Ko, pile utile ~D Ko / ~D Ko~n', [Nom, W, C, Pic, GU // 1024, GA // 1024])
+    ->  statistics(globalused, GU), statistics(global, GA), taille_virtuelle_ko(VS),
+        format(user_error, 'SUIVI ~w : ~1f s mur, ~1f s cpu, pic ~D Ko, virtuelle ~D Ko, pile utile ~D Ko / ~D Ko~n', [Nom, W, C, Pic, VS, GU // 1024, GA // 1024])
     ;   true
     ).
+
+%!  rendre_le_tas
+%   Les atomes morts sont collectés et la mémoire libre du tas rendue au système (trim_heap/0) à la fin de chaque opération : les importations laissent un tas
+%   fragmenté, et la borne de la construction est sur la taille VIRTUELLE du processus. Sans effet sur le contenu de K.
+rendre_le_tas :-
+    garbage_collect_atoms,
+    trim_heap.
+
+taille_virtuelle_ko(VS) :-
+    catch(( read_file_to_string('/proc/self/status', S, []), split_string(S, "\n", "", Ls),
+            member(L, Ls), string_concat("VmSize:", Rest, L), split_string(Rest, " ", " \tkB", Ps), exclude(==(""), Ps, [N|_]),
+            number_string(VS, N) ), _, VS = 0), !.
+taille_virtuelle_ko(0).
 
 pic_memoire_ko(Pic) :-
     catch(( read_file_to_string('/proc/self/status', S, []), split_string(S, "\n", "", Ls),
