@@ -498,6 +498,18 @@ test(reglages_d_un_delai_explicite) :-
     doc_conforme(D0), maj([versions, reglages, delai_ms], 1000, D0, D1),
     maj([versions, reglages, garde_ms], 7000, D1, D), valide(D, Es), assertion(Es == []).
 
+% l'index accepté par dérogation (OEDIPAMAAS_INDEX_PERIME=accepter) : versions.reglages.index_perime, facultatif, une chaîne non vide
+test(index_perime_est_facultatif) :-
+    doc_conforme(D), \+ get_dict(index_perime, D.versions.reglages, _), valide(D, Es), assertion(Es == []).
+
+test(index_perime_chaine_est_accepte) :-
+    doc_conforme(D0), maj([versions, reglages, index_perime], "accepté malgré : sans_empreinte_de_code", D0, D),
+    valide(D, Es), assertion(Es == []).
+
+test(index_perime_vide_ou_non_chaine_est_refuse, [forall(member(X, ["", true, 1, null]))]) :-
+    doc_conforme(D0), maj([versions, reglages, index_perime], X, D0, D),
+    refuse(D, Es), assertion(nomme(Es, [versions, reglages, index_perime])).
+
 test(necessaire_null_est_accepte) :-                           % 4e précision : null quand la requête n'a pas de condition nécessaire
     doc_conforme(D), get_dict(codes, D, [_, C2]), get_dict(satisfaction, C2, Sa), get_dict(necessaire, Sa, Ne),
     assertion(Ne == null), valide(D, Es), assertion(Es == []).

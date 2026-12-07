@@ -101,6 +101,52 @@ plus à son empreinte (le sha1 des octets de la source est toujours recalculé e
 pour le chargement au lieu de 0,34 s ; aucun contrôle par la taille ni la date). Il n'est
 jamais utilisé périmé en silence ; un dossier en lecture seule fait charger la source, avec un avertissement.
 
+### L'index des requêtes compilées : le produire, et ce que la commande en contrôle
+
+`requetes_index.pl` (une requête compilée par notation et par langue : 81 394 faits) est le produit de `outils/requetes/compiler_tout.pl`,
+et sa sortie dépend du code qui le compile (`requetes_iconclass.pl`, `definitions.pl`, `libelles_iconclass.pl`…). Il se produit, ou se
+reconstruit après toute modification de ce code, dans le dossier de la base :
+
+```bash
+export LANG=C.UTF-8 LC_ALL=C.UTF-8
+swipl outils/requetes/compiler_tout.pl $B          # 1 à 2 minutes (4 cœurs) ; $B/requetes_index.pl et $B/requetes_index.code.empreinte
+swipl outils/requetes/compiler_tout.pl $B 2000     # les 2 000 premières notations seulement (une mesure de temps, un essai)
+```
+
+Entrées : la base (`ressources.qlf`, `libelles_lus`, `definitions_index`, produits avant ; `libelles_lus` et `definitions_index`
+se refont quand `libelles_iconclass.pl` ou `definitions.pl` change : `outils/definitions/`, non contrôlé ici) et le code du dépôt. Pour
+garder l'ancien index (une référence), ne pas écraser le dossier : construire un dossier de liens vers les fichiers de la base, avec
+son propre `requetes_index.pl`.
+
+`compiler_tout.pl` écrit, en plus de l'index, `requetes_index.code.empreinte` : le sha256 de l'index, le sha256 de chaque fichier
+source du dépôt chargé par le programme de compilation (déterminé par `source_file/1` à la fin de l'exécution, restreint au dépôt, trié
+par chemin relatif ; aucune liste n'est écrite à la main) et l'empreinte globale de cette liste. Ces fichiers comprennent le compilateur
+(`requetes_iconclass.pl`, `definitions.pl`, `libelles_iconclass.pl`, `arbre.pl`, `raisonnement.pl`…) mais aussi `oedipamaas.pl`, qui charge
+la base pour lui : toute modification d'un de ces fichiers rend l'index refusé tant qu'il n'est pas recompilé.
+
+**Le contrôle.** Au chargement de l'index pour la commande et le codage (`oedipamaas:charger_noyau/3`, point d'entrée unique ;
+`codage.pl` et `sortie_noyau.pl` ne chargent rien, ils lisent ce que ce point d'entrée a chargé), la commande compare cette empreinte au
+code du dépôt qu'elle charge, fichier par fichier, avant de charger quoi que ce soit. Elle **refuse** l'index (code de sortie 2,
+`index_perime` ; hors de la commande, l'exception `error(index_perime(Raison, Texte), _)`) :
+
+- si un fichier de la liste a changé ou a disparu : le message nomme chaque fichier et la commande de reconstruction ;
+- si l'index n'a pas d'empreinte de code (un index d'avant ce contrôle), si elle est illisible ou altérée, ou si `requetes_index.pl` n'est
+  plus celui que l'empreinte décrit (l'index a été remplacé).
+
+Pas de repli : un index refusé n'est jamais servi. **Dérogation**, pour une expérience seulement (par exemple rejouer une mesure sur un
+ancien index) :
+
+```bash
+OEDIPAMAAS_INDEX_PERIME=accepter swipl oedipamaas/socle/commande.pl --base $B ...
+```
+
+L'index est alors servi, un avertissement est écrit sur la sortie d'erreur, et chaque résultat porte `versions.reglages.index_perime`
+(une chaîne qui dit pourquoi, protocole 1.1 : champ facultatif, absent d'un résultat obtenu avec un index à jour, même si la variable est
+posée). Toute autre valeur de la variable est une erreur. Le contrôle ne porte que sur la commande : les outils qui chargent l'index
+directement (`outils/vertical/coder.pl`, `outils/graphes/coder_graphes.pl`, `outils/croise/croiser.pl`) ne le font pas. `versions.regles`
+n'empreint pas le compilateur (la commande ne l'exécute pas) : l'index est identifié par `versions.base`, et son lien avec le code par ce
+contrôle. Tests : `tests/plunit/test_index_fraicheur.pl`.
+
 ## Ressources de langue (D17)
 
 Rapatriées dans `/home/user/donnees/ressources/` (hors dépôt). Les liens morphosémantiques sont compilés
