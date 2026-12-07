@@ -27,7 +27,7 @@
     liés : la validation n'est pas quadratique dans le nombre de termes.
 
     verifier_c3(+Termes, -Violations) : seulement INV-C3 et ce dont il dépend (le chargeur du noyau le revérifie).  */
-:- module(valider, [ valider/3, verifier_c3/2 ]).
+:- module(valider, [ valider/3, verifier_c3/2, verifier_c3_termes_lus/2 ]).
 :- use_module(library(lists)).
 :- use_module(library(apply)).
 :- use_module(library(pairs)).
@@ -55,6 +55,18 @@ valider(Termes, Opts, Violations) :-
 
 verifier_c3(Termes, Violations) :-
     verifier_schema(Termes),
+    verifier_c3_termes_lus(Termes, Violations).
+
+%!  verifier_c3_termes_lus(+Termes, -Violations)
+%   Comme verifier_c3/2, sans refaire verifier_schema/1 (INV-C2), pour des termes que lire_fichier_k(Fichier, k, Termes) vient de lire
+%   (c'est le cas du chargeur : SPECIFICATION_K § 6.3, « le chargeur revérifie INV-C3 »). Précondition : Termes est la liste rendue par
+%   lire_fichier_k/3 avec le schéma `k`. Elle couvre exactement les mêmes termes et le même contrôle que verifier_schema/1 :
+%   lire_fichier_k/3 -> lire_suite/4 -> lire_un_terme/4 -> lire_terme_valide/4 appelle, pour CHAQUE terme de la liste rendue et avant de
+%   l'y mettre, terme_valide(k, T, Err) et refuse (INV-C2) tout Err \== [] ; verifier_schema/1 appelle terme_valide(k, T, Err) sur ces mêmes
+%   termes, avec le même refus. terme_valide/3 est pur (il ne dépend que des schémas, statiques, et ne lie aucune variable : les types ne
+%   réussissent que sur des termes clos). La liste n'est pas modifiée entre la lecture et ce contrôle, la copie de nb_setval/2 est égale.
+%   Pour tout autre terme, appeler verifier_c3/2.
+verifier_c3_termes_lus(Termes, Violations) :-
     charger_db(Termes),
     findall(V, ( c3(V) ; modes(V) ; k1(V) ; k3(V) ; k4(V) ; k6(V) ; x1(V) ; x2(V) ), Vs0), sort(Vs0, Violations).
 
@@ -78,15 +90,23 @@ foncteurs_interroges([ ressource/6, licence/5, fichier/5, entree/6, cle/5, conce
                        distinction_individus_k/5, fondement_k/2, ouvert_k/6, exhaustif_k/4, lexique_partiel_k/1,
                        perimetre_restreint_k/1 ]).
 
+:- dynamic valider_db:hyper_ab/3.
+
 charger_db(Termes) :-
     forall(schema(k, F/A, _), ( functor(M, F, A), dynamic(valider_db:F/A), retractall(valider_db:M) )),
     foncteurs_interroges(Fs),
-    forall(( member(T, Termes), functor(T, F, A), memberchk(F/A, Fs) ), assertz(valider_db:T)).
+    forall(( member(T, Termes), functor(T, F, A), memberchk(F/A, Fs) ), assertz(valider_db:T)),
+    % index auxiliaire (A, B) -> relation d'hyperonymie lue, pour fondement_d_inclusion_incoherent/3 : t(relation(Rel, hyperonymie, [A, B], ...))
+    % avec Rel libre ne s'indexe ni sur le 2e ni sur le 3e argument et parcourait toutes les relations pour chaque inclusion. Même filtre que ce
+    % motif, mêmes relations, même ordre (ordre d'assertion = ordre de relation/6).
+    retractall(valider_db:hyper_ab(_, _, _)),
+    forall(member(relation(Rel, hyperonymie, [A, B], lecture, ressource_externe, _), Termes), assertz(valider_db:hyper_ab(A, B, Rel))).
 
 % la base indexée rendue dès que les règles ont tourné (sur les ressources entières, elle fait près de 2 Go de tas, que l'écriture de
 % k.pl qui suit n'a plus à partager)
 liberer_db :-
-    forall(schema(k, F/A, _), ( functor(M, F, A), retractall(valider_db:M) )).
+    forall(schema(k, F/A, _), ( functor(M, F, A), retractall(valider_db:M) )),
+    retractall(valider_db:hyper_ab(_, _, _)).
 
 % t(+Motif) : un terme de K qui s'unifie au motif (l'équivalent de member/2 sur la liste, indexé)
 t(P) :- call(valider_db:P).
@@ -469,7 +489,7 @@ fondement_d_inclusion_incoherent(inclus(A, B), Attendu, Lu) :-
     t(fondement_k(inclus(A, B), Fo)), Fo \= postulat(_, _),
     \+ ( t(inclusion_k(A, B, P, _, _)), sub_atom(P, 0, _, _, 'postulat:') ),
     findall(R, t(inclusion_k(A, B, R, _, _)), Rs0), sort(Rs0, Rs), Rs \== [],
-    findall(C, ( t(relation(Rel, hyperonymie, [A, B], lecture, ressource_externe, _)), statut_effectif_de(Rel, C) ), Cr0), sort(Cr0, Cr),
+    findall(C, ( t(hyper_ab(A, B, Rel)), statut_effectif_de(Rel, C) ), Cr0), sort(Cr0, Cr),
     classe_de_relations(Cr, ClsRel),
     findall(Pc, ( member(R, Rs), statut_effectif_de(R, ClsR), ClsR \== rejetee, conjonction_de_statuts(ClsRel, ClsR, Pc) ), Pcs0), sort(Pcs0, Pcs),
     Pcs \== [],
