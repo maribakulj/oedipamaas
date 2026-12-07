@@ -23,14 +23,16 @@
           Faits        le graphe du lecteur sur la définition (interpretation:interpreter/5)
 
     Ce que fait l'adaptateur, pas à pas, comme compiler_(N, L, scene, scene, …) :
+      0. l'analyse corrigée (requetes_iconclass:analyse_corrigee/3, comme partie/4 du compilateur : gérondif étiqueté nom,
+         lemme verbal ; analyse_corrigee.pl), tracée dans les raisons ;
       1. interpretation:interpreter(Net, en, description, Phrases, Faits) (graphe/5 du compilateur) ;
       2. requetes_iconclass:graphe_requete(Faits, Phrases, all, Cs, Ra) ;
       3. pas d'héritage (Cs1 = Cs) ni d'aspects (Gs = []) : l'adaptateur n'a pas de notation ;
       4. la suffisante et_ou_un(Cs1), la nécessaire necessaire/2, les mots non couverts mots_non_couverts/4, les
          parenthèses non lues (sur les marques du prétraitement, comme parentheses_non_lues/3) ;
       5. le statut, comme compiler/3 : invalide si la requête est mal formée, non_prise_en_charge si une construction
-         négative ou modale, compilee sans raison, partielle sinon ; la famille, famille/3.
-    Rien n'est changé au compilateur : ce module n'appelle que ses prédicats.  */
+         négative ou modale, compilee sans raison (hors notes de correction du lemme), partielle sinon ; la famille, famille/3.
+    Rien n'est changé au compilateur : ce module n'appelle que ses prédicats (dont la correction de l'analyse).  */
 :- module(adaptateur_scene, [ compiler_definition/4, pretraiter_definition/4, chemin_reel/3 ]).
 :- encoding(utf8).
 :- use_module(library(lists)).
@@ -73,7 +75,7 @@ compiler_scene(Id, Net, Ms, Ph, compilation(Id, en, scene, Suff, Nec, Statut, Ra
             (   Ef \== [] -> Statut = invalide, append(Rs0, [mal_formee(Ef)], Raisons)
             ;   member(R, Rs0), memberchk(R, [construction_negative(_), construction_modale(_)])
             ->  Statut = non_prise_en_charge, Raisons = Rs0
-            ;   Rs0 == [] -> Statut = compilee, Raisons = []
+            ;   exclude(analyse_corrigee:note, Rs0, []) -> Statut = compilee, Raisons = Rs0
             ;   Statut = partielle, Raisons = Rs0
             ),
             requetes_iconclass:famille(scene, F, Famille)
@@ -83,7 +85,8 @@ compiler_scene(Id, Net, Ms, Ph, compilation(Id, en, scene, Suff, Nec, Statut, Ra
     ).
 
 % compiler_(N, L, scene, scene, …) sans libelles_lus, sans héritage, sans aspects
-scene_(Net, Ms, Ph, F, Fn, Rs, Fs) :-
+scene_(Net, Ms, Ph0, F, Fn, Rs, Fs) :-
+    requetes_iconclass:analyse_corrigee(en, Ph0, Ph),           % comme partie/4 du compilateur : l'analyse corrigée
     interpretation:interpreter(Net, en, description, Ph, Fs),
     requetes_iconclass:graphe_requete(Fs, Ph, all, Cs1, Ra),
     Cs1 \== [], requetes_iconclass:et_ou_un(Cs1, F), requetes_iconclass:necessaire(Cs1, Fn),

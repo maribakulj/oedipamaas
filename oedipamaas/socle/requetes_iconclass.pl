@@ -4,7 +4,8 @@
         Compilation = compilation(N, Langue, Type, Suff, Nec, Statut, Raisons, Famille)
           Suff, Nec   requete(N, Formule) | aucune   la condition suffisante, la condition nécessaire
           Statut      compilee | partielle | non_prise_en_charge | invalide
-          Raisons     ce qui rend la compilation partielle, ou pourquoi elle n'est pas prise en charge
+          Raisons     ce qui rend la compilation partielle, ou pourquoi elle n'est pas prise en charge ; et les notes
+                      (lemme_corrige/3), qui ne la rendent pas partielle
           Famille     la famille de constructions (le type du libellé et la forme de la requête), unité de la mesure de
                       la suffisance (C3.3) : une famille se justifie par jugement, pas une définition
 
@@ -22,6 +23,12 @@
 
     Une requête est partielle si son graphe n'est pas connexe (deux entités du libellé sans lien lu : « market
     cross » lu comme deux choses) ou si un mot plein du libellé n'y a pas d'atome. Elle ne peut alors pas établir.
+
+    L'analyse du libellé est corrigée avant d'être lue (analyse_corrigee.pl : un gérondif que l'analyseur étiquette nom,
+    « hermit reading » ; un lemme de verbe qui n'est pas un lemme verbal, « spinn »). Chaque correction est tracée dans les
+    raisons : gerondif_reecrit(Forme, Lemme) rend la compilation partielle (une réécriture n'est pas une lecture littérale) ;
+    lemme_corrige(Forme, Avant, Apres) est une NOTE (analyse_corrigee:note/1) : elle ne rend pas la compilation partielle, une
+    compilation « compilee » peut donc porter des notes.
 */
 :- module(requetes_iconclass, [ compiler/3 ]).
 :- encoding(utf8).
@@ -30,6 +37,7 @@
 :- use_module(library(pairs)).
 :- use_module(library(yall)).
 :- use_module(requetes).
+:- use_module(analyse_corrigee, []).
 :- use_module(definitions, []).
 :- use_module(interpretation, []).
 :- use_module(raisonnement, []).
@@ -48,7 +56,7 @@ compiler(N, L, compilation(N, L, Type, Suff, Nec, Statut, Raisons, Famille)) :-
             (   Ef \== [] -> Statut = invalide, append(Rs0, [mal_formee(Ef)], Raisons)
             ;   member(R, Rs0), memberchk(R, [construction_negative(_), construction_modale(_)])
             ->  Statut = non_prise_en_charge, Raisons = Rs0
-            ;   Rs0 == [] -> Statut = compilee, Raisons = []
+            ;   exclude(analyse_corrigee:note, Rs0, []) -> Statut = compilee, Raisons = Rs0
             ;   Statut = partielle, Raisons = Rs0
             ),
             famille(Type, F, Famille)
@@ -123,7 +131,11 @@ compiler_(N, L, classe, classe, F, Fn, Rs) :- !,
     findall(R, ( member(Cs-_-S, Alts), mots_non_couverts(L, [phrase(S)], Cs, Rm), member(R, Rm) ), Rs1),
     append([Rs0, Rs1, Rg, Rp], Rs2), sort(Rs2, Rs).
 
-partie(N, L, Net, Ph) :- libelles_lus:partie(N, L, 1, _, Net, _, Ph), !.
+partie(N, L, Net, Ph) :- libelles_lus:partie(N, L, 1, _, Net, _, Ph0), !, analyse_corrigee(L, Ph0, Ph).
+
+% l'analyse du libellé, corrigée avant d'être lue (analyse_corrigee.pl : gérondif étiqueté nom, lemme verbal)
+analyse_corrigee(L, Ph0, Ph) :- analyse_corrigee:corriger_analyse(L, Ph0, Ph).
+
 graphe(_, L, Net, Ph, Fs) :- interpretation:interpreter(Net, L, description, Ph, Fs).
 
 et_ou_un([A], A) :- !.
@@ -145,7 +157,9 @@ graphe_requete(Fs, Ph, Por, Cs, Rs) :-
     findall(C, condition(Fs, Es, Vs, C), Cs00), list_to_set(Cs00, Cs01),
     corriger(Ph, Fs, Cs01, Cs02), composes(Cs02, Cs0), list_to_set(Cs0, Cs1),
     distinctions(Cs1, Ds), append(Cs1, Ds, Cs),
-    findall(R, raison(Fs, Es, Vs, Cs, R), Rs0), sort(Rs0, Rs).
+    findall(R, raison(Fs, Es, Vs, Cs, R), Rs0),
+    ( Ph == [] -> Rt = [] ; ( Por = debuts(Ds0) -> true ; Ds0 = all ), analyse_corrigee:reecritures(Ph, Ds0, Rt) ),
+    append(Rs0, Rt, Rs1), sort(Rs1, Rs).
 
 dans(_, _, all) :- !.
 dans(Fs, P, debuts(Ds)) :- memberchk(passage(P, Dp, _), Fs), memberchk(Dp, Ds).
@@ -287,14 +301,15 @@ noms(N, L, Ks) :- definitions:definition(N, L, def(_, Ex, _, _, _)), member(un_d
 
 % les aspects d'une notation à personne (« - miraculous activities and events ») : le graphe de chaque partie de gabarit
 aspects(N, L, Gs, Rs) :-
-    findall(F-Ra, ( libelles_lus:partie(N, L, R, gabarit, Net, _, Ph), R > 1, \+ definitions:lettres_doublees(Net),
-                    graphe(N, L, Net, Ph, Fs), graphe_requete(Fs, Ph, all, Cs, Ra0), Cs \== [],
+    findall(F-Ra, ( libelles_lus:partie(N, L, R, gabarit, Net, _, Ph0), R > 1, \+ definitions:lettres_doublees(Net),
+                    analyse_corrigee(L, Ph0, Ph), graphe(N, L, Net, Ph, Fs), graphe_requete(Fs, Ph, all, Cs, Ra0), Cs \== [],
                     et_ou_un(Cs, F), Ra = [aspect_non_lie_a_la_personne|Ra0] ), Ps),
     pairs_keys_values(Ps, Gs0, Rss), renommer_aspects(Gs0, 1, Gs), append(Rss, Rs1),
     % une partie de gabarit dont la lecture ne donne aucune condition (« ~ cold », un adjectif seul) n'est pas lue :
     % la requête n'en dit pas tout
-    findall(aspect_non_lu(Net), ( libelles_lus:partie(N, L, R, gabarit, Net, _, Ph), R > 1,
-                                  \+ definitions:lettres_doublees(Net), graphe(N, L, Net, Ph, Fs),
+    findall(aspect_non_lu(Net), ( libelles_lus:partie(N, L, R, gabarit, Net, _, Ph0), R > 1,
+                                  \+ definitions:lettres_doublees(Net), analyse_corrigee(L, Ph0, Ph),
+                                  graphe(N, L, Net, Ph, Fs),
                                   graphe_requete(Fs, Ph, all, [], _),
                                   mots_non_couverts(L, Ph, [], [_|_]) ), Rs2),
     append(Rs1, Rs2, Rs0), sort(Rs0, Rs).
