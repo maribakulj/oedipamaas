@@ -141,6 +141,11 @@ entree_d_une_ligne(Version, IdF, ent(Iri, Lab, Cat, DbCat, Sens), E) :-
     length(Sens, NS),
     E = entree(dbnary_fr, Version, Iri, Lab, prov(IdF, bloc(Iri), Iri),
                [categorie-Cat, categorie_dbnary-DbCat, langue-fr, nombre_de_sens-NS, sens-Sens]).
+% une étiquette d'une entrée à plusieurs étiquettes : l'identité est celle de l'étiquette (IRI/forme exacte) ; le bloc lu reste celui de l'entrée
+entree_d_une_ligne(Version, IdF, ent(Iri, Lab, Cat, DbCat, Sens, Id), E) :-
+    length(Sens, NS),
+    E = entree(dbnary_fr, Version, Id, Lab, prov(IdF, bloc(Iri), Id),
+               [categorie-Cat, categorie_dbnary-DbCat, langue-fr, nombre_de_sens-NS, sens-Sens]).
 traduction_d_une_ligne(Version, IdF, tr_lien(Tr, Ent, Forme), E) :-
     (   tr_sens_trouve(Tr, Ss) -> true ; Ss = [], compter(dbnary_traductions_sans_sens) ),
     (   forme_blanche(Forme)          % INV-E2 : jamais une entrée vide
@@ -217,8 +222,20 @@ entree_ontolex(S, Ts) :-
     ;   findall(Sn, member(rdf(S, Se, Sn), Ts), Ss0), sort(Ss0, Ss), include(atom, Ss, Ss1),
         ( member(rdf(S, Po, P), Ts), atom(P) -> categorie_locale(P, Cat) ; Cat = inconnue ),
         ( member(rdf(S, Dp, literal(Dv)), Ts) -> valeur_texte(literal(Dv), DbCat) ; DbCat = aucune ),
+        % IDENTITÉ (SPECIFICATION_K.md, § 2.2) : une entrée à UNE étiquette est identifiée par son IRI ; une entrée à plusieurs étiquettes
+        % (formes distinctes : « 10o » et « 10º ») n'a pas d'identifiant pour chaque étiquette lue : chacune est une entrée, d'identité l'IRI
+        % de l'entrée suivie de la forme d'origine exacte, sans normalisation (comme un littéral de WOLF dans son synset). Cela dépend de
+        % l'entrée seule, jamais de l'extraction (de ses étiquettes ciblées).
+        sort(Ls, Distinctes), length(Distinctes, NDist),
         forall(( member(L, Ls), cle_recherche(L, K), ( toutes_les_entrees -> true ; cible(K) ) ),
-               ( nb_getval(db_ent, Out), ecrire_intermediaire(Out, S, ent(S, L, Cat, DbCat, Ss1)), compter(dbnary_entrees_ciblees) ))
+               (   nb_getval(db_ent, Out),
+                   (   NDist =:= 1
+                   ->  ecrire_intermediaire(Out, S, ent(S, L, Cat, DbCat, Ss1))
+                   ;   format(atom(IdE), '~w/~w', [S, L]),
+                       ecrire_intermediaire(Out, S, ent(S, L, Cat, DbCat, Ss1, IdE)), compter(dbnary_entrees_a_plusieurs_etiquettes)
+                   ),
+                   compter(dbnary_entrees_ciblees)
+               ))
     ).
 langue_fr(fr). 
 langue_fr(Tag) :- atom(Tag), sub_atom(Tag, 0, _, _, 'fr-').

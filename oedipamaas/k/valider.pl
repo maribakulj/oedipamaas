@@ -398,10 +398,16 @@ jugement_effectif_refuse(Id, Det) :-
     ->  Det = jugement_non_recevable(Id)
     ).
 
+% la règle de passage d'une inclusion : attestée sur des jugements recevables ; en mode `complet` (décision de l'orchestrateur du 07/12, NOYAU_0_4.md, § 1.2),
+% elle peut aussi être proposée ou contestée, jamais rejetée (le fondement de l'inclusion est alors une hypothèse, que le chargeur recalcule)
+regle_de_passage_admise(Regle) :-
+    t(qualification(Regle, attestee, normal, Eff, _)), \+ ( member(I, Eff), jugement_effectif_refuse(I, _) ), !.
+regle_de_passage_admise(Regle) :-
+    t(mode_k(complet)), t(qualification(Regle, S, Et, _, _)), \+ ( S == rejetee, Et \== contestee ).
 % le fait doit être celui de sa relation : l'espèce et les arguments
 incoherent(inclusion_k, inclusion_k(A, B, Regle, Rel, _), Rel, Det) :-
     (   \+ t(relation(Rel, hyperonymie, [A, B], lecture, ressource_externe, _)) -> Det = relation_de_l_espece_hyperonymie_attendue
-    ;   \+ ( t(qualification(Regle, attestee, normal, Eff, _)), \+ ( member(I, Eff), jugement_effectif_refuse(I, _) ) )
+    ;   \+ regle_de_passage_admise(Regle)
     ->  Det = regle_de_passage_non_attestee(Regle)
     ;   \+ domaine_de_la_regle(A, B) -> Det = hors_du_domaine_de_la_regle
     ).
@@ -451,7 +457,48 @@ k1(V) :-
         v('INV-K1', primaire, Fait, fondement_sans_fait_visible, V)
     ;   t(mode_k(attestees_seules)), t(fondement_k(Fait, hypothese(N, _, _))),
         v('INV-K1', primaire, Fait, hypothese_en_mode_attestees_seules(N), V)
+    ;   fondement_d_inclusion_incoherent(Fait, Attendu, Lu),
+        v('INV-K1', primaire, Fait, fondement_d_inclusion_incoherent_avec_les_statuts(attendu(Attendu), lu(Lu)), V)
     ).
+
+% Le contrôle indépendant des inclusions (décision I5, NOYAU_0_4.md ; revue de sûreté du 07/12, C1) : la nature du fondement d'une inclusion se relit des statuts
+% effectifs de ses relations d'hyperonymie et de ses règles de passage (les qualifications de k.pl), sans le calcul du compilateur : `attestee` seulement si la
+% relation (§ 1.2, plusieurs relations : attestée et rejetée : contestée) ET la règle sont attestées sur des jugements recevables ; `connaissance_contestee` si l'une
+% est contestée ; `connaissance_non_attestee` sinon. Une inclusion qu'un postulat porte aussi n'est pas contrôlée ici (le postulat prime).
+fondement_d_inclusion_incoherent(inclus(A, B), Attendu, Lu) :-
+    t(fondement_k(inclus(A, B), Fo)), Fo \= postulat(_, _),
+    \+ ( t(inclusion_k(A, B, P, _, _)), sub_atom(P, 0, _, _, 'postulat:') ),
+    findall(R, t(inclusion_k(A, B, R, _, _)), Rs0), sort(Rs0, Rs), Rs \== [],
+    findall(C, ( t(relation(Rel, hyperonymie, [A, B], lecture, ressource_externe, _)), statut_effectif_de(Rel, C) ), Cr0), sort(Cr0, Cr),
+    classe_de_relations(Cr, ClsRel),
+    findall(Pc, ( member(R, Rs), statut_effectif_de(R, ClsR), ClsR \== rejetee, conjonction_de_statuts(ClsRel, ClsR, Pc) ), Pcs0), sort(Pcs0, Pcs),
+    Pcs \== [],
+    (   memberchk(contestee, Pcs) -> Cls = contestee ; memberchk(attestee, Pcs) -> Cls = attestee ; Cls = proposee ),
+    nature_du_statut(Cls, Attendu),
+    nature_du_fondement(Fo, Lu),
+    Attendu \== Lu.
+
+% le statut effectif d'une relation ou d'une règle (qualification/5) : attestee (attestée, non contestée, jugements recevables), contestee, rejetee, proposee
+statut_effectif_de(Id, Cls) :-
+    t(qualification(Id, S, Et, Eff, _)),
+    (   S == attestee, Et == normal, \+ ( member(I, Eff), jugement_effectif_refuse(I, _) ) -> Cls = attestee
+    ;   Et == contestee -> Cls = contestee
+    ;   S == rejetee -> Cls = rejetee
+    ;   Cls = proposee
+    ).
+classe_de_relations(Cs, Cls) :-
+    (   memberchk(attestee, Cs), \+ memberchk(contestee, Cs), \+ memberchk(rejetee, Cs) -> Cls = attestee
+    ;   ( memberchk(contestee, Cs) ; memberchk(attestee, Cs), memberchk(rejetee, Cs) ) -> Cls = contestee
+    ;   memberchk(proposee, Cs) -> Cls = proposee
+    ).
+conjonction_de_statuts(attestee, attestee, attestee) :- !.
+conjonction_de_statuts(C, R, contestee) :- ( C == contestee ; R == contestee ), !.
+conjonction_de_statuts(_, _, proposee).
+nature_du_statut(attestee, attestee).
+nature_du_statut(contestee, connaissance_contestee).
+nature_du_statut(proposee, connaissance_non_attestee).
+nature_du_fondement(attestee(_), attestee).
+nature_du_fondement(hypothese(N, _, _), N).
 
 % INV-K3 : aucun atome n'est à la fois un nœud et un mot qui a des sens dans une langue
 k3(V) :-

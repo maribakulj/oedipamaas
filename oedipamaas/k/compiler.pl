@@ -17,7 +17,7 @@
 
     Les appuis par relation gardent leur forme (lexicalisation_k/7, inclusion_k/5) : un par relation visible dans le mode ; ils ne sont écrits que pour
     un fait visible. La règle de passage de l'hyperonymie vers l'inclusion : l'hyperonymie nominale de WordNet 3.0, hors instances, vaut inclusion.
-    Elle est une connaissance qualifiée : elle ne s'applique que si son statut effectif est `attestee`. Une hiérarchie documentaire (`gvp:broader*`)
+    Elle est une connaissance qualifiée : en `attestees_seules` elle ne s'applique que si son statut effectif est `attestee` ; en `complet` (décision de l'orchestrateur du 07/12, NOYAU_0_4.md, § 1.2) elle s'applique tant qu'elle n'est pas rejetée, et le fondement de l'inclusion est la conjonction des statuts de la relation et de la règle (voir regle_de_passage_utilisable/5). Une hiérarchie documentaire (`gvp:broader*`)
     n'y passe jamais ; l'instance de WordNet (@i) non plus. L'exhaustivité (§ 1.3) vient d'une relation d'espèce `exhaustivite` jugée comme toute
     relation, d'un postulat du K nommé, ou d'une règle d'exhaustivité attestée (ressource, langue) ; jamais de l'importation d'une ressource. Une
     déclaration dont la liste ne vaut pas l'inventaire compilé n'est pas compilée (INV-X2 ; valider.pl la rapporte).
@@ -436,18 +436,18 @@ sens_dbnary_ouvert(Termes, idx(Rels, AlIdx), Env, Cle, Sens, R, Prov) :-
 inclusions(Termes, Env, Mode, Perimetre, Pivot, PostulatsDeclares, ClesRetenues, Incs, PostRet, FondK) :-
     domaine_de_la_regle(Termes, Pivot, Domaine),
     findall((A-B)-sup(rel(Rel, Cls), inclusion_k(A, B, RId, Rel, Prov)),
-            ( member(regle_passage(RId, _, _, _, hyperonymie, inclusion, _), Termes), appui_permis(RId, Env),
+            ( regle_de_passage_utilisable(Termes, Env, Mode, RId, _),
               member(relation(Rel, hyperonymie, [A, B], lecture, ressource_externe, Prov), Termes),
               classe(Rel, Env, Cls),
               dans_le_domaine(Domaine, A, B) ),
             SR0),
-    aggregate_all(count, ( member(regle_passage(RId, _, _, _, hyperonymie, inclusion, _), Termes), appui_permis(RId, Env),
+    aggregate_all(count, ( regle_de_passage_utilisable(Termes, Env, Mode, RId, _),
                            member(relation(Rel, hyperonymie, [A, B], lecture, ressource_externe, _), Termes), classe(Rel, Env, Cls), visible_selon(Mode, Cls),
                            \+ dans_le_domaine(Domaine, A, B) ), NHors),
     compter(compiler_hyperonymies_hors_domaine, NHors),
-    % une règle de passage attestée qui ne s'applique à aucune relation (ou dont le couple d'espèces n'est pas pris en charge :
+    % une règle de passage utilisable qui ne s'applique à aucune relation (ou dont le couple d'espèces n'est pas pris en charge :
     % seule `hyperonymie -> inclusion` l'est) est rapportée : compte, puis avertissement du manifeste et du rapport
-    findall(R0, ( member(regle_passage(R0, _, _, _, _, _, _), Termes), appui_permis(R0, Env),
+    findall(R0, ( member(regle_passage(R0, _, _, _, _, _, _), Termes), regle_utilisable(Mode, Env, R0, _),
                   \+ memberchk(_-sup(_, inclusion_k(_, _, R0, _, _)), SR0) ), SansApplication),
     length(SansApplication, NSA),
     (   NSA > 0 -> compter(compiler_regle_sans_application, NSA) ; true ),
@@ -470,14 +470,78 @@ inclusions(Termes, Env, Mode, Perimetre, Pivot, PostulatsDeclares, ClesRetenues,
     append(SR0, SP0, S0), keysort(S0, S1), group_pairs_by_key(S1, Paires),
     findall(Inc-Fk,
             ( member((A-B)-Sups, Paires),
-              findall(Sp, member(sup(Sp, _), Sups), Sps),
-              fondement_des(Sps, Env, conditions(toutes, Perimetre), complet, Fond), fondement_visible(Mode, Fond),
+              soutiens_du_fondement(Sups, Env, Sps),
+              fondement_des(Sps, Env, conditions(toutes, Perimetre), complet, Fond0), fondement_visible(Mode, Fond0),
+              citer_regles_non_attestees(Fond0, Sups, Env, Fond),
               Fk = fondement_k(inclus(A, B), Fond),
               member(sup(Sp1, Inc), Sups),
               (   Sp1 = rel(_, Cls) -> visible_selon(Mode, Cls) ; true ) ),
             IncsFk0),
     sort(IncsFk0, IncsFk),
     pairs_keys_values(IncsFk, Incs, FondK0), sort(FondK0, FondK).
+
+% La règle de passage hyperonymie -> inclusion est une connaissance qualifiée (décision de l'orchestrateur du 07/12, NOYAU_0_4.md, § 1.2).
+%   attestees_seules : la règle doit être attestée (appui_permis/2), comme la relation : seules les inclusions certaines sont visibles.
+%   complet : la règle s'applique tant qu'elle n'est pas rejetée ; l'inclusion qu'elle porte est un fait visible dont le fondement combine le statut
+%   de la relation et celui de la règle comme une conjonction (conjonction_de_classes/3) : `attestee` si les deux sont attestées (et non contestées),
+%   `connaissance_contestee` si l'une est contestée, `connaissance_non_attestee` sinon ; aucun fait si l'une est rejetée (la relation rejetée
+%   reste une soutien rejeté de son groupe, § 1.2). Une inclusion hypothétique n'est jamais un pas certain : ce que le noyau lit est son fondement
+%   (`certain/2` de satisfaction_reference.pl et du vérificateur : attestee/1 ou postulat/2), et ici seule la conjonction de deux attestations
+%   donne attestee/1.
+regle_de_passage_utilisable(Termes, Env, Mode, RId, ClsR) :-
+    member(regle_passage(RId, _, _, _, hyperonymie, inclusion, _), Termes),
+    regle_utilisable(Mode, Env, RId, ClsR).
+
+regle_utilisable(attestees_seules, Env, RId, attestee) :- appui_permis(RId, Env).
+regle_utilisable(complet, Env, RId, ClsR) :- classe(RId, Env, ClsR), ClsR \== rejetee.
+
+% Les soutiens d'un pas (A, B) pour fondement_des/5 (décision I2, NOYAU_0_4.md) : le statut des relations du pas se calcule d'abord par la règle des faits à
+% plusieurs relations du § 1.2 (classe_des_relations/2 : attestée et rejetée : contestée), puis il se combine avec chaque règle de passage utilisable
+% (conjonction_de_classes/3) ; les chemins se combinent comme des relations (combiner_chemins/2). Chaque relation non rejetée porte alors la classe du pas ;
+% une relation rejetée reste rejetée (elle ne porte aucun appui, mais elle contredit : cites_tout/3). Les postulats passent tels quels.
+soutiens_du_fondement(Sups, Env, Sps) :-
+    findall(rel(R, C), member(sup(rel(R, C), _), Sups), Rels0), sort(Rels0, Rels),
+    findall(Po, ( member(sup(Po, _), Sups), Po = postulat(_, _) ), Pos0), sort(Pos0, Pos),
+    findall(C, member(rel(_, C), Rels), Cs0), sort(Cs0, Cs),
+    (   Rels \== [], classe_des_relations(Cs, ClsRel)
+    ->  findall(RId, member(sup(rel(_, _), inclusion_k(_, _, RId, _, _)), Sups), RIds0), sort(RIds0, RIds),
+        findall(Pc, ( member(RId, RIds), classe(RId, Env, ClsR), conjonction_de_classes(ClsRel, ClsR, Pc) ), Pcs0), sort(Pcs0, Pcs),
+        combiner_chemins(Pcs, Eff),
+        findall(rel(R, C1), ( member(rel(R, C), Rels), ( C == rejetee -> C1 = rejetee ; C1 = Eff ) ), RelSps),
+        append(RelSps, Pos, Sps)
+    ;   append(Rels, Pos, Sps)
+    ).
+
+% la règle des faits à plusieurs relations (§ 1.2) sur des classes : attestee si l'une l'atteste et qu'aucune n'est contestée ni rejetée ; contestee si l'une est
+% contestée, ou si l'une est attestée et une autre rejetée ; proposee sinon ; échoue si toutes sont rejetées
+classe_des_relations(Cs, Cls) :-
+    (   memberchk(attestee, Cs), \+ memberchk(contestee, Cs), \+ memberchk(rejetee, Cs) -> Cls = attestee
+    ;   ( memberchk(contestee, Cs) ; memberchk(attestee, Cs), memberchk(rejetee, Cs) ) -> Cls = contestee
+    ;   memberchk(proposee, Cs) -> Cls = proposee
+    ).
+
+% les chemins (une règle de passage chacun) d'un même pas : attestee si l'un l'est et qu'aucun n'est contesté ; contestee si l'un l'est ; proposee sinon
+combiner_chemins(Pcs, Cls) :-
+    (   memberchk(contestee, Pcs) -> Cls = contestee
+    ;   memberchk(attestee, Pcs) -> Cls = attestee
+    ;   Cls = proposee
+    ).
+
+% la classe d'un fait porté par une relation et une règle : rejetee si la relation l'est (la règle rejetée n'est jamais utilisable), attestee si les deux le sont,
+% contestee si l'une l'est, proposee sinon
+conjonction_de_classes(rejetee, _, rejetee) :- !.
+conjonction_de_classes(attestee, attestee, attestee) :- !.
+conjonction_de_classes(C, R, contestee) :- ( C == contestee ; R == contestee ), !.
+conjonction_de_classes(_, _, proposee).
+
+% une hypothèse qui vient aussi de la règle (non attestée ou contestée) la cite, avec ses jugements : la provenance cite la relation ET la règle.
+% Une règle attestée n'est pas citée : le fait compilé la cite déjà (inclusion_k/5, SPECIFICATION_K, § 2.4), et les K dont la règle est attestée ne changent pas.
+citer_regles_non_attestees(hypothese(Nat, prov_k(Items0, _), Cond), Sups, Env, hypothese(Nat, prov_k(Items, Jugs), Cond)) :-
+    findall(regle(RId), ( member(sup(_, inclusion_k(_, _, RId, _, _)), Sups), classe(RId, Env, ClsR), ClsR \== attestee ), Rs0),
+    Rs0 \== [], !,
+    append(Items0, Rs0, Items1), sort(Items1, Items),
+    jugements_cites(Items, Env, Jugs).
+citer_regles_non_attestees(Fond, _, _, Fond).
 
 % les clés d'un postulat sont celles de ses deux atomes ; il est retenu si l'une est une clé retenue
 postulat_sur_cle_retenue(A, B, ClesRetenues, Cs) :-

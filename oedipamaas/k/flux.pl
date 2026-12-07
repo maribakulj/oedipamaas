@@ -29,7 +29,7 @@
                     exiger_non_vide/3,      % +Regle, +Nom, +Nombre       (INV-E1 : note une violation, ne lève pas)
                     violations_notees/1,    % -[violation(Regle, primaire, Objet, Detail)]
                     noter_violation/1,      % +Violation
-                    compter/1, compter/2, compte/2, comptes/1, raz_comptes/0
+                    compter/1, compter/2, compte/2, comptes/1, raz_comptes/0, restaurer_comptes/1
                   ]).
 :- encoding(utf8).
 :- use_module(library(process)).
@@ -63,6 +63,8 @@ compter(C, D) :- ( retract(compte_(C, N0)) -> true ; N0 = 0 ), N is N0 + D, asse
 compte(C, N) :- ( compte_(C, N0) -> N = N0 ; N = 0 ).
 comptes(L) :- findall(C-N, compte_(C, N), L0), sort(L0, L).
 raz_comptes :- retractall(compte_(_, _)), retractall(violation_notee_(_)).
+% les comptes tels qu'ils étaient (une lecture à blanc, perimetre_graines.pl, ne double pas ceux de la lecture qui suit) ; les violations notées restent
+restaurer_comptes(Cs) :- retractall(compte_(_, _)), forall(member(C-N, Cs), assertz(compte_(C, N))).
 
 % --- les messages ---------------------------------------------------------------------------------------------------
 % Pendant une lecture, tout message de gravité error ou warning est retenu avec le nom du fichier lu et n'est pas

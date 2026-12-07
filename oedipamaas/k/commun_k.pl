@@ -5,7 +5,7 @@
                       id_fichier/3, id_relation/5, id_court/2,
                       id_wn/3, noeud_wn/2,
                       erreur_config/2, nom_base/2, ajouter_unique/3,
-                      mode_k/1, modes_connus/1, usages_connus/1, version_de_k/5, forme_blanche/1, violation_e2/3,
+                      mode_k/1, modes_connus/1, usages_connus/1, version_de_k/6, forme_blanche/1, violation_e2/3,
                       jugement_recevable/1, source_nommee/1, methode_nommee/1, source_d_essai/1, postulat_complet/1,
                       cfg_typee/4, controler_interface/3, ids_declares/2
                     ]).
@@ -62,11 +62,13 @@ mode_k(complet).
 modes_connus([attestees_seules, complet]).
 usages_connus([normal, tests]).
 
-%!  version_de_k(+EmpreinteDuManifeste, +Mode, +Perimetre, +Usage, -Version)  la valeur de K:version/1 : le mode, le périmètre et l'usage
-%   sont ceux du manifeste et du K nommé (jamais ceux du code), et un mode inconnu est refusé par le chargeur
-version_de_k(Empreinte, Mode, Perimetre, Usage, V) :-
-    format(atom(V), 'k_verticale 0.4 ; specification 0.3 ; mode(~w) ; perimetre(~w) ; usage(~w) ; empreinte(~w)',
-           [Mode, Perimetre, Usage, Empreinte]).
+%!  version_de_k(+NomDuKNomme, +EmpreinteDuManifeste, +Mode, +Perimetre, +Usage, -Version)  la valeur de K:version/1 : le nom du K nommé, le mode, le périmètre et
+%   l'usage sont ceux du manifeste et du K nommé (jamais ceux du code), et un mode inconnu est refusé par le chargeur. La version nomme le K nommé (revue de sûreté du
+%   07/12, C2 : elle nommait tout K « k_verticale ») ; elle entre dans la signature de K (point 14), qui change donc pour tout K compilé. L'adaptateur du K historique
+%   a sa propre version.
+version_de_k(Nom, Empreinte, Mode, Perimetre, Usage, V) :-
+    format(atom(V), '~w ; noyau 0.4 ; specification 0.3 ; mode(~w) ; perimetre(~w) ; usage(~w) ; empreinte(~w)',
+           [Nom, Mode, Perimetre, Usage, Empreinte]).
 
 % --- les jugements recevables (INV-Q1) ----------------------------------------------------------------------------------------
 % `attestee` et `rejetee` ont une source nommée et une méthode nommée ; sinon le jugement n'est pas recevable : il ne fonde aucun
