@@ -466,7 +466,7 @@ pas `alias` (dans les deux sens). Comme au § 3.2 :
 convention reste identifiable). Exploitabilité inchangée : un `conditionnel` n'est jamais exploitable automatiquement.
 
 Champ facultatif : `versions.reglages.index_perime` (chaîne non vide), présent seulement quand la commande a servi, par la dérogation
-`OEDIPAMAAS_INDEX_PERIME=accepter`, un index des requêtes que le code chargé n'a pas compilé (la chaîne dit pourquoi) ; absent
+`OEDIPAMAAS_INDEX_PERIME=accepter`, une chaîne de la base (libelles_lus, definitions_index, requetes_index) que le code chargé n'a pas produite (la chaîne dit quels maillons et pourquoi) ; absent
 sinon. Un client qui ne le connaît pas l'ignore (champ ajouté : version mineure). Voir `docs/INSTALLATION.md`.
 
 ## 8. Les tranches

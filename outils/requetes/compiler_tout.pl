@@ -4,9 +4,10 @@
     (LIMITE : les LIMITE premières notations seulement, pour mesurer le temps). Comptes par statut sur la sortie
     d'erreur.
 
-    Écrit aussi BASE/requetes_index.code.empreinte : le sha256 de l'index et de chaque fichier source du dépôt que ce programme a
-    chargé (source_file/1, à la fin : socle/empreinte_code.pl). La commande refuse un index dont cette empreinte n'est pas celle du
-    code qu'elle charge : après toute modification de ces fichiers, recompiler (docs/INSTALLATION.md).  */
+    Écrit aussi BASE/requetes_index.code.empreinte : le sha256 de l'index, de chaque fichier source du dépôt que ce programme a chargé
+    et de chaque fichier de la base qu'il a lu (source_file/1, à la fin : socle/empreinte_code.pl). La commande refuse un index dont
+    cette empreinte n'est pas celle du code qu'elle charge ni celle de ses entrées (libelles_lus.pl, definitions_index.pl…) : après
+    toute modification de ces fichiers, reconstruire la chaîne (outils/base/reconstruire_chaine.pl ; docs/INSTALLATION.md).  */
 :- initialization(main, main).
 :- prolog_load_context(directory, D), atom_concat(D, '/../../oedipamaas/socle', S), asserta(user:file_search_path(socle, S)).
 :- use_module(socle(oedipamaas)).
@@ -30,10 +31,9 @@ main :-
           forall(member(C, Cs), ( C = compilation(A, B, T, Su, Ne, St, Rs, Fa),
                                   format(S, "requete_compilee(~q, ~q, ~q, ~q, ~q, ~q, ~q, ~q).~n", [A, B, T, Su, Ne, St, Rs, Fa]) )) ),
         close(S)),
-    % l'empreinte du code qui a compilé : tout est chargé (le compilateur, ses modules, la commande qui charge la base)
-    racine_du_depot(Racine), fichiers_du_code(Racine, Fichiers), ecrire_empreinte_code(Base, Racine, Fichiers),
-    length(Fichiers, NF), empreinte_globale(Fichiers, Global),
-    format(user_error, "empreinte du code : ~d fichiers, ~w~n", [NF, Global]),
+    % l'empreinte du code qui a compilé et de ses entrées : tout est chargé (le compilateur, ses modules, la commande qui charge la base)
+    ( Opt = [Lim1|_] -> Params = [limite(Lim1)] ; Params = [] ),
+    ecrire_empreinte_du_programme(Base, requetes_index, [], Params),
     findall(St, member(compilation(_, _, _, _, _, St, _, _), Cs), Sts), msort(Sts, Ss), clumped(Ss, Cl),
     format(user_error, "~w~n", [Cl]).
 
