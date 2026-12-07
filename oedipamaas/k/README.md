@@ -162,6 +162,14 @@ est rapportée (compte et avertissement). Une hiérarchie documentaire (`broader
   Si deux relations donnent le même `inclus(A,B)`, la règle des faits à plusieurs relations (§ 1.2) s'applique sur les classes ainsi conjointes
   (INV-K1 : un seul fondement). INV-K2 (`inclus ⇒ sous`) tient avec le même fondement ; le validateur (`regle_de_passage_admise/1`) accepte une règle
   proposée ou contestée, jamais rejetée, en mode `complet` seulement.
+- Plusieurs relations pour un même pas (décision I2) : leur statut se calcule d'abord par la règle du § 1.2 (attestée et rejetée : contestée), puis se combine avec la
+  règle (`soutiens_du_fondement/3`) : sous une règle proposée, attestée + rejetée donne `connaissance_contestee`, non `connaissance_non_attestee`.
+- Le validateur relit seul la nature du fondement d'une inclusion (décision I5, `fondement_d_inclusion_incoherent/3`, INV-K1) d'après les qualifications de `k.pl` : un
+  `attestee` pour une règle ou une relation non attestée, ou une nature hypothétique fausse, est une violation primaire (K forgés de la revue de sûreté, tests
+  `k_inclusion_complet_validateur`).
+- `K:version/1` nomme le K nommé du manifeste (`NOM ; noyau 0.4 ; specification 0.3 ; mode(…) ; perimetre(…) ; usage(…) ; empreinte(…)`), non plus « k_verticale » pour tout K
+  (revue de sûreté du 07/12, C2) ; la signature de K (point 14) en dépend, donc elle change pour tout K compilé, comme `versions.k` et `qualification.k` de la sortie
+  de la commande. L'adaptateur du K historique garde sa version.
 - Une inclusion hypothétique n'est **jamais un pas certain** : le noyau ne lit que le fondement (`certain/2` de `satisfaction_reference.pl` et du
   vérificateur : `attestee/1` ou `postulat/2`), et seule la conjonction de deux attestations donne `attestee/1`. L'exhaustivité (INV-X1, § 1.3) ne dépend
   d'aucune inclusion (elle se compile de l'inventaire de sens), et la négation certaine (§ 3.3) ne suit que des pas `inclus` certains : elle n'est pas affaiblie.

@@ -435,12 +435,11 @@ sens_dbnary_ouvert(Termes, idx(Rels, AlIdx), Env, Cle, Sens, R, Prov) :-
 % Un pas (A, B) a pour soutiens les relations d'hyperonymie qui passent par la règle, avec leur classe, et les postulats qui le déclarent.
 inclusions(Termes, Env, Mode, Perimetre, Pivot, PostulatsDeclares, ClesRetenues, Incs, PostRet, FondK) :-
     domaine_de_la_regle(Termes, Pivot, Domaine),
-    findall((A-B)-sup(rel(Rel, ClsE), inclusion_k(A, B, RId, Rel, Prov)),
-            ( regle_de_passage_utilisable(Termes, Env, Mode, RId, ClsR),
+    findall((A-B)-sup(rel(Rel, Cls), inclusion_k(A, B, RId, Rel, Prov)),
+            ( regle_de_passage_utilisable(Termes, Env, Mode, RId, _),
               member(relation(Rel, hyperonymie, [A, B], lecture, ressource_externe, Prov), Termes),
               classe(Rel, Env, Cls),
-              dans_le_domaine(Domaine, A, B),
-              conjonction_de_classes(Cls, ClsR, ClsE) ),
+              dans_le_domaine(Domaine, A, B) ),
             SR0),
     aggregate_all(count, ( regle_de_passage_utilisable(Termes, Env, Mode, RId, _),
                            member(relation(Rel, hyperonymie, [A, B], lecture, ressource_externe, _), Termes), classe(Rel, Env, Cls), visible_selon(Mode, Cls),
@@ -471,7 +470,7 @@ inclusions(Termes, Env, Mode, Perimetre, Pivot, PostulatsDeclares, ClesRetenues,
     append(SR0, SP0, S0), keysort(S0, S1), group_pairs_by_key(S1, Paires),
     findall(Inc-Fk,
             ( member((A-B)-Sups, Paires),
-              findall(Sp, member(sup(Sp, _), Sups), Sps),
+              soutiens_du_fondement(Sups, Env, Sps),
               fondement_des(Sps, Env, conditions(toutes, Perimetre), complet, Fond0), fondement_visible(Mode, Fond0),
               citer_regles_non_attestees(Fond0, Sups, Env, Fond),
               Fk = fondement_k(inclus(A, B), Fond),
@@ -495,6 +494,38 @@ regle_de_passage_utilisable(Termes, Env, Mode, RId, ClsR) :-
 
 regle_utilisable(attestees_seules, Env, RId, attestee) :- appui_permis(RId, Env).
 regle_utilisable(complet, Env, RId, ClsR) :- classe(RId, Env, ClsR), ClsR \== rejetee.
+
+% Les soutiens d'un pas (A, B) pour fondement_des/5 (décision I2, NOYAU_0_4.md) : le statut des relations du pas se calcule d'abord par la règle des faits à
+% plusieurs relations du § 1.2 (classe_des_relations/2 : attestée et rejetée : contestée), puis il se combine avec chaque règle de passage utilisable
+% (conjonction_de_classes/3) ; les chemins se combinent comme des relations (combiner_chemins/2). Chaque relation non rejetée porte alors la classe du pas ;
+% une relation rejetée reste rejetée (elle ne porte aucun appui, mais elle contredit : cites_tout/3). Les postulats passent tels quels.
+soutiens_du_fondement(Sups, Env, Sps) :-
+    findall(rel(R, C), member(sup(rel(R, C), _), Sups), Rels0), sort(Rels0, Rels),
+    findall(Po, ( member(sup(Po, _), Sups), Po = postulat(_, _) ), Pos0), sort(Pos0, Pos),
+    findall(C, member(rel(_, C), Rels), Cs0), sort(Cs0, Cs),
+    (   Rels \== [], classe_des_relations(Cs, ClsRel)
+    ->  findall(RId, member(sup(rel(_, _), inclusion_k(_, _, RId, _, _)), Sups), RIds0), sort(RIds0, RIds),
+        findall(Pc, ( member(RId, RIds), classe(RId, Env, ClsR), conjonction_de_classes(ClsRel, ClsR, Pc) ), Pcs0), sort(Pcs0, Pcs),
+        combiner_chemins(Pcs, Eff),
+        findall(rel(R, C1), ( member(rel(R, C), Rels), ( C == rejetee -> C1 = rejetee ; C1 = Eff ) ), RelSps),
+        append(RelSps, Pos, Sps)
+    ;   append(Rels, Pos, Sps)
+    ).
+
+% la règle des faits à plusieurs relations (§ 1.2) sur des classes : attestee si l'une l'atteste et qu'aucune n'est contestée ni rejetée ; contestee si l'une est
+% contestée, ou si l'une est attestée et une autre rejetée ; proposee sinon ; échoue si toutes sont rejetées
+classe_des_relations(Cs, Cls) :-
+    (   memberchk(attestee, Cs), \+ memberchk(contestee, Cs), \+ memberchk(rejetee, Cs) -> Cls = attestee
+    ;   ( memberchk(contestee, Cs) ; memberchk(attestee, Cs), memberchk(rejetee, Cs) ) -> Cls = contestee
+    ;   memberchk(proposee, Cs) -> Cls = proposee
+    ).
+
+% les chemins (une règle de passage chacun) d'un même pas : attestee si l'un l'est et qu'aucun n'est contesté ; contestee si l'un l'est ; proposee sinon
+combiner_chemins(Pcs, Cls) :-
+    (   memberchk(contestee, Pcs) -> Cls = contestee
+    ;   memberchk(attestee, Pcs) -> Cls = attestee
+    ;   Cls = proposee
+    ).
 
 % la classe d'un fait porté par une relation et une règle : rejetee si la relation l'est (la règle rejetée n'est jamais utilisable), attestee si les deux le sont,
 % contestee si l'une l'est, proposee sinon

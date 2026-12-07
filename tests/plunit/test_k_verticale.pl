@@ -149,7 +149,8 @@ test(agneau_un_sens_atteste_les_autres_proposes_est_retenu_et_garde_le_sens_atte
 test(le_libelle_aat_visible_a_un_fondement_et_la_version_distingue_ce_k) :-
     sens_de(en, dragons, ['aat:300375726']),
     connaissances_k:fondement(sens(en, n, dragons, 'aat:300375726'), attestee(_)),
-    connaissances_k:version(V), sub_atom(V, 0, _, _, 'k_verticale 0.4'), \+ sub_atom(V, 0, _, _, 'wordnet').
+    % attendu corrigé : la version nommait tout K « k_verticale » (revue de sûreté du 07/12, C2) ; elle nomme maintenant le K nommé du manifeste
+    connaissances_k:version(V), sub_atom(V, 0, _, _, 'k_verticale_0_4_attestees ; noyau 0.4'), \+ sub_atom(V, 0, _, _, 'wordnet').
 test(l_instance_n_est_pas_une_inclusion) :-
     termes_de(attestees_seules, Ts),
     findall(A-B, member(relation(_, instance, [A, B], _, _, _), Ts), Is),

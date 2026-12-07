@@ -135,3 +135,92 @@ valider_sans_violation(Tous) :-
     (   Vs == [] -> true ; throw(violations_inattendues(Vs)) ).
 
 :- end_tests(k_inclusion_complet).
+
+% --- plusieurs relations pour un même pas, et le contrôle indépendant du validateur (décisions I2 et I5 ; revue de sûreté du 07/12, D1 et C1) -----------------
+% Rels : [Id-Statut] (toutes relient a -> b) ; Regles : [Id-Statut]
+termes_g(Rels, Regles, Termes) :-
+    findall(relation(R, hyperonymie, [a, b], lecture, ressource_externe, P), ( member(R-_, Rels), prov(1, R, P) ), Rs),
+    findall(qualification(R, S, E, [], []), ( member(R-X, Rels), st(X, S, E) ), Q1),
+    findall(qualification(G, S, E, [], []), ( member(G-X, Regles), st(X, S, E) ), Q2),
+    findall(regle_passage(G, '0.1', e, j, hyperonymie, inclusion, [c]), member(G-_, Regles), Gs),
+    findall(concept(C, wordnet30, '3.0', prov('f:wordnet30:data.noun', ligne(1), C), [categorie-n]), member(C, [a, b]), Cs),
+    append([[ressource(wordnet30, '3.0', l, wordnet, s, d)], Gs, Rs, Q1, Q2, Cs], Termes).
+st(attestee, attestee, normal).
+st(proposee, proposee, normal).
+st(rejetee, rejetee, normal).
+st(contestee, attestee, contestee).
+
+compile_g(Mode, Rels, Regles, Compile, Termes) :-
+    termes_g(Rels, Regles, Termes), cfg(Mode, Cfg), compiler:compiler(Cfg, Termes, Compile).
+fond_ab(Compile, F) :- findall(F0, member(fondement_k(inclus(a, b), F0), Compile), [F]).
+violations_de(Mode, Termes, Compile, Vs) :-
+    cfg(Mode, [Nomme|_]), append([[Nomme], Termes, Compile], Tous), valider:verifier_c3(Tous, Vs).
+remplacer_fondement(Compile, Nouveau, [fondement_k(inclus(a, b), Nouveau)|Reste]) :-
+    selectchk(fondement_k(inclus(a, b), _), Compile, Reste).
+sans_violation_k1(Vs) :- \+ member(violation('INV-K1', _, _, _), Vs).
+
+:- begin_tests(k_inclusion_complet_plusieurs_relations).
+
+% I2 : attestée + rejetée donne contestée d'abord (§ 1.2), même sous une règle proposée : la contradiction n'est pas perdue
+test(relation_attestee_et_relation_rejetee_sous_regle_proposee_donne_contestee) :-
+    compile_g(complet, [r1-attestee, r2-rejetee], [g-proposee], C, T),
+    fond_ab(C, hypothese(connaissance_contestee, prov_k(Items, _), conditions(toutes, iconographie_fr))),
+    memberchk(rel(r1), Items), memberchk(rel(r2), Items), memberchk(regle(g), Items),
+    violations_de(complet, T, C, Vs), Vs == [].
+test(relation_attestee_et_relation_rejetee_sous_regle_attestee_donne_contestee) :-
+    compile_g(complet, [r1-attestee, r2-rejetee], [g-attestee], C, T),
+    fond_ab(C, hypothese(connaissance_contestee, prov_k(Items, _), _)),
+    memberchk(rel(r1), Items), memberchk(rel(r2), Items), \+ memberchk(regle(g), Items),
+    violations_de(complet, T, C, Vs), Vs == [].
+test(la_relation_rejetee_ne_porte_aucune_inclusion) :-
+    compile_g(complet, [r1-attestee, r2-rejetee], [g-proposee], C, _),
+    findall(R, member(inclusion_k(a, b, g, R, _), C), [r1]).
+test(relation_attestee_et_relation_proposee_sous_regle_proposee_donne_non_attestee) :-
+    compile_g(complet, [r1-attestee, r2-proposee], [g-proposee], C, T),
+    fond_ab(C, hypothese(connaissance_non_attestee, _, _)),
+    violations_de(complet, T, C, Vs), Vs == [].
+test(relation_proposee_et_relation_rejetee_donne_non_attestee_et_ne_cite_pas_la_rejetee) :-
+    compile_g(complet, [r1-proposee, r2-rejetee], [g-attestee], C, _),
+    fond_ab(C, hypothese(connaissance_non_attestee, prov_k([rel(r1)], _), _)).
+test(deux_relations_attestees_sous_regle_attestee_donnent_attestee) :-
+    compile_g(complet, [r1-attestee, r2-attestee], [g-attestee], C, T),
+    fond_ab(C, attestee(_)), violations_de(complet, T, C, Vs), Vs == [].
+
+:- end_tests(k_inclusion_complet_plusieurs_relations).
+
+% I5 : le validateur contrôle seul la nature du fondement d'une inclusion ; les K forgés de l'auditeur (ce_forge.pl, ce_forge2.pl) sont refusés
+:- begin_tests(k_inclusion_complet_validateur).
+
+test(un_fondement_attestee_forge_sous_une_regle_proposee_est_refuse, [true(Det = fondement_d_inclusion_incoherent_avec_les_statuts(attendu(connaissance_non_attestee), lu(attestee)))]) :-
+    compile_g(complet, [r1-attestee], [g-proposee], C, T),
+    remplacer_fondement(C, attestee(prov_k([rel(r1)], [])), C2),
+    violations_de(complet, T, C2, Vs),
+    memberchk(violation('INV-K1', primaire, inclus(a, b), Det), Vs).
+test(un_fondement_attestee_forge_sur_une_relation_proposee_est_refuse, [true(Det = fondement_d_inclusion_incoherent_avec_les_statuts(attendu(connaissance_non_attestee), lu(attestee)))]) :-
+    compile_g(complet, [r1-proposee], [g-attestee], C, T),
+    remplacer_fondement(C, attestee(prov_k([rel(r1)], [])), C2),
+    violations_de(complet, T, C2, Vs),
+    memberchk(violation('INV-K1', primaire, inclus(a, b), Det), Vs).
+test(un_fondement_attestee_forge_en_attestees_seules_sur_une_relation_proposee_est_refuse) :-
+    compile_g(attestees_seules, [r1-proposee], [g-attestee], C, T),
+    \+ member(inclusion_k(_, _, _, _, _), C),
+    C2 = [inclusion_k(a, b, g, r1, prov('f:wordnet30:data.noun', ligne(1), r1)), fondement_k(inclus(a, b), attestee(prov_k([rel(r1)], [])))|C],
+    violations_de(attestees_seules, T, C2, Vs),
+    memberchk(violation('INV-K1', primaire, inclus(a, b), _), Vs).
+test(une_nature_hypothetique_fausse_est_refusee_une_contestee_deguisee_en_non_attestee, [true(Det = fondement_d_inclusion_incoherent_avec_les_statuts(attendu(connaissance_contestee), lu(connaissance_non_attestee)))]) :-
+    compile_g(complet, [r1-attestee, r2-rejetee], [g-proposee], C, T),
+    remplacer_fondement(C, hypothese(connaissance_non_attestee, prov_k([rel(r1)], []), conditions(toutes, iconographie_fr)), C2),
+    violations_de(complet, T, C2, Vs),
+    memberchk(violation('INV-K1', primaire, inclus(a, b), Det), Vs).
+test(une_non_attestee_deguisee_en_contestee_est_refusee) :-
+    compile_g(complet, [r1-proposee], [g-proposee], C, T),
+    remplacer_fondement(C, hypothese(connaissance_contestee, prov_k([rel(r1)], []), conditions(toutes, iconographie_fr)), C2),
+    violations_de(complet, T, C2, Vs),
+    memberchk(violation('INV-K1', primaire, inclus(a, b), _), Vs).
+test(les_fondements_calcules_par_le_compilateur_ne_sont_jamais_refuses) :-
+    forall(( member(Rels, [[r1-attestee], [r1-proposee], [r1-contestee], [r1-attestee, r2-rejetee], [r1-attestee, r2-proposee], [r1-proposee, r2-contestee]]),
+             member(Regles, [[g-attestee], [g-proposee], [g-contestee], [g1-attestee, g2-proposee], [g1-attestee, g2-contestee]]) ),
+           (   compile_g(complet, Rels, Regles, C, T), violations_de(complet, T, C, Vs), sans_violation_k1(Vs)
+           )).
+
+:- end_tests(k_inclusion_complet_validateur).
