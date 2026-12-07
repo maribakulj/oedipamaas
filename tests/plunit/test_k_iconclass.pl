@@ -542,7 +542,17 @@ test(memes_ressources_et_memes_licences_que_le_k_complet_et_les_graines_en_plus)
     % chaque ressource du K complet y est déclarée à l'identique, sauf la rédaction (sa date) : version, licence, famille, source
     forall(( member(ressource(Id, V, Li, Fam, So, _), T0), Id \== redaction ), memberchk(ressource(Id, V, Li, Fam, So, _), Ts)).
 
-test(l_empreinte_declaree_est_celle_du_fichier_de_graines_livre) :-
+% le fichier de graines est une donnée hors du dépôt (/home/user/donnees) : sans lui, le test échoue, jamais en silence ; OEDIPAMAAS_K_SAUTER (machine
+% sans ces données, comme le job « Tests sans données » de la CI) le saute explicitement, avec un message, comme test_k_verticale.pl
+graines_livrees_a_controler :-
+    config_iconclass(C), lire_fichier_k(C, config, Ts), memberchk(config(graines_fichier, G), Ts),
+    (   exists_file(G) -> true
+    ;   getenv('OEDIPAMAAS_K_SAUTER', _)
+    ->  format(user_error, "test_k_iconclass : fichier de graines absent (~w) : SAUTÉ, NON RÉUSSI (OEDIPAMAAS_K_SAUTER)~n", [G]), fail
+    ;   true      % le test s'exécute et échoue sur le fichier absent
+    ).
+
+test(l_empreinte_declaree_est_celle_du_fichier_de_graines_livre, [condition(graines_livrees_a_controler)]) :-
     config_iconclass(C), lire_fichier_k(C, config, Ts),
     memberchk(config(graines_fichier, G), Ts), memberchk(config(empreinte_declaree, d(G, Sha)), Ts),
     sha(G, Sha),
