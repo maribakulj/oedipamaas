@@ -69,8 +69,10 @@ config(empreinte_declaree, d('/home/user/donnees/ressources/dbnary/fr_dbnary_ont
 config(empreinte_declaree, d('/home/user/donnees/ressources/dbnary/fr_dbnary_enhancement.ttl.bz2', 'd0918cfb7e55e44e57cdf292708dad74a5c65c98011cbe1e603bd86b91892df2')).
 config(empreinte_declaree, d('/home/user/donnees/ressources/dbnary/fr_dbnary_lime.ttl.bz2', 'd8a7a058ca65c42f9d864e3274243f64a3e5ed5259c7a7163558993b0bb9af8b')).
 config(empreinte_declaree, d('/home/user/donnees/ressources/aat/explicit.zip', '8330c9f3015d068a9d3fafc504d3711e76b952824dbedbeb8119955f46a764e5')).
-% le fichier de graines (outils/k/graines_iconclass.pl ; son empreinte est dans graines.pl.sha256)
-config(empreinte_declaree, d('/home/user/donnees/k/iconclass_04/graines/graines.pl', '76ae00c795d3530824cecf9562fd5c18fd9465eb4548c5888801466309efbf67')).
+% le fichier de graines (outils/k/graines_iconclass.pl ; son empreinte est dans graines.pl.sha256). Régénéré le 07/12 sur la base reconstruite après F1/S2
+% (libelles_lus.pl da4e5bd9…, definitions_index.pl 6f8bef72… ; 61 598 graines) ; l'empreinte antérieure 76ae00c7… (61 625 graines) venait de la base
+% d'avant la reconstruction, et le K mesuré en c5 (3dbbbbf) en dérive.
+config(empreinte_declaree, d('/home/user/donnees/k/iconclass_04/graines/graines.pl', '483720be185a424dd516995b9b02ae5dcf2b63d60f04eb50ea941a4cd2405f35')).
 
 % --- l'extraction par graines de lemmes (perimetre_graines.pl) -----------------------------------------------------------------------
 config(graines_fichier, '/home/user/donnees/k/iconclass_04/graines/graines.pl').
