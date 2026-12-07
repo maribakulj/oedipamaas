@@ -15,12 +15,18 @@
       relation(_, hierarchie_documentaire, [Enfant, Parent, Genre], lecture, ressource_externe, prov)
       relation(_, lexicalisation, [e(aat,V,IdTerme), Concept], lecture, ressource_externe, prov)
     L'AAT ne porte sa version dans aucun triplet : la version est celle de la configuration (la date Last-Modified de
-    l'archive, avec les empreintes).  */
+    l'archive, avec les empreintes).
+
+    EXTENSION D'ÉCHELLE (K « complet » ; déclarée dans la configuration, sans elle rien ne change) :
+    `config(aat_extraction, tout)` : l'extrait est l'AAT entier, tous les sujets de type Concept, Facet, GuideTerm ou Hierarchy
+    du membre des sujets (aucune racine, aucune fermeture : `aat_racines` et `aat_profondeur` ne sont pas lus). Les termes de
+    chaque terme sont ceux du sous-arbre ; seul l'ensemble des concepts change.  */
 :- module(importer_aat, [ importer_aat/3, sens_ouverts_aat/3 ]).     % +Cfg, +DossierIntermediaires, -Termes
 :- use_module(library(semweb/rdf_ntriples)).
 :- use_module(library(lists)).
 :- use_module(library(apply)).
 :- use_module(library(assoc)).
+:- use_module(library(error)).
 :- use_module(flux).
 :- use_module(commun_k).
 :- use_module(jointure).
@@ -53,8 +59,11 @@ id_concept_iri(Id, Iri) :- base(B), atom_concat('aat:', Loc, Id), atom_concat(B,
 importer_aat(Cfg, Interm, Termes) :-
     cfg_typee(Cfg, aat_zip, atom, Zip),
     cfg_typee(Cfg, aat_version, atom, Version),
-    cfg_typee(Cfg, aat_racines, list(atom), Racines),
-    cfg_typee(Cfg, aat_profondeur, nonneg, Prof),
+    cfg_option(Cfg, aat_extraction, sous_arbre, Ext), must_be(oneof([sous_arbre, tout]), Ext),
+    (   Ext == sous_arbre
+    ->  cfg_typee(Cfg, aat_racines, list(atom), Racines), cfg_typee(Cfg, aat_profondeur, nonneg, Prof)
+    ;   Racines = [], Prof = 0
+    ),
     cfg_typee(Cfg, aat_membre_hierarchie, atom, MH),
     cfg_typee(Cfg, aat_membre_sujets, atom, MS),
     cfg_typee(Cfg, aat_membre_termes, atom, MT),
@@ -64,9 +73,12 @@ importer_aat(Cfg, Interm, Termes) :-
     % lectures, recalculée après (INV-R2) : une archive remplacée entre-temps fait échouer la construction
     (   exists_file(Zip) -> true ; erreur_lecture('INV-R3', Zip, 'archive absente') ),
     empreinte_fichier(Zip, HZip), size_file(Zip, OZip),
-    % --- 1. la fermeture hiérarchique, un passage par niveau --------------------------------------------------------
-    forall(member(R, Racines), ( atom_concat('aat:', R, Id), assertz(sel(Id, 0)) )),
-    fermeture(Zip, MH, 0, Prof),
+    % --- 1. la fermeture hiérarchique, un passage par niveau (ou, pour l'AAT entier, tous les sujets typés) -------------
+    (   Ext == tout
+    ->  lire_flux(zip(Zip, MS), [], sujets_tout(MS))
+    ;   forall(member(R, Racines), ( atom_concat('aat:', R, Id), assertz(sel(Id, 0)) )),
+        fermeture(Zip, MH, 0, Prof)
+    ),
     aggregate_all(count, sel(_, _), NS), compter(aat_concepts_retenus, NS),
     exiger_non_vide('INV-E1', aat_concepts, NS),
     % --- 2. les arêtes entre concepts retenus -------------------------------------------------------------------------
@@ -75,7 +87,7 @@ importer_aat(Cfg, Interm, Termes) :-
     exiger_non_vide('INV-E1', aat_aretes, NA),
     fichiers_lus(L1), nom_membre(Zip, MH, NMH), memberchk(fichier_lu(NMH, _, _), L1),
     % --- 3. les sujets : type et identifiant ------------------------------------------------------------------------
-    lire_flux(zip(Zip, MS), [], sujets(MS)),
+    (   Ext == tout -> true ; lire_flux(zip(Zip, MS), [], sujets(MS)) ),
     % --- 4. les libellés : tri et fusion -------------------------------------------------------------------------------
     maplist([N, P]>>directory_file_path(Interm, N, P), ['aat_lien.brut', 'aat_lit.brut', 'aat_lien.trie', 'aat_lit.trie'],
             [ILien, ILit, TLien, TLit]),
@@ -106,6 +118,9 @@ importer_aat(Cfg, Interm, Termes) :-
     % les triplets de libellé lus deux fois : un signalement INV-ID3 (les occurrences au-delà de la première, par ressource et par fichier)
     compte(aat_triplets_liens_doublons, NDl), compte(aat_triplets_litteraux_doublons, NDt), ND is NDl + NDt,
     findall(violation('INV-ID3', signalement, source(aat, FT), doublons(ND)), ND > 0, VioDoublons),
+    % les faits de travail rendus (seuls les concepts retenus, sel/2, servent encore : sens_ouverts_aat/3 les lit) : sur l'AAT entier
+    % ils font plus d'un million de clauses, qui resteraient dans le tas jusqu'à la lecture suivante
+    retractall(arete(_, _, _, _)), retractall(type_c(_, _)), retractall(ident_c(_, _)), retractall(etiquette(_, _, _, _)),
     append([Cs, Hs, Es, Ls, Vs, VioDoublons, Index], Termes).
 
 nom_membre(Zip, M, N) :- format(atom(N), '~w!~w', [Zip, M]).
@@ -139,6 +154,16 @@ arete_cb(Ts, _) :-
              sel(C, _), sel(Par, _) ),
            ( ( arete(C, G, Par, _) -> compter(aat_aretes_doublons_de_source) ; true ),
              assertz(arete(C, G, Par, 1)) )).
+
+% l'AAT entier : tout sujet qui a l'un des types de noeud est un concept de l'extrait, avec son type (le premier lu)
+sujets_tout(_, In) :-
+    rdf_process_ntriples(In, sujet_tout_cb, [error_count(Ec)]),
+    (   Ec =:= 0 -> true ; erreur_lecture('INV-R3', 'AAT sujets', erreurs_de_syntaxe(Ec)) ).
+sujet_tout_cb(Ts, _) :-
+    iri(rdf_type, Ty),
+    forall(( member(rdf(S, Ty, O), Ts), classe_noeud(O), id_concept(S, C) ),
+           (   ( sel(C, _) -> true ; assertz(sel(C, 0)) ),
+               ( type_c(C, O) -> true ; assertz(type_c(C, O)) ) )).
 
 sujets(_, In) :-
     rdf_process_ntriples(In, sujet_cb, [error_count(Ec)]),
@@ -220,6 +245,7 @@ sens_ouverts_aat(Cfg, Cles, Termes) :-
             ( ouvert_terme(Terme, Forme, Lang, Cle), ouvert_lien(Terme, Concept, _), id_terme(Terme, IdT) ),
             T0),
     sort(T0, Termes),
+    retractall(ouvert_terme(_, _, _, _)), retractall(ouvert_lien(_, _, _)), nb_setval(aat_index_cles, []),
     length(Termes, N), compter(aat_sens_ouverts, N).
 
 ouverts_a(In) :-

@@ -56,11 +56,7 @@ foncteurs_compiles([ mode_k/1, lexique_partiel_k/1, inclusion_k/5, postulat_rete
 compiler(Cfg, Termes, Compile) :-
     memberchk(k_nomme(_, _, _, PostulatsDeclares, Perimetre, Mode), Cfg),
     (   mode_k(Mode) -> true ; throw(error(k_lecture('INV-C3', mode(Mode), 'mode de compilation inconnu'), _)) ),
-    qualifs(Termes, Qs),
-    findall(J, ( member(J, Termes), J = jugement(_, _, _, _, _, _, _, _, _, _) ), Jugs),
-    list_to_assoc([], A0), foldl(poser_q, Qs, A0, QA),
-    list_to_assoc([], B0), foldl(poser_j, Jugs, B0, JA),
-    Env = env(QA, JA),
+    environnement(Termes, Env), Env = env(QA, _),
     cfg_valeur(Cfg, pivot, Pivot),
     cfg_typee(Cfg, perimetre_restreint, boolean, Restreint),
     % --- les lexicalisations : l'inventaire de sens de chaque (langue, clé), les faits sens/4 et leurs fondements (§ 1.2, § 1.4) ------------------------
@@ -111,8 +107,29 @@ lexique_partiel(true, LexPartiel) :-
     findall(lexique_partiel_k(L), member(L, Ls), LexPartiel).
 
 qualifs(Termes, Qs) :- findall(Q, ( member(Q, Termes), Q = qualification(_, _, _, _, _) ), Qs).
-poser_q(Q, A0, A) :- Q = qualification(Rel, _, _, _, _), put_assoc(Rel, A0, Q, A).
-poser_j(J, A0, A) :- J = jugement(Id, _, _, _, _, _, _, _, _, _), put_assoc(Id, A0, J, A).
+% l'environnement des statuts : les qualifications et les jugements, indexés (un prédicat à part : leurs listes intermédiaires meurent avec lui)
+environnement(Termes, env(QA, JA)) :-
+    qualifs(Termes, Qs),
+    maplist(paire_q, Qs, PQs), assoc_derniere_gagne(PQs, QA),
+    findall(J, ( member(J, Termes), J = jugement(_, _, _, _, _, _, _, _, _, _) ), Jugs),
+    maplist(paire_j, Jugs, PJs), assoc_derniere_gagne(PJs, JA).
+
+paire_q(Q, Rel-Q) :- Q = qualification(Rel, _, _, _, _).
+paire_j(J, Id-J) :- J = jugement(Id, _, _, _, _, _, _, _, _, _).
+
+%!  assoc_derniere_gagne(+Paires, -Assoc)
+%   L'arbre des paires Clé-Valeur ; si une clé revient, la dernière valeur l'emporte (comme des put_assoc/4 successifs). Les
+%   put_assoc/4 d'un foldl/4 sur des centaines de milliers de clés gardent chaque version intermédiaire de l'arbre tant que le foldl
+%   n'est pas fini (une pile globale de plusieurs Go) : un tri stable puis la construction de l'arbre d'un coup, sans version perdue.
+assoc_derniere_gagne(Paires, Assoc) :-
+    keysort(Paires, Triees), derniere_de_chaque_cle(Triees, Uniques), list_to_assoc(Uniques, Assoc).
+derniere_de_chaque_cle([], []).
+derniere_de_chaque_cle([K-V|T], R) :- derniere_de_chaque_cle_(T, K, V, R).
+derniere_de_chaque_cle_([], K, V, [K-V]).
+derniere_de_chaque_cle_([K2-V2|T], K, V, R) :-
+    (   K2 == K -> derniere_de_chaque_cle_(T, K, V2, R)
+    ;   R = [K-V|R1], derniere_de_chaque_cle_(T, K2, V2, R1)
+    ).
 
 %!  appui_permis(+Relation, +Env)  (INV-C3, INV-Q1)
 %   Le statut effectif est `attestee` et non contesté, et il est fondé sur des jugements recevables : source nommée, méthode
@@ -186,28 +203,41 @@ fondement_ouvert(Ouvs, Cond, hypothese(connaissance_non_attestee, prov_k(Items, 
 %   - chaque sens d'une entrée DBnary, compté pour lui-même : un sens qu'aucune lexicalisation non rejetée ne couvre est un sens
 %     ouvert (« licorne » a quatre sens, une entrée « Lion » de nom propre n'en a aucun aligné). Les entrées de traduction ne sont pas
 %     des sens : ce sont des preuves du pivot. Seules les entrées nominales comptent pour la catégorie n.
-%   - Chaque fait sens(Langue, n, Cle, Concept) a un fondement (§ 1.2). Mode attestees_seules : si un seul est hypothétique ou ouvert, le
+%   - La catégorie d'un groupe (langue, catégorie, clé) est celle du CONCEPT visé, lue sur son attribut `categorie` (le satellite `s` de WordNet
+%     est déjà `a` à l'importation) : un verbe ou un adjectif de WordNet est dans son propre groupe, jamais mêlé au nom de même clé (NOYAU_0_4.md, E1 :
+%     inventaires par langue, catégorie, clé). Un concept de l'AAT, thésaurus nominal, n'a pas d'attribut `categorie` : il vaut `n` (décision de
+%     l'orchestrateur du 07/12 ; la spécification K ne le dit pas). Tout autre concept sans catégorie n'est PAS classé : ses lexicalisations (et ses sens
+%     ouverts) sont comptés (compiler_lexicalisations_sans_categorie, compiler_sens_ouverts_sans_categorie) et n'entrent dans aucun groupe : aucun défaut
+%     silencieux. Si la catégorie portée par l'entrée (quand la ressource la donne) diffère de celle du concept : signalement compté
+%     (compiler_categorie_entree_differente_du_concept), jamais une correction.
+%   - Chaque fait sens(Langue, Cat, Cle, Concept) a un fondement (§ 1.2). Mode attestees_seules : si un seul est hypothétique ou ouvert, le
 %     (langue, clé) est retenu : mot_retenu_k/5 (fait de qualification, compté au rapport) ; il garde ses sens certains (attestés ou
 %     fondés par un postulat : point 10) et n'a aucun exhaustif ; chaque lexicalisation attestée est un appui (lexicalisation_k). Mode complet : tout fait non rejeté est visible, et chaque sens ouvert est ouvert_k.
 lexicalisations(Termes, Env, Mode, Perimetre, Lex, OuvK, Retenus, FondK, Inv) :-
-    findall(e(R, V, I)-info(F, K, L, A),
-            ( member(E, Termes), E = entree(R, V, I, F, _, A), cle_de_l_entree(E, K),
-              ( memberchk(langue-L0, A) -> langue_de(L0, L) ; L = inconnue ) ),
-            EI0), list_to_assoc([], EI00), foldl(poser_entree, EI0, EI00, EI),
-    findall((L-n-Cle)-lx(C, Rel, Forme, R, Prov, Cls),
+    setup_call_cleanup(indexer_entrees(Termes),
+                       lexicalisations_(Termes, Env, Mode, Perimetre, Lex, OuvK, Retenus, FondK, Inv),
+                       ( retractall(ei(_, _, _, _, _, _, _)), retractall(cc(_, _)) )).
+
+lexicalisations_(Termes, Env, Mode, Perimetre, Lex, OuvK, Retenus, FondK, Inv) :-
+    findall((L-Cat-Cle)-lx(C, Rel, Forme, R, Prov, Cls),
             ( member(relation(Rel, lexicalisation, [e(R, V, I), C], _, ressource_externe, Prov), Termes),
-              get_assoc(e(R, V, I), EI, info(Forme, Cle, L, _)),
+              info_entree(R, V, I, info(Forme, Cle, L, At)),
+              categorie_du_concept(C, Cat),
+              signaler_categorie_de_l_entree(At, Cat),
               classe(Rel, Env, Cls) ),
-            CLx0),
-    sens_ouverts(Termes, EI, Env, Ouverts),                    % Cle-ouvert(Id, Langue, Ressource, Prov)
-    findall((L-n-Cle)-ouv(Id, R, Prov), member(Cle-ouvert(Id, L, R, Prov), Ouverts), COu0),
+            CLx00),
+    partition(sans_categorie_, CLx00, SansCatLx, CLx0),
+    length(SansCatLx, NSCL), ( NSCL > 0 -> compter(compiler_lexicalisations_sans_categorie, NSCL) ; true ),
+    sens_ouverts(Termes, Env, Ouverts),                        % Cle-ouvert(Id, Langue, Ressource, Prov)
+    findall((L-Cat-Cle)-ouv(Id, R, Prov), ( member(Cle-ouvert(Id, L, R, Prov), Ouverts), categorie_du_sens_ouvert(R, Id, Cat) ), COu00),
+    partition(sans_categorie_, COu00, SansCatOu, COu0),
+    length(SansCatOu, NSCO), ( NSCO > 0 -> compter(compiler_sens_ouverts_sans_categorie, NSCO) ; true ),
     keysort(CLx0, CLx), group_pairs_by_key(CLx, GLx),
     keysort(COu0, COu), group_pairs_by_key(COu, GOu),
     pairs_keys(GLx, K1), pairs_keys(GOu, K2), append(K1, K2, Ks0), sort(Ks0, Groupes),
-    findall(Gr-Res,
-            ( member(Gr, Groupes), ( memberchk(Gr-Ls, GLx) -> true ; Ls = [] ), ( memberchk(Gr-Os, GOu) -> true ; Os = [] ),
-              inventaire(Gr, Ls, Os, Env, Perimetre, Res) ),
-            Res0),
+    % les groupes par clé, indexés (la recherche de chaque groupe dans les listes entières serait quadratique) ; les clés sont triées et uniques
+    list_to_assoc(GLx, GA), list_to_assoc(GOu, OA),
+    inventaires_par_lots(Groupes, GA, OA, Env, Perimetre, Res0),
     % l'inventaire complet de chaque groupe, indépendant du mode : ce que compare INV-X2, ce que la règle d'exhaustivité par ressource lit
     findall(inv(L, Cat, Cle, Ids, Ress, Certains), ( member((L-Cat-Cle)-r(_, _, Ids, Ress, Certains, _), Res0) ), Inv),
     % la visibilité selon le mode
@@ -219,6 +249,82 @@ lexicalisations(Termes, Env, Mode, Perimetre, Lex, OuvK, Retenus, FondK, Inv) :-
     findall(Fk, ( member(Gr-r(Fs, _, _, _, _, Os1), ResNonVides), fondement_emis(Mode, Gr, Fs, Os1, Fk) ), FondK0), sort(FondK0, FondK),
     compter_inventaires(Res0, Retenus),
     aggregate_all(count, member(_-_, Ouverts), NO), compter(compiler_sens_ouverts, NO).
+
+% l'inventaire de chaque groupe, dans l'ordre des groupes, par lots avec un ramasse-miettes explicite entre deux lots : sur des centaines de
+% milliers de groupes, le déclenchement automatique laisse la pile se remplir de déchets jusqu'à sa borne puis lève une erreur de pile alors
+% que les données vivantes n'en tiennent que la moitié
+inventaires_par_lots([], _, _, _, _, []) :- !.
+inventaires_par_lots(Groupes, GA, OA, Env, Perimetre, Res) :-
+    (   length(Lot, 25000), append(Lot, Reste, Groupes) -> true ; Lot = Groupes, Reste = [] ),
+    garbage_collect,
+    inventaires(Lot, GA, OA, Env, Perimetre, Res1),
+    append(Res1, Res2, Res),
+    inventaires_par_lots(Reste, GA, OA, Env, Perimetre, Res2).
+
+inventaires([], _, _, _, _, []).
+inventaires([Gr|Grs], GA, OA, Env, Perimetre, [Gr-Res|Rs]) :-
+    ( get_assoc(Gr, GA, Ls) -> true ; Ls = [] ),
+    ( get_assoc(Gr, OA, Os) -> true ; Os = [] ),
+    inventaire(Gr, Ls, Os, Env, Perimetre, Res),
+    inventaires(Grs, GA, OA, Env, Perimetre, Rs).
+
+% L'index des entrées par identité e(R,V,I) -> info(Forme, Cle, Langue, Attrs), où Attrs est [sens-Ss] pour une entrée qui déclare ses sens
+% (DBnary), plus [categorie-C] (C : n, v ou a) si l'entrée porte une catégorie qui se ramène à une catégorie du noyau ; seuls ces attributs sont
+% consultés plus loin. Il est dans la base de clauses (ei/7, indexée sur l'identité) et non
+% sur la pile : sur les ressources entières, il y a plus d'un million d'entrées, et la pile (bornée) n'a pas la place de cet index à
+% côté des termes de K. Si une identité revient, la dernière entrée l'emporte.
+:- dynamic ei/7.
+indexer_entrees(Termes) :-
+    retractall(ei(_, _, _, _, _, _, _)), retractall(cc(_, _)),
+    forall(( member(concept(Id, Rc, _, _, Ac), Termes) ),
+           ( categorie_de_concept(Rc, Ac, Cc), retractall(cc(Id, _)), assertz(cc(Id, Cc)) )),
+    forall(( member(E, Termes), E = entree(R, V, I, F, _, A) ),
+           (   cle_de_l_entree(E, K),
+               ( memberchk(langue-L0, A) -> langue_de(L0, L) ; L = inconnue ),
+               ( memberchk(sens-Ss, A) -> Sn0 = [sens-Ss] ; Sn0 = [] ),
+               (   memberchk(categorie-Ce, A), categorie_noyau_de_l_entree(Ce, Cn) -> Sn = [categorie-Cn|Sn0] ; Sn = Sn0 ),
+               retractall(ei(R, V, I, _, _, _, _)),
+               assertz(ei(R, V, I, F, K, L, Sn)) )).
+
+info_entree(R, V, I, info(F, K, L, Sn)) :- ei(R, V, I, F, K, L, Sn), !.
+
+% --- la catégorie d'un sens ----------------------------------------------------------------------------------------------------------
+% cc(Concept, Categorie) : la catégorie de chaque concept de K, lue sur son attribut `categorie` ; sans attribut, `n` pour l'AAT (thésaurus
+% nominal : décision de l'orchestrateur du 07/12), et `sans_categorie` pour tout autre (jamais un défaut silencieux : voir lexicalisations/9).
+% Elle n'est pas déduite du suffixe de l'identifiant quand l'attribut existe.
+:- dynamic cc/2.
+categorie_de_concept(_, A, Cat) :- memberchk(categorie-Cat0, A), !, Cat = Cat0.
+categorie_de_concept(aat, _, n) :- !.
+categorie_de_concept(_, _, sans_categorie).
+
+% la catégorie du concept visé par une lexicalisation ; un concept absent de K n'est pas classé
+categorie_du_concept(C, Cat) :- ( cc(C, Cat0) -> Cat = Cat0 ; Cat = sans_categorie ).
+
+sans_categorie_((_-sans_categorie-_)-_).
+
+% la catégorie d'un sens ouvert : celle de son concept s'il est dans K ; une entrée nominale de DBnary (sens_dbnary_ouvert ne retient que les entrées
+% nominales : noun, properNoun ou catégorie inconnue) vaut `n` ; l'AAT vaut `n` (voir plus haut) ; pour un synset hors de l'extrait de WordNet ou de
+% WOLF il n'y a PAS de terme concept, donc pas d'attribut : seul le suffixe de son identifiant `wn30:OFFSET-POS` (POS : le fichier data.POS d'où
+% l'importeur le tire) porte la catégorie ; tout autre cas n'est pas classé.
+categorie_du_sens_ouvert(_, Id, Cat) :- cc(Id, Cat0), !, Cat = Cat0.
+categorie_du_sens_ouvert(dbnary_fr, _, n) :- !.
+categorie_du_sens_ouvert(aat, _, n) :- !.
+categorie_du_sens_ouvert(_, Id, Cat) :-
+    atom(Id), atom_concat('wn30:', Reste, Id), sub_atom(Reste, _, 1, 0, P), memberchk(P, [n, v, a]), !, Cat = P.
+categorie_du_sens_ouvert(_, _, sans_categorie).
+
+% la catégorie de l'entrée, ramenée à celle du noyau : celle de WordNet et de WOLF (n, v, a), ou celle de DBnary (noun, properNoun, verb, adjective)
+categorie_noyau_de_l_entree(n, n).
+categorie_noyau_de_l_entree(v, v).
+categorie_noyau_de_l_entree(a, a).
+categorie_noyau_de_l_entree(noun, n).
+categorie_noyau_de_l_entree(properNoun, n).
+categorie_noyau_de_l_entree(verb, v).
+categorie_noyau_de_l_entree(adjective, a).
+
+% une entrée dont la catégorie diffère de celle de son concept : signalée (comptée), jamais corrigée
+signaler_categorie_de_l_entree(At, Cat) :-
+    (   Cat \== sans_categorie, memberchk(categorie-Ce, At), Ce \== Cat -> compter(compiler_categorie_entree_differente_du_concept) ; true ).
 
 % r(FaitsDeConcept, Ids, ..., Ouverts) : voir inventaire/6
 %   Faits    : liste de f(C, Fond, Lxs)   un fait sens par concept non invisible ; Lxs : ses lexicalisations (relation, forme, prov, classe)
@@ -285,32 +391,41 @@ compter_inventaires(Res, Retenus) :-
 non_certain(_, Ouverts) :- Ouverts \== [], !.
 non_certain(Faits, _) :- member(f(_, Fond, _), Faits), \+ memberchk(Fond, [attestee(_), postulat(_, _)]), !.
 
-poser_entree(K-V, A0, A1) :- put_assoc(K, A0, V, A1).
-
 % la langue d'une entrée : le code de langue sans sa région (« fr-FR » : fr)
 langue_de(L0, L) :- ( sub_atom(L0, Av, _, _, '-') -> sub_atom(L0, 0, Av, _, L) ; L = L0 ), !.
 
 % les sens ouverts, par clé : Cle-ouvert(Id, Langue, Ressource, Provenance)
-sens_ouverts(Termes, EI, Env, Ouverts) :-
+sens_ouverts(Termes, Env, Ouverts) :-
     findall(Cle-ouvert(Id, Langue, R, Prov), member(sens_ouvert_k(R, Cle, _, Langue, Id, Prov), Termes), Hors),
-    findall(Cle-ouvert(S, fr, R, Prov), sens_dbnary_ouvert(Termes, EI, Env, Cle, S, R, Prov), Db),
+    index_lexicalisations(Termes, Idx),
+    findall(Cle-ouvert(S, fr, R, Prov), sens_dbnary_ouvert(Termes, Idx, Env, Cle, S, R, Prov), Db),
     append(Hors, Db, Os0), sort(Os0, Ouverts).
+
+% L'index des lexicalisations par entrée : e(R,V,I) -> [Relation-Concept] (les relations de lexicalisation d'une ressource externe
+% dont le premier argument est cette entrée), et des alignements : e(R,V,I)-Concept -> [Via]. Sans eux, chaque entrée DBnary
+% parcourrait tous les termes de K (quadratique).
+index_lexicalisations(Termes, idx(Rels, Als)) :-
+    findall(e(R, V, I)-(Rel-C), member(relation(Rel, lexicalisation, [e(R, V, I), C], _, ressource_externe, _), Termes), P0),
+    keysort(P0, P1), group_pairs_by_key(P1, P2), list_to_assoc(P2, Rels),
+    findall((e(R, V, I)-C)-Via, member(alignement(_, R, V, I, _, _, C, _, _, Via), Termes), Q0),
+    keysort(Q0, Q1), group_pairs_by_key(Q1, Q2), list_to_assoc(Q2, Als).
 
 % un sens d'une entrée DBnary nominale (non une traduction) que ne couvre aucune lexicalisation non rejetée de cette entrée.
 % Une entrée sans aucun sens déclaré compte pour un sens ouvert si aucune lexicalisation non rejetée ne la porte.
-sens_dbnary_ouvert(Termes, EI, Env, Cle, Sens, R, Prov) :-
+sens_dbnary_ouvert(Termes, idx(Rels, AlIdx), Env, Cle, Sens, R, Prov) :-
     member(entree(R, V, I, _, Prov, A), Termes), \+ memberchk(traduction_de-_, A), memberchk(sens-Ss, A),
     ( memberchk(categorie-Cat, A) -> memberchk(Cat, [noun, properNoun, inconnue]) ; true ),
-    get_assoc(e(R, V, I), EI, info(_, Cle, _, _)),
+    info_entree(R, V, I, info(_, Cle, _, _)),
+    (   get_assoc(e(R, V, I), Rels, RCs) -> true ; RCs = [] ),
     findall(C-Via,
-            ( member(relation(Rel, lexicalisation, [e(R, V, I), C], _, ressource_externe, _), Termes),
+            ( member(Rel-C, RCs),
               classe(Rel, Env, Cls), Cls \== rejetee,
-              member(alignement(_, R, V, I, _, _, C, _, _, Via), Termes) ),
+              get_assoc(e(R, V, I)-C, AlIdx, Vias), member(Via, Vias) ),
             Alignes),
     (   Ss == []
     ->  Alignes == [], Sens = I
     ;   findall(S, ( member(_-Via, Alignes), member(T, Via),
-                     get_assoc(e(R, V, T), EI, info(_, _, _, At)), memberchk(sens-Sts, At), member(S, Sts) ),
+                     info_entree(R, V, T, info(_, _, _, At)), memberchk(sens-Sts, At), member(S, Sts) ),
                 Couverts),
         member(Sens, Ss), \+ memberchk(Sens, Couverts)
     ).
@@ -319,15 +434,16 @@ sens_dbnary_ouvert(Termes, EI, Env, Cle, Sens, R, Prov) :-
 % La règle de passage de l'hyperonymie vers l'inclusion (une connaissance qualifiée, citée par le fait) et les postulats complets du K nommé.
 % Un pas (A, B) a pour soutiens les relations d'hyperonymie qui passent par la règle, avec leur classe, et les postulats qui le déclarent.
 inclusions(Termes, Env, Mode, Perimetre, Pivot, PostulatsDeclares, ClesRetenues, Incs, PostRet, FondK) :-
+    domaine_de_la_regle(Termes, Pivot, Domaine),
     findall((A-B)-sup(rel(Rel, Cls), inclusion_k(A, B, RId, Rel, Prov)),
             ( member(regle_passage(RId, _, _, _, hyperonymie, inclusion, _), Termes), appui_permis(RId, Env),
               member(relation(Rel, hyperonymie, [A, B], lecture, ressource_externe, Prov), Termes),
               classe(Rel, Env, Cls),
-              dans_le_domaine(Termes, Pivot, A, B) ),
+              dans_le_domaine(Domaine, A, B) ),
             SR0),
     aggregate_all(count, ( member(regle_passage(RId, _, _, _, hyperonymie, inclusion, _), Termes), appui_permis(RId, Env),
                            member(relation(Rel, hyperonymie, [A, B], lecture, ressource_externe, _), Termes), classe(Rel, Env, Cls), visible_selon(Mode, Cls),
-                           \+ dans_le_domaine(Termes, Pivot, A, B) ), NHors),
+                           \+ dans_le_domaine(Domaine, A, B) ), NHors),
     compter(compiler_hyperonymies_hors_domaine, NHors),
     % une règle de passage attestée qui ne s'applique à aucune relation (ou dont le couple d'espèces n'est pas pris en charge :
     % seule `hyperonymie -> inclusion` l'est) est rapportée : compte, puis avertissement du manifeste et du rapport
@@ -372,11 +488,16 @@ nature_sans_appui(_, contestee, connaissance_contestee) :- !.
 nature_sans_appui(_, _, connaissance_non_attestee).
 
 % le domaine de la règle de passage : l'hyperonymie nominale de la ressource pivot (WordNet 3.0), dans sa version déclarée,
-% hors instances (l'espèce `instance` ne passe jamais) : les deux extrémités sont des concepts nominaux du pivot
-dans_le_domaine(Termes, Pivot, A, B) :-
-    member(ressource(Pivot, V, _, _, _, _), Termes),
-    member(concept(A, Pivot, V, _, AA), Termes), memberchk(categorie-n, AA),
-    member(concept(B, Pivot, V, _, AB), Termes), memberchk(categorie-n, AB), !.
+% hors instances (l'espèce `instance` ne passe jamais) : les deux extrémités sont des concepts nominaux du pivot.
+% Un index calculé une fois (les versions déclarées du pivot, et les couples (concept, version) nominaux) : le parcours de tous les
+% termes pour chaque hyperonymie serait quadratique.
+domaine_de_la_regle(Termes, Pivot, domaine(Versions, Idx)) :-
+    findall(V, member(ressource(Pivot, V, _, _, _, _), Termes), Versions),
+    findall((A-V)-n, ( member(concept(A, Pivot, V, _, AA), Termes), memberchk(categorie-n, AA) ), P0),
+    sort(P0, P1), list_to_assoc(P1, Idx).
+
+dans_le_domaine(domaine(Versions, Idx), A, B) :-
+    member(V, Versions), get_assoc(A-V, Idx, _), get_assoc(B-V, Idx, _), !.
 
 % --- l'exhaustivité (NOYAU_0_4.md, § 1.3, P5 ; arbitrage Q1) -----------------------------------------------------------------------------
 % Un fait exhaustif(sens(L, Cat, Cle)) n'est compilé que d'une source déclarée :
@@ -441,10 +562,13 @@ individus_k(_Cfg, Termes, Env, IndsK, Ambigues, Alias, Distincts, DistInd) :-
             IndsK),
     findall(C-I, ( member(individu_k(I, _, Cs), IndsK), member(C, Cs) ), CI0), sort(CI0, CI),
     group_pairs_by_key(CI, Gs),
-    findall(C-R, ( member(entree(R, _, _, F, _, _), Termes), atom(F), cle_noyau:cle_de_nom(F, C) ), CR1),
-    % les sens hors de l'extrait comptent aussi : un lemme qu'une ressource lue en entier porte hors de l'extrait rend la clé ambiguë
-    findall(C-R, ( member(sens_ouvert_k(R, _, F, _, _, _), Termes), atom(F), cle_noyau:cle_de_nom(F, C) ), CR2),
-    append(CR1, CR2, CR0), sort(CR0, CR),
+    (   Gs == []
+    ->  CR = []           % aucun individu : aucune clé à rendre ambiguë (et la clé du noyau de chaque forme n'est pas calculée pour rien)
+    ;   findall(C-R, ( member(entree(R, _, _, F, _, _), Termes), atom(F), cle_noyau:cle_de_nom(F, C) ), CR1),
+        % les sens hors de l'extrait comptent aussi : un lemme qu'une ressource lue en entier porte hors de l'extrait rend la clé ambiguë
+        findall(C-R, ( member(sens_ouvert_k(R, _, F, _, _, _), Termes), atom(F), cle_noyau:cle_de_nom(F, C) ), CR2),
+        append(CR1, CR2, CR0), sort(CR0, CR)
+    ),
     findall(cle_ambigue_k(C, Is, Causes),
             ( member(C-Is, Gs),
               findall(Ca, ( ( Is = [_, _|_], Ca = individus_de_k ) ; member(C-R, CR), Ca = lemme(R) ), Causes0),
@@ -505,8 +629,7 @@ ecrire_atomique(Dossier, Nom, Schema, Termes) :-
     setup_call_cleanup(open(Tmp, write, S, [encoding(utf8)]),
                        forall(member(T, Termes), ecrire_terme(S, T)),
                        close(S)),
-    lire_termes(Tmp, Schema, Relus),
-    (   Relus == Termes -> true
+    (   fichier_egal_aux_termes(Tmp, Schema, Termes) -> true
     ;   delete_file(Tmp),
         throw(error(k_lecture('INV-C2', fichier(Final), aller_retour_different), _))
     ),

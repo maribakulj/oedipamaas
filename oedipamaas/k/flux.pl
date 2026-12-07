@@ -85,10 +85,14 @@ empreinte_fichier(Chemin, Hex) :-
     setup_call_cleanup(open(Chemin, read, S, [type(binary)]), hacher(S, C0, C, 0, _), close(S)),
     crypto_context_hash(C, Hex).
 
+% (un ramasse-miettes tous les 16 Mo lus : chaque bloc lu laisse sa liste de codes dans la pile, et sur un fichier de plus d'un Go la
+% pile, à sa taille maximale, déborde sans que le ramasse-miettes automatique soit passé)
 hacher(S, C0, C, N0, N) :-
     read_pending_codes(S, Cs, []),
     (   Cs == [] -> ( at_end_of_stream(S) -> C = C0, N = N0 ; hacher(S, C0, C, N0, N) )
-    ;   length(Cs, L), N1 is N0 + L, crypto_data_context(Cs, C0, C1), hacher(S, C1, C, N1, N)
+    ;   length(Cs, L), N1 is N0 + L, crypto_data_context(Cs, C0, C1),
+        (   N1 // 16777216 =\= N0 // 16777216 -> garbage_collect ; true ),
+        hacher(S, C1, C, N1, N)
     ).
 
 % --- les sources ----------------------------------------------------------------------------------------------------

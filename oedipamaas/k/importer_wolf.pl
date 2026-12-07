@@ -17,15 +17,18 @@
 :- use_module(commun_k).
 :- use_module(cles).
 
+% l'accumulation dans l'ordre du flux : assertz, non nb_setval (qui recopie toute la liste à chaque ligne : quadratique)
+:- dynamic wolf_terme/1, wolf_ouvert/1.
+
 importer_wolf(Cfg, Concepts, Termes) :-
     cfg_typee(Cfg, wolf_fichier, atom, Fichier),
     cfg_typee(Cfg, wolf_version, atom, Version),
     findall(Cle-C, ( member(C, Concepts), atom_concat('wn30:', Cle, C) ), Paires),
     list_to_assoc(Paires, Sel),
     id_fichier(wolf, Fichier, IdF),
-    nb_setval(wolf_termes, []),
+    retractall(wolf_terme(_)),
     lire_lignes(fichier(Fichier), [encodage(utf8)], ligne_wolf(Sel, Version, IdF, Fichier)),
-    nb_getval(wolf_termes, T0), reverse(T0, Termes),
+    findall(T, wolf_terme(T), Termes), retractall(wolf_terme(_)),
     length(Termes, N), exiger_non_vide('INV-E1', 'wolf_entrees', N).
 
 ligne_wolf(_, _, _, Fichier, 1, Ligne) :- !,
@@ -48,9 +51,10 @@ ligne_wolf(Sel, Version, IdF, Fichier, N, Ligne) :-
         (   forme_blanche(Forme)
         ->  % INV-E2 : jamais une entrée vide ; la violation porte la ligne lue
             violation_e2(prov(IdF, ligne(N), Id), forme_vide_ou_blanche, T), compter(wolf_formes_vides)
-        ;   T = entree(wolf, Version, Id, Forme, prov(IdF, ligne(N), Id), [categorie-n, langue-fr, type-'fra:lemma', concept-Concept])
+        ;   sub_atom(SynA, _, 1, 0, Cat),            % la catégorie est celle du synset (n, et v, a, r quand WordNet les a lus)
+            T = entree(wolf, Version, Id, Forme, prov(IdF, ligne(N), Id), [categorie-Cat, langue-fr, type-'fra:lemma', concept-Concept])
         ),
-        nb_getval(wolf_termes, Acc), nb_setval(wolf_termes, [T|Acc])
+        assertz(wolf_terme(T))
     ;   compter(wolf_lignes_hors_selection)
     ).
 
@@ -65,9 +69,9 @@ sens_ouverts_wolf(Cfg, Cles, Concepts, Termes) :-
     findall(Cle-C, ( member(C, Concepts), atom_concat('wn30:', Cle, C) ), Paires), list_to_assoc(Paires, Sel),
     findall(K-t, member(K, Cles), Ps), list_to_assoc(Ps, Index),
     id_fichier(wolf, Fichier, IdF),
-    nb_setval(wolf_ouverts, []),
+    retractall(wolf_ouvert(_)),
     lire_lignes(fichier(Fichier), [encodage(utf8)], ligne_ouverte(Sel, Index, IdF, Fichier)),
-    nb_getval(wolf_ouverts, T0), reverse(T0, Termes),
+    findall(T, wolf_ouvert(T), Termes), retractall(wolf_ouvert(_)),
     length(Termes, N), compter(wolf_sens_ouverts, N).
 
 ligne_ouverte(_, _, _, _, 1, _) :- !.
@@ -81,6 +85,6 @@ ligne_ouverte(Sel, Index, IdF, Fichier, N, Ligne) :-
         cle_recherche(Forme, Cle), get_assoc(Cle, Index, _)
     ->  atom_concat('wn30:', SynA, Concept), format(atom(Id), '~w/~w', [SynA, Forme]),
         T = sens_ouvert_k(wolf, Cle, Forme, fr, Concept, prov(IdF, ligne(N), Id)),
-        nb_getval(wolf_ouverts, Acc), nb_setval(wolf_ouverts, [T|Acc])
+        assertz(wolf_ouvert(T))
     ;   true
     ).
