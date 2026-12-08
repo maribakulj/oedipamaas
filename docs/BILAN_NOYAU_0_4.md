@@ -1,0 +1,138 @@
+# Bilan de NOYAU 0.4 (directive du 06/12 ; état au 08/12)
+
+Ce bilan répond à la directive du 06/12 : il dit ce qui fonctionne, ce qui reste bloqué, les prochaines étapes et les décisions à prendre.
+
+Toutes les mesures portent sur les bancs de **développement** (216 cas, 1 494 textes : 751 fr, 743 en). Aucune référence scellée ni le jeu indépendant n'ont été ouverts. Les mesures anciennes sont conservées.
+
+Code mesuré : `claude/noyau-0-4` au commit 6f09031 (PR 31, CI verte).
+
+## 1. Ce qui fonctionne
+
+### Les fusions et l'infrastructure
+
+- **Fusions de la directive.**
+  - #27, #28 et #29 sont fusionnées. T1/T2 est conservé comme base historique gelée.
+  - Le K de la tranche verticale reste une infrastructure d'essai. `--k-essai` est obligatoire, et chaque résultat marque le statut d'essai.
+- **PR 31** (`claude/noyau-0-4` → `main`, non fusionnée).
+  - Elle reprend la PR 30 : CI de chaîne complète sur un jeu de ressources redistribuables.
+  - CI GitHub verte (`tests` et `chaine-complete-sur-extraits`).
+  - Suite complète en local : 621 réussis.
+- **Chaîne de la base.** Elle a trois maillons (`libelles_lus`, `definitions_index`, `requetes_index`), chacun portant l'empreinte du code et des entrées. Un maillon périmé est refusé (`index_perime`, code 2), sans repli. La chaîne se reconstruit par un seul script.
+
+### La sûreté
+
+Elle est mesurée, configurations c1 à c5, fr / en :
+- **Aucune conclusion inconditionnelle** ne vient d'une connaissance proposée ou contestée.
+  - Les `etablie` de 6f09031 sont un sous-ensemble strict de ceux de 3eccd53.
+  - En français : 0 `etablie` dans toutes les configurations.
+  - En anglais : 4 en c2 à c5, tous dc-017.
+- **Conclusions dites fausses par la référence de développement.**
+  - Il ne reste que dc-017#2 (en, `etablie`), par le nom propre `COLOSSEUM`, l'objet de la tranche 2.
+  - Les conditionnelles dites fausses passent de 2 à 0 grâce à R-ANT (§ 3).
+- **Les preuves.** Aucune hypothèse ne disparaît, aucune preuve ne mêle des hypothèses incompatibles, et le vérificateur contrôle tout.
+  - Sur 1 908 faits relus (étude des hypothèses), il y a 0 violation.
+  - Oracle et différentiels : 0 désaccord, sur 1 500 et 1 000 cas.
+- **Les mutants de K** sont vérifiés (11 survivants traités ; 433 tests de mutants).
+
+### La couverture (condition suffisante, 1 494 paires)
+
+`ehs` = `etablie_sous_hypotheses`.
+
+| config | fr `etablie` | fr `ehs` | en `etablie` | en `ehs` |
+|---|---|---|---|---|
+| c1 (K historique + d30) | 0 | 20 | 19 | 10 |
+| c2 (K historique) | 0 | 20 | 4 | 25 |
+| c3 (K vertical, attestées seules) | 0 | 0 | 4 | 17 |
+| c4 (K vertical, complet) | 0 | 0 | 4 | 17 |
+| **c5 (K Iconclass, complet)** | **0** | **18** | **4** | **25** |
+
+- **Le français.** Il était vide avec le K vertical. Avec le K Iconclass, il retrouve le niveau du K historique : 18 conclusions conditionnelles, dont aucune n'est dite fausse par la référence.
+- **Omissions proprement dites** (fr / en) :
+  - c5 : 250 / 238 ;
+  - c1 et c2 : 248 / 238 ;
+  - c3 et c4 : 261 / 245.
+
+  Les causes sont détaillées dans `mesure_noyau04_6f09031/synthese_tableaux.md`.
+- **Évolution par rapport à `attestees_seules` et au K historique.** Voir les mesures 3eccd53 et 6f09031 (`evolution_par_paire.md`).
+
+### Les performances
+
+L'investigation instrumentée a trouvé que le chargeur de K recalcule la vue, comme le veut la spécification, avec un compilateur quadratique. La correction ne change aucune garantie, et les K produits sont identiques octet pour octet.
+
+| | avant | après |
+|---|---|---|
+| construction du K Iconclass | 53 min | 18 min |
+| chargement du K Iconclass | 38 min, pic 6,6 Go | 1,7 min, pic 2,7 Go |
+| mesure c5 (1 494 paires) | 45 min | 3 min |
+
+## 2. Ce qui reste bloqué
+
+1. **La sélectivité et la qualité des hypothèses du K Iconclass** (décision A, § 4).
+   - En moyenne, 257 codes conditionnels sont conclus par texte positif français, et 70 par texte anglais.
+   - Ils **ne discriminent pas** : les textes négatifs en reçoivent autant (243 en français), et 68 % des codes d'un positif se retrouvent dans son négatif.
+   - La cause est la largeur de l'espace d'hypothèses : environ 8 sens supposés par mot français, multipliés par les chaînes d'hyperonymie hypothétiques, et 92 % des codes conclus sur une seule condition.
+   - 55 % des sens employés dans les preuves françaises sont absurdes (chutes Angel pour « ange », pièce d'échecs pour « chevalier »).
+   - Ces conclusions sont honnêtes, puisqu'elles sont conditionnelles, mais en l'état elles ne sont pas exploitables pour produire des données.
+2. **Les noms propres et les identifiants individuels** (tranche 2) : dc-017#2.
+3. **Les omissions**, environ 250 par langue, dominées par les causes déjà analysées (lexique, constructions non prises en charge).
+4. **Les autres index de la base** n'ont pas de contrôle de fraîcheur : `alternatives`, `cadres`, `cles`, `gabarits`, `lexique`, `propres`, `sujets`, `ressources`, `iconclass`, `wordnet`. Leur code producteur a changé depuis leur production (inventaire : `integration_noyau04/inventaire_base_fraicheur.md`). Ce point est à traiter, comme la chaîne principale.
+5. **Le temps sur les textes longs.** En c5, 8 textes français sont encore interrompus par le délai de 300 s.
+
+## 3. Ce qui a été fait depuis la qualification du 07/12
+
+- **R-ANT, l'événement antérieur** (décisions de l'orchestrateur : `bancs_phase1/v3/diagnostic_co022/DECISION_R_ANT.md`).
+  - La règle :
+    - un événement que la grammaire dit antérieur reçoit la nouvelle modalité `anterieur` ;
+    - les marques sont : participe composé (`having`, `ayant`), plus-que-parfait, passé antérieur, infinitif passé, subordonnée `after` / `après` hors présent fini ;
+    - un tel événement ne fonde plus une condition d'événement figuré et n'est jamais nié ;
+    - l'invariant exact : la règle ne crée aucun appui, elle retire du moment figuré les appuis des événements antérieurs.
+  - Effet : 3 paires reviennent à `inconnue` (co-022#0, sa-015#2, mn-012#3), et aucun autre changement.
+  - Les définitions qui contiennent un événement antérieur deviennent non prises en charge : 269 couples (notation, langue) sur 81 390 (fr 157, en 112). C'est une perte assumée, en attendant `ancrage/2`.
+- **K.**
+  - Les termes non clos sont refusés par le lecteur ; c'était un défaut antérieur, trouvé par la revue.
+  - Le K Iconclass a été reconstruit sur des graines régénérées, à partir de la chaîne reconstruite.
+- **CI.** La chaîne complète est adaptée à 0.4. Le K de CI déclare un périmètre restreint. Un test qui dépend de données hors dépôt est sauté explicitement sur le runner.
+
+## 4. Décisions de la propriétaire
+
+### A. Classement et filtrage des hypothèses, présentation des codes
+
+C'est un arbitrage scientifique nouveau. Mesures : `bancs_phase1/v3/etude_hypotheses_kic/` et `etude_selectivite_c5/`.
+
+| option | effet mesuré sur c5 |
+|---|---|
+| (a) garder tout, sans classement | 257 codes par texte en fr ; aucune discrimination |
+| (b) ordonner les preuves par rang de traduction cumulé (aucune conclusion ne change) | la première preuve n'a que des sens plausibles pour 16 conclusions fr sur 19 (contre 0 aujourd'hui) |
+| (c) **présentation** : ne montrer que les codes dont le type de la requête est un mot du texte, tout le reste restant conservé | 7,7 codes par texte en fr, 7,3 en en ; les notations visées conservées sont exactement celles de c4 |
+| (d) filtre de vérité sur le rang de sens (≤ 1 / ≤ 3) | 62 ou 109 codes par texte ; perd 9 ou 6 conclusions jugées justes |
+| (e) filtre de provenance (exclure WOLF ou DBnary) | inefficace : 234 ou 160 codes par texte |
+
+(b) et (c) ne changent aucune conclusion : elles touchent l'ordre et la présentation. (d) et (e) changent ce qui est conclu.
+
+### B. Chargeur de K (pistes B)
+
+- Un cache de la vue chargée, indexé par l'empreinte de `k.pl`, rechargerait en 6,5 s au lieu de 100 s. Le cache n'étant pas authentifié, la vérification contre une altération à empreintes recalculées serait déplacée.
+- Ne plus recalculer la vue au chargement ferait disparaître cette garantie.
+- Aucune des deux n'est nécessaire aujourd'hui.
+
+### C. Antériorité (R-ANT), suites
+
+- **Une contradiction entre bancs.** La référence de développement dit `ecartee` pour co-022#0 et sa-015#2, tandis que les cas et la règle disent `inconnue` (monde ouvert, D3 du 29/11). La référence n'a pas été modifiée.
+- **D1 (b).** Faut-il aussi marquer le parfait présent (`has danced`, `a dansé`) ? Le banc ne départage pas.
+- **D5 et D6.** `être` + participe ; `after` / `après` + présent : non marqués aujourd'hui.
+- **Le langage d'annotation des bancs.** Faut-il permettre `anterieur` aux annotateurs ? Il exprime déjà l'ancrage.
+
+### D. Questions déjà formulées, inchangées
+
+Elles sont dans les documents de décision et de qualification : D20 général, seuil d'exhaustivité (Q1), lacunes, plafond de preuves par code, 12 groupes de lacunes du guide, lettres Joconde / WoNeF, licence du banc d'origine, historique par K nommé, questions de l'étude de compilation, cadres verbaux dans la base.
+
+## 5. Prochaines étapes
+
+1. Selon la décision A, la couche d'ordre et de présentation (b) et (c), qui ne touche pas au noyau.
+2. La tranche 2 : identifiants individuels et noms propres (dc-017#2).
+3. Le contrôle de fraîcheur des autres index de la base, puis leur reconstruction.
+4. Le lecteur : appliquer F1 aux textes, les limites (« witch burning at the stake »), le défaut `ordre_k`.
+5. L'archivage des mesures sur `donnees/banc-graphes`, après vérification des licences.
+6. La campagne sur les ressources intégrales, obligatoire avant toute publication, à lancer après la décision A.
+
+Mesures : `/home/user/donnees/bancs_phase1/v3/mesure_noyau04_6f09031/` (état final), `mesure_noyau04_3eccd53/` (qualification du 07/12), `etude_hypotheses_kic/`, `etude_selectivite_c5/`, `diagnostic_co022/` ; `/home/user/donnees/k/etude_chargeur_iconclass/`.
