@@ -1,0 +1,554 @@
+4|civilization
+4|culture
+4|society
+41|materiality
+41A|housing
+41A1|architecture
+41A1|civil architecture
+41A1|edifice
+41A1|interior
+41A2|house
+41A2|interior
+41A25|room
+41A3|annex
+41A3|exterior
+41A3|house
+41A3|part
+41A5|annex
+41A5|edifice
+41A5|outbuilding
+41A51|courtyard
+41A54|enclosure
+41A54|fence
+41A54|palisades
+41A54|wall
+41A542|gate
+41A5421|barrier
+41A6|garden
+41A7|furniture
+41A7|household
+41A711|table
+41A713|cloth
+41A713|table-ware
+41A763|bedding
+41A7634|blanket
+41A81|furnishing
+41A82|moving
+41B3|lamp
+41B3|light
+41B31|candle
+41B312|sconce
+41B312|wall-lamp
+41C|nourishment
+41C|nutrition
+41C11|eating
+41C111|feeding
+41C111|food
+41C111|giving
+41C12|drinking
+41C121|drink
+41C121|giving
+41C26|meal
+41C26|preparation
+41C264|beating
+41C264|smoothing
+41C3|table-ware
+41C34|dinner-service
+41C34|service (crockery)
+41C343|tray
+41C35|decoration
+41C351|centre-piece
+41C351|epergne
+41C351|milieu-de-table
+41C351|surtout
+41C6|food
+41C6|still life
+41C69|meat
+41D|clothing
+41D1|fashion
+41D1|occupations
+41D12|fashion show
+41D12|show
+41D121|mannequin
+41D121|model (sitter)
+41D2|clothes
+41D2|costume
+41D233|foot-gear
+41D233|leg
+41D2331|sock
+41D2331|stocking
+41D26|accessories
+41D26|ornament
+41D264|fasteners
+41D2653|border
+41D2653|braid
+41D2653|ribbon
+42|family
+42|offspring
+42A5|boy
+42A5|child
+42A5|girl
+42A56|upbringing
+42B|child
+42B|parents
+42B7|relatives
+42B74|group
+42B741|father
+42B741|father and child
+42B7412|daughter
+42B7412|father and daughter
+42B742|mother
+42B742|mother and child
+42B7422|daughter
+42B7422|mother and daughter
+42D7|adultery
+42D7|cicisbeo
+42D7|mistress
+42F|household
+42F3|task
+42F32|tool
+42F5|personnel
+42F5|servant
+42F52|charwoman
+42F52|cleaning woman
+42G2|degree
+42G2|family relationship
+42G2|generation
+42G2|relationship
+42G211|parents
+42G212|child
+42G2122|daughter
+43|amusement
+43|recreation
+43A|feast
+43A|rejoicing
+43A3|fair
+43A3|kermis
+43A3|occupations
+43A3|pleasure-fair
+43A37|circus
+43A37|show
+43A374|animal
+43A374|performance
+43A374|training
+43A3744|lion
+43A3744|tiger
+43A3746|dog
+43A4|boat
+43A4|public festivity
+43A4|sea
+43A4|ship
+43A4|waters
+43A42|entry
+43A42|entrée solennelle
+43A42|joyeuse entrée
+43A42|pageant
+43A42|public reception
+43A42|receiving a person
+43A42|triumph
+43A425|decoration
+43A425|illumination
+43A425|lamp
+43A425|square (place)
+43A425|street
+43B|leisure
+43B8|collection
+43B8|exhibition
+43B8|show
+43C2|exercise
+43C2|games
+43C2|speed
+43C2|sport
+43C214|hiking
+43C214|walking
+43C218|animal
+43C218|race (contest)
+43C2181|dog
+43C7|child
+43C7|children's games
+43C7|games
+43C7|playing
+43C711|running game
+43C71111|running
+43C71112|catching
+43C72|toy
+43C724|flying
+43C724|kite (toy)
+43C78|toy
+43C8|field
+43C8|ground
+43C8|sport
+44A|state
+44A|symbol
+44A1|coat of arms
+44A11|device
+44B|Auttorità o Potestà
+44B|Politica
+44B|Ripa
+44B|government
+44B|occupations
+44B|state
+44B1|ruler
+44B12|before
+44B12|king
+44B12|royal event
+44B127|subject
+44B15|court
+44B15|family
+44B15|royal family
+44B151|dynasty
+44B1512|child
+44B15122|princess
+44B19|crown jewels
+44B19|insignia
+44B19|regalia
+44B192|sceptre
+44B192|staff
+44B1921|arm
+44B1921|hand
+44B1921|justice
+44C|citizen
+44C|civil rights
+44C|right
+44D|administration
+44D|occupations
+44D3|boundary
+44E|government service
+44E|occupations
+44E|service
+44E1|supply
+44E1|water
+44E13|aqueduct
+44E131|pipe system
+44F|revolution
+44F51|conspiracy
+44F51|plotting
+44F6|government
+44F7|government
+44F741|fear
+44F741|reign of terror
+44F741|terror
+44F7412|reporting
+44G|justice
+44G|law
+44G|occupations
+44G1|trial
+44G15|witness
+44G152|document
+45|military affairs
+45|occupations
+45B|soldier
+45B6|off duty
+45B84|assembly
+45B84|commemoration
+45B84|reunion
+45C|equipment
+45C|supply
+45C1|weapon
+45C17|explosive
+45C17|projectile
+45C2|costume
+45C3|food
+45D3|rank
+45D31|soldier
+45D313|horse-soldier
+45D313|hussar
+45D313|private soldier
+45E1|communication
+45M|civilian
+45M|non-combatants
+45M2|soldier
+46A|community
+46A1|social stratification
+46A1|stratification
+46A12|chivalry
+46A12|class
+46A12|knighthood
+46A12|nobility
+46A12|patriciate
+46A125|knight
+46A1253|ceremony
+46A1253|knighting
+46A12532|dubbing
+46A125321|clothing
+46A16|class
+46A16|wealth
+46A163|protection
+46A1631|depositing
+46A17|class
+46A17|labourer
+46A17|working class
+46A170|labour
+46A2|contrast
+46A2|social contrast
+46A23|before
+46A23|importance
+46A23|inferiority
+46A23|power
+46A23|powerlessness
+46A23|superiority
+46A23|unimportance
+46A5|communication
+46A5|language
+46A54|deaf-and-dumb
+46A6|directory board
+46A6|organization
+46A61|board (committee)
+46A61|governor
+46A61|trustee
+46A62|membership
+46A63|assembly
+46A8|housing
+46A8|life
+46A82|ideal community
+46A82|nature
+46A82|returning
+46B|business
+46B|economy
+46B|finance
+46B|occupations
+46B|trade
+46B31|money
+46B311|coin
+46B4|negotiating
+46B411|buying
+46B44|paying
+46C|traffic
+46C|transporting
+46C1|land
+46C12|strength
+46C121|carrying
+46C127|carrying
+46C13|animal
+46C13|hoofed animal
+46C13|pack-animal
+46C131|riding (on horseback)
+46C1318|horse
+46C1318|motion
+46C13181|walking
+46C15|railway
+46C15|train
+46C155|shelter
+46C155|station
+46C1551|platform
+46C2|marine painting
+46C2|waters
+46C22|harbour
+46C22|ship
+46C2231|pier
+46C2231|quay
+46C2231|wharf
+46C271|crew
+46C271|sailor
+46C2712|discipline
+46C2712|punishment
+46C29|accident
+46C29|death
+46C29|disease
+46C292|castaway
+46C292|drowning
+46C2923|falling
+46C2923|overboard
+46C29231|throwing (being thrown)
+46C3|air (in the)
+46C3|aviation
+46C3|flying
+46C36|aeroplane
+46E2|post
+46E223|packet
+46E223|parcel
+46E3|animal
+46E3|messenger
+46E31|dog
+47|craft
+47|industry
+47|occupations
+47C|processing
+47C2|displacing
+47C2|removing
+47C23|spreading
+47C24|shifting
+47C24|transporting
+47C2431|pushing
+47C2434|throwing
+47C52|consolidating
+47C521|pressing
+47C59|roughening
+47D8|tool
+47D8(PLANE)|plane
+47F|production
+47F13|model
+47F3|product
+47F3|storage
+47F31|depot
+47F31|edifice
+47F31|silo
+47F31|warehouse
+47G|building
+47G33|decoration
+47G331|roof
+47G5|building material
+47G6|machine
+47G6|tool
+47H|textile industry
+47H6|cloth
+47I|farm
+47I1|agriculture
+47I13|cultivation
+47I13|farmer
+47I13|growing
+47I134|cutting
+47I134|grafting
+47I134|slipping
+47I1342|binding
+47I136|covering
+47I2|breeding
+47I2|cattle-breeding
+47I2|farmer
+47I21|animal
+47I21|cattle
+47I21|domestic animal
+47I21|hoofed animal
+47I213|sheep
+47I2132|ewe
+47I2133|lamb
+47I22|cattle
+47I221|cowgirl
+47I221|cowherd
+47I221|herdsman
+47I221|herdswoman
+47I221|shepherd
+47I221|shepherdess
+47I2212|carrying on the shoulders
+47I2212|lamb
+47I2212|sheep
+47I5|flower
+47I5|growing
+47I53|greenhouse
+47I53|orangery
+48|art
+48A|public
+48A7|explaining
+48A7|reading aloud
+48A7|showing
+48A7|work of art
+48A71|performance
+48B|artist
+48B22|family
+48B23|club
+48C|artist
+48C|occupations
+48C1|architecture
+48C14|work of art
+48C143|ideal architecture
+48C143|vision
+48C1432|maquette
+48C1432|model
+48C161|pillar
+48C1613|base
+48C51|book-illumination
+48C51|miniature
+48C51|painting
+48C514|picture
+48C514|work of art
+48C52|drawing
+48C524|sketch
+48C524|work of art
+48C7|music
+48C73|musical instrument
+48C733|keyboard instrument
+48C7334|organ
+48C735|wind instrument
+48C7352|blowing
+48C7352|cornet
+48C7352|horn
+48C7352|trombone
+48C7352|trumpet
+48C7352|tuba
+48C75|musical instrument
+48C75|musician
+48C7512|contemplation
+48C8|stage (theatre)
+48C8|work of art
+48C81|equipment
+48C9|fiction
+48C9|literature
+48C91|poet
+48C91|writer
+48C911|writing
+48C9112|dictating
+49|learning
+49|occupations
+49|science
+49B|child
+49B|school
+49B|teaching
+49B2|class
+49B2|elementary school
+49B4|university
+49B41|organization
+49B412|board (committee)
+49B412|dignitary
+49C1|Artes Liberales
+49C1|liberal arts
+49C1|seven
+49C16|faculties
+49C16|four
+49C16|four faculties
+49C3|philosopher
+49C3|scholar
+49D|mathematics
+49D1|arithmetic
+49D121|addition
+49D3|geometry
+49D3|planimetry
+49D31|point
+49D32|line
+49D321|straight line
+49D3214|golden mean
+49D3214|golden section
+49D3214|sectio aurea
+49D3214|section
+49D36|circle
+49E3|chemistry
+49E39|alchemy
+49E394|substance
+49F|biology
+49F1|botany
+49F1|plant
+49G|medicine
+49G3|examination
+49G3|treatment
+49G35|operation
+49G4|hospital
+49G41|room
+49G41|ward
+49G9|folklore
+49G9|illegal
+49G9|popular medicine
+49G91|charlatan
+49G91|market
+49G91|mountebank
+49G91|quack
+49G91|saltimbanco
+49L1|alphabet
+49L1|letter (character)
+49L11|handwriting
+49L11|writing
+49L6|accessories
+49L6|writing accessories
+49L64|writing surface
+49L644|writing board
+49L6441|blackboard
+49M|book-production
+49M|production
+49M3|printed matter
+49M32|book
+49M32|closed book
+49M32|open book
+49M4|decoration
+49M43|page
+49M43|title-page
+49M431|device
+49M431|mark
+49M431|printer's device

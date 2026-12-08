@@ -1,7 +1,8 @@
 :- encoding(utf8).
-/*  Le module de connaissances du noyau pour K compilé (docs/NOYAU.md, § 2 ; docs/SPECIFICATION_K.md, § 7.1) :
+/*  Le module de connaissances du noyau 0.4 pour K compilé (docs/NOYAU_0_4.md, § 1 ; docs/SPECIFICATION_K.md, § 7.1) :
 
-        K:sens/3, K:sous/2, K:inclus/2, K:cle_de_nom/2, K:alias/2, K:distincts_documentes/3, K:version/1
+        K:sens/4, K:retenu/3, K:lexique_partiel/1, K:concept/1, K:sous/2, K:inclus/2, K:exhaustif/1, K:fondement/2, K:perimetre/1, K:version/1,
+        K:cle_de_nom/2, K:alias/2, K:distincts_documentes/3 (ces trois-là inchangés en tranche 1)
 
     CHARGEMENT. `charger/1` lit la sortie de oedipamaas/k/construire.pl (manifeste.pl, k.pl, violations.pl) avec la lecture
     sûre de lire_k.pl : aucun `consult`, aucune directive, une liste de foncteurs et d'arités. Il REFUSE (erreur de lecture,
@@ -12,43 +13,36 @@
       - un K qui a une violation primaire ou dérivée (§ 6.3) : d'après violations.pl, et d'après le compte du manifeste, qui
         doivent s'accorder. Les signalements de données (INV-N1, N2, N3, ID3) n'empêchent pas le chargement ;
       - un K dont un appui compilé ne cite pas une relation `attestee` et non contestée, sur des jugements recevables, ou un
-        postulat complet du K nommé (INV-C3 revérifié) ;
-      - un mode inconnu : `version/1` prend le mode et l'usage dans le manifeste, jamais dans le code.
+        postulat complet du K nommé (INV-C3 revérifié), ou qui contredit INV-X1 ou INV-X2 ;
+      - un K dont l'interface viole INV-K1 (fondement/2 total et fonctionnel), INV-K2 (inclus => sous) ou INV-K3 (nœud et mot
+        à sens), contrôlés sur l'interface chargée (commun_k:controler_interface/3) ;
+      - un mode inconnu : `version/1` prend le mode, le périmètre et l'usage dans le manifeste et le K nommé, jamais dans le code.
     Il ne se charge jamais en silence : un appel sans K chargé est une erreur (`charger/1`, ou la variable d'environnement
     OEDIPAMAAS_K_DOSSIER).
 
-    MODE INTÉRIMAIRE `attestees_seules` (§ 7.1, en attendant que l'interface du noyau sache porter une hypothèse de
-    connaissance ; ce mode ne doit jamais rendre une conclusion plus forte que le § 3.4 ne le permet) :
-      1. seules les relations de statut effectif `attestee`, non contestées, sur des jugements recevables (INV-Q1), sont des
-         appuis visibles du noyau ;
-      2. un mot n'est visible que si TOUT son inventaire de sens est attesté (toutes ressources et toutes langues, hormis les
-         lexicalisations rejetées). Sinon la clé n'a aucun sens dans `sens/3` : elle est un `mot_retenu_k`, lisible par
-         `mot_retenu/4` et `qualification/6`, et ne fonde rien, ni positif ni négatif (plus faible que le § 3.4) ;
-      3. les postulats complets du K nommé restent visibles (INV-P1) : exception à « seul l'attesté », car le § 3.4 les rend
-         visibles dans le K complet aussi ;
-      4. un alias ou une distinction ne sont émis que pour une clé non ambiguë au-delà des individus de K (une clé qui est
-         aussi celle d'un lemme d'une ressource importée n'émet rien : `cle_ambigue/3` dit pourquoi) ;
-      5. la langue d'une lexicalisation est gardée dans k.pl, mais `sens/3` n'a pas de langue : l'inventaire d'une clé est
-         l'union de toutes les langues ;
-      6. `version/1` porte le mode, l'usage (`usage(tests)` si un jugement vient d'un relecteur d'essai) et l'empreinte du
-         manifeste.
-
-    Ce que le noyau voit :
-      - sens(n, Mot, Noeud) : les lexicalisations attestées d'un mot à inventaire complet (le noeud d'un synset de WordNet est
-        l'entier de l'édition Prolog : préfixe 1 pour un nom ; tout autre concept reste un identifiant atomique, ex.
-        'aat:300375726'), et le mot lui-même (l'égalité), comme dans les K historiques ;
-      - sous(Noeud, Parent) : l'inclusion que la règle de passage a admise (l'hyperonymie nominale de WordNet 3.0, hors
-        instances) et les postulats complets que le K nommé déclare ; d'un sens vers son lemme (sa lexicalisation attestée) ;
-      - inclus(Noeud, Parent) : l'inclusion seulement ; jamais une lexicalisation, une hiérarchie documentaire (`broader`
-        de l'AAT), une instance ni une association ;
-      - cle_de_nom(Nom, Cle) : la normalisation historique des noms propres (figée pour T1/T2) ;
-      - alias(C1, C2), distincts_documentes(C1, C2, Source) : sur des clés de noms (l'interface du noyau n'a pas
-        d'identifiants d'individus) ; une égalité de clés ne crée jamais un alias, et deux individus de même clé ne se
-        distinguent que sur leurs identifiants (distinction_individus/5).  */
-:- module(connaissances_k, [ sens/3, sous/2, inclus/2, cle_de_nom/2, alias/2, distincts_documentes/3, version/1,
+    Ce que le noyau voit (sens/4 ne rend JAMAIS le mot lui-même : le repli D20 est fait par le noyau) :
+      - sens(L, Cat, Mot, N) : dans la langue L, les sens du mot ; K calcule la clé de recherche ; un nœud est l'entier de
+        l'édition Prolog d'un synset de WordNet, un identifiant atomique sinon ('aat:300375726'), ou `ouvert(Id)` (mode `complet`
+        seulement). Mode `attestees_seules` : un (langue, catégorie, clé) dont un sens n'est pas certain est un mot
+        retenu (lisible par `mot_retenu/5`) : il garde ses sens attestés et ceux que fonde un postulat, et perd les autres (point 10) ;
+        inventaires par langue (E1) ;
+      - retenu(L, Cat, Mot) : dans la langue L, des sens de Mot existent dans les ressources mais ne sont pas visibles dans ce mode
+        (point 9 des corrections de l'orchestrateur) ; K calcule lui-même la clé, comme pour sens/4. Définie pour chaque (langue,
+        catégorie, clé) retenu en `attestees_seules` ; vide en `complet`. Un mot retenu n'a aucun exhaustif/1, et ses sens/4 visibles sont tous certains (INV-K4, point 10) ;
+      - lexique_partiel(L) : dans la langue L, un mot sans sens/4 peut avoir des sens dans des ressources hors du périmètre de K (point 13 des
+        corrections de l'orchestrateur) ; déclarée pour chaque langue que le noyau traite (protocole:langues/1), même sans fait dans K, par un K compilé dont le
+        périmètre n'est pas l'intégralité de ses ressources (la configuration le dit : config(perimetre_restreint, true)), jamais pour une autre langue (INV-K6) ; vide sinon. Le noyau traite alors
+        le repli D20 d'un mot sans sens/4 comme celui d'un mot retenu : il n'est pas exhaustif ;
+      - concept(N) : les nœuds ; sous(A, B) = inclus(A, B) : la lexicalisation n'est plus un pas ;
+      - exhaustif(sens(L, Cat, Mot)) : uniquement d'une source déclarée (relation `exhaustivite`, postulat, règle d'exhaustivité) ;
+      - fondement(Fait, F) : exactement un fondement par fait visible (attestee/1, postulat/2, hypothese/3) ; `attestees_seules`
+        ne rend jamais d'hypothèse ;
+      - cle_de_nom, alias, distincts_documentes : sur des clés de noms, attestés seulement (tranche 1).  */
+:- module(connaissances_k, [ sens/4, retenu/3, lexique_partiel/1, concept/1, sous/2, inclus/2, exhaustif/1, fondement/2, perimetre/1,
+                             cle_de_nom/2, alias/2, distincts_documentes/3, version/1,
                              charger/1, dossier_charge/1,
                              qualification/6, statut_effectif/3, hierarchie_documentaire/2, distinction_individus/5,
-                             cle_ambigue/2, cle_ambigue/3, mot_retenu/4, mode/1, usage/1, manifeste/1,
+                             cle_ambigue/2, cle_ambigue/3, mot_retenu/5, mode/1, usage/1, manifeste/1,
                              provenance_de_inclusion/4
                            ]).
 :- use_module(library(lists)).
@@ -59,15 +53,21 @@
 :- use_module(lire_k).
 :- use_module(cles).
 :- use_module(commun_k).
-:- use_module(valider, [verifier_c3/2]).
+:- use_module(valider, [verifier_c3_termes_lus/2]).
 :- use_module(compiler, [compiler/3, foncteurs_compiles/1]).
 :- use_module(qualifier, [calculer_qualifications/4]).
 :- use_module(historique, [verifier_etat_nomme/4]).
 :- use_module(cle_noyau, []).
 
 :- dynamic dossier_charge/1, k_version/1, k_mode/1, k_usage/1, k_manifeste/1,
-           n_sens/3, n_lemme/3, n_inclus/4, n_alias/2, n_distincts/3, n_sans_appui/6, n_qualif/3, n_hdoc/2,
-           n_dist_ind/5, n_ambigue/3, n_retenu/4, cache_cle/2.
+           k_perimetre/1, n_sens/4, n_concept/1, n_inclus/4, n_alias/2, n_distincts/3, n_sans_appui/6, n_qualif/3, n_hdoc/2,
+           n_dist_ind/5, n_ambigue/3, n_retenu/5, n_exh/3, n_fond/2, n_lexique_partiel/1.
+
+% Le mémo des clés d'un mot (cles_du_mot/2) est rempli à la demande, pendant les requêtes : il vit dans un module à part,
+% pas dans celui de K. Le noyau tient la génération de chaque prédicat du module de K pour sa signature (satisfaction.pl,
+% signature_k/2 : une table de session n'est valable que pour la signature où elle a été calculée) ; un mémo qui y
+% serait écrit changerait cette signature à chaque mot nouveau et viderait les tables à chaque document.
+:- dynamic connaissances_k_memo:cache_cle/2.
 
 % --- le chargement -------------------------------------------------------------------------------------------------------
 charger(Dossier) :-
@@ -83,8 +83,11 @@ charger(Dossier) :-
     verifier_empreinte(Man, 'violations.pl', FV, Lus),
     verifier_violations(Man, Violations),
     verifier_mode_et_usage(Man, Faits, Mode, Usage),
-    % INV-C3 revérifié : l'empreinte n'est pas une authentification
-    verifier_c3(Faits, ViosC3),
+    % INV-C3 revérifié : l'empreinte n'est pas une authentification. Faits vient de lire_fichier_k(FK, k, Faits), qui a contrôlé chaque terme contre
+    % le schéma k (INV-C2) : le contrôle de schéma n'est pas refait (valider:verifier_c3_termes_lus/2 en donne la preuve).
+    garbage_collect,
+    verifier_c3_termes_lus(Faits, ViosC3),
+    garbage_collect,
     (   ViosC3 == [] -> true
     ;   ViosC3 = [violation(Regle, _, Objet, Detail)|_],
         throw(error(k_lecture(Regle, chargement(Objet), appui_refuse(Detail)), _))
@@ -93,17 +96,34 @@ charger(Dossier) :-
     verifier_jugements_contre_historique(Man, Faits),
     % la vue du noyau est recalculée par le code même du compilateur : une vue compilée qui diffère est refusée (INV-C3)
     verifier_vue_recalculee(Faits),
+    garbage_collect,
     memberchk(empreinte_k(HK), Man),
     retractall(dossier_charge(_)), retractall(k_version(_)), retractall(k_mode(_)), retractall(k_usage(_)),
     retractall(k_manifeste(_)),
-    retractall(n_sens(_, _, _)), retractall(n_lemme(_, _, _)), retractall(n_inclus(_, _, _, _)), retractall(n_alias(_, _)),
+    retractall(k_perimetre(_)), retractall(n_sens(_, _, _, _)), retractall(n_concept(_)), retractall(n_exh(_, _, _)), retractall(n_fond(_, _)),
+    retractall(n_inclus(_, _, _, _)), retractall(n_alias(_, _)),
     retractall(n_distincts(_, _, _)), retractall(n_sans_appui(_, _, _, _, _, _)), retractall(n_qualif(_, _, _)),
     retractall(n_hdoc(_, _)), retractall(n_dist_ind(_, _, _, _, _)), retractall(n_ambigue(_, _, _)),
-    retractall(n_retenu(_, _, _, _)), retractall(cache_cle(_, _)),
-    version_de_k(HK, Mode, Usage, V),
+    retractall(n_retenu(_, _, _, _, _)), retractall(n_lexique_partiel(_)), retractall(connaissances_k_memo:cache_cle(_, _)),
+    memberchk(k_nomme(NomK, _, _, _, Perimetre, _), Faits),
+    version_de_k(NomK, HK, Mode, Perimetre, Usage, V),
+    assertz(k_perimetre(Perimetre)),
     assertz(k_version(V)), assertz(k_mode(Mode)), assertz(k_usage(Usage)), assertz(k_manifeste(Man)),
     forall(member(F, Faits), poser(F)),
-    assertz(dossier_charge(Dossier)).
+    assertz(dossier_charge(Dossier)),
+    % INV-K1, INV-K2, INV-K3 sur l'interface chargée
+    (   controler_interface_chargee(Vios) -> true ; Vios = [] ),
+    (   Vios == [] -> true
+    ;   Vios = [violation(Regle, _, Objet, Detail)|_],
+        retractall(dossier_charge(_)),
+        throw(error(k_lecture(Regle, chargement(Objet), Detail), _))
+    ),
+    % les piles et le tas de la lecture et du recalcul sont rendus au système (sur le K Iconclass : pic de 6,6 Go sans ramasse-miettes entre les étapes)
+    trim_stacks, garbage_collect, trim_heap.
+
+controler_interface_chargee(Vios) :-
+    findall(L-Cat-Cle, ( n_sens(L, Cat, Cle, _) ; n_retenu(L, Cat, Cle, _, _) ; n_exh(L, Cat, Cle) ), Ms0), sort(Ms0, Mots),
+    controler_interface(connaissances_k, Mots, Vios).
 
 % le manifeste doit être celui de sa propre empreinte
 verifier_manifeste(Man) :-
@@ -177,6 +197,7 @@ refus_c3_j1(Id) :- throw(error(k_lecture('INV-J1', chargement(jugement(Id)), jug
 verifier_vue_recalculee(Faits) :-
     (   findall(P, member(pivot_k(P), Faits), [Pivot]) -> true ; refus_c3(vue_recalculee, pivot_k_absent_ou_multiple) ),
     (   findall(E, member(familles_editoriales_k(E), Faits), [Editoriales]) -> true ; refus_c3(vue_recalculee, familles_editoriales_k_absentes_ou_multiples) ),
+    (   findall(B, member(perimetre_restreint_k(B), Faits), [Restreint]) -> true ; refus_c3(vue_recalculee, perimetre_restreint_k_absent_ou_multiple) ),
     (   include(est_k_nomme, Faits, [KNomme]) -> true
     ;   refus_c3(vue_recalculee, k_nomme_absent_ou_multiple) ),
     KNomme = k_nomme(_, _, _, _, Perimetre, _),
@@ -190,7 +211,7 @@ verifier_vue_recalculee(Faits) :-
     foncteurs_compiles(Fs),
     exclude(est_compile(Fs), Faits, Entrees),
     include(est_compile(Fs), Faits, Lus0), sort(Lus0, Lus),
-    compiler([config(pivot, Pivot), KNomme], Entrees, Calc0), sort(Calc0, Calc),
+    compiler([config(pivot, Pivot), config(perimetre_restreint, Restreint), KNomme], Entrees, Calc0), sort(Calc0, Calc),
     (   Lus == Calc -> true
     ;   difference_k(Lus, Calc, Manque2, EnPlus2),
         refus_c3(vue_recalculee, vue_compilee_differente(en_trop_dans_k(Manque2), absents_de_k(EnPlus2))) ).
@@ -209,13 +230,19 @@ premiers(L, _, L).
 
 refus_c3(Objet, Detail) :- throw(error(k_lecture('INV-C3', chargement(Objet), Detail), _)).
 
-poser(lexicalisation_k(C, Cat, Cle, Forme, _, _, _)) :- !,
-    noeud(C, N),
-    (   n_sens(Cle, Cat, N) -> true ; assertz(n_sens(Cle, Cat, N)) ),
-    (   n_lemme(N, Cat, Forme) -> true ; assertz(n_lemme(N, Cat, Forme)) ).
-poser(mot_retenu_k(Cat, Cle, Att, Non)) :- !, assertz(n_retenu(Cat, Cle, Att, Non)).
+poser(lexicalisation_k(C, Cat, Cle, _, L, _, _)) :- !,
+    noeud(C, N), poser_noeud(N),
+    (   n_sens(L, Cat, Cle, N) -> true ; assertz(n_sens(L, Cat, Cle, N)) ).
+poser(ouvert_k(L, Cat, Cle, Id, _, _)) :- !,
+    poser_noeud(ouvert(Id)),
+    (   n_sens(L, Cat, Cle, ouvert(Id)) -> true ; assertz(n_sens(L, Cat, Cle, ouvert(Id))) ).
+poser(mot_retenu_k(L, Cat, Cle, Att, Non)) :- !, assertz(n_retenu(L, Cat, Cle, Att, Non)).
+poser(lexique_partiel_k(L)) :- !, ( n_lexique_partiel(L) -> true ; assertz(n_lexique_partiel(L)) ).
+poser(exhaustif_k(L, Cat, Cle, _)) :- !,
+    (   n_exh(L, Cat, Cle) -> true ; assertz(n_exh(L, Cat, Cle)) ).
+poser(fondement_k(Fait, F)) :- !, fait_du_noyau(Fait, Fait1), assertz(n_fond(Fait1, F)).
 poser(inclusion_k(A, B, Regle, Rel, Prov)) :- !,
-    noeud(A, NA), noeud(B, NB), assertz(n_inclus(NA, NB, Regle, Rel-Prov)).
+    noeud(A, NA), noeud(B, NB), poser_noeud(NA), poser_noeud(NB), assertz(n_inclus(NA, NB, Regle, Rel-Prov)).
 poser(alias_k(C1, C2, _, _, _)) :- !, assertz(n_alias(C1, C2)).
 poser(distincts_k(C1, C2, Src, _, _)) :- !, assertz(n_distincts(C1, C2, Src)).
 poser(sans_appui_k(R, E, A, S, Et, N)) :- !, assertz(n_sans_appui(R, E, A, S, Et, N)).
@@ -225,8 +252,15 @@ poser(distinction_individus_k(A, B, S, R, P)) :- !, assertz(n_dist_ind(A, B, S, 
 poser(cle_ambigue_k(C, Is, Ca)) :- !, assertz(n_ambigue(C, Is, Ca)).
 poser(_).
 
+poser_noeud(N) :- ( n_concept(N) -> true ; assertz(n_concept(N)) ).
+
+% un fait compilé, dont les nœuds sont ceux du noyau
+fait_du_noyau(sens(L, Cat, Cle, C), sens(L, Cat, Cle, N)) :- !, noeud(C, N).
+fait_du_noyau(inclus(A, B), inclus(NA, NB)) :- !, noeud(A, NA), noeud(B, NB).
+fait_du_noyau(F, F).
+
 % le noeud du noyau : l'entier de l'édition Prolog pour un synset de WordNet, l'identifiant atomique sinon
-noeud(C, N) :- ( noeud_wn(C, N0) -> N = N0 ; N = C ).
+noeud(C, N) :- ( C = ouvert(_) -> N = C ; noeud_wn(C, N0) -> N = N0 ; N = C ).
 
 ensure :-
     (   dossier_charge(_) -> true
@@ -234,30 +268,87 @@ ensure :-
     ;   throw(error(existence_error(connaissances_k, 'aucun K charge : charger/1 ou OEDIPAMAAS_K_DOSSIER'), _))
     ).
 
-% --- l'interface du noyau (docs/NOYAU.md, § 2) ---------------------------------------------------------------------------
-% un mot désigne lui-même (l'égalité des K historiques) ; il désigne les sens que K lui connaît (lexicalisations attestées)
-% seulement si TOUT son inventaire de sens est attesté : un mot retenu (mot_retenu_k) n'a que l'égalité
-sens(_, W, W) :- atom(W).
-sens(Cat, W, S) :-
+% --- l'interface du noyau (docs/NOYAU_0_4.md, § 1.1) ---------------------------------------------------------------------
+% sens/4 ne rend jamais le mot lui-même ; un (langue, catégorie, clé) retenu ne garde que ses sens certains (point 10 ; les autres ne sont pas
+% compilés : mot_retenu/5 les nomme)
+sens(L, Cat, W, S) :-
     atom(W), ensure,
+    langue_categorie(L, Cat),
     cles_du_mot(W, Cles),
-    \+ ( member(Cle, Cles), n_retenu(Cat, Cle, _, _) ),
-    member(Cle, Cles),
-    n_sens(Cle, Cat, S).
+    findall(N, ( member(Cle, Cles), n_sens(L, Cat, Cle, N) ), Ns0), sort(Ns0, Ns),
+    member(S, Ns).
+
+% retenu(L, Cat, W) : dans la langue L, des sens de W existent dans les ressources mais ne sont pas visibles dans ce mode ; vide hors
+% `attestees_seules` (aucun mot_retenu_k n'est compilé) ; la clé est calculée par K, comme pour sens/4 ; le mot lui-même (atome) est
+% donné, comme pour sens/4 et exhaustif/1
+retenu(L, Cat, W) :-
+    atom(W), ensure,
+    (   nonvar(L), nonvar(Cat) -> true
+    ;   findall(L0-C0, n_retenu(L0, C0, _, _, _), Ps0), sort(Ps0, Ps), member(L-Cat, Ps)
+    ),
+    cles_du_mot(W, Cles),
+    \+ \+ ( member(Cle, Cles), n_retenu(L, Cat, Cle, _, _) ).
+
+% lexique_partiel(L) : dans la langue L, un mot sans sens/4 peut avoir des sens dans des ressources hors du périmètre de K (point 13) ; compilé pour chaque
+% langue de K quand sa configuration déclare un périmètre restreint (lexique_partiel_k/1), sinon aucune clause : vide
+lexique_partiel(L) :- ensure, n_lexique_partiel(L).
+
+concept(N) :- ensure, n_concept(N).
+
+% une langue ou une catégorie non liée s'énumère (les findall internes ne lient pas leurs variables libres)
+langue_categorie(L, Cat) :-
+    (   nonvar(L), nonvar(Cat) -> true
+    ;   findall(L0-C0, n_sens(L0, C0, _, _), Ps0), sort(Ps0, Ps), member(L-Cat, Ps)
+    ).
+
+exhaustif(sens(L, Cat, W)) :-
+    atom(W), ensure,
+    langue_categorie(L, Cat),
+    cles_du_mot(W, Cles),
+    member(Cle, Cles), n_exh(L, Cat, Cle), !.
+
+%!  fondement(+Fait, -Fondement)  exactement une solution pour un fait visible ; échoue sinon
+fondement(sens(L, Cat, W, N), F) :- !,
+    ensure, atom(W), langue_categorie(L, Cat), cles_du_mot(W, Cles),
+    findall(F1, ( member(Cle, Cles), n_fond(sens(L, Cat, Cle, N), F1) ), Fs0), sort(Fs0, Fs), fusion_fondements(Fs, F).
+fondement(exhaustif(sens(L, Cat, W)), F) :- !,
+    ensure, atom(W), langue_categorie(L, Cat), cles_du_mot(W, Cles),
+    findall(F1, ( member(Cle, Cles), n_fond(exhaustif(sens(L, Cat, Cle)), F1) ), Fs0), sort(Fs0, Fs), fusion_fondements(Fs, F).
+fondement(inclus(A, B), F) :- !, ensure, findall(F1, n_fond(inclus(A, B), F1), Fs0), sort(Fs0, Fs), member(F, Fs).
+
+perimetre(P) :- ensure, k_perimetre(P).
+
+% un mot qui a plusieurs clés de recherche (« sea-monsters », « sea monsters ») : le fait est porté par plusieurs relations ; la règle du § 1.2
+% s'applique encore : attestee si l'une l'atteste et qu'aucune n'est contestée ; contestée si l'une l'est ; sinon non attestée ; un postulat prime
+% sur une hypothèse, et l'attestation sur le postulat (le postulat ne vaut que faute d'attestation)
+fusion_fondements([F], F) :- !.
+fusion_fondements(Fs, F) :-
+    findall(P, ( member(Fo, Fs), prov_de(Fo, P) ), Ps), fusion_prov(Ps, Prov),
+    (   \+ ( member(hypothese(connaissance_contestee, _, _), Fs) ), memberchk(attestee(_), Fs) -> F = attestee(Prov)
+    ;   member(postulat(Id, _), Fs), \+ memberchk(hypothese(connaissance_contestee, _, _), Fs) -> F = postulat(Id, Prov)
+    ;   member(hypothese(connaissance_contestee, _, C), Fs) -> F = hypothese(connaissance_contestee, Prov, C)
+    ;   member(hypothese(N, _, C), Fs) -> F = hypothese(N, Prov, C)
+    ).
+prov_de(attestee(P), P).
+prov_de(postulat(_, P), P).
+prov_de(hypothese(_, P, _), P).
+fusion_prov(Ps, prov_k(Items, Jugs)) :-
+    findall(I, ( member(prov_k(Is, _), Ps), member(I, Is) ), Items0), sort(Items0, Items),
+    findall(J, ( member(prov_k(_, Js), Ps), member(J, Js) ), Jugs0), sort(Jugs0, Jugs).
 
 cles_du_mot(W, Cles) :-
-    (   cache_cle(W, Cs) -> Cles = Cs
+    (   connaissances_k_memo:cache_cle(W, Cs) -> Cles = Cs
     ;   cle_recherche(W, K1),
         atomic_list_concat(Ps, '_', W), atomic_list_concat(Ps, ' ', W2),
         atomic_list_concat(Qs, '-', W), atomic_list_concat(Qs, ' ', W3),
         findall(K, ( member(X, [W2, W3]), X \== W, cle_recherche(X, K) ), Ks),
-        sort([K1|Ks], Cles), assertz(cache_cle(W, Cles))
+        sort([K1|Ks], Cles), assertz(connaissances_k_memo:cache_cle(W, Cles))
     ).
 
-sous(S, P) :- ensure, n_inclus(S, P, _, _).
-sous(S, W) :- ensure, n_lemme(S, _, F), ( W = F ; cle_recherche(F, K), K \== F, W = K ).
+% sous = inclus dans le K compilé : la lexicalisation n'est plus un pas (E2), et la hiérarchie documentaire n'en est pas un
+sous(S, P) :- inclus(S, P).
 
-inclus(S, P) :- ensure, n_inclus(S, P, _, _).
+inclus(S, P) :- ensure, findall(S-P, n_inclus(S, P, _, _), Ps0), sort(Ps0, Ps), member(S-P, Ps).
 
 % la clé du noyau pour un nom propre : la normalisation historique, figée (§ 4)
 cle_de_nom(Nom, C) :- cle_noyau:cle_de_nom(Nom, C).
@@ -277,9 +368,9 @@ hierarchie_documentaire(E, P) :- ensure, n_hdoc(E, P).
 distinction_individus(A, B, S, R, P) :- ensure, n_dist_ind(A, B, S, R, P).
 cle_ambigue(C, Is) :- ensure, n_ambigue(C, Is, _).
 cle_ambigue(C, Is, Causes) :- ensure, n_ambigue(C, Is, Causes).
-%!  mot_retenu(?Categorie, ?Cle, ?SensAttestes, ?SensNonAttestes)
-%   Un mot à l'inventaire de sens incomplet : aucun sens visible du noyau (§ 7.1, règle 2).
-mot_retenu(Cat, Cle, Att, Non) :- ensure, n_retenu(Cat, Cle, Att, Non).
+%!  mot_retenu(?Langue, ?Categorie, ?Cle, ?SensAttestes, ?SensNonAttestes)
+%   Un (langue, catégorie, clé) à l'inventaire de sens incomplet : aucun sens visible du noyau (§ 7.1, règle 2 ; E1).
+mot_retenu(L, Cat, Cle, Att, Non) :- ensure, n_retenu(L, Cat, Cle, Att, Non).
 mode(M) :- ensure, k_mode(M).
 usage(U) :- ensure, k_usage(U).
 manifeste(M) :- ensure, k_manifeste(M).

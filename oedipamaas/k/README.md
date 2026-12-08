@@ -34,13 +34,51 @@ rien n'est écrit sous le nom final (les sorties du diagnostic ont le suffixe `.
 | `transformer.pl`, `cles.pl` | K2 : clés (§ 4), alignements par pivot (proposés), votes (recalculables) |
 | `qualifier.pl` | jugements en ajout seul, recevabilité (INV-Q1), statut effectif, état contesté, adjudication (§ 3) |
 | `valider.pl` | K3 : les invariants du § 6.4, violations primaires, dérivées et signalements (§ 6.2) ; base indexée |
-| `compiler.pl` | K4 : le module de faits, la règle de passage (avec son domaine), l'inventaire de sens des mots, l'écriture atomique |
+| `compiler.pl` | K4 : le module de faits, la règle de passage (avec son domaine), l'inventaire de sens des (langue, clé), le fondement de chaque fait, l'exhaustivité, l'écriture atomique |
 | `lire_k.pl`, `format_k.pl` | la lecture sûre (liste de foncteurs et d'arités, sans `consult`, sans opérateur, `end_of_file.` refusé) |
-| `connaissances_k.pl`, `cle_noyau.pl` | l'interface du noyau (`docs/NOYAU.md`, § 2) sur la sortie compilée ; la clé historique des noms propres |
+| `connaissances_k.pl`, `cle_noyau.pl` | l'interface du noyau 0.4 (`docs/NOYAU_0_4.md`, § 1) sur la sortie compilée ; la clé historique des noms propres |
+| `adaptateur_historique.pl` | la même interface sur WordNet et WOLF (le K historique figé), avec les options de comparaison `exhaustivite(convention_d30)` et `wolf(convention_d30)` |
 | `construire.pl`, `commun_k.pl` | la commande, le verrou, le manifeste et le rapport ; les définitions communes |
 | `historique.pl` | l'historique des jugements hors de la sortie : chaîne d'empreintes, ajout seul (INV-J1) |
 
-## Le mode intérimaire `attestees_seules` (§ 7.1)
+## L'interface 0.4, et les deux modes (NOYAU_0_4.md, § 1 ; § 7.1 et § 7.2)
+
+L'interface de K (`connaissances_k`, `adaptateur_historique`) : `sens(L, Cat, Mot, N)`, `retenu(L, Cat, Mot)` (`connaissances_k` seulement), `concept(N)`, `sous(A, B)` (= `inclus`, jamais une lexicalisation),
+`inclus(A, B)`, `exhaustif(sens(L, Cat, Mot))`, `fondement(Fait, F)`, `perimetre(P)`, `version(V)` ; `cle_de_nom/2`, `alias/2` et
+`distincts_documentes/3` inchangés. `sens/4` ne rend jamais le mot lui-même ; un sens ouvert est `ouvert(Id)`.
+`retenu(L, Cat, Mot)` (NOYAU_0_4.md, points 9 et 10 des corrections) : dans la langue L, des sens de Mot existent dans les ressources mais ne sont pas visibles dans le mode ;
+K calcule lui-même la clé, comme pour `sens/4`. Elle est définie, pour chaque (langue, catégorie, clé) retenu, par `mot_retenu_k/5` (mode `attestees_seules`) ; elle est vide en
+mode `complet`, et l'adaptateur historique ne la définit pas (le noyau lit un K qui ne définit pas `retenu/3` comme un K sans mot retenu). Le noyau ne tient jamais
+le repli D20 d'un mot retenu pour un inventaire exhaustif, et un mot retenu qui garde des sens attestés passe par les règles ordinaires (sans `exhaustif`, R1 ajoute
+`sens_inventorie`, et une négation n'est jamais certaine).
+`lexique_partiel(L)` (NOYAU_0_4.md, point 13) : dans la langue L, un mot sans `sens/4` peut avoir des sens dans des ressources hors du périmètre de K. Un K compilé dont le périmètre
+n'est pas l'intégralité de ses ressources la déclare pour chaque langue que le noyau traite (`protocole:langues/1`, aujourd'hui fr et en), qu'elle ait ou non des faits dans K
+(compilée en `lexique_partiel_k(L)`, lue par `connaissances_k`) ; l'adaptateur historique ne la
+définit pas, et un K qui ne la définit pas vaut vide. Le noyau traite alors le repli D20 d'un mot sans `sens/4` comme celui d'un mot retenu : en R1 il ajoute `sens_inventorie`, et
+une négation qui le touche est au plus possible par lecture. **La configuration le dit** : `config(perimetre_restreint, true|false)` est obligatoire (une configuration qui ne le dit
+pas est refusée, code 2 ; aucune valeur par défaut), déclarée `true` par les configurations verticales (extraits de WordNet, de WOLF, de DBnary et de l'AAT). Le compilateur la recopie
+dans `perimetre_restreint_k(B)` (terme de `k.pl`, relu par le chargeur, qui recalcule `lexique_partiel_k/1` avec le reste de la vue). Invariant INV-K6 (`valider.pl`, et au chargement sur
+l'interface) : `lexique_partiel_k(L)` n'est déclaré que pour une langue que le noyau traite, et, avec `perimetre_restreint_k`, pour chacune d'elles si le périmètre est restreint
+(même sans fait dans cette langue : sinon le repli D20 de tous ses mots resterait exhaustif), pour aucune sinon.
+`F` est `attestee(Prov)`, `postulat(Id, Prov)` ou `hypothese(Nature, Prov, conditions(Langue, Perimetre))` ; `Prov` est un terme clos `prov_k(Items, Jugements)`.
+
+Le mode se lit dans le K nommé (`k_nomme/6`, dernier argument) :
+- `attestees_seules` : seuls les faits certains ; **inventaire par langue** (E1) : un (langue, catégorie, clé) dont un sens est non attesté, contesté ou
+  ouvert est un **mot retenu**, compilé `mot_retenu_k(Langue, Cat, Cle, Att, Non)` : il **garde ses sens attestés et ceux que fonde un postulat**
+  (`Att`), perd ses sens non attestés, contestés ou ouverts (`Non`) et tout `exhaustif` (point 10) ; `fondement/2` ne rend jamais d'hypothèse ; aucun `ouvert_k` ;
+- `complet` : toutes les relations non rejetées avec leur fondement ; un sens ouvert est le nœud `ouvert(Id)` (`ouvert_k/6`), sans aucun pas, qui compte
+  dans l'inventaire ; le rejet n'est compilé que comme trace (`sans_appui_k/6`).
+
+L'exhaustivité (`exhaustif_k/4`) ne vient que d'une relation `exhaustivite` jugée (`config(relation_exhaustivite, rx(Etiquette, L, Cat, Cle, Sens))`),
+d'un postulat de même forme, ou d'une règle d'exhaustivité attestée (`regle_exhaustivite/7`, par ressource et par langue) ; aucune n'est attestée dans les
+configurations livrées. Invariants (valider.pl, et au chargement) : INV-X1, INV-X2, INV-K1, INV-K2, INV-K3, INV-K4 (un mot retenu n'a aucun exhaustif, et ses sens visibles sont tous certains).
+
+Configurations livrées : `configs/verticale_04_attestees.pl` et `configs/verticale_04_complet.pl` (mêmes ressources, mêmes jugements et même historique que
+`verticale.pl`). Sorties : `/home/user/donnees/k/verticale_04_attestees` et `/home/user/donnees/k/verticale_04_complet`.
+
+Ce qui suit est le mode `attestees_seules`, dont les règles 2 et 5 sont remplacées par l'inventaire par langue.
+
+## Le mode `attestees_seules` (§ 7.1)
 
 L'interface K du noyau ne sait pas porter une hypothèse de connaissance (`connaissance_non_attestee`,
 `connaissance_contestee`). En attendant son extension (`K:fondement/2`, NOYAU 0.4) et la décision de la propriétaire, K est compilé
@@ -50,7 +88,8 @@ invisibles ne suffit pas : un mot qui a un sens attesté et d'autres sens propos
 1. **Seules les relations attestées et non contestées sont des appuis, sur des jugements recevables** (INV-Q1 : source nommée,
    méthode autre que `aucune`). Un jugement non recevable ne fonde aucun statut ; il est écarté par le qualifier, refusé par le
    compilateur (INV-C3) et par le chargeur.
-2. **Un mot n'est visible du noyau que si tout son inventaire de sens est attesté.** L'inventaire d'une clé de recherche est
+2. **Un mot dont tout l'inventaire de sens n'est pas attesté est un mot retenu, qui ne garde que ses sens certains** (NOYAU_0_4.md, point 10 ; avant lui, le mot
+   perdait tous ses sens, y compris l'attesté, ce qui jetait une connaissance attestée). L'inventaire d'une clé de recherche est
    l'ensemble de ses lexicalisations, toutes ressources et toutes langues confondues, hormis les rejetées, **calculé sur les
    ressources lues en entier, pas sur l'extrait**. Il comprend aussi :
    - ses **sens hors de l'extrait** (`sens_ouvert_k/6` : une ligne de WOLF, un synset de WordNet, un concept de l'AAT hors du
@@ -62,14 +101,18 @@ invisibles ne suffit pas : un mot qui a un sens attesté et d'autres sens propos
    - les clés de l'AAT qui sont des mots français (« sphinx », « triton »).
 
    Les passages sur les ressources entières se font par flux, avec pour seul index la liste triée des clés de l'extrait.
-   Si un seul sens est proposé, contesté ou ouvert, la clé n'a aucun sens dans `K:sens/3` : elle est compilée en
-   `mot_retenu_k(Cat, Cle, SensAttestes, SensNonAttestes)` (lisible par `connaissances_k:mot_retenu/4` et `qualification/6`),
-   comptée au rapport. Un tel mot ne fonde rien, ni positif ni négatif : c'est plus faible que le § 3.4, où il fonderait une
-   hypothèse. (Le mot lui-même reste son propre sens, comme dans les K historiques : c'est l'égalité, pas une connaissance.)
+   Si un seul sens est proposé, contesté ou ouvert, la (langue, clé) est compilée en
+   `mot_retenu_k(Langue, Cat, Cle, SensAttestes, SensNonAttestes)` (lisible par `connaissances_k:mot_retenu/5` et `qualification/6`),
+   comptée au rapport. `K:sens/4` ne rend que ses sens certains (`SensAttestes`, attestés ou fondés par un postulat) ; elle n'a aucun `exhaustif/1`. Un mot retenu
+   sans aucun sens certain n'a donc aucun sens visible : le noyau prend le repli D20 non exhaustif du point 9. Un mot retenu qui garde des sens attestés ne fonde
+   rien de certain par l'inventaire : sans `exhaustif`, R1 ajoute `sens_inventorie` et une négation qui le touche n'est pas certaine. C'est plus faible que le § 3.4,
+   où le mot fonderait une hypothèse. (En 0.4, `sens/4` ne rend jamais le mot lui-même : le repli est fait par le noyau.)
    Dans la sortie de la verticale, aucun mot FRANÇAIS n'est monosémique dans ces ressources : les clés visibles du noyau
    sont toutes anglaises (des lemmes de WordNet et des libellés de l'AAT dont aucune ressource lue en entier ne connaît un autre
-   sens, par exemple « artiodactyl »), et aucune clé française de l'extrait n'est visible (« lion », « félin », « licorne », « agneau »,
-   « dragon », « aigle », « serpent » sont retenues). C'est un résultat, non une lacune (voir `rapport.txt`). Reste la limite
+   sens, par exemple « artiodactyl »), et aucune clé française de l'extrait n'est tout attestée (« lion », « félin », « licorne », « agneau »,
+   « dragon », « aigle », « serpent » sont retenues). Depuis le point 10, quatre de ces mots français retenus gardent un ou deux sens attestés
+   (« licorne », « félin », « dragon », « agneau » ; 404 mots français retenus au total, dont 400 sans aucun sens attesté) ; les autres n'ont aucun sens
+   visible. C'est un résultat, non une lacune (voir `rapport.txt`). Reste la limite
    déclarée : un sens qu'aucune ressource lue ne connaît n'entre pas dans l'inventaire.
 3. **Les postulats complets du K nommé restent visibles** (INV-P1 : énoncé, justification, version, cas, au moins un contre-exemple,
    cité par le K nommé). Un postulat incomplet est une violation primaire et n'est pas compilé. C'est l'exception à « seul
@@ -79,8 +122,8 @@ invisibles ne suffit pas : un mot qui a un sens attesté et d'autres sens propos
 4. **Un alias ou une distinction ne sont émis que pour une clé non ambiguë au-delà des individus de K.** `K:alias/2` et
    `K:distincts_documentes/3` portent sur des clés. Une clé qui est aussi la clé du noyau d'un lemme d'une ressource importée n'émet
    rien ; elle est compilée en `cle_ambigue_k(Cle, Individus, Causes)` (`individus_de_k`, `lemme(Ressource)`).
-5. **La langue d'une lexicalisation est gardée** (`lexicalisation_k/7`). `K:sens/3` n'a pas de langue : l'inventaire d'une clé est
-   l'union de toutes les langues. Le rapport compte les clés dont l'inventaire mêle plusieurs langues.
+5. **La langue d'une lexicalisation est gardée** (`lexicalisation_k/7`), et l'inventaire est **par langue** (E1, NOYAU_0_4.md) : l'union des langues de 0.3 est
+   abandonnée. Le rapport compte, par langue, les retenus et les (langue, clé) que E1 libère.
 6. **Le manifeste et `K:version/1` portent le mode et l'usage.** Le mode est lu dans le manifeste, et un mode inconnu est refusé.
    L'usage vaut `usage(tests)` quand un jugement vient d'un relecteur d'essai (`fixture_*`) : un tel K ne sert qu'aux tests.
 
@@ -101,11 +144,36 @@ change rien.
 
 ## La règle de passage de l'hyperonymie vers l'inclusion
 
-« L'hyperonymie nominale de WordNet 3.0, hors instances, vaut inclusion. » C'est une connaissance qualifiée : elle ne s'applique que
-si son statut effectif est `attestee`, et le fait compilé (`inclusion_k/5`) cite la règle. Son domaine est vérifié : la relation est
-de l'espèce `hyperonymie` (jamais `instance`, `@i` de WordNet), les deux concepts sont nominaux et de la ressource pivot dans sa
-version déclarée. Une règle attestée qui ne s'applique à aucune relation est rapportée (compte et avertissement). Une hiérarchie
-documentaire (`broader` de l'AAT) n'y passe jamais.
+« L'hyperonymie nominale de WordNet 3.0, hors instances, vaut inclusion. » C'est une connaissance qualifiée, et le fait compilé
+(`inclusion_k/5`) cite la règle. Son domaine est vérifié : la relation est de l'espèce `hyperonymie` (jamais `instance`, `@i` de WordNet),
+les deux concepts sont nominaux et de la ressource pivot dans sa version déclarée. Une règle utilisable qui ne s'applique à aucune relation
+est rapportée (compte et avertissement). Une hiérarchie documentaire (`broader` de l'AAT) n'y passe jamais.
+
+**Le statut de la règle selon le mode** (décision de l'orchestrateur du 07/12, NOYAU_0_4 § 1.2 ; `regle_de_passage_utilisable/5` et
+`conjonction_de_classes/3` de `compiler.pl`) :
+
+- `attestees_seules` : rien ne change. La règle et la relation doivent être attestées (et non contestées, sur des jugements recevables) ;
+  seules les inclusions certaines sont visibles.
+- `complet` : l'inclusion est compilée quand la relation d'hyperonymie ET la règle ne sont pas rejetées. Son fondement (`fondement_k(inclus(A,B), F)`)
+  est la **conjonction** des deux statuts : `attestee` si les deux sont attestées (et non contestées) ; `hypothese(connaissance_contestee, …)`
+  si l'une est contestée ; `hypothese(connaissance_non_attestee, …)` sinon ; aucun fait si l'une est rejetée. La provenance (`prov_k(Items, Jugements)`)
+  cite la relation (`rel(R)`) et, quand la règle est elle-même non attestée ou contestée, la règle (`regle(Id)`) et ses jugements ; une règle attestée
+  n'est pas répétée dans la provenance (le fait compilé la cite déjà), ce qui laisse les K dont la règle est attestée par un jugement identiques à l'octet.
+  Si deux relations donnent le même `inclus(A,B)`, la règle des faits à plusieurs relations (§ 1.2) s'applique sur les classes ainsi conjointes
+  (INV-K1 : un seul fondement). INV-K2 (`inclus ⇒ sous`) tient avec le même fondement ; le validateur (`regle_de_passage_admise/1`) accepte une règle
+  proposée ou contestée, jamais rejetée, en mode `complet` seulement.
+- Plusieurs relations pour un même pas (décision I2) : leur statut se calcule d'abord par la règle du § 1.2 (attestée et rejetée : contestée), puis se combine avec la
+  règle (`soutiens_du_fondement/3`) : sous une règle proposée, attestée + rejetée donne `connaissance_contestee`, non `connaissance_non_attestee`.
+- Le validateur relit seul la nature du fondement d'une inclusion (décision I5, `fondement_d_inclusion_incoherent/3`, INV-K1) d'après les qualifications de `k.pl` : un
+  `attestee` pour une règle ou une relation non attestée, ou une nature hypothétique fausse, est une violation primaire (K forgés de la revue de sûreté, tests
+  `k_inclusion_complet_validateur`).
+- `K:version/1` nomme le K nommé du manifeste (`NOM ; noyau 0.4 ; specification 0.3 ; mode(…) ; perimetre(…) ; usage(…) ; empreinte(…)`), non plus « k_verticale » pour tout K
+  (revue de sûreté du 07/12, C2) ; la signature de K (point 14) en dépend, donc elle change pour tout K compilé, comme `versions.k` et `qualification.k` de la sortie
+  de la commande. L'adaptateur du K historique garde sa version.
+- Une inclusion hypothétique n'est **jamais un pas certain** : le noyau ne lit que le fondement (`certain/2` de `satisfaction_reference.pl` et du
+  vérificateur : `attestee/1` ou `postulat/2`), et seule la conjonction de deux attestations donne `attestee/1`. L'exhaustivité (INV-X1, § 1.3) ne dépend
+  d'aucune inclusion (elle se compile de l'inventaire de sens), et la négation certaine (§ 3.3) ne suit que des pas `inclus` certains : elle n'est pas affaiblie.
+  Sans jugement (K « Iconclass » : aucun jugement, règle `proposee`), toutes les inclusions de WordNet sont donc des hypothèses `connaissance_non_attestee`.
 
 ## Les jugements de la configuration
 
@@ -153,8 +221,75 @@ dérivés (recalculés) et les jugements (chaîne d'historique). Les faits d'ent
 individus) ne sont protégés que par la cohérence des empreintes, qui n'est pas une authentification : une altération recalculée
 (un `sens_ouvert_k` retiré, par exemple) ne se détecte qu'avec `--verifier`.
 
+## K à l'échelle des ressources entières : `configs/complet.pl`
+
+    swipl --stack-limit=4g oedipamaas/k/construire.pl --config oedipamaas/k/configs/complet.pl --sortie /home/user/donnees/k/complet_essai
+
+`complet.pl` (K `k_complet_0_1`, mode `attestees_seules`) lit WordNet 3.0 en entier (noms, verbes, adjectifs ; les adverbes ne sont
+pas lus : la catégorie `r` du noyau est la relation), WOLF entier, DBnary français entier et l'AAT entier. Il n'a **aucun jugement**
+(`jugements_complet.pl` est vide) et déclare un historique vide (`historique(aucun, Raison)`) : il n'a donc pas `usage(tests)`, et tout
+y est au statut automatique de la règle du statut effectif (la règle de passage de l'hyperonymie est elle-même `proposee` : sans
+jugement qui l'atteste, aucune `inclusion_k` n'est un appui, mais en mode `complet` chacune est une hypothèse, voir la section de la règle de passage). Il ne sert qu'à mesurer l'échelle et ce que le noyau y voit.
+
+Quatre options de configuration, toutes avec une valeur par défaut qui est le comportement de la verticale (la verticale reconstruite
+est identique à l'octet) :
+
+| option | valeurs | défaut |
+|---|---|---|
+| `wordnet_extraction` | `graines` (les synsets de départ et leurs ancêtres), `tout` | `graines` |
+| `wordnet_autres_fichiers` | `[f(v, Fichier), f(a, Fichier)]` : les verbes et les adjectifs (`data.verb`, `data.adj`) | aucun |
+| `dbnary_entrees` | `cles` (les entrées dont la clé est une clé de l'extrait), `toutes` | `cles` |
+| `aat_extraction` | `sous_arbre` (racines et profondeur), `tout` | `sous_arbre` |
+
+La pile par défaut de SWI-Prolog (1 Go) ne suffit pas aux ressources entières : lancer avec `--stack-limit=3g` et `--reserver-pile` (la
+pile globale est portée dès le début à 2 Go, la plus grande puissance de deux qui tient dans les deux tiers de la limite, et n'est plus
+rendue : son doublement tardif, quand le tas est grand, demande l'ancienne et la nouvelle ensemble). `OEDIPAMAAS_K_SUIVI=1` écrit sur la
+sortie d'erreur le temps, le pic de mémoire et la pile utile de chaque opération au fur et à mesure. La mesure de chaque opération
+(temps, pic de mémoire) est dans `rapport.txt`.
+
+**État de la construction (mesuré, rapport d'échelle de l'ingénieur Prolog) :** les quatre importations, le transformeur, le qualifieur,
+le compilateur, le validateur et l'écriture de `k.pl` (1,3 Go, 5,9 millions de termes) et de `violations.pl` passent chacun sous 6,5 Go d'espace d'adressage
+quand le processus ne porte que les données de l'étape (le manifeste et le rapport ne sont pas mesurés à cette échelle) ; la construction entière dans UN processus dépasse cette borne (le tas laissé par
+les importations : atomes, fragmentation). Ce qui reste est une décision d'architecture (étapes en processus séparés), non prise ici.
+
+## K à périmètre « Iconclass » : `configs/iconclass_04.pl`
+
+    swipl --stack-limit=3g oedipamaas/k/construire.pl --reserver-pile --config oedipamaas/k/configs/iconclass_04.pl --sortie /home/user/donnees/k/iconclass_04
+
+`iconclass_04.pl` (K `k_iconclass_0_4`, mode **`complet`**, `config(perimetre_restreint, true)` : un extrait, donc `lexique_partiel(fr)` et
+`lexique_partiel(en)`) donne au français des sens pour ses noms, ses verbes et ses adjectifs. C'est le périmètre P1 de l'étude de périmètre
+(`/home/user/donnees/k/etude_perimetre_fr/ETUDE.md`). Mêmes ressources et mêmes licences que `complet.pl`, aucun jugement, historique vide déclaré, **aucun postulat** (ceux de la verticale sont des exemples d'essai : `tenir` y serait un nœud et un mot français qui a des sens, INV-K3).
+
+Les **graines** sont les lemmes (fr et en ; noms, verbes, adjectifs ; toutes les catégories d'un lemme) des libellés et des définitions de toutes les notations
+Iconclass de la base : `swipl outils/k/graines_iconclass.pl --base /home/user/donnees/base --sortie /home/user/donnees/k/iconclass_04/graines` écrit
+`graines.pl` (des `graine(Langue, Categorie, Lemme).`, triés, sans doublon), `graines.pl.sha256` et `decomptes.tsv`. La configuration déclare son empreinte
+(`config(empreinte_declaree, …)`, INV-R2) ; le fichier est une ressource `graines_iconclass` (famille `redaction`).
+
+L'extraction (`perimetre_graines.pl`, appelée par `importer_tout/4` quand `config(graines_fichier, F)` est déclarée) : G1 est l'ensemble des concepts visés par
+une lexicalisation dont l'entrée a la langue et l'une des clés d'une graine (WordNet, WOLF, le pivot de DBnary, l'AAT) ; S est G1 et ses **ancêtres**
+(hyperonymie, instance, hiérarchie documentaire) ; rien ne descend. WOLF suit les concepts de WordNet ; DBnary, les clés des entrées de l'extrait.
+
+Options de configuration (toutes avec une valeur par défaut qui est le comportement des configurations existantes) :
+
+| option | valeurs | défaut |
+|---|---|---|
+| `graines_fichier` | le fichier de graines (active l'extraction par graines) | aucun |
+| `wordnet_extraction` | `selection` (avec `graines_fichier`) en plus de `graines`, `tout` | `graines` |
+| `aat_extraction` | `selection` (avec `graines_fichier`) en plus de `sous_arbre`, `tout` | `sous_arbre` |
+| `sens_ouverts_categories` | une partie de `[n, v, a]`, `n` obligatoire : les catégories où WordNet et WOLF cherchent les sens ouverts | `[n]` |
+
+**Identité des entrées DBnary à plusieurs étiquettes** (SPECIFICATION_K.md, § 2.2, comme un littéral de WOLF dans son synset) : une entrée dont l'IRI porte plusieurs
+formes françaises distinctes devient une entrée par étiquette, d'identité `IRI/forme exacte` ; une entrée à une seule étiquette garde son IRI. La provenance
+reste le bloc de l'entrée, et ses traductions (`traduction_de`) sont celles de l'entrée. Cela supprime les 21 violations INV-ID2 du K complet.
+
 ## Tests
 
 `tests/plunit/test_k_chaine.pl` (opérations, sur des entrées fabriquées), `tests/plunit/test_k_invariants.pl` (boîte noire, d'après
-la spécification) et `tests/plunit/test_k_verticale.pl` (de bout en bout, par `codage:coder` avec `k(connaissances_k)` ; relit la
-sortie si son manifeste correspond à la configuration, aux jugements et au code courants, sinon la reconstruit).
+la spécification) et `tests/plunit/test_k_verticale.pl` (de bout en bout, sur l'interface 0.4, dans les deux modes ; relit la
+sortie si son manifeste correspond à la configuration, aux jugements et au code courants, sinon la reconstruit) et `tests/plunit/test_k_adaptateur.pl`
+(l'adaptateur du K historique, sur une base d'essai).
+
+`tests/plunit/test_k_echelle.pl` (les extensions d'échelle, sur des ressources inventées) et `tests/plunit/test_k_iconclass.pl` (le K « Iconclass » :
+le script des graines, leur déterminisme et leur empreinte, la clôture vers les ancêtres, les sens ouverts n, v, a, l'identité des entrées DBnary à plusieurs
+étiquettes, la configuration livrée, les inclusions hypothétiques du mode complet ; sur des ressources inventées, sauf la lecture de la configuration livrée) ;
+`tests/plunit/test_k_inclusion_complet.pl` (la règle de passage en mode `complet` : la conjonction des statuts de la relation et de la règle, `attestees_seules` inchangé, une inclusion hypothétique n'est jamais certaine).

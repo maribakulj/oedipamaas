@@ -29,7 +29,7 @@
                     exiger_non_vide/3,      % +Regle, +Nom, +Nombre       (INV-E1 : note une violation, ne lève pas)
                     violations_notees/1,    % -[violation(Regle, primaire, Objet, Detail)]
                     noter_violation/1,      % +Violation
-                    compter/1, compter/2, compte/2, comptes/1, raz_comptes/0
+                    compter/1, compter/2, compte/2, comptes/1, raz_comptes/0, restaurer_comptes/1
                   ]).
 :- encoding(utf8).
 :- use_module(library(process)).
@@ -63,6 +63,8 @@ compter(C, D) :- ( retract(compte_(C, N0)) -> true ; N0 = 0 ), N is N0 + D, asse
 compte(C, N) :- ( compte_(C, N0) -> N = N0 ; N = 0 ).
 comptes(L) :- findall(C-N, compte_(C, N), L0), sort(L0, L).
 raz_comptes :- retractall(compte_(_, _)), retractall(violation_notee_(_)).
+% les comptes tels qu'ils étaient (une lecture à blanc, perimetre_graines.pl, ne double pas ceux de la lecture qui suit) ; les violations notées restent
+restaurer_comptes(Cs) :- retractall(compte_(_, _)), forall(member(C-N, Cs), assertz(compte_(C, N))).
 
 % --- les messages ---------------------------------------------------------------------------------------------------
 % Pendant une lecture, tout message de gravité error ou warning est retenu avec le nom du fichier lu et n'est pas
@@ -85,10 +87,14 @@ empreinte_fichier(Chemin, Hex) :-
     setup_call_cleanup(open(Chemin, read, S, [type(binary)]), hacher(S, C0, C, 0, _), close(S)),
     crypto_context_hash(C, Hex).
 
+% (un ramasse-miettes tous les 16 Mo lus : chaque bloc lu laisse sa liste de codes dans la pile, et sur un fichier de plus d'un Go la
+% pile, à sa taille maximale, déborde sans que le ramasse-miettes automatique soit passé)
 hacher(S, C0, C, N0, N) :-
     read_pending_codes(S, Cs, []),
     (   Cs == [] -> ( at_end_of_stream(S) -> C = C0, N = N0 ; hacher(S, C0, C, N0, N) )
-    ;   length(Cs, L), N1 is N0 + L, crypto_data_context(Cs, C0, C1), hacher(S, C1, C, N1, N)
+    ;   length(Cs, L), N1 is N0 + L, crypto_data_context(Cs, C0, C1),
+        (   N1 // 16777216 =\= N0 // 16777216 -> garbage_collect ; true ),
+        hacher(S, C1, C, N1, N)
     ).
 
 % --- les sources ----------------------------------------------------------------------------------------------------

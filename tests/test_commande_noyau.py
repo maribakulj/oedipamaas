@@ -1,8 +1,15 @@
-"""De bout en bout, sur la vraie base : la commande publique sur le noyau et le protocole JSON/JSONL 1.0
-(docs/INTEGRATION_NOYAU.md, version 0.2, §§ 2, 3 et 5).
+"""De bout en bout, sur la vraie base : la commande publique sur le noyau et le protocole JSON/JSONL 1.1
+(docs/INTEGRATION_NOYAU.md, version 0.2, §§ 2, 3 et 5 ; docs/NOYAU_0_4.md, § 7 pour la version 1.1).
+
+Version 1.1 (NOYAU 0.4, tranche 1) : `protocole` "1.1" et `raisonneur` "noyau-0.4" ; `versions.k_mode` et `versions.langues` ;
+hypothèses {nature, contenu} (fait, provenance, conditions pour une connaissance) ; `qualification.connaissances_non_attestees`
+et `connaissances_contestees` en listes (null est réservé à noyau-0.3) ; `qualification.postulats` ; `diagnostic.preuves_avant_interruption` ;
+choix du K (`--k`, `--k-convention`, `--k-essai`) ; vérification bornée (`non_verifie` après l'échéance). La ligne de base
+« historique-t1t2 » est écrite en 1.1 aussi (k_mode et langues nuls). Les tests de ce fichier dépendent du moteur 0.4
+(codage.pl sur verifier/6 et sur le K choisi) : tant qu'il n'est pas intégré, ils échouent à la fixture `sorties`.
 
 Les valeurs attendues viennent de la spécification, jamais de la sortie du moteur :
-  - § 3, « La sortie » : protocole "1.0", `document`, `raisonneur` "noyau-0.3", `qualification` obligatoire (E9),
+  - § 3, « La sortie » : protocole "1.1", `document`, `raisonneur` "noyau-0.4", `qualification` obligatoire (E9),
     `complet` par document et par code (E5), liste unique `codes` (E1), réfutations dans `ecartes` (E2), `diagnostic`
     seulement si l'option le demande (E4) ;
   - § 3, « Les quatre dimensions » : `satisfaction`, `compilation`, `qualification`, `exploitabilite` ;
@@ -182,11 +189,12 @@ def test_toute_sortie_est_conforme_au_validateur(sorties, nom):
 
 
 def test_la_sortie_suit_l_ordre_de_l_entree_et_porte_le_protocole(sorties):
-    """§ 3 : « une ligne JSON par document, dans l'ordre de l'entrée » ; `protocole` vaut "1.0"."""
+    """§ 3 : « une ligne JSON par document, dans l'ordre de l'entrée » ; `protocole` vaut "1.1" (NOYAU 0.4, § 7), quelle que soit
+    la version déclarée par la ligne d'entrée (DOC_ENTIER déclare "1.0", que la commande accepte)."""
     lignes = sorties["noyau"][1]
     assert [l["document"] for l in lignes] == ["fr1", "en1", "diag", 7] or \
            [l["document"] for l in lignes] == ["fr1", "en1", "diag", "7"], [l.get("document") for l in lignes]
-    assert all(l["protocole"] == "1.0" for l in lignes)
+    assert all(l["protocole"] == "1.1" for l in lignes)
     assert all(l["erreur"] is None for l in lignes), [l["erreur"] for l in lignes]
 
 
@@ -201,13 +209,13 @@ def test_pas_d_ancienne_forme_dans_le_protocole(sorties):
 # --- le raisonneur et la qualification (E9) -----------------------------------------------------------------------
 
 def test_raisonneur_noyau_et_qualification(sorties):
-    """§ 3, « Les deux chemins » : le noyau est la voie par défaut, `"raisonneur": "noyau-0.3"` ; E9 : `qualification`
-    obligatoire, le noyau n'étant pas qualifié pour la production."""
+    """§ 3, « Les deux chemins » : le noyau est la voie par défaut, `"raisonneur": "noyau-0.4"` (NOYAU 0.4, § 7) ; E9 :
+    `qualification` obligatoire, le noyau n'étant pas qualifié pour la production."""
     for l in sorties["noyau"][1]:
-        assert l["raisonneur"] == "noyau-0.3"
+        assert l["raisonneur"] == "noyau-0.4"
         assert isinstance(l["qualification"], str) and l["qualification"].strip()
         assert "non qualifié pour la production" in l["qualification"], l["qualification"]
-        # 5e précision : « `qualification` signale la limite de `ecartes` du noyau 0.3 »
+        # 5e précision : « `qualification` signale la limite de `ecartes` du noyau »
         assert re.search(r"[eé]cartes", l["qualification"]), l["qualification"]
 
 
@@ -230,15 +238,19 @@ def test_versions_et_reglages(sorties):
     """§ 3 (E10) : `versions.reglages` porte les réglages qui changent la sortie, dont `refonte`."""
     for l in sorties["noyau"][1]:
         v = l["versions"]
-        for k in ("moteur", "noyau", "regles", "base", "k", "analyseur", "reglages"):
+        for k in ("moteur", "noyau", "regles", "base", "k", "analyseur", "reglages", "k_mode", "langues"):
             assert k in v, (k, v)
         for k in ("refonte", "genre_par_defaut", "surete", "budget", "delai_ms", "garde_ms"):
             assert k in v["reglages"], (k, v["reglages"])
         # 4e précision : « delai_ms vaut 30 000 et le budget 300 000 appuis par requête » ; garde = 2 delai_ms + 5 000
         r = v["reglages"]
         assert r["budget"] == 300000 and r["delai_ms"] == 30000 and r["garde_ms"] == 65000, r
-        # 5e précision : `versions.reglages` déclare le délai doux par enveloppe
-        assert r["delai_doux"] == "enveloppe_resoudre_une", r
+        # 5e précision : `versions.reglages` déclare le délai doux : transmis au noyau (échéance de satisfaire_lot/5), non
+        # plus par l'enveloppe `enveloppe_resoudre_une` (historique)
+        assert r["delai_doux"] == "noyau", r
+    # la baseline n'a pas de délai doux : son délai est une interruption dure
+    for l in sorties["historique"][1]:
+        assert l["versions"]["reglages"]["delai_doux"] == "aucun", l["versions"]["reglages"]
 
 
 # --- les quatre dimensions ----------------------------------------------------------------------------------------
@@ -420,6 +432,10 @@ def test_diagnostic_seulement_sur_demande(sorties):
     par_id = {l["document"]: l for l in sorties["noyau"][1]}
     assert isinstance(par_id["diag"].get("diagnostic"), dict)
     assert isinstance(par_id["diag"]["diagnostic"].get("sans_suffisante"), list)
+    # NOYAU 0.4, Q3 : un document complet n'a rien interrompu : `preuves_avant_interruption` vaut [] (null : indisponible,
+    # réservé à un document interrompu dont le moteur ne les expose pas)
+    assert par_id["diag"]["complet"] is True, par_id["diag"]["interruption"]
+    assert par_id["diag"]["diagnostic"]["preuves_avant_interruption"] == [], par_id["diag"]["diagnostic"]
     for i in ("fr1", "en1"):
         assert par_id[i].get("diagnostic") is None, (i, par_id[i].get("diagnostic"))
 
@@ -444,7 +460,9 @@ def test_historique_est_une_baseline_identifiee(sorties):
         # localisé) : la qualification commence par « baseline historique » et dit ce défaut
         assert l["qualification"].startswith("baseline historique"), l["qualification"]
         assert "interruption" in l["qualification"].lower() or "délai" in l["qualification"].lower(), l["qualification"]
-        assert l["protocole"] == "1.0"
+        assert l["protocole"] == "1.1"
+        # NOYAU 0.4, § 7 : la baseline n'a ni K ni langue de requête : `k_mode` et `langues` sont nuls
+        assert l["versions"]["k_mode"] is None and l["versions"]["langues"] is None, l["versions"]
         assert set(l["historique"]) >= {"etablis", "candidats", "contredits"}, l["historique"]
         anciens = {x["code"] for k in ("etablis", "candidats", "contredits") for x in l["historique"][k]}
         assert {c["notation"] for c in l.get("codes", [])}.isdisjoint(anciens), l["document"]
@@ -793,14 +811,22 @@ def test_un_document_en_double_dans_le_lot_donne_la_meme_sortie(independance):
 
 # --- ce que le noyau 0.3 ne sait pas dire, et les preuves rejetées (4e précision) -----------------------------------
 
-def test_connaissances_non_attestees_et_contestees_sont_null(sorties):
-    """4e précision : indisponibles, et non vides : `null` avec le noyau 0.3 (un `sens_suppose` peut reposer sur une
-    connaissance non attestée)."""
+def test_connaissances_non_attestees_et_contestees_sont_des_listes(sorties):
+    """NOYAU 0.4, § 7 : les faits des hypothèses de connaissance des preuves du code, en listes de chaînes distinctes (une
+    liste vide dit « aucune » ; `null` est réservé à noyau-0.3, où ces listes étaient indisponibles) ; `postulats` (nouveau) liste
+    les postulats que les preuves emploient ; le fait d'une hypothèse de connaissance figure dans la liste de sa nature."""
     tous = codes_de(sorties)
     assert tous
     for d, c in tous:
         q = c["qualification"]
-        assert q["connaissances_non_attestees"] is None and q["connaissances_contestees"] is None, (d, c["notation"], q)
+        for cle in ("connaissances_non_attestees", "connaissances_contestees", "postulats"):
+            assert isinstance(q[cle], list) and all(isinstance(x, str) and x for x in q[cle]) and len(set(q[cle])) == len(q[cle]), \
+                (d, c["notation"], cle, q)
+        for h in c["hypotheses"]:
+            if h["nature"] in ("connaissance_non_attestee", "connaissance_contestee") and "fait" in h:
+                liste = q["connaissances_non_attestees" if h["nature"] == "connaissance_non_attestee" else "connaissances_contestees"]
+                assert h["fait"] in liste, (d, c["notation"], h, q)
+                assert set(h) >= {"fait", "provenance", "conditions"}, h
 
 
 def test_chaque_preuve_garde_ses_hypotheses_et_le_code_leur_reunion(sorties):
@@ -894,7 +920,7 @@ def test_texte_unique_code_de_sortie_et_sortie_conforme(sorties):
     p = lancer(["--base", BASE, "--texte", TEXTE_FR, "--langue", "fr"])
     assert p.returncode == 0, p.stdout + p.stderr
     l = json.loads(p.stdout)
-    assert l["erreur"] is None and l["raisonneur"] == "noyau-0.3" and l["protocole"] == "1.0"
+    assert l["erreur"] is None and l["raisonneur"] == "noyau-0.4" and l["protocole"] == "1.1"
     assert valider_lignes(sorties["dossier"], "texte_unique", [l]) == [[]]
 
 
@@ -939,6 +965,41 @@ def test_necessaire_d_un_code_interrompu_n_est_jamais_faux(contre_exemples):
     assert all(c["satisfaction"]["necessaire"] in (True, None) for c in court["codes"] if c["notation"] in vrai_en_ref)
 
 
+def test_le_delai_transmis_au_noyau_garde_les_garanties_des_calculs_interrompus(contre_exemples):
+    """6e précision (06/12) : le délai doux est transmis au noyau (échéance absolue), non plus par une enveloppe. Les
+    garanties des calculs interrompus restent : un code dont le calcul est interrompu (`complet: false`) ou bien a le statut
+    `incomplet`, sans preuve (jamais une preuve partielle, jamais une conclusion négative), ou bien a une suffisante
+    terminée et une nécessaire interrompue, et alors `necessaire` est `null` ; la raison dit le délai (`delai_ms`) et non le
+    budget ; un code `etabli` garde des preuves vérifiées. Le document à 300 000 ms (complet) n'est pas interrompu."""
+    _, (court, ref), _ = contre_exemples["noyau"]
+    assert ref["versions"]["reglages"]["delai_doux"] == "noyau"
+    assert all(c["complet"] is True for c in ref["codes"]), "le calcul de référence est interrompu : " + str(ref["interruption"])
+    if court["complet"] is True or not court["codes"]:
+        pytest.skip("le document à 6 000 ms n'a pas été interrompu pendant la satisfaction sur cette machine : "
+                    "la propriété n'est pas exercée")
+    assert court["interruption"]["cause"] == "delai", court["interruption"]
+    interrompus = [c for c in court["codes"] if c["complet"] is False]
+    assert interrompus, "un document interrompu pendant la satisfaction a au moins un code incomplet"
+    for c in interrompus:
+        s = c["satisfaction"]
+        assert s["statut"] == "incomplet" or s["necessaire"] is None, (c["notation"], s["statut"], s["necessaire"])
+        if s["statut"] == "incomplet":
+            # NOYAU 0.4 : un code `incomplet` n'a de preuve que si la vérification n'a pas été commencée (échéance passée) : ses
+            # preuves sont alors restituées non vérifiées, sans jamais être certifiées ; sinon, aucune preuve partielle
+            assert not exploitable(c), c["notation"]
+            assert all(p["verificateur"] == "non_verifie" or p["verificateur"] == "accepte" for p in s["preuves"]), c["notation"]
+            assert all(p["certification"]["positive"] is False for p in s["preuves"] if p["verificateur"] == "non_verifie"), c["notation"]
+        raisons = [r for r in c["raisons_non_etablissement"] if r["code"] == "budget_interrompu"]
+        assert raisons and raisons[0]["detail"]["delai_ms"] == 6000, (c["notation"], c["raisons_non_etablissement"])
+        if s["statut"] == "incomplet" and s["preuves"]:
+            assert raisons[0]["detail"] == {"delai_ms": 6000, "phase": "verification"}, (c["notation"], raisons[0])
+        else:
+            assert raisons[0]["detail"] == {"delai_ms": 6000}, (c["notation"], raisons[0])
+    for c in court["codes"]:
+        if c["satisfaction"]["statut"] == "etabli":
+            assert c["satisfaction"]["preuves"] and all(p["verificateur"] == "accepte" for p in c["satisfaction"]["preuves"])
+
+
 def test_le_document_interrompu_a_null_pour_les_listes_non_calculees(contre_exemples):
     """5e précision : un document interrompu a `null`, et non `[]`, pour toute liste qu'il n'a pas pu calculer
     (`ecartes`, `diagnostic.sans_suffisante`) ; un document complet garde des listes."""
@@ -973,3 +1034,311 @@ def test_la_baseline_controle_le_delai_apres_coup(contre_exemples):
 def test_les_documents_de_la_baseline_en_retard_sont_conformes(contre_exemples):
     _, lignes, _ = contre_exemples["historique"]
     assert valider_lignes(contre_exemples["dossier"], "baseline_delais", lignes) == [[] for _ in lignes]
+
+
+# ======================================================================================================================
+# NOYAU 0.4, tranche 1 : le choix du K, la vérification bornée, les preuves avant interruption, le .qlf
+# ======================================================================================================================
+
+MENTION_Q3 = "calcul incomplet : d'autres solutions, peut-être sans hypothèse, n'ont pas été cherchées"
+K_ESSAI = Path("/home/user/donnees/k/verticale_04_attestees")
+K_ESSAI_COMPLET = Path("/home/user/donnees/k/verticale_04_complet")
+
+
+def sans_k(l):
+    """La sortie sans ce que le K change : les codes, leurs qualifications, les versions de K."""
+    return {k: v for k, v in l.items() if k not in ("couts_ms", "codes", "ecartes", "diagnostic", "versions")}
+
+
+@pytest.fixture(scope="module")
+def choix_du_k(tmp_path_factory):
+    """Un lot par choix de K : par défaut, avec la convention D30, et un K d'essai accepté par --k-essai."""
+    d = tmp_path_factory.mktemp("choix_k")
+    r = {"dossier": d}
+    r["defaut"] = lot(d, "defaut", [DOC_FR, DOC_EN])
+    r["historique"] = lot(d, "historique_explicite", [DOC_FR, DOC_EN], "--k", "historique")
+    r["d30"] = lot(d, "d30", [DOC_FR, DOC_EN], "--k", "historique", "--k-convention", "d30")
+    if K_ESSAI.is_dir():
+        r["essai"] = lot(d, "essai", [DOC_FR, DOC_EN, {**DOC_FR, "id": "fr_protocole_1_1", "protocole": "1.1"}],
+                         "--k", str(K_ESSAI), "--k-essai")
+    for nom, v in r.items():
+        if nom == "dossier":
+            continue
+        p, lignes, _ = v
+        assert p.returncode == 0, f"{nom} : code {p.returncode}\n{p.stdout}\n{p.stderr}"
+        assert lignes, f"{nom} : aucune ligne de sortie\n{p.stdout}\n{p.stderr}"
+    return r
+
+
+def test_k_par_defaut_est_l_adaptateur_historique_sans_convention(choix_du_k):
+    """NOYAU 0.4 (commande) : `--k historique` est le défaut ; l'adaptateur n'a alors aucune convention : `k_mode` le dit
+    (mode historique, aucune option, usage normal) ; `versions.langues` dit la langue du texte et celle des requêtes."""
+    for nom in ("defaut", "historique"):
+        for l in choix_du_k[nom][1]:
+            km = l["versions"]["k_mode"]
+            assert km == {"mode": "historique", "options": [], "usage": "normal"}, (nom, l["document"], km)
+            lg = l["versions"]["langues"]
+            assert lg == {"texte": l["versions"]["langues"]["texte"], "requete": lg["requete"]} and lg["texte"] in ("fr", "en"), lg
+    fr = choix_du_k["defaut"][1][0]
+    assert fr["versions"]["langues"]["texte"] == "fr"
+    en = choix_du_k["defaut"][1][1]
+    assert en["versions"]["langues"]["texte"] == "en"
+
+
+def test_le_choix_explicite_de_l_historique_ne_change_rien(choix_du_k):
+    """`--k historique` = le défaut : les mêmes sorties (aux coûts près)."""
+    a, b = choix_du_k["defaut"][1], choix_du_k["historique"][1]
+    assert [sans_couts(x) for x in a] == [sans_couts(x) for x in b]
+
+
+def test_la_convention_d30_est_dite_et_change_la_version_de_k(choix_du_k):
+    """`--k-convention d30` : `k_mode.options` nomme les conventions ; `versions.k` diffère de celle du défaut ; chaque code
+    dit, dans `qualification.postulats`, les postulats que ses preuves emploient (liste de chaînes)."""
+    d30, defaut = choix_du_k["d30"][1], choix_du_k["defaut"][1]
+    for l, ref in zip(d30, defaut):
+        km = l["versions"]["k_mode"]
+        assert km["mode"] == "historique" and km["usage"] == "normal" and km["options"], km
+        assert l["versions"]["k"] != ref["versions"]["k"], (l["versions"]["k"], ref["versions"]["k"])
+        for c in l["codes"]:
+            assert isinstance(c["qualification"]["postulats"], list), c["notation"]
+    # sans convention, aucun postulat de convention : seuls ceux que l'adaptateur déclare toujours (instance_vaut_inclusion) restent
+    for l in defaut:
+        for c in l["codes"]:
+            assert not any(x.startswith("convention:") for x in c["qualification"]["postulats"]), (l["document"], c["notation"])
+    if not any(c["qualification"]["postulats"] for l in d30 for c in l["codes"]):
+        pytest.skip("aucun code du lot n'emploie de postulat sous la convention D30 : la liste n'est pas exercée")
+
+
+@pytest.mark.parametrize("nom", ["defaut", "d30"])
+def test_les_sorties_du_choix_de_k_sont_conformes(choix_du_k, nom):
+    lignes = choix_du_k[nom][1]
+    assert valider_lignes(choix_du_k["dossier"], f"choix_{nom}", lignes) == [[] for _ in lignes]
+
+
+@pytest.mark.skipif(not K_ESSAI.is_dir(), reason="K d'essai /home/user/donnees/k/verticale_04_attestees absent")
+def test_un_k_d_essai_accepte_est_dit_et_aucun_code_n_est_exploitable(choix_du_k):
+    """Avec `--k-essai`, un K d'usage « tests » est accepté ; `versions.k_mode.usage` vaut « tests » et aucun code n'est
+    exploitable : ses jugements sont d'essai, non validés. Une ligne d'entrée au protocole 1.1 est acceptée."""
+    p, lignes, manif = choix_du_k["essai"]
+    assert [l["document"] for l in lignes] == ["fr1", "en1", "fr_protocole_1_1"]
+    for l in lignes:
+        km = l["versions"]["k_mode"]
+        assert km["usage"] == "tests" and km["mode"] == "attestees_seules" and km["options"] == [], km
+        assert l["erreur"] is None, l["erreur"]
+        assert [c["notation"] for c in l["codes"] if exploitable(c)] == [], l["document"]
+        assert l["protocole"] == "1.1"
+    assert valider_lignes(choix_du_k["dossier"], "choix_essai", lignes) == [[] for _ in lignes]
+
+
+@pytest.mark.skipif(not K_ESSAI.is_dir(), reason="K d'essai /home/user/donnees/k/verticale_04_attestees absent")
+def test_un_k_d_essai_sans_k_essai_est_refuse(tmp_path):
+    """Le refus a un code nommé (k_d_essai_refuse) et le code de sortie 2 ; aucun document n'est écrit."""
+    for k in (K_ESSAI, K_ESSAI_COMPLET):
+        if not k.is_dir():
+            continue
+        p = lancer(["--base", BASE, "--k", str(k), "--texte", TEXTE_FR])
+        assert p.returncode == 2, (k, p.returncode, p.stdout, p.stderr)
+        assert "k_d_essai_refuse" in p.stderr and "--k-essai" in p.stderr, p.stderr
+        assert p.stdout == ""
+
+
+# --- la vérification bornée -----------------------------------------------------------------------------------------
+
+# des délais balayés : l'un d'eux tombe pendant ou juste avant la vérification des preuves (le moment dépend de la machine)
+DELAIS_BALAYES = [150, 250, 400, 600, 900, 1300, 2000, 3000]
+
+
+@pytest.fixture(scope="module")
+def verification_bornee(tmp_path_factory):
+    d = tmp_path_factory.mktemp("verif_bornee")
+    docs = [{"id": f"vb{x}", "texte": TEXTE_11G, "langue": "fr", "options": {"delai_ms": x, "diagnostic": True}}
+            for x in DELAIS_BALAYES]
+    r = lot(d, "balayage", docs, timeout=900)
+    assert r[0].returncode == 0, r[0].stdout + r[0].stderr
+    return {"lot": r, "dossier": d}
+
+
+def test_apres_l_echeance_les_preuves_non_examinees_sont_non_verifiees(verification_bornee):
+    """NOYAU 0.4, § 3.4 (d) et la vérification bornée : passé le délai, aucune vérification ne commence ; une preuve non
+    examinée a le verdict `non_verifie` ; le document est incomplet (interruption `verification`) et garde ses codes ; un code
+    qui a une preuve non vérifiée et aucune rejetée est `incomplet`, non exploitable, avec C+ faux sur cette preuve."""
+    _, lignes, _ = verification_bornee["lot"]
+    en_verification = [l for l in lignes if l["erreur"] is None and l["interruption"] and l["interruption"]["phase"] == "verification"]
+    if not en_verification:
+        pytest.skip("aucun délai du balayage n'est tombé pendant la vérification sur cette machine : la propriété n'est pas "
+                    "exercée (voir tests/plunit/test_commande_04.pl, verification_bornee, qui la teste sans minuteur)")
+    for l in en_verification:
+        assert l["complet"] is False and l["interruption"]["cause"] == "delai", l["interruption"]
+        assert l["codes"], ("le document garde ses codes", l["document"])
+        non_verifiees = [(c, p) for c in l["codes"] for p in c["satisfaction"]["preuves"] if p["verificateur"] == "non_verifie"]
+        assert non_verifiees, ("aucune preuve non vérifiée dans un document interrompu pendant la vérification", l["document"])
+        for c, p in non_verifiees:
+            assert p["certification"]["positive"] is False, (c["notation"], p)
+            assert not exploitable(c), c["notation"]
+            rejetee = any(q["verificateur"] == "rejete" for q in c["satisfaction"]["preuves"])
+            assert statut(c) == ("rejete_par_le_verificateur" if rejetee else "incomplet"), (c["notation"], statut(c))
+        for c in l["codes"]:
+            if statut(c) == "incomplet" and c["satisfaction"]["preuves"]:
+                assert c["complet"] is False and c["satisfaction"]["necessaire"] is None, c["notation"]
+
+
+def test_le_balayage_des_delais_est_conforme_au_validateur(verification_bornee):
+    _, lignes, _ = verification_bornee["lot"]
+    assert valider_lignes(verification_bornee["dossier"], "balayage", lignes) == [[] for _ in lignes]
+
+
+def test_preuves_avant_interruption_hors_de_codes_avec_la_mention(verification_bornee):
+    """NOYAU 0.4, Q3 : `diagnostic.preuves_avant_interruption` (demandé par `diagnostic`) liste, code par code, les preuves
+    conditionnelles trouvées avant l'interruption, vérifiées, avec la mention « calcul incomplet : d'autres solutions, peut-être
+    sans hypothèse, n'ont pas été cherchées » ; hors de `codes`, de tout statut et de toute mesure ; `null` si le moteur ne les
+    expose pas ; `[]` dans un document complet."""
+    _, lignes, _ = verification_bornee["lot"]
+    exerce = 0
+    for l in lignes:
+        if l["erreur"] is not None or l["diagnostic"] is None:
+            continue
+        pai = l["diagnostic"]["preuves_avant_interruption"]
+        if l["complet"] is True:
+            assert pai == [], (l["document"], pai)
+            continue
+        if pai is None:                      # indisponible : le moteur ne les expose pas
+            continue
+        for e in pai:
+            exerce += 1
+            assert set(e) == {"notation", "mention", "preuves"}, e         # ni statut, ni mesure
+            assert e["mention"] == MENTION_Q3, e["mention"]
+            assert e["preuves"], e
+            assert all(p["verificateur"] in ("accepte", "rejete", "non_verifie") for p in e["preuves"]), e
+            # aucune vérification ne commence après l'échéance, sans exception : une interruption par le délai laisse ces preuves
+            # `non_verifie` (le temps a manqué)
+            if l["interruption"]["cause"] == "delai":
+                assert all(p["verificateur"] == "non_verifie" for p in e["preuves"]), e
+            assert all(p["certification"]["positive"] is False for p in e["preuves"] if p["verificateur"] != "accepte"), e
+    if not exerce:
+        pytest.skip("aucun document du balayage n'a de preuve avant interruption (indisponible ou aucun délai interrompu)")
+
+
+# --- NOYAU 0.4, Q3 de bout en bout : un texte, un K d'essai, un délai simulé --------------------------------------------------
+
+PILOTE_Q3 = RACINE / "tests" / "pilote_delai_simule_q3.pl"
+
+
+@pytest.fixture(scope="module")
+def q3_de_bout_en_bout(tmp_path_factory):
+    """Le même texte et le même K d'essai deux fois : sans interruption (la référence) et avec une échéance simulée, tombée juste
+    après la première solution sous hypothèses de chaque requête (tests/pilote_delai_simule_q3.pl : voir pourquoi simulée). Chaque
+    fois, la commande publique complète : lecteur, noyau, vérificateur, sortie, avec --diagnostic."""
+    if not K_ESSAI.is_dir():
+        pytest.skip("K d'essai /home/user/donnees/k/verticale_04_attestees absent")
+    args = ["--base", BASE, "--texte", TEXTE_FR, "--k", str(K_ESSAI), "--k-essai", "--diagnostic"]
+    ref = lancer(args)
+    sim = subprocess.run(["swipl", str(PILOTE_Q3), *args], capture_output=True, text=True, cwd=RACINE, env=ENV, timeout=900)
+    for nom, p in (("référence", ref), ("simulé", sim)):
+        assert p.returncode == 0, f"{nom} : code {p.returncode}\n{p.stdout}\n{p.stderr}"
+    return json.loads(ref.stdout), json.loads(sim.stdout), tmp_path_factory.mktemp("q3")
+
+
+def test_q3_le_statut_reste_incomplet_et_le_document_aussi(q3_de_bout_en_bout):
+    """Q3, 1 : D32 tient. Les codes que la référence rend « conditionnel » sont, dans le calcul interrompu, « incomplet » : aucune
+    conclusion, pas de statut conditionnel ; le document est incomplet (cause : délai, phase : satisfaction)."""
+    ref, sim, _ = q3_de_bout_en_bout
+    cond = {c["notation"] for c in ref["codes"] if statut(c) == "conditionnel"}
+    assert cond, "la référence n'a aucun code conditionnel : le cas ne teste rien"
+    assert ref["complet"] is True and ref["diagnostic"]["preuves_avant_interruption"] == []
+    assert sim["complet"] is False and sim["interruption"] == {"cause": "delai", "phase": "satisfaction"}, sim["interruption"]
+    par_notation = {c["notation"]: c for c in sim["codes"]}
+    for n in cond:
+        assert statut(par_notation[n]) == "incomplet" and par_notation[n]["complet"] is False, (n, statut(par_notation[n]))
+        assert not exploitable(par_notation[n]), n
+    assert "conditionnel" not in {statut(c) for c in sim["codes"]}
+
+
+def test_q3_les_preuves_sont_dans_le_diagnostic_avec_la_mention(q3_de_bout_en_bout):
+    """Q3, 2 : `diagnostic.preuves_avant_interruption` rend, pour chaque notation interrompue après une preuve conditionnelle,
+    cette preuve, avec la mention « calcul incomplet » ; ce sont des preuves que la référence (sans interruption) a aussi."""
+    ref, sim, _ = q3_de_bout_en_bout
+    pai = sim["diagnostic"]["preuves_avant_interruption"]
+    assert isinstance(pai, list) and pai, "aucune preuve avant interruption rendue : le champ est vide ou null"
+    cond = {c["notation"]: c for c in ref["codes"] if statut(c) == "conditionnel"}
+    assert {e["notation"] for e in pai} == set(cond), ({e["notation"] for e in pai}, set(cond))
+    for e in pai:
+        assert set(e) == {"notation", "mention", "preuves"}, e
+        assert e["mention"] == MENTION_Q3 and e["preuves"], e
+        termes_ref = {p["terme"] for p in cond[e["notation"]]["satisfaction"]["preuves"]}
+        for p in e["preuves"]:
+            assert p["terme"] in termes_ref, ("une preuve complète du calcul complet", e["notation"])
+            assert p["hypotheses"], ("une preuve conditionnelle porte ses hypothèses", e["notation"])
+
+
+def test_q3_les_preuves_ne_sont_ni_dans_codes_ni_dans_un_statut(q3_de_bout_en_bout):
+    """Q3, 3 : hors de `codes` (aucune preuve dans le détail d'un code du calcul interrompu), de tout statut (aucun code
+    conditionnel) et de toute mesure (`couts_ms` n'a que les phases)."""
+    _, sim, _ = q3_de_bout_en_bout
+    termes = {p["terme"] for e in sim["diagnostic"]["preuves_avant_interruption"] for p in e["preuves"]}
+    assert termes
+    for c in sim["codes"]:
+        assert not (c["satisfaction"]["preuves"] and statut(c) == "incomplet"), c["notation"]
+        assert not ({p["terme"] for p in c["satisfaction"]["preuves"]} & termes), c["notation"]
+    assert "preuves_avant_interruption" not in sim["couts_ms"]
+    assert "preuves_avant_interruption" not in sim["qualification"]
+
+
+def test_q3_les_preuves_sont_verifiees(q3_de_bout_en_bout):
+    """Q3, 4 : le délai du document n'est pas passé : chaque preuve est vérifiée et acceptée (C+ : la preuve est une preuve
+    conditionnelle, la dérivation positive tient ; la certification, elle, n'est pas dite positive par une preuve sous hypothèses)."""
+    _, sim, _ = q3_de_bout_en_bout
+    for e in sim["diagnostic"]["preuves_avant_interruption"]:
+        for p in e["preuves"]:
+            assert p["verificateur"] == "accepte", (e["notation"], p["verificateur"])
+            assert p["derivation"]["positive"] is True, (e["notation"], p["derivation"])
+            assert p["certification"]["positive"] is False, (e["notation"], p["certification"])
+
+
+def test_q3_la_sortie_interrompue_est_conforme_au_validateur(q3_de_bout_en_bout):
+    ref, sim, d = q3_de_bout_en_bout
+    assert valider_lignes(d, "q3", [ref, sim]) == [[], []]
+
+
+# --- requetes_index.qlf ---------------------------------------------------------------------------------------------
+
+def base_liee(dossier):
+    """Une base qui ne contient que des liens vers celle de la vraie, sans requetes_index.qlf ni son empreinte : le .qlf s'y
+    écrit, jamais dans la vraie base. Rend le dossier, ou saute si la base n'a pas requetes_index.pl."""
+    if not (Path(BASE) / "requetes_index.pl").exists():
+        pytest.skip("la base n'a pas requetes_index.pl")
+    b = dossier / "base"
+    b.mkdir()
+    for f in Path(BASE).iterdir():
+        if f.name.startswith("requetes_index.qlf"):
+            continue
+        (b / f.name).symlink_to(f.resolve())
+    return b
+
+
+def lancer_sur(base, *args):
+    t0 = time.perf_counter()
+    r = subprocess.run(["swipl", str(COMMANDE), "--base", str(base), *args], capture_output=True, text=True, cwd=RACINE, env=ENV,
+                       timeout=900)
+    r.duree = time.perf_counter() - t0
+    return r
+
+
+def test_le_qlf_de_requetes_index_est_ecrit_puis_reutilise_puis_regenere_s_il_est_perime(tmp_path):
+    """Le .qlf de requetes_index.pl : écrit dans le dossier de la base au premier chargement (la raison est dite sur la sortie
+    d'erreur), réutilisé au suivant (rien n'est dit), régénéré s'il est plus ancien que la source ; jamais un .qlf périmé en
+    silence. Les sorties des trois passages sont identiques, aux coûts près (mêmes faits, même ordre)."""
+    b = base_liee(tmp_path)
+    qlf, emp = b / "requetes_index.qlf", b / "requetes_index.qlf.empreinte"
+    p1 = lancer_sur(b, "--texte", TEXTE_FR)
+    assert qlf.exists() and emp.exists(), p1.stderr
+    assert "requetes_index.qlf périmé ou absent (qlf_absent)" in p1.stderr, p1.stderr
+    p2 = lancer_sur(b, "--texte", TEXTE_FR)
+    assert "requetes_index.qlf" not in p2.stderr, p2.stderr                    # réutilisé : rien à dire
+    antique = (b / "requetes_index.pl").stat().st_mtime - 3600           # un instant avant la date de la source
+    os.utime(qlf, (antique, antique))                                         # le .qlf plus ancien que la source
+    p3 = lancer_sur(b, "--texte", TEXTE_FR)
+    assert "plus_ancien_que_la_source" in p3.stderr, p3.stderr
+    assert qlf.stat().st_mtime > antique + 1800
+    docs = [json.loads(p.stdout) for p in (p1, p2, p3) if p.stdout.strip()]
+    if len(docs) == 3 and all(d["erreur"] is None for d in docs):           # le moteur 0.4 rend un document : mêmes sorties
+        assert sans_couts(docs[0]) == sans_couts(docs[1]) == sans_couts(docs[2])

@@ -15,7 +15,8 @@
                       terme_canonique/2,     % +Terme, -Atome
                       empreinte_terme/2,     % +Terme, -Sha256Hex
                       empreinte_ajout/3,     % +EmpreintePrecedente, +Jugements, -Empreinte  (la chaîne de l'historique)
-                      ordre_k/2              % +Terme, -Cle d'ordre (déterminisme de l'écriture)
+                      ordre_k/2,             % +Terme, -Cle d'ordre (déterminisme de l'écriture)
+                      ordonner_termes_k/2    % +ListeDeListesDeTermes, -Termes triés (le même ordre, sans les paires)
                     ]).
 :- discontiguous type/2, schema/3.
 :- use_module(library(lists)).
@@ -69,8 +70,12 @@ type(source_j, ressource(N)) :- atom(N).
 type(statut, S) :- memberchk(S, [proposee, attestee, rejetee]).
 type(espece, E) :- memberchk(E, [lexicalisation, inclusion, partie, alias, distinction, incompatibilite,
                                  restriction_de_selection, typique, alignement_concept,
-                                 hyperonymie, instance, hierarchie_documentaire]).
+                                 hyperonymie, instance, hierarchie_documentaire, exhaustivite]).
 type(terme, T) :- nonvar(T), ground(T), donnee(T).
+% un sens ouvert (docs/NOYAU_0_4.md, § 1.4) : le nœud ouvert(Id), sans aucun pas ; la liste des sens déclarés d'une relation d'espèce
+% `exhaustivite` (§ 1.3) est une liste de concepts et de sens ouverts
+type(ouvert_t, ouvert(I)) :- atom(I).
+type(sens_decl, T) :- type(un_de([atom, ouvert_t]), T).
 
 donnee(T) :- atom(T), !.
 donnee(T) :- integer(T), !.
@@ -91,7 +96,8 @@ schema(k, concept/5, [texte, atom, atom, prov, attrs]).
 % cle(Ressource, Version, IdOrigine, CleRecherche, CleVote)
 schema(k, cle/5, [atom, atom, atom, atom, atom]).
 % relation(Id, Espece, Arguments, Methode, Origine, Provenance)
-schema(k, relation/6, [texte, espece, liste(un_de([eref, atom, entier])), methode, origine, prov]).
+% Pour l'espèce `exhaustivite` (NOYAU_0_4.md, § 1.3), les arguments sont [Langue, Categorie, Cle, ListeDesSensDeclares]
+schema(k, relation/6, [texte, espece, liste(un_de([eref, atom, entier, liste(sens_decl)])), methode, origine, prov]).
 % alignement(Id, Ressource, VersionSource, IdOrigineEntree, Pivot, VersionPivot, Cible, Methode, Statut, Via)
 schema(k, alignement/10, [texte, atom, atom, atom, atom, atom, atom, methode, statut, liste(atom)]).
 % vote(Id, CleVote, Concept, Entrees, Familles, Statut)
@@ -104,6 +110,9 @@ schema(k, postulat/6, [texte, atom, atom, atom, liste(atom), liste(atom)]).
 schema(k, individu/3, [texte, atom, liste(atom)]).
 % regle_passage(Id, Version, Enonce, Justification, De, Vers, ContreExemples)
 schema(k, regle_passage/7, [texte, atom, atom, atom, atom, atom, liste(atom)]).
+% regle_exhaustivite(Id, Version, Enonce, Justification, Ressource, Langue, ContreExemples) : « les inventaires de cette ressource, dans cette
+% langue, sont complets » (NOYAU_0_4.md, § 1.3 ; arbitrage Q1, option B) ; qualifiée comme la règle de passage
+schema(k, regle_exhaustivite/7, [texte, atom, atom, atom, atom, atom, liste(atom)]).
 % regle_statut(Id, Version, Enonce)
 schema(k, regle_statut/3, [texte, atom, atom]).
 % k_nomme(Nom, Ressources, StatutsAdmis, Postulats, Perimetre, Mode)
@@ -123,14 +132,36 @@ schema(k, sens_ouvert_k/6, [texte, atom, atom, atom, texte, prov]).
 % ce que la vue du noyau recalculée par le chargeur demande en plus (§ 6.3) :
 schema(k, pivot_k/1, [texte]).
 schema(k, familles_editoriales_k/1, [liste(atom)]).
+% perimetre_restreint_k(Booleen) : la configuration déclare si le périmètre du K nommé est restreint, c'est-à-dire n'est pas l'intégralité de ses
+% ressources (NOYAU_0_4.md, point 13) : `true` pour un extrait (les configurations verticales, celle de la CI, tout extrait), `false` pour un K compilé sur
+% les ressources intégrales. Aucune valeur par défaut : une configuration qui ne le dit pas est refusée. Le chargeur le relit pour recalculer lexique_partiel_k/1.
+schema(k, perimetre_restreint_k/1, [bool]).
+type(bool, true).
+type(bool, false).
+% lexique_partiel_k(Langue) : dans cette langue, un mot sans sens/4 peut avoir des sens hors du périmètre du K (NOYAU_0_4.md, point 13) ; compilé pour chaque
+% langue que le noyau traite (protocole:langues/1), même sans fait dans le K, quand perimetre_restreint_k(true), jamais pour une autre langue ; lu par K:lexique_partiel/1
+schema(k, lexique_partiel_k/1, [atom]).
 schema(k, relation_individus_k/5, [texte, espece_i, texte, texte, atom]).
 % postulat_retenu_k(Postulat, ClesRetenues) : un postulat qui porte sur une clé retenue est retenu avec elle (§ 7.1, règle 3)
 schema(k, postulat_retenu_k/2, [texte, liste(atom)]).
-% mot_retenu_k(Categorie, CleRecherche, SensAttestes, SensNonAttestes) : un mot dont l'inventaire de sens n'est pas tout attesté
-% (§ 7.1, règle 2) : aucun sens visible du noyau ; fait de qualification seulement
-schema(k, mot_retenu_k/4, [atom, atom, liste(texte), liste(texte)]).
+% mot_retenu_k(Langue, Categorie, CleRecherche, SensAttestes, SensNonAttestes) : un mot dont l'inventaire de sens, DANS CETTE LANGUE
+% (NOYAU_0_4.md, E1), n'est pas tout attesté (§ 7.1, règle 2, mode attestees_seules) : aucun sens visible du noyau ; fait de qualification
+% seulement
+schema(k, mot_retenu_k/5, [atom, atom, atom, liste(texte), liste(texte)]).
+% ouvert_k(Langue, Categorie, CleRecherche, Id, Ressource, Provenance) : un sens ouvert visible (mode complet) : le nœud ouvert(Id), sans aucun
+% pas, jamais attesté ; il compte dans l'inventaire (NOYAU_0_4.md, § 1.4)
+schema(k, ouvert_k/6, [atom, atom, atom, texte, atom, prov]).
+% exhaustif_k(Langue, Categorie, CleRecherche, Source) : l'inventaire de cette clé, dans cette langue, est complet (§ 1.3). Source :
+% relation(Rel) (une relation d'espèce `exhaustivite`) | postulat(P, Rel) | regle(IdRegle) (une règle d'exhaustivité attestée)
+schema(k, exhaustif_k/4, [atom, atom, atom, source_x]).
+type(source_x, relation(R)) :- type(texte, R).
+type(source_x, postulat(P, R)) :- type(texte, P), type(texte, R).
+type(source_x, regle(R)) :- type(texte, R).
+% fondement_k(Fait, Fondement) : le fondement d'un fait visible (NOYAU_0_4.md, § 1.2) ; Fait : sens(Langue, Cat, Cle, Concept) | inclus(A, B) |
+% exhaustif(sens(Langue, Cat, Cle)) ; Fondement : attestee(Prov) | postulat(Id, Prov) | hypothese(Nature, Prov, conditions(Langue, Perimetre))
+schema(k, fondement_k/2, [terme, terme]).
 % sans_appui_k(Relation, Espece, Arguments, Statut, Etat, Nature)  Nature : connaissance_non_attestee | connaissance_contestee | rejet
-schema(k, sans_appui_k/6, [texte, espece, liste(un_de([eref, atom, entier])), statut, atom, atom]).
+schema(k, sans_appui_k/6, [texte, espece, liste(un_de([eref, atom, entier, liste(sens_decl)])), statut, atom, atom]).
 % alias_k(Cle1, Cle2, Source, Relation, Provenance), distincts_k(Cle1, Cle2, Source, Relation, Provenance)
 schema(k, alias_k/5, [atom, atom, atom, texte, prov]).
 schema(k, distincts_k/5, [atom, atom, atom, texte, prov]).
@@ -171,6 +202,7 @@ schema(manifeste, fichier/5, [texte, atom, texte, texte, entier]).
 schema(manifeste, index/4, [texte, atom, texte, entier]).
 schema(manifeste, regle_statut/3, [texte, atom, atom]).
 schema(manifeste, regle_passage/7, [texte, atom, atom, atom, atom, atom, liste(atom)]).
+schema(manifeste, regle_exhaustivite/7, [texte, atom, atom, atom, atom, atom, liste(atom)]).
 schema(manifeste, empreinte_jugements/1, [texte]).
 schema(manifeste, empreinte_configuration/1, [texte]).
 schema(manifeste, empreinte_code/1, [texte]).
@@ -196,18 +228,24 @@ schema(config, postulat/6, [texte, atom, atom, atom, liste(atom), liste(atom)]).
 schema(config, individu/3, [texte, atom, liste(atom)]).
 schema(config, relation_individus/5, [texte, espece_i, texte, texte, atom]).
 schema(config, regle_passage/7, [texte, atom, atom, atom, atom, atom, liste(atom)]).
+schema(config, regle_exhaustivite/7, [texte, atom, atom, atom, atom, atom, liste(atom)]).
 schema(config, regle_statut/3, [texte, atom, atom]).
 schema(config, k_nomme/6, [texte, liste(atom), liste(atom), liste(atom), atom, atom]).
 schema(config, ressource/6, [texte, atom, atom, texte, atom, atom]).
 schema(config, licence/5, [texte, atom, atom, atom, atom]).
+% les graines d'une extraction par graines de lemmes (outils/k/graines_iconclass.pl) : graine(Langue, Categorie, Lemme)
+schema(graines, graine/3, [atom, atom, atom]).
 % jugements écrits à la main, lus à part
 schema(jugements, jugement/10, [texte, terme, statut, source_j, methode_j, atom, atom, atom, atom, liste(atom)]).
 
 %!  terme_valide(+Fichier, +Terme, -Erreur)
-%   Erreur = [] si le terme est admis (foncteur/arité déclarés, types respectés), sinon la raison.
+%   Erreur = [] si le terme est admis (foncteur/arité déclarés, types respectés, terme CLOS), sinon la raison. Un terme de K est toujours
+%   clos (SPECIFICATION_K, INV-C2) : plusieurs types s'écrivent par unification de tête (methode, origine, loc, statut, bool, espece_i) et
+%   réussiraient sur une variable ; `non_clos` la refuse, pour tous les schémas (aucun fichier de K n'a de variable légitime).
 terme_valide(Fichier, T, Err) :-
     (   var(T) -> Err = variable
     ;   \+ callable(T) -> Err = non_appelable(T)
+    ;   \+ ground(T) -> Err = non_clos
     ;   functor(T, N, A),
         (   schema(Fichier, N/A, Types)
         ->  T =.. [_|Args],
@@ -218,7 +256,9 @@ terme_valide(Fichier, T, Err) :-
         ;   Err = terme_inattendu(N/A)
         )
     ).
-type_ok(Ty, Arg) :- catch(type(Ty, Arg), _, fail), !.
+% une erreur de ressource (pile, mémoire) n'est pas « le terme est mal typé » : elle est relancée, jamais convertie en refus de la donnée
+% (un refus INV-C2 sur une ligne bien formée, faute de mémoire, a masqué la vraie cause à l'échelle de l'AAT et de DBnary entiers)
+type_ok(Ty, Arg) :- catch(type(Ty, Arg), E, ( E = error(resource_error(_), _) -> throw(E) ; fail )), !.
 
 % --- l'écriture canonique ---------------------------------------------------------------------------------------------
 options_ecriture([quoted(true), ignore_ops(true), max_depth(0), spacing(standard), character_escapes(true)]).
@@ -232,11 +272,37 @@ empreinte_terme(T, Hex) :-
 % l'empreinte d'un état de l'historique : celle de la précédente et des jugements ajoutés (la chaîne ne se refait pas sans qu'on le voie)
 empreinte_ajout(Precedente, Jugements, H) :- empreinte_terme(ajout_de(Precedente, Jugements), H).
 
-% l'ordre d'écriture : par schéma puis ordre standard
-ordre_k(T, N-T) :- functor(T, F, A), findall(F/A, schema(k, F/A, _), L0), ( nth1(N, L0, F/A) -> true ; N = 9999 ).
+% l'ordre d'écriture : les termes d'un foncteur du schéma de k.pl d'abord (rang 1), puis ceux des autres foncteurs (rang 9999), chaque
+% groupe dans l'ordre standard des termes. (Ce n'est PAS un rang par foncteur selon l'ordre des clauses de schema/3 : le calcul d'origine,
+% `findall(F/A, schema(k, F/A, _), L0)` avec F et A déjà liés par le terme, ne retient que le foncteur du terme lui-même, d'où le rang 1.
+% Les k.pl et les empreintes déjà produits en dépendent : on garde ce comportement, un test le fixe.)
+:- dynamic ordre_cache/3.
+% (le rang d'un foncteur est calculé une fois : refaire le findall pour chaque terme coûte plus que tout le reste sur quelques
+% millions de termes)
+ordre_k(T, N-T) :-
+    functor(T, F, A),
+    (   ordre_cache(F, A, N0) -> N = N0
+    ;   (   schema(k, F/A, _) -> N0 = 1 ; N0 = 9999 ),
+        assertz(ordre_cache(F, A, N0)), N = N0
+    ).
+
+%!  ordonner_termes_k(+Listes, -Termes)
+%   Les termes de toutes les listes, dans l'ordre d'écriture : c'est exactement la concaténation des listes suivie de
+%   `maplist(ordre_k), msort, pairs_values`, sans la liste des paires `Rang-Terme` : les termes du schéma, triés ensemble dans
+%   l'ordre standard, puis les autres, triés de même (sur des millions de termes, les paires et la concaténation doublaient la mémoire).
+ordonner_termes_k(Listes, Termes) :-
+    termes_du_rang(Listes, 1, Schema0), msort(Schema0, Schema),
+    termes_du_rang(Listes, 9999, Autres0), msort(Autres0, Autres),
+    append(Schema, Autres, Termes).
+
+termes_du_rang([], _, []).
+termes_du_rang([L|Ls], R, Ts) :-
+    include(a_le_rang_(R), L, T1), termes_du_rang(Ls, R, T2), append(T1, T2, Ts).
+a_le_rang_(R, T) :- ordre_k(T, R-_).
 
 % --- les intermédiaires des jointures par tri et fusion (lignes `clé TAB terme`) ---------------------------------------
 schema(interm, ent/5, [atom, atom, atom, atom, liste(atom)]).     % entrée DBnary retenue : iri, étiquette, catégorie, catégorie dbnary, sens
+schema(interm, ent/6, [atom, atom, atom, atom, liste(atom), atom]).   % idem pour une entrée à plusieurs étiquettes : la sixième est l'identité de l'étiquette (IRI/forme)
 schema(interm, trad/4, [atom, atom, atom, atom]).                 % traduction : iri, entrée traduite, forme écrite, langue
 schema(interm, tr_lien/3, [atom, atom, atom]).                    % traduction retenue : iri, entrée, forme
 schema(interm, tr_sens/1, [atom]).                                % le sens que lie l'enrichissement

@@ -1,0 +1,539 @@
+# NOYAU 0.4 : le contrat (06/12/2026)
+
+**Statut.** Contrat d'implémentation de la version 0.4 du noyau, validée par la propriétaire le 06/12 (« je valide le passage à
+NOYAU 0.4 et l'introduction de `K:fondement/2`, sous réserve que son contrat soit précisément défini et testé »). Écrit par
+l'architecte formel ; il prolonge `docs/NOYAU.md` (0.3), qui reste en vigueur pour tout ce que ce texte ne modifie pas. Il sera
+fondu dans `docs/NOYAU.md` quand la tranche 1 sera implémentée, testée et revue. Les cas exécutables sont dans
+`tests/plunit/donnees_noyau04/cas_0_4.pl` ; le contre-exemple E3 dans `tests/plunit/donnees_noyau04/k_atomes_e3.pl`.
+
+## Les arbitrages de l'orchestrateur sur les trois questions de l'architecte (06/12)
+
+Ils restent dans le cadre des décisions de la propriétaire du 06/12 ; ce qui reste à la propriétaire est dit.
+- **Q1, l'exhaustivité d'un inventaire en production.** Le mécanisme est implémenté sous ses deux formes : une relation
+  `exhaustivite` par mot (option A) et une règle d'exhaustivité par ressource et par périmètre, qualifiée comme la règle de
+  passage (option B). **Aucune n'est attestée** : une attestation demande un relecteur humain nommé. Sans elle, une conclusion
+  lexicale porte `sens_inventorie` ; c'est la conséquence voulue de « l'exhaustivité éventuelle doit être une propriété
+  justifiée ». La mesure de couverture des sens, qui préparerait une règle B pour les noms anglais de WordNet, est faite ;
+  **le seuil et le relecteur restent à la propriétaire.** L'option C (`convention_d30`) ne sert qu'aux comparaisons avec 0.3,
+  et elle est affichée dans `K:version/1` et dans la sortie.
+- **Q2, les noms propres (tranche 2).** Option A : `nom/2` est un atome d'identité ; une clôture des désignations ne vient que
+  d'une désignation attestée exhaustive. L'option C (une règle de clôture qualifiée) attend une mesure ; B attend un cas réel.
+- **Q3, les preuves conditionnelles trouvées avant une interruption.** Option B : elles sont rendues dans
+  `diagnostic.preuves_avant_interruption`, vérifiées, avec la mention « calcul incomplet », hors de `codes`, de tout statut et
+  de toute mesure de rappel. Cela applique la demande de la propriétaire de conserver les résultats conditionnels (D32 tient :
+  le statut reste `incomplet`).
+
+## Les précisions de l'orchestrateur (06/12, après la lecture du banc de tests)
+
+Six points que le contrat laissait ouverts, relevés par l'ingénieur de tests ; ils valent pour les deux moteurs, le vérificateur et l'oracle.
+1. **L'arité.** `satisfaction:solutions_classees/5` et la vue du moteur de référence prennent les options en dernier argument,
+   dont `langue_requete(LQ)` (obligatoire) : `solutions_classees(K, G, Q, Options, Vue)`. La forme `/4` de 0.3 n'existe plus pour 0.4.
+2. **Les faits de `negation_non_etablie` (§ 3.3).** `Faits` compte aussi les faits `sens(…)` des deux nœuds du couple, quand ce sont
+   des faits de K non certains (même définition des faits d'un chemin qu'au § 3.1).
+3. **INC-4 (§ 2).** « Aucune `negation_non_etablie` de la preuve ne trouve de couple relié » se lit : pour chaque négation N dont
+   l'hypothèse `negation_non_etablie(L, A, Faits)` figure dans la preuve, en tenant pour certains les faits des hypothèses
+   `connaissance(…)` de la preuve, aucun couple (n, s) de N n'est relié par des pas certains ; sinon la preuve réunit des
+   hypothèses incompatibles.
+4. **Le sens témoin S0 d'une couverture (§ 3.2).** Il n'a pas de règle propre : il fait partie de l'appui
+   (`couverture(W, S0, Chemins)`), donc du rangement des candidats (nombre d'hypothèses, puis ordre standard de
+   (Hypothèses, Appui)) ; la première combinaison conjointe (INC-1) le fixe. Le cas c28 en découle.
+5. **Les raisons de rejet (§ 5).** Une nature changée en `lecture_sens` et une hypothèse `sens_suppose` en trop sont rejetées
+   par le contrôle `hypotheses` (V1 pour la nature, V5 pour l'ensemble).
+6. **INV-X1 (§ 1.3).** Lu à la lettre : un `exhaustif` de fondement `attestee` n'a que des membres de fondement `attestee` ; un
+   inventaire dont un membre est fondé par un postulat ne peut être déclaré exhaustif que par un postulat.
+
+## Corrections de l'orchestrateur après l'audit de sûreté (06/12)
+
+L'audit de sûreté de la tranche 1 a relevé deux contradictions du contrat avec les garanties de la propriétaire. Elles
+sont tranchées ici. Ce sont des corrections : elles ne décident rien de nouveau, elles appliquent le § 3.3 et la directive
+du 06/12 (« l'inventaire des sens n'est pas exhaustif sans justification »). Le texte d'origine de la précision 3 est
+gardé plus haut, pour l'histoire.
+
+7. **INC-4 remplace la précision 3 (lecture B).** La lecture littérale de la précision 3 se contredit. Elle ne regarde
+   que les pas, alors que, depuis la précision 2, une négation est « par connaissance » dès qu'un fait `sens` du couple est
+   incertain. Une `negation_non_etablie` devenait ainsi incompatible avec elle-même, même dans une preuve sans hypothèse
+   de connaissance. Cela contredit le § 3.3 (« ne retire aucune lecture »).
+   - **Nouvelle lecture.** Pour chaque négation N dont l'hypothèse `negation_non_etablie(L, A, Faits)` figure dans la
+     preuve, on tient pour certains les faits des hypothèses `connaissance(…)` de la preuve, et l'on recalcule le
+     classement de N selon le § 3.3. Si N devient **certaine** ou **possible par lecture**, la preuve réunit des
+     hypothèses incompatibles. « Relié » se lit donc au sens du § 3.3 : des pas `inclus` certains et des faits de sens
+     certains, quand ce sont des faits de K.
+   - **Pourquoi pas une lecture plus faible.** Une lecture qui ne rejetterait la preuve que si N devient certaine
+     garderait une preuve dont la dépendance à une lecture (`negation_autre_sens`) n'est pas déclarée. Une hypothèse
+     disparaîtrait, ce qui contredit G2.
+   - **Conséquence.** Une preuve sans hypothèse de connaissance ne déclenche jamais INC-4 au titre de ses négations non
+     établies.
+8. **INC-4 couvre aussi les prémisses des contraintes.** L'existence des entités citées par les justifications
+   `etablie(distinct(E1, E2))` et `nombre(E)` est une prémisse citée (§ 2 : « existence d'un porteur »). Elle ne doit pas
+   devenir niée de façon certaine sous les faits de connaissance de la preuve.
+9. **Un mot retenu n'est pas un repli exhaustif (§ 1.4, § 3.1 à 3.3).** En `attestees_seules`, un mot dont un sens est
+   non attesté, contesté ou ouvert n'a aucun `sens/4`. Le repli D20 en faisait un inventaire certainement exhaustif, si
+   bien que le mode conservateur concluait plus fort que `complet` : « un bat … pas de bat » donnait `contradictoire`, et
+   non `etablie_sous_hypotheses`. Or on sait qu'un tel inventaire n'est pas complet, puisque des sens ont été retirés.
+   - **K expose la retenue.** On ajoute la primitive `K:retenu(L, Cat, Mot)` : dans la langue L, des sens de Mot existent
+     dans les ressources mais ne sont pas visibles dans ce mode. Elle est vide en `complet` et dans l'adaptateur
+     historique sans option. Elle est définie pour chaque (langue, catégorie, clé) retenu en `attestees_seules`. K calcule
+     lui-même la clé, comme pour `sens/4`.
+   - **Le repli d'un mot retenu reste `mot(L, W)`, mais il n'est pas exhaustif.**
+     - Au § 3.2, il ajoute `sens_inventorie(O, W)` (nature `inventaire_non_exhaustif`).
+     - Au § 3.3, une négation qui le touche n'est pas certaine. Elle est **possible par lecture**
+       (`negation_autre_sens`) quand elle le serait si le repli était exhaustif.
+     - Aucune hypothèse de connaissance n'apparaît : le mode reste sans hypothèse de connaissance.
+   - Le repli d'un mot absent de toute ressource garde la règle D20 inchangée.
+   - **Vérification.** Le vérificateur recalcule `K:retenu/3` comme le reste.
+
+10. **Un mot retenu garde ses sens attestés (§ 1.4, INV-K4). Précision de la propriété du mode conservateur.** Le test de
+    propriété du point 9 a trouvé deux contre-exemples. Ils sont gardés comme cas (`test_noyau_04_audit.pl`, décalage 202,
+    cas 114 et 119).
+    - **Cas 114 : un défaut, corrigé ici.** Le texte dit « a chair … no coin » ; coin a un sens attesté c7, partagé avec
+      chair, et un sens proposé. En `attestees_seules`, coin était retenu et perdait *aussi* son sens attesté. La négation
+      ne touchait donc plus rien, et le statut était `etablie`. Avec la seule connaissance attestée, elle est pourtant
+      possible par lecture (`negation_autre_sens`). Le mode conservateur jetait ainsi une connaissance attestée.
+      **Correction :** en `attestees_seules`, un mot retenu garde ses sens attestés (et ses sens fondés par un postulat).
+      Il perd ses sens non attestés, contestés ou ouverts, ainsi que tout `exhaustif`, et il est déclaré `retenu/3`. Sans
+      `exhaustif`, les règles du § 3.2 et du § 3.3 suffisent :
+      - en R1, il ajoute `sens_inventorie` ;
+      - une négation qui le touche n'est jamais certaine.
+
+      Seul un mot retenu sans aucun sens visible prend le repli `mot(L, W)` non exhaustif du point 9.
+      **INV-K4** devient : un mot retenu n'a aucun `exhaustif/1`, et ses `sens/4` visibles sont tous certains.
+    - **Cas 119 : une différence légitime, pas un défaut.** Le texte dit « … pas de b1 » ; b1 n'a qu'un sens contesté, qui
+      atteint chair. En `complet`, la négation est possible par connaissance (`negation_non_etablie`). En `attestees_seules`,
+      b1 n'a aucun sens visible : la négation ne touche rien, et le statut est `etablie`.
+      - Cela suit la convention de toute la négation, depuis D20 et D30 : une négation ne touche que les atomes qu'un sens
+        connu relie. Un sens qui manque, comme un mot inconnu ou un inventaire non exhaustif en `complet`, n'est jamais
+        supposé relier.
+      - Le mode `attestees_seules` est conservateur pour les conclusions positives, qui n'emploient que la connaissance
+        attestée. Il ne l'est pas pour la négation : une connaissance incertaine absente ne peut pas affaiblir.
+      - Ajouter une connaissance incertaine ne peut qu'ajouter des hypothèses. C'est pourquoi `attestees_seules` peut être
+        plus fort que `complet` en présence d'une négation.
+    - **La propriété testée** devient :
+      - (b1) en `attestees_seules`, aucune négation n'est certaine à travers un mot retenu, et toute preuve qui emploie un mot
+        retenu en appui positif porte `sens_inventorie` ;
+      - (b2) sur un texte sans négation, le statut en `attestees_seules` n'est jamais plus fort que celui en `complet`.
+
+      La propriété d'origine (b), « jamais plus fort, même avec une négation », n'est pas une conséquence du contrat. Les
+      deux contre-exemples restent comme cas unitaires : 114 avec son attendu corrigé, 119 avec la différence déclarée.
+
+11. **L'ordre des preuves (§ 3.4, § 9).** L'audit du différentiel (06/12) a montré que les 27 désaccords entre la
+    référence et l'oracle venaient seulement de l'ordre des preuves dans `resultat/3`. Les trois composants donnent les
+    mêmes preuves.
+    - **Ordre d'une sortie.** Les preuves d'un résultat sont rendues dans l'**ordre standard des termes `preuve/6`**. C'est
+      l'ordre du moteur optimisé actuel. Le moteur de référence et l'oracle rangent leurs preuves de la même façon, et
+      « la première preuve » du § 9 est la première dans cet ordre.
+    - **Comparaison.** Le différentiel compare les ensembles de preuves entiers, puis l'ordre, en deux mesures distinctes.
+      Un accord sur la première preuve seule n'est plus un critère.
+12. **Les faits d'un chemin forment un ensemble (§ 3.1).** Quand le type T a le même mot et la même langue que
+    l'assertion, et que S0 = Sn, les faits `sens(LT,Cat,W,S0)` et `sens(LQ,Cat,T,Sn)` sont un seul et même fait. Il compte
+    une fois dans le nombre de faits non certains. Le chemin canonique est donc `[S0]`, et non un chemin plus long. C'est
+    la lecture de la référence ; le moteur optimisé et l'oracle sont corrigés en ce sens.
+
+13. **Un K à périmètre restreint n'a pas de repli exhaustif (§ 3.1 à 3.3, D20).** La qualification du 06/12
+    (`/home/user/donnees/bancs_phase1/v3/mesure_noyau04_c0db07c/`) a trouvé ce défaut de sûreté.
+    - **Le défaut.** Avec le K vertical (`perimetre(iconographie_fr)`), un mot anglais hors du périmètre n'a aucun
+      `sens/4`. Il prenait donc le repli D20, réputé exhaustif. On obtenait des `etablie` sans hypothèse par la seule
+      identité des mots :
+      - sa-015#2, que la référence dit faux ;
+      - 6 autres cas que la référence ne dit pas vrais.
+
+      Avec le K historique sans convention, les mêmes paires étaient conditionnelles ou faibles.
+    - **Pourquoi c'est une fermeture injustifiée.** Ce mot n'est absent du K que parce que le périmètre l'exclut, pas parce
+      qu'aucune ressource ne le connaît. Clore son inventaire est une fermeture sans information suffisante.
+    - **La primitive `K:lexique_partiel(L)`.** Un K déclare par elle que, dans la langue L, un mot sans `sens/4` peut avoir
+      des sens dans des ressources hors de son périmètre.
+      - Un K compilé dont le périmètre n'est pas l'intégralité de ses ressources la déclare pour chacune des langues traitées par le moteur (`protocole:langues/1` : fr, en), qu'elle y ait des faits ou non (une langue sans fait aurait sinon un repli D20 réputé exhaustif) :
+        le K vertical, le K de la CI, tout extrait.
+      - L'adaptateur historique et un K compilé sur les ressources intégrales ne la déclarent pas. Le repli D20 y reste
+        celui d'un mot absent de toute ressource.
+      - Un K qui ne la définit pas vaut `lexique_partiel` vide.
+    - **Le traitement.** Sous `lexique_partiel(L)`, le repli `mot(L, W)` d'un mot sans `sens/4` est traité comme celui d'un
+      mot retenu sans sens visible (point 9) :
+      - en R1, il ajoute `sens_inventorie(O, W)` ;
+      - une négation qui le touche est au plus possible par lecture.
+
+      Le vérificateur recalcule `lexique_partiel/1`.
+    - **Ce que ce point ne change pas.** Il ne change pas D20 pour un K intégral. La question plus générale, « le repli D20
+      d'un mot absent de toute ressource est-il un inventaire clos ? », est remontée à la propriétaire. Elle touche D20,
+      une décision de la propriétaire, et la directive du 06/12 sur la non-exhaustivité.
+14. **La signature d'un K suit son contenu, pas seulement sa version (§ 1.1, § 3.4 b).** La revue de sûreté du moteur
+    optimisé a montré qu'un K modifié sans changement de version gardait ses tables de session : un `etablie` au lieu
+    d'un `etablie_sous_hypotheses` sur un K construit pour l'essai. Aucun K du dépôt n'était dans ce cas.
+    - **La règle.** La signature d'un K, qui conditionne la validité de toute table de session, comprend sa version, ses
+      `lexique_partiel/1` et la génération de modification de chaque prédicat défini dans son module. Un `assertz` ou un
+      `retract` dans le module de K invalide donc ses tables, même à version égale.
+    - **L'obligation qui en découle.** Un K ne tient dans son module aucun mémo rempli pendant les requêtes ; un tel mémo
+      vit dans un module à part (pour `connaissances_k` : `connaissances_k_memo`). Sinon chaque requête changerait la
+      signature et viderait les tables, sans erreur mais sans mise en commun.
+    - **La limite.** Un K dont les règles lisent un autre module doit faire entrer l'état de ce module dans sa version.
+      L'adaptateur historique le fait : il met la génération de K03 dans sa version.
+    - **Les tables à clé non close.** Une table n'est lue ni écrite que pour une clé close : une clé à variable libre se
+      calcule sans table.
+
+## Lectures de l'orchestrateur sur la négation nue (07/12, après le banc `test_negation_nue_04`)
+
+Le banc de la négation nue (une négation d'un type sans coréférence : « pas de lionne ») a été écrit d'après le contrat.
+Cinq questions de lecture en sont sorties. Aucune ne change le contrat ; elles fixent sa lecture.
+
+- **N1. Un individu nommé n'échappe pas à une négation nue.** « Elsa, une lionne ; pas de lionne » : la négation nue
+  porte sur tout référent de sa classe (NOYAU.md, § 1.1), nommé ou non. La décision de la propriétaire du 06/12 (« un
+  individu nommé ne ferme pas le domaine ; le monde reste ouvert par défaut ») dit qu'un nom ne clôt pas le domaine des
+  individus. Elle ne dit pas qu'un individu nommé est soustrait à une négation que le texte énonce. Le texte est donc
+  contradictoire sur Elsa, comme sur tout référent.
+- **N2. La réfutation reste locale.** Le noyau réfute référent par référent (§ 4.4 de NOYAU.md, `refutation(Sigma, …)`) ;
+  il ne rend pas de réfutation globale (σ vide) pour une requête à variable. La réfutation globale du langage de
+  référence (`LANGAGE_REFERENCE.md`, § 3.13, D1) reste propre à ce langage. Les rapprocher serait un changement de
+  contrat, non décidé.
+- **N3. Le même mot polysémique, affirmé et nié, ne donne pas une négation certaine.** « un lion ; pas de lion », avec
+  deux sens non reliés : le couple des deux sens distincts n'est pas relié, donc la négation n'est pas certaine (§ 3.3,
+  « pour chaque couple (n, s) »). C'est la supervaluation de D30 : rien dans le texte n'établit que les deux occurrences
+  ont le même sens. Le statut est `etablie_sous_hypotheses` avec `negation_autre_sens`, non `contradictoire`.
+- **N4. INC-2 emploie la classe « certaine » du § 3.3.** « L'assertion de chaque occurrence, prise au sens S0, n'est pas
+  niée de façon certaine » : « de façon certaine » est la classe certaine du § 3.3, appliquée au nœud S0. « un puma ;
+  pas de félin » (félin exhaustif attesté) viole INC-2 au sens S0 du puma : le statut est `non_certifiee`.
+- **N5. Le contenu de `Partiel` n'est pas normatif.** NOYAU.md, § 4.4 en donne le sens (« quels atomes ont un appui
+  positif quelque part »), non le format. Il n'est pas testé et ne sert à aucune conclusion.
+
+## Les inclusions d'un K en mode `complet` (décision de l'orchestrateur, 07/12)
+
+Un K sans jugement (le K Iconclass) n'avait aucune inclusion : la règle de passage hyperonymie → inclusion y reste
+`proposee`, et le compilateur n'en tirait rien. Or le § 1.2 permet à tout fait visible, `inclus/2` et `sous/2` compris, le
+fondement `hypothese(…)`, et la directive du 06/12 veut qu'une connaissance incertaine devienne une hypothèse explicite.
+
+- **I1. En mode `complet`, une inclusion issue d'une règle de passage est compilée** dès que la relation et la règle ne
+  sont pas rejetées. Son fondement est la conjonction de leurs statuts : `attestee` si les deux sont attestées et non
+  contestées ; `connaissance_contestee` si l'une est contestée ; `connaissance_non_attestee` sinon ; aucun fait si l'une
+  est rejetée. La provenance cite la relation, et la règle quand elle n'est pas attestée.
+- **I2. Le statut de la relation se calcule d'abord par la règle des faits à plusieurs relations du § 1.2**, puis se
+  combine avec la règle. Une relation attestée et une autre rejetée pour le même pas donnent donc
+  `connaissance_contestee`, même sous une règle proposée : la contradiction n'est pas perdue.
+- **I3. Une inclusion hypothétique n'est jamais un pas certain** (§ 3.3) : elle ne relie rien pour une négation, ne
+  fonde aucune exhaustivité, et ne mène à aucune conclusion inconditionnelle.
+- **I4. En mode `attestees_seules`, rien ne change** : seules les inclusions à relation et règle attestées sont visibles.
+- **I5. Le validateur de K le contrôle de façon indépendante** : en mode `complet`, une inclusion dont la règle ou la
+  relation n'est pas attestée doit avoir un fondement hypothétique, sinon c'est une violation primaire.
+- Un jugement d'essai (`fixture_*`) qui atteste la règle, comme dans la verticale, n'est pas une validation scientifique :
+  ses conclusions restent marquées `usage(tests)`. Le K Iconclass n'en a aucun ; toutes ses conclusions qui passent par la
+  hiérarchie sont donc conditionnelles.
+
+## 0. Écarts à des textes existants, et pourquoi
+
+- **E1. `K:sens/3` devient `K:sens/4` (langue), et les inventaires sont par (langue, catégorie, mot)** (P4). Cela
+  remplace SPECIFICATION_K § 7.1, règles 2 et 5 (« l'union de toutes les langues »), **y compris en mode
+  `attestees_seules`** : « chair » (fr, la viande) ne rend plus « chair » (en) polysémique, ni retenu.
+- **E2. La lexicalisation sort de `K:sous/2`.** En 0.3, un chemin positif finit par un pas « sens → lemme » ; un lemme
+  est un atome sans langue, si bien que le sens français de « coin » (l'angle) atteint le type anglais `coin` (la
+  pièce). En 0.4, le dernier nœud d'un chemin appartient aux nœuds du type demandé, lus dans la langue de la requête
+  (§ 3.1). Même résultat en 0.3 dans une seule langue ; les K de test doivent être adaptés (§ 8).
+- **E3. Les « sens conceptuels » ne se reconnaissent plus à `integer/1`.** NOYAU § 2 (« les entiers que K lui donne »)
+  est faux pour un K dont les concepts sont des atomes (`'aat:…'`, `connaissances_k.pl`). Contre-exemple exécuté sur
+  0.3 (`essais/k_atomes.pl`) : `sens(n,w,1)`, `sens(n,w,'aat:9')`, `sous(1,t)`, `sous('aat:9',autre)` ; « un w » donne
+  `etablie` pour `type(x,t)` (D30 demande `sens_suppose`) et `inconnue` pour `type(x,autre)`. En 0.4 c'est K qui
+  déclare ses nœuds (`K:concept/1`), et `sens/4` ne rend jamais le mot lui-même : le repli D20 est fait par le noyau,
+  dans la langue (`mot(L, W)`).
+- **E4. Les hypothèses s'écrivent `hyp(Nature, Contenu)`** (forme proposée par INTERPRETATIONS § 5.5), et les
+  négations portent la langue de leur type : `negation_autre_sens(L, Atome)`.
+- **E5. SPECIFICATION_K se contredit** sur la nature d'une relation contestée : `connaissance_contestee` au § 3.3 (validé
+  le 29/11), `connaissance_non_attestee` au tableau du § 3.4. Ce contrat suit le § 3.3 (P2 nomme les deux natures) ;
+  le tableau du § 3.4 est à corriger.
+- **E6. La certitude D30 exige désormais une exhaustivité certaine** (P5) : 0.3 la supposait en silence. Sans
+  déclaration, un lien positif devient conditionnel (`sens_inventorie`) et une négation n'est que possible.
+- **E7. La limite déclarée « les `negation_autre_sens` ne sont pas confrontées entre elles »** (NOYAU § 2) est
+  levée pour une même occurrence niée (INC-3, G4). Certaines conclusions conditionnelles de 0.3 deviennent
+  `non_certifiee`.
+- **E8 (tranche 2). Les alias et distinctions passent des clés aux identifiants d'individus**, et `nom(X, Clés)`
+  devient un atome d'**identité** (« X est un individu que désignent ces clés ») : une égalité de clés ne donne plus
+  qu'une hypothèse de désignation (P6, P7). Conséquence : sans individus dans K, toutes les conclusions par nom
+  deviennent conditionnelles (question Q2).
+- Non repris ici : les autres propositions étiquetées « NOYAU 0.4 » (D41, signe de NC, raisonnement par cas,
+  supervaluation par points). D20 reste valide, mais seulement à l'intérieur d'une langue.
+
+## 1. L'interface K 0.4
+
+### 1.1 Primitives (tranche 1)
+
+| Primitive | Sens |
+|---|---|
+| `K:sens(L, Cat, Mot, N)` | dans la langue L, le mot Mot (catégorie `n`,`v`,`a`,`r`) a pour sens le nœud N ; K calcule lui-même la clé de recherche de Mot |
+| `K:retenu(L, Cat, Mot)` | dans la langue L, des sens de Mot existent dans les ressources mais ne sont pas visibles dans ce mode (point 9) ; vide en `complet` et pour l'adaptateur historique (un K qui ne la définit pas vaut vide) |
+| `K:lexique_partiel(L)` | dans la langue L, un mot sans `sens/4` peut avoir des sens hors du périmètre de K (point 13) ; déclarée, par un K compilé dont le périmètre n'est pas l'intégralité de ses ressources (`config(perimetre_restreint, true)`), pour chaque langue que le noyau traite (`protocole:langues/1`), qu'elle ait ou non des faits dans K, jamais pour une autre (INV-K6) ; vide pour l'adaptateur historique et un K intégral (un K qui ne la définit pas vaut vide) |
+| `K:concept(N)` | N est un nœud de la hiérarchie (identifiant de concept, ou sens ouvert `ouvert(Id)`) |
+| `K:sous(A, B)` | un pas vers un nœud plus général, utilisable par un lien positif ; jamais une lexicalisation |
+| `K:inclus(A, B)` | un pas d'inclusion sémantique ; `inclus(A,B) ⇒ sous(A,B)` |
+| `K:exhaustif(sens(L, Cat, Mot))` | l'inventaire `{N : sens(L,Cat,Mot,N)}` est complet |
+| `K:fondement(Fait, Fondement)` | le fondement d'un fait visible (§ 1.2) |
+| `K:perimetre(P)`, `K:version(V)` | le périmètre du K nommé ; la version (mode, périmètre et empreinte compris) |
+| `K:cle_de_nom/2`, `K:alias/2`, `K:distincts_documentes/3` | **inchangés en tranche 1** (sur des clés, attestés seulement) ; remplacés en tranche 2 (§ 6) |
+
+Un **fait** est l'un des termes `sens(L,Cat,Mot,N)`, `sous(A,B)`, `inclus(A,B)`, `exhaustif(I)`, et en tranche 2
+`designe(L,Cle,I)`, `alias(I1,I2)`, `distincts(I1,I2,Src)`. **Un pas (A,B) se nomme `inclus(A,B)` si `K:inclus(A,B)`,
+sinon `sous(A,B)`.**
+
+### 1.2 `K:fondement/2`
+
+`K:fondement(Fait, F)`, pour tout fait visible, a **exactement une** solution, F étant l'un de :
+- `attestee(Provenance)` : relation de statut effectif `attestée`, non contestée, sur jugements recevables (INV-Q1) ;
+- `postulat(IdPostulat, Provenance)` : postulat de référence déclaré par le K nommé (SPECIFICATION_K § 2.5) ;
+- `hypothese(Nature, Provenance, conditions(Langue, Perimetre))`, `Nature ∈ {connaissance_non_attestee,
+  connaissance_contestee}` ; pour une contestée, `Provenance` cite les jugements qui se contredisent.
+
+Un fait est **certain** si son fondement est `attestee/1` ou `postulat/2`. Un fait porté par plusieurs relations : 
+`attestee` si l'une l'atteste et qu'aucune n'est contestée ou rejetée ; `connaissance_contestee` si l'une est contestée,
+ou si l'une est attestée et une autre rejetée ; `connaissance_non_attestee` sinon ; invisible si toutes sont rejetées.
+`Langue` est celle du fait (`sens`, `designe`, `exhaustif`) ou `toutes` ; `Perimetre` est celui de `K:perimetre/1`.
+`Provenance` est un terme clos que K définit et que le noyau recopie sans l'interpréter. Un fait sans fondement, ou à
+deux fondements, est une **erreur** `fondement_absent(Fait)` / `fondement_multiple(Fait)`, jamais un repli.
+
+### 1.3 L'exhaustivité, fait justifié (P5)
+
+Un fait `exhaustif(sens(L,Cat,Mot))` n'est compilé que d'une source déclarée : une relation d'espèce nouvelle
+`exhaustivite` (arguments : langue, catégorie, clé, **liste des sens déclarés**) jugée comme toute relation (§ 3 de
+SPECIFICATION_K), ou un postulat du K nommé. Jamais de l'importation d'une ressource. Invariants vérifiés au chargement :
+- **INV-X1** : un `exhaustif` de fondement `attestee` n'a que des membres `attestee` ;
+- **INV-X2** : la liste déclarée égale l'inventaire compilé ; sinon le fait n'est pas compilé (violation rapportée) ;
+- **INV-K1** : `fondement/2` est total et fonctionnel sur les faits visibles ;
+- **INV-K2** : `inclus(A,B) ⇒ sous(A,B)` ;
+- **INV-K3** : aucun atome n'est à la fois un nœud (`concept/1`) et un mot qui a des sens dans une langue ;
+- **INV-K4** : un mot retenu (`retenu/3`) n'a aucun `exhaustif/1`, et ses `sens/4` visibles sont tous certains (point 10).
+
+### 1.4 Ce que compilent les modes, et l'adaptateur historique
+
+- **`attestees_seules`** (gardé, mode conservateur de référence, P8) : seuls les faits certains sont visibles ; un
+  (langue, catégorie, clé) dont un sens est non attesté, contesté ou ouvert est un mot retenu, **par langue** (E1) :
+  il ne garde que ses `sens/4` certains, n'a aucun `exhaustif` et est déclaré `retenu/3` (points 9 et 10 ; d'abord :
+  « n'a aucun `sens/4` »). `fondement/2` ne rend jamais `hypothese/3`. Une preuve faite avec lui n'a donc aucune hypothèse de
+  connaissance (un test le vérifie).
+- **`complet`** (nouveau) : toutes les relations non rejetées sont visibles, avec leur fondement. Un sens ouvert
+  (SPECIFICATION_K § 7.1 : une entrée sans lexicalisation non rejetée) est le nœud `ouvert(Id)`, sans aucun pas : il
+  n'atteint rien, mais il compte dans l'inventaire. Le rejet n'est compilé que comme trace.
+- **L'adaptateur du K historique** (`oedipamaas/k/adaptateur_historique.pl`, nouveau ; les fichiers
+  `connaissances_{commun,en,fr}.pl` restent figés) : `sens(en,…)` = les synsets (entiers) de WordNet, fondement
+  `attestee(prov(wordnet30, synset))` ; `sens(fr,…)` = les synsets de WOLF, `hypothese(connaissance_non_attestee,
+  prov(wolf, omw_1_4), conditions(fr, historique))` ; `sous`/`inclus` = `hyp` (`attestee`) et `ins`
+  (`postulat('historique:instance_vaut_inclusion', …)`) ; `concept(N) :- integer(N)` ; aucun `exhaustif`. Deux options,
+  pour la comparaison avec 0.3 seulement, que `K:version/1` affiche : `exhaustivite(convention_d30)` (chaque inventaire
+  non vide déclaré exhaustif par le postulat `'convention:d30_inventaire_clos'`) et `wolf(convention_d30)` (les sens de
+  WOLF fondés par le postulat `'convention:d30_wolf'`). **Avec les deux options, et une seule langue, 0.4 doit rendre la
+  vue de 0.3, à la forme des hypothèses près, sauf dans les cas INC-3** (test de régression ; tout autre écart est un
+  défaut, ou un écart à déclarer).
+
+## 2. Les hypothèses : liste fermée des natures, et incompatibilités
+
+| Contenu (dans `hyp(Nature, Contenu)`) | Nature | Quand (§ 3) |
+|---|---|---|
+| `sens_suppose(O, W, T)` | `lecture_sens` | R2 : un sens de W n'atteint pas T |
+| `negation_autre_sens(L, A)` | `lecture_sens` | une négation de A possible par lecture |
+| `sens_inventorie(O, W)` | `inventaire_non_exhaustif` | R1 sans exhaustivité déclarée de W |
+| `connaissance(Fait, Provenance, Conditions)` | `connaissance_non_attestee` / `connaissance_contestee` (celle de `K:fondement`) | un fait non certain d'un lien cité |
+| `negation_non_etablie(L, A, Faits)` | `connaissance_contestee` si l'un des `Faits` l'est, sinon `connaissance_non_attestee` | une négation de A possible par connaissance seulement |
+| `distinction_supposee(X, Y, N1, N2)` | `identite` | 0.3, inchangé |
+| `designation_supposee(O, Cle, Cles)` | `designation` | tranche 2 (§ 6) |
+| `negation_autre_designation(A)` | `designation` | tranche 2 (§ 6) |
+
+O est l'assertion de l'appui (l'occurrence), W son mot (langue LT), T le type demandé (langue LQ, ou nœud).
+
+**Incompatibilités** (liste fermée ; aucune preuve ne réunit des hypothèses incompatibles, G4) :
+- **INC-1** (une occurrence, un sens) : tous les liens cités d'une même occurrence ont le même sens témoin S0 (§ 3.2) ;
+- **INC-2** (lecture niée) : l'assertion de chaque occurrence, prise au sens S0 (`au_sens/3` de 0.3), n'est pas niée de
+  façon certaine ;
+- **INC-3** : `negation_autre_sens(L1,A1)` et `negation_autre_sens(L2,A2)` sont incompatibles s'il existe une négation N
+  qui touche les deux, dont l'inventaire du mot est certainement exhaustif, et dont chaque sens s inclut (par des pas
+  quelconques) tous les nœuds du type de A1 ou tous ceux du type de A2 ;
+- **INC-4** (connaissance supposée vraie) : en tenant pour certains les faits des hypothèses `connaissance(…)` de la
+  preuve, aucune prémisse citée (atome, assertion avec son mot, existence d'un porteur, événement d'un rôle) ne devient
+  niée de façon certaine, et aucune `negation_non_etablie` de la preuve ne trouve de couple relié (§ 3.3) ;
+- INC-5, INC-6 : tranche 2 (§ 6).
+
+## 3. Satisfaction et certification (tranche 1)
+
+### 3.1 Langues et nœuds
+
+`satisfaire(K, G, Q, Opts, R)` : LT est la langue de `doc(LT, _)` du graphe ; LQ est donnée par l'option obligatoire
+`langue_requete(LQ)` (absente : erreur `options_invalides`). Une variable de type T d'un atome se lit dans la langue de
+l'atome : LQ pour un atome de la requête, LT pour une assertion reformée avec son propre mot ou au sens (`base/3`,
+`au_sens/3`, existence).
+- `Sens(L, Cat, W)` = `{N : K:sens(L,Cat,W,N)}` s'il est non vide, sinon `{mot(L, W)}` (D20, dans la langue) ;
+- `Noeuds(L, Cat, T)` = `{T}` si `K:concept(T)` ; sinon `Sens(L, Cat, T)`.
+Un chemin `[S0,…,Sn]` : S0 ∈ Sens(LT,Cat,W), pas `K:sous`, Sn ∈ Noeuds(LQ,Cat,T), sans répétition. Ses **faits** : les
+pas (nommés au § 1.1), `sens(LT,Cat,W,S0)` et `sens(LQ,Cat,T,Sn)` quand ce sont des faits de K. Un nœud `mot(L,W)` n'a
+aucun fait. Le **chemin canonique** de S0 vers T est le plus petit dans l'ordre (nombre de faits non certains,
+longueur, ordre standard de la liste des nœuds) : une recherche de Dijkstra sur ces étiquettes le trouve (l'ordre est
+préservé par prolongement) ; les deux moteurs et l'oracle doivent rendre ce même chemin.
+
+### 3.2 Un lien positif et ses hypothèses (G1, G2)
+
+Pour un appui d'occurrence O, de mot W, vers le type T :
+- **R1 (couverture)** : chaque s ∈ Sens(LT,Cat,W) a un chemin vers T. Le lien est `couverture(W, S0, Chemins)`, un
+  chemin par sens (dans l'ordre standard des sens), dont celui de S0. Hypothèses : `connaissance(…)` pour chaque fait
+  non certain de **chacun** des chemins cités ; plus, si W n'est pas un repli `mot/2` : rien si
+  `exhaustif(sens(LT,Cat,W))` est certain, `connaissance(exhaustif(…), …)` s'il existe sans être certain,
+  `sens_inventorie(O, W)` s'il n'existe pas.
+- **R2 (lecture supposée)** : sinon. Le lien est `chemin(W, [S0,…,Sn])` ; hypothèses : `sens_suppose(O, W, T)` et
+  `connaissance(…)` pour chaque fait non certain du chemin cité.
+- Dans les deux cas, le **sens témoin** S0 d'une occurrence est le même pour tous ses liens d'une preuve (INC-1). Les
+  candidats d'un atome sont les couples (appui, S0), avec leurs chemins canoniques, rangés comme en 0.3 (nombre
+  d'hypothèses, puis ordre standard de (Hypothèses, Appui)).
+- Conséquence vérifiable : une preuve sans hypothèse de connaissance n'emploie que des faits certains (G1) ; un fait
+  non certain sur un chemin cité laisse toujours son hypothèse, où qu'il soit dans la chaîne (G2).
+
+### 3.3 La négation à travers une connaissance incertaine (G1, G3)
+
+Pour une assertion niée N de mot W' (langue LT), qui touche l'atome A de type T (langue L_A), au sens du § 1.1 de 0.3 :
+- **certaine** si : T est un nœud, ou `exhaustif(sens(L_A,Cat,T))` est certain (ou T est un repli `mot/2`) ; idem pour
+  W' ; chaque fait `sens` de Noeuds(L_A,Cat,T) et de Sens(LT,Cat,W') est certain ; et pour **chaque** couple (n, s) de
+  Noeuds × Sens, n atteint s par des pas `inclus` **certains** (ou n = s). Seule une négation certaine est un appui
+  négatif (valeur de Belnap, réfutation, contradiction, prémisse contestée, B3).
+- **possible par lecture** si elle n'est pas certaine et qu'un couple (n, s) est relié par des pas `inclus` certains,
+  ses faits de sens (quand ce sont des faits de K) étant certains : hypothèse `negation_autre_sens(L_A, A)` sur toute conclusion positive qu'elle
+  touche (l'atome, l'assertion citée avec son mot, l'existence d'un porteur, l'événement d'un rôle), comme en 0.3.
+- **possible par connaissance seulement** si aucun couple n'est relié ainsi mais qu'un couple l'est par des faits
+  quelconques : hypothèse `negation_non_etablie(L_A, A, Faits)`, où `Faits` est l'ensemble trié des faits non certains φ
+  tels qu'un couple (n, s) soit relié par un chemin passant par φ (calcul par accessibilité, indépendant du chemin).
+- Une négation possible ne réfute rien, ne contredit rien, n'ôte aucune prémisse et ne retire aucune lecture : G3.
+
+### 3.4 Statuts, valeur, interruption
+
+- **Le tableau des statuts (§ 4.4) ne change pas.** `etablie` = une solution certifiable sans **aucune** hypothèse,
+  connaissance comprise ; une hypothèse de connaissance donne `etablie_sous_hypotheses`. La valeur de Belnap compte
+  tout lien positif (quels que soient ses fondements) et les seules négations certaines : elle dit ce que le graphe
+  atteste relativement à K ; la certification dit sous quelles hypothèses.
+- **Le délai doux** (P9, fait en parallèle) : 0.4 n'ajoute que ceci. (a) K ne rattrape aucune exception
+  (`time_limit_exceeded` traverse `sens/4`, `fondement/2`, `exhaustif/1`) ; (b) les tables d'accessibilité et de chemins
+  canoniques, indexées par (K, relation, langue, classe de certitude), ne sont jamais réutilisées incomplètes après une
+  interruption (un test interrompt puis recalcule et compare) ; (c) un calcul interrompu ne rend `etablie` que pour une
+  solution sans hypothèse, entièrement certifiée, et jamais `etablie_sous_hypotheses` (D32) ; (d) le vérificateur n'est
+  jamais interrompu par le délai doux.
+
+## 4. La preuve 0.4
+
+```
+preuve(Id, [noyau('noyau 0.4'), connaissances(Vk), graphe(H), langues(LT, LQ)], Regime, Sigma, Justifications, Hypotheses)
+  Appui       appui(Assertion, Entite, Passage, Lien)
+  Lien        couverture(W, S0, [Chemin, …]) | chemin(W, Chemin) | egal | cle(C) | alias(C, Ca)    (tranche 1)
+              | designation(C, I0, [Chaine, …]) | designation_chaine(C, Chaine) | designation_par_cle(C)    (tranche 2)
+  Contrainte  comme en 0.3 ; en tranche 2, contrainte(documentaire(I1, I2, Source)) porte sur des identifiants
+  Hypotheses  [hyp(Nature, Contenu), …]   triées, sans doublon ; vide pour une preuve sans hypothèse
+```
+
+## 5. Le vérificateur (G5)
+
+`verificateur:verifier(K, G, Q, LQ, P, Verdict)` (la langue de la requête est un argument : il ne la lit pas dans la
+preuve). Il garde les contrôles 1 à 9 de 0.3 et **n'accepte qu'après avoir établi** :
+- **V1 forme** : chaque hypothèse est `hyp(Nature, Contenu)`, de nature dans la liste fermée et égale à celle que
+  dicte le contenu (§ 2 ; pour `connaissance/3`, celle de `K:fondement`) ;
+- **V2 versions** : `noyau('noyau 0.4')`, `K:version`, l'empreinte, `langues(LT, LQ)` avec LT = langue de `doc/2` et LQ
+  l'argument ;
+- **V3 liens** : chaque chemin cité est valide contre K (§ 3.1) ; une `couverture` a exactement un chemin par sens de
+  Sens(LT,Cat,W) recalculé, dont un qui part de S0 ; `couverture` si chaque sens a un chemin (recalculé), `chemin`
+  sinon ;
+- **V4 fondements** : pour chaque fait de chaque chemin cité, et pour `exhaustif`, `K:fondement` a une solution
+  unique ; s'il est `hypothese(Nat, Prov, Cond)`, la preuve contient `hyp(Nat, connaissance(Fait, Prov, Cond))` à
+  l'identique, et `Cond` a la langue du fait et `K:perimetre` ;
+- **V5 hypothèses exactes** : l'ensemble des hypothèses est **égal** à celui que demandent les liens cités (R1/R2), les
+  négations possibles recalculées (§ 3.3) et les contraintes : aucune manquante, aucune en trop (G2) ;
+- **V6 incompatibilités** : INC-1 à INC-4 (et INC-5, INC-6 en tranche 2) recalculées ;
+- **V7** : les négations « certaines » du contrôle 8 de 0.3 sont celles du § 3.3.
+Raisons de rejet ajoutées (noms des contrôles) : `langues`, `fondements`, `liens`, `hypotheses`, `incompatibilites`.
+**Banc de mutations, en plus de 0.3** (chacune rejetée) : hypothèse de connaissance retirée, au début, au milieu ou à la
+fin d'une chaîne ; nature changée (`non_attestee` ↔ `contestee`, ou en `lecture_sens`) ; provenance ou conditions
+changées ; `sens_inventorie` retiré ; un pas non certain remplacé par un pas inventé ; un chemin retiré d'une
+couverture ; une couverture réécrite en `chemin` + `sens_suppose` ; deux S0 pour une occurrence ; deux
+`negation_autre_sens` incompatibles ; un fait d'une autre langue ; `langues/2` changée ; une preuve de K `complet`
+présentée avec K `attestees_seules`.
+
+## 6. Tranche 2 : individus et noms propres
+
+**Primitives** (elles remplacent `alias/2` et `distincts_documentes/3` sur des clés) :
+`K:cle_de_nom(Nom, Cle)` (recherche de candidats seulement) ; `K:designe(L, Cle, I)` (dans L, Cle est un nom de
+l'individu I) ; `K:alias(I1, I2)` (deux identifiants d'un même individu ; clos par le noyau, D33) ;
+`K:distincts(I1, I2, Source)` ; `K:exhaustif(designe(L, Cle))` ; chacun avec son fondement. Le compilateur tire
+`designe` de `individu(Id, Source, Noms)` (pour chaque langue du K nommé, faute de langue du nom), et `alias`/
+`distincts` de `relation_individus/5`, **sans plus filtrer par clé ambiguë** (`cle_ambigue_k` devient un rapport).
+Invariant **INV-K5** : aucun alias certain entre deux individus certainement distincts.
+
+**`nom(X, Ks)` est un atome d'identité.** Pour l'assertion `nom(A, E, Nom, P)` de la classe σ(X), C = cle_de_nom(Nom) :
+Dom = `{I : designe(LT,C,I)}` ; Cibles = `{J : designe(LQ,Kq,J), Kq ∈ Ks}`. Une chaîne relie I ∈ Dom à J ∈ Cibles par des
+pas `alias` (dans les deux sens). Comme au § 3.2 :
+- **R1** : Dom non vide et chaque I a une chaîne ; lien `designation(C, I0, Chaines)` ; hypothèses de connaissance de
+  chaque chaîne ; **et `designation_supposee(A, C, Ks)` sauf si `exhaustif(designe(LT,C))` est certain** (monde ouvert
+  par défaut, P7) ;
+- **R2** : sinon, s'il y a une chaîne : `designation_chaine(C, Chaine)`, `designation_supposee(A, C, Ks)` et ses
+  hypothèses de connaissance ;
+- **par la clé** : si C ∈ Ks et ni Dom(LT,C) ni Dom(LQ,C) ne sont certainement exhaustifs non vides :
+  `designation_par_cle(C)`, **toujours** avec `designation_supposee(A, C, Ks)`. Une égalité de clés n'est jamais une
+  preuve d'identité (P6).
+- **Négation d'un nom** : certaine si, pour chaque clé de Ks (D24), Dom(LT,C') et Cibles sont certainement exhaustifs et
+  non vides et chaque couple certainement alias ; possible sinon (un couple relié, ou C' ∈ Ks) :
+  `negation_autre_designation(A)`. La prémisse d'un appui de nom n'est contestée de façon certaine que par un nom nié de
+  la classe de **même forme d'origine** ; de même clé seulement : `negation_autre_designation(nom(R,[C]))`.
+- **Distinction documentaire certaine** entre deux classes : les noms admissibles (0.3 : de l'auteur, porteur présent,
+  non contestés, D50) de chacune ont une désignation certainement exhaustive et chaque couple de candidats est
+  certainement `distincts` (aux alias certains près), et D26 vaut sur les candidats (aucun nom porté par l'une n'a un
+  candidat relié, par des alias quelconques, à un candidat de l'autre). **Seule elle réfute `meme`** (fondement
+  `documentaire(Source)`) ou donne (1,1) dans une classe. Une distinction seulement possible ne réfute rien ; un `meme`
+  qu'elle touche est vrai sous `negation_autre_designation(meme(X,Y))`. `distincts(X,Y)` : établie, documentaire
+  certaine, sinon `distinction_supposee` (aucune clé commune et aucun candidat relié).
+- **INC-5** : deux `designation_supposee` d'occurrences d'une même classe dont les candidats retenus n'ont aucun
+  individu relié (alias quelconques) ; **INC-6** : deux classes que la preuve tient pour distinctes
+  (`distinction_supposee` ou documentaire) dont les désignations supposées ne retiennent qu'un même individu.
+
+## 7. Le protocole JSON (version 1.1)
+
+`"raisonneur": "noyau-0.4"`, `"protocole": "1.1"` (champs ajoutés et vocabulaire étendu : version mineure). Ajouts :
+`versions.k_mode` (`attestees_seules` | `complet` | `historique` avec ses options), `versions.langues` (`{"texte":…,
+"requete":…}`). Chaque hypothèse : `{"nature", "contenu"}`, et pour une connaissance `"fait"`, `"provenance"`,
+`"conditions"`. Natures (liste fermée) : `lecture_sens`, `inventaire_non_exhaustif`, `connaissance_non_attestee`,
+`connaissance_contestee`, `identite`, `designation`. Au niveau du code : `qualification.connaissances_non_attestees` et
+`connaissances_contestees` deviennent des listes (les faits des hypothèses de ses preuves ; `null` reste réservé à
+`noyau-0.3`) ; `qualification.postulats` (nouveau) liste les postulats employés par ses preuves (une conclusion par
+convention reste identifiable). Exploitabilité inchangée : un `conditionnel` n'est jamais exploitable automatiquement.
+
+Champ facultatif : `versions.reglages.index_perime` (chaîne non vide), présent seulement quand la commande a servi, par la dérogation
+`OEDIPAMAAS_INDEX_PERIME=accepter`, une chaîne de la base (libelles_lus, definitions_index, requetes_index) que le code chargé n'a pas produite (la chaîne dit quels maillons et pourquoi) ; absent
+sinon. Un client qui ne le connaît pas l'ignore (champ ajouté : version mineure). Voir `docs/INSTALLATION.md`.
+
+## 8. Les tranches
+
+**Tranche 1** (langue, `fondement/2`, exhaustivité ; `sens`, `sous`, `inclus`).
+- Fichiers : `socle/satisfaction.pl`, `socle/satisfaction_reference.pl`, `socle/verificateur.pl` (§ 3 à 5) ;
+  `socle/codage.pl` (LT de `doc/2`, LQ de `requete_compilee/8` ; index par langue sur tous les faits visibles) ;
+  `socle/inclusion.pl` (K⁺ : ses mots `$noeud:T` exhaustifs et attestés) ; `k/compiler.pl`, `k/connaissances_k.pl`,
+  `k/commun_k.pl` (`modes_connus([attestees_seules, complet])`), `k/format_k.pl`, `k/valider.pl` (INV-X1, X2, K1 à K4) ;
+  `k/adaptateur_historique.pl` (nouveau) ; `socle/protocole.pl`, `socle/sortie_noyau.pl` ; `tests/oracle/oracle_noyau.py`,
+  `tests/oracle/differentiel.py` ; les K de test (adaptés : `sens/4` = les sens conceptuels de 0.3, tout attesté et
+  exhaustif) ; `tests/plunit/test_noyau_04.pl` (les cas), générateurs étendus (deux langues, homographes, fondements et
+  exhaustivités tirés).
+- Invariants testés : (i) avec un K tout certain, exhaustif et sans langue, la vue 0.4 égale la vue 0.3 hors INC-3 ;
+  (ii) G1 : une preuve sans `connaissance`/`negation_non_etablie` n'emploie que des faits certains ; (iii) G3 : toute
+  substitution fausse sous K l'est encore sous K privé de ses faits non certains ; (iv) `attestees_seules` ⇒ aucune
+  hypothèse de connaissance ; (v) vues identiques des deux moteurs et de l'oracle ; (vi) banc de mutations (§ 5).
+- Inchangé : le graphe et `assertions.pl`, la syntaxe des requêtes, § 1.1, Belnap, le tableau des statuts, le budget,
+  D31, les noms (règles 0.3, clés attestées seulement).
+
+**Tranche 2** (individus et noms propres). Fichiers : les mêmes moteurs et le vérificateur (§ 6), `k/compiler.pl`
+(`designe`, alias et distinctions sur identifiants), `k/connaissances_k.pl`, l'adaptateur (aucun individu ; option
+`individus(convention_cle)` : un individu `cle(C)` par clé, désignation exhaustive par postulat, pour la comparaison
+seulement), `codage.pl` (index des noms par candidats), `inclusion.pl` (`$cle:C` désigne exhaustivement `$ind:C`),
+l'oracle. Invariant : sans individus ni convention, aucune conclusion par nom n'est sans hypothèse.
+
+## 9. Les mesures attendues (agent de qualification ; bancs de développement seulement)
+
+- **Par langue LT** (fr, en) et par mode de K : nombre de codes `etablie` (inconditionnels) et
+  `etablie_sous_hypotheses` (conditionnels) de la condition suffisante ; pour les conditionnels, la **signature** de la
+  première preuve (ensemble de ses natures), comptée par signature ; les faits non certains les plus fréquents, par
+  ressource de provenance ; le nombre d'occurrences de mots ayant au moins un `sens/4` (ce que le mode `complet` rend
+  utilisable en français).
+- **Attribution d'une omission** (un code de la référence non `etablie`), première règle qui s'applique :
+  1. compilation non `compilee` → **compilation des définitions** ;
+  2. `etablie_sous_hypotheses` → par nature : `connaissance(sens…)` → **lexicalisation** ; `connaissance` d'un pas, d'un
+     alias, d'un `exhaustif`, ou `inventaire_non_exhaustif` → **connaissances** ; `lecture_sens`, `designation` →
+     **désambiguïsation** ; `identite` → **représentation** ; plusieurs natures : chaque cause est comptée, et le cas
+     est compté « mixte » ;
+  3. `incomplet` → **inférence** (budget, délai) ; `contradictoire`, `ecartee` → **négation**, revue à la main ;
+     `non_certifiee` dont les sélections tombent sur INC-1 à INC-4 → **désambiguïsation** ;
+  4. `inconnue` : pour chaque atome manquant de `partiel` : aucune assertion de la bonne sorte sur un référent présent →
+     **lecteur** ; une assertion dont le mot n'a aucun `sens/4` dans LT → **lexicalisation** ; un mot dont aucun sens
+     n'atteint le type → **connaissances** ; aucun atome manquant (les appuis existent, la structure manque) →
+     **représentation**.
+  Contre-épreuve facultative : rejouer avec l'enveloppe de diagnostic `k_tout_certain` (tout fait certain, tout
+  inventaire exhaustif ; jamais en production) ; un code qui y devient `etablie` a pour cause le statut des
+  connaissances. Les mesures défavorables sont gardées ; aucune référence scellée n'est lue.

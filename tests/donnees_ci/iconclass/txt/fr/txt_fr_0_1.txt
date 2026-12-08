@@ -1,0 +1,68 @@
+1|Religion et Magie
+11|Religion chrétienne
+11D|le Christ
+11D3|le Christ adulte
+11D32|types particuliers du Christ adulte (non accompagné d'autres personnes)
+11D328|types du Christ adulte (seul)
+11D3281|Christ en femme
+11D3283|le Christ en ange
+11D33|le Christ adulte en compagnie d'autres personnes (représentations non narratives)
+11D331|le Christ adulte avec Marie
+11D3311|le Christ et Marie en époux et épouse
+11F|la Vierge Marie
+11F2|Marie (sans l'enfant Jésus)
+11F24|figures assises de Marie (seule)
+11F243|Marie et la licorne
+11G|anges
+11G1|les neuf choeurs des anges, l'hiérarchie des anges
+11G19|ange(s) mineur(s)
+11G192|ange(s) en adolescent(s) ou adulte(s)
+11G1926|ange(s) avec d'autres objets, p.ex. des armes
+11G2|activités des anges (au ciel)
+11H|saints
+11H(...)|saints (avec NOM)
+11H(FOURTEEN HOLY HELPERS)|groupe des quatorze saints auxiliaires ('Vierzehnheiligen') : Acace, Barbe, Blaise, Catherine, Christophe, Cyriaque, Denis, Erasme, Eustache, Georges, Gilles, Marguerite, Pantaleon, Vital
+11H(GEORGE)|Georges, guerrier martyr; attributs possibles : bannière (croix rouge en champ blanc), croix (rouge), dragon, cheval (blanc), lance brisée, bouclier (marquée d'une croix), épée
+11H(JEROME)|Jérôme, moine et ermite, attributs possibles : livre, chapeau de cardinal, crucifix, sablier, lion, tête de mort, caillou
+11I|prophètes, sibylles, évangélistes, Docteurs de l'Église; personnages de la Bible (hors du contexte biblique)
+11I3|les douze apôtres (en groupe), généralement avec des livres ou des rouleaux (hors du contexte biblique)
+11I4|les évangélistes, généralement tenant des livres ou des rouleaux (hors du contexte biblique)
+11I42|les quatre symboles des évangélistes, 'les Bêtes de l'Apocalypse'
+11I426|le Tétramorphe : figure humaine à quatre ou six ailes
+11I4261|Tétramorphe : figure humaine à quatre têtes différentes, celle d'un homme, d'un boeuf, d'un d'aigle et d'un lion
+11I5|Docteurs (Pères) de l'Église
+11I51|les quatre Docteurs (Pères) de l'Église latine ensemble : Ambroise (généralement en évêque), Jérôme (généralement en cardinal), Augustin (généralement en évêque), Grégoire le Grand (généralement en pape)
+11P|l'Église (en tant qu'institution)
+11P1|représentations allégoriques et symboliques ~ l'Église et la Religion
+11P11|l'Église personnifiée, 'Ecclesia', généralement avec calice et bannière
+11P112|'Ecclesia' en épouse du Christ (de l'Agneau), 'Ecclesia sponsa Dei', 'sponsus-sponsa'
+11P3|structure, dignitaires, religieux et autres préposés du culte des Églises et institutions apparentées
+11P31|structure, dignitaires, religieux et autres préposés du culte de l'Église catholique (apostolique et romaine); le clergé en général
+11P312|l'Église catholique : l'hiérarchie d'ordre
+11P3121|prêtre (Église catholique)
+11P315|ordres monastiques, la vie monacale ~ Église catholique
+11P3153|la vie conventuelle
+11P31531|hiérarchie conventuelle
+11P315311|abbé
+11P34|structure ~ Églises protestantes
+11P342|organisations, assemblées, etc. des Eglises protestantes
+11P36|structure ~ mouvements en marge de l'Église
+11P361|sectes chrétiennes
+11P3612|organisations, assemblées, etc. ~ sectes chrétiennes
+11Q|le culte de Dieu
+11Q2|prière (intime); 'Oratione', 'Preghiere', 'Preghiere a Dio' (Ripa)
+11Q21|une personne en prière
+11Q3|vie et pratiques ascétiques
+11Q33|retraite dans un lieu désert ~ vie ascétique
+11Q331|anachorète, ermite
+11Q4|mysticisme
+11Q41|contemplation
+11Q6|coutumes pieuses
+11Q61|placer un 'ex-voto'
+11Q611|'ex-voto', image votive ou objet votif
+13|magie, croyances supra-naturelles, occultisme
+13A|phénomènes généraux ~ magie et croyances supra-naturelles (esprits, revenants, etc.)
+13A1|esprits, revenants, fantômes
+13B|sorcellerie
+13B4|sorcier(ière)s à l'ouvrage
+13B46|rendre des choses ou des personnes invisibles

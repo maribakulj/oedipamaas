@@ -1,9 +1,9 @@
 /*  Tests de l'inclusion des requêtes (inclusion.pl ; docs/NOYAU.md, § 8), sans aucune donnée : les attendus sont
     écrits d'après la définition de l'inclusion (Q1 ⊆ Q2 : tout modèle de Q1 établit Q2).  */
-:- use_module('../../oedipamaas/socle/inclusion').
+:- use_module('../../oedipamaas/socle/inclusion', []).      % inclusion/5, comparer/5 : adaptation_04.pl
 :- use_module('../../oedipamaas/socle/requetes').
 :- use_module(connaissances_essai).
-:- use_module('../../oedipamaas/socle/satisfaction').
+:- use_module(adaptation_04).                  % 0.3 -> 0.4 : K adapté, langue_requete(fr) (adaptation_04.pl)
 :- consult(test_noyau_semantique).          % graphe_cas/2
 :- use_module(library(plunit)).
 :- use_module(library(random)).
@@ -67,8 +67,10 @@ test(lexicalisation_ne_transmet_pas_la_negation) :-
     temoin([entite(e1, fauve, p_1), entite(e2, felin, p_2), neg(e2)], type(v(x), fauve), etablie),
     temoin([entite(e1, fauve, p_1), entite(e2, felin, p_2), neg(e2)], type(v(x), felin), contradictoire),
     k(K), inclusion(K, aucune, requete(a, type(v(x), fauve)), requete(b, type(v(x), felin)), non(negation(_, felin))).
-test(le_type_n_est_pas_le_mot) :-             % le mot « lionne » a le sens 1001 ; le type lionne, non
-    cmp(type(v(x), lionne), type(v(x), 1000), incomparables(_, _)),
+test(le_type_n_est_pas_le_mot) :-             % le mot « lionne » a le sens 1001 ; le type lionne, non (en 0.3)
+    % ÉCART E3 (NOYAU 0.4, § 0 et § 3.1) : sens/4 ne rend plus le mot lui-même ; Noeuds(fr, n, lionne) = Sens = {1001} : le type
+    % lionne est le nœud 1001, qui est sous 1000 : « incluse » (0.3 : « incomparables », le type étant le nœud-mot « lionne »)
+    cmp(type(v(x), lionne), type(v(x), 1000), incluse),
     cmp(type(v(x), 1001), type(v(x), 1000), incluse).
 test(types_entiers_reflexifs) :- cmp(type(v(x), 1000), type(v(x), 1000), equivalentes).
 test(insatisfaisable_indeterminee) :-

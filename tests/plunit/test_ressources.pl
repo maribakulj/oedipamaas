@@ -1,9 +1,9 @@
 /*  Une exception de ressource (budget d'inférences, limite de temps) n'est jamais un verdict (contrôle indexé /
     exhaustif du lot 1, 27/11) : le vérificateur la relance au lieu de rejeter la preuve, le comparateur au lieu de
     rendre « indéterminé ».  */
-:- use_module('../../oedipamaas/socle/satisfaction').
-:- use_module('../../oedipamaas/socle/verificateur').
-:- use_module('../../oedipamaas/socle/inclusion').
+:- use_module(adaptation_04).                  % 0.3 -> 0.4 : K adapté, langue_requete(fr) (adaptation_04.pl)
+:- use_module('../../oedipamaas/socle/verificateur', []).   % verifier/5 : adaptation_04.pl
+:- use_module('../../oedipamaas/socle/inclusion', []).      % inclusion/5, comparer/5 : adaptation_04.pl
 :- use_module(connaissances_essai).
 :- use_module(library(plunit)).
 :- encoding(utf8).
