@@ -556,6 +556,145 @@ cas04(t2_08_abel_cain_meme_non_refute, 2, [p7, g3], k2, complet, en, en,
       attendu(inconnue, sans_objet),
       'désignations non closes : la distinction de K n est que possible et ne réfute rien').
 
+% -----------------------------------------------------------------------------------------------------------------
+% Arbitrage de la tranche 2 (docs/NOYAU_0_4.md, « Arbitrage de la tranche 2 (orchestrateur, 14/12) » et § 6 réécrit). Attendus
+% écrits d'après le contrat : A (une liste de clés est une disjonction, D24), E1 (la prémisse d'un appui de nom est l'atome
+% nom(R,[C]) lu dans LT, niée par la règle de négation d'un nom), E2 (INV-K4 étendu aux désignations), C (INC-5 sur le contenu des
+% hypothèses).
+% -----------------------------------------------------------------------------------------------------------------
+% Pierre et Paul (fr), clos, sans lien entre eux
+k04(k2_pp, [att(designe(fr,'PIERRE',i_pierre)), att(exhaustif(designe(fr,'PIERRE'))),
+            att(designe(fr,'PAUL',i_paul)), att(exhaustif(designe(fr,'PAUL')))]).
+% Jésus et Christ en français, chacun clos ; alias attesté ; Barabbas clos, sans lien
+k04(k2_jcb_fr, [att(designe(fr,'JESUS',i_jesus)), att(exhaustif(designe(fr,'JESUS'))),
+                att(designe(fr,'CHRIST',i_christ)), att(exhaustif(designe(fr,'CHRIST'))),
+                att(alias(i_jesus,i_christ)),
+                att(designe(fr,'BARABBAS',i_barabbas)), att(exhaustif(designe(fr,'BARABBAS')))]).
+k04_variante(k2_jcb_fr_prop, k2_jcb_fr, [att(alias(i_jesus,i_christ))], [prop(alias(i_jesus,i_christ))]).
+% Jean (fr) : clôture par postulat sur {i_a, i_b}, i_b seulement proposé ; John (en) clos ; i_a = i_x
+k04(k2_jean_post, [post(conv_jean, exhaustif(designe(fr,'JEAN'))), att(designe(fr,'JEAN',i_a)), prop(designe(fr,'JEAN',i_b)),
+                   att(designe(en,'JOHN',i_x)), att(exhaustif(designe(en,'JOHN'))), att(alias(i_a,i_x))]).
+% David et Goliath ouverts, certainement distincts
+k04_variante(k2_dg_ouvert, k2, [att(exhaustif(designe(en,'DAVID'))), att(exhaustif(designe(en,'GOLIATH')))], []).
+
+% A : « Paul, pas Pierre » ; nom(X, [PIERRE, PAUL]) : PAUL n'est touché par rien, la liste (disjonction) reste vraie
+cas04(t2_09_liste_paul_pas_pierre, 2, [p6, d24], k2_pp, complet, fr, fr,
+      [entite(e1, homme, p_1), nom(n1, e1, paul, p_2), nom(n2, e1, pierre, p_3), neg(n2)], requete(q, nom(v(x), ['PIERRE', 'PAUL'])),
+      attendu(etablie, []),
+      'A : une liste de clés est une disjonction ; la négation de Pierre ne touche pas Paul : l atome est intact').
+cas04(t2_10_liste_david_pas_goliath, 2, [p6, d24], k2, complet, en, en,
+      [entite(e1, homme, p_1), nom(n1, e1, david, p_2), nom(n2, e1, goliath, p_3), neg(n2)], requete(q, nom(v(x), ['DAVID', 'GOLIATH'])),
+      attendu(etablie, []),
+      'A : même statut que la disjonction du cas suivant').
+cas04(t2_11_disjonction_david_pas_goliath, 2, [p6, d24], k2, complet, en, en,
+      [entite(e1, homme, p_1), nom(n1, e1, david, p_2), nom(n2, e1, goliath, p_3), neg(n2)],
+      requete(q, ou([nom(v(x), ['DAVID']), nom(v(x), ['GOLIATH'])])),
+      attendu(etablie, []),
+      'A : nom(X,[K1,K2]) et ou([nom(X,[K1]),nom(X,[K2])]) ont le même statut').
+% A : DEUX n'est touché par rien (aucun nom nié de la classe ne le touche, K sans individu) ; l'atome reste intact
+cas04(t2_12_liste_deux_pas_trois_k_sans_individu, 2, [p7, d24], k2, complet, en, en,
+      [entite(e1, homme, p_1), nom(n1, e1, trois, p_2), neg(n1), nom(n2, e1, deux, p_3)], requete(q, nom(v(y), ['DEUX', 'TROIS'])),
+      attendu(etablie_sous_hypotheses, [hyp(designation, designation_supposee(n2, 'DEUX', ['DEUX']))]),
+      'A : aucune negation_autre_designation. REQUALIFIÉ (arbitrage 2, suite, f87452e) : l appui passe par UNE clé Kq et l hypothèse s écrit avec [Kq] ; ancien attendu : designation_supposee(n2, DEUX, [DEUX, TROIS])').
+% E1 : K, par ses seuls faits certains (Jésus = Christ, désignations closes), nie la prémisse nom(e1,[JESUS])
+cas04(t2_13_premisse_niee_par_k_liste, 2, [p6, e1], k2_jcb_fr, complet, fr, fr,
+      [entite(e1, homme, p_1), nom(n1, e1, jesus, p_2), nom(n2, e1, christ, p_3), neg(n2)], requete(q, nom(v(x), ['JESUS', 'BARABBAS'])),
+      attendu(non_certifiee, sans_objet),
+      'E1 : la prémisse nom(e1,[JESUS]) est niée de façon certaine par le nom nié Christ (K) : ne certifie rien (0.3, § 4.3)').
+cas04(t2_14_premisse_niee_par_k_atome, 2, [p6, e1], k2_jcb_fr, complet, fr, fr,
+      [entite(e1, homme, p_1), nom(n1, e1, jesus, p_2), nom(n2, e1, christ, p_3), neg(n2)], requete(q, nom(v(x), ['JESUS'])),
+      attendu(contradictoire, sans_objet),
+      'E1 : appui positif de Jésus, appui négatif certain de Christ').
+cas04(t2_15_premisse_niee_par_k_disjonction, 2, [p6, e1], k2_jcb_fr, complet, fr, fr,
+      [entite(e1, homme, p_1), nom(n1, e1, jesus, p_2), nom(n2, e1, christ, p_3), neg(n2)],
+      requete(q, ou([nom(v(x), ['JESUS']), nom(v(x), ['BARABBAS'])])),
+      attendu(non_certifiee, sans_objet),
+      'E1 et A : même statut que la liste').
+cas04(t2_16_premisse_possiblement_niee_alias_propose, 2, [p6, e1], k2_jcb_fr_prop, complet, fr, fr,
+      [entite(e1, homme, p_1), nom(n1, e1, jesus, p_2), nom(n2, e1, christ, p_3), neg(n2)], requete(q, nom(v(x), ['JESUS', 'BARABBAS'])),
+      attendu(etablie_sous_hypotheses, [hyp(designation, negation_autre_designation(nom(e1, ['JESUS'])))]),
+      'E1 : l alias n est que proposé : la prémisse n est que possiblement niée ; BARABBAS n est touché par rien : l atome est intact').
+cas04(t2_17_premisse_meme_cle_designation_close, 2, [p6, e1], k2_jcb_fr, complet, fr, fr,
+      [entite(e1, homme, p_1), nom(n1, e1, jesus, p_2), nom(n2, e1, 'Jesus', p_3), neg(n2)], requete(q, nom(v(x), ['JESUS', 'BARABBAS'])),
+      attendu(non_certifiee, sans_objet),
+      'E1 : JESUS (fr) désigne exactement i_jesus : les deux formes désignent le même individu, la négation touche certainement la clé').
+% E2 : INV-K4 étendu aux désignations ; la clôture postulée de JEAN ne vaut pas sur {i_a} quand i_b (proposé) est retiré
+cas04(t2_18_cloture_postulee_complet, 2, [p7, e2], k2_jean_post, complet, fr, en,
+      [entite(e1, homme, p_1), nom(n1, e1, jean, p_2)], requete(q, nom(v(x), ['JOHN'])),
+      attendu(etablie_sous_hypotheses, [hyp(designation, designation_supposee(n1, 'JEAN', ['JOHN']))]),
+      'E2 : R2 (i_b n a pas de chaîne), designation_supposee ; les faits de la chaîne sont tous certains').
+cas04(t2_19_cloture_postulee_attestees_seules, 2, [p7, e2, g3], k2_jean_post, attestees_seules, fr, en,
+      [entite(e1, homme, p_1), nom(n1, e1, jean, p_2)], requete(q, nom(v(x), ['JOHN'])),
+      attendu(etablie_sous_hypotheses, [hyp(designation, designation_supposee(n1, 'JEAN', ['JOHN']))]),
+      'E2 : jamais plus fort qu en complet : sans i_b visible la clôture postulée est retirée, JEAN n a plus d exhaustif(designe)').
+% C : INC-5 sur le contenu des hypothèses : deux désignations supposées de la même classe, i_david et i_goliath certainement distincts
+cas04(t2_20_inc5_meme_classe, 2, [p6, inc5], k2_dg_ouvert, complet, en, en,
+      [entite(e1, homme, p_1), nom(n1, e1, david, p_2), nom(n2, e1, goliath, p_3)],
+      requete(q, et([nom(v(x), ['DAVID']), nom(v(x), ['GOLIATH'])])),
+      attendu(non_certifiee, sans_objet),
+      'C : INC-5 se juge sur le contenu des hypothèses (Ret), quel que soit le lien cité').
+
+% -----------------------------------------------------------------------------------------------------------------
+% Arbitrage de la tranche 2, suite (docs/NOYAU_0_4.md, « Arbitrage de la tranche 2, suite », § 6, f87452e) : nom(X, Ks) est exactement la
+% disjonction de ses clés (appui par une clé Kq, hypothèses avec [Kq]) ; INC-6 étendue (tous les appuis de nom, toute contrainte distincts).
+% -----------------------------------------------------------------------------------------------------------------
+k04(k2_trois_un, [att(designe(fr,'TROIS',i3)), att(exhaustif(designe(fr,'TROIS'))),
+                  att(designe(en,'UN',i3)), post(p_exh, exhaustif(designe(en,'UN')))]).
+k04(k2_simon, [att(designe(fr,'PIERRE',i_ap)), att(designe(fr,'PIERRE',i_er)), att(exhaustif(designe(fr,'PIERRE'))),
+               att(designe(fr,'SIMON',i_ap)), att(exhaustif(designe(fr,'SIMON'))),
+               att(designe(fr,'ERMITE',i_er)), att(exhaustif(designe(fr,'ERMITE'))),
+               att(designe(fr,'B',i_b)), att(exhaustif(designe(fr,'B')))]).
+k04(k2_saul_ouvert, [att(designe(en,'DAVID',i_d)), att(exhaustif(designe(en,'DAVID'))),
+                     att(designe(en,'GOLIATH',i_g)), att(exhaustif(designe(en,'GOLIATH'))),
+                     att(distincts(i_d,i_g,bible)), att(designe(en,'SAUL',i_s))]).
+k04(k2_saul_clos, [att(designe(en,'SAUL',i_s)), att(exhaustif(designe(en,'SAUL')))]).
+k04(k2_saul_clos_deux, [att(designe(en,'SAUL',i_s)), att(designe(en,'SAUL',i_t)), att(exhaustif(designe(en,'SAUL')))]).
+
+cas04(t2_21_a1_liste_trois_un, 2, [p7, a], k2_trois_un, complet, en, fr,
+      [entite(e2, homme, p_1), nom(n21, e2, trois, p_2), neg(n21), nom(n22, e2, un, p_3)], requete(q, nom(v(x), ['TROIS', 'UN'])),
+      attendu(etablie_sous_hypotheses, [hyp(designation, negation_autre_designation(nom(e2, ['TROIS'])))]),
+      'A : le seul appui passe par TROIS, que « trois » nié touche possiblement (Dom(en, TROIS) vide) ; hypothèse avec [TROIS]').
+cas04(t2_22_a1_disjonction_trois_un, 2, [p7, a], k2_trois_un, complet, en, fr,
+      [entite(e2, homme, p_1), nom(n21, e2, trois, p_2), neg(n21), nom(n22, e2, un, p_3)],
+      requete(q, ou([nom(v(x), ['TROIS']), nom(v(x), ['UN'])])),
+      attendu(etablie_sous_hypotheses, [hyp(designation, negation_autre_designation(nom(e2, ['TROIS'])))]),
+      'A : même statut et mêmes hypothèses que la liste').
+cas04(t2_23_a2_disjonction_paul_pas_pierre, 2, [p6, a], k2_pp, complet, fr, fr,
+      [entite(e1, homme, p_1), nom(n1, e1, paul, p_2), nom(n2, e1, pierre, p_3), neg(n2)],
+      requete(q, ou([nom(v(x), ['PIERRE']), nom(v(x), ['PAUL'])])),
+      attendu(etablie, []),
+      'A : l appui passe par PAUL, que rien ne touche').
+cas04(t2_24_a3_liste_simon, 2, [p7, a], k2_simon, complet, fr, fr,
+      [entite(e1, homme, p_1), nom(n1, e1, simon, p_2), nom(n2, e1, ermite, p_3), neg(n2)], requete(q, nom(v(x), ['PIERRE', 'B'])),
+      attendu(etablie_sous_hypotheses, [hyp(designation, negation_autre_designation(nom(e1, ['PIERRE'])))]),
+      'A : « ermite » touche PIERRE par un couple relié (i_er) : l appui par PIERRE est conditionnel (règle intra-clé)').
+cas04(t2_25_a3_disjonction_simon, 2, [p7, a], k2_simon, complet, fr, fr,
+      [entite(e1, homme, p_1), nom(n1, e1, simon, p_2), nom(n2, e1, ermite, p_3), neg(n2)], requete(q, ou([nom(v(x), ['PIERRE']), nom(v(x), ['B'])])),
+      attendu(etablie_sous_hypotheses, [hyp(designation, negation_autre_designation(nom(e1, ['PIERRE'])))]),
+      'A : même statut et mêmes hypothèses que la liste').
+cas04(t2_26_d1_inc6_atteignable, 2, [p6, inc6], k2_saul_ouvert, complet, en, en,
+      [entite(e1, homme, p_1), nom(n1, e1, david, p_2), nom(n2, e1, 'Saul', p_3), nom(n3, e1, saul, p_4), neg(n3),
+       entite(e2, homme, p_5), nom(n4, e2, goliath, p_6), nom(n5, e2, 'Saul', p_7), nom(n6, e2, saul, p_8), neg(n6)],
+      requete(q, et([nom(v(x), ['SAUL']), nom(v(y), ['SAUL']), distincts(v(x), v(y))])),
+      attendu(non_certifiee, sans_objet),
+      'INC-6 : distinction documentaire David/Goliath entre les classes, mais leurs noms Saul (possiblement contestés, non admissibles, D50) les font désigner i_s').
+cas04(t2_27_d1_temoin_documentaire, 2, [p6], k2_saul_ouvert, complet, en, en,
+      [entite(e1, homme, p_1), nom(n1, e1, david, p_2), nom(n2, e1, 'Saul', p_3), nom(n3, e1, saul, p_4), neg(n3),
+       entite(e2, homme, p_5), nom(n4, e2, goliath, p_6), nom(n5, e2, 'Saul', p_7), nom(n6, e2, saul, p_8), neg(n6)],
+      requete(q, et([nom(v(x), ['DAVID']), nom(v(y), ['GOLIATH']), distincts(v(x), v(y))])),
+      attendu(etablie, []),
+      'témoin de t2_26 : la distinction documentaire seule est établie (D26 lu contre les noms admissibles)').
+cas04(t2_28_d1b_identite_close_et_distinction, 2, [p6, inc6], k2_saul_clos, complet, en, en,
+      [entite(e1, homme, p_1), nom(n1, e1, saul, p_2), entite(e2, homme, p_3), nom(n2, e2, saul, p_4), distinct(e1, e2)],
+      requete(q, et([nom(v(x), ['SAUL']), nom(v(y), ['SAUL']), distincts(v(x), v(y))])),
+      attendu(non_certifiee, sans_objet),
+      'INC-6 étendue : K dit (attesté, clos) qu un seul individu s appelle Saul, le texte (distinction établie) en distingue deux').
+cas04(t2_29_d1b_deux_individus_clos, 2, [p6], k2_saul_clos_deux, complet, en, en,
+      [entite(e1, homme, p_1), nom(n1, e1, saul, p_2), entite(e2, femme, p_3), nom(n2, e2, saul, p_4), distinct(e1, e2)],
+      requete(q, et([type(v(x), homme), type(v(y), femme), nom(v(x), ['SAUL']), nom(v(y), ['SAUL']), distincts(v(x), v(y))])),
+      attendu(etablie, []),
+      'limite de t2_28 : deux individus clos sous Saul : les deux classes distinctes peuvent viser deux composantes').
+
 % =================================================================================================================
 % Les mutations (G5) : mutation04(Id, Cas, Alteration, Controle)
 % =================================================================================================================
@@ -594,7 +733,8 @@ mutation04(m17, t2_02_jesus_christ_alias_propose, retirer_hypothese(connaissance
 mutation04(m18, t2_04_pierre_plusieurs_individus, retirer_hypothese(designation), hypotheses).
 mutation04(m19, t2_05_cle_sans_individu, retirer_hypothese(designation), hypotheses).
 mutation04(m20, t2_06_david_goliath_distincts,
-           remplacer_contrainte(documentaire(i_david, i_goliath, bible), documentaire(i_david, i_pierre_apotre, bible)), contraintes).
+           % REQUALIFIÉE (B1, 14/12, forme documentaire/5) ; ancienne : documentaire(i_david, i_goliath, bible) -> documentaire(i_david, i_pierre_apotre, bible)
+           remplacer_contrainte(documentaire(i_david, i_goliath, bible, ['DAVID'], ['GOLIATH']), documentaire(i_david, i_pierre_apotre, bible, ['DAVID'], ['GOLIATH'])), contraintes).
 
 % --- Mutations des cas de l'audit de sûreté (corrections 7, 8, 9) : tranche 1 ---------------------------------------------
 % correction 7 : la preuve correcte de a1 et a2 (negation_non_etablie sans hypothèse de connaissance) puis altérée

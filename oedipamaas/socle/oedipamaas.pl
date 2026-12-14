@@ -8,8 +8,8 @@
     Par défaut : le lecteur C7, puis codage.pl et le noyau 0.4 (le vérificateur certifie chaque preuve), sortie « noyau-0.4 »,
     qui se dit non qualifiée pour la production. Avec --raisonneur historique-t1t2 : l'ancien chemin (T1/T2), une baseline
     historique dont la sortie d'origine est gardée telle quelle dans le champ « historique ». Les deux chemins écrivent le
-    protocole 1.1 (protocole.pl ; la 1.0 de noyau-0.3 reste valide pour le validateur) ; chaque ligne écrite est contrôlée par
-    son validateur avant d'être donnée.
+    protocole 1.2 (protocole.pl ; la 1.0 de noyau-0.3 et la 1.1 restent valides pour le validateur ; docs/USAGES_SORTIE.md pour
+    les usages) ; chaque ligne écrite est contrôlée par son validateur avant d'être donnée.
 
     Le K du noyau : --k historique (par défaut : l'adaptateur du K historique, WordNet et WOLF, sans aucune convention ; la
     convention D30 de la comparaison avec 0.3 n'est active qu'avec --k-convention d30, et versions.k_mode la dit) ou
@@ -17,7 +17,8 @@
     porte usage(tests) est refusé (erreur k_d_essai_refuse, code 2) sauf avec --k-essai ; versions.k_mode dit alors
     « usage: tests », et aucun code n'est exploitable : les jugements d'essai restent distingués des jugements validés.
 
-    ENTREE.jsonl : un document par ligne, {"id", "texte" | "titre" et "description", "langue", "genre", "options"} (§ 3).
+    ENTREE.jsonl : un document par ligne, {"id", "texte" | "titre" et "description", "langue", "genre", "options"} (§ 3) ;
+    options : budget, delai_ms, diagnostic, usages (la liste des classes d'usage écrites ; usages_filtres le dit).
     SORTIE.jsonl : une ligne par document, dans l'ordre de l'entrée ; plus SORTIE.manifeste.json (comptes, versions, coûts
     par phase). Une ligne fautive donne une ligne « erreur » pour ce document, sans arrêter le lot.
     Réglages : OEDIPAMAAS_UDPIPE et OEDIPAMAAS_MODELES (socle/udpipe.pl) ; Stanza : OEDIPAMAAS_ANALYSEUR=stanza et son
@@ -847,7 +848,7 @@ diagnostic_du_document(Ctx, Doc, D) :- ( get_dict(diagnostic, Doc.options, D0) -
 mapmap_ms(Ps, Dict) :- findall(K-V, ( member(K-S, Ps), en_ms(S, V) ), Vs), dict_pairs(Dict, couts, Vs).
 
 % la ligne d'un document d'après le résultat du calcul
-document_du_calcul(_, Vs, Doc, ok(Codes, Ecartes, SansSuff, Complet, Cause, Phase, Avant), _, _, Couts, Diag, L) :- !,
+document_du_calcul(_, Vs, Doc, ok(Codes0, Ecartes, SansSuff, Complet, Cause, Phase, Avant), _, _, Couts, Diag, L) :- !,
     qualification_du_noyau(Q),
     % un document interrompu n'a pas pu calculer toutes ses listes : ecartes et diagnostic.sans_suffisante valent null, et non
     % [] (5e précision) ; ses codes sont ceux qu'il a calculés, chacun avec son complet
@@ -857,20 +858,43 @@ document_du_calcul(_, Vs, Doc, ok(Codes, Ecartes, SansSuff, Complet, Cause, Phas
         Ss = null
     ),
     diagnostic_de_sortie(Diag, Ss, Avant, Dg),
+    usages_du_document(Doc, Codes0, Codes, Filtres),
     enveloppe(Doc.id, "noyau-0.4", Q, Vs,
               _{complet: Complet, interruption: Int, codes: Codes, ecartes: Ec, diagnostic: Dg,
-                couts_ms: Couts, erreur: null}, L).
+                couts_ms: Couts, erreur: null}.put(Filtres), L).
 document_du_calcul(_, Vs, Doc, interrompu(Phase), _, _, Couts, Diag, L) :- !,
     qualification_du_noyau(Q),
     atom_string(Phase, PhaseS),
     % ce que le document n'a pas pu calculer est null, et non [] (5e précision) ; aucune preuve n'a pu être trouvée avant : []
     diagnostic_de_sortie(Diag, null, [], Diagnostic),
+    usages_du_document(Doc, [], Codes, Filtres),
     enveloppe(Doc.id, "noyau-0.4", Q, Vs,
-              _{complet: false, interruption: _{cause: "delai", phase: PhaseS}, codes: [], ecartes: null,
-                diagnostic: Diagnostic, couts_ms: Couts, erreur: null}, L).
+              _{complet: false, interruption: _{cause: "delai", phase: PhaseS}, codes: Codes, ecartes: null,
+                diagnostic: Diagnostic, couts_ms: Couts, erreur: null}.put(Filtres), L).
 document_du_calcul(Ctx, Vs, Doc, Res, Delai, PhaseCourante, _, _, L) :-
     erreur_du_calcul(Res, Delai, PhaseCourante, Code, Champ, Msg, Int),
     ligne_en_erreur(Ctx, Vs, Doc.id, Code, Champ, Msg, Int, L).
+
+% les usages (protocole 1.2 ; docs/USAGES_SORTIE.md, § 4) : l'option `usages` du document est la liste des classes écrites ; les codes d'une
+% autre classe ne sont pas écrits, et le document le dit (usages_filtres : {retenus, omis : {classe: n}}), présent dès que l'option est
+% donnée : aucun filtrage silencieux. L'ordre des codes écrits est celui des codes calculés. Sans l'option, tous les codes sont écrits et
+% aucun champ n'est ajouté. Le filtre ne touche ni le noyau, ni le vérificateur, ni K : il ne lit que `usage.classe` des codes déjà
+% traduits (une classe inconnue d'un code est une erreur, jamais un repli).
+usages_du_document(Doc, Codes, Ecrits, Filtres) :-
+    (   get_dict(options, Doc, Opts), get_dict(usages, Opts, Us)
+    ->  usages_de_sortie(Tous),
+        maplist(classe_d_usage_du_code(Tous), Codes, Classes),
+        findall(C, ( nth1(I, Codes, C), nth1(I, Classes, A), memberchk(A, Us) ), Ecrits),
+        findall(A-N, ( member(A, Tous), \+ memberchk(A, Us), aggregate_all(count, member(A, Classes), N) ), Omis),
+        dict_pairs(OmisD, omis, Omis),
+        maplist(classe_en_chaine, Us, Retenus),
+        Filtres = _{usages_filtres: _{retenus: Retenus, omis: OmisD}}
+    ;   Ecrits = Codes, Filtres = _{}
+    ).
+classe_en_chaine(A, S) :- atom_string(A, S).
+classe_d_usage_du_code(Tous, Code, Classe) :-
+    get_dict(usage, Code, U), get_dict(classe, U, S), atom_string(Classe, S),
+    (   memberchk(Classe, Tous) -> true ; domain_error(usage_du_code, Classe) ).
 
 % diagnostic (protocole 1.1) : {sans_suffisante, preuves_avant_interruption}. sans_suffisante : la liste, ou null (document
 % interrompu : non calculée) ; preuves_avant_interruption (NOYAU 0.4, Q3) : [] pour un document complet, ou sans preuve trouvée avant
@@ -1015,9 +1039,10 @@ ligne_historique(Ctx, Vs, Vold, ParLangue, Tr, item(N, ok(Doc)), Ligne-Mes) :-
         (   get_dict(erreur, Old, EMsg)
         ->  ligne_en_erreur(Ctx, Vs, Id, erreur_historique, null, EMsg, L1a), L1 = L1a.put(historique, Old)
         ;   qualification_baseline(QB),
+            usages_du_document(Doc, [], CodesB, FiltresB),
             enveloppe(Id, "historique-t1t2", QB, Vs,
-                      _{complet: true, interruption: null, codes: [], ecartes: [], diagnostic: null, couts_ms: Couts,
-                        erreur: null, historique: Old}, L1)
+                      _{complet: true, interruption: null, codes: CodesB, ecartes: [], diagnostic: null, couts_ms: Couts,
+                        erreur: null, historique: Old}.put(FiltresB), L1)
         )
     ),
     valider_ligne(Ctx, Vs, L1, Ligne).
@@ -1068,6 +1093,11 @@ manifeste_du_lot(Ctx, Vs, Entree, Sortie, Lignes, Vides, ChargementMs, Duree, M)
     findall(S, ( member(L, Ls), get_dict(codes, L, Cs), is_list(Cs), member(C, Cs), S0 = C.satisfaction.statut, atom_string(S, S0) ), Ss0),
     msort(Ss0, Ss1), clumped(Ss1, Ss2),
     dict_pairs(Comptes, codes, Ss2),
+    % protocole 1.2 : les codes écrits d'usage appui_lexical_direct dont aucune preuve acceptée n'a d'appui lexical (la raison de leur usage
+    % le dit) ; et la somme de leurs omis par classe (codes_omis_par_usage : {} si aucun document du lot n'a l'option usages)
+    aggregate_all(count, ( member(L, Ls), get_dict(codes, L, Cs2), is_list(Cs2), member(C2, Cs2), get_dict(usage, C2, U2),
+                           usage_sans_appui_lexical(U2) ), SansAppui),
+    omis_du_lot(Ls, OmisLot),
     findall(P-Agg, ( phases_couts(Phs), member(P, Phs), agregat_phase(P, Lignes, Agg) ), Aggs),
     dict_pairs(Couts0, couts, Aggs), Couts = Couts0.put(chargement, ChargementMs),
     read_file_to_string(Sortie, Out, [encoding(utf8)]), crypto_data_hash(Out, H, [algorithm(sha256)]),
@@ -1081,7 +1111,17 @@ manifeste_du_lot(Ctx, Vs, Entree, Sortie, Lignes, Vides, ChargementMs, Duree, M)
     ;   Vm = Vs
     ),
     M = _{protocole: P0, raisonneur: Rn, versions: Vm, entree: ES, documents: N, erreurs: Ne, incomplets: Ni,
-          lignes_vides: Vides, codes: Comptes, duree_s: Duree, couts_ms: Couts, sha256_sortie: H}.
+          lignes_vides: Vides, codes: Comptes, duree_s: Duree, couts_ms: Couts, sha256_sortie: H,
+          codes_appui_lexical_direct_sans_appui_lexical: SansAppui}.put(OmisLot).
+
+% omis_du_lot(+Lignes, -Dict) : _{codes_omis_par_usage: {classe: n}}, toujours écrit : la somme des `omis` des documents du lot, une clé par
+% classe non retenue dans au moins un document (sa valeur peut être 0), dans l'ordre de présentation ; {} si aucun document du lot n'a
+% l'option usages (USAGES_SORTIE § 4, précisé le 14/12)
+omis_du_lot(Ls, _{codes_omis_par_usage: Somme}) :-
+    findall(O, ( member(L, Ls), get_dict(usages_filtres, L, F), get_dict(omis, F, O) ), Os),
+    usages_de_sortie(Tous),
+    findall(A-N, ( member(A, Tous), findall(V, ( member(O, Os), get_dict(A, O, V) ), Vs), Vs \== [], sum_list(Vs, N) ), Ps),
+    dict_pairs(Somme, omis, Ps).
 
 % les agrégats d'une phase sur les documents mesurés (les documents sans erreur) : somme, moyenne, médiane, max
 agregat_phase(P, Lignes, Agg) :-

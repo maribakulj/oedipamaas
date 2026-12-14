@@ -48,6 +48,7 @@
 :- use_module(library(apply)).
 :- use_module(requetes).
 :- use_module(satisfaction).
+:- use_module(protocole, [langues/1]).
 
 comparer(K, N, Q1, Q2, Opts, V) :-
     inclusion(K, N, Q1, Q2, Opts, R12), inclusion(K, N, Q2, Q1, Opts, R21),
@@ -117,7 +118,7 @@ normaliser(N, G0, G) :- call(N, G0, G).
 % sur une classe que Q1 dit une par une coréférence (deux de ses variables) : sinon un modèle de Q1 peut dire cette
 % classe une et deux à la fois, et `meme` y est contradictoire (audit final, B1)
 preuve_sure(K, L, G, preuve(_, _, _, S, Js, _)) :-
-    \+ member(j(_, _, contrainte(documentaire(_, _, _))), Js),
+    \+ ( member(j(_, _, contrainte(Cd)), Js), compound(Cd), functor(Cd, documentaire, _) ),       % quelle que soit l'arité de la justification
     forall(member(j(_, A, appui(_, _, _, Lien)), Js), transmet(K, L, A, Lien)),
     forall(member(j(_, meme(X, _), contrainte(egalite)), Js),
            ( memberchk(X-I, S), classe_canonique(G, I, C),
@@ -228,6 +229,7 @@ k_etendu(K, Ke) :-
                              ( sous(A, B) :- K:sous(A, B) ),
                              ( inclus(A, B) :- K:inclus(A, B) ),
                              ( exhaustif(F) :- ( F = sens(_, _, W), atom(W), sub_atom(W, 0, _, _, '$noeud:') -> true
+                                                                                                          ; F = designe(_, _) -> true
                                                                                                           ; K:exhaustif(F) ) ),
                              ( fondement(F, Fo) :- ( inclusion:fait_noeud(F) -> Fo = attestee(prov(inclusion, noeud))
                                                                                   ; K:fondement(F, Fo) ) ),
@@ -235,16 +237,30 @@ k_etendu(K, Ke) :-
                              ( retenu(L, C, W) :- predicate_property(K:retenu(_, _, _), defined), K:retenu(L, C, W) ),
                              ( lexique_partiel(L) :- predicate_property(K:lexique_partiel(_), defined), K:lexique_partiel(L) ),
                              ( cle_de_nom(N, C) :- ( atom(N), atom_concat('$cle:', C0, N) -> C = C0 ; K:cle_de_nom(N, C) ) ),
-                             ( alias(A, B) :- K:alias(A, B) ),
-                             ( distincts_documentes(A, B, S) :- K:distincts_documentes(A, B, S) ),
+                             ( designe(L, C, I) :- inclusion:designe_etendu(L, C, I) ),
+                             ( alias(_, _) :- fail ),
+                             ( distincts(_, _, _) :- fail ),
                              ( version(V) :- inclusion:version_etendue(K, V) ) ]),
                assertz(Ke:Cl))
     ).
+
+% (NOYAU 0.4, § 6, tranche 2) un nom « $cle:C » désigne EXHAUSTIVEMENT l'individu « $ind:C » et lui seul, dans toute langue : deux noms de même clé désignent le
+% même individu, deux clés différentes deux individus sans alias : l'égalité des clés est ce que K⁺ pose, l'identité qui en découle est celle des graphes
+% canoniques. Les individus réels de K n'y figurent pas (limite : une inclusion qui dépendrait d'un alias ou d'une distinction d'individus de K n'est pas
+% prouvée : jamais une inclusion en trop, éventuellement un contre-exemple de moins ; les K de test n'en ont pas)
+designe_etendu(L, C, I) :-
+    (   nonvar(I) -> atom(I), atom_concat('$ind:', C, I)
+    ;   atom(C) -> atom_concat('$ind:', C, I)
+    ;   throw(error(instantiation_error, context(inclusion:designe_etendu/3, 'la clé ou l individu doit être donné')))
+    ),
+    (   nonvar(L) -> true ; protocole:langues(Ls0), sort(Ls0, Ls), member(L, Ls) ).
 
 noeud_sens(K, L, C, X, S) :- noeud_de(X, T), satisfaction:noeuds_de_type(K, L, C, T, Ns), member(S, Ns).
 % les faits de K⁺ attestés : les sens d'un mot « $noeud:T » et son exhaustivité
 fait_noeud(sens(_, _, W, _)) :- atom(W), sub_atom(W, 0, _, _, '$noeud:').
 fait_noeud(exhaustif(sens(_, _, W))) :- atom(W), sub_atom(W, 0, _, _, '$noeud:').
+fait_noeud(designe(_, _, I)) :- atom(I), sub_atom(I, 0, _, _, '$ind:').
+fait_noeud(exhaustif(designe(_, _))).
 version_etendue(K, V) :-
     K:version(V0), satisfaction:signature_de_k(K, Sig),
     format(atom(V), "~w ; K+ de ~w", [V0, Sig]).

@@ -184,18 +184,29 @@ test(la_hierarchie_aat_seule_n_est_pas_une_inclusion) :-
 test(l_espace_aat_est_garde) :-
     connaissances_k:sens(en, n, dragons, 'aat:300375726'), \+ ( connaissances_k:sens(en, n, dragons, S), integer(S) ),
     connaissances_k:concept('aat:300375726').
-test(une_egalite_de_cles_ne_cree_aucun_alias) :-
+% TRANCHE 2 (NOYAU_0_4.md, § 1 et § 6 ; E8) : K:alias/2 et K:distincts/3 portent sur des IDENTIFIANTS d'individus (ils remplacent alias/2 et distincts_documentes/3 sur des clés) ;
+% K:designe/3 dit quels noms désignent quels individus (pour chaque langue) ; la clé ambiguë n'est plus qu'un rapport : l'alias et la distinction qu'elle touche sont émis.
+test(une_egalite_de_cles_ne_cree_aucun_alias_ni_identite) :-
     connaissances_k:cle_de_nom('Pâris', C1), connaissances_k:cle_de_nom('Paris', C2), C1 == C2,
     \+ connaissances_k:alias(C1, _), \+ connaissances_k:alias(_, C1),
-    \+ connaissances_k:distincts_documentes(C1, _, _), \+ connaissances_k:distincts_documentes(_, C1, _),
+    \+ connaissances_k:distincts(C1, _, _), \+ connaissances_k:distincts(_, C1, _),
     connaissances_k:cle_ambigue(C1, Is), msort(Is, ['k:paris_berger', 'k:paris_ville']),
-    once(connaissances_k:distinction_individus('k:paris_berger', 'k:paris_ville', _, _, _)).
+    findall(I, connaissances_k:designe(fr, C1, I), Ds0), msort(Ds0, ['k:paris_berger', 'k:paris_ville']),     % la clé désigne deux individus
+    once(connaissances_k:distinction_individus('k:paris_berger', 'k:paris_ville', _, _, _)),
+    connaissances_k:distincts('k:paris_berger', 'k:paris_ville', _),                                           % la distinction est émise sur les identifiants
+    \+ connaissances_k:alias('k:paris_berger', 'k:paris_ville').
 test(un_alias_et_une_distinction_sur_des_identifiants) :-
+    connaissances_k:alias('k:jerome', 'k:hieronymus'),
     connaissances_k:cle_de_nom('Jérôme', J), connaissances_k:cle_de_nom('Hieronymus', H),
-    connaissances_k:alias(J, H),
-    connaissances_k:cle_de_nom('Jérôme de Prague', P),
-    connaissances_k:distincts_documentes(J, P, _),
-    \+ connaissances_k:alias(J, P).
+    connaissances_k:designe(fr, J, 'k:jerome'), connaissances_k:designe(en, H, 'k:hieronymus'),
+    connaissances_k:distincts('k:jerome', 'k:jerome_de_prague', _),
+    \+ connaissances_k:alias('k:jerome', 'k:jerome_de_prague'),
+    \+ connaissances_k:alias(J, H),                                                                         % jamais sur des clés
+    findall(F, connaissances_k:fondement(alias('k:jerome', 'k:hieronymus'), F), [attestee(_)]),
+    findall(F, connaissances_k:fondement(designe(fr, J, 'k:jerome'), F), [attestee(_)]).
+% un alias que l'ancienne règle bloquait (une extrémité de clé ambiguë : « Pâris » ~ « Alexandros ») est émis : plus aucun filtre par clé ambiguë (§ 6)
+test(un_alias_dont_une_extremite_a_une_cle_ambigue_est_emis) :-
+    connaissances_k:alias('k:paris_berger', 'k:alexandros').
 test(la_version_porte_l_empreinte_du_manifeste_le_mode_et_le_perimetre) :-
     manifeste_de(attestees_seules, M), memberchk(empreinte_k(H), M),
     connaissances_k:version(V), sub_atom(V, _, _, _, H),
