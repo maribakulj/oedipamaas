@@ -645,7 +645,10 @@ pas `alias` (dans les deux sens). Comme au § 3.2 :
   utilisation par signature de K, et lèvent `error(k_invalide(inv_x1(L, Cle, I)), _)`. Le vérificateur rejette avec la
   raison `fondements`. L'oracle refuse déjà un tel K (`valider_individus`, `KInvalide`). C'est ce qui rend redondante la
   clause « aucune désignation supposée ne contredit une désignation close », retirée de B4. (Une clôture postulée ou
-  proposée peut avoir des membres non attestés : elle dit seulement que la liste est complète.)
+  proposée peut avoir des membres non attestés : elle dit seulement que la liste est complète.) **Ordre des deux préconditions :**
+  INV-K5 se contrôle d'abord, puis INV-X1 ; un K qui viole les deux lève l'erreur d'INV-K5. Dans chacune, le témoin est le
+  premier dans l'ordre standard des termes. Le contrôle porte sur les `exhaustif(designe(L, Cle))` clos (L et Cle
+  instanciés) : les faits schématiques du K⁺ de `inclusion.pl`, attestés par construction, n'y entrent pas.
 - Une chaîne est la liste `[I, …, J]` de ses identifiants. Ses faits sont `designe(LT, C, I)`, ses pas et
   `designe(LQ, Kq, J)`, avec Kq la plus petite clé de Ks dont ce fait est certain, sinon la plus petite clé de Ks qui
   désigne J.
