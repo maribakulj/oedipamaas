@@ -149,3 +149,84 @@ définition).
   l'orchestrateur tranche entre le critère et le code.
 - **`test_analyse_corrigee_spec.pl`** accepte `libelles_lus.pl` comme `test_compilation_fidelite.pl`, au lieu de sauter le
   groupe quand seul le `.qlf` manque.
+
+### 6.2 C8 et C9 monotones (orchestrateur, 14/12, après la mesure du § 7)
+
+La mesure du § 7 montre 19 lignes `partielle` (par `divergence_des_langues` seule) devenues `compilee` : leur langue jumelle
+est devenue `partielle` pour une raison nouvelle, et C9 ne compare que deux `compilee`. C'est contraire au principe du § 1
+(rien ne devient `compilee`). Une divergence entre les deux langues montre qu'au moins un côté est infidèle ; savoir que
+l'autre côté l'est pour une autre raison ne prouve rien du premier. Décision :
+
+- **C9 :** la comparaison des suffisantes se fait dès que les deux langues ont une suffisante, quel que soit le statut de la
+  jumelle (`compilee` ou `partielle`) ; la raison `divergence_des_langues` est donnée **à chaque côté** qui a une suffisante
+  (une `compilee` devient `partielle` ; une `partielle` reçoit la raison en plus). Les trois cas de divergence sont
+  inchangés.
+- **C8 :** même extension : deux sœurs (même parent, même langue) qui ont chacune une suffisante, quel que soit leur
+  statut, aux suffisantes identiques au sens du § 2 et aux libellés non synonymes, reçoivent toutes deux
+  `collision_de_soeurs(N2)`.
+- Une ligne `non_prise_en_charge` ou `invalide` n'a pas de suffisante : elle n'entre pas dans la comparaison.
+- Ainsi C8 et C9 ne font que croître avec les raisons des corrections qui précèdent : aucune correction ne peut plus rendre
+  une ligne `compilee` par leur jeu. Pas de double compilation.
+- Effet attendu : les 19 lignes redeviennent `partielle` ; les 27 lignes retrouvent `divergence_des_langues` ; des
+  `compilee` dont la jumelle était déjà `partielle` avec une suffisante divergente deviennent `partielle`. Cet effet est
+  mesuré et rapporté au § 7, séparément de celui de R1 à C13.
+- Critère d'acceptation, sur l'index : aucune transition vers `compilee` ; les lignes `compilee` restées `compilee` ont une
+  requête inchangée.
+
+Point laissé ouvert, non couvert par C11 : le pluriel d'un nom de subdivision (« HOLY INNOCENTS », « DANAIDS ») ; la règle
+morphologique de WordNet donnerait des faux positifs (« PIETAS », « VIRTUS »).
+
+## 7. Effet mesuré après R1 à R5 et C10 à C13 (même index, copie de la base ; 81 394 compilations)
+
+Procédure : celle du § 5 (`outils/requetes/compiler_tout.pl`, `charger_base`, copie de la base ; la base n'est pas modifiée). Avant : le code
+de e9a6d73 (C1 à C9), qui redonne les comptes du § 5 (`compilee` 13 578, `partielle` 51 356, `non_prise_en_charge` 16 101, `invalide` 359).
+Après : `compilee` 13 203, `partielle` 51 731, `non_prise_en_charge` 16 101, `invalide` 359. Aucun détecteur en erreur ou en échec (zéro
+`detecteur_en_erreur`, zéro `detecteur_en_echec`). Résultats détaillés, hors dépôt :
+`/home/user/donnees/etudes/compilation_A_1412/resultats/r1_c13/` (avec `SHA256SUMS`).
+
+Passages `compilee` vers `partielle` (394 lignes : en 187, fr 207), par langue, en unités qui portent la raison :
+
+| point | raison | en | fr | remarque |
+|---|---|---|---|---|
+| R1 | `non_couvert` (mots d'un titre cité) | 2 | 2 | 11L61 en, 11P1184 fr, 11P118 fr, 12A2333 en (« slaughtering » est étiqueté VERB) |
+| R2 | `non_couvert` (trait d'union) | 0 | 0 | aucune compilation ne change, comme à la revue |
+| R3 | `coordination_non_resolue` | 39 | 65 | 14 fr par préposition en tête (« de villages »), 90 par complément partagé élidé |
+| R4 | `coordination_non_resolue` | 0 | 3 | 34B121, 41C331 (« cat and mouse », « cup and saucer ») |
+| C10 | `possessif_non_lie` | 97 | 121 | par branche, ci-dessous |
+| C11 | `groupe_lu_comme_union` | 15 | 15 | individu 13 en, 11 fr ; récit 2 en, 4 fr |
+| C12 | `non_couvert` (only, both, one ; un, une NUM) | 36 | 2 | seul « un » étiqueté NUM compte en français |
+| C13 | `contexte_coupe` | 3 | 4 | 92A en, 41A772, 41A776, 41A778, 46C144, 71L13, 11P311 |
+| R5 | exception | | | aucun effet sur l'index |
+
+C10 par branche (compilations qui passent de `compilee` à `partielle`) : scène en 58, fr 101 ; gabarit en 37, fr 12 ; classe fr 4 ;
+individu en 1, fr 3 ; récit en 1, fr 1. C10 s'ajoute en outre à 308 lignes déjà non `compilee` (voir plus bas).
+
+**Invariant.**
+- `compilee` qui reste `compilee` : 13 184, toutes inchangées (zéro modifiée). `compilee` qui cesse de l'être : 394, toutes avec la même
+  requête suffisante, la même nécessaire, le même type et la même famille, et des raisons prolongées (les raisons d'avant sont un préfixe).
+  Rien ne passe en `non_prise_en_charge` ; `invalide` inchangé (359).
+- Lignes non `compilee` avant (67 817) : 67 471 inchangées. Les autres sont des effets de l'ordre des corrections, pas de la forme
+  `nouvelle(R)`, et se répartissent ainsi :
+  - 299 lignes restent `partielle`, requête inchangée, et gagnent des raisons : elles étaient `partielle` par `collision_de_soeurs` ou
+    `divergence_des_langues` (C8, C9 se décident après `compiler/3`, donc sur des compilations qui « seraient `compilee` »), ou par une raison
+    nouvelle de C1 à C7 (calculée en même temps que les nouvelles : les raisons d'une même passe s'additionnent) ;
+  - 27 lignes restent `partielle` mais perdent `divergence_des_langues` : la langue jumelle est maintenant `partielle` pour une raison nouvelle, donc C9 ne la décide plus ;
+  - **19 lignes passent de `partielle` à `compilee`** (`devenues_compilee.tsv`) : c'étaient des lignes `partielle` par `divergence_des_langues` seule dont
+    la langue jumelle est maintenant `partielle` (R3/R4 pour 10, R1/C12 pour 4, C10 pour 5). C9 s'applique à deux `compilee` ; elle ne les voit plus.
+  C'est une violation de « rien ne devient `compilee` » mesurée sur l'index, qui vient du jeu de C8 et C9 avec les corrections qui précèdent ;
+  elle n'est pas résolue par le code (voir le rapport d'implémentation : C8 et C9 sur l'état d'avant, ou accepter).
+
+**Témoins du § 6** (`temoins.tsv`). `partielle` attendues et obtenues : 11P1184 fr, 11L61 en, 49G83 en, 61E fr, 47B211 fr, 34B121 fr, 41C331 fr,
+42B541 fr (`possessif_non_lie(son)`), 11H(FOURTEEN HOLY HELPERS) en et fr, 98B(SEVEN SAGES) en et fr, 31A4191 en, 31A2611 en, 92A en.
+`compilee` attendues et obtenues : 11D3279 en ; 41B2 en et fr ; les mots à trait d'union couverts par un seul atome 26C4 en (« weather-vane »),
+41C745 en, 11F46 en (« Christ-child »), 11E fr (« Saint-Esprit »).
+
+**Effets à connaître (mesurés, non corrigés).**
+- C11 se déclenche sur des individus qui portent un nombre ordinal (« Henry II », « Sixtus II », « Antiochus I », « Callistus I ») : clés alias d'un
+  même individu, numéral qui n'est pas un groupe (§ 6.1 : accepté et déclaré). Le « nom de subdivision au pluriel » (« HOLY INNOCENTS », « DANAIDS »)
+  n'est pas reconnu : le pluriel d'un nom propre n'est pas déterminable avec les données (une règle morphologique de WordNet donnerait aussi
+  « PIETAS », « VIRTUS », « STYLITES »). Les groupes reconnus par un numéral ou « together » le sont.
+- R3, second critère (complément « of/de » dans certains segments seulement) : il retient aussi des synonymes à composé lexicalisé (« chemin de fer,
+  train », « maison de jeu, tripot ») ; effet voulu par le critère écrit (conservateur).
+- C13 compte tout complément prépositionnel, « of » compris : « container of stone: stone vase » (41A772) cesse d'être `compilee`.
+Ces mesures sont gardées. L'index d'après n'est pas une base de certification (A8).
