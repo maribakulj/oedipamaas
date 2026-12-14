@@ -21,6 +21,15 @@
       genre      genre(T), une alternative par tête
       attribut, concept, rubrique, « (...) », « (+…) »   non pris en charge à ce jalon (C8, C9)
 
+    Les corrections conservatrices C1 à C9 (chantier A ; fidelite.pl et docs/COMPILATION_CORRECTIONS_CONSERVATRICES.md) ne font
+    que RETIRER des conclusions : une compilation qui serait compilee devient partielle (non_prise_en_charge pour C7) quand une
+    perte sémantique est démontrée par un critère écrit, avec une raison nommée : coordination_non_resolue(Termes) (C1),
+    non_couvert(Mot) (C2 : tout mot alphabétique hors classes fermées, quelle que soit son étiquette),
+    sujet_du_genre_non_representable (C3), difference_non_lue (C4), contexte_coupe (C5), exclusion_non_representee et
+    residuel_non_represente (C6), reference_textuelle (C7). C8 (collision_de_soeurs(N2)) et C9 (divergence_des_langues) portent sur
+    plusieurs compilations : fidelite:corriger_voisinage/2 (outils/requetes/compiler_tout.pl), ou compiler_avec_voisins/3. Les
+    raisons nouvelles ne s'ajoutent qu'à une compilation qui serait compilee : toute autre compilation est inchangée.
+
     Une requête est partielle si son graphe n'est pas connexe (deux entités du libellé sans lien lu : « market
     cross » lu comme deux choses) ou si un mot plein du libellé n'y a pas d'atome. Elle ne peut alors pas établir.
 
@@ -32,7 +41,7 @@
     gérondif, ou la réécriture perdrait une condition : analyse_corrigee/4), l'analyse d'origine est lue et la trace
     gerondif_non_reecrit(patient_possible | perte(Liste)) est aussi une note.
 */
-:- module(requetes_iconclass, [ compiler/3 ]).
+:- module(requetes_iconclass, [ compiler/3, compiler_avec_voisins/3 ]).
 :- encoding(utf8).
 :- use_module(library(lists)).
 :- use_module(library(apply)).
@@ -44,27 +53,52 @@
 :- use_module(interpretation, []).
 :- use_module(raisonnement, []).
 :- use_module(arbre).
+:- use_module(fidelite, []).
 
 compiler(N, L, compilation(N, L, Type, Suff, Nec, Statut, Raisons, Famille)) :-
     ( definitions:type_libelle(N, Type0) -> true ; Type0 = inconnu ),
     b_setval(definitions_langue, L),
     (   pas_pris_en_charge(N, Type0, R)
     ->  Type = Type0, Suff = aucune, Nec = aucune, Statut = non_prise_en_charge, Raisons = [R], Famille = Type0-aucune
-    ;   catch(compiler_(N, L, Type0, Type, F, Fn, Rs0), E, ( Rs0 = [exception(E)], F = aucune, Type = Type0 ))
-    ->  (   F == aucune -> Suff = aucune, Nec = aucune, Statut = invalide, Raisons = Rs0, Famille = Type-aucune
-        ;   Suff = requete(N, F), Nec = requete(N, Fn),
-            requetes:bien_formee(Suff, Es), requetes:bien_formee(Nec, Esn),
+    ;   catch(compiler_(N, L, Type0, Type, F, Fn, Rs00), E, ( Rs00 = [exception(E)], F = aucune, Type = Type0 ))
+    ->  partition(est_nouvelle, Rs00, Nv0, Rs0),             % les raisons des corrections conservatrices
+        (   F == aucune -> Suff = aucune, Nec = aucune, Statut = invalide, Raisons = Rs0, Famille = Type-aucune
+        ;   S0 = requete(N, F), N0 = requete(N, Fn),
+            requetes:bien_formee(S0, Es), requetes:bien_formee(N0, Esn),
             append([Es, Esn], Ef),
-            (   Ef \== [] -> Statut = invalide, append(Rs0, [mal_formee(Ef)], Raisons)
+            Famille0 = Type,
+            (   Ef \== [] -> Statut = invalide, append(Rs0, [mal_formee(Ef)], Raisons), Suff = S0, Nec = N0
             ;   member(R, Rs0), memberchk(R, [construction_negative(_), construction_modale(_)])
-            ->  Statut = non_prise_en_charge, Raisons = Rs0
-            ;   exclude(analyse_corrigee:note, Rs0, []) -> Statut = compilee, Raisons = Rs0
-            ;   Statut = partielle, Raisons = Rs0
+            ->  Statut = non_prise_en_charge, Raisons = Rs0, Suff = S0, Nec = N0
+            ;   exclude(analyse_corrigee:note, Rs0, [])                     % compilee jusqu'ici : les corrections conservatrices
+            ->  corrections_conservatrices(N, L, Nv0, Nv),
+                (   memberchk(nouvelle(reference_textuelle), Nv)                % C7 : non prise en charge, jamais une requête
+                ->  Statut = non_prise_en_charge, Raisons = [reference_textuelle], Suff = aucune, Nec = aucune
+                ;   Nv == [] -> Statut = compilee, Raisons = Rs0, Suff = S0, Nec = N0
+                ;   Statut = partielle, Suff = S0, Nec = N0,
+                    findall(Rn, member(nouvelle(Rn), Nv), Rns0), sort(Rns0, Rns), append(Rs0, Rns, Raisons)
+                )
+            ;   Statut = partielle, Raisons = Rs0, Suff = S0, Nec = N0
             ),
-            famille(Type, F, Famille)
+            (   Suff == aucune -> Famille = Famille0-aucune ; famille(Type, F, Famille) )
         )
     ;   Type = Type0, Suff = aucune, Nec = aucune, Statut = invalide, Raisons = [echec], Famille = Type0-aucune
     ).
+
+% les raisons des corrections conservatrices C6 et C7 (celles de C1 à C5 viennent de compiler_/7), pour une compilation qui
+% serait compilee : un détecteur qui échoue ou lève une exception ne se tait pas, il rend la compilation partielle
+corrections_conservatrices(N, L, Nv0, Nv) :-
+    detecter(c6, fidelite:marques_non_representees(N, L, Rs6), Rs6, Nv6),
+    detecter(c7, ( fidelite:reference_textuelle(N, L) -> Rs7 = [reference_textuelle] ; Rs7 = [] ), Rs7, Nv7),
+    findall(nouvelle(R), member(R, Nv7), Nv7n), findall(nouvelle(R), member(R, Nv6), Nv6n),
+    append([Nv0, Nv6n, Nv7n], Nv).
+
+% detecter(+Nom, :But, ?Raisons, -Liste) : Liste = Raisons si But réussit ; une exception donne detecteur_en_erreur(Nom, E)
+detecter(Nom, But, Rs, Liste) :-
+    (   catch(( call(But), Liste = Rs ), E, Liste = [detecteur_en_erreur(Nom, E)]) -> true
+    ;   Liste = [detecteur_en_echec(Nom)]
+    ).
+est_nouvelle(nouvelle(_)).
 
 pas_pris_en_charge(N, _, cle) :- sub_atom(N, _, _, _, '(+'), !.
 pas_pris_en_charge(N, _, gabarit_a_remplir) :- sub_atom(N, _, _, _, '(...)'), !.
@@ -91,7 +125,11 @@ compiler_(N, L, T0, gabarit, F, Fn, Rs) :-                      % une notation �
     ;   F = Fnom, Rg = []
     ),
     Fn = Fnom,
-    ( L == fr, formes_anglaises(Nom, Ts) -> Rs0 = [nom_sans_traduction(Nom)] ; Rs0 = [] ), append(Rs0, Rg, Rs).
+    ( L == fr, formes_anglaises(Nom, Ts) -> Rs0 = [nom_sans_traduction(Nom)] ; Rs0 = [] ),
+    % C4 : la branche ne lit que le nom et le gabarit ; le libellé propre d'une subdivision (du texte après la parenthèse du nom,
+    % 95A(CADMUS)21) n'est pas lu : la différence de la notation est perdue (P14)
+    ( subdivision_apres_nom(N) -> Rd = [nouvelle(difference_non_lue)] ; Rd = [] ),
+    append([Rs0, Rg, Rd], Rs).
 % une subdivision de personne dont la première partie n'est que la glose de la personne (« the schoolmaster, martyr
 % and bishop, Cassian of Imola ») : la glose identifie la personne, elle ne dit pas ce que l'image montre ; la personne
 % est donnée par ses noms, et les aspects restent (contre-expertise de la PR #16, D8)
@@ -108,17 +146,21 @@ compiler_(N, L, T, T, F, Fn, Rs) :- memberchk(T, [individu, recit]), !,
     noms(N, L, Ks), Ks \== [],
     aspects(N, L, Gs, Ra),
     append([[nom(v(p), Ks)], Gs], Cs), et_ou_un(Cs, F), Fn = nom(v(p), Ks), Rs = Ra.
-compiler_(N, L, genre, genre, F, F, []) :- !,
+compiler_(N, L, genre, genre, F, F, Rs) :- !,
     definitions:definition(N, L, def(_, Ex, _, _, _)),
     findall(genre(W), ( member(un_de(As), Ex), member(A, As), member(U, A), ( U = genre(W) ; U = mot(W) ) ), Gs0),
-    sort(Gs0, Gs), Gs \== [], ou_ou_un(Gs, F).
+    sort(Gs0, Gs), Gs \== [], ou_ou_un(Gs, F),
+    % C3 : seuls les mots de genre sont des prédicats sur l'œuvre ; tout autre mot plein (ou nom) est une condition de figuration
+    % (le sujet du genre, « portraits of Christ ») que genre/1 n'exprime pas
+    garde(c3, ( member(un_de(As), Ex), member(A, As), member(U, A), \+ unite_de_genre(U) ), sujet_du_genre_non_representable, Rs).
 compiler_(N, L, scene, scene, F, Fn, Rs) :- !,
     partie(N, L, Net, Ph), graphe(N, L, Net, Ph, Fs),
     graphe_requete(Fs, Ph, all, Cs0, Ra),
     heritage(N, L, Cs0, Cs1), liens_apres_heritage(Cs0, Cs1, Rh),
     aspects(N, L, Gs, Rg), append(Cs1, Gs, Cs),
     Cs \== [], et_ou_un(Cs, F), necessaire(Cs1, Fn), mots_non_couverts(L, Ph, Cs1, Rm),
-    parentheses_non_lues(N, L, Rp), append([Ra, Rh, Rm, Rg, Rp], Rs).
+    couverture_etendue(L, Ph, Cs1, etendu, Rx),
+    parentheses_non_lues(N, L, Rp), append([Ra, Rh, Rm, Rg, Rp, Rx], Rs).
 compiler_(N, L, classe, classe, F, Fn, Rs) :- !,
     partie(N, L, Net, Ph), graphe(N, L, Net, Ph, Fs),
     definitions:mots(Ph, Ws0), definitions:defini(Ws0, Ws), definitions:segments_complets(L, Ws, Ss),
@@ -131,7 +173,25 @@ compiler_(N, L, classe, classe, F, Fn, Rs) :- !,
     findall(Fn1, ( member(Cs-_-_, Alts), necessaire(Cs, Fn1) ), Fns), ou_ou_un(Fns, Fn),
     findall(R, ( member(_-Ra-_, Alts), member(R, Ra) ), Rs0),
     findall(R, ( member(Cs-_-S, Alts), mots_non_couverts(L, [phrase(S)], Cs, Rm), member(R, Rm) ), Rs1),
-    append([Rs0, Rs1, Rg, Rp], Rs2), sort(Rs2, Rs).
+    % C2 : la couverture de tout mot alphabétique, quelle que soit son étiquette ; un segment sans condition (écarté de l'union)
+    % ne couvre aucun de ses mots
+    findall(R, ( member(Cs-_-S, Alts), couverture_etendue(L, [phrase(S)], Ph, Cs, etendu, Rx0), member(R, Rx0) ), Rs3),
+    findall(R, ( member(S, Ss), \+ ( member(_-_-S2, Alts), S2 == S ), couverture_etendue(L, [phrase(S)], Ph, [], tous, Rx1), member(R, Rx1) ), Rs4),
+    % C1 : une union dont la fonction (énumération, alternative) n'est pas reconnue
+    findall(S, member(S, Ss), SsTous),
+    (   F0 = ou(_) -> garde(c1, fidelite:union_non_resolue(N, L, SsTous, Termes), coordination_non_resolue(Termes), Rc1) ; Rc1 = [] ),
+    % C5 : le contexte avant le dernier « : » n'est abandonné que si le terme défini en est un hyponyme
+    garde(c5, fidelite:contexte_coupe(L, Ws0, SsTous), contexte_coupe, Rc5),
+    append([Rs0, Rs1, Rg, Rp, Rs3, Rs4, Rc1, Rc5], Rs2), sort(Rs2, Rs).
+
+% compiler_avec_voisins(+N, +L, -Compilation) : compiler/3, puis C8 (collision de sœurs) et C9 (divergence des deux langues), qui
+% demandent les compilations des sœurs et de l'autre langue (fidelite:corriger_voisinage/2, comme outils/requetes/compiler_tout.pl)
+compiler_avec_voisins(N, L, C) :-
+    (   once(arbre:parent(N, P)) -> arbre:enfants(P, Es0) ; Es0 = [] ),
+    sort([N|Es0], Es),
+    findall(C0, ( member(M, Es), member(Lg, [en, fr]), libelles_lus:partie(M, Lg, 1, _, _, _, _), compiler(M, Lg, C0) ), Cs0),
+    fidelite:corriger_voisinage(Cs0, Cs),
+    member(C, Cs), C = compilation(N, L, _, _, _, _, _, _), !.
 
 partie(N, L, Net, Ph) :- libelles_lus:partie(N, L, 1, _, Net, _, Ph0), !, analyse_corrigee(L, Net, Ph0, Ph).
 
@@ -324,6 +384,48 @@ couvert_soude(Ph, Cs, W) :-
     downcase_atom(F1, A), downcase_atom(F2, B), ( atom_concat(A, B, X) ; atomic_list_concat([A, B], '-', X) ),
     ( W == A ; W == B ), !.
 metalangage_mot(F) :- downcase_atom(F, W), ( metalangage(W) ; definitions:metalangage(W) ), !.
+
+% C2 : la couverture de TOUT mot alphabétique, hors classes fermées, métalangage et titres (St., saint), quelle que soit son
+% étiquette (PROPN, NUM, INTJ, X, ADV, SYM… comme NOUN, VERB, ADJ). Mode etendu : les seuls mots que mots_non_couverts/4 ne regarde
+% pas (étiquette autre que NOUN, VERB, ADJ) ; mode tous : tous les mots (un segment sans aucune condition). Un mot d'un segment
+% « e.g. » est un exemple : il n'est pas exigé. Les raisons sont des nouvelle(non_couvert(Mot)) (voir compiler/3).
+couverture_etendue(L, Ph, Cs, Mode, Rs) :- couverture_etendue(L, Ph, Ph, Cs, Mode, Rs).
+% (PhTitre : l'analyse du libellé entier, où se lit le titre cité)
+couverture_etendue(L, Ph, PhTitre, Cs, Mode, Rs) :-
+    ( member(phrase(Mt), PhTitre) -> ids_du_titre_cite(Mt, Tit) ; Tit = [] ),
+    findall(nouvelle(non_couvert(W)),
+            ( member(phrase(Ms), Ph), ids_d_exemples(Ms, Exs),
+              member(M, Ms), M = mot(I, F, _, C, _, _, _, _, _),
+              ( Mode == tous -> true ; \+ memberchk(C, ['NOUN', 'VERB', 'ADJ']) ),
+              definitions:alphabetique(F), \+ definitions:mot_ferme(F), \+ metalangage_mot(F), \+ definitions:titre(F),
+              \+ memberchk(I, Exs), \+ memberchk(I, Tit),
+              definitions:lemme(L, M, W), \+ couvert_etendu(L, Ph, Cs, M, W) ), Rs0),
+    sort(Rs0, Rs).
+couvert_etendu(L, Ph, Cs, M, W) :-
+    (   couvert(Cs, W) ; couvert_soude(Ph, Cs, W) ; singulier_de(L, W, Sg), couvert(Cs, Sg)
+    ;   M = mot(_, F, _, _, _, _, _, _, _), downcase_atom(F, Wf), couvert(Cs, Wf)
+    ;   M = mot(_, F, _, _, _, _, _, _, _), raisonnement:normaliser_nom(F, Fu),                % un nom normalisé (sans accents)
+        member(nom(_, Ks), Cs), member(K, Ks), mots_du_terme(K, Mt), memberchk(Fu, Mt)
+    ;   mots_du_terme(W, Ps0), Ps0 = [_, _|_],                                          % un mot à trait d'union (« Christ-child »)
+        forall(member(P, Ps0), ( couvert(Cs, P) ; raisonnement:normaliser_nom(P, Pu), member(nom(_, Ks), Cs), member(K, Ks), mots_du_terme(K, Mt), memberchk(Pu, Mt) ))
+    ), !.
+% un titre cité en tête du libellé (« 'Feiertagschristus', Christ with craftsman's tools ») : un second nom de la notion, entre
+% guillemets et suivi d'une virgule, qui ouvre le libellé. Il nomme, il ne décrit pas : ses mots ne sont pas exigés (métalangage)
+ids_du_titre_cite(Ms, Ids) :-
+    (   Ms = [mot(_, Q, _, 'PUNCT', _, _, _, _, _)|Reste], memberchk(Q, ['\'', '"', '‘', '«']),
+        append(Titre, [mot(_, Q2, _, 'PUNCT', _, _, _, _, _), mot(_, ',', _, _, _, _, _, _, _)|_], Reste),
+        memberchk(Q2, ['\'', '"', '’', '»']), Titre \== [], \+ memberchk(mot(_, ',', _, _, _, _, _, _, _), Titre)
+    ->  findall(I, member(mot(I, _, _, _, _, _, _, _, _), Titre), Ids)
+    ;   Ids = []
+    ).
+ids_d_exemples(Ms, Ids) :-
+    definitions:segments(Ms, Ss),
+    findall(I, ( member(S, Ss), definitions:segment_exemple(S), member(mot(I, _, _, _, _, _, _, _, _), S) ), Ids).
+
+% garde(+Nom, :But, +Raison, -Rs) : une correction conservatrice. Rs = [nouvelle(Raison)] si But réussit (la perte est démontrée
+% par le critère), [] s'il échoue ; une exception ne se tait pas : nouvelle(detecteur_en_erreur(Nom, Exception))
+garde(Nom, But, Raison, Rs) :-
+    catch(( call(But) -> Rs = [nouvelle(Raison)] ; Rs = [] ), E, Rs = [nouvelle(detecteur_en_erreur(Nom, E))]).
 % un mot est couvert par un atome qui le porte comme mot entier : l'argument lui-même, ou l'un des mots d'un composé
 % (séparés par une espace, un trait d'union ou une apostrophe) ; pour un nom, l'un de ses mots, en majuscules. Jamais
 % une sous-chaîne : « woman » ne couvre pas « man » (docs/QUALIFICATION_NOYAU.md, D17)
@@ -359,7 +461,14 @@ aspects(N, L, Gs, Rs) :-
                                   graphe(N, L, Net, Ph, Fs),
                                   graphe_requete(Fs, Ph, all, [], _),
                                   mots_non_couverts(L, Ph, [], [_|_]) ), Rs2),
-    append(Rs1, Rs2, Rs0), sort(Rs0, Rs).
+    % C2 : une partie de gabarit sans condition dont un mot (quelle que soit son étiquette : « ~ Christ ») n'est couvert par rien
+    findall(nouvelle(aspect_non_lu(Net)), ( libelles_lus:partie(N, L, R, gabarit, Net, _, Ph0), R > 1,
+                                            \+ definitions:lettres_doublees(Net), analyse_corrigee(L, Net, Ph0, Ph),
+                                            graphe(N, L, Net, Ph, Fs),
+                                            graphe_requete(Fs, Ph, all, [], _),
+                                            \+ mots_non_couverts(L, Ph, [], [_|_]),
+                                            couverture_etendue(L, Ph, [], etendu, [_|_]) ), Rs3),
+    append([Rs1, Rs2, Rs3], Rs0), sort(Rs0, Rs).
 renommer_aspects([], _, []).
 renommer_aspects([G|Gs], I, [G1|Gs1]) :- prefixer(I, G, G1), I1 is I + 1, renommer_aspects(Gs, I1, Gs1).
 prefixer(I, v(X), v(Y)) :- !, format(atom(Y), "a~w_~w", [I, X]).
@@ -400,6 +509,12 @@ nom_de_gabarit(N, Nom, G) :-
     \+ sub_atom(N, _, _, _, '(...)'), sub_atom(N, B, 1, _, '('), \+ sub_atom(N, _, _, _, '(+'),
     sub_atom(N, 0, B, _, Racine), atom_concat(Racine, '(...)', G), iconclass:n(G),
     B1 is B + 1, sub_atom(N, E, 1, _, ')'), E > B1, !, Lg is E - B1, sub_atom(N, B1, Lg, _, Nom).
+
+unite_de_genre(genre(_)).
+unite_de_genre(mot(W)) :- ( libelles_iconclass:genre(W) ; libelles_iconclass:genre_mode(W) ), !.
+
+% C4 : du texte après la parenthèse fermante du nom (95A(CADMUS)21 : « 21 » est une subdivision de la notation à nom)
+subdivision_apres_nom(N) :- sub_atom(N, B, 1, _, '('), !, sub_atom(N, E, 1, A, ')'), E > B, !, A > 0.
 
 genre_du_gabarit(G, L, Ts) :-
     libelles_lus:partie(G, L, 1, _, Net, Ms, Ph),

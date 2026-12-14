@@ -4,6 +4,9 @@
     (LIMITE : les LIMITE premières notations seulement, pour mesurer le temps). Comptes par statut sur la sortie
     d'erreur.
 
+    Les corrections conservatrices C1 à C7 sont dans requetes_iconclass:compiler/3 ; C8 et C9, qui comparent plusieurs compilations,
+    sont appliquées ici, sur l'ensemble (fidelite:corriger_voisinage/2). Voir docs/COMPILATION_CORRECTIONS_CONSERVATRICES.md.
+
     Écrit aussi BASE/requetes_index.code.empreinte : le sha256 de l'index, de chaque fichier source du dépôt que ce programme a chargé
     et de chaque fichier de la base qu'il a lu (source_file/1, à la fin : socle/empreinte_code.pl). La commande refuse un index dont
     cette empreinte n'est pas celle du code qu'elle charge ni celle de ses entrées (libelles_lus.pl, definitions_index.pl…) : après
@@ -23,7 +26,9 @@ main :-
     ( Opt = [Lim0|_] -> atom_number(Lim0, Lim), length(Ps, Lim), append(Ps, _, Ps0) ; Ps = Ps0 ),
     length(Ps, Total), format(user_error, "~d compilations~n", [Total]),
     get_time(T0),
-    concurrent_maplist(compiler_un, Ps, Cs),
+    concurrent_maplist(compiler_un, Ps, Cs0),
+    % C8 (collision de sœurs) et C9 (divergence des deux langues) : sur l'ensemble des compilations (fidelite.pl)
+    fidelite:corriger_voisinage(Cs0, Cs),
     get_time(T1), Dt is T1 - T0, format(user_error, "~1f s~n", [Dt]),
     atom_concat(Base, '/requetes_index.pl', Sortie),
     setup_call_cleanup(open(Sortie, write, S, [encoding(utf8)]),
