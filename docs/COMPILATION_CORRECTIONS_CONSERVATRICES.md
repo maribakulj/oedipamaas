@@ -123,3 +123,29 @@ définition).
 - un nom faux dans une liste (98B(SEVEN SAGES) contient GREECE), défaut de données à corriger à la source et non par la compilation.
 
 **L'index d'après n'est pas une base de certification** : le gel des familles (A8) est maintenu.
+
+### 6.1 Précisions de l'orchestrateur après les tests de spécification (14/12)
+
+- **C10, « lier ».** Un possessif renvoie à un possesseur, qui est une autre entité du libellé : l'agent ou le sujet, ou
+  l'individu de la notice. Le nom possédé est **lié** seulement si un atome `relation`, `role` ou `meme` relie sa variable à
+  la variable de **ce possesseur**. Un `role` qui rattache le possédé à un événement ne le lie pas au possesseur : dans
+  42B541 fr, « tuer son père », `role(e, patient, père)` ne dit pas de qui est le père, et la compilation est partielle. Si
+  le possesseur n'a pas de variable dans la requête (branches individu et récit, où l'individu est un `nom`), le possédé
+  n'est pas lié. 11H(BERNARD)41 fr, « ses moines », est partiel : n'importe quels moines suffisent. C'est voulu (perte
+  démontrée), et l'effet est mesuré par branche.
+- **C11, alias.** Quand l'union porte sur des clés qui sont des alias d'un même individu, et que le numéral vise une autre
+  entité (11I62(JUDAS MACCABEUS)71, « and his five brothers »), C11 peut s'appliquer. La compilation est de toute façon
+  partielle, puisque les frères ne sont pas exigés. Ce déclenchement en trop est conservateur : on l'accepte et on le
+  déclare, sans affiner.
+- **C12, « un » et « une ».** En français, « un » et « une » ne comptent comme restrictifs que si l'étiqueteur les range en
+  NUM ; l'article (DET) n'est pas visé. En anglais, « one » compte toujours.
+- **R5, forme et portée.** Sans morphologie chargée, `compiler/3` lève
+  `error(existence_error(ressource, morphologie), context(compiler/3, _))` **pour toute notation**, qu'elle demande la
+  morphologie ou non : on ne laisse aucun cas silencieux.
+- **R2, couverture.** « Un atome couvre une partie » signifie que la forme normalisée de la partie est parmi les mots que
+  couvre cet atome, selon la même règle que pour un mot entier. Un témoin synthétique est permis : un trait d'union dont
+  les parties sont couvertes par deux atomes différents donne `non_couvert`.
+- **Tests dérivés.** Les tests dérivés des critères écrits (dv1 à dv4) restent. S'ils échouent après l'implémentation,
+  l'orchestrateur tranche entre le critère et le code.
+- **`test_analyse_corrigee_spec.pl`** accepte `libelles_lus.pl` comme `test_compilation_fidelite.pl`, au lieu de sauter le
+  groupe quand seul le `.qlf` manque.
