@@ -27,6 +27,10 @@ accent(0'é, 0'e). accent(0'è, 0'e). accent(0'ê, 0'e). accent(0'ë, 0'e). acce
 accent(0'î, 0'i). accent(0'ï, 0'i). accent(0'ô, 0'o). accent(0'ö, 0'o). accent(0'ù, 0'u). accent(0'û, 0'u).
 accent(0'ü, 0'u). accent(0'ç, 0'c). accent(0'É, 0'E). accent(0'È, 0'E). accent(0'À, 0'A). accent(0'Ç, 0'C).
 
+% Pas de coupure après l'appel récursif : sous tabulation un appel clos ne rend qu'une réponse (les réponses d'une table
+% sont un ensemble), donc la coupure est superflue ; et elle élaguerait un appel à une table encore incomplète (cycle de
+% hyp/2), ce que SWI-Prolog 11.0.3 refuse (« Illegal cut ... prunes a call to an incomplete table »). La coupure de la
+% première clause (la racine, vraie même si elle a des hyperonymes) ne suit aucun appel tabulé : elle reste.
 :- table sens_de_lieu/1.
 sens_de_lieu(100027167) :- !.
-sens_de_lieu(S) :- ( wordnet:ins(S, P) ; wordnet:hyp(S, P) ), sens_de_lieu(P), !.
+sens_de_lieu(S) :- ( wordnet:ins(S, P) ; wordnet:hyp(S, P) ), sens_de_lieu(P).
