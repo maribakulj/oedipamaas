@@ -1,0 +1,9 @@
+# Outil de construction de la CI : version EXACTE, la décision. requirements-ci-build.txt (la même, avec ses empreintes) s'en
+# déduit par outils/ci/regenerer_requirements_ci.sh ; on ne l'édite pas à la main.
+#
+# Il est installé AVANT le reste (requirements-ci.txt) : janus-swi se compile à l'installation (pas de roue pour Linux) et le
+# moteur s'installe en mode éditable ; la CI les installe avec --no-build-isolation pour que l'outil de construction soit celui-ci,
+# épinglé et vérifié par empreinte, et non le setuptools le plus récent que pip irait chercher à chaque exécution. Python 3.12 et
+# suivants n'embarquent plus setuptools : sans cette première étape, la compilation de janus-swi échoue
+# (« Cannot import setuptools.build_meta », constaté).
+setuptools==78.1.0
