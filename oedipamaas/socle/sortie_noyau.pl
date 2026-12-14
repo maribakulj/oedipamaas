@@ -182,6 +182,7 @@ postulats_de_preuve(K, preuve(_, Vs, _, _, Js, _), Id) :-
     fait_du_lien(K, LT, LQ, Cat, T, Lien, F),
     findall(F0, K:fondement(F, F0), [postulat(Id, _)]).
 
+atome_cat_type(nom(_, Ks), nom, Ks).
 atome_cat_type(type(_, T), n, T).
 atome_cat_type(genre(T), n, T).
 atome_cat_type(propriete(_, T), a, T).
@@ -193,6 +194,14 @@ fait_du_lien(K, LT, LQ, Cat, T, couverture(W, _, Chs), F) :-
     ;   atom(W), K:exhaustif(sens(LT, Cat, W)), F = exhaustif(sens(LT, Cat, W))
     ).
 fait_du_lien(K, LT, LQ, Cat, T, chemin(W, Ch), F) :- fait_du_chemin(K, LT, LQ, Cat, W, T, Ch, F).
+% les liens d'un nom (NOYAU 0.4, § 6) : les faits designe et alias de ses chaînes, et exhaustif(designe(LT, C)) quand le lien est une désignation
+% (R1) ; une désignation par la clé n'emploie aucun fait de K. Cat vaut `nom` et T la liste Ks de l'atome.
+fait_du_lien(K, LT, LQ, nom, Ks, designation(C, _, Chs), F) :-
+    (   member(Ch, Chs), satisfaction:faits_chaine_nom(K, LT, C, LQ, Ks, Ch, Fs), member(F, Fs)
+    ;   F = exhaustif(designe(LT, C)), K:exhaustif(designe(LT, C))
+    ).
+fait_du_lien(K, LT, LQ, nom, Ks, designation_chaine(C, Ch), F) :-
+    satisfaction:faits_chaine_nom(K, LT, C, LQ, Ks, Ch, Fs), member(F, Fs).
 
 fait_du_chemin(K, LT, LQ, Cat, W, T, [S0|Ch], F) :-
     last([S0|Ch], Sn),

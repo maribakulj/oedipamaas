@@ -158,16 +158,19 @@ type(source_x, relation(R)) :- type(texte, R).
 type(source_x, postulat(P, R)) :- type(texte, P), type(texte, R).
 type(source_x, regle(R)) :- type(texte, R).
 % fondement_k(Fait, Fondement) : le fondement d'un fait visible (NOYAU_0_4.md, § 1.2) ; Fait : sens(Langue, Cat, Cle, Concept) | inclus(A, B) |
-% exhaustif(sens(Langue, Cat, Cle)) ; Fondement : attestee(Prov) | postulat(Id, Prov) | hypothese(Nature, Prov, conditions(Langue, Perimetre))
+% designe(Langue, Cle, Id) | alias(Id1, Id2) | distincts(Id1, Id2, Source) | exhaustif(sens(Langue, Cat, Cle)) ; Fondement : attestee(Prov) | postulat(Id, Prov) | hypothese(Nature, Prov, conditions(Langue, Perimetre))
 schema(k, fondement_k/2, [terme, terme]).
 % sans_appui_k(Relation, Espece, Arguments, Statut, Etat, Nature)  Nature : connaissance_non_attestee | connaissance_contestee | rejet
 schema(k, sans_appui_k/6, [texte, espece, liste(un_de([eref, atom, entier, liste(sens_decl)])), statut, atom, atom]).
-% alias_k(Cle1, Cle2, Source, Relation, Provenance), distincts_k(Cle1, Cle2, Source, Relation, Provenance)
-schema(k, alias_k/5, [atom, atom, atom, texte, prov]).
-schema(k, distincts_k/5, [atom, atom, atom, texte, prov]).
-% distinction_individus_k(Id1, Id2, Source, Relation, Provenance) : la distinction sur identifiants (sans clé)
+% designe_k(Langue, Cle, Individu, Source) : dans cette langue, Cle est un nom de l'individu (NOYAU_0_4.md, § 6) ; tiré de `individu/3`, pour chaque langue du K nommé
+schema(k, designe_k/4, [atom, atom, texte, atom]).
+% alias_k(Id1, Id2, Source, Relation, Provenance), distincts_k(Id1, Id2, Source, Relation, Provenance) : sur des IDENTIFIANTS d'individus (NOYAU_0_4.md, tranche 2) ;
+% un alias ou une distinction n'est plus filtré par une clé ambiguë
+schema(k, alias_k/5, [texte, texte, atom, texte, prov]).
+schema(k, distincts_k/5, [texte, texte, atom, texte, prov]).
+% distinction_individus_k(Id1, Id2, Source, Relation, Provenance) : la distinction sur identifiants (même contenu que distincts_k, conservée pour la trace)
 schema(k, distinction_individus_k/5, [texte, texte, atom, texte, prov]).
-% cle_ambigue_k(Cle, Individus, Causes) : une clé ambiguë (aucun alias ni distinction sur les clés) ; Causes : individus_de_k (plusieurs
+% cle_ambigue_k(Cle, Individus, Causes) : une clé ambiguë (un rapport seulement depuis la tranche 2 : aucun alias ni distinction n'en dépend) ; Causes : individus_de_k (plusieurs
 % individus de K la portent) | lemme(Ressource) (c'est aussi la clé du noyau d'une forme d'origine de cette ressource, § 7.1 règle 4)
 schema(k, cle_ambigue_k/3, [atom, liste(texte), liste(un_de([atom, causeL]))]).
 type(causeL, lemme(R)) :- atom(R).

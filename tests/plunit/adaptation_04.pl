@@ -8,6 +8,9 @@
       - K (au format 0.3) devient le K 0.4 que construit adaptateur_historique:adapter/3 avec convention_d30 (chaque
         inventaire non vide est exhaustif, par postulat ; les faits de K sont certains) : c'est la forme 0.4 de « tout
         attesté et exhaustif » ; la langue du K de test est le français (les graphes de test sont des documents « fr ») ;
+      - tranche 2 (NOYAU_0_4.md, § 8) : l'adaptateur n'a aucun individu ; pour rejouer les tests de 0.3, qui concluent par nom (« une égalité de clés est
+        une identité »), l'option individus(convention_cle) donne un individu cle(C) par clé, désigné exhaustivement par postulat, et relève les alias et
+        distinctions de K03 sur ces individus : c'est la forme 0.4 de la convention de 0.3, pour la comparaison SEULEMENT (P6 la refuse sans elle) ;
       - l'option langue_requete(fr) est ajoutée : la langue de la requête est celle du texte (un seul système de langue).
     Aucun attendu d'un test n'est changé par ce module : un test qui passait avec 0.3 passe avec 0.4 ou la différence est
     écrite dans le test qui la porte (INC-3, E2/E3 : voir SYNTHESE).  */
@@ -30,7 +33,7 @@ k04(K03, Langues, K04) :-
     (   current_predicate(K03:sens/4) -> K04 = K03           % déjà au format 0.4 (K⁺ de inclusion.pl, K adapté)
     ;   % chargé à la demande : un module de K ne fait pas partie du noyau (test_noyau : l'indépendance du noyau)
         use_module('../../oedipamaas/k/adaptateur_historique', []),
-        append(Ls, [exhaustivite(convention_d30), wolf(convention_d30)], Os),
+        append(Ls, [exhaustivite(convention_d30), wolf(convention_d30), individus(convention_cle)], Os),
         adaptateur_historique:adapter(K03, Os, K04)
     ).
 

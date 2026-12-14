@@ -105,7 +105,7 @@ violation_e2(Prov, Detail, violation('INV-E2', primaire, Prov, Detail)).
 %!  controler_interface(+K, +Mots, -Violations)
 %   INV-K1 (fondement/2 est total et fonctionnel sur les faits visibles : exactement une solution), INV-K2 (inclus(A,B) => sous(A,B)) et
 %   INV-K3 (aucun atome n'est à la fois un nœud, K:concept/1, et un mot qui a des sens) et INV-K4 (un mot retenu, K:retenu/3, n'a aucun
-%   exhaustif/1, et ses sens/4 visibles sont tous certains : point 10 ; un K qui ne définit pas retenu/3 vaut retenu/3 vide) et INV-K6 (K:lexique_partiel(L) n'est déclaré que pour une langue que le noyau traite, protocole:langues/1 : point 13 ; un K qui ne définit pas lexique_partiel/1 vaut vide) d'un module K (le K compilé, l'adaptateur historique,
+%   exhaustif/1, et ses sens/4 visibles sont tous certains : point 10 ; un K qui ne définit pas retenu/3 vaut retenu/3 vide) et INV-K5 (aucun alias certain entre deux individus certainement distincts : NOYAU_0_4.md, § 6 ; un K qui ne définit pas distincts/3 n'a rien à contrôler) et INV-K6 (K:lexique_partiel(L) n'est déclaré que pour une langue que le noyau traite, protocole:langues/1 : point 13 ; un K qui ne définit pas lexique_partiel/1 vaut vide) d'un module K (le K compilé, l'adaptateur historique,
 %   un K d'essai). Mots : une liste L-Cat-Mot, les mots dont on contrôle les faits sens/4, retenu/3 et exhaustif/1 ; les pas sous/inclus sont tous
 %   énumérés. Violations : une liste triée de violation(Regle, primaire, Objet, Detail).
 controler_interface(K, Mots, Violations) :-
@@ -126,7 +126,21 @@ invariant_interface(K, Mots, V) :-
         V = violation('INV-K4', primaire, Mot, mot_retenu_et(Det, L, Cat))
     ;   predicate_property(K:lexique_partiel(_), defined), call(K:lexique_partiel(L)), langues(Ls), \+ memberchk(L, Ls),
         V = violation('INV-K6', primaire, lexique_partiel(L), langue_non_traitee)
+    ;   % INV-K5 (NOYAU_0_4.md, § 6) : aucun alias certain entre deux individus certainement distincts (un K sans distincts/3 n'a rien à contrôler)
+        predicate_property(K:distincts(_, _, _), defined), predicate_property(K:alias(_, _), defined),
+        catch(findall(A-B-S, call(K:distincts(A, B, S)), Ds), error(instantiation_error, _), fail),
+        member(A-B-S, Ds), fondement_certain_k(K, distincts(A, B, S)), alias_certains_relies(K, A, B),
+        V = violation('INV-K5', primaire, distincts(A, B, S), extremites_reliees_par_des_alias_certains)
     ).
+
+% deux identifiants reliés par des alias certains (fondement attestee ou postulat), dans les deux sens, par fermeture
+alias_certains_relies(K, A, B) :- alias_certains_fermeture(K, [A], [A], F), memberchk(B, F), !.
+alias_certains_fermeture(_, [], Vus, Vus) :- !.
+alias_certains_fermeture(K, [X|Q], Vus, F) :-
+    findall(Y, ( voisin_alias_certain(K, X, Y), \+ memberchk(Y, Vus) ), Ys0), sort(Ys0, Ys),
+    append(Vus, Ys, Vus1), append(Q, Ys, Q1), alias_certains_fermeture(K, Q1, Vus1, F).
+voisin_alias_certain(K, X, Y) :- call(K:alias(X, Y)), fondement_certain_k(K, alias(X, Y)).
+voisin_alias_certain(K, X, Y) :- call(K:alias(Y, X)), fondement_certain_k(K, alias(Y, X)).
 
 % un fait visible dont le fondement est certain (attestee/1 ou postulat/2) ; sans fondement, ou à fondement hypothétique : non certain
 fondement_certain_k(K, Fait) :-
@@ -137,6 +151,14 @@ fondement_certain_k(K, Fait) :-
 fait_visible(K, Mots, sens(L, Cat, Mot, N)) :- member(L-Cat-Mot, Mots), call(K:sens(L, Cat, Mot, N)).
 fait_visible(K, Mots, exhaustif(sens(L, Cat, Mot))) :- member(L-Cat-Mot, Mots), call(K:exhaustif(sens(L, Cat, Mot))).
 fait_visible(K, _, inclus(A, B)) :- call(K:inclus(A, B)).
+% les faits de la tranche 2 (NOYAU_0_4.md, § 6) : un K qui ne définit pas designe/3, alias/2, distincts/3 les a vides
+% designe/3 d'un K à désignation non énumérable (la convention de la clé de l'adaptateur : une infinité de clés) lève une erreur d'instanciation : ses faits ne
+% sont alors pas énumérés (ils sont fondés un à un par fondement/2, mais ne se contrôlent pas en bloc)
+fait_visible(K, _, designe(L, C, I)) :-
+    predicate_property(K:designe(_, _, _), defined),
+    catch(call(K:designe(L, C, I)), error(instantiation_error, _), fail).
+fait_visible(K, _, alias(A, B)) :- predicate_property(K:alias(_, _), defined), call(K:alias(A, B)).
+fait_visible(K, _, distincts(A, B, S)) :- predicate_property(K:distincts(_, _, _), defined), call(K:distincts(A, B, S)).
 
 % exactement une solution de K:fondement/2 : ok | fondement_absent(Fait) | fondement_multiple(Fait)
 fondement_unique(K, Fait, Det) :-

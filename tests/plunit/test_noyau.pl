@@ -146,8 +146,10 @@ test(sans_coreference_pas_de_fusion) :-        % seule une fusion indue des deux
 test(david_et_goliath) :- david(e1, e2, G), q_decapite(Q), resultat(G, Q, etablie), preuves_acceptees(G, Q).
 test(goliath_et_david) :- david(e2, e1, G), q_decapite(Q), resultat(G, Q, inconnue).
 test(distinction_documentaire_dans_la_preuve) :-    % K documente David et Goliath comme deux individus
+    % 0.4, tranche 2 (docs/NOYAU_0_4.md, § 4) : la contrainte porte sur les identifiants des individus, `documentaire(I1, I2,
+    % Source)` ; avec la convention d'adaptation `individus(convention_cle)`, l'individu d'une clé C est cle(C)
     david(e1, e2, G), q_decapite(Q), resultat(G, Q, etablie, [preuve(_, _, _, _, Js, [])]),
-    memberchk(j(_, distincts(_, _), contrainte(documentaire('DAVID', 'GOLIATH', _))), Js).
+    memberchk(j(_, distincts(_, _), contrainte(documentaire(cle('DAVID'), cle('GOLIATH'), _))), Js).
 test(distinction_supposee_conditionnelle) :-        % des noms différents, sans alias : une hypothèse, jamais une preuve
     graphe([entite(e1, homme, p_1), nom(n1, e1, abel, p_2), entite(e2, homme, p_3), nom(n2, e2, cain, p_4)], G),
     Q = requete(ac, et([nom(v(x), ['ABEL']), nom(v(y), ['CAIN']), distincts(v(x), v(y))])),

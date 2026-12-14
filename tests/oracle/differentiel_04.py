@@ -26,7 +26,17 @@ Ce module prépare le différentiel sans l'implémenter contre le code des moteu
         p(Regime, Sigma, [j(Chemin, Atome, Appui)...], Hypotheses)
      avec, pour une contrainte, le seul atome `contrainte` (l'oracle ne modélise pas le détail de leur justification).
 
-Usage : python3 differentiel_04.py [-n 500] [--graine 20261206] [--exporter CHEMIN] [--relire]
+  5. (tranche 2, `--tranche 2`) les individus et les noms propres (docs/NOYAU_0_4.md, § 6) : le générateur
+     `oracle_noyau_04.cas_aleatoires_t2` (individus, alias dont des chaînes longues, distinctions, exhaustivités de désignation tirés ;
+     « Pâris » / « Paris » ; homographes interlangues ; K invalides qu'INV-K5 refuse) et les cas de la tranche 1 rejoués avec la
+     sémantique de la tranche 2 ; les faits d'individus s'exportent `att(designe(L, Cle, I))`, `att(alias(I1, I2))`,
+     `att(distincts(I1, I2, Src))`, `att(exhaustif(designe(L, Cle)))` (le harnais de `cas_0_4.pl`) ; la table des clés (`cle_de_nom`)
+     quand elle diffère des majuscules : `k04_diff_cles(NomK, [Nom-Cle, ...])` (le pilote la pose dans le module de K). Un K
+     qu'INV-K5 refuse n'est pas envoyé aux moteurs : il est compté à part (« K invalides »). Une quatrième mesure, seulement rapportée :
+     (d) l'égalité des ensembles de preuves SANS le lien (le 4e argument de `appui/4`), pour séparer l'écart de forme d'un lien (que le
+     contrat ne fixe pas : `designation/3`, `designation_chaine/2`, `designation_par_cle/1`) d'un écart de sémantique.
+
+Usage : python3 differentiel_04.py [-n 500] [--graine 20261206] [--tranche 1|2] [--exporter CHEMIN] [--relire]
   --relire : relit l'export par le lecteur de termes et vérifie que l'oracle y rend les mêmes statuts et hypothèses (auto-test du format).
 """
 from __future__ import annotations
@@ -34,6 +44,7 @@ from __future__ import annotations
 import argparse
 import ast
 import collections
+import dataclasses
 import os
 import re
 import subprocess
@@ -110,30 +121,41 @@ def attendu_de(v: Q.Vue04):
 
 def resultat_oracle(c: Q.Cas04):
     try:
-        v = Q.vue(c.g, c.K, c.f, c.LT, c.LQ, passages=passages_depuis_faits(faits_graphe(c.g)))
+        v = Q.vue(c.g, c.K, c.f, c.LT, c.LQ, passages=passages_depuis_faits(faits_graphe(c.g)), tranche=c.tranche)
         return v.statut, attendu_de(v)
     except O.MalFormee:
         return "mal_formee", Q.Liste()
+    except Q.KInvalide:
+        return "k_invalide", Q.Liste()
 
 
 def exporter(cas: list, chemin: str):
-    """Écrit les cas (liste de `Cas04`) et leur résultat d'oracle."""
+    """Écrit les cas (liste de `Cas04`) et leur résultat d'oracle. Un cas dont le K est refusé (INV-K5 : `KInvalide`) n'est pas
+    écrit (les moteurs ne le reçoivent pas) ; `exporter` rend la liste des identifiants `g<i>` des cas écrits."""
     vus = {}
+    ecrits = []
     with open(chemin, "w", encoding="utf-8") as f:
-        f.write(":- encoding(utf8).\n:- discontiguous k04_diff/2, k04_diff_lexique_partiel/2, cas_diff/8.\n")
+        f.write(":- encoding(utf8).\n:- discontiguous k04_diff/2, k04_diff_lexique_partiel/2, k04_diff_cles/2, cas_diff/8.\n")
         for i, c in enumerate(cas):
+            st, ps = resultat_oracle(c)
+            if st == "k_invalide":
+                continue
             kc = c.K_complet or c.K
             lp = tuple(sorted(c.K.lexique_partiel))                 # corr. 13 : une propriété du K du cas, pas de ses faits
-            nom = vus.get((id(kc), lp))
+            cles = tuple(sorted(kc.cles_table.items()))             # tranche 2 : cle_de_nom autre que les majuscules
+            nom = vus.get((id(kc), lp, cles))
             if nom is None:
-                nom = vus[(id(kc), lp)] = f"kd{len(vus)}"
+                nom = vus[(id(kc), lp, cles)] = f"kd{len(vus)}"
                 f.write(f"k04_diff({nom}, [{', '.join(Q.pl(e) for e in faits_k(kc))}]).\n")
                 if lp:
                     f.write(f"k04_diff_lexique_partiel({nom}, [{', '.join(lp)}]).\n")
-            st, ps = resultat_oracle(c)
+                if cles:
+                    f.write(f"k04_diff_cles({nom}, [{', '.join(Q.pl(n) + '-' + Q.pl(c_) for n, c_ in cles)}]).\n")
             gr = ", ".join(Q.pl(x) for x in faits_graphe(c.g))
             f.write(f"cas_diff(g{i}, {nom}, {c.mode}, {c.LT}, {c.LQ}, [{gr}], requete(q, {O.pl_formule(c.f)}), "
                     f"attendu({st}, {Q.pl(ps)})).\n")
+            ecrits.append(f"g{i}")
+    return ecrits
 
 
 REP_PLUNIT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "plunit")
@@ -163,6 +185,15 @@ projeter_j(J, J).
 statut_egal(mal_formee, erreur) :- !.
 statut_egal(S, S).
 
+% (d) tranche 2 : les preuves sans le lien de leurs appuis (le contrat ne fixe pas la forme des liens de désignation)
+sans_lien(p(Reg, Sig, Js, Hs), p(Reg, Sig, Js2, Hs)) :- !, maplist(sans_lien_j, Js, Js2).
+sans_lien(X, X).
+sans_lien_j(j(C, A, appui(As, E, P, _)), j(C, A, appui(As, E, P, lien))) :- !.
+sans_lien_j(J, J).
+ensemble_sans_lien(Ps0, Ps, H) :-
+    maplist(sans_lien, Ps0, A0), maplist(sans_lien, Ps, A1), sort(A0, B0), sort(A1, B1),
+    (   B0 == B1 -> H = 1 ; H = 0 ).
+
 mesure(St0, Ps0, St, Ps, Statut, Ens, Ord) :-
     (   statut_egal(St0, St) -> Statut = 1 ; Statut = 0 ),
     (   Statut == 1, memberchk(St0, [etablie, etablie_sous_hypotheses])
@@ -179,8 +210,8 @@ PILOTE = r"""
 :- use_module(library(yall)).
 :- use_module('%(harnais)s', [construire_k/4, graphe_de/3]).
 %(chargements)s
-:- dynamic k04_diff/2, k04_diff_lexique_partiel/2, cas_diff/8.
-:- discontiguous k04_diff/2, k04_diff_lexique_partiel/2, cas_diff/8.
+:- dynamic k04_diff/2, k04_diff_lexique_partiel/2, k04_diff_cles/2, cas_diff/8.
+:- discontiguous k04_diff/2, k04_diff_lexique_partiel/2, k04_diff_cles/2, cas_diff/8.
 :- consult('%(donnees)s').
 
 k_diff(Nom, Mode, M) :-
@@ -190,7 +221,12 @@ k_diff(Nom, Mode, M) :-
         %% point 13 : K:lexique_partiel(L), pour chaque langue déclarée par les données ; le prédicat est dynamique, vide sans
         %% déclaration (un K qui ne la définit pas vaut lexique_partiel vide)
         dynamic(M:lexique_partiel/1),
-        forall(( k04_diff_lexique_partiel(Nom, Ls), member(L, Ls) ), assertz(M:lexique_partiel(L)))
+        forall(( k04_diff_lexique_partiel(Nom, Ls), member(L, Ls) ), assertz(M:lexique_partiel(L))),
+        %% tranche 2 : K:cle_de_nom/2 d'une table (« Pâris » a la clé PARIS), les majuscules sinon (le harnais)
+        forall(k04_diff_cles(Nom, Ps),
+               (   dynamic(M:cle_table/2), retractall(M:cle_de_nom(_, _)),
+                   forall(member(N-C, Ps), assertz(M:cle_table(N, C))),
+                   assertz(M:(cle_de_nom(X, C) :- ( cle_table(X, C0) -> C = C0 ; upcase_atom(X, C) ))) ))
     ).
 
 %% le graphe, comme tests/plunit/test_noyau_semantique.pl (graphe_cas/2) : le marqueur alternative_de(A, B) devient
@@ -217,6 +253,8 @@ pilote :-
                       (   resultat(Moteur, K, G, Q, LQ, S, Ps),
                           mesure(St0, Ps0, S, Ps, Statut, Ens, Ord),
                           format("res(~q, ~q, ~q, ~q, ~q).~n", [Moteur, Id, Statut, Ens, Ord]),
+                          (   Ens == 0 -> ensemble_sans_lien(Ps0, Ps, H), format("res_h(~q, ~q, ~q).~n", [Moteur, Id, H])
+                          ;   true ),
                           (   ( Statut == 0 ; Ens == 0 )
                           ->  format("desaccord(~q, ~q, oracle(~q, ~q), obtenu(~q, ~q)).~n", [Moteur, Id, St0, Ps0, S, Ps])
                           ;   Ord == 0
@@ -242,7 +280,7 @@ def appeler_moteurs(chemin_donnees: str, moteurs=MOTEURS, racine: str = None):
     with tempfile.TemporaryDirectory(prefix="diff04_") as rep:
         script = os.path.join(rep, "pilote.pl")
         with open(script, "w", encoding="utf-8") as f:
-            f.write(PILOTE % {"harnais": f"{REP_PLUNIT}/donnees_noyau04/t_harnais.pl", "chargements": chargements,
+            f.write(PILOTE % {"harnais": f"{racine}/tests/plunit/donnees_noyau04/t_harnais.pl", "chargements": chargements,
                               "appels": appels, "donnees": chemin_donnees,
                               "mesure": PILOTE_MESURE})
         env = dict(os.environ, LANG="C.UTF-8", LC_ALL="C.UTF-8")
@@ -253,6 +291,12 @@ def appeler_moteurs(chemin_donnees: str, moteurs=MOTEURS, racine: str = None):
     mesures = {n: collections.defaultdict(list) for n, _, _ in moteurs}
     lignes = []
     for ligne in r.stdout.splitlines():
+        mh = _LIGNE_RES_H.fullmatch(ligne)
+        if mh:                                                       # (d) : l'ensemble diffère, sans le lien : ... ?
+            mesures[mh.group(1)]["sans_lien_total"].append(mh.group(2))
+            if mh.group(3) == "0":
+                mesures[mh.group(1)]["sans_lien_ecarts"].append(mh.group(2))
+            continue
         m = _LIGNE_RES.fullmatch(ligne)
         if m:
             moteur, cid, statut, ens, ordre = m.groups()
@@ -274,6 +318,7 @@ def appeler_moteurs(chemin_donnees: str, moteurs=MOTEURS, racine: str = None):
 
 
 _LIGNE_RES = re.compile(r"res\((\w+), (\w+), ([01]), ([01]|na), ([01]|na)\)\.")
+_LIGNE_RES_H = re.compile(r"res_h\((\w+), (\w+), ([01])\)\.")
 
 
 def rapport(mesures: dict) -> tuple:
@@ -285,7 +330,9 @@ def rapport(mesures: dict) -> tuple:
         lignes += [f"{moteur} : {n} cas",
                    f"  (a) statuts égaux            : {n - na}/{n}" + ("" if na == 0 else f"   ÉCARTS : {na}"),
                    f"  (b) ensembles de preuves égaux : {len(d['ensemble_total']) - nb}/{len(d['ensemble_total'])}"
-                   + ("" if nb == 0 else f"   ÉCARTS : {nb}"),
+                   + ("" if nb == 0 else f"   ÉCARTS : {nb}"
+                      + (f" (dont {len(d['sans_lien_ecarts'])} qui subsistent sans le lien des appuis, {len(d['sans_lien_total']) - len(d['sans_lien_ecarts'])} "
+                         f"qui ne tiennent qu'à la forme d'un lien)" if d["sans_lien_total"] else "")),
                    f"  (c) ordre des preuves égal   : {len(d['ordre_total']) - nc}/{len(d['ordre_total'])}"
                    + ("" if nc == 0 else f"   (rapporté, n'échoue pas : {nc} écarts)")]
     return "\n".join(lignes), echec
@@ -293,7 +340,8 @@ def rapport(mesures: dict) -> tuple:
 
 LECTEUR_DIFF = Q.LECTEUR.replace("dump(S, 'cas', cas04(_, _, _, _, _, _, _, _, _, _, _))",
                                  "dump(S, 'cas', cas_diff(_, _, _, _, _, _, _, _))").replace(
-    "dump(S, 'k04', k04(_, _))", "dump(S, 'k04', k04_diff(_, _)), dump(S, 'lexique_partiel', k04_diff_lexique_partiel(_, _))").replace(
+    "dump(S, 'k04', k04(_, _))", "dump(S, 'k04', k04_diff(_, _)), dump(S, 'lexique_partiel', k04_diff_lexique_partiel(_, _)), "
+                                 "dump(S, 'cles', k04_diff_cles(_, _))").replace(
     "dump(S, 'variantes', k04_variante(_, _, _, _)),", "").replace(
     "dump(S, 'mutations', mutation04(_, _, _, _))", "true")
 
@@ -314,12 +362,14 @@ def relire(chemin: str, cas: list) -> int:
             donnees = {k: [Q._vers_termes(t) for t in v] for k, v in ast.literal_eval(f.read()).items()}
     bases = {t[1]: t[2] for t in donnees["k04"]}
     lexiques = {t[1]: tuple(t[2]) for t in donnees["lexique_partiel"]}
+    cles = {t[1]: {n: c for n, c in (p[1:] if p[0] == "-" else p for p in t[2])} for t in donnees["cles"]}
     desaccords = 0
     for (_, cid, nomk, mode, LT, LQ, faits, requete, attendu) in donnees["cas"]:
-        K = Q.construire_k(list(bases[nomk]), mode, nomk, lexique_partiel=lexiques.get(nomk, ()))
+        K = Q.construire_k(list(bases[nomk]), mode, nomk, lexique_partiel=lexiques.get(nomk, ()), cles=cles.get(nomk))
+        tranche = cas[int(cid[1:])].tranche             # le cas g<i> est le i-ième de la liste exportée
         try:
             v = Q.vue(Q.construire_graphe(faits), K, Q.construire_requete(requete), LT, LQ,
-                      passages=passages_depuis_faits(faits))
+                      passages=passages_depuis_faits(faits), tranche=tranche)
             st, ps = v.statut, attendu_de(v)
         except O.MalFormee:
             st, ps = "mal_formee", Q.Liste()
@@ -332,15 +382,31 @@ def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("-n", type=int, default=500)
     ap.add_argument("--graine", type=int, default=20261206)
+    ap.add_argument("--tranche", type=int, choices=(1, 2), default=1,
+                    help="1 : les cas de la tranche 1 (défaut) ; 2 : individus et noms propres (cas_aleatoires_t2, plus les cas de la "
+                         "tranche 1 rejoués avec la sémantique de la tranche 2)")
+    ap.add_argument("--lecture", action="append", default=[], metavar="CLE=VALEUR",
+                    help="une variante de lecture de l'oracle (oracle_noyau_04.LECTURES_T2), répétable : mesure seulement, ne change pas le défaut")
+    ap.add_argument("--racine", help="la racine d'un dépôt dont on appelle les moteurs et le harnais (défaut : ce dépôt)")
     ap.add_argument("--exporter")
     ap.add_argument("--relire", action="store_true")
     ap.add_argument("--sans-moteurs", action="store_true", help="ne pas appeler les moteurs (l'oracle seul)")
     ap.add_argument("--sortie", help="écrit le détail des écarts (une ligne Prolog chacun : desaccord(...) pour (a) et (b), ordre(...) pour (c))")
     ap.add_argument("--afficher", type=int, default=10, help="nombre de désaccords affichés")
     a = ap.parse_args(argv)
+    for lec in a.lecture:
+        cle, _, val = lec.partition("=")
+        if cle not in Q.LECTURES_T2:
+            ap.error(f"lecture inconnue : {cle} (connues : {sorted(Q.LECTURES_T2)})")
+        Q.LECTURES_T2[cle] = val
+        print(f"lecture : {cle} = {val}")
     cas = list(Q.cas_aleatoires_04(a.graine, a.n))
+    if a.tranche == 2:
+        cas = [dataclasses.replace(c, tranche=2) for c in cas] + list(Q.cas_aleatoires_t2(a.graine, a.n))
     dist = collections.Counter(resultat_oracle(c)[0] for c in cas)
-    print(f"{len(cas)} cas tirés (graine {a.graine}) ; statuts de l'oracle : {dict(dist)}")
+    print(f"{len(cas)} cas tirés (graine {a.graine}, tranche {a.tranche}) ; statuts de l'oracle : {dict(dist)}")
+    if dist.get("k_invalide"):
+        print(f"{dist['k_invalide']} cas dont le K viole INV-K5 : signalés, non envoyés aux moteurs")
     chemin = a.exporter or os.path.join(tempfile.gettempdir(), f"oedipamaas_diff04_{a.graine}_{a.n}.pl")
     exporter(cas, chemin)
     if a.exporter:
@@ -349,7 +415,7 @@ def main(argv=None):
             print("désaccords après relecture :", relire(a.exporter, cas))
     echec = False
     if not a.sans_moteurs:
-        mesures, lignes = appeler_moteurs(chemin)
+        mesures, lignes = appeler_moteurs(chemin, racine=a.racine)
         texte, echec = rapport(mesures)
         print(texte)
         if a.sortie:
