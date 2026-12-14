@@ -1,4 +1,4 @@
-# Bilan de NOYAU 0.4 (directive du 06/12 ; état au 08/12)
+# Bilan de NOYAU 0.4 (directive du 06/12 ; état au 08/12, complété le 14/12)
 
 Ce bilan répond à la directive du 06/12 : il dit ce qui fonctionne, ce qui reste bloqué, les prochaines étapes et les décisions à prendre.
 
@@ -74,7 +74,28 @@ L'investigation instrumentée a trouvé que le chargeur de K recalcule la vue, c
    - 55 % des sens employés dans les preuves françaises sont absurdes (chutes Angel pour « ange », pièce d'échecs pour « chevalier »).
    - Ces conclusions sont honnêtes, puisqu'elles sont conditionnelles, mais en l'état elles ne sont pas exploitables pour produire des données.
 2. **Les noms propres et les identifiants individuels** (tranche 2) : dc-017#2.
-3. **Les omissions**, environ 250 par langue, dominées par les causes déjà analysées (lexique, constructions non prises en charge).
+3. **Les omissions.** Ce sont les paires que la référence de développement dit `etablie` et que le moteur n'établit pas.
+   - En c5, sur 261 paires en français et 257 en anglais : 11 et 16 deviennent conditionnelles (elles ne sont pas omises,
+     seulement non certifiées) ; il reste **250 omissions proprement dites en français et 238 en anglais**.
+   - S'y ajoutent 148 et 152 codes que la référence dit `etablie_sous_hypotheses` et que le moteur ne conclut pas.
+   - Causes des 250 et 238 omissions en c5. L'attribution est littérale (`mesure_noyau04_6f09031/scripts/analyser.py`) :
+     la première règle qui s'applique donne la cause.
+
+     | cause | règle d'attribution | fr | en |
+     |---|---|---|---|
+     | compilation | la requête n'est pas compilée en entier (construction non prise en charge) | 162 (65 %) | 143 (60 %) |
+     | mixte | plusieurs atomes manquent, avec des causes différentes | 42 (17 %) | 32 (13 %) |
+     | lexicalisation | un mot candidat de la bonne sorte n'a aucun sens dans K | 19 (8 %) | 34 (14 %) |
+     | connaissances | les mots ont des sens, mais aucun n'atteint le type de la requête | 11 (4 %) | 10 (4 %) |
+     | lecteur | aucune assertion candidate de la bonne sorte dans le graphe du texte | 7 (3 %) | 5 (2 %) |
+     | représentation | aucun atome manquant (identité, structure de la requête) | 1 | 10 (4 %) |
+     | non attribuée | aucune des règles ne s'applique | 8 (3 %) | 4 (2 %) |
+
+   - Ces causes sont inchangées depuis 3eccd53, et R-ANT ne les modifie pas. La compilation domine : c'est le principal
+     levier de couverture, avant la lexicalisation (surtout en anglais) et les connaissances.
+   - Limite : l'attribution est littérale et sa sensibilité dépend de la règle. La lecture « stricte » d'`analyser.py`
+     (tous les candidats sans sens) peut déplacer des omissions entre lexicalisation et connaissances ; elle n'est pas
+     chiffrée ici.
 4. **Les autres index de la base** n'ont pas de contrôle de fraîcheur : `alternatives`, `cadres`, `cles`, `gabarits`, `lexique`, `propres`, `sujets`, `ressources`, `iconclass`, `wordnet`. Leur code producteur a changé depuis leur production (inventaire : `integration_noyau04/inventaire_base_fraicheur.md`). Ce point est à traiter, comme la chaîne principale.
 5. **Le temps sur les textes longs.** En c5, 8 textes français sont encore interrompus par le délai de 300 s.
 
@@ -102,12 +123,12 @@ C'est un arbitrage scientifique nouveau. Mesures : `bancs_phase1/v3/etude_hypoth
 | option | effet mesuré sur c5 |
 |---|---|
 | (a) garder tout, sans classement | 257 codes par texte en fr ; aucune discrimination |
-| (b) ordonner les preuves par rang de traduction cumulé (aucune conclusion ne change) | la première preuve n'a que des sens plausibles pour 16 conclusions fr sur 19 (contre 0 aujourd'hui) |
+| (b) ordonner les preuves par rang de traduction cumulé | **corrigé le 14/12** : ordonner les preuves que le moteur émet ne change rien (0 conclusion fr sur 19 dont la première preuve n'ait que des sens plausibles, comme aujourd'hui) ; 16 sur 19 est une borne observée sur des preuves **non émises**, qui prennent un autre sens témoin, et dont l'accès à coût d'hypothèses égal n'est pas établi. Le 08/12, ce bilan présentait à tort 16 sur 19 comme l'effet du simple réordonnancement. |
 | (c) **présentation** : ne montrer que les codes dont le type de la requête est un mot du texte, tout le reste restant conservé | 7,7 codes par texte en fr, 7,3 en en ; les notations visées conservées sont exactement celles de c4 |
 | (d) filtre de vérité sur le rang de sens (≤ 1 / ≤ 3) | 62 ou 109 codes par texte ; perd 9 ou 6 conclusions jugées justes |
 | (e) filtre de provenance (exclure WOLF ou DBnary) | inefficace : 234 ou 160 codes par texte |
 
-(b) et (c) ne changent aucune conclusion : elles touchent l'ordre et la présentation. (d) et (e) changent ce qui est conclu.
+(c) ne change aucune conclusion : elle touche la présentation. (b), pour avoir un effet, doit changer le choix du sens témoin dans le noyau (§ D) ; son équivalence avec l'historique reste à établir, en calcul complet comme sous budget et délai. (d) et (e) changent ce qui est conclu.
 
 ### B. Chargeur de K (pistes B)
 
@@ -122,7 +143,26 @@ C'est un arbitrage scientifique nouveau. Mesures : `bancs_phase1/v3/etude_hypoth
 - **D5 et D6.** `être` + participe ; `after` / `après` + présent : non marqués aujourd'hui.
 - **Le langage d'annotation des bancs.** Faut-il permettre `anterieur` aux annotateurs ? Il exprime déjà l'ancrage.
 
-### D. Questions déjà formulées, inchangées
+### D. Décisions du 14/12
+
+- **Fusion.** PR 31 fusionnée comme version expérimentale du moteur ; PR 30 fermée. Pas de cache du chargeur (B) ; R-ANT
+  conservée, co-022#0 et sa-015#2 à réadjuger indépendamment (C).
+- **Usages de la sortie** (vue (c)) : `certifie`, `appui_lexical_direct`, `exploratoire` (et `hors_usage`). Le mot
+  « plausible » est réservé à une future sélection contextuelle évaluée indépendamment. La vue (c) n'est jamais le seul
+  accès aux conclusions (`docs/USAGES_SORTIE.md`).
+- **Classement (b), option 1 sous conditions.** Une politique de préférence entre preuves admissibles, dans le noyau, en
+  Prolog : configurable, déterministe, documentée, versionnée. Le départage historique est la baseline reproductible ; le
+  rang de traduction cumulé (index DBnary + WordNet, sous contrôle de fraîcheur) en est une première implémentation
+  expérimentale, pas une règle sémantique. Garanties : la préférence ne change ni la validité, ni le coût, ni la
+  certification, ni la négation, ne supprime aucune hypothèse et n'écarte aucune interprétation. Mesures avant et après,
+  rejeu complet de c5 ; le critère de minimisation n'est pas modifié pour retrouver les 16 cas de l'étude
+  (`docs/POLITIQUE_PREFERENCE.md`, en conception).
+- **CI.** Une version de référence fixée et reproductible, et une vérification de compatibilité avec les versions récentes
+  de SWI-Prolog (après l'échec de `main` du 14/12 : SWI 11.0.3 refuse une coupure qui élague une table incomplète).
+- **Sélection contextuelle des sens** (contexte, relations, pertinence iconographique, sans LLM à l'exécution) : étude
+  menée en parallèle, sans attendre le classement par rang.
+
+### E. Questions déjà formulées, inchangées
 
 Elles sont dans les documents de décision et de qualification : D20 général, seuil d'exhaustivité (Q1), lacunes, plafond de preuves par code, 12 groupes de lacunes du guide, lettres Joconde / WoNeF, licence du banc d'origine, historique par K nommé, questions de l'étude de compilation, cadres verbaux dans la base.
 
