@@ -509,7 +509,7 @@ preuve(Id, [noyau('noyau 0.4'), connaissances(Vk), graphe(H), langues(LT, LQ)], 
   Appui       appui(Assertion, Entite, Passage, Lien)
   Lien        couverture(W, S0, [Chemin, …]) | chemin(W, Chemin) | egal | cle(C) | alias(C, Ca)    (tranche 1)
               | designation(C, I0, [Chaine, …]) | designation_chaine(C, Chaine) | designation_par_cle(C)    (tranche 2)
-  Contrainte  comme en 0.3 ; en tranche 2, contrainte(documentaire(I1, I2, Source)) porte sur des identifiants
+  Contrainte  comme en 0.3 ; en tranche 2, contrainte(documentaire(I1, I2, Source, Cles1, Cles2)) porte sur des identifiants
   Hypotheses  [hyp(Nature, Contenu), …]   triées, sans doublon ; vide pour une preuve sans hypothèse
 ```
 
@@ -599,8 +599,12 @@ pas `alias` (dans les deux sens). Comme au § 3.2 :
   `documentaire(Source)`) ou donne (1,1) dans une classe. Une distinction seulement possible ne réfute rien ; un `meme`
   qu'elle touche est vrai sous `negation_autre_designation(meme(X,Y))`. `distincts(X,Y)` : établie, documentaire
   certaine, sinon `distinction_supposee` (aucune clé commune et aucun candidat relié).
-- La contrainte est `documentaire(I1, I2, Src)`, avec I1 et I2 les plus petits candidats des classes de X et de Y et
-  Src la plus petite source d'un fait `distincts/3` certain entre leurs classes d'alias certains.
+- La contrainte est `documentaire(I1, I2, Src, Cles1, Cles2)`, avec I1 et I2 les plus petits candidats des classes de X
+  et de Y, Src la plus petite source d'un fait `distincts/3` certain entre leurs classes d'alias certains, et Cles1, Cles2
+  les listes triées des clés des noms admissibles de chaque classe (B1, 14/12). Le vérificateur recalcule ces clés et
+  rejette une liste tronquée ou augmentée. La sortie en déduit les postulats et les connaissances dont la contrainte
+  dépend. Avant cet ajout, une clôture postulée sur un nom de la classe qui ne désigne pas le plus petit candidat
+  échappait à `qualification.postulats` (contre-exemple : DAVID et ROI sur une même entité, clôture de ROI postulée).
 - Dans `negation_autre_designation(meme(X, Y))`, X et Y sont les termes de la requête, comme dans
   `distinction_supposee(X, Y, N1, N2)`. Le `meme` est justifié par `contrainte(egalite)`.
 - **Les candidats retenus** d'une hypothèse `designation_supposee(O, C, Ks)` sont Ret(O, C, Ks) = {I ∈ Dom(LT, C) : I
