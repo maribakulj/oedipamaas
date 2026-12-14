@@ -295,6 +295,22 @@ doute. Ces décisions sont de rédaction ou de sûreté. Le seul point qui relè
   Sinon, la preuve est incompatible au titre d'INC-4 ;
   elle est `non_certifiee` si elle est la seule. Exemple de la revue : un alias ABEL vers CAÏN seulement proposé, alors
   que K atteste `distincts` entre les deux. La preuve restait `etablie_sous_hypotheses`.
+- **B5, INC-5 et un alias que K réfute (orchestrateur, 14/12, après la revue finale ; option (b')).** Dans INC-5, un
+  couple de candidats (I1, I2) n'est « relié » que s'il est dans une même composante d'alias quelconques **et** si les
+  classes d'alias certains de I1 et de I2 ne sont reliées par aucun `distincts` certain. Contre-exemple de la revue :
+  DAVID clos sur i_david, `distincts(i_david, i_goliath)` attesté ; l'ajout d'un `alias(i_david, i_goliath)` seulement
+  proposé faisait passer « David, Goliath » (une entité) de `non_certifiee` à `etablie_sous_hypotheses` : un fait que K
+  réfute de façon certaine rendait certifiable ce que son absence ne rendait pas. Avec B5, les deux K donnent
+  `non_certifiee`.
+  - B5 ne fait que retirer des preuves (INC-5 plus stricte) : changement monotone et sûr.
+  - Limite déclarée : un conflit sur un nœud **intermédiaire** du chemin d'alias n'est pas regardé. La lecture exacte
+    (« il existe un chemin dont la promotion laisse K conforme à INV-K5 ») revient à chercher un chemin qui évite des
+    paires interdites, problème NP-complet ; la règle par paire en est une approximation, plus permissive que la
+    lecture exacte, plus stricte que la lettre antérieure.
+  - INC-6 garde les alias quelconques : son excès de prudence (une preuve écartée à cause d'un alias que K réfute) est
+    une limite déclarée. L'appliquer aussi à INC-6 (option (b)) rendrait des preuves : à décider plus tard, sur mesure.
+  - Traiter le conflit dans K (refuser ou reclasser un alias non certain qui contredit un `distincts` certain, option
+    (c)) touche la politique de K : question pour la propriétaire, au bilan numéroté.
 - **B2, critères des comparaisons (tests/test_oracle.py).**
   - (A) Régression 0.3 sous `individus(convention_cle)` : chaque désaccord doit appartenir à une famille déclarée
     **avant** l'exécution (INC-3 ; INC-5 et INC-6 étendues ; distinction aux alias certains près, B3). Il doit aussi
@@ -614,7 +630,8 @@ pas `alias` (dans les deux sens). Comme au § 3.2 :
   - Un Ret vide veut dire que la désignation supposée porte sur un individu que K ne connaît pas : il n'entre dans
     aucune incompatibilité.
 - **INC-5** : deux appuis de nom d'une même classe, de la même occurrence ou de deux occurrences, dont les candidats
-  sont non vides et n'ont aucun couple relié (alias quelconques). Les candidats d'un appui sont Ret(O, C, [Kq]) s'il
+  sont non vides et n'ont aucun couple relié (alias quelconques ; un couple dont les classes d'alias certains sont
+  reliées par un `distincts` certain n'est pas relié, B5). Les candidats d'un appui sont Ret(O, C, [Kq]) s'il
   porte `designation_supposee`, et sinon les individus de Dom(LT, C) reliés à Dom(LQ, Kq) (comme pour INC-6).
 - **INC-6** : deux classes A et B que la preuve tient pour distinctes (une contrainte `distincts` de la preuve, quel
   que soit son fondement). Pour chacune, Comp(R) est l'intersection, sur les appuis de nom de ses occurrences dans la
