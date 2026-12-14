@@ -11,9 +11,8 @@
     Les distributions effectives (statuts, preuves, altérations rejetées, opérateurs) sont publiées sur la sortie
     d'erreur par le dernier test, qui exige que chaque statut et chaque opérateur apparaissent.  */
 :- use_module('../../oedipamaas/socle/requetes').
-:- use_module('../../oedipamaas/socle/satisfaction').
-:- use_module('../../oedipamaas/socle/satisfaction_reference').
-:- use_module('../../oedipamaas/socle/verificateur').
+:- use_module(adaptation_04).                  % 0.3 -> 0.4 : K adapté, langue_requete(fr) (adaptation_04.pl)
+:- use_module('../../oedipamaas/socle/verificateur', []).   % verifier/5 : adaptation_04.pl
 :- use_module(connaissances_gen).
 :- use_module(library(plunit)).
 :- use_module(library(random)).
@@ -30,11 +29,11 @@ k(connaissances_gen).
 cas(G, Q) :- graphe_aleatoire(G), requete_aleatoire(Q).
 
 meme_solutions(G, Q) :-
-    k(K), satisfaction:solutions_classees(K, G, Q, V1), satisfaction_reference:vue_reference(K, G, Q, V2),
+    k(K), adaptation_04:solutions_classees(K, G, Q, V1), adaptation_04:vue_reference(K, G, Q, V2),
     V1 == V2.
 meme_statut(G, Q) :-
     k(K), satisfaire(K, G, Q, resultat(S1, _, Complet)),
-    ( Complet == incomplet -> true ; satisfaction_reference:statut_reference(K, G, Q, S2), S1 == S2 ).
+    ( Complet == incomplet -> true ; adaptation_04:statut_reference(K, G, Q, S2), S1 == S2 ).
 preuves_acceptees(G, Q) :-
     k(K), satisfaire(K, G, Q, resultat(_, Els, _)),
     forall(( member(P, Els), P = preuve(_, _, _, _, _, _) ), verifier(K, G, Q, P, accepte)).
@@ -64,7 +63,7 @@ verificateur_sur(G, Q, Bilan) :-
     k(K), satisfaire(K, G, Q, resultat(_, Els, _)),
     include([P]>>( P = preuve(_, _, _, _, _, _) ), Els, Ps),
     (   Ps == [] -> Bilan = []
-    ;   satisfaction_reference:vue_reference(K, G, Q, vue(Cert, _, _, _)),
+    ;   adaptation_04:vue_reference(K, G, Q, vue(Cert, _, _, _)),
         findall(Nom-V, ( member(P, Ps), between(1, 5, _), alterer(G, P, P2, Nom), P2 \== P,
                          (   verifier(K, G, Q, P2, accepte)
                          ->  P2 = preuve(_, _, _, S2, Js2, _), findall(C-A, member(j(C, A, _), Js2), Sel0),

@@ -1,0 +1,30 @@
+6|Histoire
+61|événements et situations historiques; personnages historiques
+61A|événements et situations historiques
+7|Bible
+71|Ancien Testament
+71A|Genèse : de la création à l'expulsion du paradis, et les dernières années de la vie d'Adam et d'Eve
+71A3|création de l'homme; le jardin d'Éden (Genèse 1:26 - 2)
+71A32|Dieu plante le jardin d'Éden
+71A321|le jardin d'Éden, le paradis terrestre
+71A3212|l'arbre de vie et l'arbre de la connaissance du bien et du mal
+71E|Exode, Lévitique, Nombres, Deutéronome, Josué : de l'oppression du peuple d'Israël en Égypte à son établissement au pays de Canaan
+71E1|le livre de l'Exode : histoire de Moïse et d'Aaron
+71E11|Exode (1ière part.) : événements précédant et préparant le départ d'Égypte du peuple d'Israël
+71E113|Moïse et son peuple; le fuite au pays de Madiân (Exode 2:11-25)
+71S|les prophètes après la captivité à Babylone
+71S2|le livre de Zacharie
+71S22|les visions de Zacharie, qui lui sont expliquées par l'ange du Seigneur
+71S222|quatre cornes (Zacharie 1:18-19)
+73|Nouveau Testament
+73D|la Passion de Jésus-Christ
+73D6|la crucifixion de Jésus-Christ : mort de Jésus-Christ sur la croix; Golgotha (Matthieu 27:45-58; Marc 15:33-45; Luc 23:44-52; Jean 19:25-38)
+73D68|événements dans et autour de Jérusalem à la mort de Jésus-Christ
+73E|événements allant de la Résurrection à la Pentecôte (Matthieu 28; Marc 16; Luc 4; Jean 20-21; Actes 1:3-11); et la mort de Marie et de Joseph
+73E2|le tombeau vide ~ la Résurrection du Christ
+73E21|un, ou des ange(s) se tenant dans, ou près du tombeau vide
+73F|vies et actes des apôtres de Jésus-Christ; les épîtres
+73F2|vies et actes des apôtres (1re part.)
+73F21|vie et actes de Pierre
+73F213|Pierre et Corneille, le centurion (Actes 10)
+73F2131|Corneille, le centurion et l'ange

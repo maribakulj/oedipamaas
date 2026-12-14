@@ -2,8 +2,8 @@
     requêtes écrits à la main, sans lecteur de textes ni ressource : aucune erreur de langue ne peut y masquer une
     erreur de logique. Les variantes de docs/PLAN_V1.md (C6.4) sont reprises une à une.  */
 :- use_module('../../oedipamaas/socle/requetes').
-:- use_module('../../oedipamaas/socle/satisfaction').
-:- use_module('../../oedipamaas/socle/verificateur').
+:- use_module(adaptation_04).                  % 0.3 -> 0.4 : K adapté, langue_requete(fr) (adaptation_04.pl)
+:- use_module('../../oedipamaas/socle/verificateur', []).   % verifier/5 : adaptation_04.pl
 :- use_module(connaissances_essai).
 :- use_module(library(plunit)).
 :- use_module(library(lists)).
@@ -151,7 +151,8 @@ test(distinction_documentaire_dans_la_preuve) :-    % K documente David et Golia
 test(distinction_supposee_conditionnelle) :-        % des noms différents, sans alias : une hypothèse, jamais une preuve
     graphe([entite(e1, homme, p_1), nom(n1, e1, abel, p_2), entite(e2, homme, p_3), nom(n2, e2, cain, p_4)], G),
     Q = requete(ac, et([nom(v(x), ['ABEL']), nom(v(y), ['CAIN']), distincts(v(x), v(y))])),
-    resultat(G, Q, etablie_sous_hypotheses, [preuve(_, _, _, _, _, [distinction_supposee(v(x), v(y), ['ABEL'], ['CAIN'])])]),
+    % 0.4 (§ 2) : une hypothèse est hyp(Nature, Contenu) ; la nature de la distinction supposée est « identite »
+    resultat(G, Q, etablie_sous_hypotheses, [preuve(_, _, _, _, _, [hyp(identite, distinction_supposee(v(x), v(y), ['ABEL'], ['CAIN']))])]),
     preuves_acceptees_toutes(G, Q).
 test(deux_mentions_identite_inconnue) :-            % deux identifiants, sans nom ni distinction : identité inconnue
     graphe([entite(e1, homme, p_1), entite(e2, homme, p_2)], G),
@@ -176,8 +177,9 @@ test(meme_explicite) :-
 test(union) :-
     graphe([entite(e1, lionne, p_1)], G), Q = requete(fauve, ou([type(v(x), tigre), type(v(x), lion)])),
     % depuis D30, le lien part du sens conceptuel du mot (1001, qui se lexicalise en « lionne ») : le chemin cité était
-    % [lionne, lion] avant
-    resultat(G, Q, etablie, [preuve(_, _, _, _, [j(C, _, appui(e1, e1, p_1, chemin(lionne, [1001, lionne, lion])))], [])]),
+    % [lionne, lion] avant. 0.4 (§ 3.2, R1) : « lionne » n'a qu'un sens, que son chemin couvre : le lien est une couverture,
+    % couverture(Mot, S0, [Chemin]), non un chemin ; aucune hypothèse (l'inventaire est exhaustif, par convention d30)
+    resultat(G, Q, etablie, [preuve(_, _, _, _, [j(C, _, appui(e1, e1, p_1, couverture(lionne, 1001, [[1001, lionne, lion]])))], [])]),
     C == [2], preuves_acceptees(G, Q).
 test(jamais_vers_le_bas) :-                     % « un animal » ne dit pas « un lion »
     graphe([entite(e1, animal, p_1)], G), resultat(G, requete(lion, type(v(x), lion)), inconnue).

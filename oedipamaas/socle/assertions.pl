@@ -32,7 +32,7 @@ role_permis(destinataire).
 role_permis(lieu).
 
 qualificatif(polarite, [pos, neg]).
-qualificatif(modalite, [affirme, probable, possible, traditionnel, ancien, non_affirme, titre]).
+qualificatif(modalite, [affirme, probable, possible, traditionnel, ancien, anterieur, non_affirme, titre]).
 qualificatif(portee, [represente, oeuvre, autre_oeuvre, source, histoire, non_ancre]).
 qualificatif(enonciateur, [auteur, cite(_)]).
 

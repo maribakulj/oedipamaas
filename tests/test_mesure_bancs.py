@@ -105,3 +105,32 @@ def test_comparer_a_sur_les_deux_axes():
     assert not mm.surete_stricte_axes("etablie", [3, 0])
     assert mm.surete_stricte_axes("ecartee", [0, 2])                             # écartée sous hypothèses
     assert not mm.surete_stricte_axes("etablie_sous_hypotheses", [0, 0])
+
+
+# charger_cas : seules les listes de cas sont des fichiers de cas (défaut 1 du § 8 de la mesure NOYAU 0.4 du 06/12/2026)
+CAS_MINIMAL = {"id": "zz-001", "langue": "en", "description": "A dragon.", "definition": {}, "variantes": []}
+
+
+def test_charger_cas_ignore_un_json_qui_nest_pas_une_liste_de_cas_et_le_dit(tmp_path, capsys):
+    (tmp_path / "cas.json").write_text(json.dumps([CAS_MINIMAL]), encoding="utf-8")
+    (tmp_path / "K.json").write_text(json.dumps({"k": "K0-d30", "faits": []}), encoding="utf-8")   # un dictionnaire
+    cas = mm.charger_cas(tmp_path)
+    assert [c["id"] for c in cas] == ["zz-001"]
+    err = capsys.readouterr().err
+    assert "K.json" in err and "ignoré" in err                    # pas de repli silencieux : le fichier est nommé
+    assert "cas.json" not in err
+
+
+def test_charger_cas_filtre_par_identifiant(tmp_path):
+    (tmp_path / "cas.json").write_text(json.dumps([CAS_MINIMAL, dict(CAS_MINIMAL, id="zz-002")]), encoding="utf-8")
+    assert [c["id"] for c in mm.charger_cas(tmp_path, {"zz-002"})] == ["zz-002"]
+
+
+def test_charger_cas_un_fichier_de_cas_mal_forme_reste_une_erreur(tmp_path):
+    (tmp_path / "a.json").write_text('[{"id": "zz-001"}]', encoding="utf-8")   # une liste, mais un élément sans description…
+    with pytest.raises(SystemExit) as e:
+        mm.charger_cas(tmp_path)
+    assert "a.json" in str(e.value)
+    (tmp_path / "a.json").write_text("[{", encoding="utf-8")                   # JSON invalide
+    with pytest.raises(ValueError):
+        mm.charger_cas(tmp_path)

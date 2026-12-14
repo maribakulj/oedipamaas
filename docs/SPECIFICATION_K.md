@@ -217,7 +217,7 @@ règle déclarée et versionnée. Il ne se stocke pas à la place des jugements.
 | statut effectif | ce que la relation peut fonder |
 |---|---|
 | `attestée` | un appui certain, dans son périmètre |
-| `proposée`, ou contestée | une hypothèse seulement, de nature `connaissance_non_attestee` (`LANGAGE_REFERENCE.md`, § 3.12, L7). Elle peut ordonner des hypothèses ; elle ne peut ni établir ni exclure |
+| `proposée`, ou contestée | une hypothèse seulement, de nature `connaissance_non_attestee` pour une relation proposée, `connaissance_contestee` pour une relation contestée (§ 3.3 ; correction du 06/12, écart E5 de `NOYAU_0_4.md` : ce tableau disait `connaissance_non_attestee` dans les deux cas) (`LANGAGE_REFERENCE.md`, § 3.12, L7). Elle peut ordonner des hypothèses ; elle ne peut ni établir ni exclure |
 | `rejetée` | rien : la relation n'est pas compilée comme appui. Le rejet est compilé comme fait de qualification, pour la trace |
 
 Une relation d'origine `postulat_reference` n'est compilée que dans un K nommé qui la déclare (§ 2.5).
@@ -327,6 +327,8 @@ qu'aucun objet soit fautif : deux formes de même clé, une forme suspecte, un d
   locale. U+0085, U+2028 et U+2029, à l'intérieur d'un champ, sont des caractères, pas des fins de ligne. Les lecteurs des
   formats à lignes acceptent LF et CRLF : un CR immédiatement suivi de LF appartient à la fin de ligne. Tout autre CR est un
   caractère de contrôle de la forme (INV-N3).
+- **L'en-tête d'un fichier WOLF est obligatoire :** la première ligne est une ligne `# …` ; toute autre première ligne est une erreur
+  de lecture INV-R3 (code 2) qui nomme le fichier, jamais une ligne perdue en silence.
 - **Un caractère de contrôle dans une forme d'origine** (catégorie Unicode Cc : C0 hors des fins de ligne du format, DEL
   U+007F, ou C1) la rend
   `forme_suspecte` (INV-N3). La forme est gardée telle quelle, échappée par la quotation.
@@ -425,7 +427,7 @@ qu'aucun objet soit fautif : deux formes de même clé, une forme suspecte, un d
 | INV-N2 | une collision qui change un vote est rapportée avec le vote. Elle change le vote dès qu'elle change ses entrées, même à l'intérieur d'une seule famille |
 | INV-N3 | une forme suspecte est signalée et gardée |
 | INV-C1 | tout fait compilé porte l'identifiant de sa provenance, que le manifeste résout jusqu'au fichier lu (avec son empreinte), à la ligne ou au nœud, et à l'`id_origine` ; un vote compilé cite ses entrées |
-| INV-C2 | le lecteur du module compilé vérifie l'arité de chaque fait, et refuse un fait inattendu (code 2) |
+| INV-C2 | le lecteur du module compilé vérifie l'arité de chaque fait, et refuse un fait inattendu (code 2). Un terme de K est clos : le lecteur refuse tout terme qui contient une variable (erreur de schéma `non_clos`), car des types à unification de tête (méthode, origine, localisation, statut, booléen, espèce d'individus) réussiraient sur une variable (07/12, décision de l'orchestrateur) |
 | INV-C3 | aucun fait n'est compilé comme appui si son statut effectif ne le permet pas (§ 3.4) |
 | INV-E1 | un ensemble attendu non vide qui est vide est une violation primaire (code 1). Les ensembles attendus sont déclarés par ressource : ses entrées, ses alignements, les lignes d'un fichier. Un K dont aucune relation n'est attestée n'est pas un ensemble vide fautif : K0-d30, tout en `proposée`, doit pouvoir se construire |
 | INV-E2 | une forme d'origine vide ou faite seulement d'espaces est une violation primaire |
@@ -472,8 +474,12 @@ permet.** La revue de sûreté du 29/11 a montré qu'il suffit pour cela de rend
 Les règles du mode sont les suivantes.
 1. **Seules les relations attestées et non contestées** sont des appuis, sur des jugements recevables (INV-Q1).
 2. **Un mot n'est visible du noyau que si tout son inventaire de sens est attesté.**
-   - L'inventaire d'une clé de recherche est l'ensemble de ses lexicalisations, toutes ressources et toutes langues
-     confondues, hormis celles dont le statut effectif est `rejetée`.
+   - L'inventaire d'une clé de recherche **dans une langue** (NOYAU 0.4, E1 ; remplace « toutes langues confondues » de la
+     version 0.3 de cette règle) est l'ensemble de ses lexicalisations, toutes ressources confondues, dans cette langue,
+     hormis celles dont le statut effectif est `rejetée`. « chair » (fr, la viande) ne rend plus « chair » (en)
+     polysémique, ni retenu. Le fait `sens(L, Cat, Mot, N)` est porté par une ou plusieurs relations ; son fondement est
+     `attestee` si l'une l'atteste et qu'aucune n'est contestée ou rejetée (NOYAU 0.4, § 1.2) : un sens que WOLF atteste et que
+     DBnary propose aussi, pour le même concept, est un seul fait attesté.
    - Si une seule est proposée ou contestée, la clé n'a aucun sens visible. Elle est compilée comme fait de qualification,
      avec ses sens attestés et non attestés, et comptée au rapport.
    - Un tel mot ne fonde rien, ni positif ni négatif : c'est plus faible que le § 3.4, où il fonderait une hypothèse.
@@ -500,10 +506,37 @@ Les règles du mode sont les suivantes.
      d'individus.
    - Une clé qui est aussi celle d'un lemme ou d'un libellé de l'une des ressources importées n'émet rien. Elle est
      rapportée comme ambiguë, avec sa cause.
-5. **La langue d'une lexicalisation est gardée.** `K:sens/3` n'a pas de langue, et l'inventaire d'une clé est l'union de
-   toutes les langues (règle 2). Le rapport compte les clés dont l'inventaire mêle plusieurs langues.
-6. **Le manifeste et `K:version/1` portent le mode, et l'usage.** Le mode est lu dans le manifeste, et un mode inconnu est
+5. **La langue d'une lexicalisation est gardée, et l'inventaire est par langue** (NOYAU 0.4, E1 ; remplace « l'union de
+   toutes les langues » de la version 0.3). `K:sens/4` a une langue. Le mot retenu est `mot_retenu_k(Langue, Cat, Cle, Att, Non)`.
+   Le rapport compte, par langue, les (langue, clé) retenus et ceux que E1 libère de l'union des langues.
+6. **Le manifeste et `K:version/1` portent le mode, le périmètre et l'usage.** Le mode est lu dans le manifeste, et un mode inconnu est
    refusé. L'usage vaut `usage(tests)` quand un jugement vient d'un relecteur d'essai : un tel K ne sert qu'aux tests.
+
+### 7.2 Les deux modes de NOYAU 0.4, et l'exhaustivité (NOYAU_0_4.md, § 1)
+
+Le mode `attestees_seules` ci-dessus est gardé tel quel (mode conservateur de référence), à l'inventaire par langue près.
+Un second mode, **`complet`**, rend visibles toutes les relations non rejetées, chacune avec son fondement
+(`K:fondement/2` : `attestee`, `postulat` ou `hypothese(Nature, Provenance, conditions(Langue, Perimetre))`).
+- **Le rejet** n'est compilé que comme trace (`sans_appui_k/6`). Une relation contestée est visible, de nature
+  `connaissance_contestee`, et cite les jugements qui se contredisent.
+- **Un sens ouvert** (une entrée sans lexicalisation non rejetée, un sens hors de l'extrait) est le nœud `ouvert(Id)` : il
+  est visible (`ouvert_k/6`), de fondement `connaissance_non_attestee`, sans aucun pas (`sous`, `inclus`), et compte dans l'inventaire.
+- **Le fondement d'un fait porté par plusieurs relations** suit NOYAU_0_4.md, § 1.2. Un postulat complet du K nommé fonde son
+  fait, sauf si une relation l'atteste.
+- **L'exhaustivité** : `exhaustif(sens(L, Cat, Mot))` n'est compilé que d'une source déclarée : une relation d'espèce
+  `exhaustivite` (langue, catégorie, clé, liste des sens déclarés ; les sens ouverts s'écrivent `ouvert(Id)`), jugée comme toute relation ;
+  un postulat du K nommé de même forme ; ou une règle d'exhaustivité (`regle_exhaustivite/7`, par ressource et par langue)
+  attestée, qualifiée comme la règle de passage. Jamais de l'importation d'une ressource. **Aucune n'est attestée dans les
+  configurations livrées** : les K livrés n'ont aucun `exhaustif`.
+- **Invariants** : INV-X1 (un exhaustif de fondement `attestee` n'a que des membres de fondement `attestee` ; un inventaire dont
+  un membre est fondé par un postulat ne peut être déclaré exhaustif que par un postulat) ; INV-X2 (la liste déclarée égale
+  l'inventaire compilé, sinon le fait n'est pas compilé et la violation est rapportée) ; INV-K1 (`fondement/2` total et
+  fonctionnel sur les faits visibles) ; INV-K2 (`inclus ⇒ sous`) ; INV-K3 (aucun atome n'est à la fois un nœud et un mot qui a des
+  sens : un postulat dont un atome est un mot qui a des sens est une violation).
+- **L'interface** : `sens/4`, `concept/1`, `sous/2` (= `inclus/2` : la lexicalisation n'est plus un pas), `inclus/2`,
+  `exhaustif/1`, `fondement/2`, `perimetre/1`, `version/1` ; `cle_de_nom/2`, `alias/2`, `distincts_documentes/3` inchangés en tranche 1.
+- **L'adaptateur du K historique** (`oedipamaas/k/adaptateur_historique.pl`) rend la même interface sur WordNet et WOLF ; ses
+  options `exhaustivite(convention_d30)` et `wolf(convention_d30)` (comparaison avec 0.3 seulement) sont affichées dans `K:version/1`.
 
 **Les jugements d'essai** ne disent que ce qui est vrai des ressources. Pour obtenir un exemple positif, on atteste des
 sens réels ; on ne rejette jamais un sens réel pour rendre un mot monosémique. Un rejet d'essai ne porte que sur une

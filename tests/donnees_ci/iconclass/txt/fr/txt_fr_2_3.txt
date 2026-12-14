@@ -1,0 +1,223 @@
+2|Nature
+21|les quatre éléments, et éther, le cinquième élément
+21D|l'eau (un des quatre éléments)
+22|phénomène naturel
+22A|la matière
+22A0|la Matière (représentation symbolique)
+22C|lumière
+22C5|réflexion (lumière en général)
+23|le temps
+23K|les douze mois exprimés par des activités humaines, généralement situées dans un paysage; les soi-disant 'Travaux des Mois'
+23K1|les mois du premier quart de l'année ~ activités humaines (janvier, février et mars et leurs 'travaux')
+23K11|janvier et ses 'travaux'
+23K12|février et ses 'travaux'
+23K13|mars et ses 'travaux'
+23K2|les mois du deuxième quart de l'année ~ activités humaines (avril, mai et juin et leurs 'travaux')
+23K21|avril et ses 'travaux'
+23K22|mai et ses 'travaux'
+23K23|juin et ses 'travaux'
+23K3|les mois du troisième quart de l'année ~ activités humaines (juillet, août et septembre et leurs 'travaux')
+23K31|juillet et ses 'travaux'
+23K32|août et ses 'travaux'
+23K33|septembre et ses 'travaux'
+23K4|les mois du quatrième quart de l'année ~ activités humaines (octobre, novembre et décembre et leurs 'travaux')
+23K41|octobre et ses 'travaux
+23K42|novembre et ses 'travaux'
+23K43|décembre et ses 'travaux'
+23O|le zodiaque; les douze signes zodiacaux réunis
+23O3|signes zodiacaux de l'été
+23O32|Lion (signe zodiacal de juillet)
+23U|chronologie
+23U2|(instruments pour) la mensuration du temps
+23U25|montre
+24|le ciel, le firmament (les corps célestes)
+24D|les étoiles
+24D1|étoiles et constellations
+25|la terre, le monde en tant que corps céleste
+25A|cartes, atlas
+25A9|cartographie
+25A91|géodésie, arpentage, topographie
+25F|animaux
+25F2|mammifères
+25F23|animaux prédateurs
+25F23(...)|animaux prédateurs (avec NOM)
+25F23(LION)|animaux prédateurs : lion
+25F23(WOLF)|animaux prédateurs : loup
+25F29|autres mammifères
+25F3|oiseaux
+25F33|oiseaux de proies, rapaces
+25F33(...)|oiseaux de proie, rapaces (avec NOM)
+25F33(EAGLE)|oiseaux de proie : aigle
+25F39|autres oiseaux
+25F4|reptiles
+25F41|reptiles sauriens
+25F41(...)|reptiles sauriens (avec NOM)
+25F41(LIZARD)|reptiles sauriens : lézard
+25F42|serpents
+25F9|animaux contrefaits; monstres
+25G|plantes; végétation
+25G1|plantes (en général)
+25G3|arbres
+25G4|plantes et herbes
+25H|paysage
+25H1|paysage de la zone tempérée
+25H11|montagnes
+25H113|colline (élevée)
+25H1131|butte, monticule, tertre, coteau
+25H115|fosse, trou
+25H16|plaine
+25H2|paysages avec étendues d'eau, vues maritimes (en zone tempérée)
+25H21|cours d'eau
+25H212|ruisseau
+25H23|mer (vue maritime)
+25H231|phénomènes en relation avec la mer
+25H2314|courants
+25H232|mers particulières, etc.
+25H2324|détroits, bras, manche
+25I|vue de ville et paysage avec constructions façonnées par l'homme
+25I1|vue de ville en général; 'veduta'
+25I14|route publique
+25I143|quai
+25I144|place, square, rond-point
+25I145|canaux, étendues d'eau (dans une ville)
+25I1451|pont franchissant un cours d'eau dans une ville
+25I14511|pont de ville avec constructions : magasins, maisons, etc., p.ex. le Ponte Vecchio à Florence
+26|phénomènes météorologiques
+26C|vents
+29|surréalités, représentations surréalistes, fantastiques
+29A|animaux agissant comme des êtres humains
+3|L'Etre Humain, l'Homme en général
+31|l'homme, dans le sens biologique du terme
+31A|figure d'homme (nu); 'Corpo humano' (Ripa)
+31A2|anatomie (non médicale)
+31A21|squelette (humain)
+31A211|crâne (humain)
+31A216|os en général (le corps humain)
+31A22|parties du corps humain (sauf le squelette)
+31A221|tête (humaine)
+31A2212|yeux
+31A222|poitrine, buste
+31A2224|épaule
+31A224|bras
+31A2245|main
+31A225|membres inférieurs
+31A2252|genou
+31A2255|pied
+31A22551|talon
+31A23|attitudes de la figure humaine
+31A231|figure debout
+31A2313|debout sur un pied
+31A25|positions et gestes des bras et des mains
+31A251|positions des bras et des mains en général
+31A252|positions et gestes corrélés des bras et des mains
+31A2523|mains l'une contre l'autre
+31A253|positions et gestes des bras et des mains par rapport à la tête
+31A2534|main(s) dirigée(s) vers un ou les yeux
+31A254|positions et gestes du (des) bras et de la (des) main(s) en relation avec une autre personne
+31A2541|tenir quelqu'un par le bras
+31A255|positions et gestes des mains et des doigts
+31A2554|positions et gestes du pouce et des autres doigts
+31A2556|positions et gestes de l'index et du médius
+31A27|mouvements du corps humain
+31A271|mouvement du corps humain vers l'avant
+31A2711|marcher
+31A27112|courir
+31A273|mouvement passif
+31A2733|être porté
+31A27331|être soutenu
+31A2735|être jeté
+31A274|mouvements ~ objets
+31A2741|lancer quelque chose
+31A27412|jeter quelque chose vers le bas
+31A2743|frapper, cogner quelque chose
+31A2748|pousser quelque chose
+31A275|quelques autres mouvements
+31A276|mouvement dans l'air
+31A2761|s'élever (mouvement dans l'air)
+31A28|l'homme et son ombre
+31A3|les (cinq) sens
+31A31|la vue, vision (un des cinq sens)
+31A35|le toucher (un des cinq sens)
+31A351|toucher agréable
+31A352|toucher désagréable
+31A4|infirmités, difformités et monstruosités; maladies
+31A41|infirmités, difformités
+31A415|estropié
+31A4155|attache, appareil orthopédique
+31A45|monstres anthropo-zoomorphiques; 'Mostri' (Ripa)
+31A451|monstres ~ animaux en général (d'espèce indéfinie)
+31A454|monstres ~ reptiles
+31A4541|monstres ~ lézards
+31A5|les soins corporels, l'hygiène
+31A51|faire sa toilette
+31A511|miroir
+31A5111|se regarder dans le miroir; (peut-être: contempler sa propre beauté)
+31A51111|reflet (dans un miroir)
+31A513|se maquiller, se farder
+31A55|habillage et déshabillage
+31A554|habiller quelqu'un
+31A559|partiellement habillé
+31A7|les sexes (êtres humains)
+31A72|sexe féminin; femme
+31A721|féminité
+31B|esprit
+31B1|dormir; inconscience
+31B19|se reposer
+31B2|apparition
+31B8|fou, nigaud, imbécile
+31D|la vie humaine et ses différents âges (jeune, adulte, vieux, etc.)
+31D1|les âges de l'homme
+31D11|le premier âge ~ les âges de l'homme
+31D112|enfant
+31D1121|petit enfant, bambin ~ les âges de l'homme
+31D11212|petite fille
+31D1122|jeune enfant (de sexe indéterminé)
+31D11222|fille (entre toute petite et adolescente)
+31D12|jeune homme, adolescent
+31D13|adolescente, jeune fille
+31D15|femme adulte
+31D150|Age Adulte (femme), féminité
+31D8|nom propre
+31D82|l'individu et son nom
+31E|mort de l'être humain
+31E4|résurrection
+31F|symboles et personnifications de la Mort
+31F1|symboles de la Mort
+31F11|crâne (symbole de la Mort)
+31F12|os (symbole de la Mort)
+31F3|danse macabre; la Mort en compagnie d'une ou de plusieurs personnes
+31G|l'âme
+31G3|l'âme après la mort
+31G32|l'âme voyageant
+32|types humains; peuples et nationalités
+32B|les peuples; groupes ethniques; nationalités
+32B3|peuples et nationalités (autres que préhistoriques ou «historiques»)
+32B36|peuples 'primitifs', 'pré-modernes'
+32B38|personnes de racines mixtes
+32B381|personnes d'ascendance afro-caucasienne
+32B382|personnes d'ascendance européenne et asiatique
+32B383|personnes d'ascendance espagnole et indigène sud-américaine
+33|relations entre personnes individuelles
+33A|relations non-agressives
+33A5|amis
+33A53|bras dessus, bras dessous (amis)
+33A7|voisin
+33A71|partenaire
+33B|relations agressives, hostilité, animosité
+33B3|se battre
+33C|relations entre les sexes
+33C2|amoureux; faire la cour, flirter
+33C22|rendez-vous d'amoureux
+33C221|un amoureux attendant l'autre
+33C23|couple d'amoureux
+33C231|dans les bras l'un de l'autre (amoureux)
+33C5|prostitution
+33C55|maquereau (scène de maison close)
+33C551|homme du Milieu, 'jules'
+34|l'homme et l'animal
+34B|animaux domestiques gardés à l'intérieur et à l'extérieur de la maison
+34B1|animaux domestiques gardés à l'intérieur de la maison
+34B11|chien
+34B12|chat
+34B121|chat et souris
+34F|l'homme et l'animal (sauvage)

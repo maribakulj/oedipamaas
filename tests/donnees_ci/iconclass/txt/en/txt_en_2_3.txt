@@ -1,0 +1,223 @@
+2|Nature
+21|the four elements, and ether, the fifth element
+21D|water (one of the four elements)
+22|natural phenomena
+22A|matter
+22A0|Matter (allegorical representation)
+22C|light
+22C5|reflection (light in general)
+23|time
+23K|the twelve months represented by scenes showing human activities, usually in a landscape; so-called 'labours of the months'
+23K1|the months of the first quarter of the year ~ human activities (the 'labours' of January, February and March)
+23K11|January and its 'labours'
+23K12|February and its 'labours'
+23K13|March and its 'labours'
+23K2|the months of the second quarter of the year ~ human activities (the 'labours' of April, May and June)
+23K21|April and its 'labours'
+23K22|May and its 'labours'
+23K23|June and its 'labours'
+23K3|the months of the third quarter of the year ~ human activities (the 'labours' of July, August and September)
+23K31|July and its 'labours'
+23K32|August and its 'labours'
+23K33|September and its 'labours'
+23K4|the months of the fourth quarter of the year ~ human activities (the 'labours' of October, November and December)
+23K41|October and its 'labours'
+23K42|November and its 'labours'
+23K43|December and its 'labours'
+23O|zodiac; the twelve zodiacal signs together
+23O3|zodiacal signs of the summer season
+23O32|Leo (zodiacal sign of July)
+23U|chronology
+23U2|(instruments for) measurement of time
+23U25|watch
+24|the heavens (celestial bodies)
+24D|stars
+24D1|stars and constellations
+25|earth, world as celestial body
+25A|maps, atlases
+25A9|map making
+25A91|geodesy, surveying
+25F|animals
+25F2|mammals
+25F23|beasts of prey, predatory animals
+25F23(...)|beasts of prey, predatory animals (with NAME)
+25F23(LION)|beasts of prey, predatory animals: lion
+25F23(WOLF)|beasts of prey, predatory animals: wolf
+25F29|other mammals
+25F3|birds
+25F33|predatory birds
+25F33(...)|predatory birds (with NAME)
+25F33(EAGLE)|predatory birds: eagle
+25F39|other birds
+25F4|reptiles
+25F41|lizards
+25F41(...)|lizards (with NAME)
+25F41(LIZARD)|lizards: lizard
+25F42|snakes
+25F9|mis-shapen animals; monsters
+25G|plants; vegetation
+25G1|plants (in general)
+25G3|trees
+25G4|plants and herbs
+25H|landscapes
+25H1|landscapes in the temperate zone
+25H11|mountains
+25H113|(high) hill
+25H1131|mound, verge
+25H115|pit, hole
+25H16|plain
+25H2|landscapes with waters, waterscapes, seascapes (in the temperate zone)
+25H21|water course
+25H212|brook
+25H23|sea (seascape)
+25H231|phenomena connected with the sea
+25H2314|currents
+25H232|particular seas, etc.
+25H2324|straits, narrows
+25I|city-view, and landscape with man-made constructions
+25I1|city-view in general; 'veduta'
+25I14|public road
+25I143|quay
+25I144|square, place, circus, etc.
+25I145|canals, waters (in city)
+25I1451|bridge in city across river, canal, etc.
+25I14511|bridge in city with structures, i.e. shops, houses, e.g. Ponte Vecchio in Florence
+26|meteorological phenomena
+26C|winds
+29|surrealia, surrealistic representations
+29A|animals acting as human beings
+3|Human Being, Man in General
+31|man in a general biological sense
+31A|the (nude) human figure; 'Corpo humano' (Ripa)
+31A2|anatomy (non-medical)
+31A21|(human) skeleton
+31A211|(human) skull
+31A216|bones in general (human body)
+31A22|parts of the human body (skeleton excepted)
+31A221|head (human)
+31A2212|eyes
+31A222|chest, bust
+31A2224|shoulder
+31A224|arms
+31A2245|hand
+31A225|legs
+31A2252|knee
+31A2255|foot
+31A22551|heel
+31A23|postures of the human figure
+31A231|standing figure
+31A2313|standing on one leg
+31A25|postures and gestures of arms and hands
+31A251|postures and gestures of arms and hands in general
+31A252|postures and gestures of arms and hands in relation to each other
+31A2523|hands against each other
+31A253|postures and gestures of arms and hands in relation to the head
+31A2534|hand(s) towards the eye(s)
+31A254|postures and gestures of arm(s) and hand(s) in relation to another person
+31A2541|gripping someone by the arm
+31A255|postures and gestures of hand and fingers
+31A2554|postures and gestures of thumb and other fingers
+31A2556|postures and gestures of index finger and middle finger
+31A27|movements of the human body
+31A271|forward movement of the human body
+31A2711|walking
+31A27112|running
+31A273|passive motion
+31A2733|being carried
+31A27331|being supported
+31A2735|being thrown
+31A274|movement ~ objects
+31A2741|throwing something
+31A27412|throwing down something
+31A2743|hitting at something
+31A2748|pushing something
+31A275|some other movements
+31A276|movement in the air
+31A2761|ascending (movement in the air)
+31A28|man and his shadow
+31A3|the (five) senses
+31A31|sight, looking (one of the five senses)
+31A35|touch, feeling (one of the five senses)
+31A351|agreeable feeling
+31A352|disagreeable feeling
+31A4|disabilities, deformations and monstrosities; diseases
+31A41|disabilities, deformations
+31A415|crippled
+31A4155|brace, calliper
+31A45|monsters of mixed human and animal shape; 'Mostri' (Ripa)
+31A451|monsters ~ animals in general (of undetermined kind)
+31A454|monsters ~ reptiles
+31A4541|monsters ~ lizards
+31A5|care of the body, hygiene
+31A51|making toilet
+31A511|mirror
+31A5111|looking in the mirror; (possibly: contemplation of own beauty)
+31A51111|reflection (in a mirror)
+31A513|making up
+31A55|dressing and undressing
+31A554|dressing someone else
+31A559|partially clothed
+31A7|the sexes (human being)
+31A72|female sex; woman
+31A721|femininity
+31B|mind, spirit
+31B1|sleeping; unconsciousness
+31B19|resting
+31B2|vision
+31B8|fool, simpleton, numskull
+31D|human life and its ages (young, adult, old, etc.)
+31D1|the ages of man
+31D11|the first years ~ the ages of man
+31D112|child
+31D1121|tot, toddler ~ the ages of man
+31D11212|toddler (female)
+31D1122|child between toddler and youth (of undetermined sex)
+31D11222|girl (child between toddler and youth)
+31D12|youth, young man, adolescent
+31D13|adolescent, young woman, maiden
+31D15|adult woman
+31D150|Womanhood
+31D8|personal name
+31D82|the individual and his name
+31E|death of human being
+31E4|raising from the dead
+31F|symbols and personifications of Death
+31F1|symbols of Death
+31F11|death's head, skull (symbol of Death)
+31F12|bones (symbol of Death)
+31F3|dance of Death; Death together with one or more human beings
+31G|the soul
+31G3|the soul after death
+31G32|the soul travelling
+32|human types; peoples and nationalities
+32B|peoples; ethnic groups; nationalities
+32B3|peoples and nationalities (other than prehistoric or 'historical')
+32B36|'primitive', 'pre-modern' peoples
+32B38|persons of mixed roots
+32B381|persons of European and subsaharan African ancestry
+32B382|Eurasian, persons of European and Asiatic ancestry
+32B383|persons of Spanish and indigenous South-American ancestry
+33|relations between individual persons
+33A|non-aggressive relationships
+33A5|friends
+33A53|arm in arm (friends)
+33A7|neighbour
+33A71|partner
+33B|aggressive relationships, enmity, animosity
+33B3|fighting
+33C|relations between the sexes
+33C2|lovers; courting, flirting
+33C22|lovers' meeting
+33C221|one lover waiting for the other
+33C23|couple of lovers
+33C231|arm in arm (lovers)
+33C5|prostitution
+33C55|pimp (brothel scene)
+33C551|fancy-man
+34|man and animal
+34B|domestic animals, kept in and outside the house
+34B1|domestic animals, kept in the house
+34B11|dog
+34B12|cat
+34B121|cat and mouse
+34F|man and (wild) animal

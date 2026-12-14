@@ -1,8 +1,7 @@
 /*  Robustesse du noyau (docs/QUALIFICATION_NOYAU.md, D11 à D13, D19, D21) : entrées invalides, reproductibilité,
     isolation et concurrence, identifiants de concepts, limite de temps. Sans donnée.  */
-:- use_module('../../oedipamaas/socle/satisfaction').
-:- use_module('../../oedipamaas/socle/satisfaction_reference').
-:- use_module('../../oedipamaas/socle/verificateur').
+:- use_module(adaptation_04).                  % 0.3 -> 0.4 : K adapté, langue_requete(fr) (adaptation_04.pl)
+:- use_module('../../oedipamaas/socle/verificateur', []).   % verifier/5 : adaptation_04.pl
 :- use_module(connaissances_essai).
 :- use_module(library(plunit)).
 :- use_module(library(lists)).

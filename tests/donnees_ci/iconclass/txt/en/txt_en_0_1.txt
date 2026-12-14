@@ -1,0 +1,68 @@
+1|Religion and Magic
+11|Christian religion
+11D|Christ
+11D3|Christ as adult
+11D32|particular types of adult Christ (without others)
+11D328|types of adult Christ (alone)
+11D3281|Christ as woman
+11D3283|Christ as angel
+11D33|adult Christ together with others (non-narrative representations)
+11D331|adult Christ with Mary
+11D3311|Christ and Mary as bridegroom and bride
+11F|the Virgin Mary
+11F2|Mary (without the Christ-child)
+11F24|sitting figures of Mary (alone)
+11F243|Mary and the unicorn
+11G|angels
+11G1|the nine choirs of angels, hierarchy of angels
+11G19|lower angel(s)
+11G192|angel(s) represented as youth(s) or adult(s)
+11G1926|angel(s) with other object(s), e.g. weapons
+11G2|activities of angels (in heaven)
+11H|saints
+11H(...)|male saints (with NAME)
+11H(FOURTEEN HOLY HELPERS)|group of fourteen auxiliary saints together ('Vierzehnheiligen'): Achatius, Barbara, Blaise, Catherine, Christopher, Cyriacus, Denis, Erasmus, Eustace, George, Giles, Margaret, Pantaleon, Vitus
+11H(GEORGE)|the warrior martyr George (Georgius); possible attributes: banner (red cross on white field), (red) cross, dragon, (white) horse, broken lance, shield (with cross), sword
+11H(JEROME)|the monk and hermit Jerome (Hieronymus); possible attributes: book, cardinal's hat, crucifix, hour-glass, lion, skull, stone
+11I|prophets, sibyls, evangelists, Doctors of the Church; persons ~ the Bible (not in biblical context)
+11I3|the twelve apostles (as a group), usually with books or scrolls (not in biblical context)
+11I4|evangelists, usually with books or scrolls (not in biblical context)
+11I42|the four symbols of the evangelists, 'the apocalyptic beasts'
+11I426|the Tetramorph: human figure with four or six wings
+11I4261|Tetramorph: human figure with four different heads (human head, ox, eagle, lion)
+11I5|Doctors (Fathers) of the Church
+11I51|the four Latin (Western) Fathers of the Church together: Ambrose (usually as bishop), Jerome (usually as cardinal), Augustine (usually as bishop), Gregory the Great (usually as pope)
+11P|the Church (as institution)
+11P1|allegorical and symbolical representations ~ the Church and Religion
+11P11|the Church personified, 'Ecclesia', usually with chalice and banner
+11P112|'Ecclesia' as bride of Christ (the Lamb), 'Ecclesia sponsa Dei', 'sponsus-sponsa'
+11P3|organization, functionaries and dignitaries in churches and in related institutions
+11P31|organization, functionaries and dignitaries in Roman Catholic church; clergy in general
+11P312|major or sacred orders ~ Roman Catholic Church
+11P3121|priest (Roman Catholic)
+11P315|monastic orders, monastic life ~ Roman Catholic church
+11P3153|life in convent
+11P31531|hierarchical organization in convent
+11P315311|abbot
+11P34|organizational aspects ~ Protestant churches
+11P342|organizations, assemblies, etc. in Protestant churches
+11P36|organizational aspects ~ para-ecclesiastical movements and organizations
+11P361|Christian sects
+11P3612|organizations, assemblies, etc. in religious sects
+11Q|the worship of God
+11Q2|(private) prayer; 'Oratione', 'Preghiere', 'Preghiere a Dio' (Ripa)
+11Q21|one person praying
+11Q3|ascetic life and practice
+11Q33|withdrawal into the wilderness or desert ~ ascetic life
+11Q331|anchorite, hermit
+11Q4|mysticism
+11Q41|contemplation
+11Q6|pious customs
+11Q61|giving an 'ex voto'
+11Q611|'ex voto', votive image or object
+13|magic, supernaturalism, occultism
+13A|general phenomena ~ magic and supernaturalism (spirits, ghosts, etc.)
+13A1|spirit, ghost
+13B|witchcraft, sorcery
+13B4|witch(es), sorcerer(s) at work
+13B46|making things or persons invisible

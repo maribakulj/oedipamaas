@@ -61,6 +61,7 @@ v_aat('essai, Last-Modified 17/10/2026').
 config_de_base([
     config(nom_de_la_configuration, 'essai synthetique'),
     config(pivot, wordnet30),
+    config(perimetre_restreint, true),
     config(familles_editoriales, [wordnet, thesaurus]),
     config(jugements, 'jugements.pl'),
     config(redaction_fichier, 'config.pl'),
@@ -2071,7 +2072,16 @@ test(l_initialisation_d_une_chaine_deja_non_vide_sans_ancre_n_est_pas_admise) :-
 % § 7.1 : le mode intérimaire `attestees_seules`
 % ---------------------------------------------------------------------------------------------------------------------
 lex_de_cle(Ts, Cle, L) :- findall(T, ( member(T, Ts), compound(T), functor(T, lexicalisation_k, _), arg(3, T, C), C == Cle ), L).
-mot_retenu(Ts, Cle, Att, NonAtt) :- member(mot_retenu_k(_, Cle, Att, NonAtt), Ts), !.
+mot_retenu(Ts, Cle, Att, NonAtt) :- member(mot_retenu_k(_, _, Cle, Att, NonAtt), Ts), !.
+% point 10 de NOYAU_0_4.md : sur le K chargé, un mot retenu (L, n, Mot) est déclaré par retenu/3, n'a aucun exhaustif/1, et ses sens/4 visibles sont tous
+% certains (fondement attestee ou postulat) ; sens_certains_de/3 rend ces sens triés
+sens_visibles_de(L, Mot, Ns) :- findall(N, connaissances_k:sens(L, n, Mot, N), Ns0), sort(Ns0, Ns).
+sens_certain(L, Mot, N) :- connaissances_k:fondement(sens(L, n, Mot, N), F), ( F = attestee(_) ; F = postulat(_, _) ), !.
+retenu_k(L, Mot) :- connaissances_k:retenu(L, n, Mot), \+ connaissances_k:exhaustif(sens(L, n, Mot)).
+retenu_k_sens_certains(L, Mot, Ns) :-
+    retenu_k(L, Mot), sens_visibles_de(L, Mot, Ns), forall(member(N, Ns), sens_certain(L, Mot, N)),
+    \+ ( member(N, Ns), connaissances_k:fondement(sens(L, n, Mot, N), hypothese(_, _, _)) ).
+mot_retenu(Ts, L, Cle, Att, NonAtt) :- member(mot_retenu_k(L, _, Cle, Att, NonAtt), Ts), !.
 manifeste_a_usage_tests(Ms) :- member(T, Ms), contient_atome(T, usage), contient_atome(T, tests), !.
 
 :- begin_tests(k_mode_attestees_seules).
@@ -2087,15 +2097,29 @@ test(un_mot_dont_tout_l_inventaire_est_atteste_est_visible) :-
     base_run(R), termes_k(R, Ts), lex_de_cle(Ts, chose, L),
     verifie(R, ( L = [T], arg(1, T, 'wn30:90000004-n') ), fmt("sens attesté de « chose » attendu, obtenu ~q", [L])),
     verifie(R, \+ mot_retenu(Ts, chose, _, _), "« chose » est visible : il ne doit pas être retenu"),
-    verifie(R, ( charge_au_chargement(R.sortie), connaissances_k:sens(n, chose, 190000004) ), "sens(n, chose, 190000004) attendu").
-% règle 2 : si une seule lexicalisation de l'inventaire est proposée, la clé n'a aucun sens visible, même si les autres sont attestées
-test(un_mot_a_un_sens_atteste_et_un_sens_propose_n_a_aucun_sens_visible) :-
+    verifie(R, ( charge_au_chargement(R.sortie), connaissances_k:sens(fr, n, chose, 190000004) ), "sens(fr, n, chose, 190000004) attendu").
+% règle 2 et point 10 : si une seule lexicalisation de l'inventaire d'une (langue, clé) est proposée, cette (langue, clé) est retenue ; elle garde ses sens attestés
+% (visibles, de fondement attestee), perd le sens proposé, n'a aucun exhaustif et est déclarée par retenu/3
+test(un_mot_a_un_sens_atteste_et_un_sens_propose_garde_son_seul_sens_atteste) :-
     lance([ajoute(wolf, "90000003-n\tfra:lemma\tchose\n")], R), coherent(R), termes_k(R, Ts),
-    lex_de_cle(Ts, chose, L), verifie(R, L == [], fmt("« chose » ne doit avoir aucun sens visible, obtenu ~q", [L])),
-    % elle est compilée comme fait de qualification, avec ses sens attestés et non attestés
-    verifie(R, ( mot_retenu(Ts, chose, Att, NonAtt), memberchk('wn30:90000004-n', Att), memberchk('wn30:90000003-n', NonAtt) ),
+    lex_de_cle(Ts, chose, L), verifie(R, ( L = [T], arg(1, T, 'wn30:90000004-n') ), fmt("« chose » ne doit garder que son sens attesté, obtenu ~q", [L])),
+    % elle est compilée comme fait de qualification, avec ses sens attestés et non attestés (désormais par langue)
+    verifie(R, ( mot_retenu(Ts, fr, chose, Att, NonAtt), memberchk('wn30:90000004-n', Att), memberchk('wn30:90000003-n', NonAtt) ),
             "« chose » doit être compilé comme mot retenu, avec ses sens attestés et non attestés"),
-    verifie(R, ( charge_au_chargement(R.sortie), \+ ( connaissances_k:sens(n, chose, S), S \== chose ) ), "le noyau ne doit voir aucun sens de « chose »").
+    verifie(R, ( charge_au_chargement(R.sortie), retenu_k_sens_certains(fr, chose, Ns), Ns == [190000004],
+                 connaissances_k:fondement(sens(fr, n, chose, 190000004), attestee(_)) ),
+            "« chose » : retenu/3, aucun exhaustif, et pour seul sens visible 190000004 de fondement attestee"),
+    verifie(R, ( \+ connaissances_k:sens(fr, n, chose, 190000003) ), "le sens proposé ne doit pas être visible").
+% E1 (NOYAU_0_4.md) : l'inventaire est PAR LANGUE. Un libellé anglais attesté de l'AAT (« chose »@en) n'est plus retenu par la lexicalisation française proposée
+% de la même clé : en 0.3, l'union des langues retenait les deux ; en 0.4, « chose » (en) est visible, « chose » (fr) est retenu (et garde son sens attesté, point 10).
+test(e1_un_sens_propose_dans_une_langue_ne_retient_pas_l_autre_langue) :-
+    Aat = "<http://vocab.getty.edu/aat/90000101> <http://www.w3.org/2008/05/skos-xl#prefLabel> <http://vocab.getty.edu/aat/term/9100000004> .\n<http://vocab.getty.edu/aat/term/9100000004> <http://www.w3.org/2008/05/skos-xl#literalForm> \"chose\"@en .\n",
+    lance([ajoute(wolf, "90000003-n\tfra:lemma\tchose\n"), ajoute(aat_t, Aat)], R), coherent(R), termes_k(R, Ts),
+    verifie(R, ( mot_retenu(Ts, fr, chose, _, _), \+ mot_retenu(Ts, en, chose, _, _) ), "« chose » : fr retenu, en visible attendu"),
+    verifie(R, ( charge_au_chargement(R.sortie), connaissances_k:sens(en, n, chose, 'aat:90000101'), \+ connaissances_k:retenu(en, n, chose) ),
+            "sens(en, n, chose, aat:90000101) visible, et « chose » (en) non retenu"),
+    verifie(R, ( retenu_k_sens_certains(fr, chose, Ns), Ns == [190000004] ), "« chose » (fr) : retenu/3, aucun exhaustif, et pour seul sens visible son sens attesté"),
+    verifie(R, \+ connaissances_k:sens(fr, n, chose, 'aat:90000101'), "le libellé anglais ne doit pas devenir un sens français").
 % règle 2 : « hormis celles dont le statut effectif est rejetée » : une lexicalisation rejetée n'entre pas dans l'inventaire
 test(une_lexicalisation_rejetee_n_entre_pas_dans_l_inventaire) :-
     % « bidule » n'a qu'une lexicalisation, rejetée : inventaire vide, rien de visible, rien de retenu au titre d'un sens non attesté
@@ -2106,16 +2130,41 @@ test(un_sens_rejete_ne_rend_pas_le_mot_invisible) :-
     j_ligne(j_rej, lexicalisation(wolf, '90000003-n/chose', 'wn30:90000003-n'), rejetee, personne(relectrice_a), relecture_de_test, [], J),
     lance([ajoute(wolf, "90000003-n\tfra:lemma\tchose\n"), jug_ajoute(J)], R), coherent(R), termes_k(R, Ts),
     lex_de_cle(Ts, chose, L), verifie(R, ( L = [T], arg(1, T, 'wn30:90000004-n') ), fmt("« chose » doit rester visible avec son seul sens attesté, obtenu ~q", [L])).
-% règle 2 : « toutes ressources confondues » : un sens proposé par DBnary rend invisible le mot que WOLF attestait (« machin »)
-test(un_sens_propose_d_une_autre_ressource_rend_le_mot_invisible) :-
-    base_run(R), termes_k(R, Ts), lex_de_cle(Ts, machin, L), verifie(R, L == [], fmt("« machin » (attesté en WOLF, proposé en DBnary) doit être invisible, obtenu ~q", [L])),
-    verifie(R, ( mot_retenu(Ts, machin, Att, NonAtt), Att \== [], NonAtt \== [] ), "« machin » doit être un mot retenu, avec des sens attestés et non attestés").
-% règle 2 : une relation contestée est non attestée : le mot est invisible (« trucmuche »), et l'AAT du même mot l'est aussi
-test(un_mot_contesté_est_invisible_meme_pour_le_libelle_attesté_d_une_autre_ressource) :-
+% règle 2 : « toutes ressources confondues » : un sens proposé par une autre ressource rend le mot invisible. En 0.4 (NOYAU_0_4.md, § 1.2), un fait porté par plusieurs
+% relations est attesté si l'une l'atteste et qu'aucune n'est contestée ou rejetée : « machin » (attesté en WOLF, aligné aussi, mais seulement proposé, par DBnary
+% sur le MÊME concept) est donc un seul fait attesté et reste visible ; il faut un AUTRE concept, proposé, pour le retenir.
+test(un_sens_propose_pour_le_meme_concept_par_une_autre_ressource_est_un_fait_atteste) :-
+    base_run(R), termes_k(R, Ts), lex_de_cle(Ts, machin, L),
+    verifie(R, ( L = [T], arg(1, T, 'wn30:90000002-n') ), fmt("« machin » : un seul fait de sens, attesté, attendu ; obtenu ~q", [L])),
+    verifie(R, \+ mot_retenu(Ts, fr, machin, _, _), "« machin » ne doit pas être retenu : le fait est attesté"),
+    verifie(R, ( charge_au_chargement(R.sortie), connaissances_k:fondement(sens(fr, n, machin, 190000002), attestee(_)) ), "fondement attestee attendu").
+test(un_sens_propose_d_une_autre_ressource_ne_laisse_visible_que_le_sens_atteste) :-
+    lance([ajoute(wolf, "90000003-n\tfra:lemma\tmachin\n")], R), coherent(R), termes_k(R, Ts), lex_de_cle(Ts, machin, L),
+    verifie(R, ( L = [T], arg(1, T, 'wn30:90000002-n') ), fmt("« machin » (un sens attesté, un autre concept proposé) ne doit garder que son sens attesté, obtenu ~q", [L])),
+    verifie(R, ( mot_retenu(Ts, fr, machin, Att, NonAtt), Att \== [], NonAtt \== [] ), "« machin » doit être un mot retenu, avec des sens attestés et non attestés"),
+    verifie(R, ( charge_au_chargement(R.sortie), retenu_k_sens_certains(fr, machin, Ns), Ns == [190000002],
+                 \+ connaissances_k:sens(fr, n, machin, 190000003) ), "« machin » : retenu/3, aucun exhaustif, seul sens visible 190000002 (attesté)").
+% règle 2 et point 10 : une relation contestée est non attestée : son sens est invisible (« trucmuche »), et le mot est retenu ; le libellé attesté de l'AAT, lui, reste visible
+test(un_sens_conteste_reste_invisible_et_le_libelle_atteste_d_une_autre_ressource_reste_visible) :-
     Aat = "<http://vocab.getty.edu/aat/90000101> <http://www.w3.org/2008/05/skos-xl#prefLabel> <http://vocab.getty.edu/aat/term/9100000003> .\n<http://vocab.getty.edu/aat/term/9100000003> <http://www.w3.org/2008/05/skos-xl#literalForm> \"trucmuche\"@fr .\n",
     lance([ajoute(aat_t, Aat)], R), coherent(R), termes_k(R, Ts), lex_de_cle(Ts, trucmuche, L),
-    verifie(R, L == [], fmt("« trucmuche » (contesté en WOLF) doit être invisible pour toutes les ressources, obtenu ~q", [L])),
-    verifie(R, mot_retenu(Ts, trucmuche, _, _), "« trucmuche » doit être un mot retenu").
+    verifie(R, ( L = [T], arg(1, T, 'aat:90000101') ), fmt("« trucmuche » : seul le libellé attesté de l'AAT doit rester visible, obtenu ~q", [L])),
+    verifie(R, ( mot_retenu(Ts, trucmuche, Att, Non), memberchk('aat:90000101', Att), memberchk('wn30:90000003-n', Non) ),
+            "« trucmuche » doit être un mot retenu : le libellé de l'AAT attesté, le sens contesté de WOLF non attesté"),
+    verifie(R, ( charge_au_chargement(R.sortie), retenu_k_sens_certains(fr, trucmuche, Ns), Ns == ['aat:90000101'],
+                 \+ connaissances_k:sens(fr, n, trucmuche, 190000003) ), "« trucmuche » : retenu/3, aucun exhaustif, le sens contesté invisible").
+% point 10, dernière phrase : un mot retenu dont aucun sens n'est certain n'a aucun sens visible (« trucmuche » : son seul sens est contesté)
+test(un_mot_retenu_sans_sens_certain_n_a_aucun_sens_visible) :-
+    base_run(R), retenu_sans_appui(R, trucmuche),
+    verifie(R, ( charge_au_chargement(R.sortie), connaissances_k:retenu(fr, n, trucmuche), \+ connaissances_k:sens(fr, n, trucmuche, _),
+                 \+ connaissances_k:exhaustif(sens(fr, n, trucmuche)) ), "« trucmuche » : retenu/3 attendu, aucun sens visible, aucun exhaustif").
+% INV-K4 (point 10), sur tous les mots retenus d'un K : retenu/3, aucun exhaustif/1, aucun sens visible incertain, aucune hypothèse ; et un mot visible n'est pas retenu
+test(inv_k4_tout_mot_retenu_est_declare_sans_exhaustif_et_sans_sens_incertain) :-
+    lance([ajoute(wolf, "90000003-n\tfra:lemma\tchose\n90000003-n\tfra:lemma\tmachin\n")], R), coherent(R), termes_k(R, Ts),
+    findall(L-Cle, member(mot_retenu_k(L, n, Cle, _, _), Ts), Ms), verifie(R, length(Ms, 3), fmt("trois mots retenus attendus (chose, machin, trucmuche), obtenu ~q", [Ms])),
+    verifie(R, ( charge_au_chargement(R.sortie), forall(member(L-Cle, Ms), retenu_k_sens_certains(L, Cle, _)) ), "INV-K4 : mot retenu non déclaré, exhaustif, ou sens incertain visible"),
+    verifie(R, \+ ( member(fondement_k(_, hypothese(_, _, _)), Ts) ), "aucune hypothèse de connaissance en attestees_seules"),
+    verifie(R, ( \+ connaissances_k:retenu(fr, n, bidule), \+ connaissances_k:retenu(fr, n, inconnuxyz) ), "un mot absent ou sans sens proposé n'est pas retenu").
 % règle 2 : « toutes langues confondues » : un libellé AAT anglais attesté, de même clé qu'un lemme attesté : les deux sens sont visibles
 test(un_inventaire_attesté_de_plusieurs_langues_est_visible_et_compté) :-
     Aat = "<http://vocab.getty.edu/aat/90000101> <http://www.w3.org/2008/05/skos-xl#prefLabel> <http://vocab.getty.edu/aat/term/9100000004> .\n<http://vocab.getty.edu/aat/term/9100000004> <http://www.w3.org/2008/05/skos-xl#literalForm> \"chose\"@en .\n",
@@ -2176,40 +2225,44 @@ test(un_k_tout_en_proposee_se_construit_sans_violation_ni_appui) :-
 % ---- § 7.1, règle 2 (précision du 29/11) : « l'inventaire se calcule sur les ressources lues en entier, pas sur l'extrait » ----
 % Les sens d'une clé comprennent (a) ses sens hors de l'extrait, (b) toute entrée de la ressource qui porte cette clé sans lexicalisation vers un
 % concept de K (un sens ouvert, non attesté), (c) chaque sens d'une entrée compté pour lui-même.
-onto_chose("\ndbn-fra:chose__nom__1 a ontolex:LexicalEntry, ontolex:Word ;\n    rdfs:label \"chose\"@fr ;\n    lexinfo:partOfSpeech lexinfo:noun ;\n    ontolex:sense dbn-fra:__ws_1_chose__nom__1 .\n\ndbn-fra:__ws_1_chose__nom__1 a ontolex:LexicalSense .\n\ndbn-fra:__tr_eng_1_chose__nom__1 a dbnary:Translation ;\n    dbnary:isTranslationOf dbn-fra:chose__nom__1 ;\n    dbnary:targetLanguage lexvo:eng ;\n    dbnary:writtenForm \"quibble\"@en .\n").
-enh_chose("\ndbn-fra:__tr_eng_1_chose__nom__1 dbnary:isTranslationOf dbn-fra:__ws_1_chose__nom__1 .\n").
-jug_db_chose(J) :-
-    format(string(J), "~q.~n", [jugement(j_db_chose, lexicalisation(dbnary_fr, 'http://kaiko.getalp.org/dbnary/fra/chose__nom__1', 'wn30:90000004-n'), attestee, personne(relectrice_a), relecture_de_test, iconographie_fr, guide_0_1, '2026-11-29', 'meme sens que WOLF', [])]).
 % « chose » : un sens WOLF attesté + un sens DBnary (un seul, aligné et attesté) : inventaire entièrement attesté : visible
 chose_complete([ajoute(db_onto, O), ajoute(db_enh, E), jug_ajoute(J)]) :- onto_chose(O), enh_chose(E), jug_db_chose(J).
 retenu_sans_appui(R, Cle) :-
     termes_k(R, Ts), lex_de_cle(Ts, Cle, L), verifie(R, L == [], fmt("« ~w » ne doit avoir aucun sens visible, obtenu ~q", [Cle, L])),
     verifie(R, mot_retenu(Ts, Cle, _, _), fmt("« ~w » doit être un mot retenu", [Cle])).
+% point 10 : retenu ; N lexicalisations attestées restent compilées (ici : WOLF et DBnary, deux relations attestées sur le même concept) ; le seul sens visible du K
+% chargé est ce concept 190000004 (de fondement attestee) ; aucun exhaustif
+retenu_avec_attestes(R, Cle, N) :-
+    termes_k(R, Ts), lex_de_cle(Ts, Cle, L), verifie(R, length(L, N), fmt("« ~w » : ~w lexicalisations attestées attendues, obtenu ~q", [Cle, N, L])),
+    verifie(R, mot_retenu(Ts, Cle, _, _), fmt("« ~w » doit être un mot retenu", [Cle])),
+    verifie(R, ( charge_au_chargement(R.sortie), retenu_k_sens_certains(fr, Cle, Ns), Ns == [190000004],
+                 connaissances_k:fondement(sens(fr, n, Cle, 190000004), attestee(_)) ),
+            fmt("« ~w » : retenu/3, aucun exhaustif, pour seul sens visible 190000004 de fondement attestee", [Cle])).
 visible(R, Cle, N) :- termes_k(R, Ts), lex_de_cle(Ts, Cle, L), verifie(R, length(L, N), fmt("« ~w » : ~w sens visibles attendus, obtenu ~q", [Cle, N, L])),
     verifie(R, \+ mot_retenu(Ts, Cle, _, _), fmt("« ~w » ne doit pas être retenu", [Cle])).
 test(temoin_le_mot_dont_les_deux_ressources_sont_attestees_est_visible) :-
     chose_complete(Ms), lance(Ms, R), coherent(R), visible(R, chose, 2).
 % (a) un sens hors de l'extrait : une ligne WOLF de même clé sur un synset hors du sous-arbre est un sens non attesté
-test(un_sens_hors_de_l_extrait_rend_le_mot_retenu) :-
+test(un_sens_hors_de_l_extrait_rend_le_mot_retenu_qui_garde_ses_sens_attestes) :-
     chose_complete(Ms0), append(Ms0, [ajoute(wolf, "90000099-n\tfra:lemma\tchose\n")], Ms),
-    lance(Ms, R), coherent(R), retenu_sans_appui(R, chose), termes_k(R, Ts),
+    lance(Ms, R), coherent(R), retenu_avec_attestes(R, chose, 2), termes_k(R, Ts),
     verifie(R, ( mot_retenu(Ts, chose, Att, Non), memberchk('wn30:90000004-n', Att), Non \== [] ), "sens attesté conservé, sens hors extrait non attesté").
 test(une_ligne_hors_extrait_d_une_autre_cle_ne_change_pas_l_inventaire) :-
     chose_complete(Ms0), append(Ms0, [ajoute(wolf, "90000099-n\tfra:lemma\tautrechose\n")], Ms),
     lance(Ms, R), coherent(R), visible(R, chose, 2).
 % (b) une entrée de même clé sans lexicalisation : un sens ouvert
-test(une_entree_dbnary_sans_sens_aligne_est_un_sens_ouvert) :-
+test(une_entree_dbnary_sans_sens_aligne_est_un_sens_ouvert_invisible) :-
     chose_complete(Ms0),
     Autre = "\ndbn-fra:chose__nom__2 a ontolex:LexicalEntry, ontolex:Word ;\n    rdfs:label \"chose\"@fr ;\n    lexinfo:partOfSpeech lexinfo:noun ;\n    ontolex:sense dbn-fra:__ws_1_chose__nom__2 .\n",
-    append(Ms0, [ajoute(db_onto, Autre)], Ms), lance(Ms, R), coherent(R), retenu_sans_appui(R, chose).
-test(un_nom_propre_homographe_sans_lexicalisation_est_un_sens_ouvert) :-
+    append(Ms0, [ajoute(db_onto, Autre)], Ms), lance(Ms, R), coherent(R), retenu_avec_attestes(R, chose, 2).
+test(un_nom_propre_homographe_sans_lexicalisation_est_un_sens_ouvert_invisible) :-
     chose_complete(Ms0),
     Autre = "\ndbn-fra:Chose__nompr__1 a ontolex:LexicalEntry ;\n    rdfs:label \"Chose\"@fr ;\n    lexinfo:partOfSpeech lexinfo:properNoun ;\n    ontolex:sense dbn-fra:__ws_1_Chose__nompr__1 .\n",
-    append(Ms0, [ajoute(db_onto, Autre)], Ms), lance(Ms, R), coherent(R), retenu_sans_appui(R, chose).
+    append(Ms0, [ajoute(db_onto, Autre)], Ms), lance(Ms, R), coherent(R), retenu_avec_attestes(R, chose, 2).
 % (c) chaque sens d'une entrée compte pour lui-même : une entrée à deux sens, dont un seul est aligné
-test(chaque_sens_d_une_entree_dbnary_compte_pour_lui_meme) :-
+test(chaque_sens_d_une_entree_dbnary_compte_pour_lui_meme_et_seul_l_aligne_reste_visible) :-
     chose_complete(Ms0), append(Ms0, [remplace(db_onto, "ontolex:sense dbn-fra:__ws_1_chose__nom__1 .", "ontolex:sense dbn-fra:__ws_1_chose__nom__1, dbn-fra:__ws_2_chose__nom__1 .\n\ndbn-fra:__ws_2_chose__nom__1 a ontolex:LexicalSense .")], Ms),
-    lance(Ms, R), coherent(R), retenu_sans_appui(R, chose).
+    lance(Ms, R), coherent(R), retenu_avec_attestes(R, chose, 2).
 
 % ---- § 7.1, règle 3 : « un postulat qui porte sur une clé retenue est retenu avec elle » (contre-revue N2) ----
 postulat_sur(Mot, Id, [cfg(k_nomme(k_essai, [wordnet30, wolf, dbnary_fr, aat, redaction], [attestee], [postulat_a, postulat_b, Id], iconographie_fr, attestees_seules)),
@@ -2223,15 +2276,20 @@ test(un_postulat_sur_une_cle_retenue_est_retenu_avec_elle) :-
     verifie(R, ( charge_au_chargement(R.sortie), \+ connaissances_k:inclus(terme_c, trucmuche), \+ connaissances_k:sous(terme_c, trucmuche) ), "le postulat est visible du noyau"),
     % les autres postulats complets restent visibles (règle 3 : pas un renforcement)
     verifie(R, ( connaissances_k:inclus(terme_a, terme_b), connaissances_k:inclus(terme_c, terme_a) ), "postulats voisins invisibles").
-test(un_postulat_sur_une_cle_visible_reste_visible) :-
-    chose_complete(Ms0), postulat_sur(chose, postulat_c, Ms1), append(Ms0, Ms1, Ms), lance(Ms, R), coherent(R), termes_k(R, Ts),
-    verifie(R, \+ mot_retenu(Ts, chose, _, _), "« chose » doit être visible"),
-    verifie(R, inclusion_du_postulat(Ts, postulat_c), "un postulat sur une clé visible doit rester compilé"),
-    verifie(R, ( charge_au_chargement(R.sortie), connaissances_k:inclus(terme_c, chose) ), "postulat invisible alors que la clé est visible").
+% INV-K3 (NOYAU_0_4.md, § 1.3) : en 0.4, la lexicalisation n'est plus un pas ; les atomes d'un postulat sont des NŒUDS, et un nœud ne peut pas être un mot qui a des sens
+% dans une langue. Un postulat sur une clé visible (« chose » a un sens attesté) est donc une violation primaire INV-K3 (en 0.3, il était lié aux sens par le pas sens -> lemme).
+test(un_postulat_sur_un_mot_qui_a_des_sens_viole_k3) :-
+    chose_complete(Ms0), postulat_sur(chose, postulat_c, Ms1), append(Ms0, Ms1, Ms), lance(Ms, R),
+    violations(R, Vs), verifie(R, ( R.code =:= 1, member(violation('INV-K3', primaire, chose, _), Vs) ), "INV-K3 attendu sur « chose »").
+test(un_postulat_sur_une_cle_visible_sans_sens_dans_la_langue_reste_visible) :-
+    % le postulat porte sur un atome qui n'est le mot d'aucune (langue, clé) visible : « terme_c » n'est pas un mot
+    chose_complete(Ms0), postulat_sur(terme_d, postulat_c, Ms1), append(Ms0, Ms1, Ms), lance(Ms, R), coherent(R), termes_k(R, Ts),
+    verifie(R, inclusion_du_postulat(Ts, postulat_c), "un postulat sur un nœud non lexical doit rester compilé"),
+    verifie(R, ( charge_au_chargement(R.sortie), connaissances_k:inclus(terme_c, terme_d) ), "postulat invisible").
 
 % ---- § 6.3 : « Le chargeur recalcule la vue du noyau » : une altération à empreintes recalculées est refusée (contre-revue N3) ----
 mut_retirer_retenu_et_rendre_visible(Ts0, Ts) :-             % « machin » est retenu : on retire le mot retenu et on rend visible sa lexicalisation attestée
-    selectchk(mot_retenu_k(n, machin, _, _), Ts0, Ts1),
+    selectchk(mot_retenu_k(_, n, machin, _, _), Ts0, Ts1),
     member(relation(Rel, lexicalisation, [e(wolf, _, '90000002-n/machin'), C], _, _, P), Ts1), !,
     nouvel_appui(Ts1, Rel, C, P, machin, machin, Nv), Ts = [Nv|Ts1].
 mut_cle_forgee(Ts0, Ts) :-                                   % une clé qui n'est celle d'aucune entrée de la relation citée
@@ -2239,7 +2297,7 @@ mut_cle_forgee(Ts0, Ts) :-                                   % une clé qui n'es
     nouvel_appui(Ts0, Rel, C, P, brebiette, brebiette, Nv), Ts = [Nv|Ts0].
 mut_visible_rendu_retenu(Ts0, Ts) :-                         % « chose » est visible : on retire son appui et on le déclare retenu
     member(T, Ts0), compound(T), functor(T, lexicalisation_k, _), arg(3, T, chose), !, selectchk(T, Ts0, Ts1),
-    Ts = [mot_retenu_k(n, chose, ['wn30:90000004-n'], []) |Ts1].
+    Ts = [mot_retenu_k(en, n, chose, ['wn30:90000004-n'], []) |Ts1].
 mut_appui_retire_sans_retenu(Ts0, Ts) :-
     member(T, Ts0), compound(T), functor(T, lexicalisation_k, _), arg(3, T, chose), !, selectchk(T, Ts0, Ts).
 mut_alias_cles_forgees(Ts0, Ts) :-
@@ -2249,7 +2307,8 @@ mut_alias_sur_cle_ambigue(Ts0, Ts) :-                        % individu « machi
     exclude([T]>>( compound(T), functor(T, cle_ambigue_k, _) ), Ts0, Ts1),
     Ts = [alias_k('MACHIN', 'HIERONYMUS', 'redaction:essai', Rel, P)|Ts1].
 test(un_mot_retenu_retire_et_rendu_visible_est_refuse_au_chargement) :-
-    base_run(R), alterer(R, mut_retirer_retenu_et_rendre_visible, D), verifie(R, refuse_au_chargement(D), "mot retenu retiré et rendu visible : chargé").
+    lance([ajoute(wolf, "90000003-n\tfra:lemma\tmachin\n")], R), coherent(R),
+    alterer(R, mut_retirer_retenu_et_rendre_visible, D), verifie(R, refuse_au_chargement(D), "mot retenu retiré et rendu visible : chargé").
 test(une_cle_forgee_est_refusee_au_chargement) :-
     base_run(R), alterer(R, mut_cle_forgee, D), verifie(R, refuse_au_chargement(D), "clé forgée chargée").
 test(un_mot_visible_rendu_retenu_est_refuse_au_chargement) :-
@@ -2304,6 +2363,94 @@ test(une_regle_de_passage_non_attestee_n_est_appliquee_a_rien) :-
     verifie(R, member(relation(_, hyperonymie, _, _, _, _), Ts), "l'hyperonymie lue doit rester dans K, sans passage").
 
 :- end_tests(k_instances_et_domaine).
+
+% ---------------------------------------------------------------------------------------------------------------------
+% NOYAU 0.4, tranche 1 : l'interface sens/4, concept/1, sous/2, inclus/2, exhaustif/1, fondement/2 ; les deux modes ; l'exhaustivité
+% ---------------------------------------------------------------------------------------------------------------------
+k_nomme_mode(Mode, cfg(k_nomme(k_essai, [wordnet30, wolf, dbnary_fr, aat, redaction], [attestee], [postulat_a, postulat_b], iconographie_fr, Mode))).
+en_mode(Mode, Ms0, [M|Ms0]) :- k_nomme_mode(Mode, M).
+% les sens qui comptent d'un mot : une lexicalisation WOLF de plus, hors de l'extrait, est un sens ouvert (WOLF lu en entier)
+onto_chose("\ndbn-fra:chose__nom__1 a ontolex:LexicalEntry, ontolex:Word ;\n    rdfs:label \"chose\"@fr ;\n    lexinfo:partOfSpeech lexinfo:noun ;\n    ontolex:sense dbn-fra:__ws_1_chose__nom__1 .\n\ndbn-fra:__ws_1_chose__nom__1 a ontolex:LexicalSense .\n\ndbn-fra:__tr_eng_1_chose__nom__1 a dbnary:Translation ;\n    dbnary:isTranslationOf dbn-fra:chose__nom__1 ;\n    dbnary:targetLanguage lexvo:eng ;\n    dbnary:writtenForm \"quibble\"@en .\n").
+enh_chose("\ndbn-fra:__tr_eng_1_chose__nom__1 dbnary:isTranslationOf dbn-fra:__ws_1_chose__nom__1 .\n").
+jug_db_chose(J) :-
+    format(string(J), "~q.~n", [jugement(j_db_chose, lexicalisation(dbnary_fr, 'http://kaiko.getalp.org/dbnary/fra/chose__nom__1', 'wn30:90000004-n'), attestee, personne(relectrice_a), relecture_de_test, iconographie_fr, guide_0_1, '2026-11-29', 'meme sens que WOLF', [])]).
+chose_hors_extrait([ajoute(db_onto, O), ajoute(db_enh, E), jug_ajoute(J), ajoute(wolf, "90000099-n\tfra:lemma\tchose\n")]) :- onto_chose(O), enh_chose(E), jug_db_chose(J).
+fondements_de(Mot, Fs) :- findall(S-F, ( connaissances_k:sens(fr, n, Mot, S), connaissances_k:fondement(sens(fr, n, Mot, S), F) ), Fs).
+exh_rel(Liste, Statut, Mods) :-
+    j_ligne(j_exh, exhaustivite(fr, n, chose), Statut, personne(relectrice_a), relecture_de_test, [], J),
+    Mods = [ajoute_cfg(config(relation_exhaustivite, rx(rx_chose, fr, n, chose, Liste))), jug_ajoute(J)].
+
+% un mutant : un fait de sens sans fondement, ou à deux fondements, est refusé au chargement (INV-K1)
+mut_fondement_retire(Ts0, Ts) :- member(T, Ts0), T = fondement_k(sens(_, _, _, _), _), !, selectchk(T, Ts0, Ts).
+mut_fondement_double(Ts0, Ts) :-
+    member(T, Ts0), T = fondement_k(sens(L, C, K, N), _), !,
+    Ts = [fondement_k(sens(L, C, K, N), postulat(forge, prov_k([], [])))|Ts0].
+:- begin_tests(k_noyau_04).
+
+% complet : un sens ouvert est le nœud ouvert(Id), visible, sans aucun pas, d'un fondement hypothétique ; le sens attesté garde un fondement attestee
+test(complet_un_sens_ouvert_est_un_noeud_sans_pas) :-
+    chose_hors_extrait(Ms0), en_mode(complet, Ms0, Ms), lance(Ms, R), coherent(R),
+    verifie(R, ( charge_au_chargement(R.sortie), connaissances_k:mode(complet), connaissances_k:sens(fr, n, chose, ouvert(Id)),
+                 connaissances_k:concept(ouvert(Id)), \+ connaissances_k:sous(ouvert(Id), _), \+ connaissances_k:inclus(ouvert(Id), _),
+                 connaissances_k:fondement(sens(fr, n, chose, ouvert(Id)), hypothese(connaissance_non_attestee, _, conditions(fr, iconographie_fr))),
+                 connaissances_k:sens(fr, n, chose, 190000004),
+                 connaissances_k:fondement(sens(fr, n, chose, 190000004), attestee(_)) ), "sens ouvert ou fondement inattendu"),
+    termes_k(R, Ts), verifie(R, \+ member(mot_retenu_k(_, _, _, _, _), Ts), "le mode complet ne retient aucun mot").
+% attestees_seules : le même mot est retenu (par langue), il garde ses sens attestés et aucun sens ouvert, aucune hypothèse de connaissance (point 10)
+test(attestees_seules_un_sens_ouvert_retient_le_mot_et_aucune_hypothese) :-
+    chose_hors_extrait(Ms0), en_mode(attestees_seules, Ms0, Ms), lance(Ms, R), coherent(R), termes_k(R, Ts),
+    verifie(R, ( mot_retenu(Ts, fr, chose, Att, Non), memberchk('wn30:90000004-n', Att), Non \== [] ), "« chose » (fr) doit être retenu"),
+    verifie(R, \+ ( member(fondement_k(_, hypothese(_, _, _)), Ts) ), "hypothèse de connaissance en mode attestees_seules"),
+    verifie(R, \+ member(ouvert_k(_, _, _, _, _, _), Ts), "sens ouvert visible en mode attestees_seules"),
+    verifie(R, ( charge_au_chargement(R.sortie), retenu_k_sens_certains(fr, chose, Ns), memberchk(190000004, Ns),
+                 connaissances_k:fondement(sens(fr, n, chose, 190000004), attestee(_)), \+ ( member(S, Ns), S = ouvert(_) ) ),
+            "« chose » : retenu/3, aucun exhaustif, sens attesté 190000004 visible (fondement attestee), aucun sens ouvert ni incertain").
+% complet : une lexicalisation proposée est un fait visible de fondement connaissance_non_attestee ; attestees_seules la cache
+test(complet_une_lexicalisation_proposee_est_visible_avec_son_fondement) :-
+    en_mode(complet, [ajoute(wolf, "90000003-n\tfra:lemma\tchose\n")], Ms), lance(Ms, R), coherent(R),
+    verifie(R, ( charge_au_chargement(R.sortie), fondements_de(chose, Fs),
+                 memberchk(190000003-hypothese(connaissance_non_attestee, _, conditions(fr, iconographie_fr)), Fs),
+                 memberchk(190000004-attestee(_), Fs), length(Fs, 2) ), "fondements de « chose » (complet) inattendus").
+% INV-K1 : exactement un fondement par fait visible ; sens/4 ne rend jamais le mot lui-même, sous = inclus, aucune lexicalisation dans sous/2
+test(k1_k2_un_seul_fondement_par_fait_et_la_lexicalisation_n_est_pas_un_pas) :-
+    en_mode(complet, [ajoute(wolf, "90000003-n\tfra:lemma\tchose\n")], Ms), lance(Ms, R), coherent(R),
+    verifie(R, ( charge_au_chargement(R.sortie),
+                 forall(connaissances_k:sens(fr, n, chose, N), ( findall(F, connaissances_k:fondement(sens(fr, n, chose, N), F), [_]) )),
+                 \+ connaissances_k:sens(fr, n, chose, chose),
+                 forall(connaissances_k:inclus(A, B), ( connaissances_k:sous(A, B), findall(F, connaissances_k:fondement(inclus(A, B), F), [_]) )),
+                 \+ ( connaissances_k:sous(S, W), atom(W), connaissances_k:sens(_, _, W, S) ) ), "interface incohérente").
+% l'exhaustivité : une relation attestée sur un inventaire conforme rend exhaustif(sens(fr, n, chose)) de fondement attestee
+test(exhaustivite_attestee_sur_un_inventaire_conforme) :-
+    exh_rel(['wn30:90000004-n'], attestee, Mods), lance(Mods, R), coherent(R),
+    verifie(R, ( charge_au_chargement(R.sortie), connaissances_k:exhaustif(sens(fr, n, chose)),
+                 connaissances_k:fondement(exhaustif(sens(fr, n, chose)), attestee(_)) ), "exhaustif attesté attendu"),
+    verifie(R, \+ ( connaissances_k:exhaustif(sens(fr, n, machin)) ), "aucun exhaustif sans déclaration").
+% sans déclaration : aucun exhaustif (jamais l'importation d'une ressource)
+test(aucun_exhaustif_sans_declaration) :-
+    base_run(R), verifie(R, ( charge_au_chargement(R.sortie), \+ connaissances_k:exhaustif(_) ), "exhaustif sans source déclarée").
+% INV-X2 : une liste déclarée qui diffère de l'inventaire n'est pas compilée, et la violation est rapportée
+test(x2_une_liste_declaree_differente_n_est_pas_compilee) :-
+    exh_rel(['wn30:90000004-n', 'wn30:90000077-n'], attestee, Mods), lance(Mods, R),
+    violations(R, Vs), verifie(R, ( R.code =:= 1, member(violation('INV-X2', primaire, _, _), Vs) ), "INV-X2 attendu"),
+    termes_k(R, Ts), verifie(R, \+ member(exhaustif_k(_, _, _, _), Ts), "exhaustif compilé malgré une liste fausse").
+% une exhaustivité seulement proposée : hypothèse en mode complet, absente en mode attestees_seules
+test(exhaustivite_proposee_complet_hypothese_attestees_seules_absente) :-
+    j_ligne(j_exh_p, exhaustivite(fr, n, chose), proposee, personne(relectrice_a), relecture_de_test, [], J),
+    Ms0 = [ajoute_cfg(config(relation_exhaustivite, rx(rx_chose, fr, n, chose, ['wn30:90000004-n']))), jug_ajoute(J)],
+    en_mode(complet, Ms0, Mc), lance(Mc, Rc), coherent(Rc),
+    verifie(Rc, ( charge_au_chargement(Rc.sortie), connaissances_k:exhaustif(sens(fr, n, chose)),
+                  connaissances_k:fondement(exhaustif(sens(fr, n, chose)), hypothese(connaissance_non_attestee, _, conditions(fr, _))) ), "exhaustif hypothétique attendu"),
+    en_mode(attestees_seules, Ms0, Ma), lance(Ma, Ra), coherent(Ra),
+    verifie(Ra, ( charge_au_chargement(Ra.sortie), \+ connaissances_k:exhaustif(sens(fr, n, chose)) ), "exhaustif hypothétique visible en attestees_seules").
+% INV-X1 : une exhaustivité attestée sur un inventaire qui a un membre non attesté est une violation
+test(x1_une_exhaustivite_attestee_sur_un_membre_non_atteste) :-
+    exh_rel(['wn30:90000003-n', 'wn30:90000004-n'], attestee, Mods0),
+    en_mode(complet, [ajoute(wolf, "90000003-n\tfra:lemma\tchose\n")|Mods0], Mods), lance(Mods, R),
+    violations(R, Vs), verifie(R, ( R.code =:= 1, member(violation('INV-X1', primaire, _, _), Vs) ), "INV-X1 attendu").
+test(k1_un_fondement_retire_ou_double_est_refuse_au_chargement) :-
+    base_run(R), alterer(R, mut_fondement_retire, D), verifie(R, refuse_au_chargement(D), "fait sans fondement chargé"),
+    alterer(R, mut_fondement_double, D2), verifie(R, refuse_au_chargement(D2), "fait à deux fondements chargé").
+:- end_tests(k_noyau_04).
 
 % ---------------------------------------------------------------------------------------------------------------------
 % GÉNÉRATIF : des lemmes tirés au hasard (graine fixe, ou OEDIPAMAAS_GRAINE_K)

@@ -44,10 +44,13 @@ qualifier(Cfg, Termes, Resultat) :-
     relations_individus(Cfg, IdF, RelsInd),
     postulats(Cfg, IdF, Postulats, RelsPost),
     findall(individu(I, S, Ns), member(individu(I, S, Ns), Cfg), Individus),
-    findall(regle_passage(A, B, C, D, E, F, G), member(regle_passage(A, B, C, D, E, F, G), Cfg), Regles),
-    % les relations jugeables : celles des ressources, plus les rédigées, plus les règles de passage
+    findall(regle_passage(A, B, C, D, E, F, G), member(regle_passage(A, B, C, D, E, F, G), Cfg), ReglesP),
+    findall(regle_exhaustivite(A, B, C, D, E, F, G), member(regle_exhaustivite(A, B, C, D, E, F, G), Cfg), ReglesX),
+    append(ReglesP, ReglesX, Regles),
+    % les relations jugeables : celles des ressources, plus les rédigées (individus, exhaustivités), plus les règles de passage et d'exhaustivité
     findall(R, ( member(R, Termes), R = relation(_, _, _, _, ressource_externe, _) ), RelsRes),
-    append([RelsRes, RelsInd], Rels),
+    relations_exhaustivite(Cfg, IdF, RelsEx),
+    append([RelsRes, RelsInd, RelsEx], Rels),
     % les jugements
     include(est_jugement, Cfg, JBruts),
     resoudre_jugements(JBruts, Rels, Regles, Jugements, ViosJ),
@@ -58,7 +61,7 @@ qualifier(Cfg, Termes, Resultat) :-
     length(Qs, NQ), compter(qualifier_qualifications, NQ),
     findall(Q, ( member(Q, Qs), Q = qualification(_, _, contestee, _, _) ), Cont), length(Cont, NCont),
     compter(qualifier_relations_contestees, NCont),
-    append([Jugements, ViosJ, RelsInd, Postulats, RelsPost, Individus, Qs], Resultat).
+    append([Jugements, ViosJ, RelsInd, RelsEx, Postulats, RelsPost, Individus, Qs], Resultat).
 
 %!  calculer_qualifications(+Termes, +Perimetre, +FamillesEditoriales, -Qualifications)
 %   Le statut effectif de chaque relation d'origine ressource_externe et de chaque règle de passage de Termes (ressource/6,
@@ -72,7 +75,7 @@ calculer_qualifications(Termes, Perimetre, Editoriales, Qs) :-
                  relation_ressource(R, Ress, RessId), memberchk(ressource(RessId, _, _, Fam, _, _), Ress),
                  qualification_de(Id, M, Fam, Editoriales, Perimetre, Jugements, Q) ),
             Qs0),
-    findall(Q, ( member(regle_passage(Id, _, _, _, _, _, _), Termes),
+    findall(Q, ( ( member(regle_passage(Id, _, _, _, _, _, _), Termes) ; member(regle_exhaustivite(Id, _, _, _, _, _, _), Termes) ),
                  qualification_de(Id, redaction, regle, Editoriales, Perimetre, Jugements, Q) ),
             QsR),
     append(Qs0, QsR, Qs).
@@ -89,6 +92,14 @@ relations_individus(Cfg, IdF, Rels) :-
     findall(relation(Id, Esp, [I1, I2], redaction, ressource_externe, prov(IdF, bloc(Nom), Nom)),
             ( member(relation_individus(Nom, Esp, I1, I2, _Src), Cfg),
               id_relation(Esp, [I1, I2], redaction, ressource_externe, Id) ),
+            Rels).
+
+% les relations d'exhaustivité (NOYAU_0_4.md, § 1.3) : « l'inventaire de cette clé, dans cette langue, est exactement cette liste de sens », une
+% relation d'espèce `exhaustivite` jugée comme toute relation ; config(relation_exhaustivite, rx(Etiquette, Langue, Categorie, Cle, Sens))
+relations_exhaustivite(Cfg, IdF, Rels) :-
+    findall(relation(Id, exhaustivite, [L, Cat, Cle, Sens], redaction, ressource_externe, prov(IdF, bloc(Nom), Nom)),
+            ( member(config(relation_exhaustivite, rx(Nom, L, Cat, Cle, Sens)), Cfg),
+              id_relation(exhaustivite, [L, Cat, Cle, Sens], redaction, ressource_externe, Id) ),
             Rels).
 
 postulats(Cfg, IdF, Postulats, Rels) :-
@@ -145,7 +156,11 @@ citations(CitesEtiq, _, Acc, Cites) :-
     length(CitesEtiq, N), length(Cites, N).
 
 selectionner(rel(Id), Rels, _, Id) :- !, memberchk(relation(Id, _, _, _, _, _), Rels).
-selectionner(regle(Id), _, Regles, Id) :- !, memberchk(regle_passage(Id, _, _, _, _, _, _), Regles).
+selectionner(regle(Id), _, Regles, Id) :- !,
+    (   memberchk(regle_passage(Id, _, _, _, _, _, _), Regles) -> true
+    ;   memberchk(regle_exhaustivite(Id, _, _, _, _, _, _), Regles) ).
+selectionner(exhaustivite(L, Cat, Cle), Rels, _, Id) :- !,
+    findall(I, member(relation(I, exhaustivite, [L, Cat, Cle|_], _, ressource_externe, _), Rels), Is0), sort(Is0, [Id]).
 selectionner(lexicalisation(R, IdO, Concept), Rels, _, Id) :- !,
     findall(I, ( member(relation(I, lexicalisation, [e(R, _, IdO), Concept], _, _, _), Rels) ), Is0), sort(Is0, [Id]).
 selectionner(alias(I1, I2), Rels, _, Id) :- !, member(relation(Id, alias, [I1, I2], _, _, _), Rels), !.

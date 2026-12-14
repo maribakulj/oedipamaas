@@ -28,7 +28,7 @@
 :- use_module(jointure).
 :- use_module(format_k).
 
-:- dynamic cible/1, lime_val/2, tr_sens_trouve/2.
+:- dynamic cible/1, lime_val/2, tr_sens_trouve/2, toutes_les_entrees/0.
 
 iri(rdf_type,   'http://www.w3.org/1999/02/22-rdf-syntax-ns#type').
 iri(label,      'http://www.w3.org/2000/01/rdf-schema#label').
@@ -68,7 +68,11 @@ importer_dbnary(Cfg, Cles, Interm, Termes) :-
     cfg_typee(Cfg, dbnary_ontolex, atom, FOnto),
     cfg_typee(Cfg, dbnary_enhancement, atom, FEnh),
     cfg_typee(Cfg, dbnary_lime, atom, FLime),
-    retractall(cible(_)), retractall(lime_val(_, _)), retractall(tr_sens_trouve(_, _)),
+    retractall(cible(_)), retractall(lime_val(_, _)), retractall(tr_sens_trouve(_, _)), retractall(toutes_les_entrees),
+    % `config(dbnary_entrees, toutes)` (K complet) : toute entrée française est retenue, sans index de clés ; par défaut (`cles`)
+    % seules les entrées dont la clé de recherche est l'une des clés données le sont
+    cfg_option(Cfg, dbnary_entrees, cles, Entrees), must_be(oneof([cles, toutes]), Entrees),
+    (   Entrees == toutes -> assertz(toutes_les_entrees) ; true ),
     forall(member(C, Cles), assertz(cible(C))),
     exiger_non_vide('INV-E1', 'dbnary_lemmes_cibles', 1),
     directory_file_path(Dossier, FOnto, POnto),
@@ -97,21 +101,13 @@ importer_dbnary(Cfg, Cles, Interm, Termes) :-
     joindre(TLien, TEnh, interm-interm, importer_dbnary:j_sens),
     % --- les entrées ------------------------------------------------------------------------------------------------
     id_fichier(dbnary_fr, POnto, IdF),
-    lire_tout(TEnt, Ents), lire_tout(TLien, Liens),
-    length(Ents, NE), exiger_non_vide('INV-E1', 'dbnary_entrees', NE),
-    length(Liens, NL), exiger_non_vide('INV-E1', 'dbnary_traductions', NL),
+    % les intermédiaires triés sont lus ligne à ligne et chaque ligne devient tout de suite son terme `entree` : ni la liste des lignes
+    % lues ni celle des termes copiés par un findall/3 ne coexistent (sur le dump entier, c'était le pic de mémoire de l'importation)
+    lire_vers(TEnt, entree_d_une_ligne(Version, IdF), TEs),
+    length(TEs, NE), exiger_non_vide('INV-E1', 'dbnary_entrees', NE),
+    lire_vers(TLien, traduction_d_une_ligne(Version, IdF), TTs),
+    length(TTs, NL), exiger_non_vide('INV-E1', 'dbnary_traductions', NL),
     compter(dbnary_entrees_retenues, NE), compter(dbnary_traductions_retenues, NL),
-    findall(E, ( member(ent(Iri, Lab, Cat, DbCat, Sens), Ents),
-                 length(Sens, NS),
-                 E = entree(dbnary_fr, Version, Iri, Lab, prov(IdF, bloc(Iri), Iri),
-                            [categorie-Cat, categorie_dbnary-DbCat, langue-fr, nombre_de_sens-NS, sens-Sens]) ), TEs),
-    findall(E, ( member(tr_lien(Tr, Ent, Forme), Liens),
-                 (   tr_sens_trouve(Tr, Ss) -> true ; Ss = [], compter(dbnary_traductions_sans_sens) ),
-                 (   forme_blanche(Forme)          % INV-E2 : jamais une entrée vide
-                 ->  violation_e2(prov(IdF, bloc(Tr), Tr), forme_vide_ou_blanche, E), compter(dbnary_formes_vides)
-                 ;   E = entree(dbnary_fr, Version, Tr, Forme, prov(IdF, bloc(Tr), Tr),
-                                [langue-en, traduction_de-Ent, sens-Ss])
-                 ) ), TTs),
     findall(index(Nom, Version, Sha, Lg),
             ( member(F, [TEnt, TTrad, TEnh, TLien]), file_base_name(F, Nom),
               empreinte_fichier(F, Sha), nombre_de_lignes(F, Lg) ), Index),
@@ -119,16 +115,43 @@ importer_dbnary(Cfg, Cles, Interm, Termes) :-
             ( compte(dbnary_sujets_peut_etre_scindes, NS), NS > 0,
               format(atom(Detail), '~w enonces portent des proprietes d entree ou de traduction sans leur type (hypothese un sujet = un enonce)', [NS]) ),
             AnS),
+    % les faits de travail rendus (les clés visées, les sens des traductions : des centaines de milliers de clauses sur le dump entier)
+    retractall(cible(_)), retractall(tr_sens_trouve(_, _)),
     append([TEs, TTs, Motifs, Anomalies, AnS, Index], Termes).
 
-lire_tout(Fichier, Termes) :-
-    setup_call_cleanup(open(Fichier, read, S, [encoding(utf8)]), lire_lignes_(S, Termes), close(S)).
-lire_lignes_(S, Ts) :-
+% lire_vers(+Fichier, +Pred, -Termes) : pour chaque ligne `Cle<TAB>Terme` du fichier trié, call(Pred, Terme, X) ; Termes = les X, dans l'ordre
+lire_vers(Fichier, Pred, Termes) :-
+    setup_call_cleanup(open(Fichier, read, S, [encoding(utf8)]), lire_vers_(S, Pred, 0, Termes), close(S)).
+% (un ramasse-miettes tous les `lot_lignes` lignes : chaque ligne laisse sa chaîne, son terme lu et son terme intermédiaire dans la pile,
+% et sans lui la pile double tant que sa taille n'a pas rattrapé la place libre de la mémoire : sur le dump entier, avec les autres
+% ressources déjà importées, c'est ce doublement qui dépassait la mémoire)
+lot_lignes(50000).
+lire_vers_(S, Pred, N, Ts) :-
     read_string(S, "\n", "", Sep, Str),
     (   Sep == -1 -> Ts = []
-    ;   sub_string(Str, _, 1, Ap, "\t"), sub_string(Str, _, Ap, 0, T),
+    ;   once(sub_string(Str, _, 1, Ap, "\t")), sub_string(Str, _, Ap, 0, T),
         lire_k:lire_termes_texte(T, intermediaire, interm, [Terme]),
-        Ts = [Terme|R], lire_lignes_(S, R)
+        call(Pred, Terme, X), !,
+        Ts = [X|R], N1 is N + 1, lot_lignes(Lot),
+        (   N1 mod Lot =:= 0 -> garbage_collect ; true ),
+        lire_vers_(S, Pred, N1, R)
+    ).
+
+entree_d_une_ligne(Version, IdF, ent(Iri, Lab, Cat, DbCat, Sens), E) :-
+    length(Sens, NS),
+    E = entree(dbnary_fr, Version, Iri, Lab, prov(IdF, bloc(Iri), Iri),
+               [categorie-Cat, categorie_dbnary-DbCat, langue-fr, nombre_de_sens-NS, sens-Sens]).
+% une étiquette d'une entrée à plusieurs étiquettes : l'identité est celle de l'étiquette (IRI/forme exacte) ; le bloc lu reste celui de l'entrée
+entree_d_une_ligne(Version, IdF, ent(Iri, Lab, Cat, DbCat, Sens, Id), E) :-
+    length(Sens, NS),
+    E = entree(dbnary_fr, Version, Id, Lab, prov(IdF, bloc(Iri), Id),
+               [categorie-Cat, categorie_dbnary-DbCat, langue-fr, nombre_de_sens-NS, sens-Sens]).
+traduction_d_une_ligne(Version, IdF, tr_lien(Tr, Ent, Forme), E) :-
+    (   tr_sens_trouve(Tr, Ss) -> true ; Ss = [], compter(dbnary_traductions_sans_sens) ),
+    (   forme_blanche(Forme)          % INV-E2 : jamais une entrée vide
+    ->  violation_e2(prov(IdF, bloc(Tr), Tr), forme_vide_ou_blanche, E), compter(dbnary_formes_vides)
+    ;   E = entree(dbnary_fr, Version, Tr, Forme, prov(IdF, bloc(Tr), Tr),
+                   [langue-en, traduction_de-Ent, sens-Ss])
     ).
 
 % --- la lecture Turtle ------------------------------------------------------------------------------------------------
@@ -141,7 +164,18 @@ turtle(Genre, Nom, In) :-
 traiter(_, [], _) :- !.
 traiter(Genre, Ts, _) :-
     length(Ts, N), compter(dbnary_triplets_lus, N),
-    traiter_(Genre, Ts).
+    traiter_(Genre, Ts),
+    ramasser_de_temps_en_temps.
+
+% Le ramasse-miettes des piles, tous les `lot_ramasse_miettes` énoncés. L'analyseur Turtle rend les triplets de chaque énoncé comme
+% termes de la pile globale, avec leurs atomes (étiquettes, définitions, exemples) : quand la pile garde des centaines de Mo de
+% données utiles (les ressources déjà importées), son ramasse-miettes ne se déclenche qu'à de grands intervalles, et les atomes de
+% tout ce qui est mort depuis restent vivants (plusieurs Go sur le dump entier, jusqu'au dépassement de la mémoire).
+lot_ramasse_miettes(20000).
+ramasser_de_temps_en_temps :-
+    lot_ramasse_miettes(Lot),
+    flag(dbnary_enonces_lus, N, N + 1),
+    (   N mod Lot =:= Lot - 1 -> garbage_collect ; true ).
 
 traiter_(ontolex, Ts) :-
     motifs_anonymes(Ts),
@@ -188,8 +222,20 @@ entree_ontolex(S, Ts) :-
     ;   findall(Sn, member(rdf(S, Se, Sn), Ts), Ss0), sort(Ss0, Ss), include(atom, Ss, Ss1),
         ( member(rdf(S, Po, P), Ts), atom(P) -> categorie_locale(P, Cat) ; Cat = inconnue ),
         ( member(rdf(S, Dp, literal(Dv)), Ts) -> valeur_texte(literal(Dv), DbCat) ; DbCat = aucune ),
-        forall(( member(L, Ls), cle_recherche(L, K), cible(K) ),
-               ( nb_getval(db_ent, Out), ecrire_intermediaire(Out, S, ent(S, L, Cat, DbCat, Ss1)), compter(dbnary_entrees_ciblees) ))
+        % IDENTITÉ (SPECIFICATION_K.md, § 2.2) : une entrée à UNE étiquette est identifiée par son IRI ; une entrée à plusieurs étiquettes
+        % (formes distinctes : « 10o » et « 10º ») n'a pas d'identifiant pour chaque étiquette lue : chacune est une entrée, d'identité l'IRI
+        % de l'entrée suivie de la forme d'origine exacte, sans normalisation (comme un littéral de WOLF dans son synset). Cela dépend de
+        % l'entrée seule, jamais de l'extraction (de ses étiquettes ciblées).
+        sort(Ls, Distinctes), length(Distinctes, NDist),
+        forall(( member(L, Ls), cle_recherche(L, K), ( toutes_les_entrees -> true ; cible(K) ) ),
+               (   nb_getval(db_ent, Out),
+                   (   NDist =:= 1
+                   ->  ecrire_intermediaire(Out, S, ent(S, L, Cat, DbCat, Ss1))
+                   ;   format(atom(IdE), '~w/~w', [S, L]),
+                       ecrire_intermediaire(Out, S, ent(S, L, Cat, DbCat, Ss1, IdE)), compter(dbnary_entrees_a_plusieurs_etiquettes)
+                   ),
+                   compter(dbnary_entrees_ciblees)
+               ))
     ).
 langue_fr(fr). 
 langue_fr(Tag) :- atom(Tag), sub_atom(Tag, 0, _, _, 'fr-').

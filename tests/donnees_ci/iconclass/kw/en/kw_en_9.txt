@@ -1,0 +1,55 @@
+9|ancient history
+9|classical antiquity
+9|history
+9|mythology
+91|cosmogony
+91|creation
+91|theogony
+91B|Gaea
+91B|Uranus
+91B|goddess
+91B|gods
+91B|offspring
+91B3|Centimani
+91B3|hand
+91B3|hundred
+92|gods
+92D|goddess
+92D|heaven
+92D|serving
+92D2|Hours (Horae)
+92D2|season
+92D22|ethics
+92D221|Eunomia
+92D221|law
+92D221|peace
+92H|sea-god
+92H|water
+92I|Pontus
+92I|dynasty
+92I|sea-god
+92I|waters
+92I7|sea-monster
+92I74|Echidna
+92I749|companion
+92I749|offspring
+92I749|train (retinue)
+92L|earth
+92L|fertility
+92L|forest
+92L|mountain
+92N|underworld
+92N3|Furie
+92N3|Furies
+92N3|Ripa
+92N32|Megaera
+93|gods
+93|heaven
+93|meeting
+93A1|banquet
+93A1|feast
+93A14|food
+96A|Roman god
+96A|gods
+96A16|Terminus
+98|classical history

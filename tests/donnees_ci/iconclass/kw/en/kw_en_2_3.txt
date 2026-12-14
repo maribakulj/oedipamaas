@@ -1,0 +1,289 @@
+2|nature
+21|elements
+21|five
+21|four
+21D|water
+22|natural phenomena
+22|phenomena
+22A|matter
+22A0|allegory
+22C|light
+22C5|reflection
+23|time
+23K|activities
+23K|baking
+23K|falconry
+23K|gathering
+23K|grafting
+23K|harvest
+23K|hay-making
+23K|labour
+23K|landscape
+23K|month
+23K|occupations
+23K|pig
+23K|pruning
+23K|slaughtering
+23K|sowing
+23K|threshing
+23K|twelve
+23K|vineyard
+23K|vintage
+23K|wine-cask
+23K|wine-press
+23K|woodcutting
+23K11|January
+23K12|February
+23K13|March
+23K21|April
+23K22|May
+23K23|June
+23K31|July
+23K32|August
+23K33|September
+23K41|October
+23K42|November
+23K43|December
+23O|sign
+23O|twelve
+23O|zodiac
+23O3|summer
+23O32|July
+23O32|Leo
+23U|chronology
+23U2|chronometry
+23U2|instrument
+23U2|measuring
+23U25|watch (clock)
+24|celestial bodies
+24|heaven
+24D|star
+24D1|constellation
+25|earth
+25|world
+25A|atlas
+25A|map
+25A9|cartography
+25A91|geodesy
+25A91|surveying
+25F|animal
+25F2|mammal
+25F23|predatory animal
+25F23(LION)|lion
+25F23(WOLF)|wolf
+25F3|bird
+25F33|predatory bird
+25F33(EAGLE)|eagle
+25F4|reptile
+25F41|lizard
+25F42|snake
+25F9|monster
+25F9|shape
+25G|plant
+25G3|tree
+25G4|herb
+25H|ideal landscape
+25H|landscape
+25H1|temperate zone
+25H11|mountain
+25H113|hill
+25H1131|mound
+25H1131|verge
+25H115|hole
+25H115|pit
+25H16|field
+25H16|plain
+25H2|waters
+25H2|waterscape
+25H21|water course
+25H212|brook
+25H23|marine painting
+25H23|sea
+25H231|phenomena
+25H2314|current
+25H2324|narrow
+25H2324|straits
+25I|landscape
+25I1|city
+25I1|ideal city
+25I1|veduta
+25I14|public road
+25I14|road
+25I143|quay
+25I144|circus
+25I144|place
+25I144|square (place)
+25I145|canal
+25I1451|bridge
+25I1451|river
+25I14511|edifice
+25I14511|shop
+26|meteorological phenomena
+26|phenomena
+26|weather
+29|fantasy
+29|surrealia
+29A|animal
+29A|imitation
+3|human being
+31|biology
+31A|Corpo humano
+31A|Ripa
+31A|body
+31A|human figure
+31A|man
+31A|nude
+31A|woman
+31A2|anatomy
+31A21|bone
+31A21|skeleton
+31A211|skull
+31A22|limb
+31A221|head
+31A2212|eye
+31A222|bust
+31A222|chest (breast)
+31A2224|shoulder
+31A224|arm
+31A2245|hand
+31A225|leg
+31A2252|knee
+31A2255|foot
+31A22551|heel
+31A23|posture
+31A231|leg
+31A231|standing
+31A2313|one
+31A25|arm
+31A25|gesture
+31A25|hand
+31A25|posture
+31A253|face
+31A253|head
+31A2534|eye
+31A254|gripping
+31A254|touching
+31A255|finger
+31A2554|thumb
+31A2556|index finger
+31A2556|middle finger
+31A27|motion
+31A271|forwards
+31A2711|walking
+31A27112|running
+31A2733|carrying
+31A27331|supporting
+31A2735|throwing (being thrown)
+31A2741|throwing
+31A2743|hitting
+31A2748|pushing
+31A276|air (in the)
+31A2761|ascending
+31A28|shadow
+31A3|five
+31A3|senses
+31A31|looking
+31A31|sight
+31A35|feeling
+31A351|good feeling
+31A352|bad feeling
+31A41|deformation
+31A41|disabled
+31A41|disease
+31A41|handicap
+31A415|cripple
+31A4155|brace (calliper)
+31A4155|calliper (brace)
+31A45|Mostri
+31A45|animal
+31A45|monster
+31A45|shape
+31A454|reptile
+31A4541|lizard
+31A5|care
+31A5|hygiene
+31A51|toilet (making)
+31A511|mirror
+31A5111|admiration
+31A5111|beauty
+31A5111|contemplation
+31A51111|reflection
+31A513|make-up
+31A554|dressing
+31A559|dressing
+31A559|undressing
+31A7|sex
+31A72|female
+31A721|femininity
+31B|mind
+31B|spirit
+31B1|sleeping
+31B19|resting
+31B2|vision
+31B8|fool
+31B8|numskull
+31B8|simpleton
+31D|age
+31D|life
+31D11|infancy
+31D112|child
+31D1121|toddler
+31D11212|girl
+31D11222|girl
+31D12|youth (adolescent)
+31D13|girl
+31D13|young
+31D15|adult
+31D15|woman
+31D150|adulthood
+31D150|womanhood
+31D8|name
+31E|death
+31E4|raising from the dead
+31F|Death
+31F1|symbol
+31F11|skull
+31F12|bones
+31F3|catching by surprise
+31F3|dance of Death
+31F3|dancing
+31G|soul
+31G3|death
+31G32|travelling
+32B|nationality
+32B|race (human)
+32B36|aborigine
+32B36|primitive man
+32B381|mulatto
+32B382|Eurasian
+32B382|half-caste
+32B383|mestee
+32B383|mestizo
+33|relationship
+33A|friendliness
+33A|non-aggressive
+33A5|Freundschaftsbild
+33A5|friend
+33A53|arm in arm
+33A7|neighbour
+33A71|partner
+33B|aggression
+33B|anger
+33B3|fighting
+33C2|lover
+33C22|meeting
+33C221|waiting
+33C23|couple
+33C231|arm in arm
+33C5|occupations
+33C5|prostitution
+33C55|pimp
+33C551|fancy man
+34|animal
+34|occupations
+34B|domestic animal
+34B1|indoors
+34B11|dog
+34B12|cat
+34B121|mouse
+34F|wild animal

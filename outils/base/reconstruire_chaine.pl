@@ -1,0 +1,123 @@
+/*  Reconstruit, dans un dossier de base donné, la chaîne des fichiers qui dépendent du code du dépôt, dans l'ordre :
+        libelles_lus.pl  ->  definitions_index.pl  ->  requetes_index.pl
+          (outils/definitions/lire_libelles.pl, outils/definitions/compiler_definitions.pl, outils/requetes/compiler_tout.pl)
+    puis vérifie que la chaîne obtenue est acceptée par le contrôle de la commande (socle/empreinte_code.pl).
+
+        swipl outils/base/reconstruire_chaine.pl BASE [--tout | --depuis=PRODUIT] [--udpipe] [--analyses=FICHIER] [--controle]
+
+    BASE        le dossier de la base : il doit contenir iconclass.qlf, wordnet.qlf et ressources.qlf (compilés avant : docs/INSTALLATION.md,
+                « Base compilée »). Un dossier de liens vers ceux d'une autre base convient : les fichiers de la chaîne y sont écrits
+                en place, et un lien à reconstruire est d'abord supprimé (le fichier vers lequel il pointe n'est jamais écrit).
+    (défaut)    reconstruit à partir du premier maillon périmé ou absent (le contrôle de la commande dit lequel) ; si la chaîne est à jour,
+                ne fait rien. Un maillon amont reconstruit rend périmés tous ceux qui le suivent : ils sont reconstruits aussi.
+    --tout      reconstruit les trois maillons.
+    --depuis=P  reconstruit à partir de P (libelles_lus, definitions_index ou requetes_index).
+    --udpipe    lit les libellés avec UDPipe 1 (OEDIPAMAAS_LIBELLES_UDPIPE=1 ; la CI) au lieu de Stanza (la base intégrale, D18) ;
+                demande OEDIPAMAAS_UDPIPE et OEDIPAMAAS_MODELES. L'analyseur est enregistré dans libelles_lus.code.empreinte.
+    --analyses=F  réemploie les analyses d'un libelles_lus.pl antérieur F (OEDIPAMAAS_LIBELLES_ANALYSES : lire_libelles.pl) : seuls les textes
+                nouveaux sont analysés. Même analyseur que celui de F, sinon les analyses réemployées sont fausses : il n'est pas vérifié.
+    --controle  ne reconstruit rien : dit les maillons périmés et sort avec le code 1 s'il y en a.
+
+    Avant de reconstruire un maillon, le script supprime ses fichiers dérivés (.code.empreinte, .qlf, .qlf.empreinte) et son .pl si c'est
+    un lien. Pas de repli : une étape qui échoue arrête le script (code 1), et la chaîne n'est déclarée à jour qu'après un contrôle
+    réussi. Durées indicatives (4 cœurs) : libelles_lus 30 à 90 minutes avec Stanza (139 000 libellés), definitions_index et
+    requetes_index quelques minutes chacun ; mémoire : 4 à 6 Go.  */
+:- initialization(main, main).
+:- prolog_load_context(directory, D), atom_concat(D, '/../../oedipamaas/socle', S), asserta(user:file_search_path(socle, S)).
+:- use_module(socle(empreinte_code)).
+:- use_module(library(main)).
+:- use_module(library(process)).
+:- use_module(library(error)).
+:- use_module(library(option)).
+:- use_module(library(lists)).
+:- use_module(library(filesex)).
+
+% le programme de chaque maillon, par rapport à la racine du dépôt
+programme(libelles_lus, 'outils/definitions/lire_libelles.pl').
+programme(definitions_index, 'outils/definitions/compiler_definitions.pl').
+programme(requetes_index, 'outils/requetes/compiler_tout.pl').
+
+main(Argv) :-
+    argv_options(Argv, Positionnels, Opts),
+    (   Positionnels = [Base0] -> true
+    ;   throw(error(domain_error(arguments, Argv), context(main/1, 'usage : reconstruire_chaine.pl BASE [--tout | --depuis=PRODUIT] [--udpipe] [--analyses=FICHIER] [--controle]')))
+    ),
+    absolute_file_name(Base0, Base, [file_type(directory), access(read)]),
+    forall(member(F, ['iconclass.qlf', 'wordnet.qlf', 'ressources.qlf']),
+           ( directory_file_path(Base, F, P),
+             (   exists_file(P) -> true ; throw(error(existence_error(file, P), context(main/1, 'une entrée de la chaîne : docs/INSTALLATION.md, « Base compilée »'))) ) )),
+    racine_du_depot(Racine),
+    chaine_de_la_base(Chaine),
+    option(tout(Tout), Opts, false), option(depuis(Depuis), Opts, auto),
+    option(controle(Controle), Opts, false), option(udpipe(Udpipe), Opts, false), option(analyses(Analyses), Opts, aucune),
+    (   Analyses == aucune -> true ; must_be(atom, Analyses), ( exists_file(Analyses) -> true ; existence_error(file, Analyses) ) ),
+    must_be(boolean, Tout), must_be(boolean, Controle), must_be(boolean, Udpipe),
+    (   Depuis \== auto -> must_be(oneof(Chaine), Depuis) ; true ),
+    controler_chaine(Base, Racine, Maillons),
+    (   Tout == true -> Debut = libelles_lus
+    ;   Depuis \== auto -> Debut = Depuis
+    ;   premier_a_refaire(Base, Chaine, Maillons, Debut0) -> Debut = Debut0
+    ;   Debut = aucun
+    ),
+    (   Controle == true
+    ->  (   Maillons == [] , Debut == aucun -> format(user_error, "chaîne à jour : ~w~n", [Base])
+        ;   texte_ou_absent(Base, Chaine, Maillons, T), format(user_error, "chaîne à refaire à partir de ~w : ~s~n", [Debut, T]), halt(1)
+        )
+    ;   Debut == aucun
+    ->  format(user_error, "chaîne à jour : rien à reconstruire (~w)~n", [Base])
+    ;   append(_, [Debut|Suite], Chaine) , A_refaire = [Debut|Suite],
+        forall(member(P, A_refaire), reconstruire(P, Base, Racine, Udpipe, Analyses)),
+        controler_chaine(Base, Racine, Apres),
+        (   Apres == []
+        ->  format(user_error, "chaîne reconstruite et acceptée par le contrôle : ~w~n", [Base])
+        ;   texte_du_refus(Base, Apres, T2),
+            throw(error(chaine_non_acceptee(Apres), context(main/1, T2)))
+        )
+    ).
+
+% le premier maillon, dans l'ordre, qui est absent de la base ou périmé
+premier_a_refaire(Base, Chaine, Maillons, P) :-
+    member(P, Chaine),
+    (   \+ present(Base, P) -> true ; memberchk(P-_, Maillons) ),
+    !.
+
+present(Base, P) :- atom_concat(P, '.pl', N), directory_file_path(Base, N, F), exists_file(F).
+
+texte_ou_absent(Base, Chaine, Maillons, T) :-
+    findall(P-absent_de_la_base, ( member(P, Chaine), \+ present(Base, P) ), Abs),
+    append(Maillons, Abs, M0), texte_du_refus(Base, M0, T0), T = T0.
+
+reconstruire(P, Base, Racine, Udpipe, Analyses) :-
+    format(user_error, "~n== ~w ==~n", [P]),
+    % les analyses à réemployer sont copiées avant la suppression du maillon : le fichier peut être celui de BASE
+    (   P == libelles_lus, Analyses \== aucune
+    ->  absolute_file_name(Analyses, AnalysesAbs), tmp_file(analyses, Copie), copy_file(AnalysesAbs, Copie)
+    ;   Copie = aucune
+    ),
+    supprimer_derives(P, Base),
+    programme(P, Rel), directory_file_path(Racine, Rel, Prog),
+    findall(E, ( P == libelles_lus, (   Udpipe == true, E = ('OEDIPAMAAS_LIBELLES_UDPIPE'='1')
+                                      ;   Analyses \== aucune, E = ('OEDIPAMAAS_LIBELLES_ANALYSES'=Copie) ) ), Env),
+    get_time(T0),
+    setup_call_cleanup(
+        process_create(path(swipl), [Prog, Base], [process(Pid), cwd(Racine), environment(Env)]),
+        process_wait(Pid, Statut),
+        ( ( Copie == aucune -> true ; delete_file(Copie) ) )),
+    get_time(T1), Dt is T1 - T0,
+    (   Statut == exit(0) -> format(user_error, "~w : fait en ~0f s~n", [P, Dt])
+    ;   throw(error(echec_de_la_reconstruction(P, Statut), context(main/1, Prog)))
+    ),
+    atom_concat(P, '.pl', N), directory_file_path(Base, N, Src),
+    (   exists_file(Src), size_file(Src, Taille), Taille > 0 -> true
+    ;   throw(error(existence_error(file, Src), context(main/1, 'le programme n''a pas écrit son produit')))
+    ).
+
+% les fichiers dérivés du maillon ; son .pl seulement si c'est un lien (jamais le fichier vers lequel il pointe)
+supprimer_derives(P, Base) :-
+    forall(member(Ext, ['.code.empreinte', '.qlf', '.qlf.empreinte']),
+           ( atom_concat(P, Ext, N), directory_file_path(Base, N, F), supprimer_si_present(F) )),
+    atom_concat(P, '.pl', N2), directory_file_path(Base, N2, Pl),
+    (   read_link(Pl, _, _) -> delete_file(Pl) ; true ).
+
+supprimer_si_present(F) :- ( ( exists_file(F) ; read_link(F, _, _) ) -> delete_file(F) ; true ).
+

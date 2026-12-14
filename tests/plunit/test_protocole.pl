@@ -1,4 +1,9 @@
-/*  Le protocole JSON/JSONL 1.0 et son validateur (oedipamaas/socle/protocole.pl).
+/*  Le protocole JSON/JSONL 1.0 et 1.1 et son validateur (oedipamaas/socle/protocole.pl).
+
+    PROTOCOLE 1.1 (NOYAU 0.4, tranche 1) : le raisonneur noyau-0.4, versions.k_mode et versions.langues, les hypothèses
+    {nature, contenu} aux six natures (fait, provenance, conditions pour une connaissance), les listes de la qualification
+    d'un code et ses postulats, diagnostic.preuves_avant_interruption (Q3). La sortie 1.0 de noyau-0.3 reste valide : les
+    fixtures 1.0 de ce fichier sont conservées telles quelles (la ligne de base) ; les fixtures 1.1 en sont dérivées plus bas.
 
     SPÉCIFICATION : docs/INTEGRATION_NOYAU.md (version 0.2), § 3 (le protocole, « La forme fait foi », les quatre
     dimensions, les raisons de non-établissement, les coûts par phase) et § 5 (« le validateur de schéma accepte toutes
@@ -119,7 +124,7 @@ ecart(_{notation: "25F23(LION)", portee: "substitution", referents: _{x: "e_3"},
 
 versions(_{ moteur: "1.1.0", noyau: "0.3", regles: "sha256:ab", base: "iconclass x ; wordnet 3.0", k: "k-1",
             analyseur: "udpipe 1.4",
-            reglages: _{refonte: false, genre_par_defaut: "inconnu", surete: [], budget: 300000, delai_ms: 30000, garde_ms: 65000, delai_doux: "enveloppe_resoudre_une"} }).
+            reglages: _{refonte: false, genre_par_defaut: "inconnu", surete: [], budget: 300000, delai_ms: 30000, garde_ms: 65000, delai_doux: "noyau"} }).
 
 couts(_{lecture: 12, compilation: 3, indexation: 4, raisonnement: 50, verification: 7}).
 
@@ -128,6 +133,35 @@ doc_conforme(Doc) :-
     Doc = _{ protocole: "1.0", document: "d1", raisonneur: "noyau-0.3",
              qualification: "noyau 0.3, non qualifié pour la production ; aucune famille justifiée",
              versions: V, complet: true, codes: [C1, C2], ecartes: [E], diagnostic: null, couts_ms: Cs, interruption: null, erreur: null }.
+
+% ------------------------------------------------------------------------------------------------------------------
+% le document 1.1 (noyau-0.4), écrit à la main d'après NOYAU 0.4 (§ 2 : les six natures ; § 7 : k_mode, qualification) : le même
+% document que le 1.0, avec les ajouts de la 1.1 ; le premier code est un établissable, le second un conditionnel dont l'hypothèse
+% est de nature lecture_sens ; aucune connaissance non attestée n'y est employée (les listes de la qualification sont vides)
+code_etablissable_1_1(C) :-
+    code_etablissable(C0),
+    q11(C0.qualification, Q),
+    C = C0.put(_{qualification: Q}).
+code_conditionnel_1_1(C) :-
+    code_conditionnel(C0),
+    q11(C0.qualification, Q),
+    H = _{nature: "lecture_sens", contenu: "sens_suppose(o,w,t)"},
+    C1 = C0.put(_{qualification: Q, hypotheses: [H]}),
+    S1 = C1.satisfaction, nth0(0, S1.preuves, P0), P1 = P0.put(hypotheses, [H]),
+    S2 = S1.put(preuves, [P1]),
+    C = C1.put(satisfaction, S2).
+q11(Q0, Q) :- Q = Q0.put(_{connaissances_non_attestees: [], connaissances_contestees: [], postulats: []}).
+
+doc_conforme_1_1(Doc) :-
+    code_etablissable_1_1(C1), code_conditionnel_1_1(C2), ecart(E), couts(Cs),
+    versions(V0),
+    V = V0.put(_{noyau: "0.4", k: "k-04", k_mode: _{mode: "attestees_seules", options: [], usage: "normal"},
+                 langues: _{texte: "fr", requete: "fr"}}),
+    Doc = _{ protocole: "1.1", document: "d1", raisonneur: "noyau-0.4",
+             qualification: "noyau 0.4, non qualifié pour la production ; aucune famille justifiée",
+             versions: V, complet: true, codes: [C1, C2], ecartes: [E], diagnostic: null, couts_ms: Cs, interruption: null, erreur: null }.
+
+% (la mention exigée par Q3, telle que le contrat la donne, est mention_q3/1, plus bas)
 
 % ------------------------------------------------------------------------------------------------------------------
 % les mutations : des chemins dans le document (clés, et index de liste à partir de 0)
@@ -143,8 +177,10 @@ muter(Op, Doc) :- doc_conforme(Doc0), ( Op = maj(P, V) -> maj(P, V, Doc0, Doc) ;
 
 % un document interrompu : `complet` faux au niveau du document et des codes ; aucun code exploitable ; le premier
 % porte la raison budget_interrompu
-doc_interrompu(Doc) :-
-    doc_conforme(D0),
+doc_interrompu(Doc) :- doc_conforme(D0), interrompre(D0, Doc).
+doc_interrompu_1_1(Doc) :- doc_conforme_1_1(D0), interrompre(D0, Doc).
+
+interrompre(D0, Doc) :-
     maj([complet], false, D0, D1a), maj([interruption], _{cause: "delai", phase: "satisfaction"}, D1a, D1b), maj([ecartes], null, D1b, D1),
     maj([codes, 0, complet], false, D1, D2),
     maj([codes, 0, exploitabilite], _{exploitable: false, raison: "document interrompu"}, D2, D3),
@@ -462,6 +498,18 @@ test(reglages_d_un_delai_explicite) :-
     doc_conforme(D0), maj([versions, reglages, delai_ms], 1000, D0, D1),
     maj([versions, reglages, garde_ms], 7000, D1, D), valide(D, Es), assertion(Es == []).
 
+% l'index accepté par dérogation (OEDIPAMAAS_INDEX_PERIME=accepter) : versions.reglages.index_perime, facultatif, une chaîne non vide
+test(index_perime_est_facultatif) :-
+    doc_conforme(D), \+ get_dict(index_perime, D.versions.reglages, _), valide(D, Es), assertion(Es == []).
+
+test(index_perime_chaine_est_accepte) :-
+    doc_conforme(D0), maj([versions, reglages, index_perime], "accepté malgré : sans_empreinte_de_code", D0, D),
+    valide(D, Es), assertion(Es == []).
+
+test(index_perime_vide_ou_non_chaine_est_refuse, [forall(member(X, ["", true, 1, null]))]) :-
+    doc_conforme(D0), maj([versions, reglages, index_perime], X, D0, D),
+    refuse(D, Es), assertion(nomme(Es, [versions, reglages, index_perime])).
+
 test(necessaire_null_est_accepte) :-                           % 4e précision : null quand la requête n'a pas de condition nécessaire
     doc_conforme(D), get_dict(codes, D, [_, C2]), get_dict(satisfaction, C2, Sa), get_dict(necessaire, Sa, Ne),
     assertion(Ne == null), valide(D, Es), assertion(Es == []).
@@ -500,7 +548,10 @@ test(delai_depasse_a_un_champ_nul) :-
 
 test(delai_doux_declare) :-
     doc_conforme(D), get_dict(versions, D, V), get_dict(reglages, V, R), get_dict(delai_doux, R, X),
-    assertion(X == "enveloppe_resoudre_une"), valide(D, Es), assertion(Es == []).
+    assertion(X == "noyau"), valide(D, Es), assertion(Es == []).     % le délai doux est transmis au noyau (INTEGRATION_NOYAU, 5e précision)
+
+test(delai_doux_aucun_pour_la_baseline) :-                     % la baseline n'a pas de délai doux : interruption dure
+    doc_conforme(D0), maj([versions, reglages, delai_doux], "aucun", D0, D), valide(D, Es), assertion(Es == []).
 
 :- end_tests(precisions_acceptees).
 
@@ -705,8 +756,14 @@ test(delai_doux_absent) :-
     muter(sup([versions, reglages, delai_doux]), D),
     refuse(D, Es), assertion(nomme(Es, [versions, reglages, delai_doux])).
 
-test(delai_doux_autre_que_l_enveloppe) :-
+% (ancien nom : delai_doux_autre_que_l_enveloppe ; le vocabulaire fermé est maintenant {noyau, aucun}, la valeur « temps_s »
+% reste refusée)
+test(delai_doux_autre_que_le_noyau) :-
     muter(maj([versions, reglages, delai_doux], "temps_s"), D),
+    refuse(D, Es), assertion(nomme(Es, [versions, reglages, delai_doux])).
+
+test(delai_doux_ancienne_enveloppe_refusee) :-                 % la valeur d'avant le délai transmis au noyau n'est plus du vocabulaire
+    muter(maj([versions, reglages, delai_doux], "enveloppe_resoudre_une"), D),
     refuse(D, Es), assertion(nomme(Es, [versions, reglages, delai_doux])).
 
 test(necessaire_texte_du_noyau) :-                             % trois valeurs : true, false, null ; pas le statut du noyau en texte
@@ -715,6 +772,254 @@ test(necessaire_texte_du_noyau) :-                             % trois valeurs :
 
 :- end_tests(precisions_refusees).
 
+
+
+% ------------------------------------------------------------------------------------------------------------------
+% le protocole 1.1 (NOYAU 0.4, tranche 1) : acceptation de la sortie conforme, de la ligne de base 1.0, refus des mutations
+
+nature_1_1(lecture_sens). nature_1_1(inventaire_non_exhaustif). nature_1_1(connaissance_non_attestee).
+nature_1_1(connaissance_contestee). nature_1_1(identite). nature_1_1(designation).
+
+doc_baseline_1_1(Doc) :-
+    doc_baseline(D0), maj([protocole], "1.1", D0, D1),
+    maj([versions, k_mode], null, D1, D2), maj([versions, langues], null, D2, Doc0), Doc = Doc0.
+
+% maj_1_1(+Liste, +Doc, -Doc) : un document 1.1 dont le code 2 (index 1) a l'hypothèse H, au niveau du code et de sa preuve
+avec_hypothese(H, D0, D) :-
+    maj([codes, 1, hypotheses], [H], D0, D1), maj([codes, 1, satisfaction, preuves, 0, hypotheses], [H], D1, D).
+
+connaissance(Nature, H) :-
+    atom_string(Nature, N),
+    H = _{nature: N, contenu: "connaissance(f1,p1,c1)", fait: "f1", provenance: "p1", conditions: "c1"}.
+
+% un document 1.1 dont le code 2 emploie la connaissance de la nature donnée (liste de sa qualification renseignée)
+doc_avec_connaissance(Nature, Doc) :-
+    doc_conforme_1_1(D0), connaissance(Nature, H), avec_hypothese(H, D0, D1),
+    ( Nature == connaissance_non_attestee -> Cle = connaissances_non_attestees ; Cle = connaissances_contestees ),
+    maj([codes, 1, qualification, Cle], ["f1"], D1, Doc).
+
+% un code établi, 1.1 (sans hypothèse ; ses listes vides)
+doc_avec_etabli_1_1(Doc) :-
+    doc_conforme_1_1(D0), etabli(E0), q11(E0.qualification, Q), E = E0.put(qualification, Q),
+    maj([codes, 0], E, D0, Doc).
+
+mention_q3("calcul incomplet : d'autres solutions, peut-être sans hypothèse, n'ont pas été cherchées").
+
+% une entrée de diagnostic.preuves_avant_interruption : les preuves trouvées avant l'interruption d'une requête, vérifiées
+entree_avant_interruption(Entree) :-
+    code_conditionnel_1_1(C), S = C.satisfaction, once(nth0(0, S.preuves, P)), mention_q3(M),
+    Entree = _{notation: "41A711", mention: M, preuves: [P]}.
+
+:- begin_tests(protocole_1_1).
+
+test(conforme_1_1_est_acceptee) :-
+    doc_conforme_1_1(D), valide(D, Es), assertion(Es == []).
+
+% limite : la sortie 1.0 de noyau-0.3 reste valide (la ligne de base de la comparaison avec 0.3)
+test(sortie_1_0_de_noyau_0_3_reste_valide) :-
+    doc_conforme(D), assertion(D.protocole == "1.0"), assertion(D.raisonneur == "noyau-0.3"),
+    valide(D, Es), assertion(Es == []).
+
+test(baseline_1_1_est_acceptee) :-                             % k_mode et langues : null (la baseline n'a ni K ni langue de requête)
+    doc_baseline_1_1(D), valide(D, Es), assertion(Es == []).
+
+test(ligne_d_erreur_1_1_est_acceptee) :-                       % une ligne d'erreur peut ne pas dire k_mode ni langues
+    doc_erreur(D0), maj([protocole], "1.1", D0, D), valide(D, Es), assertion(Es == []).
+
+test(six_natures_d_hypothese, [forall(nature_1_1(N))]) :-
+    doc_conforme_1_1(D0), atom_string(N, S),
+    maj([codes, 1, hypotheses, 0, nature], S, D0, D1),
+    maj([codes, 1, satisfaction, preuves, 0, hypotheses, 0, nature], S, D1, D),
+    valide(D, Es), assertion(Es == []).
+
+test(connaissance_complete_acceptee, [forall(member(N, [connaissance_non_attestee, connaissance_contestee]))]) :-
+    doc_avec_connaissance(N, D), valide(D, Es), assertion(Es == []).
+
+test(etabli_1_1_est_accepte) :-
+    doc_avec_etabli_1_1(D), valide(D, Es), assertion(Es == []).
+
+test(k_compile_et_k_historique_acceptes,
+     [forall(member(M-O-U, [attestees_seules-[]-normal, complet-[]-normal, historique-[]-normal,
+                            historique-["exhaustivite(convention_d30)", "wolf(convention_d30)"]-normal,
+                            attestees_seules-[]-tests, complet-[]-tests]))]) :-
+    doc_conforme_1_1(D0), atom_string(M, MS), atom_string(U, US),
+    maj([versions, k_mode], _{mode: MS, options: O, usage: US}, D0, D),
+    valide(D, Es), assertion(Es == []).
+
+test(preuves_avant_interruption_dans_un_document_interrompu) :-
+    doc_interrompu_1_1(D0), entree_avant_interruption(E),
+    maj([diagnostic], _{sans_suffisante: null, preuves_avant_interruption: [E]}, D0, D),
+    valide(D, Es), assertion(Es == []).
+
+test(preuves_avant_interruption_indisponibles_dans_un_document_interrompu) :-   % null : le moteur ne les expose pas
+    doc_interrompu_1_1(D0),
+    maj([diagnostic], _{sans_suffisante: null, preuves_avant_interruption: null}, D0, D),
+    valide(D, Es), assertion(Es == []).
+
+test(preuves_avant_interruption_vides_dans_un_document_complet) :-
+    doc_conforme_1_1(D0),
+    maj([diagnostic], _{sans_suffisante: [], preuves_avant_interruption: []}, D0, D),
+    valide(D, Es), assertion(Es == []).
+
+% --- les refus ---
+
+test(version_inconnue) :-
+    doc_conforme_1_1(D0), maj([protocole], "1.2", D0, D), refuse(D, Es), assertion(nomme(Es, [protocole])).
+
+test(raisonneur_noyau_0_3_avec_protocole_1_1) :-
+    doc_conforme_1_1(D0), maj([raisonneur], "noyau-0.3", D0, D), refuse(D, Es), assertion(nomme(Es, [raisonneur])).
+
+test(raisonneur_noyau_0_4_avec_protocole_1_0) :-
+    doc_conforme(D0), maj([raisonneur], "noyau-0.4", D0, D), refuse(D, Es), assertion(nomme(Es, [raisonneur])).
+
+champ_obligatoire_1_1([versions, k_mode]).
+champ_obligatoire_1_1([versions, langues]).
+champ_obligatoire_1_1([versions, k_mode, mode]).
+champ_obligatoire_1_1([versions, k_mode, options]).
+champ_obligatoire_1_1([versions, k_mode, usage]).
+champ_obligatoire_1_1([versions, langues, texte]).
+champ_obligatoire_1_1([versions, langues, requete]).
+champ_obligatoire_1_1([codes, 1, qualification, postulats]).
+champ_obligatoire_1_1([codes, 1, qualification, connaissances_non_attestees]).
+champ_obligatoire_1_1([codes, 1, qualification, connaissances_contestees]).
+
+test(champ_manquant_1_1, [forall(champ_obligatoire_1_1(P))]) :-
+    doc_conforme_1_1(D0), sup(P, D0, D), refuse(D, Es), assertion(nomme(Es, P)).
+
+test(k_mode_nul_avec_le_noyau) :-
+    doc_conforme_1_1(D0), maj([versions, k_mode], null, D0, D), refuse(D, Es), assertion(nomme(Es, [versions, k_mode])).
+
+test(k_mode_non_nul_avec_la_baseline) :-
+    doc_baseline_1_1(D0), maj([versions, k_mode], _{mode: "historique", options: [], usage: "normal"}, D0, D),
+    refuse(D, Es), assertion(nomme(Es, [versions, k_mode])).
+
+test(langues_non_nulles_avec_la_baseline) :-
+    doc_baseline_1_1(D0), maj([versions, langues], _{texte: "fr", requete: "fr"}, D0, D),
+    refuse(D, Es), assertion(nomme(Es, [versions, langues])).
+
+test(mode_de_k_hors_vocabulaire) :-
+    doc_conforme_1_1(D0), maj([versions, k_mode, mode], "tout", D0, D), refuse(D, Es),
+    assertion(nomme(Es, [versions, k_mode, mode])).
+
+test(usage_de_k_hors_vocabulaire) :-
+    doc_conforme_1_1(D0), maj([versions, k_mode, usage], "essai", D0, D), refuse(D, Es),
+    assertion(nomme(Es, [versions, k_mode, usage])).
+
+test(k_compile_avec_options, [forall(member(M, ["attestees_seules", "complet"]))]) :-   % un K compilé n'a pas d'option
+    doc_conforme_1_1(D0), maj([versions, k_mode], _{mode: M, options: ["exhaustivite(convention_d30)"], usage: "normal"}, D0, D),
+    refuse(D, Es), assertion(nomme(Es, [versions, k_mode, options])).
+
+test(k_historique_n_est_pas_un_k_d_essai) :-
+    doc_conforme_1_1(D0), maj([versions, k_mode], _{mode: "historique", options: [], usage: "tests"}, D0, D),
+    refuse(D, Es), assertion(nomme(Es, [versions, k_mode, usage])).
+
+test(k_mode_champ_inconnu) :-                                  % schéma fermé
+    doc_conforme_1_1(D0), maj([versions, k_mode, convention], "d30", D0, D), refuse(D, Es),
+    assertion(nomme(Es, [versions, k_mode, convention])).
+
+test(langue_du_texte_inconnue) :-
+    doc_conforme_1_1(D0), maj([versions, langues, texte], "de", D0, D), refuse(D, Es),
+    assertion(nomme(Es, [versions, langues, texte])).
+
+test(langue_de_requete_inconnue) :-
+    doc_conforme_1_1(D0), maj([versions, langues, requete], "xx", D0, D), refuse(D, Es),
+    assertion(nomme(Es, [versions, langues, requete])).
+
+test(nature_de_la_1_0_refusee_en_1_1, [forall(member(N, ["sens_suppose", "connaissance_non_attestee_1_0", "autre"]))]) :-
+    doc_conforme_1_1(D0), maj([codes, 1, hypotheses, 0, nature], N, D0, D),
+    refuse(D, Es), assertion(nomme(Es, [codes, 1, hypotheses, 0, nature])).
+
+test(nature_de_la_1_1_refusee_en_1_0, [forall(nature_1_1(N))]) :-    % le vocabulaire de la 1.0 reste celui de la 1.0
+    atom_string(N, S), doc_conforme(D0), maj([codes, 1, hypotheses, 0, nature], S, D0, D),
+    refuse(D, Es), assertion(nomme(Es, [codes, 1, hypotheses, 0, nature])).
+
+test(fait_sans_provenance) :-
+    doc_avec_connaissance(connaissance_non_attestee, D0), sup([codes, 1, hypotheses, 0, provenance], D0, D1),
+    sup([codes, 1, satisfaction, preuves, 0, hypotheses, 0, provenance], D1, D),
+    refuse(D, Es), assertion(nomme_un_de(Es, [[codes, 1, hypotheses, 0, provenance], [codes, 1, hypotheses, 0]])).
+
+test(fait_sur_une_hypothese_de_lecture) :-                     % fait, provenance, conditions : seulement une hypothèse de connaissance
+    doc_conforme_1_1(D0), connaissance(connaissance_non_attestee, H0), H = H0.put(nature, "lecture_sens"),
+    avec_hypothese(H, D0, D), refuse(D, Es), assertion(nomme(Es, [codes, 1, hypotheses, 0, fait])).
+
+test(fait_hors_de_la_liste_de_sa_nature, [forall(member(N, [connaissance_non_attestee, connaissance_contestee]))]) :-
+    doc_avec_connaissance(N, D0),
+    ( N == connaissance_non_attestee -> L = connaissances_non_attestees ; L = connaissances_contestees ),
+    maj([codes, 1, qualification, L], [], D0, D), refuse(D, Es), assertion(nomme(Es, [codes, 1, qualification])).
+
+test(entree_de_liste_sans_hypothese) :-                        % une connaissance « employée » que nulle hypothèse du code n'a
+    muter_1_1(maj([codes, 1, qualification, connaissances_non_attestees], ["zz"]), D),
+    refuse(D, Es), assertion(nomme(Es, [codes, 1, qualification, connaissances_non_attestees])).
+
+test(liste_de_qualification_nulle_en_1_1, [forall(member(K, [connaissances_non_attestees, connaissances_contestees]))]) :-
+    muter_1_1(maj([codes, 1, qualification, K], null), D), refuse(D, Es), assertion(nomme(Es, [codes, 1, qualification, K])).
+
+test(liste_de_qualification_nulle_reste_valide_en_1_0) :-      % null : l'indisponible de noyau-0.3
+    doc_conforme(D0), maj([codes, 1, qualification, connaissances_non_attestees], null, D0, D),
+    valide(D, Es), assertion(Es == []).
+
+test(postulats_non_liste) :-
+    muter_1_1(maj([codes, 1, qualification, postulats], "p"), D), refuse(D, Es),
+    assertion(nomme(Es, [codes, 1, qualification, postulats])).
+
+test(postulats_doublon) :-
+    muter_1_1(maj([codes, 1, qualification, postulats], ["p", "p"]), D), refuse(D, Es),
+    assertion(nomme(Es, [codes, 1, qualification, postulats, 1])).
+
+test(postulats_dans_un_document_1_0) :-                        % champ de la 1.1 seulement
+    doc_conforme(D0), maj([codes, 1, qualification, postulats], [], D0, D), refuse(D, Es),
+    assertion(nomme(Es, [codes, 1, qualification, postulats])).
+
+test(k_d_essai_rend_un_code_exploitable) :-                    % usage tests : aucun code exploitable (jugements d'essai)
+    doc_avec_etabli_1_1(D0), maj([versions, k_mode, usage], "tests", D0, D),
+    refuse(D, Es), assertion(nomme(Es, [codes, 0, exploitabilite, exploitable])).
+
+test(k_d_essai_sans_code_exploitable_est_accepte) :-
+    doc_avec_etabli_1_1(D0), maj([versions, k_mode, usage], "tests", D0, D1),
+    maj([codes, 0, exploitabilite], _{exploitable: false, raison: "K d'essai : jugements non validés"}, D1, D),
+    valide(D, Es), assertion(Es == []).
+
+% Q3
+test(preuves_avant_interruption_manquantes_en_1_1) :-
+    doc_conforme_1_1(D0), maj([diagnostic], _{sans_suffisante: []}, D0, D),
+    refuse(D, Es), assertion(nomme_un_de(Es, [[diagnostic, preuves_avant_interruption], [diagnostic]])).
+
+test(preuves_avant_interruption_dans_un_diagnostic_1_0) :-
+    doc_conforme(D0), maj([diagnostic], _{sans_suffisante: [], preuves_avant_interruption: []}, D0, D),
+    refuse(D, Es), assertion(nomme_un_de(Es, [[diagnostic, preuves_avant_interruption], [diagnostic]])).
+
+test(preuves_avant_interruption_dans_un_document_complet) :-   % rien n'a été interrompu
+    doc_conforme_1_1(D0), entree_avant_interruption(E),
+    maj([diagnostic], _{sans_suffisante: [], preuves_avant_interruption: [E]}, D0, D),
+    refuse(D, Es), assertion(nomme(Es, [diagnostic, preuves_avant_interruption])).
+
+test(preuves_avant_interruption_nulles_dans_un_document_complet) :-
+    doc_conforme_1_1(D0), maj([diagnostic], _{sans_suffisante: [], preuves_avant_interruption: null}, D0, D),
+    refuse(D, Es), assertion(nomme(Es, [diagnostic, preuves_avant_interruption])).
+
+test(preuves_avant_interruption_sans_la_mention) :-
+    doc_interrompu_1_1(D0), entree_avant_interruption(E0), E = E0.put(mention, "des preuves"),
+    maj([diagnostic], _{sans_suffisante: null, preuves_avant_interruption: [E]}, D0, D),
+    refuse(D, Es), assertion(nomme(Es, [diagnostic, preuves_avant_interruption, 0, mention])).
+
+test(preuves_avant_interruption_entree_sans_mention) :-
+    doc_interrompu_1_1(D0), entree_avant_interruption(E0), del_dict(mention, E0, _, E),
+    maj([diagnostic], _{sans_suffisante: null, preuves_avant_interruption: [E]}, D0, D),
+    refuse(D, Es), assertion(nomme(Es, [diagnostic, preuves_avant_interruption, 0, mention])).
+
+test(preuves_avant_interruption_entree_sans_preuve) :-
+    doc_interrompu_1_1(D0), entree_avant_interruption(E0), E = E0.put(preuves, []),
+    maj([diagnostic], _{sans_suffisante: null, preuves_avant_interruption: [E]}, D0, D),
+    refuse(D, Es), assertion(nomme(Es, [diagnostic, preuves_avant_interruption, 0, preuves])).
+
+test(preuves_avant_interruption_hors_de_codes) :-              % une preuve avant interruption n'est pas un code : pas de champ de statut
+    doc_interrompu_1_1(D0), entree_avant_interruption(E0), E = E0.put(statut, "conditionnel"),
+    maj([diagnostic], _{sans_suffisante: null, preuves_avant_interruption: [E]}, D0, D),
+    refuse(D, Es), assertion(nomme(Es, [diagnostic, preuves_avant_interruption, 0, statut])).
+
+:- end_tests(protocole_1_1).
+
+muter_1_1(Op, Doc) :- doc_conforme_1_1(Doc0), ( Op = maj(P, V) -> maj(P, V, Doc0, Doc) ; Op = sup(P) -> sup(P, Doc0, Doc) ).
 
 % ------------------------------------------------------------------------------------------------------------------
 % le code de sortie (4e précision) : oedipamaas:code_de_sortie(+Lignes, -Code)
@@ -762,16 +1067,21 @@ configure_base :- getenv('OEDIPAMAAS_BASE', _).
 
 preparer_noyau :-
     base(B), oedipamaas:charger_noyau(B),
+    oedipamaas:choisir_k(_{}, _),                % le K historique par son adaptateur (sans convention) : le module de la traduction
     once(requetes_index:requete_compilee(N, fr, _, _, _, compilee, _, _)),
     retractall(notation_d_essai(_)), assertz(notation_d_essai(N)).
 :- dynamic notation_d_essai/1.
 
+% noyau 0.4 : une hypothèse est hyp(Nature, Contenu) (NOYAU 0.4, § 2) ; l'ancienne forme sens_suppose(un_sens) est refusée par la
+% traduction (test hypothese_a_l_ancienne_forme_refusee)
 terme_rejete(N, code(N, rejete_par_le_verificateur, [P1, P2], annexe(complet, etablie))) :-
-    P1 = preuve(p1, p1, p1, [v(x)-e_1], p1, []),
-    P2 = preuve(p2, p2, p2, [v(x)-e_2], p2, [sens_suppose(un_sens)]).
+    P1 = preuve(p1, [noyau(n), connaissances(c), graphe(g), langues(fr, fr)], r, [v(x)-e_1], [], []),
+    P2 = preuve(p2, [noyau(n), connaissances(c), graphe(g), langues(fr, fr)], r, [v(x)-e_2], [],
+                [hyp(lecture_sens, sens_suppose(o, w, t))]).
 
 traduit(Terme, J, Res) :-
-    sortie_noyau:codes_vers_json(fr, reglage(300000, 30000, []), [Terme], "k-1", Res),
+    kctx_de(adaptateur_historique, "normal", KC),
+    sortie_noyau:codes_vers_json(fr, reglage(300000, 30000, []), [Terme], KC, Res),
     Res = sortie(Js, _, _, _), Js = [J].
 
 :- begin_tests(sortie_noyau_rejete, [condition(configure_base), setup(preparer_noyau)]).
@@ -795,7 +1105,8 @@ test(les_hypotheses_d_une_preuve_rejetee_sont_restituees) :-
     notation_d_essai(N), terme_rejete(N, T), traduit(T, J, _),
     lire(J, [satisfaction, preuves], Ps), nth0(1, Ps, P2),
     lire(P2, [hypotheses], Hs2), assertion(length(Hs2, 1)),
-    Hs2 = [H], lire(H, [nature], Nat), assertion(Nat == "sens_suppose"),
+    Hs2 = [H], lire(H, [nature], Nat), assertion(Nat == "lecture_sens"),
+    lire(H, [contenu], Ct), assertion(Ct == "sens_suppose(o,w,t)"),
     lire(J, [hypotheses], Hc), assertion(length(Hc, 1)).
 
 test(un_code_rejete_a_une_preuve_rejetee_avec_c_plus_faux) :-
@@ -817,18 +1128,132 @@ test(un_code_rejete_n_est_pas_exploitable) :-
 
 test(le_document_du_code_rejete_est_conforme_au_validateur) :-
     notation_d_essai(N), terme_rejete(N, T), traduit(T, J, sortie(_, Ecartes, _, Complet)),
-    doc_conforme(D0), maj([codes], [J], D0, D1), maj([ecartes], Ecartes, D1, D2),
+    doc_conforme_1_1(D0), maj([codes], [J], D0, D1), maj([ecartes], Ecartes, D1, D2),
     maj([complet], Complet, D2, D),
     valide(D, Es), assertion(Es == []).
 
 test(le_terme_sans_preuves_n_est_pas_traduit_en_silence) :-    % négatif : un détail qui n'est pas une liste de preuves est une erreur
-    notation_d_essai(N),
+    notation_d_essai(N), kctx_de(adaptateur_historique, "normal", KC),
     catch(sortie_noyau:codes_vers_json(fr, reglage(300000, 30000, []),
-                                       [code(N, rejete_par_le_verificateur, pas_une_liste, annexe(complet, etablie))], "k-1", _),
+                                       [code(N, rejete_par_le_verificateur, pas_une_liste, annexe(complet, etablie))], KC, _),
           error(type_error(_, _), _), Erreur = oui),
     assertion(Erreur == oui).
 
 :- end_tests(sortie_noyau_rejete).
+
+% ------------------------------------------------------------------------------------------------------------------
+% sortie_noyau, version 1.1 : les hypothèses {nature, contenu}, la qualification, les verdicts, les preuves avant interruption
+
+vs_preuve(P) :- P = preuve(_, [noyau(n), connaissances(c), graphe(g), langues(fr, fr)], r, _, [], _).
+
+terme_conditionnel(N, Hyp, code(N, conditionnel, [P], annexe(complet, etablie_sous_hypotheses))) :-
+    P = preuve(p3, [noyau(n), connaissances(c), graphe(g), langues(fr, fr)], r, [v(x)-e_3], [], [Hyp]).
+
+verdict(P, V, H-V) :- variant_sha1(P, H).
+
+:- begin_tests(sortie_noyau_1_1, [condition(configure_base), setup(preparer_noyau)]).
+
+test(hypothese_a_l_ancienne_forme_refusee) :-                  % pas de repli : sens_suppose(_) seul n'est plus une hypothèse
+    notation_d_essai(N), kctx_de(adaptateur_historique, "normal", KC),
+    T = code(N, conditionnel, [preuve(p, [noyau(n), connaissances(c), graphe(g), langues(fr, fr)], r, [v(x)-e], [], [sens_suppose(un_sens)])],
+             annexe(complet, etablie_sous_hypotheses)),
+    catch(sortie_noyau:codes_vers_json(fr, reglage(300000, 30000, []), [T], KC, _), error(domain_error(D, _), _), Err = D),
+    assertion(Err == hypothese_du_noyau_0_4).
+
+test(nature_hors_de_la_liste_refusee) :-
+    notation_d_essai(N), kctx_de(adaptateur_historique, "normal", KC),
+    terme_conditionnel(N, hyp(inventee, x), T),
+    catch(sortie_noyau:codes_vers_json(fr, reglage(300000, 30000, []), [T], KC, _), error(domain_error(D, _), _), Err = D),
+    assertion(Err == nature_d_hypothese).
+
+test(les_six_natures_sont_traduites, [forall(nature_1_1(Nat))]) :-
+    notation_d_essai(N), kctx_de(adaptateur_historique, "normal", KC),
+    ( memberchk(Nat, [connaissance_non_attestee, connaissance_contestee]) -> Ct = connaissance(f1, p1, c1) ; Ct = x(1) ),
+    terme_conditionnel(N, hyp(Nat, Ct), T),
+    sortie_noyau:codes_vers_json(fr, reglage(300000, 30000, []), [T], KC, sortie([J], _, _, _)),
+    atom_string(Nat, S), [H0] = J.hypotheses, assertion(H0.nature == S), assertion(string(H0.contenu)),
+    assertion(J.satisfaction.statut == "conditionnel").
+
+test(une_hypothese_de_connaissance_dit_fait_provenance_conditions) :-
+    notation_d_essai(N), kctx_de(adaptateur_historique, "normal", KC),
+    terme_conditionnel(N, hyp(connaissance_non_attestee, connaissance(sens(fr, n, lion, 1), prov(a), [cond(b)])), T),
+    sortie_noyau:codes_vers_json(fr, reglage(300000, 30000, []), [T], KC, sortie([J], _, _, Complet)),
+    [H] = J.hypotheses,
+    assertion(H.nature == "connaissance_non_attestee"),
+    assertion(H.fait == "sens(fr,n,lion,1)"), assertion(H.provenance == "prov(a)"), assertion(H.conditions == "[cond(b)]"),
+    assertion(J.qualification.connaissances_non_attestees == ["sens(fr,n,lion,1)"]),
+    assertion(J.qualification.connaissances_contestees == []),
+    assertion(J.qualification.postulats == []),
+    doc_conforme_1_1(D0), maj([codes], [J], D0, D1), maj([ecartes], [], D1, D2), maj([complet], Complet, D2, D),
+    valide(D, Es), assertion(Es == []).
+
+test(une_hypothese_de_lecture_n_ajoute_rien_a_la_qualification) :-
+    notation_d_essai(N), kctx_de(adaptateur_historique, "normal", KC),
+    terme_conditionnel(N, hyp(lecture_sens, sens_suppose(o, w, t)), T),
+    sortie_noyau:codes_vers_json(fr, reglage(300000, 30000, []), [T], KC, sortie([J], _, _, _)),
+    [H] = J.hypotheses, assertion(\+ get_dict(fait, H, _)),
+    assertion(J.qualification.connaissances_non_attestees == []), assertion(J.qualification.connaissances_contestees == []).
+
+test(un_k_d_essai_n_est_jamais_exploitable) :-
+    sortie_noyau:exploitabilite(etabli, [], compilee, true, true, "tests", X),
+    assertion(X.exploitable == false), assertion(sub_string(X.raison, _, _, _, "essai")).
+
+test(le_meme_etabli_est_exploitable_avec_un_k_normal) :-       % contrôle négatif du test précédent : seul l'usage change
+    sortie_noyau:exploitabilite(etabli, [], compilee, true, true, "normal", X),
+    assertion(X.exploitable == true).
+
+% --- la vérification non commencée : un code incomplet, non un code rejeté ---
+test(preuve_non_verifiee_apres_l_echeance_donne_un_code_incomplet) :-
+    notation_d_essai(N), terme_rejete(N, T), kctx_de(adaptateur_historique, "normal", KC),
+    T = code(_, _, [P1, P2], _), verdict(P1, "accepte", V1), verdict(P2, "non_verifie", V2),
+    sortie_noyau:codes_vers_json(fr, reglage(300000, 30000, [], [V1, V2]), [T], KC, sortie([J], _, _, Complet)),
+    assertion(J.satisfaction.statut == "incomplet"),
+    assertion(Complet == false), assertion(J.complet == false),
+    assertion(J.satisfaction.necessaire == null),
+    assertion(J.exploitabilite.exploitable == false),
+    findall(Vd, ( member(Pj, J.satisfaction.preuves), Vd = Pj.verificateur ), Vs), assertion(Vs == ["accepte", "non_verifie"]),
+    % C+ : vrai pour la preuve acceptée sans hypothèse, faux pour la preuve non vérifiée (jamais certifiée sans verdict)
+    findall(Cp, ( member(Pj, J.satisfaction.preuves), Cp = Pj.certification.positive ), Cps), assertion(Cps == [true, false]),
+    ( member(R, J.raisons_non_etablissement), R.code == "budget_interrompu"
+    -> assertion(R.detail.phase == "verification") ; assertion(fail) ),
+    doc_interrompu_1_1(D0), maj([codes, 0], J, D0, D),
+    valide(D, Es), assertion(Es == []).
+
+test(une_preuve_rejetee_garde_le_code_rejete) :-               % contrôle négatif : un verdict « rejete » prime sur les non vérifiées
+    notation_d_essai(N), terme_rejete(N, T), kctx_de(adaptateur_historique, "normal", KC),
+    T = code(_, _, [P1, P2], _), verdict(P1, "rejete", V1), verdict(P2, "non_verifie", V2),
+    sortie_noyau:codes_vers_json(fr, reglage(300000, 30000, [], [V1, V2]), [T], KC, sortie([J], _, _, _)),
+    assertion(J.satisfaction.statut == "rejete_par_le_verificateur").
+
+test(sans_verdict_noté_le_code_reste_rejete) :-                % aucun verdict noté : la traduction ne conclut pas à l'interruption
+    notation_d_essai(N), terme_rejete(N, T), kctx_de(adaptateur_historique, "normal", KC),
+    sortie_noyau:codes_vers_json(fr, reglage(300000, 30000, [], []), [T], KC, sortie([J], _, _, _)),
+    assertion(J.satisfaction.statut == "rejete_par_le_verificateur").
+
+% --- Q3 ---
+test(les_preuves_avant_interruption_portent_la_mention_et_leurs_verdicts) :-
+    notation_d_essai(N), terme_conditionnel(N, hyp(lecture_sens, sens_suppose(o, w, t)), code(_, _, [P], _)),
+    verdict(P, "accepte", V), mention_q3(M),
+    sortie_noyau:preuves_avant_interruption_json([V], [pi(N, [P])], [E]),
+    format(string(NS), "~w", [N]),
+    assertion(E.notation == NS), assertion(E.mention == M), assertion(length(E.preuves, 1)),
+    [PJ] = E.preuves, assertion(PJ.verificateur == "accepte"), assertion(length(PJ.hypotheses, 1)),
+    assertion(\+ get_dict(statut, E, _)).
+
+test(une_preuve_avant_interruption_sans_verdict_est_non_verifiee) :-
+    notation_d_essai(N), terme_conditionnel(N, hyp(lecture_sens, sens_suppose(o, w, t)), code(_, _, [P], _)),
+    sortie_noyau:preuves_avant_interruption_json([], [pi(N, [P])], [E]),
+    [PJ] = E.preuves, assertion(PJ.verificateur == "non_verifie"), assertion(PJ.certification.positive == false).
+
+test(une_entree_sans_preuve_est_refusee) :-
+    notation_d_essai(N),
+    catch(sortie_noyau:preuves_avant_interruption_json([], [pi(N, [])], _), error(domain_error(preuves, _), _), Err = oui),
+    assertion(Err == oui).
+
+test(aucune_preuve_avant_interruption) :-
+    sortie_noyau:preuves_avant_interruption_json([], [], J), assertion(J == []).
+
+:- end_tests(sortie_noyau_1_1).
 
 % ------------------------------------------------------------------------------------------------------------------
 % l'entrée : la commande, lancée comme processus
@@ -895,6 +1320,7 @@ lot_entree([ doc('{"id": "a", "texte": "Un lion couché près d\'une table.", "l
              doc('{"id": "", "texte": "Un lion.", "langue": "fr"}'),
              doc('{"id": "o14", "texte": "Un lion.", "langue": "fr", "options": {"budget": 0}}'),
              doc('{"id": "o15", "texte": "Un lion.", "langue": "fr", "options": {"zzz": 1}}'),
+             doc('{"id": "n16", "texte": "Un lion.", "langue": "fr", "protocole": "1.1"}'),
              vide('\t') ]).
 nombre_de_vides(3).
 % attendu, d'après § 3 (3e et 4e précisions) : une ligne de sortie par document, dans l'ordre (les lignes vides n'en donnent
@@ -913,6 +1339,7 @@ ligne_fautive(13, [id_invalide], id).                    % 4e précision : « un
 ligne_fautive(14, [champ_invalide], 'options.budget').
 ligne_fautive(15, [champ_invalide], 'options.zzz').
 ligne_valide(1, "a").  ligne_valide(3, "c").  ligne_valide(8, 0).  ligne_valide(12, "z").
+ligne_valide(16, "n16").                                  % la version 1.1 est admise en entrée (comme la 1.0, ligne 12)
 
 preparer_lot :-
     retractall(lot_sortie(_)),
@@ -966,7 +1393,8 @@ test(une_ligne_en_erreur_n_a_pas_de_codes, [forall(ligne_fautive(I, _, _))]) :-
     sortie_json(I, D), ( get_dict(codes, D, C) -> assertion(( C == null ; C == [] )) ; true ).
 
 test(ligne_valide_n_est_pas_arretee_par_les_fautives, [forall(ligne_valide(I, Id))]) :-
-    sortie_json(I, D), assertion(D.erreur == null), assertion(D.protocole == "1.0"), assertion(is_list(D.codes)),
+    % la commande écrit la version 1.1 du protocole, quelle que soit la version déclarée par la ligne d'entrée (1.0 ou 1.1)
+    sortie_json(I, D), assertion(D.erreur == null), assertion(D.protocole == "1.1"), assertion(is_list(D.codes)),
     ( Id == 0 -> assertion(( D.document == 0 ; D.document == "0" )) ; assertion(D.document == Id) ).
 
 test(les_documents_valides_du_lot_sont_conformes, [forall(ligne_valide(I, _))]) :-

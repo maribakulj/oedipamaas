@@ -5,9 +5,9 @@
                       id_fichier/3, id_relation/5, id_court/2,
                       id_wn/3, noeud_wn/2,
                       erreur_config/2, nom_base/2, ajouter_unique/3,
-                      mode_k/1, modes_connus/1, usages_connus/1, version_de_k/4, forme_blanche/1, violation_e2/3,
+                      mode_k/1, modes_connus/1, usages_connus/1, version_de_k/6, forme_blanche/1, violation_e2/3,
                       jugement_recevable/1, source_nommee/1, methode_nommee/1, source_d_essai/1, postulat_complet/1,
-                      cfg_typee/4
+                      cfg_typee/4, controler_interface/3, ids_declares/2
                     ]).
 :- use_module(library(lists)).
 :- use_module(library(apply)).
@@ -15,6 +15,8 @@
 :- use_module(library(crypto)).
 :- use_module(format_k).
 :- use_module(cles, [blanc/1]).
+:- use_module(library(ordsets)).
+:- use_module('../socle/protocole', [langues/1]).
 
 % Cfg est la liste des termes lus dans la configuration (lire_k, schéma config).
 cfg_valeur(Cfg, Cle, V) :-
@@ -51,16 +53,22 @@ ajouter_unique(X, L, L) :- memberchk(X, L), !.
 ajouter_unique(X, L, [X|L]).
 
 % --- le mode de compilation, l'usage, la version de K ---------------------------------------------------------------------
-% attestees_seules : mode intérimaire (docs/SPECIFICATION_K.md, § 7.1) ; seules les relations attestées et non contestées, sur
-% des jugements recevables, sont des appuis, et un mot n'est visible que si tout son inventaire de sens est attesté
+% attestees_seules : mode conservateur de référence (docs/NOYAU_0_4.md, § 1.4 ; SPECIFICATION_K.md, § 7.1) : seuls les faits certains
+% (relations attestées et non contestées, sur des jugements recevables, et postulats) sont visibles, et un (langue, catégorie, clé) dont un
+% sens est non attesté, contesté ou ouvert n'a aucun sens visible (mot retenu, PAR LANGUE).
+% complet : toutes les relations non rejetées sont visibles, avec leur fondement (K:fondement/2) ; un sens ouvert est le nœud ouvert(Id).
 mode_k(attestees_seules).
-modes_connus([attestees_seules]).
+mode_k(complet).
+modes_connus([attestees_seules, complet]).
 usages_connus([normal, tests]).
 
-%!  version_de_k(+EmpreinteDuManifeste, +Mode, +Usage, -Version)  la valeur de K:version/1 : le mode et l'usage sont ceux du
-%   manifeste (jamais ceux du code), et un mode inconnu est refusé par le chargeur
-version_de_k(Empreinte, Mode, Usage, V) :-
-    format(atom(V), 'k_verticale 0.1 ; specification 0.2 ; mode(~w) ; usage(~w) ; empreinte(~w)', [Mode, Usage, Empreinte]).
+%!  version_de_k(+NomDuKNomme, +EmpreinteDuManifeste, +Mode, +Perimetre, +Usage, -Version)  la valeur de K:version/1 : le nom du K nommé, le mode, le périmètre et
+%   l'usage sont ceux du manifeste et du K nommé (jamais ceux du code), et un mode inconnu est refusé par le chargeur. La version nomme le K nommé (revue de sûreté du
+%   07/12, C2 : elle nommait tout K « k_verticale ») ; elle entre dans la signature de K (point 14), qui change donc pour tout K compilé. L'adaptateur du K historique
+%   a sa propre version.
+version_de_k(Nom, Empreinte, Mode, Perimetre, Usage, V) :-
+    format(atom(V), '~w ; noyau 0.4 ; specification 0.3 ; mode(~w) ; perimetre(~w) ; usage(~w) ; empreinte(~w)',
+           [Nom, Mode, Perimetre, Usage, Empreinte]).
 
 % --- les jugements recevables (INV-Q1) ----------------------------------------------------------------------------------------
 % `attestee` et `rejetee` ont une source nommée et une méthode nommée ; sinon le jugement n'est pas recevable : il ne fonde aucun
@@ -92,3 +100,53 @@ cfg_typee(Cfg, Cle, Type, V) :-
 % Le lecteur ne retient pas l'entrée ; il rapporte la violation avec la provenance de la ligne ou du noeud lu.
 forme_blanche(F) :- atom_codes(F, Cs), forall(member(C, Cs), blanc(C)).
 violation_e2(Prov, Detail, violation('INV-E2', primaire, Prov, Detail)).
+
+% --- les invariants de l'interface 0.4 d'un module K (docs/NOYAU_0_4.md, § 1.3) ----------------------------------------------------------
+%!  controler_interface(+K, +Mots, -Violations)
+%   INV-K1 (fondement/2 est total et fonctionnel sur les faits visibles : exactement une solution), INV-K2 (inclus(A,B) => sous(A,B)) et
+%   INV-K3 (aucun atome n'est à la fois un nœud, K:concept/1, et un mot qui a des sens) et INV-K4 (un mot retenu, K:retenu/3, n'a aucun
+%   exhaustif/1, et ses sens/4 visibles sont tous certains : point 10 ; un K qui ne définit pas retenu/3 vaut retenu/3 vide) et INV-K6 (K:lexique_partiel(L) n'est déclaré que pour une langue que le noyau traite, protocole:langues/1 : point 13 ; un K qui ne définit pas lexique_partiel/1 vaut vide) d'un module K (le K compilé, l'adaptateur historique,
+%   un K d'essai). Mots : une liste L-Cat-Mot, les mots dont on contrôle les faits sens/4, retenu/3 et exhaustif/1 ; les pas sous/inclus sont tous
+%   énumérés. Violations : une liste triée de violation(Regle, primaire, Objet, Detail).
+controler_interface(K, Mots, Violations) :-
+    findall(V, invariant_interface(K, Mots, V), Vs0), sort(Vs0, Violations).
+
+invariant_interface(K, Mots, V) :-
+    (   fait_visible(K, Mots, Fait),
+        fondement_unique(K, Fait, Det), Det \== ok,
+        V = violation('INV-K1', primaire, Fait, Det)
+    ;   call(K:inclus(A, B)), \+ call(K:sous(A, B)),
+        V = violation('INV-K2', primaire, inclus(A, B), sans_sous)
+    ;   member(L-Cat-Mot, Mots), atom(Mot), call(K:concept(Mot)), call(K:sens(L, Cat, Mot, _)),
+        V = violation('INV-K3', primaire, Mot, noeud_et_mot_a_des_sens(L, Cat))
+    ;   member(L-Cat-Mot, Mots), atom(Mot), predicate_property(K:retenu(_, _, _), defined), call(K:retenu(L, Cat, Mot)),
+        (   call(K:exhaustif(sens(L, Cat, Mot))) -> Det = exhaustif_visible
+        ;   call(K:sens(L, Cat, Mot, N)), \+ fondement_certain_k(K, sens(L, Cat, Mot, N)) -> Det = sens_visible_non_certain(N)
+        ),
+        V = violation('INV-K4', primaire, Mot, mot_retenu_et(Det, L, Cat))
+    ;   predicate_property(K:lexique_partiel(_), defined), call(K:lexique_partiel(L)), langues(Ls), \+ memberchk(L, Ls),
+        V = violation('INV-K6', primaire, lexique_partiel(L), langue_non_traitee)
+    ).
+
+% un fait visible dont le fondement est certain (attestee/1 ou postulat/2) ; sans fondement, ou à fondement hypothétique : non certain
+fondement_certain_k(K, Fait) :-
+    catch(findall(F, call(K:fondement(Fait, F)), Fs), error(_, _), fail),
+    Fs = [F0], ( F0 = attestee(_) ; F0 = postulat(_, _) ), !.
+
+% les faits visibles contrôlés : les sens et l'exhaustivité des mots donnés, tous les pas
+fait_visible(K, Mots, sens(L, Cat, Mot, N)) :- member(L-Cat-Mot, Mots), call(K:sens(L, Cat, Mot, N)).
+fait_visible(K, Mots, exhaustif(sens(L, Cat, Mot))) :- member(L-Cat-Mot, Mots), call(K:exhaustif(sens(L, Cat, Mot))).
+fait_visible(K, _, inclus(A, B)) :- call(K:inclus(A, B)).
+
+% exactement une solution de K:fondement/2 : ok | fondement_absent(Fait) | fondement_multiple(Fait)
+fondement_unique(K, Fait, Det) :-
+    catch(findall(F, call(K:fondement(Fait, F)), Fs), error(E, _), Err = E),
+    (   nonvar(Err) -> Det = Err
+    ;   Fs = [_] -> Det = ok
+    ;   Fs == [] -> Det = fondement_absent(Fait)
+    ;   Det = fondement_multiple(Fait)
+    ).
+
+%!  ids_declares(+Liste, -Ids)  les identifiants d'une liste de sens déclarée (INV-X2) : un sens ouvert ouvert(Id) compte pour Id ; triés
+ids_declares(Liste, Ids) :-
+    findall(I, ( member(S, Liste), ( S = ouvert(I) -> true ; I = S ) ), Is), sort(Is, Ids).

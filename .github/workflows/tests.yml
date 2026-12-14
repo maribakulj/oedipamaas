@@ -26,3 +26,78 @@ jobs:
         env:
           OEDIPAMAAS_K_SAUTER: "1"
         run: python -m pytest -q
+
+  # La chaîne complète sur les EXTRAITS REDISTRIBUABLES de tests/donnees_ci/ (licences : tests/donnees_ci/LICENCES.md) :
+  # base compilée, K, lecteur UDPipe, commande publique, validateur du protocole, preuves vérifiées. Ce n'est PAS la qualification :
+  # les ressources intégrales ne sont pas dans la CI. Les tests sur les ressources intégrales restent une campagne distincte,
+  # reproductible et obligatoire avant publication (outils/campagne_integrale.sh ; docs/INSTALLATION.md, « Avant publication »).
+  #
+  # Le lecteur : UDPipe 1 est compilé depuis ses sources (commit épinglé) ; les modèles UD 2.5 (CC BY-NC-SA 4.0, non redistribuables)
+  # sont TÉLÉCHARGÉS depuis leur source officielle (LINDAT) à chaque exécution, avec contrôle de leur empreinte SHA-256, et ne sont ni
+  # commités ni mis en cache ni publiés. Seul le binaire compilé est mis en cache.
+  chaine-complete-sur-extraits:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      UDPIPE_COMMIT: a0e72fcb1ba0d36998dc671db4350bbd159861b5      # UDPipe 1.4.0 (branche stable), docs/INSTALLATION.md
+      LINDAT_UD25: https://lindat.mff.cuni.cz/repository/bitstream/handle/11234/1-3131
+      SHA_MODELE_FR: 3b10b4c87e7667ac4cf5b301fa075720303c6a1d101cd11a62abde670bebea30    # french-gsd-ud-2.5-191206.udpipe
+      SHA_MODELE_EN: 784bd0fa85e3d831fd02a55290d0acfd05c953159dc38cc33d52e1b28add9957    # english-ewt-ud-2.5-191206.udpipe
+      OEDIPAMAAS_UDPIPE: /home/runner/udpipe-ci/udpipe
+      OEDIPAMAAS_MODELES: /home/runner/udpipe-ci/modeles
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - name: SWI-Prolog (PPA officiel ; les paquets Ubuntu sont trop anciens pour Janus)
+        run: |
+          sudo add-apt-repository -y ppa:swi-prolog/stable
+          sudo apt-get update
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y swi-prolog-nox
+          swipl --version
+      - name: Dépendances
+        run: pip install janus-swi pytest numpy -e .
+      - name: UDPipe 1 (binaire compilé, en cache)
+        id: cache-udpipe
+        uses: actions/cache@v4
+        with:
+          path: /home/runner/udpipe-ci/udpipe
+          key: udpipe-bin-${{ env.UDPIPE_COMMIT }}-ubuntu-24.04
+      - name: UDPipe 1 (compilation depuis le commit épinglé)
+        if: steps.cache-udpipe.outputs.cache-hit != 'true'
+        env:
+          GIT_LFS_SKIP_SMUDGE: "1"
+        run: |
+          set -euo pipefail
+          mkdir -p /home/runner/udpipe-ci && cd /home/runner/udpipe-ci
+          git init -q udpipe-src && cd udpipe-src
+          git remote add origin https://github.com/ufal/udpipe
+          git fetch -q --depth 1 origin "$UDPIPE_COMMIT"
+          git checkout -q FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "$UDPIPE_COMMIT"
+          (cd src && make -j"$(nproc)" exe)
+          cp src/udpipe /home/runner/udpipe-ci/udpipe
+      - name: Modèles d'UDPipe (téléchargés depuis LINDAT, empreinte contrôlée ; jamais redistribués)
+        run: |
+          set -euo pipefail
+          mkdir -p "$OEDIPAMAAS_MODELES" && cd "$OEDIPAMAAS_MODELES"
+          telecharger() {   # nom, empreinte attendue : trois essais, puis échec (jamais de modèle non contrôlé)
+            for essai in 1 2 3; do
+              if curl -sSfL --retry 3 --retry-delay 5 -o "$1" "$LINDAT_UD25/$1" && echo "$2  $1" | sha256sum -c -; then return 0; fi
+              rm -f "$1"; sleep 15
+            done
+            echo "modèle $1 : téléchargement ou empreinte en échec" >&2; return 1
+          }
+          telecharger french-gsd-ud-2.5-191206.udpipe "$SHA_MODELE_FR"
+          telecharger english-ewt-ud-2.5-191206.udpipe "$SHA_MODELE_EN"
+          "$OEDIPAMAAS_UDPIPE" --version | head -2
+      - name: Base compilée sur extraits (Iconclass, WordNet, WOLF ; libellés lus par UDPipe)
+        run: bash outils/ci/construire_base_ci.sh "$RUNNER_TEMP/base_ci"
+      - name: K sur extraits (WordNet, WOLF, DBnary, AAT ; jugements d'essai, usage tests)
+        run: swipl oedipamaas/k/construire.pl --config oedipamaas/k/configs/ci.pl --sortie "$RUNNER_TEMP/k_ci"
+      - name: Chaîne complète sur extraits (aucune variable de saut ; un prérequis absent est un échec)
+        env:
+          OEDIPAMAAS_CI_CHAINE: "1"
+          OEDIPAMAAS_CI_BASE: ${{ runner.temp }}/base_ci
+        run: python -m pytest -q tests/test_donnees_ci.py tests/test_chaine_ci.py tests/test_plunit.py -k "donnees_ci or chaine_ci or test_k_ci"

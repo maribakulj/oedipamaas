@@ -54,7 +54,7 @@ def cite(x: str):
 
 
 POLARITES = ("pos", "neg")
-MODALITES = ("affirme", "probable", "possible", "traditionnel", "ancien", "non_affirme", "titre")
+MODALITES = ("affirme", "probable", "possible", "traditionnel", "ancien", "non_affirme", "titre", "anterieur")
 PORTEES = ("represente", "oeuvre", "autre_oeuvre", "source", "histoire", "non_ancre")
 ROLES = ("agent", "patient", "theme", "instrument", "destinataire", "lieu")
 

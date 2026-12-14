@@ -100,6 +100,11 @@ Ce sont des décisions d'agent, **provisoires**.
   en validation : positifs, négatifs, indéterminés et variantes. Le gabarit non instancié et le texte contesté sont
   exclus.
 - **Le même noyau, les mêmes connaissances K, les mêmes budgets.**
+- **La version du noyau (06/12).** Les mesures de ce document sont celles de 0.3 (`satisfaire/4`, `K:sens/3`, `codage:statut/9`) ;
+  elles restent telles quelles. `outils/inference/experience.pl` est depuis à l'interface 0.4 (`satisfaire/5` avec
+  `langue_requete(LQ)`, `K:sens/4`, `codage:statut/10` ; le K choisi par `outils/noyau/choix_k.pl`) : pour retrouver la vue de 0.3,
+  `--k-convention d30` (`tests/test_outils_mesure_04.py`). Une mesure refaite dit son K (`k_mode`) et ne remplace pas
+  l'ancienne.
 
 Chaque couche **ajoute** au graphe des assertions. Chaque assertion ajoutée a sa provenance (règle, famille,
 ressource, statut, source), les qualificatifs de sa source (une source niée donne une assertion niée) et un

@@ -6,10 +6,13 @@
       statut(N, Langue, Statut, Raisons)       compilation:statut/5 ; une notation sans définition : non_prise_en_charge
       sens(N, Langue, Mot, Synsets, Origines)  compilation:sens_de_mot/5, pour chaque mot de la définition
     et les comptes par type et par statut sur la sortie d'erreur.
-    NB : la lecture des libellés est à refaire quand libelles_iconclass.pl change (prétraitement, type).  */
+    NB : la lecture des libellés est à refaire quand libelles_iconclass.pl change (prétraitement, type).
+    Écrit aussi BASE/definitions_index.code.empreinte (le code chargé et les fichiers de la base lus, dont libelles_lus.pl) : la
+    commande refuse une chaîne de la base que le code chargé n'a pas produite (outils/base/reconstruire_chaine.pl).  */
 :- initialization(main, main).
 :- prolog_load_context(directory, D), atom_concat(D, '/../../oedipamaas/socle', S), asserta(user:file_search_path(socle, S)).
 :- use_module(socle(oedipamaas)).
+:- use_module(socle(empreinte_code)).
 
 :- dynamic definitions_index:definition/3.
 
@@ -43,7 +46,9 @@ main :-
                  ( format(S, "statut(~q, ~q, non_prise_en_charge, [pas_de_definition(~q)]).~n", [N, L, T]),
                    compter(statut, non_prise_en_charge) )) ),
         close(S)),
-    forall(compte(T, K, V), format(user_error, "~w ~w ~d~n", [T, K, V])).
+    forall(compte(T, K, V), format(user_error, "~w ~w ~d~n", [T, K, V])),
+    % l'empreinte du code qui a compilé et de ses entrées (libelles_lus, ressources, Iconclass, WordNet) : socle/empreinte_code.pl
+    ecrire_empreinte_du_programme(Base, definitions_index, [], []).
 
 :- dynamic compte/3, sans_definition/3.
 compter(T, K) :- ( retract(compte(T, K, V0)) -> V is V0 + 1 ; V = 1 ), assertz(compte(T, K, V)).

@@ -9,8 +9,8 @@
     Les paires sont tirées par affaiblissement de Q1 (un conjoint retiré, un type remplacé par un plus général, une
     branche ajoutée, une contrainte retirée) et au hasard. Graine fixe.  */
 :- use_module('../../oedipamaas/socle/requetes').
-:- use_module('../../oedipamaas/socle/satisfaction').
-:- use_module('../../oedipamaas/socle/inclusion').
+:- use_module(adaptation_04).                  % 0.3 -> 0.4 : K adapté, langue_requete(fr) (adaptation_04.pl)
+:- use_module('../../oedipamaas/socle/inclusion', []).      % inclusion/5, comparer/5 : adaptation_04.pl
 :- use_module(connaissances_gen).
 :- use_module(library(plunit)).
 :- use_module(library(random)).
@@ -75,7 +75,7 @@ negations_ciblees(G0, Ng) :-
 etablie(K, G, Q) :- satisfaire(K, G, Q, resultat(etablie, _, complet)).
 % les modèles sont des graphes de K⁺ (K et les mots « $noeud:T », NOYAU § 8) ; un comparateur qui n'a pas K⁺ (un
 % mutant, une version ancienne) est confronté aux graphes de K
-k_des_modeles(K, Ke) :- ( catch(inclusion:k_etendu(K, Ke), _, fail) -> true ; Ke = K ).
+k_des_modeles(K, Ke) :- adaptation_04:k04(K, K4), ( catch(inclusion:k_etendu(K4, Ke), _, fail) -> true ; Ke = K4 ).
 
 % Q1 ⊆ Q2 rendu « oui » : chaque modèle tiré où Q1 est établie établit Q2
 sur_ses_modeles(Ke, Q1, Q2, Echecs) :-

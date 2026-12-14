@@ -8,7 +8,7 @@
     identité contradictoire, D12) : le test les compte et vérifie qu'il n'y en a aucun pour les requêtes sans
     contrainte d'identité. Le générateur ne produit pas toujours ces contre-exemples : deux sont écrits à la main.  */
 :- use_module('../../oedipamaas/socle/requetes').
-:- use_module('../../oedipamaas/socle/satisfaction').
+:- use_module(adaptation_04).                  % 0.3 -> 0.4 : K adapté, langue_requete(fr) (adaptation_04.pl)
 :- use_module(connaissances_gen).
 :- use_module(library(plunit)).
 :- use_module(library(random)).

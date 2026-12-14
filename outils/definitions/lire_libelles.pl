@@ -5,20 +5,25 @@
     puis le type de la partie propre, calculé sur l'anglais.
     L'analyseur des libellés est Stanza (D18 : UDPipe 1 lisait mal les rôles des libellés, 12 scènes sur 18 au
     jugement), appelé par outils/definitions/stanza_conllu.py et relu par la frontière CoNLL-U ; avec
-    OEDIPAMAAS_LIBELLES_UDPIPE=1, UDPipe 1 (pour comparer).
+    OEDIPAMAAS_LIBELLES_UDPIPE=1, UDPipe 1 (pour comparer). OEDIPAMAAS_LIBELLES_ANALYSES=FICHIER réemploie les analyses d'un
+    libelles_lus.pl antérieur du même analyseur (voir analyser_ou_reemployer/3) : seuls les textes nouveaux sont analysés.
     Écrit BASE/libelles_lus.pl (module libelles_lus) :
         partie(N, Langue, Rang, Origine, Net, Marques, Phrases)
         type(N, Type)                    type de la partie propre (anglais ; à défaut français)
         aspect(N, Rang, Type)            type de chaque partie de gabarit (anglais)
-    Demande UDPipe (OEDIPAMAAS_UDPIPE, OEDIPAMAAS_MODELES).  */
+    Demande UDPipe (OEDIPAMAAS_UDPIPE, OEDIPAMAAS_MODELES).
+    Écrit aussi BASE/libelles_lus.code.empreinte (le code chargé, le script de Stanza, les fichiers de la base lus, l'analyseur) : la
+    commande refuse une chaîne de la base que le code chargé n'a pas produite (outils/base/reconstruire_chaine.pl).  */
 :- initialization(main, main).
 :- prolog_load_context(directory, D), atom_concat(D, '/../../oedipamaas/socle', S), asserta(user:file_search_path(socle, S)).
 :- use_module(socle(udpipe)).
 :- use_module(socle(sujets)).
 :- use_module(socle(libelles_iconclass)).
 :- use_module(socle(conllu)).
+:- use_module(socle(empreinte_code)).
 :- use_module(library(json)).
 :- use_module(library(process)).
+:- use_module(library(assoc)).
 
 :- dynamic lu/7.
 
@@ -34,18 +39,66 @@ main :-
           forall(type_calcule(N, T), format(S, "type(~q, ~q).~n", [N, T])),
           forall(aspect_calcule(N, R, T), format(S, "aspect(~q, ~q, ~q).~n", [N, R, T])) ),
         close(S)),
-    format(user_error, "écrit ~w~n", [Sortie]).
+    format(user_error, "écrit ~w~n", [Sortie]),
+    % l'empreinte du code qui a lu et de ses entrées (Iconclass, WordNet) ; l'analyseur est un paramètre, et le script de Stanza, un
+    % fichier exécuté que source_file/1 ne voit pas : il est déclaré (socle/empreinte_code.pl)
+    (   getenv('OEDIPAMAAS_LIBELLES_UDPIPE', '1') -> Extras = [], Analyseur = udpipe1
+    ;   Extras = ['outils/definitions/stanza_conllu.py'], Analyseur = stanza
+    ),
+    (   getenv('OEDIPAMAAS_LIBELLES_ANALYSES', Ant), Ant \== ''
+    ->  sha256_fichier(Ant, ShaAnt), Reemploi = [analyses_reemployees(ShaAnt)]
+    ;   Reemploi = []
+    ),
+    ecrire_empreinte_du_programme(Base, libelles_lus, Extras, [analyseur(Analyseur)|Reemploi]).
 
 lire_langue(L) :-
     findall(t(N, R, O, Net, Ms), ( iconclass:n(N), iconclass:libelle(N, L, T), sujets:parties(T, L, Ps),
                                     nth1(R, Ps, O-P), pretraiter(P, Net, Ms) ), Ts),
     findall(S, ( member(t(_, _, _, Net, _), Ts), atom_string(Net, S) ), Ss),
     length(Ss, NT), format(user_error, "~w : ~d parties~n", [L, NT]),
+    analyser_ou_reemployer(L, Ss, As),
+    maplist(enregistrer(L), Ts, As).
+
+% analyser_ou_reemployer(+Langue, +Textes, -Analyses) : l'analyse de chaque texte prétraité. Avec OEDIPAMAAS_LIBELLES_ANALYSES=FICHIER (un
+% libelles_lus.pl antérieur, du MÊME analyseur : cet outil ne le vérifie pas), un texte déjà analysé dans cette langue en reprend
+% l'analyse, et seuls les textes nouveaux passent par l'analyseur : une relecture après un changement du code de prétraitement ou de
+% typologie (libelles_iconclass.pl), qui ne change pas l'analyseur, coûte alors les seuls textes changés et non les 139 000
+% (Stanza : des heures). Sans cette variable, tout est analysé. Les comptes sont dits sur la sortie d'erreur.
+analyser_ou_reemployer(L, Ss, As) :-
+    (   getenv('OEDIPAMAAS_LIBELLES_ANALYSES', Anterieur), Anterieur \== ''
+    ->  charger_anterieur(Anterieur),
+        findall(S-Ph, ( member(S, Ss), cle_analyse(L, S, K), anterieure(K, Ph) ), Connus),
+        findall(S, ( member(S, Ss), cle_analyse(L, S, K), \+ anterieure(K, _) ), Nouveaux0), sort(Nouveaux0, Nouveaux),
+        length(Connus, NC), length(Nouveaux, NN),
+        format(user_error, "~w : ~d analyses réemployées, ~d textes à analyser~n", [L, NC, NN]),
+        analyser_textes(L, Nouveaux, ANouveaux),
+        pairs_keys_values(PNouveaux, Nouveaux, ANouveaux), list_to_assoc(PNouveaux, Assoc),
+        maplist(analyse_de(L, Assoc), Ss, As)
+    ;   analyser_textes(L, Ss, As)
+    ).
+
+analyser_textes(_, [], []) :- !.
+analyser_textes(L, Ss, As) :-
     (   getenv('OEDIPAMAAS_LIBELLES_UDPIPE', '1')
     ->  lots(Ss, 2000, Lots), concurrent_maplist(analyser_lot_(L), Lots, As0), append(As0, As)
     ;   stanza(L, Ss, As)
-    ),
-    maplist(enregistrer(L), Ts, As).
+    ).
+
+analyse_de(L, Assoc, S, Ph) :-
+    cle_analyse(L, S, K),
+    (   anterieure(K, Ph0) -> Ph = Ph0
+    ;   get_assoc(S, Assoc, Ph1) -> Ph = Ph1
+    ).
+
+:- dynamic anterieure/2, anterieur_charge/1.
+cle_analyse(L, S, K) :- atomic_list_concat([L, S], ':', K).
+charger_anterieur(F) :-
+    (   anterieur_charge(F) -> true
+    ;   load_files(F, [silent(true)]),
+        forall(libelles_lus:partie(_, L, _, _, Net, _, Ph),
+               ( atom_string(Net, S), cle_analyse(L, S, K), ( anterieure(K, _) -> true ; assertz(anterieure(K, Ph)) ) )),
+        assertz(anterieur_charge(F))
+    ).
 
 % Stanza par la frontière CoNLL-U : un fichier de textes, un fichier de CoNLL-U, dans le même ordre
 stanza(L, Ss, As) :-

@@ -5,6 +5,14 @@ au compilateur des libellés (C3), aux connaissances (K) et au raisonnement icon
 du développement, 16 notations sont non prises en charge, 18 partielles et 6 compilées ; sur ces 6, 2 sont
 établissables.
 
+> **Version du noyau (06/12).** Les mesures de ce document ont été produites avec le noyau 0.3 (interface
+> `satisfaire/4`, `K:sens/3`, `codage:statut/9`) ; elles restent ce qu'elles sont. Les outils sont depuis passés à
+> l'interface 0.4 (`docs/NOYAU_0_4.md`) : `satisfaire/5` avec `langue_requete(LQ)`, `K:sens/4`, `codage:statut/10`, et le K
+> choisi par `outils/noyau/choix_k.pl` (`--k historique`, `--k-convention d30`, `--k DOSSIER`). Pour retrouver la vue de 0.3 :
+> `--k-convention d30` (`tests/test_outils_mesure_04.py` le vérifie sur `croiser.pl`) ; sans convention, les conclusions
+> lexicales sont conditionnelles. La sonde (`sonder.pl`) est à l'interface 0.4 aussi : ses liens sont les chemins canoniques de
+> la satisfaction (§ 3.1 de `NOYAU_0_4.md`), et sa sortie dit le mode du K ; une sonde de 0.3 (`sonde_*.json`) n'a pas ce champ.
+
 ## 1. Le protocole
 
 - **Quatre conditions,** pour chaque texte : un graphe et une requête.
@@ -20,7 +28,7 @@ du développement, 16 notations sont non prises en charge, 18 partielles et 6 co
 - **Deux mesures séparées :**
   - la **satisfaction** : le statut que le noyau donne à la condition suffisante de la notation visée (`etablie`,
     `etablie_sous_hypotheses`, `ecartee`, `inconnue`…), avec ses atomes satisfaits et manquants ;
-  - la **qualification** : le statut du code par la règle du codage (`codage.pl`, `statut/9`). Une requête de
+  - la **qualification** : le statut du code par la règle du codage (`codage.pl`, `statut/9` en 0.3, `statut/10` en 0.4). Une requête de
     référence y est traitée comme une requête compilée de la famille `reference`, jamais justifiée : elle donne au
     mieux `etablissable`, jamais `etabli`.
 - **Un échec** de la condition (graphe de référence, requête de référence) est un texte positif dont la condition

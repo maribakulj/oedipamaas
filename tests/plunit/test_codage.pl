@@ -6,6 +6,7 @@
 :- use_module('../../oedipamaas/socle/requetes').
 :- use_module(connaissances_essai).
 :- use_module(connaissances_gen, []).          % appelé qualifié ; connaissances_essai est importé
+:- use_module(adaptation_04, [k04/3]).        % 0.3 -> 0.4 : les K de test, adaptés (adaptation_04.pl)
 :- use_module(library(plunit)).
 :- use_module(library(lists)).
 :- use_module(library(apply)).
@@ -33,7 +34,8 @@ graphe_essai(G) :-
     graphe_cas([entite(e1, lionne, p_1), entite(e2, homme, p_2), nom(n1, e2, pierre, p_3), neg(n1),
                 entite(e3, homme, p_4), nom(n2, e3, girolamo, p_5), evenement(v1, tenir, p_6), role(v1, agent, e3)], G).
 
-coder_essai(Mode, Opts, R) :- graphe_essai(G), coder(essai, G, Mode, [k(connaissances_essai), normaliser(non)|Opts], R).
+coder_essai(Mode, Opts, R) :-
+    graphe_essai(G), k04(connaissances_essai, [fr, essai], K), coder(essai, G, Mode, [k(K), normaliser(non)|Opts], R).
 
 positifs(R, Ps) :-
     findall(N-S, ( member(code(N, S, _, _), R), memberchk(S, [etabli, etablissable, candidat, conditionnel]) ), Ps0),
@@ -73,7 +75,7 @@ index_derivations :-
 entree_d('H', requete('H', et([type(v(x), arche), evenement(v(e), flotter), role(v(e), agent, v(x))])), compilee).
 entree_d('I', requete('I', et([type(v(x), arche), evenement(v(e), flotter), role(v(e), theme, v(x))])), compilee).
 arche_d(G) :- graphe_cas([entite(e1, arche, p_1), evenement(v1, flotter, p_2), role(v1, theme, e1)], G).
-coder_d(Opts, R) :- arche_d(G), coder(essai, G, indexe, [k(connaissances_essai)|Opts], R).
+coder_d(Opts, R) :- arche_d(G), k04(connaissances_essai, [fr, essai], K), coder(essai, G, indexe, [k(K)|Opts], R).
 
 :- begin_tests(codage_derivations, [setup(index_derivations)]).
 
@@ -88,9 +90,9 @@ test(conditionnel_par_derivation_avec_sa_provenance) :-
 test(les_preuves_valent_sur_le_graphe_et_les_seules_hypotheses) :-
     coder_d([derivations(oui)], R), memberchk(code('H', _, derivation(Hs, Ps), _), R),
     arche_d(G0), findall(F, member(derivation(F, _, _, _), Hs), Fs), append(G0, Fs, G1), sort(G1, G),
-    requetes_index:requete_compilee('H', essai, _, Q, _, _, _, _),
-    forall(member(P, Ps), verificateur:verifier(connaissances_essai, G, Q, P, accepte)),
-    arche_d(Gs), \+ forall(member(P, Ps), verificateur:verifier(connaissances_essai, Gs, Q, P, accepte)).
+    requetes_index:requete_compilee('H', essai, _, Q, _, _, _, _), k04(connaissances_essai, [fr, essai], K),
+    forall(member(P, Ps), verificateur:verifier(K, G, Q, essai, P, accepte)),
+    arche_d(Gs), \+ forall(member(P, Ps), verificateur:verifier(K, Gs, Q, essai, P, accepte)).
 test(le_codage_deductif_est_inchange) :-
     coder_d([], R0), coder_d([derivations(oui)], R1),
     exclude([code(_, S, _, _)]>>(S == conditionnel_par_derivation), R1, R1d),
@@ -100,6 +102,113 @@ test(le_codage_deductif_est_inchange) :-
     memberchk(code('I', etablissable, _, _), R1).
 
 :- end_tests(codage_derivations).
+
+% --- NOYAU 0.4, Q3 : les preuves conditionnelles trouvées avant une interruption (docs/NOYAU_0_4.md, l. 21-24) ----------------
+%
+% Spécification : codage:preuves_avant_interruption/1 rend, pour chaque notation dont la suffisante a été interrompue
+% (échéance ou budget) après avoir certifié des solutions sous hypothèses, ces preuves : COMPLÈTES (une solution entière :
+% toutes les variables de la requête liées, une justification par atome), jamais partielles, acceptées par le vérificateur sur le
+% graphe et la requête rendus avec elles ; elles ne sont dans aucun code, dont le statut reste « incomplet » (D32) ; sans
+% interruption, la liste est vide ; chaque coder/5 repart d'une liste vide.
+% Le moteur n'a pas de point d'arrêt à une date donnée : l'échéance est SIMULÉE de façon déterministe par une enveloppe de
+% satisfaction:certifiable/5 (appelé une fois par solution certifiée, juste avant qu'elle soit gardée) qui, après la première
+% solution sous hypothèses de chaque requête, met l'échéance de la requête dans le passé : la requête suivante (le prochain appui
+% examiné) lève temps_depasse. L'enveloppe est retirée au nettoyage. Le budget, lui, est réel : un budget de 2 appuis.
+
+index_q3 :-
+    retractall(requetes_index:requete_compilee(_, _, _, _, _, _, _, _)),
+    forall(entree_q3(N, Su), assertz(requetes_index:requete_compilee(N, essai, classe, Su, aucune, compilee, [], f))),
+    codage:reindexer.
+entree_q3('P', requete('P', type(v(x), fruit))).                                          % une variable
+entree_q3('Q', requete('Q', et([type(v(x), fruit), type(v(y), forme)]))).                  % deux variables
+% « pomme » est un fruit ou un objet, « poire » un fruit ou une forme : chaque solution est sous hypothèse de sens
+graphe_q3(G) :-
+    graphe_cas([entite(e1, pomme, p_1), entite(e2, pomme, p_2), entite(e3, poire, p_3), entite(e4, poire, p_4)], G).
+nettoyer_q3 :-
+    retractall(requetes_index:requete_compilee(_, _, _, _, _, _, _, _)), codage:reindexer.
+
+coder_q3(Opts, R, K, G) :-
+    graphe_q3(G), k04(connaissances_essai, [fr, essai], K),
+    coder(essai, G, indexe, [k(K), normaliser(non)|Opts], R).
+
+% l'échéance simulée : après la première solution sous hypothèses de chaque requête, l'échéance de son module est passée
+avec_echeance_simulee(Goal) :-
+    setup_call_cleanup(
+        wrap_predicate(satisfaction:certifiable(_, M, _, _, Cl), echeance_q3, W,
+                       ( call(W),
+                         (   nonvar(Cl), Cl = sous_hypotheses(_)
+                         ->  get_time(T), Passee is T - 1.0, retractall(M:echeance(_)), assertz(M:echeance(Passee))
+                         ;   true
+                         ))),
+        once(Goal),
+        unwrap_predicate(satisfaction:certifiable/5, echeance_q3)).
+
+% les preuves de chaque notation d'un calcul COMPLET : la référence de ce qu'une interruption peut avoir trouvé
+preuves_completes(R, N, Ps) :- memberchk(code(N, conditionnel, Ps, _), R).
+
+:- begin_tests(codage_preuves_avant_interruption, [setup(index_q3), cleanup(nettoyer_q3)]).
+
+test(sans_interruption_la_liste_est_vide) :-
+    coder_q3([], R, _, _), codage:preuves_avant_interruption(L),
+    assertion(L == []),
+    assertion(memberchk(code('P', conditionnel, _, annexe(complet, _)), R)).
+
+test(echeance_apres_une_preuve_conditionnelle) :-
+    coder_q3([], Rc, _, _), preuves_completes(Rc, 'P', Tous), length(Tous, NTous), assertion(NTous >= 2),
+    get_time(T0), Loin is T0 + 3600.0,
+    avec_echeance_simulee(coder_q3([echeance(Loin)], R, K, G)),
+    codage:preuves_avant_interruption(L),
+    % le statut : « incomplet », sans conclusion, sans preuve dans le code (D32) ; le complet vaut incomplet
+    assertion(memberchk(code('P', incomplet, [temps_depasse], annexe(incomplet, _)), R)),
+    assertion(\+ ( member(code(_, _, D, _), R), sub_term(preuve(_, _, _, _, _, _), D) )),
+    % la preuve trouvée avant l'interruption : une, complète, la même que celle du calcul complet, et que le vérificateur accepte
+    memberchk(interrompue('P', G1, Q1, Ps), L),
+    assertion(G1 == G), assertion(Q1 = requete('P', type(v(x), fruit))),
+    Ps = [P1], assertion(memberchk(P1, Tous)),
+    assertion(verificateur:verifier(K, G1, Q1, essai, P1, accepte)),
+    assertion(P1 = preuve('P', _, _, [v(x)-_], [_], [hyp(lecture_sens, sens_suppose(_, _, fruit))])).
+
+test(jamais_une_preuve_partielle) :-          % la requête à deux variables : aucune substitution partielle
+    coder_q3([], Rc, _, _), preuves_completes(Rc, 'Q', Tous), assertion(Tous = [_, _|_]),
+    get_time(T0), Loin is T0 + 3600.0,
+    avec_echeance_simulee(coder_q3([echeance(Loin)], _, K, _)),
+    codage:preuves_avant_interruption(L),
+    memberchk(interrompue('Q', G, Q, Ps), L), Ps = [_|_],
+    forall(member(P, Ps),
+           ( assertion(P = preuve('Q', _, _, [v(x)-_, v(y)-_], [_, _], [_, _])),
+             assertion(memberchk(P, Tous)),
+             assertion(verificateur:verifier(K, G, Q, essai, P, accepte)) )).
+
+test(les_preuves_ne_changent_ni_les_codes_ni_leur_statut) :-
+    % les codes d'un calcul interrompu sont ceux que le calcul interrompu aurait rendus sans demander les preuves : le même
+    % calcul, rejoué, rend les mêmes codes et les mêmes preuves (déterminisme)
+    get_time(T0), Loin is T0 + 3600.0,
+    avec_echeance_simulee(coder_q3([echeance(Loin)], R1, _, _)), codage:preuves_avant_interruption(L1),
+    avec_echeance_simulee(coder_q3([echeance(Loin)], R2, _, _)), codage:preuves_avant_interruption(L2),
+    assertion(R1 == R2), assertion(L1 == L2), assertion(L1 = [_, _]),
+    assertion(forall(member(code(_, S, _, _), R1), S == incomplet)).
+
+test(chaque_calcul_repart_d_une_liste_vide) :-
+    get_time(T0), Loin is T0 + 3600.0,
+    avec_echeance_simulee(coder_q3([echeance(Loin)], _, _, _)),
+    codage:preuves_avant_interruption(L1), assertion(L1 = [_|_]),
+    coder_q3([echeance(Loin)], R, _, _), codage:preuves_avant_interruption(L2),
+    assertion(L2 == []), assertion(memberchk(code('P', conditionnel, _, annexe(complet, _)), R)).
+
+test(budget_epuise_apres_des_preuves_conditionnelles) :-          % interruption réelle, sans simulation
+    coder_q3([], Rc, _, _), preuves_completes(Rc, 'P', Tous),
+    coder_q3([budget(2)], R, K, _), codage:preuves_avant_interruption(L),
+    assertion(memberchk(code('P', incomplet, [partiel(_, _)], annexe(incomplet, _)), R)),
+    memberchk(interrompue('P', G, Q, Ps), L), Ps = [_|_],
+    forall(member(P, Ps),
+           ( assertion(memberchk(P, Tous)), assertion(verificateur:verifier(K, G, Q, essai, P, accepte)) )),
+    length(Ps, N), length(Tous, NT), assertion(N < NT).
+
+test(l_enveloppe_de_la_simulation_est_retiree) :-                 % aucun état laissé derrière les tests
+    avec_echeance_simulee(true),
+    assertion(\+ current_predicate_wrapper(satisfaction:certifiable(_, _, _, _, _), echeance_q3, _, _)).
+
+:- end_tests(codage_preuves_avant_interruption).
 
 % --- Indexé et exhaustif : mêmes résultats positifs, sur des graphes et des requêtes tirés ---------------------------
 
@@ -117,11 +226,13 @@ test(indexe_egal_exhaustif_sur_des_tirages) :-
     set_random(seed(20261127)), index_genere(80),
     findall(G, ( between(1, 120, _), graphe_aleatoire(G) ), Gs),
     forall(member(G, Gs),
-           ( coder(gen, G, indexe, [k(connaissances_gen), normaliser(non)], Ri),
-             coder(gen, G, exhaustif, [k(connaissances_gen), normaliser(non)], Rx),
+           ( k04(connaissances_gen, [fr, gen], Kg),
+             coder(gen, G, indexe, [k(Kg), normaliser(non)], Ri),
+             coder(gen, G, exhaustif, [k(Kg), normaliser(non)], Rx),
              positifs(Ri, Pi), positifs(Rx, Px),
              ( Pi == Px -> true ; format(user_error, "indexé ~w, exhaustif ~w~n", [Pi, Px]), fail ) )),
-    aggregate_all(count, ( member(G, Gs), coder(gen, G, exhaustif, [k(connaissances_gen), normaliser(non)], R),
+    k04(connaissances_gen, [fr, gen], Kg2),
+    aggregate_all(count, ( member(G, Gs), coder(gen, G, exhaustif, [k(Kg2), normaliser(non)], R),
                            positifs(R, [_|_]) ), Np),
     Np > 10.
 

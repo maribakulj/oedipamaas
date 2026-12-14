@@ -12,7 +12,7 @@
     - s'arrête à la première erreur : `error(k_lecture('INV-C2', fichier(F), Detail), _)`, code de sortie 2.
 
     lire_termes(+Fichier, +Schema, -Termes)  Schema : k | manifeste | violations | config | jugements  */
-:- module(lire_k, [ lire_termes/3, lire_termes_texte/4, lire_fichier_k/3 ]).
+:- module(lire_k, [ lire_termes/3, lire_termes_texte/4, lire_fichier_k/3, fichier_egal_aux_termes/3 ]).
 :- use_module(library(lists)).
 :- use_module(library(apply)).
 :- use_module(format_k).
@@ -73,6 +73,12 @@ sauter_commentaire(S) :-
     ).
 
 lire_un_terme(S, Nom, Schema, Termes) :-
+    lire_terme_valide(S, Nom, Schema, T),
+    Termes = [T|Reste],
+    lire_suite(S, Nom, Schema, Reste).
+
+% un terme du flux, lu et contrôlé (syntaxe, schéma) : les erreurs sont celles de la lecture du fichier entier
+lire_terme_valide(S, Nom, Schema, T) :-
     catch(read_term(S, T, [module(k_lecture_sans_operateurs), syntax_errors(error), var_prefix(false)]),
           E, ( raison(E, R), throw(error(k_lecture('INV-C2', fichier(Nom), syntaxe(R)), _)) )),
     (   T == end_of_file
@@ -81,9 +87,35 @@ lire_un_terme(S, Nom, Schema, Termes) :-
         (   Err == [] -> true
         ;   line_count(S, L),
             throw(error(k_lecture('INV-C2', fichier(Nom), refus(Err, vers_la_ligne(L))), _))
-        ),
-        Termes = [T|Reste],
-        lire_suite(S, Nom, Schema, Reste)
+        )
+    ).
+
+%!  fichier_egal_aux_termes(+Fichier, +Schema, +Termes)
+%   Réussit si les termes du fichier, lus et contrôlés comme par lire_termes/3, sont égaux (==), dans l'ordre, à Termes. C'est
+%   `lire_termes(Fichier, Schema, Relus), Relus == Termes` sans garder les termes relus : un à un, comparés au terme attendu et
+%   oubliés (la relecture d'un K de plusieurs millions de termes en liste en doublait la mémoire). Une erreur de lecture est
+%   levée quel que soit l'endroit de la première différence : le fichier est lu jusqu'au bout.
+fichier_egal_aux_termes(Fichier, Schema, Termes) :-
+    preparer_module,
+    (   exists_file(Fichier) -> true
+    ;   throw(error(k_lecture('INV-C2', fichier(Fichier), 'fichier introuvable'), _))
+    ),
+    setup_call_cleanup(open(Fichier, read, S, [encoding(utf8), eof_action(eof_code)]),
+                       comparer_suite(S, Fichier, Schema, Termes, vrai),
+                       close(S)).
+
+% (un ramasse-miettes tous les 100 000 termes : chaque terme lu reste dans la pile jusqu'au ramasse-miettes, et sur des millions de termes
+% la pile, à sa taille maximale, déborde sans que le ramasse-miettes automatique soit passé)
+comparer_suite(S, Nom, Schema, Attendus, Egal) :-
+    sauter_blancs(S),
+    (   flag(lire_k_comparer, N, N + 1), N mod 100000 =:= 99999 -> garbage_collect ; true ),
+    (   peek_char(S, end_of_file)
+    ->  Attendus == [], Egal == vrai
+    ;   lire_terme_valide(S, Nom, Schema, T),
+        (   Egal == vrai, Attendus = [A|Reste], T == A
+        ->  comparer_suite(S, Nom, Schema, Reste, vrai)
+        ;   comparer_suite(S, Nom, Schema, [], faux)
+        )
     ).
 
 raison(error(syntax_error(S), _), S) :- !.

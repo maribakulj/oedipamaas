@@ -6,8 +6,12 @@
     coder(+Langue, +Faits, +Mode, -Resultats)
     coder(+Langue, +Faits, +Mode, +Options, -Resultats)
         Faits : les assertions d'un document (interpretation.pl, ancrage compris) ; Mode : indexe | exhaustif
-        Options : k(K) (le module de connaissances, sinon celui de la langue) ; normaliser(non) (le graphe tel quel) ;
-                  budget(N) (par requête) ; derivations(oui) (la passe des assertions dérivées par les règles
+        Options : k(K) (le module de connaissances 0.4 ; sinon adaptateur_historique, le K historique à l'interface
+                  0.4 : docs/NOYAU_0_4.md, § 1.4) ; normaliser(non) (le graphe tel quel) ;
+                  budget(N) (par requête) ; echeance(T) (une échéance absolue, l'instant de get_time/1, commune à toutes les
+                  requêtes : transmise telle quelle à satisfaire_lot/5, qui la contrôle ; passée, une requête rend
+                  resultat(incomplet, [temps_depasse], incomplet), donc un code « incomplet » ; docs/NOYAU.md, § 4.5) ;
+                  derivations(oui) (la passe des assertions dérivées par les règles
                   hypothétiques de la normalisation, avec leur provenance : plus bas, lot 3)
         Resultats : [code(N, Statut, Detail, annexe(Complet, Necessaire))], triés.
           Statut, d'après la condition SUFFISANTE seule :
@@ -31,7 +35,7 @@
             suffisante_ecartee  des substitutions de la suffisante sont réfutées (Detail : les réfutations, avec leur
                             portée et leurs fondements, D31) : la notation n'est PAS réfutée par là (une condition
                             suffisante réfutée ne dit rien de la notation)
-            incomplet       le calcul de la suffisante s'est arrêté (budget) sans conclusion
+            incomplet       le calcul de la suffisante s'est arrêté (budget, échéance) sans conclusion
             sans_suffisante la suffisante est inconnue ; le code n'est donné que pour sa condition nécessaire
             suffisante_mal_formee  la suffisante n'est pas une requête bien formée (Detail : les erreurs) : un défaut du
                             compilateur, signalé ; une nécessaire mal formée donne Necessaire = mal_formee
@@ -43,6 +47,15 @@
         réduction aux plus précises : l'arbre d'Iconclass est une ascendance documentaire, pas une implication
         (docs/PLAN_V1.md, I11) ; la réduction est une présentation, à part.
 
+    preuves_avant_interruption(-Liste)    (NOYAU 0.4, Q3 ; docs/NOYAU_0_4.md, l. 21-24)
+        Liste = [interrompue(Notation, G, Requete, Preuves)] : pour chaque notation dont la suffisante a été interrompue
+        (échéance ou budget) après avoir certifié des solutions sous hypothèses, ces preuves (preuve/6) : COMPLÈTES, jamais
+        partielles, non vérifiées ; G est le graphe (celui de coder/5, normalisé) et Requete la requête compilée sur lesquels
+        elles sont écrites (verificateur:verifier/6 les contrôle sur eux). Elles ne sont pas dans les codes de coder/5, dont le
+        statut reste « incomplet » (D32) ; l'appelant les vérifie à part et les rend hors de tout statut. Il s'agit du dernier
+        coder/5 : chaque appel de coder/5 repart d'une liste vide (état global, un fil à la fois). [] sans interruption ; seule
+        la condition suffisante est suivie (ni la nécessaire, ni la passe derivations(oui)).
+
     Le graphe est d'abord normalisé par les seules règles certaines de normalisation.pl (aucune à ce jour : le graphe
     est inchangé, lot 2) ; les règles hypothétiques ne servent que dans la passe des dérivations, sans jamais fonder
     un code déductif.
@@ -51,12 +64,14 @@
     clé par clause de sa forme normale disjonctive : un atome lexical de la clause (un nom, sinon un type, un genre, un
     prédicat, une propriété, sinon une relation) ; une clause sans atome lexical est rangée sous « toujours ». Les clés
     d'un graphe sont les noms de ses entités et tous leurs alias (fermés, comme le noyau les ferme), et tous les nœuds
-    que K atteint depuis chacun de ses mots, de quelque état qu'ils soient, identifiants de concepts (entiers) compris.
+    que K atteint depuis chacun de ses mots, de quelque état qu'ils soient, identifiants de concepts (entiers) compris
+    (NOYAU 0.4, § 3.1 : les nœuds de Sens(L, Cat, W) et leurs ascendants par sous/2 ; le type T d'une clé mot(T) est
+    retenu quand l'un de ses nœuds, Noeuds(L, Cat, T), est atteint, pour une catégorie quelconque).
     Si une clause est satisfaite, son atome-clé a un appui, dont le mot atteint le type de l'atome par K : la clé est
     parmi celles du graphe. Toute requête qui peut être établie est donc essayée ; le mode exhaustif (toutes les
     requêtes) le vérifie (tests/plunit/test_codage.pl : mêmes résultats positifs dans les deux modes).
 */
-:- module(codage, [ coder/4, coder/5, indexer/0 ]).
+:- module(codage, [ coder/4, coder/5, indexer/0, preuves_avant_interruption/1 ]).
 :- encoding(utf8).
 :- use_module(library(lists)).
 :- use_module(library(apply)).
@@ -64,13 +79,14 @@
 :- use_module(library(ordsets)).
 :- use_module(satisfaction).
 :- use_module(verificateur).
+:- use_module('../k/adaptateur_historique', []).
 :- use_module(normalisation, []).
 :- use_module(connaissances_en, []).
 :- use_module(connaissances_fr, []).
 
-k(en, connaissances_en).
-k(fr, connaissances_fr).
-k_de(L, Opts, K) :- ( memberchk(k(K0), Opts) -> K = K0 ; k(L, K) ).
+% le K par défaut : le K historique à l'interface 0.4 (les deux langues ; ses options de comparaison avec 0.3 sont celles de
+% adaptateur_historique:definir_options/1). La langue de la requête est celle du texte : les requêtes sont compilées par langue.
+k_de(_, Opts, K) :- ( memberchk(k(K0), Opts) -> K = K0 ; K = adaptateur_historique ).
 
 % --- L'index --------------------------------------------------------------------------------------------------------
 
@@ -103,11 +119,18 @@ cle_mot(propriete, propriete(_, T), T).
 cle_mot(relation, relation(_, T, _), T).
 
 % les clés d'un graphe : ses noms et tous leurs alias (fermeture réflexive, symétrique, transitive, comme le noyau),
-% et tout ce que K atteint depuis ses mots, entiers compris
-cles_du_graphe(K, G, Cs) :-
+% et tout ce que K atteint depuis ses mots (NOYAU 0.4, § 3.1) : les nœuds de Sens(L, Cat, W) et leurs ascendants par sous/2
+% (entiers compris), puis les types T de l'index dont un nœud de Noeuds(L, Cat, T) est atteint. Une clé mot(T) en trop ne
+% coûte qu'une requête essayée ; une clé en moins perdrait un code : l'ensemble est un sur-ensemble de ce que les appuis
+% atteignent (toute catégorie, tout chemin de sous/2 ; le mode exhaustif le contrôle).
+cles_du_graphe(K, L, G, Cs) :-
+    satisfaction:ouvrir_session(K),
     findall(nom(C), ( member(nom(_, _, Nom, _), G), K:cle_de_nom(Nom, C0), alias_fermes(K, C0, Ca), member(C, Ca) ), Cn),
     findall(Cat-W, mot_du_graphe(G, Cat, W), CW0), sort(CW0, CW),
-    findall(mot(X), ( member(Cat-W, CW), K:sens(Cat, W, S0), atteint(K, S0, X) ), Cm),
+    findall(X, ( member(Cat-W, CW), satisfaction:noeuds_de_type(K, L, Cat, W, S0s), member(S0, S0s), atteint(K, S0, X) ), Xs0),
+    sort(Xs0, Xs),
+    index_inverse(K, L),                          % une fois par document : la signature de K se calcule à chaque appel
+    findall(mot(T), ( member(X, Xs), inv_noeud(K, L, X, T) ), Cm),
     append([[toujours], Cn, Cm], Cs0), sort(Cs0, Cs).
 mot_du_graphe(G, n, W) :- member(entite(_, W, _), G), atom(W), W \== nom_propre.
 mot_du_graphe(G, a, W) :- member(propriete(_, _, W, _), G), atom(W).
@@ -119,20 +142,38 @@ fermeture(K, Front, Vus, Cs) :-
     findall(Y, ( member(X, Front), ( K:alias(X, Y) ; K:alias(Y, X) ), \+ memberchk(Y, Vus) ), Ys0), sort(Ys0, Ys),
     ( Ys == [] -> Cs = Vus ; append(Vus, Ys, Vus1), fermeture(K, Ys, Vus1, Cs) ).
 
-% les nœuds que K atteint par « sous » depuis S, chacun une fois
+% les nœuds que K atteint par « sous » depuis S (S compris), chacun une fois
 atteint(K, S, X) :- atteints(K, [S], [S], Xs), member(X, Xs).
 atteints(K, Front, Vus, Xs) :-
     findall(Y, ( member(X, Front), K:sous(X, Y), \+ memberchk(Y, Vus) ), Ys0), sort(Ys0, Ys),
     ( Ys == [] -> Xs = Vus ; append(Vus, Ys, Vus1), atteints(K, Ys, Vus1, Xs) ).
 
+% les types de l'index dont X est un nœud : l'index inverse (K, langue) -> nœud -> types, construit une fois par K et par
+% langue (un fait par couple) et refait quand K change (sa version ou ses prédicats : satisfaction:signature_de_k/2) ou quand l'index change (reindexer/0)
+:- dynamic inv_noeud/4, inv_pret/3.      % inv_noeud(K, L, Noeud, T) ; inv_pret(K, L, Signature)
+index_inverse(K, L) :-
+    must_be(atom, K), must_be(atom, L),                  % le fait inv_pret(K, L, Sig) d'une langue libre vaudrait pour toute langue
+    satisfaction:signature_de_k(K, SigK),
+    ( predicate_property(cle(_, _, _), last_modified_generation(Gi)) -> true ; Gi = 0 ),     % l'index change : les types aussi
+    Sig = SigK-Gi,
+    (   inv_pret(K, L, Sig) -> true
+    ;   retractall(inv_noeud(K, L, _, _)), retractall(inv_pret(K, L, _)),
+        findall(T, ( cle(mot(T), L, _) ), Ts0), sort(Ts0, Ts),
+        forall(( member(T, Ts), member(Cat, [n, a, v, r]), satisfaction:noeuds_de_type(K, L, Cat, T, Ns), member(N, Ns) ),
+               ( inv_noeud(K, L, N, T) -> true ; assertz(inv_noeud(K, L, N, T)) )),
+        assertz(inv_pret(K, L, Sig))
+    ).
+
 % --- Le codage -------------------------------------------------------------------------------------------------------
 
 coder(L, Fs, Mode, Resultats) :- coder(L, Fs, Mode, [], Resultats).
 coder(L, Fs, Mode, Opts, Resultats) :-
+    retractall(avant_interruption_(_)),
     indexer, k_de(L, Opts, K),
     ( memberchk(normaliser(non), Opts) -> G = Fs ; normalisation:enrichir(L, Fs, G) ),
     candidates(K, L, G, Mode, Ns),
-    ( memberchk(budget(B), Opts) -> Ob = [budget(B)] ; Ob = [] ),
+    ( memberchk(budget(B), Opts) -> Ob0 = [budget(B)] ; Ob0 = [] ),
+    ( memberchk(echeance(T), Opts) -> Ob = [echeance(T)|Ob0] ; Ob = Ob0 ),
     codes(K, L, G, Ns, Ob, R1),
     (   memberchk(derivations(oui), Opts) -> sous_derivations(K, L, G, Mode, Ob, R1, Resultats)
     ;   Resultats = R1
@@ -142,7 +183,7 @@ candidates(K, L, G, Mode, Ns) :-
     (   Mode == exhaustif
     ->  findall(N, ( requetes_index:requete_compilee(N, L, _, _, _, St, _, _), memberchk(St, [compilee, partielle]) ),
                 Ns0)
-    ;   cles_du_graphe(K, G, Cs), findall(N, ( member(C, Cs), cle(C, L, N) ), Ns0)
+    ;   cles_du_graphe(K, L, G, Cs), findall(N, ( member(C, Cs), cle(C, L, N) ), Ns0)
     ),
     sort(Ns0, Ns).
 
@@ -150,10 +191,28 @@ codes(K, L, G, Ns, Ob, Resultats) :-
     findall(N-(Qs-Qn), ( member(N, Ns), requetes_index:requete_compilee(N, L, _, Qs, Qn, _, _, _) ), NQs),
     findall(Q, ( member(_-(Q-_), NQs), Q \== aucune ), Suff),
     findall(Q, ( member(_-(_-Q), NQs), Q \== aucune ), Nec),
-    satisfaction:satisfaire_lot(K, G, Suff, Ob, Rs),
-    satisfaction:satisfaire_lot(K, G, Nec, Ob, Rn),
+    satisfaction:satisfaire_lot(K, G, Suff, [langue_requete(L)|Ob], Rs),
+    noter_avant_interruption(G, NQs),                  % tout de suite : le lot suivant efface ce que le noyau garde
+    satisfaction:satisfaire_lot(K, G, Nec, [langue_requete(L)|Ob], Rn),
     findall(Code, ( member(N-_, NQs), code(K, G, L, N, Rs, Rn, Code) ), Resultats0),
     sort(Resultats0, Resultats).
+
+% --- Les preuves trouvées avant une interruption (NOYAU 0.4, Q3) ------------------------------------------------------------
+
+:- dynamic avant_interruption_/1.            % avant_interruption_(interrompue(Notation, G, Requete, Preuves))
+
+preuves_avant_interruption(Liste) :- findall(I, avant_interruption_(I), Liste).
+
+% ce que satisfaction:preuves_interrompues/1 garde du lot de suffisantes qui vient de finir : par requête (son identifiant est
+% celui de la notation, comme pour les résultats), ses preuves complètes sous hypothèses ; chacune avec la requête qu'elle
+% prouve, pour que la vérification les retrouve
+noter_avant_interruption(G, NQs) :-
+    satisfaction:preuves_interrompues(Pis),
+    forall(member(N-Ps, Pis),
+           (   memberchk(N-(Qs-_), NQs), Qs \== aucune
+           ->  assertz(avant_interruption_(interrompue(N, G, Qs, Ps)))
+           ;   throw(error(erreur_interne(preuves_interrompues_sans_requete(N)), _))
+           )).
 
 % --- Les assertions dérivées (lot 3) ----------------------------------------------------------------------------------
 %
@@ -181,7 +240,7 @@ sous_derivations(K, L, G0, Mode, Ob, R1, Resultats) :-
     ;   candidates(K, L, Gd, Mode, Nd),
         findall(N, ( member(N, Nd), \+ ( member(code(N, S, _, _), R1), S \== sans_suffisante ) ), Ns),
         findall(N-Q, ( member(N, Ns), requetes_index:requete_compilee(N, L, _, Q, _, _, _, _), Q \== aucune ), NQs),
-        pairs_values(NQs, Qs), satisfaction:satisfaire_lot(K, Gd, Qs, Ob, Rd),
+        pairs_values(NQs, Qs), satisfaction:satisfaire_lot(K, Gd, Qs, [langue_requete(L)|Ob], Rd),
         findall(N, ( member(N-Q, NQs), memberchk(N-resultat(St, _, _), Rd), memberchk(St, [etablie, etablie_sous_hypotheses]) ),
                 Nouveaux),
         findall(C, ( member(N, Nouveaux), code_derive(K, L, G0, Gd, Ds, Ob, R1, Rd, N, C) ), Cs),
@@ -198,19 +257,19 @@ code_derive(K, L, G0, Gd, Ds, Ob, R1, Rd, N, code(N, conditionnel_par_derivation
     memberchk(N-resultat(_, Ps0, _), Rd),
     hypotheses_des_preuves(Ds, Ps0, Hs),
     findall(F, member(derivation(F, _, _, _), Hs), Fh), append(G0, Fh, G10), sort(G10, G1),
-    (   etablie_verifiee(K, G1, Q, Ob, Ps, C1) -> Detail = derivation(Hs, Ps)
-    ;   etablie_verifiee(K, Gd, Q, Ob, Ps, C1) -> Detail = derivation(toutes(Ds), Ps)
+    (   etablie_verifiee(K, L, G1, Q, Ob, Ps, C1) -> Detail = derivation(Hs, Ps)
+    ;   etablie_verifiee(K, L, Gd, Q, Ob, Ps, C1) -> Detail = derivation(toutes(Ds), Ps)
     ),
     (   memberchk(code(N, _, _, annexe(Cn, Necessaire)), R1) -> true
     ;   Qn == aucune -> Necessaire = aucune, Cn = complet
-    ;   satisfaction:satisfaire_lot(K, G0, [Qn], Ob, [_-Rn]),
+    ;   satisfaction:satisfaire_lot(K, G0, [Qn], [langue_requete(L)|Ob], [_-Rn]),
         ( Rn = mal_formee(_) -> Necessaire = mal_formee, Cn = complet ; Rn = resultat(Necessaire, _, Cn) )
     ),
     ( ( C1 == incomplet ; Cn == incomplet ) -> Complet = incomplet ; Complet = complet ).
 
-etablie_verifiee(K, G, Q, Ob, Ps, C) :-
-    satisfaction:satisfaire(K, G, Q, Ob, resultat(St, Ps, C)), memberchk(St, [etablie, etablie_sous_hypotheses]),
-    forall(member(P, Ps), verifier(K, G, Q, P, accepte)).
+etablie_verifiee(K, L, G, Q, Ob, Ps, C) :-
+    satisfaction:satisfaire(K, G, Q, [langue_requete(L)|Ob], resultat(St, Ps, C)), memberchk(St, [etablie, etablie_sous_hypotheses]),
+    forall(member(P, Ps), verifier(K, G, Q, L, P, accepte)).
 
 % les dérivations que citent les preuves : un fait dérivé dont l'identifiant (le premier argument ; un rôle : le rôle
 % lui-même ; une coréférence : l'une de ses entités) est cité par une justification ou par σ, et ses sources dérivées
@@ -234,26 +293,26 @@ code(K, G, L, N, Rs, Rn, code(N, Statut, Detail, annexe(Complet, Necessaire))) :
     ( Res0 = mal_formee(Es) -> Res = resultat(mal_formee, Es, complet) ; Res = Res0 ),
     ( Ren = mal_formee(_) -> Necessaire = mal_formee, Cn = complet ; Ren = resultat(Necessaire, _, Cn) ),
     Res = resultat(Ss, Els, Cs),
-    statut(K, G, Qs, St, Fa, Ss, Els, Statut, Detail),
+    statut(K, G, L, Qs, St, Fa, Ss, Els, Statut, Detail),
     ( ( Cs == incomplet ; Cn == incomplet ) -> Complet = incomplet ; Complet = complet ),
     ( Statut \== sans_suffisante -> true ; \+ memberchk(Necessaire, [aucune, inconnue]) ).
 
-statut(K, G, Q, St, Fa, etablie, Ps, Statut, Ps) :- !,
-    (   St == compilee, \+ forall(member(P, Ps), verifier(K, G, Q, P, accepte)) -> Statut = rejete_par_le_verificateur
+statut(K, G, L, Q, St, Fa, etablie, Ps, Statut, Ps) :- !,
+    (   St == compilee, \+ forall(member(P, Ps), verifier(K, G, Q, L, P, accepte)) -> Statut = rejete_par_le_verificateur
     ;   St == compilee, famille_justifiee(Fa) -> Statut = etabli
     ;   St == compilee -> Statut = etablissable
-    ;   forall(member(P, Ps), verifier(K, G, Q, P, accepte)) -> Statut = candidat
+    ;   forall(member(P, Ps), verifier(K, G, Q, L, P, accepte)) -> Statut = candidat
     ;   Statut = rejete_par_le_verificateur
     ).
 % une conclusion sous hypothèses : conditionnelle, jamais un code établi
-statut(K, G, Q, _, _, etablie_sous_hypotheses, Ps, Statut, Ps) :- !,
-    ( forall(member(P, Ps), verifier(K, G, Q, P, accepte)) -> Statut = conditionnel ; Statut = rejete_par_le_verificateur ).
-statut(_, _, _, _, _, contradictoire, D, contradictoire, D) :- !.
-statut(_, _, _, _, _, non_certifiee, D, non_certifie, D) :- !.
-statut(_, _, _, _, _, ecartee, D, suffisante_ecartee, D) :- !.
-statut(_, _, _, _, _, incomplet, D, incomplet, D) :- !.
-statut(_, _, _, _, _, inconnue, _, sans_suffisante, []).
-statut(_, _, _, _, _, mal_formee, Es, suffisante_mal_formee, Es).
+statut(K, G, L, Q, _, _, etablie_sous_hypotheses, Ps, Statut, Ps) :- !,
+    ( forall(member(P, Ps), verifier(K, G, Q, L, P, accepte)) -> Statut = conditionnel ; Statut = rejete_par_le_verificateur ).
+statut(_, _, _, _, _, _, contradictoire, D, contradictoire, D) :- !.
+statut(_, _, _, _, _, _, non_certifiee, D, non_certifie, D) :- !.
+statut(_, _, _, _, _, _, ecartee, D, suffisante_ecartee, D) :- !.
+statut(_, _, _, _, _, _, incomplet, D, incomplet, D) :- !.
+statut(_, _, _, _, _, _, inconnue, _, sans_suffisante, []).
+statut(_, _, _, _, _, _, mal_formee, Es, suffisante_mal_formee, Es).
 
 % les familles de constructions dont la suffisance est justifiée (C3.3 : un échantillon jugé par famille, borne
 % supérieure de Wilson du taux de requêtes trop faibles ≤ 5 %) ; aucune ne l'est à ce jour

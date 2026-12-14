@@ -7,7 +7,7 @@
 
     Le pliage complet n'est pas la mise en minuscules simple : « İ » (U+0130) se plie en « i » suivi de U+0307.
     La forme d'origine n'est jamais remplacée : ces clés ne servent qu'à trouver et à compter.  */
-:- module(k_cles, [ cle_recherche/2, cle_vote/2, cle_de_l_entree/2, forme_suspecte/2, blanc/1, version_cles/1 ]).
+:- module(k_cles, [ cle_recherche/2, cle_vote/2, cle_de_l_entree/2, cles_du_lemme/2, forme_suspecte/2, blanc/1, version_cles/1 ]).
 :- use_module(library(unicode)).
 :- use_module(library(lists)).
 
@@ -36,6 +36,17 @@ cle_de_l_entree(entree(_, _, _, F, _, A), Cle) :-
     ->  atomic_list_concat(Mots, '_', F), atomic_list_concat(Mots, ' ', F2), cle_recherche(F2, Cle)
     ;   cle_recherche(F, Cle)
     ).
+
+%!  cles_du_lemme(+Lemme, -Cles)
+%   Les clés sous lesquelles un lemme (une graine) se cherche : sa clé de recherche, et celles où ses `_` puis ses `-` sont lus comme des
+%   espaces ; une liste ordonnée sans doublon. C'est la règle de connaissances_k:cles_du_mot/2 (le noyau cherche un mot sous ces clés), sans
+%   mémoïsation : un test compare les deux.
+cles_du_lemme(W, Cles) :-
+    cle_recherche(W, K1),
+    atomic_list_concat(Ps, '_', W), atomic_list_concat(Ps, ' ', W2),
+    atomic_list_concat(Qs, '-', W), atomic_list_concat(Qs, ' ', W3),
+    findall(K, ( member(X, [W2, W3]), X \== W, cle_recherche(X, K) ), Ks),
+    sort([K1|Ks], Cles).
 
 reduire_blancs([], []).
 reduire_blancs([C|T], [0' |R]) :- blanc(C), !, sauter_blancs(T, T1), reduire_blancs(T1, R).

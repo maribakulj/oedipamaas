@@ -43,6 +43,7 @@
 :- use_module(importer_wolf).
 :- use_module(importer_dbnary).
 :- use_module(importer_aat).
+:- use_module(perimetre_graines).
 :- use_module(transformer).
 :- use_module(qualifier).
 :- use_module(valider).
@@ -74,14 +75,29 @@ main :-
 
 main_construire(Argv) :-
     (   options_cli(Argv, Config, Sortie, D) -> true
-    ;   format(user_error, 'usage : swipl construire.pl --config CONFIG.pl --sortie DOSSIER [--diffusion interne|publique] [--initialiser-historique]~n', []),
+    ;   format(user_error, 'usage : swipl construire.pl --config CONFIG.pl --sortie DOSSIER [--diffusion interne|publique] [--initialiser-historique] [--reserver-pile]~n', []),
         halt(2)
     ),
     ( memberchk('--initialiser-historique', Argv) -> Init = true ; Init = false ),
+    ( memberchk('--reserver-pile', Argv) -> reserver_pile_globale ; true ),
     (   catch(construire(Config, Sortie, [diffusion(D), initialiser_historique(Init)], Code), E, true)
     ->  (   var(E) -> halt(Code) ; sortie_erreur(E) )
     ;   sortie_erreur(construire_a_echoue)
     ).
+
+%!  reserver_pile_globale
+%   Porte la pile globale à sa taille de travail dès le début (`--reserver-pile`, pour les ressources entières : K complet). La pile
+%   globale double quand elle manque de place, et le doublement demande l'ancienne et la nouvelle ensemble ; tard dans la
+%   construction, quand le tas des atomes et des faits est grand, ce doublement dépasse la mémoire permise alors que les données
+%   utiles y tiennent. La pile est portée, tant que le tas est petit, à la plus grande puissance de deux qui tient dans les deux
+%   tiers de `stack_limit` (2 Go pour `--stack-limit=3g`), puis jamais rendue (aucun trim_stacks ensuite : le ramasse-miettes ne
+%   réduit pas la pile). Sans effet sur le contenu de K.
+reserver_pile_globale :-
+    current_prolog_flag(stack_limit, Limite),
+    Cible0 is Limite * 2 // 3, Cible is 2 ** floor(log(Cible0) / log(2)),
+    N is Cible // 2 // 24 + 100000,
+    (   length(_, N), fail ; true ),
+    garbage_collect.
 
 % --option VALEUR ou --option=VALEUR
 options_cli(Argv, Config, Sortie, Diff) :-
@@ -157,7 +173,8 @@ construire_(CfgJ, ConfigAbs, JugAbs, JugT, SortieAbs, Diff, Opts, Code) :-
     append(RessT, TermesImportes, EntreeT),
     operation(k2_transformer, transformer(CfgJ, EntreeT, Trans)),
     % --- qualifier -------------------------------------------------------------------------------------------------------
-    cfg_termes(CfgJ, k_nomme/6, KNommes), cfg_termes(CfgJ, regle_statut/3, RStat), cfg_termes(CfgJ, regle_passage/7, RPass),
+    cfg_termes(CfgJ, k_nomme/6, KNommes), cfg_termes(CfgJ, regle_statut/3, RStat), cfg_termes(CfgJ, regle_passage/7, RPassP),
+    cfg_termes(CfgJ, regle_exhaustivite/7, RExh), append(RPassP, RExh, RPass),
     append([EntreeT, Trans, KNommes, RStat, RPass], PourQualifier),
     operation(k3_qualifier, qualifier(CfgJ, PourQualifier, Qual0)),
     partition(est_violation, Qual0, VioQual, Qual),
@@ -165,11 +182,12 @@ construire_(CfgJ, ConfigAbs, JugAbs, JugT, SortieAbs, Diff, Opts, Code) :-
     registre_fichiers(CfgJ, ConfigAbs, JugAbs, FichiersT),
     cfg_valeur(CfgJ, pivot, Pivot), cfg_valeur(CfgJ, familles_editoriales, Editoriales),
     findall(relation_individus_k(N, E, I1, I2, Src), member(relation_individus(N, E, I1, I2, Src), CfgJ), RelIndK),
-    append([[pivot_k(Pivot), familles_editoriales_k(Editoriales)], RelIndK], Extra),
+    cfg_typee(CfgJ, perimetre_restreint, boolean, Restreint),
+    append([[pivot_k(Pivot), familles_editoriales_k(Editoriales), perimetre_restreint_k(Restreint)], RelIndK], Extra),
     termes_de_k(RessT, LicT, FichiersT, TermesImportes, Trans, Qual, [], KNommes, RStat, RPass, Extra, KSans),
     % --- K4 : compiler, sur ces seuls termes : le chargeur du noyau refait le même calcul sur k.pl, avec le même code (§ 6.3, INV-C3)
-    operation(k4_compiler, compiler([config(pivot, Pivot)|KNommes], KSans, Compile)),
-    append(KSans, Compile, KToutes), maplist(ordre_k, KToutes, KCles), msort(KCles, KTries), pairs_values(KTries, KTermes0),
+    operation(k4_compiler, compiler([config(pivot, Pivot), config(perimetre_restreint, Restreint)|KNommes], KSans, Compile)),
+    ordonner_termes_k([KSans, Compile], KTermes0),
     % --- K3 : valider --------------------------------------------------------------------------------------------------------
     findall(IdF-Sha, ( member(config(empreinte_declaree, d(Chemin, Sha)), CfgJ),
                        (   id_declare(FichiersT, Chemin, IdF) -> true
@@ -210,12 +228,14 @@ reporter_jugements_disparus(Historique, KTermes0, KTermes) :-
     findall(J, ( member(J, Historique), \+ memberchk(J, KTermes0) ), Perdus),
     (   Perdus == [] -> KTermes = KTermes0
     ;   length(Perdus, N), compter(construire_jugements_reportes, N),
-        append(KTermes0, Perdus, Tous), maplist(ordre_k, Tous, Cles), msort(Cles, Tries), pairs_values(Tries, KTermes)
+        ordonner_termes_k([KTermes0, Perdus], KTermes)
     ).
 
 charger_config(ConfigAbs, DirConfig, CfgJ, JugAbs, JugT) :-
     lire_fichier_k(ConfigAbs, config, CfgT),
     cfg_typee(CfgT, jugements, atom, JugRel),
+    % NOYAU_0_4.md, point 13 : la configuration dit si le périmètre de son K nommé est restreint ; aucune valeur par défaut (clé absente : code 2)
+    cfg_typee(CfgT, perimetre_restreint, boolean, _),
     directory_file_path(DirConfig, JugRel, JugAbs),
     lire_fichier_k(JugAbs, jugements, JugT),
     append([config(redaction_chemin, ConfigAbs), config(jugements_chemin, JugAbs)|CfgT], JugT, CfgJ).
@@ -237,7 +257,14 @@ empreintes_courantes(Config, HCfg, HJug, HCode) :-
     empreinte_terme(Eff, HCfg), empreinte_terme(JugT, HJug), empreinte_code(HCode).
 
 %!  importer_tout(+Cfg, +Interm, -TermesImportes, -Annexes)  K1 : les quatre lecteurs, en flux
-importer_tout(CfgJ, Interm, TermesImportes, Annexes) :-
+importer_tout(CfgJ0, Interm, TermesImportes, Annexes) :-
+    % l'extraction par graines de lemmes (`config(graines_fichier, F)`, perimetre_graines.pl) : la sélection de WordNet et de l'AAT est calculée
+    % d'abord, puis lue par leurs importeurs (`wordnet_extraction` et `aat_extraction` valent `selection`) ; sans cette option, rien ne change
+    (   cfg_option(CfgJ0, graines_fichier, aucun, GF), GF \== aucun
+    ->  operation(k1_perimetre_graines, selection_par_graines(CfgJ0, Interm, selection(SelWn, SelAat))),
+        CfgJ = [config(selection_wordnet, SelWn), config(selection_aat, SelAat)|CfgJ0]
+    ;   CfgJ = CfgJ0
+    ),
     operation(k1_wordnet, importer_wordnet(CfgJ, TWn, Concepts)),
     operation(k1_wolf, importer_wolf(CfgJ, Concepts, TWolf)),
     operation(k1_aat, importer_aat(CfgJ, Interm, TAat)),
@@ -283,12 +310,39 @@ processus_vivant(Pid) :- format(atom(D), '/proc/~w', [Pid]), exists_directory(D)
 
 % --- le temps et la mémoire de chaque opération ---------------------------------------------------------------------------
 operation(Nom, Goal) :-
+    garbage_collect,      % la pile propre au départ : le ramasse-miettes automatique ne passe pas toujours avant un dépassement
+    (   getenv('OEDIPAMAAS_K_SUIVI', _)
+    ->  statistics(globalused, GU0), format(user_error, 'SUIVI debut ~w : pile utile ~D Ko~n', [Nom, GU0 // 1024])
+    ;   true
+    ),
     statistics(walltime, [W0, _]), statistics(cputime, C0),
     (   call(Goal) -> true ; throw(error(k_lecture('INTERNE', operation(Nom), l_operation_a_echoue), _)) ),
     statistics(walltime, [W1, _]), statistics(cputime, C1),
     W is (W1 - W0) / 1000.0, C is C1 - C0,
     pic_memoire_ko(Pic),
-    assertz(perf(Nom, W, C, Pic)).
+    assertz(perf(Nom, W, C, Pic)),
+    % le ramasse-miettes après chaque opération, la pile n'étant PAS rendue (trim_stacks) : la pile globale ne se réduit plus d'elle-même,
+    % et rendue, elle devrait redoubler plus tard, quand le tas est grand (voir reserver_pile_globale/0)
+    garbage_collect,
+    rendre_le_tas,
+    (   getenv('OEDIPAMAAS_K_SUIVI', _)      % le suivi de la construction (longue sur les ressources entières), sur la sortie d'erreur
+    ->  statistics(globalused, GU), statistics(global, GA), taille_virtuelle_ko(VS),
+        format(user_error, 'SUIVI ~w : ~1f s mur, ~1f s cpu, pic ~D Ko, virtuelle ~D Ko, pile utile ~D Ko / ~D Ko~n', [Nom, W, C, Pic, VS, GU // 1024, GA // 1024])
+    ;   true
+    ).
+
+%!  rendre_le_tas
+%   Les atomes morts sont collectés et la mémoire libre du tas rendue au système (trim_heap/0) à la fin de chaque opération : les importations laissent un tas
+%   fragmenté, et la borne de la construction est sur la taille VIRTUELLE du processus. Sans effet sur le contenu de K.
+rendre_le_tas :-
+    garbage_collect_atoms,
+    trim_heap.
+
+taille_virtuelle_ko(VS) :-
+    catch(( read_file_to_string('/proc/self/status', S, []), split_string(S, "\n", "", Ls),
+            member(L, Ls), string_concat("VmSize:", Rest, L), split_string(Rest, " ", " \tkB", Ps), exclude(==(""), Ps, [N|_]),
+            number_string(VS, N) ), _, VS = 0), !.
+taille_virtuelle_ko(0).
 
 pic_memoire_ko(Pic) :-
     catch(( read_file_to_string('/proc/self/status', S, []), split_string(S, "\n", "", Ls),
@@ -435,24 +489,21 @@ mettre_de_cote(Dossier) :-
            ;   true )).
 
 % --- l'assemblage -------------------------------------------------------------------------------------------------------------
-termes_de_k(RessT, LicT, FichiersT, Importes, Trans, Qual, Compile, KNommes, RStat, RPass, Extra, KTermes) :-
-    % les entrées, une fois marquées par le transformer ; les relations de toutes provenances
-    include([T]>>( T = entree(_, _, _, _, _, _) ), Trans, EntreesT),
-    include([T]>>( T = relation(_, _, _, _, _, _) ), Importes, RelImp),
-    include([T]>>( T = relation(_, _, _, _, _, _) ), Trans, RelTr),
-    include([T]>>( T = relation(_, _, _, _, _, _) ), Qual, RelQ),
-    include([T]>>( T = concept(_, _, _, _, _) ), Importes, Concepts),
-    include([T]>>( T = sens_ouvert_k(_, _, _, _, _, _) ), Importes, SensOuverts),
-    exclude([T]>>( T = entree(_, _, _, _, _, _) ; T = relation(_, _, _, _, _, _) ; T = concept(_, _, _, _, _) ), Trans, AutresT),
-    exclude([T]>>( T = relation(_, _, _, _, _, _) ), Qual, QualAutres),
-    append([RessT, LicT, FichiersT, EntreesT, Concepts, SensOuverts, RelImp, RelTr, RelQ, AutresT, QualAutres, Compile,
-            KNommes, RStat, RPass, Extra], Tous),
-    maplist(ordre_k, Tous, Cles), msort(Cles, Tries), pairs_values(Tries, KTermes).
+% les termes qui s'unifient au motif, dans l'ordre (include/3 avec une lambda yall copie la lambda à chaque terme : sur quelques
+% millions de termes, c'est le coût dominant de l'assemblage)
+a_le_foncteur(F/A, T) :- functor(T, F, A).
+est_relation_concept_ou_sens_ouvert(T) :-
+    (   a_le_foncteur(relation/6, T) ; a_le_foncteur(concept/5, T) ; a_le_foncteur(sens_ouvert_k/6, T) ), !.
 
+termes_de_k(RessT, LicT, FichiersT, Importes, Trans, Qual, Compile, KNommes, RStat, RPass, Extra, KTermes) :-
+    % de ce que les importeurs ont lu, seuls les relations, les concepts et les sens ouverts (les entrées sont celles que le
+    % transformer a marquées, dans Trans) ; de Trans et de Qual, tout ; puis l'ordre d'écriture
+    include(est_relation_concept_ou_sens_ouvert, Importes, DesImporteurs),
+    ordonner_termes_k([RessT, LicT, FichiersT, DesImporteurs, Trans, Qual, Compile, KNommes, RStat, RPass, Extra], KTermes).
 % --- les sorties ----------------------------------------------------------------------------------------------------------------
 ecrire_sorties(Cfg, Dossier, KTermes, Annexes, AnomaliesH, Violations, Fichiers, JugT, Suffixe, InfoH) :-
     nom_sortie('k.pl', Suffixe, NK), nom_sortie('violations.pl', Suffixe, NV), nom_sortie('manifeste.pl', Suffixe, NM),
-    include([T]>>( T = jugement(_, _, _, _, _, _, _, _, _, _) ), KTermes, JugAll),
+    include(a_le_foncteur(jugement/10), KTermes, JugAll),
     ecrire_atomique(Dossier, NK, k, KTermes),
     ecrire_atomique(Dossier, NV, violations, Violations),
     directory_file_path(Dossier, NK, KPl), empreinte_fichier(KPl, ShaK), size_file(KPl, OctK),
@@ -514,7 +565,7 @@ manifeste(Cfg, KTermes, Annexes, AnomaliesH, Fichiers, JugT, Violations, sortie_
     include([T]>>( T = ressource(_, _, _, _, _, _) ), KTermes, Ress),
     include([T]>>( T = licence(_, _, _, _, _) ), KTermes, Lics),
     include([T]>>( T = regle_statut(_, _, _) ), KTermes, RStat),
-    include([T]>>( T = regle_passage(_, _, _, _, _, _, _) ), KTermes, RPass),
+    include([T]>>( T = regle_passage(_, _, _, _, _, _, _) ; T = regle_exhaustivite(_, _, _, _, _, _, _) ), KTermes, RPass),
     findall(index(N, V, Sh, L), member(index(N, V, Sh, L), Annexes), Index),
     findall(hors_extraction(R, M, Ra, N), member(hors_extraction(R, M, Ra, N), Annexes), Hors),
     findall(anomalie(R, N, De), member(anomalie(R, N, De), Annexes), An0),
@@ -565,12 +616,13 @@ anomalies_du_compilateur(An) :-
 
 empreinte_code(H) :- code_dir(D), empreinte_code_dir(D, H).
 code_dir(D) :- source_file(construire:main, F), file_directory_name(F, D).
-% le code du constructeur et la clé historique du noyau qu'il emploie (noms_propres.pl)
+% le code du constructeur, la clé historique du noyau qu'il emploie (noms_propres.pl) et la liste des langues traitées (protocole.pl)
 empreinte_code_dir(D, H) :-
     directory_files(D, Fs0), include([F]>>file_name_extension(_, pl, F), Fs0, Fs1), msort(Fs1, Fs),
     findall(F-Sha, ( member(F, Fs), directory_file_path(D, F, P), empreinte_fichier(P, Sha) ), Ps0),
     directory_file_path(D, '../socle/noms_propres.pl', NP), empreinte_fichier(NP, ShaNP),
-    append(Ps0, ['socle/noms_propres.pl'-ShaNP], Ps),
+    directory_file_path(D, '../socle/protocole.pl', Pr), empreinte_fichier(Pr, ShaPr),
+    append(Ps0, ['socle/noms_propres.pl'-ShaNP, 'socle/protocole.pl'-ShaPr], Ps),
     empreinte_terme(Ps, H).
 
 % --- le rapport ---------------------------------------------------------------------------------------------------------------------
@@ -588,32 +640,40 @@ ecrire_rapport(S, Cfg, KTermes, Annexes, AnomaliesH, Violations, Manifeste) :-
     format(S, 'Rapport de construction de K (spécification ~w ; ~w)~n~n', [VS, VC]),
     format(S, 'Empreinte de K : ~w~n', [HK]),
     (   memberchk(mode(M), Manifeste)
-    ->  format(S, 'Mode : ~w (§ 7.1 : seules les relations attestées, sur des jugements recevables, sont des appuis ; un mot n est visible que si tout son inventaire de sens est attesté)~n', [M])
+    ->  format(S, 'Mode : ~w (NOYAU_0_4.md, § 1.4 ; attestees_seules : seuls les faits certains ; un (langue, catégorie, clé) dont un sens n est pas certain est retenu et ne garde que ses sens certains (point 10) ; complet : toutes les relations non rejetées, avec leur fondement, et les sens ouverts ouvert(Id))~n', [M])
     ;   true ),
     (   memberchk(usage(U), Manifeste)
     ->  format(S, 'Usage : ~w~n', [U]),
         ( U == tests -> format(S, '  (un jugement vient d un relecteur d essai : ce K ne sert qu aux tests)~n', []) ; true )
     ;   true ),
     ( memberchk(config(nom_de_la_configuration, N0), Cfg) -> format(S, 'Configuration : ~w~n', [N0]) ; true ),
+    (   memberchk(perimetre_restreint_k(Rs), KTermes)
+    ->  findall(LP, member(lexique_partiel_k(LP), KTermes), LPs),
+        format(S, 'Périmètre restreint : ~w ; lexique partiel (NOYAU_0_4.md, point 13 : un mot sans sens/4 peut avoir des sens hors du périmètre), langues traitées déclarées : ~w~n', [Rs, LPs])
+    ;   true ),
     format(S, '~nComptes des termes de K~n', []),
     findall(F/A-N, ( member(T, KTermes), functor(T, F, A) ), Fs0), msort(Fs0, Fs), pairs_keys_values_comptes(Fs, Cs),
     forall(member(F/A-N, Cs), format(S, '  ~w/~w : ~d~n', [F, A, N])),
     format(S, '~nComptes de la construction~n', []),
     forall(member(comptes(K, N), Manifeste), format(S, '  ~w : ~w~n', [K, N])),
-    compte(compiler_mots_retenus, Retenus), compte(compiler_cles_plusieurs_langues, Plusieurs),
+    compte(compiler_mots_retenus, Retenus), compte(compiler_e1_langue_cle_liberes, Liberes), compte(compiler_sens_ouverts_visibles, OuvVis),
     compte(compiler_alias_distinctions_bloques_cle_ambigue, Bloques),
     compte(compiler_alias_distinctions_bloques_par_un_lemme, BloquesLemme),
-    format(S, '~nMode attestees_seules (§ 7.1)~n', []),
-    format(S, '  mots retenus hors du noyau (inventaire de sens non attesté) : ~d~n', [Retenus]),
-    format(S, '  clés dont l inventaire mêle plusieurs langues : ~d~n', [Plusieurs]),
+    format(S, '~nInventaires de sens (NOYAU_0_4.md, E1 : par langue)~n', []),
+    format(S, '  (langue, clé) retenus (mode attestees_seules ; inventaire de sens non attesté ; seuls les sens certains restent visibles) : ~d~n', [Retenus]),
+    forall(( member(L1, [en, fr]), compte(compiler_mots_retenus_langue(L1), NRL) ), format(S, '    langue ~w : ~d retenus~n', [L1, NRL])),
+    format(S, '  (langue, clé) libérés par E1 (inventaire tout certain dans sa langue, non certain dans une autre de la même clé) : ~d~n', [Liberes]),
+    forall(( member(L1, [en, fr]), compte(compiler_e1_liberes(L1), NLL) ), format(S, '    langue ~w : ~d libérés~n', [L1, NLL])),
     compte(compiler_sens_ouverts, SensOuverts), compte(compiler_postulats_retenus, PostRet),
-    format(S, '  sens ouverts, non attestés (hors de l extrait, ou entrées et sens de DBnary sans lexicalisation non rejetée) : ~d~n', [SensOuverts]),
+    format(S, '  sens ouverts, non attestés (hors de l extrait, ou entrées et sens de DBnary sans lexicalisation non rejetée) : ~d (visibles : ~d)~n', [SensOuverts, OuvVis]),
     format(S, '  postulats retenus avec une clé retenue : ~d~n', [PostRet]),
-    (   findall(M1, ( member(M1, KTermes), M1 = mot_retenu_k(_, _, _, _) ), Ms1), length(Ms1, NR1),
-        findall(M1, ( member(M1, Ms1), M1 = mot_retenu_k(_, _, [], _) ), Ms0), length(Ms0, NR0),
-        findall(L1, member(lexicalisation_k(_, _, L1, _, _, _, _), KTermes), Ls1), sort(Ls1, Ls),
-        length(Ls, NV)
-    ->  format(S, '  clés visibles du noyau (tout leur inventaire est attesté) : ~d ; clés retenues : ~d (dont ~d sans aucun sens attesté)~n', [NV, NR1, NR0])
+    compte(compiler_exhaustifs, NExh), compte(compiler_exhaustivites_non_conformes, NExhNC),
+    format(S, '  exhaustifs compilés : ~d (déclarations non conformes à l inventaire, INV-X2 : ~d)~n', [NExh, NExhNC]),
+    findall(Fo, member(fondement_k(_, Fo), KTermes), Fos),
+    forall(member(Cl, [attestee, postulat, connaissance_non_attestee, connaissance_contestee]),
+           ( aggregate_all(count, ( member(Fo, Fos), fondement_classe(Fo, Cl) ), NFo), format(S, '  fondements ~w : ~d~n', [Cl, NFo]) )),
+    (   findall(L1-Ck, member(lexicalisation_k(_, _, Ck, _, L1, _, _), KTermes), Ls1), sort(Ls1, Ls), length(Ls, NV)
+    ->  format(S, '  (langue, clé) visibles du noyau : ~d~n', [NV])
     ;   true ),
     format(S, '  alias ou distinctions bloqués par une clé ambiguë : ~d (dont ~d par un lemme d une ressource importée)~n',
            [Bloques, BloquesLemme]),
@@ -636,6 +696,10 @@ ecrire_rapport(S, Cfg, KTermes, Annexes, AnomaliesH, Violations, Manifeste) :-
     findall(Re-Na, member(violation(Re, Na, _, _), Violations), Pv0), pairs_regles(Pv0, Pv),
     forall(member(Re-(Pr/De/Si), Pv), format(S, '  ~w : ~d primaires, ~d dérivées, ~d signalements~n', [Re, Pr, De, Si])),
     format(S, '~nLe détail de chaque violation est dans violations.pl.~n', []).
+
+fondement_classe(attestee(_), attestee).
+fondement_classe(postulat(_, _), postulat).
+fondement_classe(hypothese(N, _, _), N).
 
 pairs_keys_values_comptes(Fs, Cs) :- msort(Fs, Ss), group_pairs_by_key_(Ss, Cs).
 group_pairs_by_key_([], []).

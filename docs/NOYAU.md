@@ -251,12 +251,12 @@ une variable liée à un référent dont rien n'est dit ne compte pas). On retie
 | `non_certifiee` | rien de cela, une substitution vraie non certifiable (sa vérité passe par la seule parole d'une source citée, ou par une prémisse niée) |
 | `ecartee` | rien de cela, une substitution fausse : écartée **pour ces référents**. Chaque élément est `refutation(Sigma, substitution, Fondements)` : la portée est la substitution partielle (jamais la notation, ni le document), les fondements sont l'énonciateur de chaque appui négatif (`auteur`, `cite(Source)`), une distinction documentaire de K avec sa source (`documentaire(Source)`), ou une contrainte du graphe (`texte`) (décision du 27/11, D31) |
 | `inconnue` | rien de cela ; `Partiel` dit quels atomes ont un appui positif quelque part (jamais une preuve) |
-| `incomplet` | le budget (ou le temps) est épuisé avant qu'une solution certifiable vraie soit trouvée : aucune conclusion négative, et pas `etablie_sous_hypotheses`, qui dirait « aucune vraie » (D32) |
+| `incomplet` | le budget est épuisé avant qu'une solution certifiable vraie soit trouvée, ou l'échéance (ou le temps) est dépassée : aucune conclusion négative, et pas `etablie_sous_hypotheses`, qui dirait « aucune vraie » (D32) |
 
 Un rôle inversé n'est pas une preuve négative (« Goliath tranche la tête de David » laisse « David tranche la tête de
 Goliath » inconnue) ; une substitution fausse n'écarte pas la configuration ailleurs dans l'œuvre.
 
-### 4.5 L'énumération et le budget
+### 4.5 L'énumération, le budget et l'échéance
 
 Le moteur optimisé ne parcourt pas toutes les substitutions partielles. Il cherche
 - les solutions certifiables par des **arbres positifs** (tous les enfants d'un `et`, un d'un `ou`, chaque atome lié
@@ -273,6 +273,17 @@ négatif, une vraie non certifiable celles d'un arbre positif.
 Il lie d'abord les atomes les plus sélectifs. Son **budget** compte les appuis examinés (et les solutions gardées) ;
 épuisé, le résultat est `etablie` s'il a trouvé une solution certifiable vraie, `incomplet` sinon. Une erreur
 interne du calcul est une erreur, jamais un résultat de repli.
+
+**L'échéance** (option `echeance(T)` de `satisfaire/5` et de `satisfaire_lot/5`, décision du 06/12) est un instant absolu
+(`get_time/1`), commun à toutes les requêtes d'un lot : le délai d'un document. Elle est contrôlée de façon coopérative, aux
+mêmes points que le budget (chaque appui examiné) et au début de chaque requête ; il n'y a pas de limite de temps posée sur
+le calcul (`call_with_time_limit`). Dépassée, le résultat est `resultat(incomplet, [temps_depasse], incomplet)`, sans
+conclusion négative, sans `etablie_sous_hypotheses` et sans preuve (D32) ; le contrôle couvre aussi la mise en forme des
+preuves. **Différence avec le budget** : le budget épuisé après une solution certifiable vraie rend `etablie` (avec `Complet`
+`incomplet`), alors que l'échéance dépassée rend toujours `incomplet`, même si une solution vraie avait été trouvée : c'est
+le comportement de `temps(S)` (le calcul interrompu n'est pas mis en forme), gardé tel quel. Une requête mal formée est une
+erreur de `satisfaire/5` (`mal_formee` dans un lot), même en retard. Sans `echeance(T)`, rien ne change. `temps(S)`, qui
+pose une limite relative sur `satisfaire/5` seulement, reste ; `satisfaire_lot/5` l'accepte sans l'honorer.
 
 ## 5. La preuve
 

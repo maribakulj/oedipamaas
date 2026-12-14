@@ -1,0 +1,29 @@
+9|Classical Mythology and Ancient History
+91|myths about creation: cosmogony, theogony, and the origin of man
+91B|offspring of Uranus and Gaea (Titans, Cyclopes, Centimani)
+91B3|the Centimani (Hecatoncheires), the Hundred-handed Ones
+92|gods ~ classical mythology
+92D|lesser divinities of Heaven ~ serving and attendant environment
+92D2|Hours (Horae), Seasons
+92D22|Hours ~ ethical concepts
+92D221|Eunomia, personification of law and order
+92H|gods of the waters: Neptune and his environment
+92I|gods of the waters: the older dynasty (first series): offspring of Pontus and the monsters of the sea
+92I7|monsters of the sea
+92I74|Echidna
+92I749|offspring, companion(s), train etc. of Echidna
+92L|gods of the earth and fertility ~ life in mountains and woods
+92L4|satyrs, fauns, Sileni
+92N|gods of the underworld
+92N3|Furies, Dirae (Erinyes), Eumenides; 'Furie' (Ripa)
+92N32|Megaera (one of the Furies)
+93|meetings and dwellings of the gods
+93A|meetings of the gods
+93A1|banquets, feasts of the gods (in general)
+93A14|food of the gods
+96|Roman gods and legends
+96A|Roman deities, and foreign deities included in the classical Pantheon
+96A1|male Roman deities
+96A16|Terminus
+98|classical history
+98A|events and situations from classical history

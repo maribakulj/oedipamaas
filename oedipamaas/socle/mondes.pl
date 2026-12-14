@@ -259,7 +259,7 @@ monde_ent(Ts, Fs, Ks, E, T, M) :-
     ).
 
 requalifier(Fs, EMs, VMs, portee(A, represente), portee(A, P)) :- !,
-    (   memberchk(V-MV, VMs), V == A -> P = MV
+    (   memberchk(A-MV, VMs) -> P = MV
     ;   entites_de(Fs, A, Es), Es \== [],
         findall(M, ( member(E, Es), memberchk(E-M, EMs) ), Ms),
         (   member(M, Ms), M \== represente -> P = M ; P = represente )

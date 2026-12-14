@@ -1,0 +1,357 @@
+4|Society, Civilization, Culture
+41|material aspects of daily life
+41A|housing
+41A1|civic architecture; edifices; dwellings
+41A2|interior of the house
+41A25|other rooms
+41A3|parts (of house or building)
+41A5|annexes and outbuildings; fencing; gate
+41A51|courtyard
+41A54|fence, wall, paling
+41A542|gate, entrance
+41A5421|barrier
+41A6|garden
+41A7|furniture and household effects
+41A71|furniture to put things on
+41A711|table
+41A713|cover for table, etc.
+41A76|furniture to lie on or in
+41A763|bedding
+41A7634|blanket
+41A8|use of the house
+41A81|furnishing (the house)
+41A82|moving (house)
+41B|heating, lighting, ventilating
+41B3|lighting; lamps
+41B31|candle
+41B312|sconce, wall lamp
+41C|nutrition, nourishment
+41C1|eating and drinking
+41C11|eating
+41C111|giving food
+41C12|drinking
+41C121|giving drink
+41C2|kitchen and cellar
+41C26|preparation of food
+41C264|smoothing, beating (preparing food)
+41C3|laid table: table-ware, table-decoration, etc.
+41C34|dinner-service
+41C343|salver
+41C35|table-decoration
+41C351|centre-piece, epergne, 'surtout', 'milieu-de-table'
+41C6|foodstuffs; still life of foodstuffs
+41C69|meat; still life of meat
+41D|fashion, clothing
+41D1|fashion
+41D12|fashion show
+41D121|model, mannequin
+41D2|clothes, costume
+41D23|clothing for the lower part of the body
+41D233|gear for legs and feet
+41D2331|stockings, socks
+41D26|accessories (~ clothing)
+41D264|fasteners for clothes
+41D265|ornamental parts of clothing
+41D2653|border, ribbon, braid
+42|family, descendance
+42A|procreation, birth and (early) youth
+42A5|child (at home)
+42A56|growing up
+42B|parents with their children
+42B7|family life
+42B74|family group, especially parents with their child(ren)
+42B741|father and child(ren), man and child(ren) (family group)
+42B7412|father and daughter(s) (family group)
+42B742|mother and child(ren), woman and child(ren) (family group)
+42B7422|mother and daughter(s) (family group)
+42D|betrothal and marriage
+42D7|mistress
+42F|household management; housewife at work
+42F3|household chores
+42F32|(household) utensils and implements
+42F5|house personnel, servants
+42F52|charwoman, cleaning woman
+42G|family, relationship, descent
+42G2|family relationships (first, second, third and fourth degree), generations
+42G21|first degree family relationships
+42G211|parents (first degree family relationships)
+42G212|children (first degree family relationships)
+42G2122|daughter (first degree family relationships)
+43|recreation, amusement
+43A|festivities
+43A3|pleasure fair and circus
+43A37|the show; fair and circus performers
+43A374|circus performance with trained animals (monkeys, elephants, bears, lions and tigers, horses, dogs, dolphins, seals, fleas)
+43A3744|lions and tigers (circus performance)
+43A3746|dogs (circus performance)
+43A4|public festivities
+43A42|triumphal entry and public reception, pageant, 'entrée solennelle', 'joyeuse entrée'
+43A425|decoration and illumination of streets, squares, etc. (~ triumphal entry, etc.)
+43B|recreation
+43B8|collection, exhibition, show
+43C|sports, games and physical performances
+43C2|sports, games and physical performances ~ speed
+43C21|sports, etc. on land
+43C214|walking (as sport)
+43C218|animal racing
+43C2181|dogs (racing)
+43C7|children's games and plays
+43C71|games without play material
+43C711|running games (children)
+43C7111|simple running games
+43C71111|running (~ game)
+43C71112|catch (~ running game)
+43C72|games using special objects (marbles, top, hoop, etc.)
+43C724|(flying a) kite
+43C78|(playing with) toys
+43C8|grounds, fields and accomodations for sports, games and physical performances
+44|state; law; political life
+44A|symbols of the state (in general)
+44A1|coat of arms (as symbol of the state, etc.)
+44A11|device (as symbol of the state, etc.)
+44B|government, the State; 'Politica', 'Auttorità o Potestà' (Ripa)
+44B1|ruler, sovereign
+44B12|official acts of rulers, e.g. royal acts (ruler giving audience, granting mercy, etc.; ruler and his subjects)
+44B127|ruler and his subjects
+44B15|family of a ruler, and court
+44B151|family of the sovereign
+44B1512|royal children
+44B15122|princess
+44B19|insignia and symbols of sovereignty (crown, diadem, sceptre, orb, seal, standard, cloak, pectoral)
+44B192|sceptre, staff (symbol of sovereignty)
+44B1921|hand, arm of justice (symbol of sovereignty)
+44C|the citizen and his rights
+44D|administrative bodies
+44D3|frontiers, boundaries
+44E|government services, public services
+44E1|water-supply (~ public services)
+44E13|aqueduct (~ water supply)
+44E131|pipe system (~ water supply)
+44F|revolution, revolt
+44F5|revolutionary activities
+44F51|(revolutionary) plot, conspiracy
+44F6|the old government and its supporters (after revolution)
+44F7|revolutionary government
+44F74|measures taken by revolutionary council
+44F741|reign of terror
+44F7412|informing (~ reign of terror)
+44G|law and jurisprudence
+44G1|administration of justice, trial
+44G15|witnesses
+44G152|documents (~ witnesses)
+45|warfare; military affairs
+45B|the soldier; the soldier's life
+45B4|discipline
+45B6|the soldier off duty
+45B8|after the completion of service
+45B84|reunion, memorial gathering (~ veteran soldiers)
+45C|(military) equipment and supply
+45C1|weapons
+45C17|projectiles, explosives, etc.
+45C2|military clothing and other equipment (uniforms, cap, armour, helmet, etc.)
+45C3|food (in the army)
+45D|insignia; division of armed forces; ranks
+45D3|ranks (in the army, navy, air force)
+45D31|ranks in the army
+45D313|private soldier
+45E|communication and transport
+45E1|communication (military)
+45M|non-combatants ~ war
+45M2|soldiers and civilians
+46|social and economic life, transport and communication
+46A|communal life
+46A1|social stratification, social groups
+46A12|nobility and patriciate; chivalry, knighthood
+46A125|becoming a knight, knighting
+46A1253|knighting ceremonies
+46A12532|dubbing a knight with full ceremony
+46A125321|clothing (~ knighting ceremony)
+46A16|the rich
+46A163|protection of wealth
+46A1631|depository (of valuables)
+46A17|working class, labourers
+46A170|Labour
+46A2|social contrast
+46A23|contrast between important and unimportant people; the inferior before the superior, the weak before the mighty
+46A5|linguistic communication
+46A54|communication with the deaf or dumb
+46A6|societies and directory boards
+46A61|board, esp. governors, trustees, etc. (Dutch: 'regenten')
+46A62|member, membership
+46A63|meeting, assembly
+46A8|unusual manners of living
+46A82|idealistic communities, 'back to nature'
+46A821|communities, groups
+46B|trade, commerce and finance
+46B3|auxiliary means and methods in trade and finance
+46B31|money
+46B311|coin
+46B4|commercial transactions
+46B41|buying and selling
+46B411|buying
+46B416|invoice
+46B4161|receipt
+46B44|paying (~ commerce) (here also repayment of debt, etc.)
+46C|traffic and transport
+46C1|traffic on land
+46C12|human strength ~ traffic and transport on land
+46C121|carrying something
+46C127|carrying a person
+46C13|animal mounts; pack-animals
+46C131|riding a horse, ass, or mule; rider, horseman
+46C1318|horse in motion
+46C13181|walking (horse in motion)
+46C15|railway-traffic
+46C155|station; shelter (railway, tramway)
+46C1551|platform (railway, tramway)
+46C2|traffic on the water
+46C22|harbouring
+46C223|harbour
+46C2231|pier, quay, wharf
+46C27|crew and passengers ~ ship
+46C271|crew ~ ship
+46C2712|discipline and punishment (on board)
+46C29|shipping accident; sickness and death at sea
+46C292|drowning, shipwrecked person
+46C2923|falling overboard
+46C29231|being thrown overboard
+46C3|airborne traffic, aviation
+46C36|aircraft, aeroplane
+46C361|parts, attachments of aircraft
+46E|post, telegraph and telephone; means of communication
+46E2|postal service
+46E22|postal matter
+46E223|parcel, packet
+46E3|animal messengers (dog, pigeon)
+46E31|dog (as messenger)
+47|crafts and industries
+47C|industrial processes, handling of materials
+47C2|displacing, removing (industrial processes)
+47C23|spreading (industrial process)
+47C24|shifting, transferring (industrial processes)
+47C243|other ways of transfer of goods ~ industry
+47C2431|pushing (industrial process)
+47C2434|throwing (industrial process)
+47C5|smoothing, polishing, etc. (industrial processes)
+47C52|consolidating (industrial process)
+47C521|pressing (industrial process)
+47C59|roughening (industrial process)
+47D|machines; parts of machines; tools and appliances
+47D8|tools, aids, implements ~ crafts and industries
+47D8(...)|tools, aids, implements ~ crafts and industries (with NAME)
+47D8(PLANE)|tools, aids, implements ~ crafts and industries: plane
+47F|before and after production
+47F1|planning, designing ~ production
+47F13|model (~ production)
+47F3|storing, conserving, preserving (of products)
+47F31|large-scale structure for storage, e.g.: warehouse, depot, silo
+47G|building activities
+47G3|making the overground structures (~ building activities)
+47G33|finishing off (~ building activities)
+47G331|roofing
+47G5|building materials
+47G58|other material
+47G6|tools and machines ~ building
+47H|textile industry and clothing industry
+47H6|textile fabric, cloth
+47I|agriculture, cattle-breeding, horticulture, flowerculture, etc.
+47I1|agriculture
+47I13|cultivation ~ agriculture
+47I134|slipping, grafting, cutting of plants
+47I1342|binding (of plants)
+47I136|covering (of plants)
+47I2|cattle-breeding, livestock industry
+47I21|cattle
+47I213|sheep
+47I2132|ewe
+47I2133|lamb
+47I22|occupations ~ cattle
+47I221|herding, herdsman, herdswoman, shepherd, shepherdess, cowherd, etc.
+47I2212|shepherd with sheep or lamb on his shoulders
+47I5|flower culture
+47I53|greenhouse, orangery
+48|art
+48A|art and the public; styles and ornaments
+48A7|presenting a work of art to the public; performing, interpreting, reciting
+48A71|performance
+48B|artist (in general)
+48B2|artist in non-work situation
+48B22|the artist and his family, relatives, etc.
+48B23|circle, club of artists
+48C|the arts; artists
+48C1|architecture
+48C14|architectural representations in general
+48C143|ideal and visionary architecture
+48C1432|model of ideal or visionary architectural project
+48C16|architectural detail
+48C161|column, pillar ~ architecture
+48C1613|base (~ column, pillar)
+48C5|painting, drawing and the graphic arts
+48C51|painting (including book-illumination, miniature-painting)
+48C514|picture, painting
+48C52|drawing
+48C524|drawing, sketch
+48C7|music
+48C73|musical instruments; group of musical instruments
+48C733|keyboard instruments
+48C7334|organ
+48C735|wind instruments
+48C7352|horn, trumpet, cornet, trombone, tuba
+48C75|making music; musician with instrument
+48C751|one person with musical instrument, not playing
+48C7512|person with musical instrument, musing, contemplating
+48C8|the arts of the stage: ballet, theatre, musical drama, motion picture
+48C81|the stage and its equipment
+48C812|behind the stage
+48C9|literature ~ arts
+48C91|writer, poet, author
+48C911|author, poet writing
+48C9112|author, poet dictating
+49|education, science and learning
+49B|scholastic education, tuition
+49B2|elementary school; class, form
+49B4|university
+49B41|university organization
+49B412|board, dignitaries of a university
+49C|aspects of science in general
+49C1|the liberal arts, 'Artes Liberales'
+49C16|the Four Faculties (personifications)
+49C3|scholar, philosopher
+49D|mathematics
+49D1|arithmetic
+49D12|fundamental arithmetical operations
+49D121|addition
+49D3|planimetry, geometry
+49D31|point (~ planimetry, geometry)
+49D32|line (~ planimetry, geometry)
+49D321|straight line
+49D3214|golden section, 'sectio aurea'
+49D36|circle (~ planimetry, geometry)
+49E|science and technology
+49E3|chemistry
+49E39|alchemy
+49E394|alchemistic substances
+49E3949|other substances
+49F|biology
+49F1|botany
+49G|medicine, medical science
+49G3|medical examination, medical treatment
+49G35|operation, surgery
+49G4|hospital
+49G41|ward; room (in hospital)
+49G9|unprofessional or illegal practice, popular medicine
+49G91|quack, charlatan, mountebank, 'saltimbanco'
+49G913|other 'operations'
+49L|writing and letters
+49L1|letters, alphabet, script
+49L11|handwriting, writing as activity
+49L6|writing accessories
+49L64|materials to write on, writing surfaces
+49L644|writing boards
+49L6441|blackboard
+49M|production of printed matter, book-production
+49M3|printed matter
+49M32|book
+49M4|decoration of printed matter
+49M43|title-page
+49M431|device (trade-mark of printer or publisher)

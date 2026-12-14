@@ -1,0 +1,63 @@
+6|history
+61A|event
+61A|historical event
+61A|scene
+7|bible
+71|Old Testament
+71A|Genesis
+71A3|Adam
+71A3|Eden
+71A3|Eve
+71A3|Genesis 01
+71A3|Genesis 02
+71A3|God
+71A3|creation
+71A3|garden
+71A32|planting
+71E|Israelites
+71E1|Aaron
+71E1|Exodus
+71E1|Moses
+71E11|Egypt
+71E11|Egyptians
+71E113|Exodus 02
+71S|prophet
+71S2|Zechariah
+71S22|angel
+71S22|explaining
+71S22|vision
+71S222|Zechariah 01
+71S222|four
+71S222|horn
+73|New Testament
+73D|Christ
+73D|Passion of Christ
+73D6|Calvary
+73D6|Golgotha
+73D6|John 19
+73D6|Luke 23
+73D6|Mark 15
+73D6|Matthew 27
+73D6|crucifixion
+73D6|death
+73D6|last hours
+73D68|Jerusalem
+73E|Acts 01
+73E|Christ
+73E|John 20-21
+73E|Luke 24
+73E|Mark 16
+73E|Matthew 28
+73E|apostle
+73E|disciple
+73E2|empty
+73E2|open tomb
+73E2|tomb
+73E21|angel
+73F2|Acts
+73F2|apostle
+73F21|Peter (St.)
+73F213|Acts 10
+73F213|Cornelius
+73F213|centurion
+73F2131|angel
