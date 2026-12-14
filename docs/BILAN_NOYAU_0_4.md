@@ -100,6 +100,12 @@ L'investigation instrumentée a trouvé que le chargeur de K recalcule la vue, c
      - **L'a priori iconographique (E3) sépare nettement** les appuis corrects (53 sur 54 jugés iconographiques) des appuis erronés (environ deux tiers jugés non iconographiques).
      - Codes justes atteints par une mauvaise raison : 12 codes justes sur 19 en français et 8 sur 21 en anglais n'ont aucune preuve saine. Une correction peut aussi en faire perdre : ce sera à mesurer.
      - Conséquence pour la préférence par rang de traduction : en français, le rang vient des mêmes traductions DBnary que les défauts E1, donc son effet y est vraisemblablement limité. C'est à mesurer (M1), pas une conclusion.
+   - **Cause des défauts E1 en français (étude du 14/12** ; `/home/user/donnees/etudes/lexicalisation_fr_1412/ETUDE.md`).
+     - Démontré : la règle `pivot_traduction_anglaise_0_1` de K rattache un lemme français à **tous** les synsets dont un lemme anglais a la clé de la traduction DBnary (8 290 paires sur 8 290) ; le sens source de la traduction n'est pas utilisé.
+     - Observé : 81 % des éléments E1 ≠ oui ont un appui DBnary, presque tous par un lemme anglais polysémique (sceau → *seal* le phoque, livre → *pound* le martèlement). La traduction est juste ; c'est le synset visé qui est un autre sens du mot anglais. L'accord DBnary + WOLF ne suffit pas (23 éléments sur 53 restent E1 ≠ oui).
+     - Échelle : 6,4 sens par lemme nominal français contre 2,4 en anglais ; une traduction engendre en moyenne 3,08 synsets.
+     - Aucun critère strict n'est gratuit : retirer les couples DBnary seuls écarte 60 % [49-70] des E1 = non mais retire 49,7 % des couples nominaux de K. Les 152 éléments ne sont pas un échantillon de K : aucune précision de K n'est démontrée.
+     - Les options (D-ter) sont à décider ; aucune n'est appliquée.
 2. **Les noms propres et les identifiants individuels** (tranche 2) : dc-017#2.
 3. **Les omissions.** Ce sont les paires que la référence de développement dit `etablie` et que le moteur n'établit pas.
    - En c5, sur 261 paires en français et 257 en anglais : 11 et 16 deviennent conditionnelles (elles ne sont pas omises,
@@ -196,6 +202,17 @@ Détail : `docs/DECISION_Q1_EXHAUSTIVITE.md`.
 - Leur précision observée n'est que de 59 % (13/22) : 73 % pour les requêtes à un seul type, 29 % pour les unions.
 - La cause est la compilation. La règle « "and" = union de classes » rend « Christ and prayer » par `ou(christ, prayer)`, et une partie de l'intitulé se perd sous le statut `compilee`.
 - Recommandation de l'orchestrateur : option (d), qualifier et corriger la compilation avant d'attester quoi que ce soit, ce qui suppose de trancher Q1-bis.
+
+### D-ter. Lexicalisation française de K, préparée le 14/12
+
+Détail : `/home/user/donnees/etudes/lexicalisation_fr_1412/ETUDE.md`, § 4. Options, sans choix :
+- **O1.** Ne rien retirer ; porter dans K, pour chaque couple, sa classe de preuve (source, nombre de synsets du pivot, rang, casse, confirmations), lisible par une politique de préférence. Compatible avec le monde ouvert (le sens reste une hypothèse `lecture_sens`).
+- **O2.** La règle de WOLF : un couple DBnary seul n'est retenu que si le lemme anglais est monosémique (47 % des couples nominaux retirés, 4,2 % des lemmes sans sens ; sur les 152 éléments, 48 E1 = non écartés pour 5 E1 = oui perdus).
+- **O3.** Rattacher chaque traduction à son sens source puis au synset (à la manière de Bond et Foster 2013) : demande un alignement de sens déterministe qui n'existe pas encore.
+- **O4.** Qualifier d'abord un échantillon aléatoire stratifié des couples de K, avant de choisir un critère.
+- **O5/O6.** Lire de nouvelles ressources pour confirmer les couples (DBnary anglais, 29 wordnets OMW aux licences hétérogènes) : décision de la propriétaire (ressources nouvelles, licences).
+- **O7.** Verbes et adjectifs (WOLF seul) : aucun critère n'a de support ; WoNeF est disponible mais sa licence est discordante.
+Recommandation de l'orchestrateur : O4 puis O1 (classe de preuve portée par K, exploitée par la préférence et mesurée), O2 comme variante mesurée et non comme filtre définitif ; O5/O6 seulement après O4.
 
 ### E. Questions déjà formulées, inchangées
 
