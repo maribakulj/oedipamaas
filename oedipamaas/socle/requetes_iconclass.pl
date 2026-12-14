@@ -30,6 +30,19 @@
     plusieurs compilations : fidelite:corriger_voisinage/2 (outils/requetes/compiler_tout.pl), ou compiler_avec_voisins/3. Les
     raisons nouvelles ne s'ajoutent qu'à une compilation qui serait compilee : toute autre compilation est inchangée.
 
+    Corrections après la revue ciblée (R1 à R5, C10 à C13 ; docs/COMPILATION_CORRECTIONS_CONSERVATRICES.md, § 6), qui ne font de même que
+    retirer : R1 (titre cité en tête), R2 (mot à trait d'union), C12 (mots restrictifs à couvrir) précisent C2 ; R3 (ellipse), R4
+    (l'autre langue) précisent C1 ; C13 précise C5 (contexte_coupe) ; C10 (possessif_non_lie(Mot)) et C11
+    (groupe_lu_comme_union) sont des raisons nouvelles (fidelite.pl).
+
+    R5 -- aucun repli silencieux. compiler/3 EXIGE la morphologie : si elle n'est pas chargée et indexée (oedipamaas:charger_base/1 ;
+    morphologie:indexer/0), il lève l'exception
+        error(existence_error(ressource, morphologie), context(compiler/3, Message))
+    avant toute lecture. compiler_avec_voisins/3 a la même garde et compile toujours la notation demandée (§ 6.3 : jamais d'échec
+    silencieux). Les catch(morphologie:..., _, fail) de definitions.pl et de sujets.pl ne sont PAS retirés (§ 6.3, point R5 : escaladé,
+    deux fichiers de test dépendent de l'échec silencieux). Un détecteur qui échoue ou lève une exception rend la compilation partielle (detecteur_en_echec(Nom),
+    detecteur_en_erreur(Nom, Exception)) ; l'absence du libellé de l'autre langue (« absente ») se distingue d'une erreur.
+
     Une requête est partielle si son graphe n'est pas connexe (deux entités du libellé sans lien lu : « market
     cross » lu comme deux choses) ou si un mot plein du libellé n'y a pas d'atome. Elle ne peut alors pas établir.
 
@@ -41,7 +54,7 @@
     gérondif, ou la réécriture perdrait une condition : analyse_corrigee/4), l'analyse d'origine est lue et la trace
     gerondif_non_reecrit(patient_possible | perte(Liste)) est aussi une note.
 */
-:- module(requetes_iconclass, [ compiler/3, compiler_avec_voisins/3 ]).
+:- module(requetes_iconclass, [ compiler/3, compiler_avec_voisins/3, controler_morphologie/0 ]).
 :- encoding(utf8).
 :- use_module(library(lists)).
 :- use_module(library(apply)).
@@ -50,12 +63,14 @@
 :- use_module(requetes).
 :- use_module(analyse_corrigee, []).
 :- use_module(definitions, []).
+:- use_module(libelles_iconclass, []).
 :- use_module(interpretation, []).
 :- use_module(raisonnement, []).
 :- use_module(arbre).
 :- use_module(fidelite, []).
 
 compiler(N, L, compilation(N, L, Type, Suff, Nec, Statut, Raisons, Famille)) :-
+    controler_morphologie,                                  % R5 : pas de lecture sans morphologie
     ( definitions:type_libelle(N, Type0) -> true ; Type0 = inconnu ),
     b_setval(definitions_langue, L),
     (   pas_pris_en_charge(N, Type0, R)
@@ -71,7 +86,7 @@ compiler(N, L, compilation(N, L, Type, Suff, Nec, Statut, Raisons, Famille)) :-
             ;   member(R, Rs0), memberchk(R, [construction_negative(_), construction_modale(_)])
             ->  Statut = non_prise_en_charge, Raisons = Rs0, Suff = S0, Nec = N0
             ;   exclude(analyse_corrigee:note, Rs0, [])                     % compilee jusqu'ici : les corrections conservatrices
-            ->  corrections_conservatrices(N, L, Nv0, Nv),
+            ->  corrections_conservatrices(N, L, Type, F, Nv0, Nv),
                 (   memberchk(nouvelle(reference_textuelle), Nv)                % C7 : non prise en charge, jamais une requête
                 ->  Statut = non_prise_en_charge, Raisons = [reference_textuelle], Suff = aucune, Nec = aucune
                 ;   Nv == [] -> Statut = compilee, Raisons = Rs0, Suff = S0, Nec = N0
@@ -85,13 +100,21 @@ compiler(N, L, compilation(N, L, Type, Suff, Nec, Statut, Raisons, Famille)) :-
     ;   Type = Type0, Suff = aucune, Nec = aucune, Statut = invalide, Raisons = [echec], Famille = Type0-aucune
     ).
 
-% les raisons des corrections conservatrices C6 et C7 (celles de C1 à C5 viennent de compiler_/7), pour une compilation qui
+% R5 : la morphologie (lemmes de WordNet, morphologie.pl) est exigée. Chargée par oedipamaas:charger_base/1 ; sans elle (module
+% absent, ou index vide) les lectures de libelles_iconclass.pl et de definitions.pl ne verraient aucune forme fléchie : on lève
+% l'exception documentée au lieu de compiler de travers.
+controler_morphologie :- libelles_iconclass:morphologie_exigee.        % une seule définition de la garde (§ 6.1, § 6.3)
+
+% les raisons des corrections conservatrices C6, C7, C10 et C11 (celles de C1 à C5 viennent de compiler_/7), pour une compilation qui
 % serait compilee : un détecteur qui échoue ou lève une exception ne se tait pas, il rend la compilation partielle
-corrections_conservatrices(N, L, Nv0, Nv) :-
+corrections_conservatrices(N, L, Type, F, Nv0, Nv) :-
     detecter(c6, fidelite:marques_non_representees(N, L, Rs6), Rs6, Nv6),
     detecter(c7, ( fidelite:reference_textuelle(N, L) -> Rs7 = [reference_textuelle] ; Rs7 = [] ), Rs7, Nv7),
+    detecter(c10, ( fidelite:possessifs_non_lies(N, L, F, Ws10), findall(possessif_non_lie(W), member(W, Ws10), Rs10) ), Rs10, Nv10),
+    detecter(c11, ( fidelite:groupe_lu_comme_union(N, L, Type, F) -> Rs11 = [groupe_lu_comme_union] ; Rs11 = [] ), Rs11, Nv11),
     findall(nouvelle(R), member(R, Nv7), Nv7n), findall(nouvelle(R), member(R, Nv6), Nv6n),
-    append([Nv0, Nv6n, Nv7n], Nv).
+    findall(nouvelle(R), member(R, Nv10), Nv10n), findall(nouvelle(R), member(R, Nv11), Nv11n),
+    append([Nv0, Nv6n, Nv7n, Nv10n, Nv11n], Nv).
 
 % detecter(+Nom, :But, ?Raisons, -Liste) : Liste = Raisons si But réussit ; une exception donne detecteur_en_erreur(Nom, E)
 detecter(Nom, But, Rs, Liste) :-
@@ -186,12 +209,19 @@ compiler_(N, L, classe, classe, F, Fn, Rs) :- !,
 
 % compiler_avec_voisins(+N, +L, -Compilation) : compiler/3, puis C8 (collision de sœurs) et C9 (divergence des deux langues), qui
 % demandent les compilations des sœurs et de l'autre langue (fidelite:corriger_voisinage/2, comme outils/requetes/compiler_tout.pl)
+% R5 (§ 6.3) : la même garde que compiler/3, et aucun échec silencieux : la notation demandée est toujours compilée par compiler/3
+% (une notation sans libellé dans cette langue y a le statut qu'elle y reçoit : invalide, non_prise_en_charge), même si elle n'a pas de partie lue.
 compiler_avec_voisins(N, L, C) :-
+    controler_morphologie,
+    must_be(oneof([en, fr]), L),
     (   once(arbre:parent(N, P)) -> arbre:enfants(P, Es0) ; Es0 = [] ),
     sort([N|Es0], Es),
-    findall(C0, ( member(M, Es), member(Lg, [en, fr]), libelles_lus:partie(M, Lg, 1, _, _, _, _), compiler(M, Lg, C0) ), Cs0),
+    findall(M-Lg, ( member(M, Es), member(Lg, [en, fr]), libelles_lus:partie(M, Lg, 1, _, _, _, _) ), Ps0),
+    sort([N-L|Ps0], Ps),
+    findall(C0, ( member(M-Lg, Ps), compiler(M, Lg, C0) ), Cs0),
     fidelite:corriger_voisinage(Cs0, Cs),
-    member(C, Cs), C = compilation(N, L, _, _, _, _, _, _), !.
+    (   member(C, Cs), C = compilation(N, L, _, _, _, _, _, _) -> true
+    ;   throw(error(existence_error(compilation, N-L), context(compiler_avec_voisins/3, 'la compilation demandée manque'))) ).
 
 partie(N, L, Net, Ph) :- libelles_lus:partie(N, L, 1, _, Net, _, Ph0), !, analyse_corrigee(L, Net, Ph0, Ph).
 
@@ -396,8 +426,9 @@ couverture_etendue(L, Ph, PhTitre, Cs, Mode, Rs) :-
     findall(nouvelle(non_couvert(W)),
             ( member(phrase(Ms), Ph), ids_d_exemples(Ms, Exs),
               member(M, Ms), M = mot(I, F, _, C, _, _, _, _, _),
-              ( Mode == tous -> true ; \+ memberchk(C, ['NOUN', 'VERB', 'ADJ']) ),
-              definitions:alphabetique(F), \+ definitions:mot_ferme(F), \+ metalangage_mot(F), \+ definitions:titre(F),
+              ( Mode == tous -> true ; fidelite:mot_restrictif(L, M) ; \+ memberchk(C, ['NOUN', 'VERB', 'ADJ']) ),
+              definitions:alphabetique(F), ( fidelite:mot_restrictif(L, M) ; \+ definitions:mot_ferme(F) ),      % C12
+              \+ metalangage_mot(F), \+ definitions:titre(F),
               \+ memberchk(I, Exs), \+ memberchk(I, Tit),
               definitions:lemme(L, M, W), \+ couvert_etendu(L, Ph, Cs, M, W) ), Rs0),
     sort(Rs0, Rs).
@@ -406,17 +437,34 @@ couvert_etendu(L, Ph, Cs, M, W) :-
     ;   M = mot(_, F, _, _, _, _, _, _, _), downcase_atom(F, Wf), couvert(Cs, Wf)
     ;   M = mot(_, F, _, _, _, _, _, _, _), raisonnement:normaliser_nom(F, Fu),                % un nom normalisé (sans accents)
         member(nom(_, Ks), Cs), member(K, Ks), mots_du_terme(K, Mt), memberchk(Fu, Mt)
-    ;   mots_du_terme(W, Ps0), Ps0 = [_, _|_],                                          % un mot à trait d'union (« Christ-child »)
+    ;   sub_atom(W, _, _, _, '-'), mots_du_terme(W, Ps0), Ps0 = [_, _|_],               % un mot à trait d'union (« Christ-child »)
+        un_atome_couvre_toutes(Cs, Ps0)                                                % R2 : un seul et même atome pour toutes ses parties
+    ;   \+ sub_atom(W, _, _, _, '-'), mots_du_terme(W, Ps0), Ps0 = [_, _|_],             % (une apostrophe : les parties, séparément)
         forall(member(P, Ps0), ( couvert(Cs, P) ; raisonnement:normaliser_nom(P, Pu), member(nom(_, Ks), Cs), member(K, Ks), mots_du_terme(K, Mt), memberchk(Pu, Mt) ))
     ), !.
+% R2 : un atome (l'un des mots de son argument, ou l'un des mots d'un de ses noms, en majuscules ou sans accents) qui porte toutes les parties
+un_atome_couvre_toutes(Cs, Ps) :-
+    (   member(C, Cs), arg(_, C, X), atom(X), mots_du_terme(X, Ms), forall(member(P, Ps), memberchk(P, Ms))
+    ;   member(nom(_, Ks), Cs), member(K, Ks), mots_du_terme(K, Mt),
+        forall(member(P, Ps), ( upcase_atom(P, Pu0), memberchk(Pu0, Mt) ; raisonnement:normaliser_nom(P, Pu), memberchk(Pu, Mt) ))
+    ), !.
 % un titre cité en tête du libellé (« 'Feiertagschristus', Christ with craftsman's tools ») : un second nom de la notion, entre
-% guillemets et suivi d'une virgule, qui ouvre le libellé. Il nomme, il ne décrit pas : ses mots ne sont pas exigés (métalangage)
+% guillemets et suivi d'une virgule, qui ouvre le libellé. Il nomme, il ne décrit pas : ses mots ne sont pas exigés (métalangage).
+% R1 : il n'est du métalangage que s'il va d'un guillemet ouvrant au guillemet fermant SUIVANT (sans guillemet à l'intérieur), si une
+% virgule le suit et si le premier mot après la virgule n'est ni ADP, ni VERB, ni AUX, ni SCONJ, ni CCONJ (« 'De Civitate Dei', by
+% St. Augustine » : la suite décrit) ; sinon ses mots doivent être couverts. (Une virgule dans le titre n'est pas admise.)
 ids_du_titre_cite(Ms, Ids) :-
     (   Ms = [mot(_, Q, _, 'PUNCT', _, _, _, _, _)|Reste], memberchk(Q, ['\'', '"', '‘', '«']),
-        append(Titre, [mot(_, Q2, _, 'PUNCT', _, _, _, _, _), mot(_, ',', _, _, _, _, _, _, _)|_], Reste),
-        memberchk(Q2, ['\'', '"', '’', '»']), Titre \== [], \+ memberchk(mot(_, ',', _, _, _, _, _, _, _), Titre)
+        jusqu_au_guillemet(Reste, Titre, [mot(_, Q2, _, 'PUNCT', _, _, _, _, _), mot(_, ',', _, _, _, _, _, _, _)|Apres]),
+        memberchk(Q2, ['\'', '"', '’', '»']), Titre \== [], \+ memberchk(mot(_, ',', _, _, _, _, _, _, _), Titre),
+        \+ ( Apres = [mot(_, _, _, C1, _, _, _, _, _)|_], memberchk(C1, ['ADP', 'VERB', 'AUX', 'SCONJ', 'CCONJ']) )
     ->  findall(I, member(mot(I, _, _, _, _, _, _, _, _), Titre), Ids)
     ;   Ids = []
+    ).
+% les mots jusqu'au premier guillemet (aucun guillemet à l'intérieur)
+jusqu_au_guillemet([M|Ms], Titre, Reste) :-
+    (   M = mot(_, Q, _, 'PUNCT', _, _, _, _, _), memberchk(Q, ['\'', '"', '‘', '’', '«', '»']) -> Titre = [], Reste = [M|Ms]
+    ;   Titre = [M|T1], jusqu_au_guillemet(Ms, T1, Reste)
     ).
 ids_d_exemples(Ms, Ids) :-
     definitions:segments(Ms, Ss),

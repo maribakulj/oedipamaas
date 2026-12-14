@@ -216,7 +216,8 @@ et relève les points suivants. Décisions :
 ## 7. Effet mesuré après R1 à R5 et C10 à C13 (même index, copie de la base ; 81 394 compilations)
 
 Procédure : celle du § 5 (`outils/requetes/compiler_tout.pl`, `charger_base`, copie de la base ; la base n'est pas modifiée). Avant : le code
-de e9a6d73 (C1 à C9), qui redonne les comptes du § 5 (`compilee` 13 578, `partielle` 51 356, `non_prise_en_charge` 16 101, `invalide` 359).
+de e9a6d73 (C1 à C9), qui redonne les comptes du § 5 (`compilee` 13 578, `partielle` 51 356, `non_prise_en_charge` 16 101, `invalide` 359 ; fichier `index_avant_C1_C9.pl`, dont le nom
+est trompeur : c'est l'index APRÈS C1 à C9, et il n'est pas renommé).
 Après : `compilee` 13 203, `partielle` 51 731, `non_prise_en_charge` 16 101, `invalide` 359. Aucun détecteur en erreur ou en échec (zéro
 `detecteur_en_erreur`, zéro `detecteur_en_echec`). Résultats détaillés, hors dépôt :
 `/home/user/donnees/etudes/compilation_A_1412/resultats/r1_c13/` (avec `SHA256SUMS`).
@@ -276,19 +277,86 @@ plus). Résultats : `/home/user/donnees/etudes/compilation_A_1412/resultats/r1_c
 
 Index après § 6.2 : `compilee` 11 358, `partielle` 53 576, `non_prise_en_charge` 16 101, `invalide` 359.
 
-**Critères d'acceptation, sur l'index d'avant C1 à C9.** Aucune transition vers `compilee` (les 19 lignes du § 7 redeviennent `partielle`). Les 11 358
+**Critères d'acceptation, sur l'index après C1 à C9** (le fichier `index_avant_C1_C9.pl`, dont le nom est trompeur : c'est l'index APRÈS C1 à C9, d'où ses comptes du § 5 ; il n'est pas renommé). Aucune transition vers `compilee` (les 19 lignes du § 7 redeviennent `partielle`). Les 11 358
 `compilee` restées `compilee` ont toutes la même requête et les mêmes raisons (zéro modifiée). Les 2 220 `compilee` devenues `partielle` gardent leur
-requête, leur type et leur famille, avec des raisons prolongées. Aucune ligne de l'index d'avant ne perd une raison `divergence_des_langues` ou `collision_de_soeurs` (zéro), ce qui rend C8 et C9 monotones.
+requête, leur type et leur famille, avec des raisons prolongées. Aucune ligne de cet index ne perd une raison `divergence_des_langues` ou `collision_de_soeurs` (zéro), ce qui rend C8 et C9 monotones.
 
 **Effet du seul § 6.2** (par rapport à l'index du § 7) : 1 845 `compilee` deviennent `partielle` (en 605, fr 1 240) : 1 836 par `divergence_des_langues`
 (en 602, fr 1 234 : la jumelle est `partielle` avec une suffisante divergente) et 9 par `collision_de_soeurs` seule (en 3, fr 6). Au total, avec R1 à C13,
 2 220 `compilee` deviennent `partielle` (en 784, fr 1 436). C8 touche 11 lignes `compilee` (en 5, fr 6, dont deux ont aussi la divergence).
 
 **À signaler : l'extension ajoute des raisons à des lignes déjà `partielle`**, sans changer leur statut : `divergence_des_langues` figure sur 22 111
-lignes (1 254 sur l'index d'avant C1 à C9) et `collision_de_soeurs` sur 6 708 (65 avant). La plupart des `partielle` ont une suffisante, et une suffisante qui
+lignes (1 254 sur l'index après C1 à C9) et `collision_de_soeurs` sur 6 708 (65 avant). La plupart des `partielle` ont une suffisante, et une suffisante qui
 diffère de celle de la jumelle (union contre conjonction, relation d'un seul côté, nombre de variables) est fréquente. Ce volume de raisons ajoutées (hors
 statuts) dépasse mille lignes ; il est conforme au § 6.2 (« une `partielle` reçoit la raison en plus »).
 
 **Témoin hors ligne : 11D3279 en** (« 'Feiertagschristus', Christ with craftsman's tools ») était `compilee` ; il est maintenant `partielle` par
 `divergence_des_langues` : sa suffisante en est une conjonction, celle du français (`partielle` par `non_lie`) une union. C'est l'effet voulu du § 6.2 ; le
 témoin de R1 (le titre cité n'est pas exigé) reste vrai, et `non_couvert` n'y figure pas. Tous les autres témoins du § 7 sont conformes.
+
+### 7.2 Effet du § 6.3 (C10 au possesseur, R3 sur segments bruts, C11 coordonné), mesuré séparément
+
+Même procédure et même copie de la base. Résultats : `/home/user/donnees/etudes/compilation_A_1412/resultats/r1_c13_63/` (`SHA256SUMS`),
+comparés d'une part à l'index du § 7.1 (`index_apres_62.pl` : effet du seul § 6.3), d'autre part à l'index après C1 à C9 (`index_avant_C1_C9.pl` :
+effet cumulé, § 7, § 7.1 et § 7.2). Aucun détecteur en erreur ou en échec.
+
+Index après § 6.3 : `compilee` 11 249 (en 5 700, fr 5 549), `partielle` 53 685, `non_prise_en_charge` 16 101, `invalide` 359.
+
+**Interprétations retenues** (le § 6.3 est muet sur ces points ; ils sont écrits ici et dans l'en-tête de `fidelite.pl`) :
+- **C10, possesseur.** La proposition du possessif est celle du verbe (VERB) le plus proche au-dessus du nom possédé dans l'arbre de dépendances.
+  Les possesseurs sont ses mots `nsubj`, `nsubj:pass` ou `csubj` (autres que le possédé) et l'argument `agent` de l'événement que porte ce verbe,
+  chacun par sa variable (atomes qui portent son nom, lemme, forme, singulier, accents ôtés pour les noms propres). Si aucun possesseur n'a de variable autre
+  que celles du possédé (pas de verbe, pas de sujet, sujet pronominal sans atome, l'agent étant le possédé lui-même), le possesseur est le mot
+  racine du libellé s'il est un nom ou un nom propre (autre que le possédé) ; sinon le possessif n'est pas lié. Aucune fermeture par `meme`.
+  Un atome `relation` ou `role` entre la variable du possédé et celle du possesseur (dans un sens ou l'autre) lie ; rien d'autre.
+- **R3.** Seul le premier critère (préposition en tête de segment) passe aux segments bruts ; le second (complément of/de dans certains segments) reste
+  sur les segments joints, comme au § 7.
+- **C11.** Le déclencheur est la clé de subdivision de la notation (entre parenthèses) qui contient `&`, `AND` ou `ET` comme mot entier (ANDREW, AMAND
+  ne sont pas des coordinations), pour les branches individu et récit, quand la suffisante est une union de noms (nom à plusieurs clés ou `ou` de noms) ;
+  sans union, rien ne change.
+
+**Effet du seul § 6.3** (par rapport à l'index du § 7.1) : 109 `compilee` deviennent `partielle` (en 56, fr 53), toutes avec la même requête, le même
+type et la même famille, et des raisons prolongées. Par raison propre (ici la raison primaire, la première raison propre, est la seule raison nouvelle de la ligne) :
+
+| point | raison | en | fr | remarque |
+|---|---|---|---|---|
+| C10 | `possessif_non_lie` | 38 | 35 | scène 32 en / 33 fr, classe 6 en / 2 fr |
+| R3 | `coordination_non_resolue` | 0 | 1 | 45B54 fr (le jumeau anglais l'était déjà) |
+| C11 | `groupe_lu_comme_union` | 18 | 17 | récit 12 en / 12 fr, individu 6 en / 5 fr |
+| R5 | exception | | | aucun effet sur l'index (la morphologie est chargée) |
+
+L'estimation de la revue pour C10 (50 à 70) est dépassée de peu (73). Aucune de ces 109 lignes ne reçoit de raison de voisinage (C8, C9) en plus, ni n'en perd.
+
+**Invariant.** Aucune transition vers `compilee` (zéro). `compilee` restée `compilee` : 11 249, toutes inchangées (zéro modifiée). `partielle`, `non_prise_en_charge`,
+`invalide` : aucun changement de statut. 63 lignes `partielle` voient leurs raisons modifiées, requête inchangée : 18 gagnent `possessif_non_lie`
+ou `groupe_lu_comme_union` à la suite d'une raison de correction qu'elles portaient ; 45 gagnent une raison propre insérée avant celles qui existaient (les raisons de
+l'index sont triées : l'ensemble d'avant est contenu dans celui d'après, sans être un préfixe), dont 32 qui étaient `partielle` par `divergence_des_langues` ou
+`collision_de_soeurs` seule (C8, C9 se décident sur des compilations qui « seraient `compilee` », § 7) et 13 qui portaient déjà une raison propre. Aucune raison n'est perdue.
+Les raisons propres ajoutées à des lignes déjà non `compilee` : `possessif_non_lie` 56, `groupe_lu_comme_union` 9.
+
+**Effet cumulé** (par rapport à l'index après C1 à C9) : `compilee` 13 578 vers 11 249 ; 2 329 `compilee` deviennent `partielle` (en 840, fr 1 489) et aucune ne devient `compilee`.
+Par raison propre portée (lignes uniques, en / fr) : `possessif_non_lie` 142 / 171, `coordination_non_resolue` 39 / 69, `groupe_lu_comme_union` 33 / 35,
+`non_couvert` 34 / 2, `contexte_coupe` 3 / 4 ; par raison de voisinage portée : `divergence_des_langues` 617 / 1 289, `collision_de_soeurs` 5 / 6. En raison primaire
+(première raison propre ; sans raison propre : « voisinage seul ») : `possessif_non_lie` 140 / 169, `coordination_non_resolue` 39 / 69, `groupe_lu_comme_union` 33 / 35,
+`non_couvert` 34 / 2, `contexte_coupe` 3 / 4, voisinage seul 591 / 1 210 (`divergence_des_langues` 586 / 1 204 et `collision_de_soeurs` 5 / 6) ; les tableaux complets
+(par statut, raison propre, raison de voisinage, raison primaire, raison propre seule) sont dans `raisons_propres_voisinage.tsv` de chaque sous-dossier.
+Les raisons de voisinage ne sont pas une perte localisée dans la ligne (§ 6.3) : les bornes « raison seule » se lisent sur les raisons propres.
+
+**Témoins** (`temoins.tsv`). `partielle` obtenues : 94B231 en et fr, 71C1113 en et fr, 12C13(OSIRIS)681 en, 98B(NERO)52 en, 73F27221 en,
+11H(CHRISTOPHER)52 en, 45B54 fr, 11H(JOHN & PAUL) en et fr, 11H(CRISPIN & CRISPINIAN) en et fr, 11H(COSMAS & DAMIAN) en, 11H(CYRICUS & JULITTA) en,
+11H(GERVASE & PROTASE) fr. `compilee` conservées : 42B en et fr (possesseur lié), 11H(ANDREW) en et fr, 11H(AMAND) fr, 82A(ORLANDO) fr.
+Les autres témoins du § 7 et du § 7.1 sont inchangés (écart connu : 11D3279 en, `partielle` par `divergence_des_langues`, § 7.1).
+
+**À déclarer (mesuré, non corrigé).**
+- C12 se déclenche 17 fois sur le générique « one's » : sur les 29 `compilee` qui deviennent `partielle` par `non_couvert(one)` en anglais, 17 ont « one's » dans le
+  libellé (« killing one's father », « one's own… ») ; le « one » n'y est pas un numéral. Conservateur, accepté.
+- C13 se déclenche sur 71L13 par le « : » d'une référence biblique, qui est pris pour le « : » d'un contexte coupé ; hors critère, conservateur.
+- R3, second critère et C13 (complément « of ») : voir le § 7. Le pluriel d'un nom de subdivision n'est toujours pas reconnu (§ 6.2).
+- **R5, réalisé après décision de l'orchestrateur.** Les `catch(morphologie:..., _, fail)` de `definitions.pl` (l. 93, 205, 208, 316) et `sujets.pl` (l. 211, 269, 280) sont retirés :
+  un `catch(_, fail)` avale aussi toute autre erreur, morphologie chargée ou non, ce qui est un repli silencieux. Sans morphologie chargée et indexée, ces lectures lèvent l'exception
+  du § 6.1 par la garde `sujets:morphologie_exigee/0` (aussi appelée par `libelles_iconclass:verbe/1`, `gabarit_de_personnes/1`, `fidelite:possessifs_non_lies/4`,
+  `compiler/3` et `compiler_avec_voisins/3`, qui compile toujours la notation demandée, jamais d'échec silencieux) ; toute autre erreur se propage. Les 17 tests de spécification qui
+  lisaient sans morphologie (`test_compilateur` : 1 ; `test_analyse_corrigee_spec` : 16) chargent une morphologie minimale dans leur préparation, assertions inchangées. Aucun appelant hors
+  des tests ne dépendait de l'échec silencieux (`outils/` : `construire.pl` et `lire_libelles.pl` chargent la morphologie après WordNet, `compiler_definitions.pl`, `sites_c3.pl`,
+  `mesurer_moteur.pl` passent par `charger_base` ; `mesure.pl` ne lit que l'index). L'index n'est pas recompilé : sur 200 notations (une ligne sur 406 de l'index),
+  `compiler/3` avant et après le retrait rend des sorties identiques (`scripts/echantillon200.pl`, `ech_avant.txt`, `ech_apres.txt`).

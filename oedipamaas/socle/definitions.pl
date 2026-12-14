@@ -90,7 +90,10 @@ mots_de_parenthese(L, C, Us) :-
     split_string(C, " ,;:/", " ,;:/.()'", Ps), exclude(==(""), Ps, Ps1),
     findall(mot(W), ( member(P0, Ps1), atom_string(P, P0), \+ mot_ferme(P), alphabetique(P), \+ metalangage(P),
                       downcase_atom(P, Pm), lemme_simple(L, Pm, W) ), Us0), list_to_set(Us0, Us).
-lemme_simple(en, P, W) :- ( catch(morphologie:lemmes(P, n, [W|_]), _, fail) -> true ; W = P ), !.
+% R5 (§ 6.3) : les lemmes nominaux de la morphologie ; absente (non chargée ou non indexée) elle lève l'exception du § 6.1 (sujets:morphologie_exigee/0),
+% jamais un échec silencieux ; une autre erreur se propage
+lemmes_nom(Mot, Ls) :- sujets:morphologie_exigee, morphologie:lemmes(Mot, n, Ls).
+lemme_simple(en, P, W) :- ( lemmes_nom(P, [W|_]) -> true ; W = P ), !.
 lemme_simple(_, P, P).
 
 % --- Ce que la partie propre exige, par type -------------------------------------------------------------------------
@@ -202,10 +205,10 @@ lemme(M, L) :- ( nb_current(definitions_langue, La) -> true ; La = en ), lemme(L
 lemme(en, mot(_, F, L0, C, _, _, _, _, _), L) :- !,
     ( C == 'PROPN' -> L1 = F ; L1 = L0 ), downcase_atom(L1, L2),
     downcase_atom(F, Fm),
-    (   C == 'NOUN', catch(morphologie:lemmes(Fm, n, [L3|_]), _, fail), \+ wordnet:s(_, _, L2, n, _, _) -> L = L3
+    (   C == 'NOUN', lemmes_nom(Fm, [L3|_]), \+ wordnet:s(_, _, L2, n, _, _) -> L = L3
     ;   C == 'NOUN', sub_atom(L2, B, 1, A, '-'), A > 0, \+ sub_atom(L2, _, _, A, '-'),    % « dice-games » → dice-game
         sub_atom(L2, 0, B, _, Av), B1 is B + 1, sub_atom(L2, B1, A, 0, Ap),
-        catch(morphologie:lemmes(Ap, n, [Ap1|_]), _, fail), Ap1 \== Ap
+        lemmes_nom(Ap, [Ap1|_]), Ap1 \== Ap
     ->  atomic_list_concat([Av, Ap1], '-', L)
     ;   L = L2
     ).
@@ -313,7 +316,7 @@ nom_ou_connu(M) :- M = mot(_, F, _, _, _, _, _, _, _), ( mot_ferme(F) ; \+ alpha
 nom_ou_connu(M) :- nominal(M), !.
 nom_ou_connu(mot(_, F, _, C, _, _, _, _, _)) :-
     memberchk(C, ['VERB', 'ADJ', 'ADP', 'X', 'ADV', 'INTJ', 'NUM', 'SYM', 'DET', 'PRON']), downcase_atom(F, W),
-    ( catch(morphologie:lemmes(W, n, [_|_]), _, fail) -> true ; wordnet:s(_, _, W, n, _, _) ).
+    ( lemmes_nom(W, [_|_]) -> true ; wordnet:s(_, _, W, n, _, _) ).
 
 modificateurs(Avant, Apres, Ps) :-
     findall(W, ( member(M, Avant), M = mot(_, _, _, 'ADJ', _, _, _, _, _), lemme(M, W) ), P1),

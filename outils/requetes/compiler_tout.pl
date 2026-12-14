@@ -4,8 +4,9 @@
     (LIMITE : les LIMITE premières notations seulement, pour mesurer le temps). Comptes par statut sur la sortie
     d'erreur.
 
-    Les corrections conservatrices C1 à C7 sont dans requetes_iconclass:compiler/3 ; C8 et C9, qui comparent plusieurs compilations,
-    sont appliquées ici, sur l'ensemble (fidelite:corriger_voisinage/2). Voir docs/COMPILATION_CORRECTIONS_CONSERVATRICES.md.
+    Les corrections conservatrices C1 à C7, C10 et C11 (et R1 à R5, C12, C13) sont dans requetes_iconclass:compiler/3 ; C8 et C9, qui
+    comparent plusieurs compilations, sont appliquées ici, sur l'ensemble (fidelite:corriger_voisinage/2). Voir
+    docs/COMPILATION_CORRECTIONS_CONSERVATRICES.md. Sans morphologie la commande s'arrête (R5), elle ne produit pas d'index.
 
     Écrit aussi BASE/requetes_index.code.empreinte : le sha256 de l'index, de chaque fichier source du dépôt que ce programme a chargé
     et de chaque fichier de la base qu'il a lu (source_file/1, à la fin : socle/empreinte_code.pl). La commande refuse un index dont
@@ -21,6 +22,7 @@ main :-
     oedipamaas:charger_base(Base),
     forall(member(F, ['/ressources.qlf', '/libelles_lus', '/definitions_index']), ( atom_concat(Base, F, C), load_files(C, []) )),
     use_module(socle(requetes_iconclass)),
+    requetes_iconclass:controler_morphologie,                    % R5 : lève l'exception documentée si la morphologie manque
     findall(N-L, ( distinct(N, libelles_lus:partie(N, _, 1, _, _, _, _)), member(L, [en, fr]),
                    libelles_lus:partie(N, L, 1, _, _, _, _) ), Ps0),
     ( Opt = [Lim0|_] -> atom_number(Lim0, Lim), length(Ps, Lim), append(Ps, _, Ps0) ; Ps = Ps0 ),
