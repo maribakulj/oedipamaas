@@ -90,7 +90,10 @@ fermé : il accepte 1.0, 1.1 et 1.2, chacun avec sa forme.
   `retenus` suit l'ordre fixe `certifie`, `appui_lexical_direct`, `exploratoire`, `hors_usage`.
 - Le manifeste du lot dit aussi les omissions (amendement du 14/12) : ses comptes de statuts restent ceux des codes
   écrits, et il ajoute `codes_omis_par_usage: {classe: n}`, la somme des `omis` des documents du lot, ainsi que
-  `codes_appui_lexical_direct_sans_appui_lexical: n`.
+  `codes_appui_lexical_direct_sans_appui_lexical: n`. Précisions (14/12, après les tests de spécification) : les deux
+  champs sont toujours présents ; `codes_omis_par_usage` a une clé par classe non retenue dans au moins un document du
+  lot (valeur possiblement 0) et vaut `{}` si aucun document n'a l'option ; `codes_appui_lexical_direct_sans_appui_lexical`
+  compte, comme les statuts, les codes écrits seulement. Une ligne en erreur a `codes: null`.
 - Le validateur contrôle les règles de cohérence :
   - `certifie` ⇔ `exploitable` ;
   - `appui_lexical_direct` ⇒ statut `etabli` ou `conditionnel`, `complet`, classe `mot_egal_type` ;
