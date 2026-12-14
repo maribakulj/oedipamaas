@@ -1,4 +1,4 @@
-/*  La sortie du noyau 0.4 dans le protocole 1.1 (docs/INTEGRATION_NOYAU.md, § 3 ; docs/NOYAU_0_4.md, § 7) : les codes de
+/*  La sortie du noyau 0.4 dans le protocole 1.2 (docs/INTEGRATION_NOYAU.md, § 3 ; docs/NOYAU_0_4.md, § 7 ; docs/USAGES_SORTIE.md) : les codes de
     codage:coder/5, tels que le noyau les rend, en dicts JSON. Aucune logique de raisonnement : chaque champ est lu dans les structures du noyau (statut,
     détail, annexe, preuves) ou dans l'index des requêtes compilées (statut de compilation et ses raisons). Ce que le noyau
     ne fournit pas est dit « disponible: false », jamais reconstruit.
@@ -51,10 +51,15 @@
       - rejete_par_le_verificateur : les preuves rejetées sont restituées avec leur certification, comme les autres ;
         suffisante_mal_formee : les erreurs du compilateur ne sont pas restituées (aucune raison disponible) ;
       - modalite, alternative, portee, ambigu (T1/T2) : non fournies, disponible: false sur tout code non établi.
+    Les usages (protocole 1.2, docs/USAGES_SORTIE.md) : chaque code porte `usage` {classe, appui_lexical, raison, nature} et chaque
+    preuve `appui_lexical`. C'est un classement de présentation, calculé d'après la forme des preuves et le statut déjà établi ; il
+    ne change aucun champ existant (statut, preuves, hypothèses, exploitabilité, qualification, raisons) et ne rend jamais un code
+    exploitable. classe_d_une_preuve/2, classe_d_un_code/2 et usage_d_un_code/5 en sont le calcul.
     Les statuts que le protocole 1.0 ne sait pas écrire (conditionnel_par_derivation, qui demande l'option derivations(oui),
     jamais donnée par la commande) lèvent une erreur : pas de repli silencieux.
 */
-:- module(sortie_noyau, [ codes_vers_json/5, preuves_avant_interruption_json/3, qualification_du_noyau/1, kctx_de/3 ]).
+:- module(sortie_noyau, [ codes_vers_json/5, preuves_avant_interruption_json/3, qualification_du_noyau/1, kctx_de/3,
+                          classe_d_une_preuve/2, classe_d_un_code/2, usage_d_un_code/5 ]).
 :- encoding(utf8).
 :- use_module(library(lists)).
 :- use_module(library(apply)).
@@ -120,7 +125,24 @@ verdict_de(Verdicts, P, V) :- variant_sha1(P, H), memberchk(H-V, Verdicts).
 
 % --- Un code -----------------------------------------------------------------------------------------------------------
 
-un_code(Langue, r(Budget, Delai, EnRetard, Verdicts), DocComplet, K, Kversion, Usage, code(N, St, Det, annexe(Co, Ne)), J) :-
+% un_code/8 : le code du protocole 1.2 : celui du 1.1 (un_code_1_1/8, inchangé), auquel s'ajoutent usage (code) et appui_lexical (chaque
+% preuve) : rien d'autre ne change (USAGES_SORTIE § 1)
+un_code(Langue, Reg, DocComplet, K, Kversion, Usage, Code, J) :-
+    un_code_1_1(Langue, Reg, DocComplet, K, Kversion, Usage, Code, J0),
+    Code = code(_, St, Det, _),
+    preuves_du_detail(St, Det, Ps),
+    get_dict(satisfaction, J0, Sat0), get_dict(preuves, Sat0, PJs0),
+    maplist(avec_appui_lexical, Ps, PJs0, PJs),
+    classe_du_code_json(PJs, ClasseCode),
+    get_dict(exploitabilite, J0, Expl), get_dict(exploitable, Expl, Exploitable), get_dict(complet, J0, CodeComplet),
+    usage_d_un_code(St, Exploitable, CodeComplet, ClasseCode, UsageDuCode),
+    J = J0.put(satisfaction, Sat0.put(preuves, PJs)).put(usage, UsageDuCode).
+
+% avec_appui_lexical(+PreuveDuNoyau, +PreuveJson, -PreuveJson) : la classe de la preuve (USAGES_SORTIE § 2)
+avec_appui_lexical(P, PJ0, PJ) :-
+    classe_d_une_preuve(P, Classe), atom_string(Classe, Lex), PJ = PJ0.put(appui_lexical, Lex).
+
+un_code_1_1(Langue, r(Budget, Delai, EnRetard, Verdicts), DocComplet, K, Kversion, Usage, code(N, St, Det, annexe(Co, Ne)), J) :-
     ( St \== conditionnel_par_derivation -> true ; domain_error(statut_du_protocole_1_1, St) ),
     format(string(Notation), "~w", [N]),
     compilation(N, Langue, CompSt, CompRs, Famille),
@@ -280,6 +302,92 @@ hypothese_json(hyp(N, Ct), J) :- !,
     ).
 hypothese_json(H, _) :- domain_error(hypothese_du_noyau_0_4, H).
 
+% --- Les usages (protocole 1.2 ; docs/USAGES_SORTIE.md) --------------------------------------------------------------------------
+% Un classement de présentation, jamais un statut de vérité : il se lit dans les champs du code et ne les modifie pas.
+%
+% Le lien lexical d'un appui (§ 2) : un jugement j(C, A, appui(_, _, _, Lien)) d'une preuve dont le lien est chemin(W, Ch) (R2, la
+% lecture supposée), ou couverture(W, S0, Chs) (R1) ; la chaîne de la couverture est l'unique élément de Chs dont la tête est S0 (s'il
+% n'y en a pas exactement un : domain_error, jamais un repli). Les autres liens (cle/1, alias/2, egal, negation/6, contrainte/1) ne sont
+% pas lexicaux. La classe d'un appui lexical : mot_egal_type (un seul nœud, mêmes langues, W == T), direct (un seul nœud), inclusion
+% (deux nœuds ou plus). La classe d'une preuve est la pire de ses appuis, mot_egal_type > direct > inclusion ; sans appui lexical,
+% mot_egal_type (comme dans l'étude, règle b2 sur une liste vide). La classe d'un code est la meilleure de ses preuves acceptées ; null
+% sans preuve acceptée.
+
+% classe_d_une_preuve(+Preuve, -Classe) : Classe : mot_egal_type | direct | inclusion
+classe_d_une_preuve(preuve(_, Vs, _, _, Js, _), Classe) :-
+    must_be(list, Js),
+    (   Vs = [_, _, _, langues(LT, LQ)] -> true ; domain_error(versions_de_la_preuve, Vs) ),
+    findall(C, ( member(J, Js), J = j(_, A, appui(_, _, _, Lien)), lien_lexical(Lien, W, Ch),
+                 type_de_l_atome(A, T), classe_d_un_appui(Ch, LT, LQ, W, T, C) ),
+            Cs),
+    pire_classe(Cs, Classe).
+
+% lien_lexical(+Lien, -Mot, -Chaine) : réussit seulement pour un lien lexical
+lien_lexical(chemin(W, Ch), W, Ch).
+lien_lexical(couverture(W, S0, Chs), W, Ch) :-
+    must_be(list, Chs),
+    findall(C, ( member(C, Chs), C = [S0|_] ), Cs),
+    (   Cs = [Ch] -> true ; domain_error(couverture_sans_chaine_unique, couverture(W, S0, Chs)) ).
+
+type_de_l_atome(type(_, T), T) :- !.
+type_de_l_atome(genre(T), T) :- !.
+type_de_l_atome(propriete(_, T), T) :- !.
+type_de_l_atome(evenement(_, T), T) :- !.
+type_de_l_atome(relation(_, T, _), T) :- !.
+type_de_l_atome(A, _) :- domain_error(atome_d_un_appui_lexical, A).
+
+classe_d_un_appui([_], LT, LQ, W, T, Classe) :- !,
+    (   LT == LQ, W == T -> Classe = mot_egal_type ; Classe = direct ).
+classe_d_un_appui([_, _|_], _, _, _, _, inclusion) :- !.
+classe_d_un_appui(Ch, _, _, _, _, _) :- domain_error(chaine_d_un_appui_lexical, Ch).
+
+% la pire classe : mot_egal_type > direct > inclusion ; aucun appui lexical : mot_egal_type
+rang_de_classe(mot_egal_type, 0).
+rang_de_classe(direct, 1).
+rang_de_classe(inclusion, 2).
+pire_classe([], mot_egal_type) :- !.
+pire_classe(Cs, Classe) :- classe_extreme(Cs, max, Classe).
+classe_extreme(Cs, Sens, Classe) :-
+    findall(R-C, ( member(C, Cs), rang_de_classe(C, R) ), Ps),
+    (   Ps == [] -> domain_error(classes_d_appui_lexical, Cs) ; true ),
+    pairs_keys(Ps, Rs),
+    (   Sens == max -> max_list(Rs, Rx) ; min_list(Rs, Rx) ),
+    rang_de_classe(Classe, Rx).
+
+% classe_d_un_code(+ClassesDesPreuvesAcceptees, -Classe) : la meilleure ; null (l'atome) si aucune preuve n'est acceptée
+classe_d_un_code([], null) :- !.
+classe_d_un_code(Cs, Classe) :- classe_extreme(Cs, min, Classe).
+
+% la classe du code d'après ses preuves JSON : celles que le vérificateur a acceptées
+classe_du_code_json(PJs, Classe) :-
+    findall(C, ( member(PJ, PJs), get_dict(verificateur, PJ, "accepte"), get_dict(appui_lexical, PJ, S), atom_string(C, S) ), Cs),
+    classe_d_un_code(Cs, Classe).
+
+% usage_d_un_code(+Statut, +Exploitable, +Complet, +ClasseDuCode, -Usage) : les règles de USAGES_SORTIE § 3, dans l'ordre ; la première
+% qui vaut donne l'usage. Total : un statut qui n'est dans aucune liste de la spécification est un domain_error.
+usage_d_un_code(St, Exploitable, Complet, Classe, _{classe: Cl, appui_lexical: Lex, raison: Raison, nature: "presentation"}) :-
+    must_be(boolean, Exploitable), must_be(boolean, Complet),
+    (   memberchk(Classe, [null, mot_egal_type, direct, inclusion]) -> true ; domain_error(classe_d_appui_lexical, Classe) ),
+    (   Classe == null -> Lex = null ; atom_string(Classe, Lex) ),
+    (   memberchk(St, [etabli, conditionnel, etablissable, candidat,
+                       rejete_par_le_verificateur, incomplet, suffisante_ecartee, contradictoire, non_certifie, suffisante_mal_formee])
+    ->  true
+    ;   domain_error(statut_des_usages, St)
+    ),
+    (   Exploitable == true
+    ->  Cl = "certifie", Raison = "règle 1 : le code est exploitable"
+    ;   memberchk(St, [etabli, conditionnel]), Complet == true, Classe == mot_egal_type
+    ->  Cl = "appui_lexical_direct",
+        format(string(Raison), "règle 2 : statut ~w, code complet, appui lexical mot_egal_type", [St])
+    ;   memberchk(St, [etabli, conditionnel, etablissable, candidat]), Classe \== null
+    ->  Cl = "exploratoire", format(string(Raison), "règle 3 : statut ~w, au moins une preuve acceptée", [St])
+    ;   Cl = "hors_usage",
+        (   memberchk(St, [etabli, conditionnel, etablissable, candidat])
+        ->  format(string(Raison), "règle 4 : statut ~w, aucune preuve acceptée", [St])
+        ;   format(string(Raison), "règle 4 : statut ~w", [St])
+        )
+    ).
+
 % --- L'exploitabilité (§ 3 : les quatre dimensions) ----------------------------------------------------------------------
 % jamais exploitable : un statut autre qu'établi (un conditionnel, un établissable : la famille n'est pas justifiée), une
 % hypothèse (une connaissance non attestée ou contestée, ou un sens supposé), une compilation partielle, un code ou un document
@@ -372,4 +480,5 @@ preuves_avant_interruption_json(Verdicts, Entrees, Json) :-
 entree_avant_interruption(Verdicts, Mention, pi(N, Ps), _{notation: Notation, mention: Mention, preuves: PJs}) :-
     must_be(nonvar, N), format(string(Notation), "~w", [N]),
     ( Ps = [_|_], forall(member(P, Ps), P = preuve(_, _, _, _, _, _)) -> true ; domain_error(preuves, Ps) ),
-    maplist(preuve_json(Verdicts), Ps, PJs).
+    maplist(preuve_json(Verdicts), Ps, PJs0),
+    maplist(avec_appui_lexical, Ps, PJs0, PJs).

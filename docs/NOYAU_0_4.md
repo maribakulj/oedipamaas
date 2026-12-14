@@ -491,6 +491,9 @@ Champ facultatif : `versions.reglages.index_perime` (chaîne non vide), présent
 `OEDIPAMAAS_INDEX_PERIME=accepter`, une chaîne de la base (libelles_lus, definitions_index, requetes_index) que le code chargé n'a pas produite (la chaîne dit quels maillons et pourquoi) ; absent
 sinon. Un client qui ne le connaît pas l'ignore (champ ajouté : version mineure). Voir `docs/INSTALLATION.md`.
 
+Version 1.2 : la sortie ajoute par code un classement de présentation, `usage` (certifié, à appui lexical direct, exploratoire, hors
+usage), et par preuve `appui_lexical`, sans changer aucun champ ci-dessus ; voir `docs/USAGES_SORTIE.md` et `docs/INTEGRATION_NOYAU.md`, § 3.
+
 ## 8. Les tranches
 
 **Tranche 1** (langue, `fondement/2`, exhaustivité ; `sens`, `sous`, `inclus`).
