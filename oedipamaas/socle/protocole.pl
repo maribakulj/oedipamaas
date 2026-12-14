@@ -170,7 +170,7 @@ options_(D, Os, Ch, Msg) :-
         ;   get_dict(diagnostic, O, B), B \== null, \+ memberchk(B, [true, false])
         ->  Os = erreur, Ch = 'options.diagnostic', Msg = "booléen attendu"
         ;   get_dict(usages, O, U), U \== null, \+ usages_valides(U, _)
-        ->  Os = erreur, Ch = 'options.usages', Msg = "liste non vide de classes attendue (certifie, appui_lexical_direct, exploratoire, hors_usage)"
+        ->  Os = erreur, Ch = 'options.usages', Msg = "liste non vide de classes, chacune une fois, attendue (certifie, appui_lexical_direct, exploratoire, hors_usage)"
         ;   findall(K-V, ( member(K, [budget, delai_ms, diagnostic]), get_dict(K, O, V), V \== null ), Ps0),
             (   get_dict(usages, O, U), U \== null -> usages_valides(U, Us), Ps = [usages-Us|Ps0] ; Ps = Ps0 ),
             dict_pairs(Os, o, Ps)
@@ -178,12 +178,14 @@ options_(D, Os, Ch, Msg) :-
     ;   dict_pairs(Os, o, [])
     ), !.
 
-% l'option usages : une liste non vide de classes (chaînes) ; les classes retenues, sans doublon, dans l'ordre de présentation (atomes)
+% l'option usages : une liste non vide de classes (chaînes), sans classe répétée (amendement du 14/12 : pas de dédoublonnage implicite) ;
+% les classes retenues, dans l'ordre fixe de présentation (atomes)
 usages_valides(U, Us) :-
     is_list(U), U \== [],
     usages_de_sortie(Vs),
     forall(member(X, U), ( string(X), atom_string(A, X), memberchk(A, Vs) )),
-    findall(A, ( member(A, Vs), atom_string(A, S), memberchk(S, U) ), Us).     % dans l'ordre de présentation, sans doublon
+    msort(U, Tri), sort(U, Sans), length(Tri, N), length(Sans, N),            % aucune classe répétée
+    findall(A, ( member(A, Vs), atom_string(A, S), memberchk(S, U) ), Us).
 
 % --- Le validateur : des contrôles qui engendrent chacun leurs erreurs ---------------------------------------------------
 
@@ -870,8 +872,17 @@ coherence_document(D, E) :-
 % --- Le manifeste ------------------------------------------------------------------------------------------------------------
 
 manifeste(D, E) :-
-    objet('', D, [protocole, raisonneur, versions, entree, documents, erreurs, incomplets, lignes_vides, codes, duree_s,
-                  couts_ms, sha256_sortie], [], E).
+    Base = [protocole, raisonneur, versions, entree, documents, erreurs, incomplets, lignes_vides, codes, duree_s,
+            couts_ms, sha256_sortie],
+    % 1.2 (amendement du 14/12) : le nombre de codes écrits appui_lexical_direct sans appui lexical, et la somme des omis par classe des
+    % documents du lot (codes_omis_par_usage, {} si aucun document n'a l'option usages) : toujours écrits
+    (   depuis_1_2(D)
+    ->  append(Base, [codes_appui_lexical_direct_sans_appui_lexical, codes_omis_par_usage], Obl), Fac = []
+    ;   Obl = Base, Fac = []
+    ),
+    objet('', D, Obl, Fac, E).
+manifeste(D, E) :- depuis_1_2(D), enfant('', D, codes_appui_lexical_direct_sans_appui_lexical, entier_positif_ou_nul, E).
+manifeste(D, E) :- depuis_1_2(D), enfant('', D, codes_omis_par_usage, c_omis_du_lot, E).
 manifeste(D, E) :- enfant('', D, protocole, c_protocole, E).
 manifeste(D, E) :- enfant('', D, raisonneur, c_raisonneur(D), E).
 manifeste(D, E) :- enfant('', D, versions, c_versions(D), E).
@@ -892,6 +903,14 @@ c_comptes(Ch, X, E) :-
     (   \+ is_dict(X) -> err(Ch, "objet attendu", E)
     ;   get_dict(K, X, V), sous(Ch, K, C),
         (   \+ ( statuts_noyau(Ss), atom_string(A, K), memberchk(A, Ss) ) -> err(C, "statut inconnu du noyau", E)
+        ;   entier_positif_ou_nul(C, V, E)
+        )
+    ).
+% codes_omis_par_usage : un entier >= 0 par classe d'usage non retenue dans au moins un document du lot (la somme de leurs omis) ; {} si aucun
+c_omis_du_lot(Ch, X, E) :-
+    (   \+ is_dict(X) -> err(Ch, "objet attendu", E)
+    ;   get_dict(K, X, V), sous(Ch, K, C),
+        (   \+ ( atom_string(K, KS), memberchk(KS, ["certifie", "appui_lexical_direct", "exploratoire", "hors_usage"]) ) -> err(C, "classe d'usage inconnue", E)
         ;   entier_positif_ou_nul(C, V, E)
         )
     ).

@@ -59,7 +59,8 @@
     jamais donnée par la commande) lèvent une erreur : pas de repli silencieux.
 */
 :- module(sortie_noyau, [ codes_vers_json/5, preuves_avant_interruption_json/3, qualification_du_noyau/1, kctx_de/3,
-                          classe_d_une_preuve/2, classe_d_un_code/2, usage_d_un_code/5 ]).
+                          classe_d_une_preuve/2, classe_d_un_code/2, usage_d_un_code/5, usage_d_un_code/6,
+                          usage_sans_appui_lexical/1 ]).
 :- encoding(utf8).
 :- use_module(library(lists)).
 :- use_module(library(apply)).
@@ -134,8 +135,9 @@ un_code(Langue, Reg, DocComplet, K, Kversion, Usage, Code, J) :-
     get_dict(satisfaction, J0, Sat0), get_dict(preuves, Sat0, PJs0),
     maplist(avec_appui_lexical, Ps, PJs0, PJs),
     classe_du_code_json(PJs, ClasseCode),
+    sans_appui_lexical_accepte(Ps, PJs, SansAppui),
     get_dict(exploitabilite, J0, Expl), get_dict(exploitable, Expl, Exploitable), get_dict(complet, J0, CodeComplet),
-    usage_d_un_code(St, Exploitable, CodeComplet, ClasseCode, UsageDuCode),
+    usage_d_un_code(St, Exploitable, CodeComplet, ClasseCode, SansAppui, UsageDuCode),
     J = J0.put(satisfaction, Sat0.put(preuves, PJs)).put(usage, UsageDuCode).
 
 % avec_appui_lexical(+PreuveDuNoyau, +PreuveJson, -PreuveJson) : la classe de la preuve (USAGES_SORTIE § 2)
@@ -314,13 +316,23 @@ hypothese_json(H, _) :- domain_error(hypothese_du_noyau_0_4, H).
 % sans preuve acceptée.
 
 % classe_d_une_preuve(+Preuve, -Classe) : Classe : mot_egal_type | direct | inclusion
-classe_d_une_preuve(preuve(_, Vs, _, _, Js, _), Classe) :-
+classe_d_une_preuve(P, Classe) :-
+    classes_des_appuis_lexicaux(P, Cs),
+    pire_classe(Cs, Classe).
+
+% classes_des_appuis_lexicaux(+Preuve, -Classes) : la classe de chacun de ses appuis lexicaux ([] : aucun appui lexical)
+classes_des_appuis_lexicaux(preuve(_, Vs, _, _, Js, _), Cs) :-
     must_be(list, Js),
     (   Vs = [_, _, _, langues(LT, LQ)] -> true ; domain_error(versions_de_la_preuve, Vs) ),
     findall(C, ( member(J, Js), J = j(_, A, appui(_, _, _, Lien)), lien_lexical(Lien, W, Ch),
                  type_de_l_atome(A, T), classe_d_un_appui(Ch, LT, LQ, W, T, C) ),
-            Cs),
-    pire_classe(Cs, Classe).
+            Cs).
+
+% sans_appui_lexical_accepte(+PreuvesDuNoyau, +PreuvesJson, -Booleen) : true si le code a au moins une preuve acceptée par le
+% vérificateur et qu'aucune de ses preuves acceptées n'a d'appui lexical (la classe mot_egal_type y vaut par défaut)
+sans_appui_lexical_accepte(Ps, PJs, Sans) :-
+    findall(Cs, ( nth1(I, PJs, PJ), get_dict(verificateur, PJ, "accepte"), nth1(I, Ps, P), classes_des_appuis_lexicaux(P, Cs) ), Acceptees),
+    (   Acceptees \== [], forall(member(Cs, Acceptees), Cs == []) -> Sans = true ; Sans = false ).
 
 % lien_lexical(+Lien, -Mot, -Chaine) : réussit seulement pour un lien lexical
 lien_lexical(chemin(W, Ch), W, Ch).
@@ -365,8 +377,13 @@ classe_du_code_json(PJs, Classe) :-
 
 % usage_d_un_code(+Statut, +Exploitable, +Complet, +ClasseDuCode, -Usage) : les règles de USAGES_SORTIE § 3, dans l'ordre ; la première
 % qui vaut donne l'usage. Total : un statut qui n'est dans aucune liste de la spécification est un domain_error.
-usage_d_un_code(St, Exploitable, Complet, Classe, _{classe: Cl, appui_lexical: Lex, raison: Raison, nature: "presentation"}) :-
-    must_be(boolean, Exploitable), must_be(boolean, Complet),
+usage_d_un_code(St, Exploitable, Complet, Classe, Usage) :-
+    usage_d_un_code(St, Exploitable, Complet, Classe, false, Usage).
+
+% usage_d_un_code/6 : SansAppuiLexical vaut true quand aucune preuve acceptée du code n'a d'appui lexical : la raison d'un usage
+% appui_lexical_direct le dit alors en clair (USAGES_SORTIE § 2, amendement du 14/12) ; le manifeste du lot compte ces codes
+usage_d_un_code(St, Exploitable, Complet, Classe, SansAppuiLexical, _{classe: Cl, appui_lexical: Lex, raison: Raison, nature: "presentation"}) :-
+    must_be(boolean, Exploitable), must_be(boolean, Complet), must_be(boolean, SansAppuiLexical),
     (   memberchk(Classe, [null, mot_egal_type, direct, inclusion]) -> true ; domain_error(classe_d_appui_lexical, Classe) ),
     (   Classe == null -> Lex = null ; atom_string(Classe, Lex) ),
     (   memberchk(St, [etabli, conditionnel, etablissable, candidat,
@@ -378,7 +395,11 @@ usage_d_un_code(St, Exploitable, Complet, Classe, _{classe: Cl, appui_lexical: L
     ->  Cl = "certifie", Raison = "règle 1 : le code est exploitable"
     ;   memberchk(St, [etabli, conditionnel]), Complet == true, Classe == mot_egal_type
     ->  Cl = "appui_lexical_direct",
-        format(string(Raison), "règle 2 : statut ~w, code complet, appui lexical mot_egal_type", [St])
+        (   SansAppuiLexical == true
+        ->  raison_sans_appui_lexical(Mention),
+            format(string(Raison), "règle 2 : statut ~w, code complet, appui lexical mot_egal_type par défaut : ~s", [St, Mention])
+        ;   format(string(Raison), "règle 2 : statut ~w, code complet, appui lexical mot_egal_type", [St])
+        )
     ;   memberchk(St, [etabli, conditionnel, etablissable, candidat]), Classe \== null
     ->  Cl = "exploratoire", format(string(Raison), "règle 3 : statut ~w, au moins une preuve acceptée", [St])
     ;   Cl = "hors_usage",
@@ -387,6 +408,13 @@ usage_d_un_code(St, Exploitable, Complet, Classe, _{classe: Cl, appui_lexical: L
         ;   format(string(Raison), "règle 4 : statut ~w", [St])
         )
     ).
+
+% la mention de la raison quand aucune preuve acceptée n'a d'appui lexical ; usage_sans_appui_lexical/1 la reconnaît (le manifeste
+% du lot compte les codes qui la portent : l'usage est un schéma fermé, la raison est le seul endroit où la sortie le dit)
+raison_sans_appui_lexical("aucune preuve acceptée n'a d'appui lexical (preuve par clé, alias ou égalité)").
+usage_sans_appui_lexical(Usage) :-
+    get_dict(classe, Usage, "appui_lexical_direct"), get_dict(raison, Usage, R),
+    raison_sans_appui_lexical(M), sub_string(R, _, _, 0, M).
 
 % --- L'exploitabilité (§ 3 : les quatre dimensions) ----------------------------------------------------------------------
 % jamais exploitable : un statut autre qu'établi (un conditionnel, un établissable : la famille n'est pas justifiée), une

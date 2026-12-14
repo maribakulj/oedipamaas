@@ -1093,6 +1093,11 @@ manifeste_du_lot(Ctx, Vs, Entree, Sortie, Lignes, Vides, ChargementMs, Duree, M)
     findall(S, ( member(L, Ls), get_dict(codes, L, Cs), is_list(Cs), member(C, Cs), S0 = C.satisfaction.statut, atom_string(S, S0) ), Ss0),
     msort(Ss0, Ss1), clumped(Ss1, Ss2),
     dict_pairs(Comptes, codes, Ss2),
+    % protocole 1.2 : les codes écrits d'usage appui_lexical_direct dont aucune preuve acceptée n'a d'appui lexical (la raison de leur usage
+    % le dit) ; et la somme de leurs omis par classe (codes_omis_par_usage : {} si aucun document du lot n'a l'option usages)
+    aggregate_all(count, ( member(L, Ls), get_dict(codes, L, Cs2), is_list(Cs2), member(C2, Cs2), get_dict(usage, C2, U2),
+                           usage_sans_appui_lexical(U2) ), SansAppui),
+    omis_du_lot(Ls, OmisLot),
     findall(P-Agg, ( phases_couts(Phs), member(P, Phs), agregat_phase(P, Lignes, Agg) ), Aggs),
     dict_pairs(Couts0, couts, Aggs), Couts = Couts0.put(chargement, ChargementMs),
     read_file_to_string(Sortie, Out, [encoding(utf8)]), crypto_data_hash(Out, H, [algorithm(sha256)]),
@@ -1106,7 +1111,17 @@ manifeste_du_lot(Ctx, Vs, Entree, Sortie, Lignes, Vides, ChargementMs, Duree, M)
     ;   Vm = Vs
     ),
     M = _{protocole: P0, raisonneur: Rn, versions: Vm, entree: ES, documents: N, erreurs: Ne, incomplets: Ni,
-          lignes_vides: Vides, codes: Comptes, duree_s: Duree, couts_ms: Couts, sha256_sortie: H}.
+          lignes_vides: Vides, codes: Comptes, duree_s: Duree, couts_ms: Couts, sha256_sortie: H,
+          codes_appui_lexical_direct_sans_appui_lexical: SansAppui}.put(OmisLot).
+
+% omis_du_lot(+Lignes, -Dict) : _{codes_omis_par_usage: {classe: n}}, toujours écrit : la somme des `omis` des documents du lot, une clé par
+% classe non retenue dans au moins un document (sa valeur peut être 0), dans l'ordre de présentation ; {} si aucun document du lot n'a
+% l'option usages (USAGES_SORTIE § 4, précisé le 14/12)
+omis_du_lot(Ls, _{codes_omis_par_usage: Somme}) :-
+    findall(O, ( member(L, Ls), get_dict(usages_filtres, L, F), get_dict(omis, F, O) ), Os),
+    usages_de_sortie(Tous),
+    findall(A-N, ( member(A, Tous), findall(V, ( member(O, Os), get_dict(A, O, V) ), Vs), Vs \== [], sum_list(Vs, N) ), Ps),
+    dict_pairs(Somme, omis, Ps).
 
 % les agrégats d'une phase sur les documents mesurés (les documents sans erreur) : somme, moyenne, médiane, max
 agregat_phase(P, Lignes, Agg) :-

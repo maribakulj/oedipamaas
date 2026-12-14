@@ -21,6 +21,14 @@
       validateur          § 4 : documents 1.0, 1.1, 1.2 ; schéma fermé ; règles de cohérence ; usages_filtres ;
       option_usages       § 4 : l'option d'entrée `usages` (protocole:lire_entree/3) ;
       generatif           § 2 et § 3 : cas tirés au hasard, calcul de référence écrit ici d'après la spécification.
+    Amendements du 14/12 (commit d98c530 de docs/USAGES_SORTIE.md) :
+      option_usages (fin)            une classe répétée (adjacente ou non) : champ_invalide, options.usages ;
+      raison_sans_appui_lexical      la raison d'un usage appui_lexical_direct dit l'absence d'appui lexical quand aucune preuve
+                                     acceptée n'en a (critère de mention, sans phrase figée) ; générateur à graine ;
+      omis_de_bout_en_bout           par la commande (base, UDPipe et modèles requis, sinon sauté) : la somme des omis est le nombre
+                                     de codes non écrits (contrôle que le validateur ne peut pas faire), le manifeste du lot
+                                     (codes_omis_par_usage, codes_appui_lexical_direct_sans_appui_lexical, comptes de statuts des
+                                     codes écrits), une ligne en erreur ne porte pas usages_filtres.
     Graine : OEDIPAMAAS_GRAINE_USAGES (défaut 20261214) ; nombre de cas : OEDIPAMAAS_CAS_USAGES (défaut 300).
 
     Points que la spécification laisse ouverts (voir le rapport) : le contrôle « la somme des omis est le nombre de codes non
@@ -997,7 +1005,176 @@ test(une_option_budget_fautive_reste_refusee_avec_usages_valide) :-
     D = _{id: "o1", texte: "Un lion.", langue: "fr", options: _{budget: 0, usages: ["certifie"]}},
     protocole:lire_entree(D, R, description), assertion(R = erreur(champ_invalide, 'options.budget', _)).
 
+% --- amendement du 14/12 (§ 4) : une classe répétée rend champ_invalide (options.usages) ; pas de dédoublonnage implicite ---
+
+test(une_classe_repetee_est_refusee_repetition_simple,
+     [forall(member(L, [["certifie", "certifie"], ["exploratoire", "exploratoire"], ["hors_usage", "hors_usage"],
+                        ["appui_lexical_direct", "appui_lexical_direct"],
+                        ["exploratoire", "exploratoire", "exploratoire"]]))]) :-
+    entree_avec(L, D), protocole:lire_entree(D, R, description), assertion(R = erreur(champ_invalide, 'options.usages', _)).
+
+test(une_classe_repetee_est_refusee_repetition_non_adjacente,
+     [forall(member(L, [["certifie", "exploratoire", "certifie"],
+                        ["hors_usage", "certifie", "appui_lexical_direct", "hors_usage"],
+                        ["certifie", "appui_lexical_direct", "exploratoire", "hors_usage", "certifie"],
+                        ["exploratoire", "certifie", "exploratoire", "hors_usage"]]))]) :-
+    entree_avec(L, D), protocole:lire_entree(D, R, description), assertion(R = erreur(champ_invalide, 'options.usages', _)).
+
+test(la_repetition_est_refusee_avec_d_autres_options_valides) :-
+    D = _{id: "o1", texte: "Un lion.", langue: "fr", options: _{budget: 100, diagnostic: true, usages: ["certifie", "certifie"]}},
+    protocole:lire_entree(D, R, description), assertion(R = erreur(champ_invalide, 'options.usages', _)).
+
+test(contre_epreuve_les_quatre_classes_distinctes_dans_tous_les_ordres_sont_acceptees,
+     [forall(member(L, [["hors_usage", "exploratoire", "appui_lexical_direct", "certifie"],
+                        ["exploratoire", "certifie", "hors_usage", "appui_lexical_direct"],
+                        ["appui_lexical_direct", "hors_usage", "certifie", "exploratoire"]]))]) :-
+    entree_avec(L, D), protocole:lire_entree(D, R, description), assertion(R = ok(_)).
+
 :- end_tests(option_usages).
+
+% ------------------------------------------------------------------------------------------------------------------
+% § 2 et § 4 (amendement du 14/12, après revue) : la `raison` d'un usage `appui_lexical_direct` dit l'absence d'appui lexical quand
+% aucune preuve acceptée du code n'a d'appui lexical (par exemple une preuve par la seule clé d'un nom).
+%
+% Critère retenu (la spécification ne fige pas la phrase) : la raison, mise en minuscules, sans accents et sans « _ », contient
+% « appui lexical » avec, dans les 40 caractères qui précèdent ou qui suivent, un marqueur de négation ou d'absence : aucun
+% (aucun, aucune), sans, absen (absence, absent), « pas d » (pas d'appui, pas de), « n'a pas ». Il est robuste aux tournures
+% (« aucun appui lexical », « sans appui lexical », « absence d'appui lexical », « aucune preuve acceptée n'a d'appui lexical »,
+% « appui lexical : aucun »), et il ne se déclenche pas sur la raison ordinaire (« règle 2 : …, appui lexical mot_egal_type »),
+% ce que la contre-épreuve vérifie. La présence de la mention est donc testée, jamais le texte exact.
+
+sans_accent(C0, C) :- ( sub_atom('éèêëàâäîïôöûùüç’', I, 1, _, A), char_code(A, C0) -> sub_atom('eeeeaaaiioouuuc''', I, 1, _, B), char_code(B, C) ; C = C0 ).
+
+normalise(T, N) :-
+    text_to_string(T, S0), string_lower(S0, S1), string_codes(S1, Cs0), maplist(sans_accent, Cs0, Cs1),
+    maplist([C0, C]>>( C0 == 0'_ -> C = 0'\s ; C = C0 ), Cs1, Cs), atom_codes(N, Cs).
+
+marqueur_d_absence(M) :- member(M, [aucun, sans, absen, 'pas d', 'n''a pas']).
+
+% dit_absence_d_appui_lexical(+Raison) : réussit si la raison mentionne l'absence d'appui lexical (critère ci-dessus)
+dit_absence_d_appui_lexical(Raison) :-
+    normalise(Raison, N), atom_length(N, Len),
+    sub_atom(N, B, 13, _, 'appui lexical'),
+    B0 is max(0, B - 40), LB is B - B0, sub_atom(N, B0, LB, _, Avant),
+    Ap is B + 13, LA is min(40, Len - Ap), sub_atom(N, Ap, LA, _, Apres),
+    marqueur_d_absence(M), ( sub_atom(Avant, _, _, _, M) ; sub_atom(Apres, _, _, _, M) ), !.
+
+% la préparation : des preuves avec leur verdict -> le code traduit
+preuve_de(Id, Classe, P) :- ( Classe == aucun ; memberchk(Classe, [mot_egal_type, direct, inclusion]) ), !, preuve_de_classe(Id, Classe, P).
+preuve_de(Id, Nom, P) :- jug_non_lexical(Nom, J), preuve_u(Id, fr-fr, [J], [], P).
+
+% usage_des(+PVs, +Statut, +KCu, -J) : PVs : [Id-Classe-Verdict] ; le code est complet
+usage_des(PVs, St, KCu, J) :-
+    findall(P-V, ( member(Id-Cl-Vd, PVs), preuve_de(Id, Cl, P),
+                   ( Vd == absent -> V = none ; atom_string(Vd, VS), verdict_note(P, VS, V) ) ), PVl),
+    pairs_keys(PVl, Ps), pairs_values(PVl, Vs0), exclude(==(none), Vs0, Vds),
+    code_u(1, St, Ps, complet, C), kc(KCu, KC), traduire([C], Vds, KC, [J]).
+
+sans_appui_lexical_cas([aucun | Ns]) :- non_lexicaux(Ns).
+
+:- begin_tests(raison_sans_appui_lexical).
+
+test(le_critere_reconnait_les_tournures_d_absence,
+     [forall(member(R, ["aucun appui lexical", "règle 2 : sans appui lexical", "Absence d'appui lexical",
+                        "règle 2 : statut conditionnel, code complet, aucune preuve acceptée n'a d'appui lexical",
+                        "règle 2 : appui_lexical : aucun", "règle 2 : pas d'appui lexical (preuve par la clé d'un nom)",
+                        "règle 2 : l'appui lexical est absent"]))]) :-
+    assertion(dit_absence_d_appui_lexical(R)).
+
+test(le_critere_ne_reconnait_pas_la_raison_ordinaire,
+     [forall(member(R, ["règle 2 : statut conditionnel, code complet, appui lexical mot_egal_type",
+                        "règle 2 : statut etabli, code complet, appui lexical mot_egal_type",
+                        "règle 3 : statut conditionnel, au moins une preuve acceptée", ""]))]) :-
+    assertion(\+ dit_absence_d_appui_lexical(R)).
+
+% un code sans aucun appui lexical (preuve vide, ou par une clé, un alias, une égalité, une négation, une contrainte)
+test(la_raison_dit_l_absence_d_appui_lexical,
+     [forall(( member(St, [conditionnel, etabli]), sans_appui_lexical_cas(Ns), member(N, Ns) ))]) :-
+    usage_des([p1-N-accepte], St, tests, J),
+    classe_usage(J, U), assertion(U == appui_lexical_direct),
+    al_usage(J, A), assertion(A == mot_egal_type),
+    lire(J, [usage, raison], R), assertion(dit_absence_d_appui_lexical(R)).
+
+% la contre-épreuve : avec un appui lexical, la raison ne dit rien de tel
+test(la_raison_ne_dit_pas_l_absence_quand_une_preuve_acceptee_a_un_appui_lexical, [forall(member(St, [conditionnel, etabli]))]) :-
+    usage_des([p1-mot_egal_type-accepte], St, tests, J),
+    classe_usage(J, U), assertion(U == appui_lexical_direct),
+    lire(J, [usage, raison], R), assertion(\+ dit_absence_d_appui_lexical(R)).
+
+test(la_raison_differe_selon_la_presence_d_un_appui_lexical) :-
+    usage_des([p1-aucun-accepte], conditionnel, tests, J0), usage_des([p1-mot_egal_type-accepte], conditionnel, tests, J1),
+    lire(J0, [usage, raison], R0), lire(J1, [usage, raison], R1), assertion(R0 \== R1).
+
+% limite : plusieurs preuves acceptées, l'une avec un appui lexical, l'autre sans : « aucune preuve acceptée n'a d'appui » est faux
+test(une_seule_preuve_acceptee_avec_appui_lexical_suffit_a_ne_rien_dire,
+     [forall(member(PVs, [ [p1-aucun-accepte, p2-mot_egal_type-accepte], [p1-mot_egal_type-accepte, p2-aucun-accepte],
+                           [p1-cle-accepte, p2-mot_egal_type-accepte], [p1-aucun-accepte, p2-cle-accepte, p3-mot_egal_type-accepte] ]))]) :-
+    usage_des(PVs, conditionnel, tests, J),
+    classe_usage(J, U), assertion(U == appui_lexical_direct),
+    lire(J, [usage, raison], R), assertion(\+ dit_absence_d_appui_lexical(R)).
+
+% limite : plusieurs preuves acceptées, aucune avec un appui lexical
+test(plusieurs_preuves_acceptees_sans_appui_lexical_la_raison_le_dit,
+     [forall(member(PVs, [ [p1-aucun-accepte, p2-aucun-accepte], [p1-cle-accepte, p2-alias-accepte],
+                           [p1-aucun-accepte, p2-egal-accepte, p3-negation-accepte] ]))]) :-
+    usage_des(PVs, conditionnel, tests, J),
+    classe_usage(J, U), assertion(U == appui_lexical_direct),
+    lire(J, [usage, raison], R), assertion(dit_absence_d_appui_lexical(R)).
+
+% seules les preuves acceptées comptent : « aucune preuve acceptée du code n'a d'appui lexical »
+test(une_preuve_rejetee_avec_appui_lexical_ne_compte_pas) :-
+    usage_des([p1-aucun-accepte, p2-mot_egal_type-rejete], conditionnel, tests, J),
+    classe_usage(J, U), assertion(U == appui_lexical_direct),
+    lire(J, [usage, raison], R), assertion(dit_absence_d_appui_lexical(R)).
+
+test(une_preuve_non_verifiee_avec_appui_lexical_ne_compte_pas) :-
+    usage_des([p1-cle-accepte, p2-mot_egal_type-non_verifie], conditionnel, tests, J),
+    classe_usage(J, U), assertion(U == appui_lexical_direct),
+    lire(J, [usage, raison], R), assertion(dit_absence_d_appui_lexical(R)).
+
+test(une_preuve_rejetee_sans_appui_lexical_ne_change_rien) :-
+    usage_des([p1-mot_egal_type-accepte, p2-aucun-rejete], conditionnel, tests, J),
+    classe_usage(J, U), assertion(U == appui_lexical_direct),
+    lire(J, [usage, raison], R), assertion(\+ dit_absence_d_appui_lexical(R)).
+
+% l'invariant du § 1 : dire l'absence ne change ni le statut, ni les hypothèses, ni l'exploitabilité, ni la classe
+test(dire_l_absence_ne_change_ni_le_statut_ni_l_exploitabilite) :-
+    usage_des([p1-cle-accepte], conditionnel, tests, J),
+    lire(J, [satisfaction, statut], S0), txt(S0, S), assertion(S == conditionnel),
+    lire(J, [exploitabilite, exploitable], Ex), assertion(Ex == false),
+    lire(J, [usage, nature], Na), txt(Na, Nat), assertion(Nat == presentation),
+    al_preuves(J, As), assertion(As == [mot_egal_type]).
+
+% le validateur ne distingue pas la raison : une raison libre reste conforme (§ 4 : « en clair »)
+test(la_raison_est_un_texte_non_vide_meme_sans_appui_lexical) :-
+    usage_des([p1-aucun-accepte], conditionnel, tests, J),
+    lire(J, [usage, raison], R), assertion(( string(R) ; atom(R) )), assertion(R \== ""), assertion(R \== '').
+
+% généralisation : sur des codes tirés au hasard (graine OEDIPAMAAS_GRAINE_USAGES), la raison d'un appui_lexical_direct dit
+% l'absence si et seulement si aucune preuve acceptée n'a de jugement lexical (chemin ou couverture) ; la référence est écrite ici
+test(general_la_raison_dit_l_absence_si_et_seulement_si_aucune_preuve_acceptee_n_a_d_appui_lexical) :-
+    graine(G), set_random(seed(G)), nombre_de_cas(N), kc(tests, KC), nb_setval(usages_vus, 0),
+    forall(between(1, N, I), verifie_raison_alea(G, I, KC)),
+    nb_getval(usages_vus, Vus),
+    assertion(Vus > 0).                       % contrôle du générateur : des codes appui_lexical_direct ont bien été tirés
+
+verifie_raison_alea(G, I, KC) :-
+    code_alea(I, Code, Vds), Code = code(_, St0, Det, _),
+    ( memberchk(St0, [etabli, conditionnel, etablissable, candidat, rejete_par_le_verificateur]) -> Ps = Det ; Ps = [] ),
+    traduire([Code], Vds, KC, [J]),
+    (   classe_usage(J, appui_lexical_direct)
+    ->  nb_getval(usages_vus, V0), V1 is V0 + 1, nb_setval(usages_vus, V1),
+        findall(P, ( member(P, Ps), variant_sha1(P, H), memberchk(H-"accepte", Vds) ), Acc),
+        % AbsenceAttendue : aucune preuve acceptée n'a de jugement lexical
+        ( member(preuve(_, _, _, _, Js, _), Acc), member(Jg, Js), lexical_ref(Jg) -> Attendue = false ; Attendue = true ),
+        lire(J, [usage, raison], R),
+        ( dit_absence_d_appui_lexical(R) -> Dite = true ; Dite = false ),
+        (   Dite == Attendue -> true
+        ;   format(user_error, "graine ~w, cas ~w : la raison ~q (absence dite : ~w, attendue : ~w)~n~q~n", [G, I, R, Dite, Attendue, Code]),
+            fail )
+    ;   true ).
+
+:- end_tests(raison_sans_appui_lexical).
 
 % ------------------------------------------------------------------------------------------------------------------
 % Générateur : des codes de petite taille, tirés au hasard. Le calcul de référence est écrit ici d'après § 2 et § 3.
@@ -1131,3 +1308,224 @@ test(general_l_ordre_est_conserve_sur_des_lots_aleatoires) :-
              (   Ns == Att -> true ; format(user_error, "graine ~w, lot ~w : ordre ~w, attendu ~w~n", [G, I, Ns, Att]), fail ) )).
 
 :- end_tests(generatif).
+
+% ------------------------------------------------------------------------------------------------------------------
+% § 4 de bout en bout (amendements du 14/12, après revue) : par la commande publique (--entree, --sortie ; le manifeste est
+% SORTIE.manifeste.json). Ces tests demandent la base, UDPipe et ses modèles (OEDIPAMAAS_BASE, OEDIPAMAAS_UDPIPE,
+% OEDIPAMAAS_MODELES) ; sinon ils sont sautés, comme ceux de test_usages.pl. Ils portent trois propriétés :
+%   (a) la règle « la somme des omis est le nombre de codes non écrits » : le validateur ne peut pas la décider d'après le seul
+%       document (§ 4), elle est donc contrôlée ici en comparant chaque document filtré au même document sans option (même texte,
+%       même langue : le calcul est déterministe), c'est-à-dire d'après le calcul sans filtre, pas d'après les `omis` écrits ;
+%   (b) le manifeste du lot : `codes_omis_par_usage` est la somme des `omis` des documents du lot, `codes` reste le compte des
+%       statuts des codes écrits, `codes_appui_lexical_direct_sans_appui_lexical` est un entier ;
+%   (c) une ligne en erreur ne porte pas `usages_filtres`.
+
+usages_classes([certifie, appui_lexical_direct, exploratoire, hors_usage]).    % l'ordre fixe de `retenus` (§ 4)
+
+racine_u(R) :- dossier_usages(D), directory_file_path(D, '../..', R0), absolute_file_name(R0, R, [file_type(directory)]).
+
+commande_u(Args, Exit, Err) :-
+    racine_u(R), directory_file_path(R, 'oedipamaas/socle/commande.pl', Cmd),
+    setup_call_cleanup(
+        process_create(path(swipl), [Cmd|Args],
+                       [stdout(pipe(O)), stderr(pipe(E)), process(Pid), cwd(R), environment(['LANG'='C.UTF-8'])]),
+        ( read_string(O, _, _), read_string(E, _, Err), process_wait(Pid, S) ),
+        ( close(O), close(E) )),
+    ( S = exit(Exit) -> true ; Exit = S ).
+
+configure_u :- getenv('OEDIPAMAAS_BASE', _), getenv('OEDIPAMAAS_UDPIPE', _), getenv('OEDIPAMAAS_MODELES', _).
+base_u(B) :- ( getenv('OEDIPAMAAS_BASE', B) -> true ; B = '/nonexistent' ).
+
+lignes_de(F, Ds) :-
+    read_file_to_string(F, S, [encoding(utf8)]), split_string(S, "\n", "", Ls0), exclude(==(""), Ls0, Ls),
+    maplist([L, D]>>atom_json_dict(L, D, []), Ls, Ds).
+
+:- dynamic lot_u/2.     % lot_u(Nom, _{exit, lignes, manifeste, erreurs_manifeste})
+
+% lancer_lot_u(+Nom, +Entrees) : écrit l'entrée, lance la commande, relit les lignes et le manifeste
+lancer_lot_u(Nom, Es) :-
+    retractall(lot_u(Nom, _)),
+    tmp_file(usages_spec, Tmp), atom_concat(Tmp, '.entree.jsonl', E), atom_concat(Tmp, '.sortie.jsonl', S),
+    atom_concat(Tmp, '.sortie.manifeste.json', FM),
+    setup_call_cleanup(open(E, write, O, [encoding(utf8)]), forall(member(X, Es), ( json_write_dict(O, X, [width(0)]), nl(O) )), close(O)),
+    base_u(B), commande_u(['--base', B, '--entree', E, '--sortie', S], Exit, Err),
+    (   Exit == 0 -> true ; format(user_error, "la commande a rendu ~w :~n~w~n", [Exit, Err]) ),
+    lignes_de(S, Ds),
+    setup_call_cleanup(open(FM, read, In, [encoding(utf8)]), json_read_dict(In, M), close(In)),
+    protocole:valider_manifeste(M, EsM),
+    assertz(lot_u(Nom, _{exit: Exit, lignes: Ds, manifeste: M, erreurs_manifeste: EsM})).
+
+ligne_u(Nom, Id, D) :- lot_u(Nom, R), member(D, R.lignes), D.document == Id, !.
+
+texte_a("Un lion couché près d'une table.").
+texte_c("A woman holding a child sits near a window; a dog sleeps on the floor.").
+texte_d("Le Christ en croix entre la Vierge et saint Jean, sous un ciel d'orage.").
+
+% e(Id, Jumeau, Texte, Langue, Usages) : le jumeau est le document sans option de même texte (none pour les documents sans option)
+entrees_u([ e(a, none, A, fr, none), e(c, none, C, en, none), e(d, none, D, fr, none),
+            e(a_ret, a, A, fr, [certifie, exploratoire]), e(c_ret, c, C, en, [certifie, exploratoire]),
+            e(d_ret, d, D, fr, [certifie, exploratoire]),
+            e(c_hors, c, C, en, [hors_usage]), e(d_aucun, d, D, fr, [certifie]),
+            e(a_ordre, a, A, fr, [exploratoire, appui_lexical_direct]),       % ordre d'entrée différent de l'ordre fixe
+            e(d_quatre, d, D, fr, [hors_usage, exploratoire, appui_lexical_direct, certifie]) ]) :-
+    texte_a(A), texte_c(C), texte_d(D).
+
+entree_json(e(Id, _, T, L, U), J) :-
+    atom_string(Id, IdS), atom_string(L, LS),
+    ( U == none -> Os = _{} ; Os = _{options: _{usages: U1}}, maplist([X, Y]>>atom_string(X, Y), U, U1) ),
+    J = Os.put(_{id: IdS, texte: T, langue: LS}).
+
+% les lignes en erreur : une langue inconnue, un texte absent, une classe répétée, une liste vide (usages valides ou non)
+entrees_erreur_u([ _{id: "e_langue", texte: "Un lion.", langue: "zz", options: _{usages: ["certifie"]}},
+                   _{id: "e_texte", langue: "fr", options: _{usages: ["certifie", "exploratoire"]}},
+                   _{id: "e_repete", texte: "Un lion.", langue: "fr", options: _{usages: ["certifie", "exploratoire", "certifie"]}},
+                   _{id: "e_vide", texte: "Un lion.", langue: "fr", options: _{usages: []}} ]).
+
+preparer_lots_u :-
+    entrees_u(Es), maplist(entree_json, Es, Js0), entrees_erreur_u(Ee), append(Js0, Ee, Js),
+    lancer_lot_u(avec_options, Js),
+    texte_a(A), lancer_lot_u(sans_option, [_{id: "seul", texte: A, langue: "fr"}]).
+
+classe_de_code(C, Cl) :- atom_string(Cl, C.usage.classe).
+compte_classe(Cs, Cl, N) :- aggregate_all(count, ( member(C, Cs), classe_de_code(C, Cl) ), N).
+valeur_ou_zero(Dict, K, N) :- ( is_dict(Dict), get_dict(K, Dict, N0) -> N = N0 ; N = 0 ).
+
+% un document filtré, son jumeau : [Id, Retenus, Ecrits, Omis, Codes du jumeau]
+filtres_u(Docs) :-
+    entrees_u(Es),
+    findall(d(Id, Ret, D, T), ( member(e(Id, Tw, _, _, Us), Es), Tw \== none, atom_string(Id, IdS), atom_string(Tw, TwS),
+                                ligne_u(avec_options, IdS, D), ligne_u(avec_options, TwS, T), Ret = Us ), Docs).
+
+:- begin_tests(omis_de_bout_en_bout, [condition(configure_u), setup(preparer_lots_u)]).
+
+test(le_lot_est_bien_forme_et_les_lignes_sont_valides) :-
+    lot_u(avec_options, R), assertion(R.exit == 0),
+    forall(member(D, R.lignes), ( protocole:valider_sortie(D, Es), assertion(Es == []) )),
+    assertion(R.erreurs_manifeste == []).
+
+% contrôle du lot : les omissions de chaque classe omissible sont non vides, sinon les tests suivants seraient vides
+test(le_lot_omet_au_moins_un_code_de_chaque_classe_non_certifiee) :-
+    filtres_u(Docs), usages_classes(Cls),
+    forall(member(Cl, [appui_lexical_direct, exploratoire, hors_usage]),
+           ( findall(N, ( member(d(_, Ret, _, T), Docs), \+ memberchk(Cl, Ret), compte_classe(T.codes, Cl, N) ), Ns),
+             sum_list(Ns, S), assertion(S > 0) )),
+    assertion(Cls == [certifie, appui_lexical_direct, exploratoire, hors_usage]).
+
+% (a) la somme des omis est le nombre de codes non écrits, d'après le calcul sans filtre (et non d'après les `omis` écrits)
+test(la_somme_des_omis_est_le_nombre_de_codes_non_ecrits) :-
+    filtres_u(Docs),
+    forall(member(d(Id, _, D, T), Docs),
+           ( assertion(D.erreur == null), length(T.codes, Nt), length(D.codes, Ne),
+             dict_pairs(D.usages_filtres.omis, _, Ps), pairs_values(Ps, Vs), sum_list(Vs, S),
+             (   S =:= Nt - Ne -> true ; format(user_error, "document ~w : somme des omis ~w, codes non écrits ~w~n", [Id, S, Nt - Ne]), fail ) )).
+
+% (a) classe par classe : omis[c] est le nombre de codes de la classe c du document sans filtre, pour chaque classe non retenue
+test(chaque_omis_est_le_nombre_de_codes_de_cette_classe_du_calcul_sans_filtre) :-
+    filtres_u(Docs), usages_classes(Cls),
+    forall(( member(d(Id, Ret, D, T), Docs), member(Cl, Cls) ),
+           (   memberchk(Cl, Ret)
+           ->  assertion(\+ get_dict(Cl, D.usages_filtres.omis, _))
+           ;   compte_classe(T.codes, Cl, N), Omis = D.usages_filtres.omis,
+               (   get_dict(Cl, Omis, N0) -> true ; format(user_error, "document ~w : pas d'entrée omis pour la classe ~w~n", [Id, Cl]), fail ),
+               (   N0 == N -> true ; format(user_error, "document ~w, classe ~w : omis ~w, calcul sans filtre ~w~n", [Id, Cl, N0, N]), fail ) )).
+
+% (a) les codes écrits sont ceux du calcul sans filtre dont la classe est retenue, dans le même ordre, inchangés
+test(les_codes_ecrits_sont_ceux_du_calcul_sans_filtre_de_classe_retenue) :-
+    filtres_u(Docs),
+    forall(member(d(Id, Ret, D, T), Docs),
+           ( findall(C, ( member(C, T.codes), classe_de_code(C, Cl), memberchk(Cl, Ret) ), Att),
+             (   D.codes =@= Att -> true ; format(user_error, "document ~w : codes écrits différents du calcul sans filtre filtré~n", [Id]), fail ) )).
+
+test(retenus_suit_l_ordre_fixe_quel_que_soit_l_ordre_de_l_option) :-
+    filtres_u(Docs), usages_classes(Cls),
+    forall(member(d(_, Ret, D, _), Docs),
+           ( findall(S, ( member(Cl, Cls), memberchk(Cl, Ret), atom_string(Cl, S) ), Att), assertion(D.usages_filtres.retenus == Att) )).
+
+% limites : tout retenu (rien d'omis), presque rien retenu
+test(les_quatre_classes_retenues_n_omettent_rien) :-
+    ligne_u(avec_options, "d_quatre", D), ligne_u(avec_options, "d", T), assertion(D.codes =@= T.codes),
+    dict_pairs(D.usages_filtres.omis, _, Ps), assertion(Ps == []).
+
+test(une_seule_classe_retenue_les_omis_couvrent_les_trois_autres) :-
+    ligne_u(avec_options, "d_aucun", D), ligne_u(avec_options, "d", T),
+    assertion(D.codes == []), length(T.codes, Nt), assertion(Nt > 0),
+    dict_pairs(D.usages_filtres.omis, _, Ps), pairs_keys(Ps, Ks), msort(Ks, KsS),
+    assertion(KsS == [appui_lexical_direct, exploratoire, hors_usage]),
+    pairs_values(Ps, Vs), sum_list(Vs, S), assertion(S =:= Nt).
+
+% (b) le manifeste du lot
+test(le_manifeste_est_conforme_au_validateur_avec_les_champs_ajoutes) :-
+    lot_u(avec_options, R), M = R.manifeste, assertion(R.erreurs_manifeste == []),
+    assertion(get_dict(codes_omis_par_usage, M, _)),
+    assertion(get_dict(codes_appui_lexical_direct_sans_appui_lexical, M, _)).
+
+test(codes_omis_par_usage_est_la_somme_des_omis_des_documents_du_lot) :-
+    lot_u(avec_options, R), usages_classes(Cls), Cm = R.manifeste.codes_omis_par_usage, assertion(is_dict(Cm)),
+    forall(member(Cl, Cls),
+           ( findall(N, ( member(D, R.lignes), get_dict(usages_filtres, D, F), valeur_ou_zero(F.omis, Cl, N) ), Ns), sum_list(Ns, S),
+             valeur_ou_zero(Cm, Cl, V),
+             (   V =:= S -> true ; format(user_error, "classe ~w : manifeste ~w, somme des omis des lignes ~w~n", [Cl, V, S]), fail ) )),
+    % aucune clé hors des quatre classes, des entiers positifs ou nuls
+    dict_pairs(Cm, _, Ps), forall(member(K-V, Ps), ( assertion(memberchk(K, Cls)), assertion(integer(V)), assertion(V >= 0) )).
+
+test(codes_omis_par_usage_est_la_somme_des_codes_non_ecrits_du_lot) :-       % (a) et (b) ensemble, d'après le calcul sans filtre
+    lot_u(avec_options, R), Cm = R.manifeste.codes_omis_par_usage, filtres_u(Docs),
+    findall(N, ( member(d(_, _, D, T), Docs), length(T.codes, Nt), length(D.codes, Ne), N is Nt - Ne ), Ns), sum_list(Ns, Att),
+    dict_pairs(Cm, _, Ps), pairs_values(Ps, Vs), sum_list(Vs, S), assertion(Att > 0), assertion(S =:= Att).
+
+test(les_comptes_de_statuts_du_manifeste_sont_ceux_des_codes_ecrits) :-
+    lot_u(avec_options, R), Cs = R.manifeste.codes,
+    findall(S, ( member(D, R.lignes), is_list(D.codes), member(C, D.codes), atom_string(S, C.satisfaction.statut) ), Ss0),
+    msort(Ss0, Ss), clumped(Ss, Att), dict_pairs(Cs, _, Ps),
+    assertion(Ps == Att),
+    % les codes omis ne sont pas comptés : le total des statuts est celui des codes écrits, strictement moins que le calcul sans filtre
+    pairs_values(Ps, Vs), sum_list(Vs, Tot), length(Ss0, Ecrits), assertion(Tot =:= Ecrits),
+    findall(N, ( member(D, R.lignes), get_dict(usages_filtres, D, F), dict_pairs(F.omis, _, Os), pairs_values(Os, Ns0), sum_list(Ns0, N) ), Omis),
+    sum_list(Omis, TotOmis), assertion(TotOmis > 0).
+
+test(codes_appui_lexical_direct_sans_appui_lexical_est_un_entier_borne) :-
+    lot_u(avec_options, R), V = R.manifeste.codes_appui_lexical_direct_sans_appui_lexical,
+    assertion(integer(V)), assertion(V >= 0),
+    % borne inférieure : les codes écrits dont la raison dit l'absence d'appui lexical (au moins ceux-là, que le comptage porte ou non
+    % aussi sur les codes omis) ; borne supérieure : tous les codes appui_lexical_direct du calcul, écrits ou omis
+    findall(x, ( member(D, R.lignes), is_list(D.codes), member(C, D.codes), C.usage.classe == "appui_lexical_direct",
+                 dit_absence_d_appui_lexical(C.usage.raison) ), Bas), length(Bas, B),
+    findall(x, ( member(D, R.lignes), \+ get_dict(usages_filtres, D, _), is_list(D.codes), member(C, D.codes),
+                 C.usage.classe == "appui_lexical_direct" ), Haut), length(Haut, H),
+    assertion(V >= B), assertion(V =< H).
+
+% (c) une ligne en erreur ne porte pas usages_filtres (aucun code, donc rien d'omis)
+test(une_ligne_en_erreur_ne_porte_pas_usages_filtres,
+     [forall(member(Id, ["e_langue", "e_texte", "e_repete", "e_vide"]))]) :-
+    ligne_u(avec_options, Id, D), assertion(D.erreur \== null), assertion(\+ get_dict(usages_filtres, D, _)),
+    assertion(memberchk(D.codes, [null, []])), protocole:valider_sortie(D, Es), assertion(Es == []).
+
+test(les_erreurs_d_usages_sont_champ_invalide_options_usages_de_bout_en_bout,
+     [forall(member(Id, ["e_repete", "e_vide"]))]) :-
+    ligne_u(avec_options, Id, D), assertion(D.erreur.code == "champ_invalide"), assertion(D.erreur.champ == "options.usages").
+
+test(les_lignes_en_erreur_n_ajoutent_rien_aux_omis_du_manifeste) :-
+    lot_u(avec_options, R), assertion(R.manifeste.erreurs == 4),
+    findall(D, ( member(D, R.lignes), D.erreur \== null ), Es), length(Es, N), assertion(N == 4),
+    forall(member(D, Es), assertion(memberchk(D.codes, [null, []]))).
+
+% contre-épreuve (c) : une ligne écrite avec ses codes, avec l'option, porte bien usages_filtres
+test(une_ligne_sans_erreur_avec_l_option_porte_usages_filtres) :-
+    forall(member(Id, ["a_ret", "c_ret", "d_aucun"]), ( ligne_u(avec_options, Id, D), assertion(D.erreur == null), assertion(get_dict(usages_filtres, D, _)) )).
+
+% limite : un lot sans aucune option usages
+test(un_lot_sans_option_n_omet_rien) :-
+    lot_u(sans_option, R), assertion(R.exit == 0), assertion(R.erreurs_manifeste == []),
+    forall(member(D, R.lignes), assertion(\+ get_dict(usages_filtres, D, _))),
+    M = R.manifeste, ( get_dict(codes_omis_par_usage, M, Cm) -> true ; Cm = _{} ),
+    dict_pairs(Cm, _, Ps), pairs_values(Ps, Vs), sum_list(Vs, S), assertion(S =:= 0),
+    assertion(integer(M.codes_appui_lexical_direct_sans_appui_lexical)).
+
+% POINT À DÉCIDER (spécification) : « le manifeste ajoute codes_omis_par_usage » : le champ est-il présent aussi quand aucun document du
+% lot n'a l'option (somme vide : {} ou des zéros), ou seulement quand une omission est possible ? La lecture littérale (le manifeste
+% « ajoute » ce champ, comme codes_appui_lexical_direct_sans_appui_lexical, qui est toujours là) est qu'il est toujours présent, ce
+% que ce test exige ; un schéma de manifeste à clés stables en dépend.
+test(un_lot_sans_option_porte_quand_meme_codes_omis_par_usage) :-
+    lot_u(sans_option, R), M = R.manifeste, assertion(get_dict(codes_omis_par_usage, M, _)).
+
+:- end_tests(omis_de_bout_en_bout).
