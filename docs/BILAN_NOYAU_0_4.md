@@ -344,6 +344,31 @@ Détail : `/home/user/donnees/etudes/lexicalisation_fr_1412/ETUDE.md`, § 4. Opt
 - **O7.** Verbes et adjectifs (WOLF seul) : aucun critère n'a de support ; WoNeF est disponible mais sa licence est discordante.
 Recommandation de l'orchestrateur : O4 puis O1 (classe de preuve portée par K, exploitée par la préférence et mesurée), O2 comme variante mesurée et non comme filtre définitif ; O5/O6 seulement après O4.
 
+**Qualification des couples, jugement 1 gelé (chantier B, 14/12).** Détail :
+`/home/user/donnees/etudes/lexicalisation_fr_1412/qualification_couples/campagne/RESULTATS_P1.md`. L'échantillon compte 915 couples
+(lemme français, synset) de K, en 11 strates. Chaque couple a été jugé par deux annotateurs isolés, à la question « le mot
+français a-t-il ce sens dans cette catégorie ? ». Les deux annotateurs s'accordent sur 862 couples (κ 0,88). Les 92 désaccords
+ont été tranchés à l'aveugle. Deux pilotes ont précédé la campagne, et la consigne a été gelée en v3.
+- **Couples faux, K entier :** 56,6 % [53,5 ; 59,7]. Ce n'est pas une mesure du moteur : une preuve n'emploie qu'une petite
+  part des couples, et le noyau porte ces sens comme hypothèses.
+- **Par source :** les couples de DBnary seul sont faux à 81,6 % [76,6 ; 85,8], ceux de WOLF seul à 49,5 % [43,5 ; 55,6], et
+  ceux présents dans les deux à 28,3 % [23,6 ; 33,6].
+- **Par polysémie du mot anglais pivot :** pour DBnary seul, la part de faux va de 36,6 % (un synset) à 91,4 % (quatre ou
+  plus). Cela confirme la règle de pivot repérée par E1, qui rattache un lemme français à tous les synsets de sa traduction
+  anglaise.
+- **Par motif :** les faux viennent surtout d'un autre sens du mot (61 %) ou d'un sens voisin (28 %). Pour WOLF seul, la
+  catégorie fausse pèse 19 % des faux. Le code montre que c'est une erreur de la ressource, pas de K.
+- **Sensibilité :** selon l'annotateur retenu, la part de faux pour K entier va de 55,1 % à 56,6 %. Les deux règles
+  d'arbitrage sans consigne n'y changent que 0,1 point.
+- **Limites :** les annotateurs sont des agents du même modèle, dont l'accord n'est pas la justesse. Seule la précision est
+  mesurée, pas le rappel. L'effet de grappe n'est pas modélisé.
+- **Suite :** les jugements 2a (traduction) et 2b (sens du mot anglais) servent à séparer les erreurs de ressource des erreurs
+  de transformation de K. Le jugement 2a est lancé.
+
+Ces chiffres renforcent O4 puis O1 : porter la classe de preuve dans K et l'exploiter dans la préférence. Ils renforcent aussi
+l'étude de O2 (ne garder de DBnary que les couples à pivot non ambigu) comme variante mesurée. Aucun de ces résultats ne
+justifie de retirer une ressource entière, car le défaut se localise par strate (décision du 14/12).
+
 ### D-quater. Tranche 2 : source de la clôture des désignations (P-1), préparée le 14/12
 
 Détail : `docs/NOYAU_0_4.md` (branche `claude/n04-tranche2`), « Arbitrage de la tranche 2 ». L'orchestrateur a tranché
