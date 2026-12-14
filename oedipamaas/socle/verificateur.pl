@@ -15,7 +15,7 @@
     Tranche 2 (§ 6, individus et noms propres) : nom(X, Ks) est un atome d'identité. V3 : un lien designation/3, designation_chaine/2 ou
     designation_par_cle/1 est valide contre K:designe/3 et K:alias/2 (des identifiants d'individus) ; V4 : les faits designe et alias
     des chaînes citées ; V5 : designation_supposee (sauf désignation certainement exhaustive), negation_autre_designation ;
-    V6 : INC-5 et INC-6 ; la distinction documentaire certaine (contrainte(documentaire(I1, I2, Source))) est celle de K:distincts/3.
+    V6 : INC-5 et INC-6 ; la distinction documentaire certaine (contrainte(documentaire(I1, I2, Source, Cles1, Cles2)) : Cles1, Cles2 les clés des noms admissibles de chaque classe) est celle de K:distincts/3.
     Les lectures retenues pour ce que le § 6 laisse ouvert sont écrites à leur place.
     Arbitrage du 14/12 (§ 6 réécrit) : la négation d'un nom demande que chaque clé de Ks soit touchée (D24) ; la prémisse d'un appui de nom
     est l'atome nom(R, [Cle]) lu dans LT ; INC-5 et INC-6 se recalculent sur tous les appuis de nom de la preuve et sur K (Ret, jamais le lien cité) ; nom(X, Ks) est la disjonction de ses clés (un appui passe par une clé Kq, V3) ;
@@ -172,6 +172,7 @@ etabli(liens, C, _, preuve(_, _, _, S, Js, Hs)) :- par_niveau(1, C, S, Js, Hs).
 % à l'identique, avec la langue du fait et le périmètre de K
 etabli(fondements, C, _, preuve(_, _, _, S, Js, Hs)) :-
     inv_k5_respecte(C),                                      % INV-K5 (§ 6) : précondition de K, sinon le fondement ne vaut rien
+    inv_x1_respecte(C),                                      % INV-X1 des désignations (§ 6) : idem
     par_niveau(2, C, S, Js, Hs).
 etabli(contraintes, C, _, preuve(_, _, _, S, Js, Hs)) :-
     forall(( member(j(_, Co, contrainte(J)), Js) ), contrainte_justifiee(C, S, Hs, Co, J)).
@@ -592,11 +593,13 @@ inclut_tous(C, Ns, Sw) :- \+ ( member(N, Ns), \+ atteint_inclus(C, tout, N, Sw) 
 % preuve, (a) aucune prémisse citée ne devient niée de façon certaine : l'atome, l'assertion reformée, l'existence des
 % entités et l'événement des rôles des appuis, et l'existence des entités que citent les justifications des contraintes
 % (etablie(distinct(E1, E2)), nombre(E)) ; (b) aucune négation_non_etablie de la preuve ne devient certaine ni possible
-% par lecture (§ 3.3 : des pas inclus certains et des faits de sens certains)
+% par lecture (§ 3.3 : des pas inclus certains et des faits de sens certains) ; (c) (B4, tranche 2) K, ces faits tenus pour certains, reste
+% conforme à INV-K5 : aucun fait distincts certain n'a ses extrémités reliées par des alias certains (dont ceux que ces faits promeuvent)
 inc4(C, S, Js, Hs) :-
     C = c(K, G, LT, LQ, Ex),
     findall(F, member(hyp(_, connaissance(F, _, _)), Hs), Fs0), append(Ex, Fs0, Fs1), sort(Fs1, Fs),
     C2 = c(K, G, LT, LQ, Fs),
+    \+ ( Fs \== [], vis_distincts(K, A0, B0, Src0), certain(C2, distincts(A0, B0, Src0)), rejoint(C2, certain, A0, [B0]) ),
     \+ ( member(j(_, A, Ap), Js), atome(A), premisse_citee(C2, S, A, Ap, B, Es, Vs),
          (   instancie(A, S, Ag), nie_certain(C2, LQ, Ag)
          ;   instancie(B, S, Bg), nie_certain(C2, LT, Bg)
@@ -704,6 +707,13 @@ inv_k5_respecte(C) :-
     C = c(K, _, _, _, _),
     \+ ( vis_distincts(K, A, B, Src), certain(C, distincts(A, B, Src)), rejoint(C, certain, A, [B]) ).
 
+% INV-X1 des désignations : un exhaustif(designe(L, Cle)) visible de fondement attestee n'a que des designe(L, Cle, I) visibles de fondement attestee
+% (le fondement est celui de K:fondement/2 : un postulat n'est pas attestee ; un designe sans fondement unique ne l'est pas non plus)
+inv_x1_respecte(C) :-
+    C = c(K, _, _, _, _),
+    \+ ( predicate_property(K:exhaustif(_), defined), K:exhaustif(designe(L, Cle)), ground(L-Cle), fond_unique(K, exhaustif(designe(L, Cle)), attestee(_)),
+         vis_designe(K, L, Cle, I), \+ fond_unique(K, designe(L, Cle, I), attestee(_)) ).
+
 % un pas d'alias de X à Y, dans les deux sens (X \== Y) ; son fait se nomme alias(X, Y) s'il est certain, sinon alias(Y, X) s'il est
 % certain, sinon celui des deux qui existe, en commençant par alias(X, Y) (§ 6)
 pas_d_alias(C, X, Y, F) :-
@@ -751,11 +761,12 @@ retenus_de(C, Cle, Ks, Ret) :-
 appuis_de_nom(C, S, Js, Ds) :-
     findall(d(R, Ret), ( member(j(_, A, Ap), Js), A = nom(X, _), appui_nom(C, S, A, Ap, Cl, Ks, _, _, _), val(S, X, R),
                          retenus_de(C, Cl, Ks, Ret) ), Ds).
-% INC-5 : deux appuis de nom d'une même classe (d'une même occurrence ou de deux), de candidats non vides sans couple relié
+% INC-5 : deux appuis de nom d'une même classe (d'une même occurrence ou de deux), de candidats non vides sans couple relié (B5 : un couple dont les
+% classes d'alias certains sont reliées par un distincts certain n'est pas relié)
 inc5(C, S, Js) :-
     appuis_de_nom(C, S, Js, Ds),
     \+ ( select(d(R, R1), Ds, Ds1), member(d(R, R2), Ds1), R1 \== [], R2 \== [],
-         \+ ( member(I, R1), member(J, R2), relies(C, I, J) ) ).
+         \+ ( member(I, R1), member(J, R2), relies(C, I, J), \+ couple_certain(C, I, J, _) ) ).      % B5
 % INC-6 : deux classes que la preuve tient pour distinctes (toute contrainte distincts, quel que soit son fondement) ; Comp(R) =
 % l'intersection, sur les appuis de nom de R (supposés ou non), des composantes d'alias quelconques de leurs candidats Ret(O, Cle, [Kq])
 % non vides ; incompatible si Comp(A) et Comp(B) ne forment ensemble qu'une composante
@@ -788,8 +799,8 @@ couple_vu(C, I, J) :-
 noms_admissibles(C, R, Ns) :- findall(Cl, nom_admissible(C, R, Cl), L), sort(L, Ns).
 % La distinction documentaire certaine entre deux classes (§ 6) : leurs noms admissibles ont une désignation certainement exhaustive,
 % non vide, de faits certains ; chaque couple de candidats est certainement distinct ; aucun nom porté par l'une n'a un candidat relié,
-% par des alias quelconques, à un candidat d'un nom admissible de l'autre (D26). Ca, Cb : les candidats de chaque classe.
-distinction_documentaire(C, A, B, Ca, Cb) :-
+% par des alias quelconques, à un candidat d'un nom admissible de l'autre (D26). Ca, Cb : les candidats de chaque classe ; N1, N2 : les clés de leurs noms admissibles.
+distinction_documentaire(C, A, B, Ca, Cb, N1, N2) :-
     C = c(_, _, LT, _, _),
     noms_admissibles(C, A, N1), N1 \== [], noms_admissibles(C, B, N2), N2 \== [],
     \+ ( member(N, N1), \+ designation_close_et_certaine(C, LT, N) ),
@@ -829,9 +840,9 @@ contrainte_justifiee(C, S, _, distincts(X, Y), etablie(distinct(E1, E2))) :-
     ( memberchk(distinct(E1, E2), G) ; memberchk(distinct(E2, E1), G) ),
     porteur_admis(G, E1), porteur_admis(G, E2),          % une distinction entre deux entités que l'auteur dit là,
     \+ inexistante(C, E1), \+ inexistante(C, E2).        % et dont le texte ne nie pas l'existence
-contrainte_justifiee(C, S, _, distincts(X, Y), documentaire(I1, I2, Src)) :-
+contrainte_justifiee(C, S, _, distincts(X, Y), documentaire(I1, I2, Src, N1, N2)) :-
     val(S, X, A), val(S, Y, B), A \== B,
-    distinction_documentaire(C, A, B, [I1|_], [I2|_]),                       % les plus petits candidats des deux classes
+    distinction_documentaire(C, A, B, [I1|_], [I2|_], N1, N2),                       % les plus petits candidats des deux classes
     findall(S1, couple_certain(C, I1, I2, S1), Ss), msort(Ss, [Src|_]), !.   % la plus petite source
 contrainte_justifiee(C, S, Hs, distincts(X, Y), hypothese) :-
     val(S, X, A), val(S, Y, B), A \== B, memberchk(hyp(identite, distinction_supposee(X, Y, N1, N2)), Hs),

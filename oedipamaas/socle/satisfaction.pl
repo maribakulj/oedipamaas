@@ -242,16 +242,33 @@ verifier_session(K) :-
     (   t_sig(K, Sig0), Sig0 == Sig -> true
     ;   purger_k(K), retractall(t_sig(K, _)),
         controler_inv_k5(K),                               % une fois par signature de K ; une violation n'enregistre pas la signature : l'erreur se répète
+        controler_inv_x1(K),                               % idem (INV-X1 des désignations)
         assertz(t_sig(K, Sig))
     ).
 
 % INV-K5 (§ 6, arbitrage F) : aucun alias certain entre deux individus certainement distincts, précondition de K. Un K qui la viole n'est pas utilisé :
 % error(k_invalide(inv_k5(I1, I2)), _), jamais un repli. Un fait distincts/3 certain dont les deux extrémités sont reliées par des alias certains
+% Le témoin est la première paire (I1, I2) dans l'ordre standard des termes (§ 6), non la première dans l'ordre des clauses de K.
 controler_inv_k5(K) :-
-    (   k_defini(K, distincts/3), K:distincts(I1, I2, S), fait_certain(K, [], distincts(I1, I2, S)), alias_mem(K, cert, [], I1, I2)
-    ->  throw(error(k_invalide(inv_k5(I1, I2)), _))
+    findall(I1-I2, ( k_defini(K, distincts/3), K:distincts(I1, I2, S), fait_certain(K, [], distincts(I1, I2, S)), alias_mem(K, cert, [], I1, I2) ), Vs0),
+    sort(Vs0, Vs),
+    (   Vs = [A-B|_] -> throw(error(k_invalide(inv_k5(A, B)), _))
     ;   true
     ).
+% INV-X1 des désignations (§ 6), précondition de K : un exhaustif(designe(L, Cle)) visible de fondement attestee dont un designe(L, Cle, I) visible n'est pas
+% de fondement attestee rend K invalide : error(k_invalide(inv_x1(L, Cle, I)), _), jamais un repli. Le fondement est celui que K:fondement/2 donne (fondement_de/3,
+% sans fait tenu pour certain : un postulat n'est pas attestee). Le témoin est le premier (L, Cle, I) dans l'ordre standard des termes.
+controler_inv_x1(K) :-
+    findall(t(L, Cle, I), inv_x1_viole(K, L, Cle, I), Vs0),
+    sort(Vs0, Vs),
+    (   Vs = [t(L1, Cle1, I1)|_] -> throw(error(k_invalide(inv_x1(L1, Cle1, I1)), _))
+    ;   true
+    ).
+inv_x1_viole(K, L, Cle, I) :-
+    k_defini(K, exhaustif/1), k_defini(K, designe/3),
+    K:exhaustif(designe(L, Cle)), ground(L-Cle),                  % un schéma non clos (celui de K+, inclusion.pl : toute clé, attesté par construction) ne s'énumère pas
+    fondement_de(K, exhaustif(designe(L, Cle)), attestee(_)),
+    K:designe(L, Cle, I), fondement_de(K, designe(L, Cle, I), F), F \= attestee(_).
 % La signature de K : sa version (lue d'abord : un K paresseux se charge à cet appel), la génération de chaque prédicat de
 % l'interface, et l'ensemble de ses prédicats définis dans le module (nombre et génération la plus récente : toute
 % assertion, toute rétractation, tout rechargement d'un prédicat de K, interface ou auxiliaire, la change ; un prédicat
@@ -481,7 +498,13 @@ reach_fermer(K, Mode, P, [X|File], Vus0, Vus) :-
     append(Vus0, Bs, Vus1), append(File, Bs, File1),
     reach_fermer(K, Mode, P, File1, Vus1, Vus).
 pas_admis(tout, _, _, _).
-pas_admis(cert, P, F, C) :- ( C == c -> true ; memberchk(F, P) ).
+% un pas non certain n'est admis que si un des deux faits d'alias qui le portent est promu par P (§ 6 : le pas (A, B) se nomme alias(A, B) ou alias(B, A) ;
+% sous P, l'un ou l'autre, comme la référence et le vérificateur) ; C == c : un des deux est certain
+pas_admis(cert, P, F, C) :-
+    (   C == c -> true
+    ;   memberchk(F, P) -> true
+    ;   F = alias(A, B), memberchk(alias(B, A), P)
+    ).
 
 % =================================================================================================================
 % Les individus et les noms propres (NOYAU 0.4, § 6, tranche 2). nom(X, Ks) est un atome d'IDENTITÉ : « X est un individu
@@ -543,6 +566,10 @@ alias_fermer(K, Mode, P, [X|File], Vus0, Vus) :-
     alias_fermer(K, Mode, P, File1, Vus1, Vus).
 % deux ensembles d'individus ont un individu relié (alias quelconques, ou le même)
 lies_par_alias(K, Is, Js) :- member(I, Is), member(J, Js), alias_mem(K, tout, [], I, J), !.
+% INC-5 (B5, § 6) : un couple (I, J) de candidats n'est « relié » que s'il est dans une même composante d'alias quelconques ET si les classes d'alias
+% certains de I et de J ne sont reliées par aucun distincts certain (certainement_distincts/4). Deux ensembles sont reliés si un de leurs couples l'est.
+lies_inc5(K, Is, Js) :-
+    member(I, Is), member(J, Js), alias_mem(K, tout, [], I, J), \+ certainement_distincts(K, I, J, _), !.
 
 % --- les chaînes de désignation (§ 6) : de I dans Dom(LT, C) à J dans Cibles(LQ, Ks) ---------------------------------------------
 % Chaine : la liste [I, ..., J] des identifiants (sans répétition) ; chaque pas est un alias, dans un sens ou l'autre. Ses faits :
@@ -897,7 +924,7 @@ contrainte_valeur(K, M, nombre(X, Nb), S, V) :-
 
 % la documentaire, sinon la supposée (une établie dont l'existence est niée n'empêche pas l'une ou l'autre)
 distinction_sans_etablie(K, M, A, B, D) :-
-    ( D = documentaire(_, _, _) ; D = supposee(_) ), distinction(K, M, A, B, D), !.
+    ( D = documentaire(_, _, _, _, _) ; D = supposee(_) ), distinction(K, M, A, B, D), !.
 % une distinction établie dont les deux entités existent selon le texte (cycle 7)
 % (parmi plusieurs, celle qui demande le moins d'hypothèses sur l'existence de ses entités : D30, audit final B2)
 etablie_saine(K, M, A, B, E1, E2) :-
@@ -927,8 +954,9 @@ distinction(_, M, A, B, etablie(distinct(E1, E2))) :-
 % classe ont une désignation certainement exhaustive et non vide, aux faits designe certains, et chaque couple de candidats est
 % certainement distinct (aux alias certains près) ; et D26 vaut sur les candidats : aucun nom porté par l'une n'a un candidat relié (alias
 % quelconques) à un candidat des noms ADMISSIBLES de l'autre (arbitrage L). Seule elle réfute meme. Les identifiants cités sont les plus petits candidats de chaque
-% classe, et la plus petite source d'un fait distincts/3 certain entre leurs classes d'alias certains.
-distinction(K, M, A, B, documentaire(I1, I2, Src)) :-
+% classe, et la plus petite source d'un fait distincts/3 certain entre leurs classes d'alias certains ; Ns1 et Ns2 sont les clés des noms admissibles de chaque classe
+% (B1 : les faits dont dépend la distinction sont ceux des désignations de ces clés ; la justification les porte, pour que la qualification les retrouve).
+distinction(K, M, A, B, documentaire(I1, I2, Src, Ns1, Ns2)) :-
     M:langues(LT, _),
     noms_admissibles(K, M, A, Ns1), Ns1 \== [], noms_admissibles(K, M, B, Ns2), Ns2 \== [],
     candidats_certains(K, LT, Ns1, D1), candidats_certains(K, LT, Ns2, D2),
@@ -1181,7 +1209,7 @@ tous_inclus(K, Ns, S) :- forall(member(N, Ns), reach_mem(K, tout, [], N, S)).
 
 % INC-5 (§ 6) : deux designation_supposee d'occurrences d'une même classe dont les candidats retenus (les individus de Dom(LT, C) qu'une
 % chaîne relie à Cibles(LQ, Ks), alias quelconques) sont tous deux non vides et n'ont aucun individu relié (alias quelconques, ou le
-% même) : le nom supposerait deux individus sans lien pour une même classe. Une désignation supposée sans individu connu (par la clé,
+% même, sauf un couple dont les classes d'alias certains sont reliées par un distincts certain : B5) : le nom supposerait deux individus sans lien pour une même classe. Une désignation supposée sans individu connu (par la clé,
 % ou hors de K) ne retient aucun candidat et n'est contredite par aucune autre.
 inc5_violee(K, M, Hs) :-
     findall(O-C-Ks, member(hyp(designation, designation_supposee(O, C, Ks)), Hs), Ds0), sort(Ds0, Ds), Ds = [_, _|_],
@@ -1190,7 +1218,7 @@ inc5_violee(K, M, Hs) :-
     classe_de_nom(M, O1, R), classe_de_nom(M, O2, R),
     individus_retenus(K, LT, LQ, C1, Ks1, I1), I1 \== [],
     individus_retenus(K, LT, LQ, C2, Ks2, I2), I2 \== [],
-    \+ lies_par_alias(K, I1, I2), !.
+    \+ lies_inc5(K, I1, I2), !.
 classe_de_nom(M, O, R) :- M:nom(O, E, _, _), M:classe(E, R).
 % INC-5 étendue (complément du contrat, c4473a2) : à TOUS les appuis de nom, désignation supposée ou non. Les candidats d'un appui (occurrence O, clé C, clé d'atome Kq)
 % sont Ret(O, C, [Kq]) s'il porte designation_supposee, sinon les individus de Dom(LT, C) reliés à Dom(LQ, Kq) : dans les deux cas individus_retenus(LT, LQ, C, [Kq]).
@@ -1202,7 +1230,7 @@ inc5_appuis_violee(K, M, Acc) :-
                       individus_retenus(K, LT, LQ, C, [Kq], Is), Is \== [] ),
             Ps),
     append(Pre, [R-_-I2|_], Ps), member(R-_-I1, Pre),
-    \+ lies_par_alias(K, I1, I2), !.
+    \+ lies_inc5(K, I1, I2), !.
 
 % INC-6 (§ 6, arbitrage C et « suite ») : deux classes A et B que la preuve tient pour distinctes (une contrainte distincts de la preuve, quel que soit son fondement).
 % Comp(R) est l'intersection, sur les appuis de nom des occurrences de R dans la preuve, des composantes d'alias (quelconques) de leurs candidats non vides ; les candidats
@@ -1233,15 +1261,23 @@ classes_distinctes(K, M, S, Sel, Ds) :-
 % INC-4 (NOYAU 0.4, § 2 et corrections 7 et 8) : on tient pour certains les faits P des hypothèses de connaissance de la
 % preuve. Alors (a) aucune prémisse citée ne devient niée de façon certaine (les appuis retenus, et l'existence des entités
 % citées par les justifications distinct(E1, E2) et nombre(E)) ; (b) chaque negation_non_etablie de la preuve, reclassée selon
-% le § 3.3 sous P, ne devient ni certaine ni possible par lecture. Sans hypothèse de connaissance (P vide), rien ne change :
-% INC-4 ne se déclenche jamais.
+% le § 3.3 sous P, ne devient ni certaine ni possible par lecture ; (c) (B4, tranche 2) K, avec P pour certain, reste conforme à INV-K5 :
+% aucun alias supposé (de P) ne relie deux individus que K tient pour distincts de façon certaine. Sans hypothèse de connaissance (P vide),
+% rien ne change : INC-4 ne se déclenche jamais.
 inc4_violee(K, M, Acc, Es, Hs) :-
     findall(F, member(hyp(_, connaissance(F, _, _)), Hs), Fs0), sort(Fs0, P),
     P \== [],
-    (   premisse_niee(K, M, P, Acc) -> true
+    (   inv_k5_promu_violee(K, P) -> true
+    ;   premisse_niee(K, M, P, Acc) -> true
     ;   existence_niee(K, M, P, Es) -> true
     ;   member(hyp(_, negation_non_etablie(L, A, Faits)), Hs), negation_reclassee(K, M, P, L, A, Faits)
     ), !.
+% INV-K5 sous P (B4) : un fait distincts/3 certain (par son fondement, ou promu par P) dont les deux extrémités sont reliées par des alias certains ou
+% promus par P. Seuls un alias ou un distincts promu par P changent la fermeture de K (qui respecte INV-K5 sans P : précondition, controler_inv_k5/1) ;
+% sans eux, rien n'est à recalculer.
+inv_k5_promu_violee(K, P) :-
+    once(( member(F, P), ( F = alias(_, _) ; F = distincts(_, _, _) ) )),
+    k_defini(K, distincts/3), K:distincts(I1, I2, S), fait_certain(K, P, distincts(I1, I2, S)), alias_mem(K, cert, P, I1, I2), !.
 premisse_niee(K, M, P, Acc) :-
     M:langues(LT, LQ),
     member(r(Ai, Ap, _), Acc),
@@ -1432,7 +1468,7 @@ refutation(K, M, F, S, refutation(S, substitution, Fondements)) :-
             ( member(_-Co, As), requetes:contrainte(Co), requetes:variables(Co, Vs), forall(member(V, Vs), memberchk(V-_, S)),
               contrainte_valeur(K, M, Co, S, X), memberchk(X, [f, b]), Co = meme(X1, Y1), memberchk(X1-A1, S),
               memberchk(Y1-B1, S),
-              ( A1 == B1 -> source_documentee_dans(K, M, A1, Src) ; distinction(K, M, A1, B1, documentaire(_, _, Src)) ) ),
+              ( A1 == B1 -> source_documentee_dans(K, M, A1, Src) ; distinction(K, M, A1, B1, documentaire(_, _, Src, _, _)) ) ),
             Ds),
     findall(texte, ( member(_-Co, As), requetes:contrainte(Co), requetes:variables(Co, Vs), forall(member(V, Vs), memberchk(V-_, S)),
                      contrainte_valeur(K, M, Co, S, X), memberchk(X, [f, b]),

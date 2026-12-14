@@ -118,7 +118,7 @@ normaliser(N, G0, G) :- call(N, G0, G).
 % sur une classe que Q1 dit une par une coréférence (deux de ses variables) : sinon un modèle de Q1 peut dire cette
 % classe une et deux à la fois, et `meme` y est contradictoire (audit final, B1)
 preuve_sure(K, L, G, preuve(_, _, _, S, Js, _)) :-
-    \+ member(j(_, _, contrainte(documentaire(_, _, _))), Js),
+    \+ ( member(j(_, _, contrainte(Cd)), Js), compound(Cd), functor(Cd, documentaire, _) ),       % quelle que soit l'arité de la justification
     forall(member(j(_, A, appui(_, _, _, Lien)), Js), transmet(K, L, A, Lien)),
     forall(member(j(_, meme(X, _), contrainte(egalite)), Js),
            ( memberchk(X-I, S), classe_canonique(G, I, C),

@@ -152,13 +152,16 @@ un_code(Langue, r(Budget, Delai, EnRetard, Verdicts), DocComplet, K, Kversion, U
 
 % --- La qualification d'un code (NOYAU 0.4, § 7) -------------------------------------------------------------------------------
 % connaissances_non_attestees, connaissances_contestees : les faits que les hypothèses de ses preuves emploient (une hypothèse
-% connaissance(Fait, …) nomme son fait ; une négation non établie, ses faits non certains, chacun classé d'après K:fondement/2) ;
-% postulats : les postulats que ses preuves emploient (les faits de leurs chemins cités, de leur exhaustivité), d'après
-% K:fondement/2 ; une liste vide dit « aucun », non « indisponible » (null est réservé à noyau-0.3).
+% connaissance(Fait, …) nomme son fait ; une négation non établie, ses faits non certains, chacun classé d'après K:fondement/2), et
+% ceux dont dépend chacune de leurs contraintes (B1, tranche 2 : voir faits_de_contrainte/4) ;
+% postulats : les postulats que ses preuves emploient (les faits de leurs chemins cités, de leur exhaustivité, et ceux dont dépend chacune
+% de leurs contraintes), d'après K:fondement/2 ; une liste vide dit « aucun », non « indisponible » (null est réservé à noyau-0.3).
 
 qualification_du_code(K, Ps, Hs, Kversion, FJ, _{k: Kversion, famille_justifiee: FJ, connaissances_non_attestees: Na,
                                                connaissances_contestees: Co, postulats: Po}) :-
-    findall(N-F, ( member(hyp(Nat, Ct), Hs), fait_non_certain(K, Nat, Ct, N, F) ), NFs),
+    findall(N-F, ( member(hyp(Nat, Ct), Hs), fait_non_certain(K, Nat, Ct, N, F) ), NFs0),
+    findall(N-F, ( member(P, Ps), fait_de_contrainte_de_preuve(K, P, F), K:fondement(F, hypothese(N, _, _)) ), NFs1),
+    append(NFs0, NFs1, NFs),
     findall(S, ( member(connaissance_non_attestee-F, NFs), format(string(S), "~q", [F]) ), Na0), sort(Na0, Na),
     findall(S, ( member(connaissance_contestee-F, NFs), format(string(S), "~q", [F]) ), Co0), sort(Co0, Co),
     findall(Id, ( member(P, Ps), postulats_de_preuve(K, P, Id) ), Po0), sort(Po0, Po).
@@ -178,9 +181,90 @@ postulats_de_preuve(K, preuve(_, Vs, _, _, Js, _), Id) :-
     ;   Vs = [_, _, _, langues(LT, LQ)] -> true
     ;   domain_error(versions_de_la_preuve, Vs)
     ),
-    member(j(_, A, appui(_, _, _, Lien)), Js), atome_cat_type(A, Cat, T),
-    fait_du_lien(K, LT, LQ, Cat, T, Lien, F),
+    (   member(j(_, A, appui(_, _, _, Lien)), Js), atome_cat_type(A, Cat, T),
+        fait_du_lien(K, LT, LQ, Cat, T, Lien, F)
+    ;   fait_de_contrainte_de_preuve(K, preuve(_, Vs, _, _, Js, _), F)                    % B1 : ceux dont dépendent les contraintes
+    ),
     findall(F0, K:fondement(F, F0), [postulat(Id, _)]).
+
+% B1 (NOYAU 0.4, « Tranche 2 après la revue sémantique » ; § 7) : les faits de K dont dépend chaque contrainte d'une preuve. La justification
+% documentaire(I1, I2, Src, Cles1, Cles2) porte les clés des noms admissibles de chaque classe (la preuve ne porte pas le graphe : un nom de classe qui ne
+% désigne ni I1 ni I2 conditionne pourtant la distinction, car chaque nom admissible doit avoir une désignation certainement close). Seuls des faits
+% certains fondent une distinction documentaire (§ 6) : ils peuvent grossir `postulats`, jamais `connaissances_*` ; ils sont pourtant classés par le
+% même code, d'après K:fondement/2, sans exception.
+fait_de_contrainte_de_preuve(K, preuve(_, Vs, _, _, Js, _), F) :-
+    (   K == none -> domain_error(k_pour_les_postulats, preuve)
+    ;   Vs = [_, _, _, langues(LT, _)] -> true
+    ;   domain_error(versions_de_la_preuve, Vs)
+    ),
+    member(j(_, _, contrainte(J)), Js),
+    faits_de_contrainte(K, LT, J, Fs), member(F, Fs).
+
+% faits_de_contrainte(+K, +LT, +Justification, -Faits) : les faits dont dépend la justification d'une contrainte, triés. Une justification
+% qui ne s'appuie sur aucun fait de K (etablie(…), nombre(…), egalite, hypothese) n'en a aucun. Pour documentaire(I1, I2, Src, Cles1, Cles2) :
+%   - les désignations closes de chaque classe : pour chaque clé citée, exhaustif(designe(LT, C)) et tous les designe(LT, C, J) de Dom(LT, C) ;
+%     les candidats de la classe sont les individus de ces désignations ;
+%   - pour chaque couple de candidats, un témoin canonique : un fait distincts certain entre leurs classes d'alias certains, et les pas
+%     d'alias certains qui y mènent (le moins de faits postulés, puis le moins de faits, puis l'ordre standard) ; pour le couple cité, la source
+%     du témoin est Src. Un couple cité sans témoin est une erreur : la justification ne vient pas de ce K.
+faits_de_contrainte(K, LT, documentaire(I1, I2, Src, Ns1, Ns2), Fs) :- !,
+    must_be(list(atomic), Ns1), must_be(list(atomic), Ns2),
+    ( Ns1 \== [], Ns2 \== [] -> true ; domain_error(cles_de_documentaire, documentaire(I1, I2, Src, Ns1, Ns2)) ),
+    cloture_des(K, LT, Ns1, FA, CA), cloture_des(K, LT, Ns2, FB, CB),
+    (   temoin_distincts(K, I1, I2, Src, W0) -> true
+    ;   domain_error(documentaire_sans_temoin_dans_k, documentaire(I1, I2, Src))
+    ),
+    findall(W, ( member(J1, CA), member(J2, CB), \+ ( J1 == I1, J2 == I2 ), temoin_distincts(K, J1, J2, _, W) ), Ws),
+    append([FA, FB, W0|Ws], Fs0), sort(Fs0, Fs).
+faits_de_contrainte(_, _, J, []) :-
+    (   J = etablie(_) ; J = nombre(_) ; J == egalite ; J == hypothese ), !.
+faits_de_contrainte(_, _, J, _) :- domain_error(justification_de_contrainte, J).
+
+% la clôture de clés de noms : leurs exhaustivités, leurs designe, et les candidats qu'elles désignent ; une clé sans exhaustif(designe) est une erreur
+cloture_des(K, LT, Cs, Fs, Cands) :-
+    findall(F, ( member(C, Cs),
+                 (   F = exhaustif(designe(LT, C))
+                 ;   satisfaction:dom_designe(K, LT, C, Dom), member(J, Dom), F = designe(LT, C, J) ) ),
+            Fs0),
+    sort(Fs0, Fs),
+    forall(member(C, Cs), ( K:exhaustif(designe(LT, C)) -> true ; domain_error(cle_de_documentaire_sans_cloture, designe(LT, C)) )),
+    findall(J, ( member(C, Cs), satisfaction:dom_designe(K, LT, C, Dom), member(J, Dom) ), Js0), sort(Js0, Cands).
+
+% le témoin canonique de la distinction de J1 et J2 : les faits (triés) du moins coûteux des triplets (chemin d'alias certains de J1 à X,
+% fait distincts certain entre X et Y, chemin d'alias certains de J2 à Y) ; Src, si elle est donnée, est la source du fait distincts
+temoin_distincts(K, J1, J2, Src, Fs) :-
+    chemins_certains(K, J1, As), chemins_certains(K, J2, Bs),
+    findall(c(NP, Len, Fs1)-Fs1,
+            ( member(X-c(NPa, La, Fa), As), member(Y-c(NPb, Lb, Fb), Bs),
+              (   satisfaction:distincts_k(K, X, Y, S), F = distincts(X, Y, S)
+              ;   satisfaction:distincts_k(K, Y, X, S), F = distincts(Y, X, S) ),
+              ( var(Src) -> true ; S == Src ),
+              satisfaction:fait_certain(K, [], F),
+              ( postulat_de(K, F) -> NPf = 1 ; NPf = 0 ),
+              NP is NPa + NPb + NPf, Len is La + Lb + 1,
+              append([[F], Fa, Fb], Fs0), sort(Fs0, Fs1) ),
+            Cs),
+    msort(Cs, [_-Fs|_]).
+postulat_de(K, F) :- findall(F0, K:fondement(F, F0), [postulat(_, _)]).
+
+% les chemins d'alias certains depuis I : [J-c(NbPostules, Longueur, Faits)], le meilleur par individu J atteint (I compris, chemin vide),
+% par une relaxation jusqu'au point fixe ; l'ordre est le coût (postulés, longueur), puis l'ordre standard de la liste de faits
+chemins_certains(K, I, Best) :- relaxer_chemins(K, [I-c(0, 0, [])], [I-c(0, 0, [])], Best0), msort(Best0, Best).
+relaxer_chemins(_, Best, [], Best) :- !.
+relaxer_chemins(K, Best0, Front, Best) :-
+    findall(B-c(NP1, L1, [F|Fs0]),
+            ( member(A-c(NP0, L0, Fs0), Front),
+              satisfaction:alias_pas(K, A, Pas), member(p(B, F, c), Pas),
+              ( postulat_de(K, F) -> NP1 is NP0 + 1 ; NP1 = NP0 ), L1 is L0 + 1 ),
+            Cand0),
+    msort(Cand0, Cand),
+    foldl(ameliorer_chemin, Cand, Best0-[], Best1-Neufs),
+    relaxer_chemins(K, Best1, Neufs, Best).
+ameliorer_chemin(B-C, Best0-N0, Best-N) :-
+    (   memberchk(B-C0, Best0)
+    ->  (   C @< C0 -> selectchk(B-C0, Best0, Best1), Best = [B-C|Best1], N = [B-C|N0] ; Best = Best0, N = N0 )
+    ;   Best = [B-C|Best0], N = [B-C|N0]
+    ).
 
 atome_cat_type(nom(_, Ks), nom, Ks).
 atome_cat_type(type(_, T), n, T).
