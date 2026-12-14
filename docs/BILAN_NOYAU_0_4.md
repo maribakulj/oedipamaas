@@ -231,6 +231,36 @@ C'est un arbitrage scientifique nouveau. Mesures : `bancs_phase1/v3/etude_hypoth
 - **Préférence de la propriétaire :** une couverture réduite mais maîtrisée plutôt qu'une couverture élevée sur des
   définitions affaiblies. Les résultats négatifs et les contradictions se conservent.
 
+### D-3. Chantier A, premiers résultats et gel conservatoire (orchestrateur, 14/12)
+
+Fondements de l'étude (architecte formel ; `/home/user/donnees/etudes/compilation_A_1412/fondements/` : TYPOLOGIE.md,
+REVISION_FONDEMENTS.md, PROTOCOLE_BANC.md). Comptes heuristiques, à confirmer par l'inventaire empirique en cours.
+- **Direction exigée pour la sûreté :** pour certifier, la requête compilée doit impliquer la lecture fidèle du libellé
+  sous toute interprétation admissible. Une perte structurelle est fausse sous toute interprétation : ni les hypothèses
+  de sens ni la supervaluation ne la rattrapent. La fidélité de la compilation est une condition préalable, distincte de
+  la valeur, de la robustesse et du statut de certification.
+- **Typologie : 17 pertes**, dont 13 rendent la requête trop permissive (union indue, relation, référent, rôle,
+  événement, modificateur, nombre, portée perdus ; « X as Y » réduit à Y ; figuration changée en genre ; différence de
+  subdivision perdue ; exclusion omise…), une trop forte (conjonction indue) et trois déformantes (référence textuelle
+  prise pour un type, nom propre lu comme type, sens substitué). Six mécanismes du compilateur les produisent.
+  1 572 notations sont `compilee` dans les deux langues avec des structures différentes : l'une au moins est infidèle.
+- **Constat de sûreté :** dans c5, des requêtes `compilee` démontrablement plus faibles que leur libellé se déclenchent
+  déjà (11D3 « Christ as adult » → `type(adult)` : 110 codes conditionnels ; 11D3281 « Christ as woman » → `type(woman)` :
+  58 ; des `genre(portrait)` et `genre(représentation)`). Seules deux barrières les tiennent hors des codes certifiés :
+  les hypothèses lexicales et l'absence de famille justifiée ; aucune ne porte sur la fidélité.
+- **Gel conservatoire, décidé par l'orchestrateur :** aucune justification de famille et aucune attestation
+  d'exhaustivité (Q1) avant les corrections conservatrices C1 à C9 et leurs tests. Ce gel ne retire rien ; il empêche
+  qu'une décision ultérieure lève les deux seules barrières.
+- **Corrections conservatrices C1 à C9** (liste fermée, validée par la propriétaire dans son principe) : chacune rend
+  `partielle` (ou non prise en charge) une compilation dont la perte est démontrée par un critère écrit, avec une raison
+  nommée, et n'ajoute aucune conclusion. En cours d'implémentation, avec 22 cas minimaux de contre-exemples écrits
+  indépendamment ; effets à mesurer (abstention séparée du gain de capacité) avant fusion.
+- **Arbitrages préparés pour la propriétaire** (A1 à A8 : formes positives des fonctions reconnues, statuts à cinq
+  niveaux, libellés ambigus, sorte « suffisante par règle », rubriques thématiques et textuelles, sources de la lecture,
+  condition nécessaire, Q1) : ils seront présentés avec les mesures de l'inventaire et des corrections, dans le bilan
+  numéroté. Une contradiction entre documents est relevée : le principe « sûr d'abord » (décision du 24/11, en tête de
+  `definitions.pl`) contredit la ligne « classe » de FONDEMENTS § 3.2.
+
 ### D-bis. Q1 (exhaustivité) et Q1-bis (compilation de « and »), préparées le 14/12
 
 Détail : `docs/DECISION_Q1_EXHAUSTIVITE.md`.
