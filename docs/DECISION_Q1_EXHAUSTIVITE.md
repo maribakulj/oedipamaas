@@ -71,3 +71,12 @@ Les points 1 et 2 sont des défauts de fidélité de la compilation. Une requêt
 - Annotateurs agents.
 - La forme de la requête est lue dans `requetes_index.pl` de la base de développement.
 - L'effet (b) ne compte que les preuves déjà émises en c5. Il suppose que l'attestation ne change pas l'exploration, ce qui est attendu : elle retire une hypothèse sans en ajouter.
+
+## Décision de la propriétaire (14/12)
+
+Option (d) retenue, avec le principe de révision de Q1-bis. Aucune attestation générale d'exhaustivité à ce stade ; Q1 sera
+repris après la qualification de la compilation, par une étude des conditions où une déclaration d'exhaustivité est
+scientifiquement défendable, de son périmètre et de ses limites. La simulation de ce document est conservée comme
+contre-épreuve diagnostique. La règle d'union n'est pas remplacée par une règle générale de conjonction : les fonctions
+de la coordination dans Iconclass sont étudiées d'abord (chantier A, `docs/BILAN_NOYAU_0_4.md`, D-2). Ne pas généraliser
+les résultats obtenus sur les 22 codes jugés.

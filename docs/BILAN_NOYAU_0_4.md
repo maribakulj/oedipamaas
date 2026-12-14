@@ -195,6 +195,42 @@ C'est un arbitrage scientifique nouveau. Mesures : `bancs_phase1/v3/etude_hypoth
 - **Sélection contextuelle des sens** (contexte, relations, pertinence iconographique, sans LLM à l'exécution) : étude
   menée en parallèle, sans attendre le classement par rang.
 
+### D-2. Décisions du 14/12 (second message) : priorités et Q1
+
+- **Q1, option (d) retenue.** Aucune attestation générale d'exhaustivité des inventaires de sens (WordNet ou autre) à ce
+  stade. Trois propriétés indépendantes : l'exhaustivité d'un inventaire dans une ressource, la fidélité de la
+  compilation d'une définition, la validité d'une preuve relativement au graphe, à K et à la requête compilée. Une
+  meilleure compilation ne démontre pas l'exhaustivité. L'exhaustivité ne s'atteste jamais pour augmenter le nombre de
+  codes certifiés. Retour à Q1 après la qualification de la compilation, par une étude des conditions où une déclaration
+  d'exhaustivité est défendable. La simulation actuelle est conservée comme contre-épreuve diagnostique.
+- **Q1-bis : révision ciblée.** La règle « "," et "and" = union de classes » est remise en question, sans la remplacer par
+  une règle générale de conjonction. Les fonctions de la coordination sont à distinguer (énumération taxonomique,
+  variantes, coordination d'entités, composition de scène, relations entre personnages, personnages et objets,
+  possession et parenté, personnages et événements, rôles et apparences, références textuelles, ellipses). Ce qui ne se
+  représente pas fidèlement est signalé partiel ou non pris en charge ; jamais de condition suffisante affaiblie.
+  Révision de FONDEMENTS.md après étude des constructions.
+- **Trois chantiers scientifiques en parallèle :** A. fidélité sémantique de la compilation Iconclass (prioritaire :
+  inventaire des règles, typologie des pertes, fréquences fr/en, divergences entre langues, notes et hiérarchie, banc
+  indépendant, contre-exemples ; statut `compilee` à redéfinir selon cinq niveaux : réussite syntaxique, fidélité,
+  conservation des contraintes, validité comme condition suffisante, qualification empirique) ; B. lexicalisation et
+  alignements de K, surtout en français (erreurs des ressources contre erreurs des règles de K ; aucune ressource retirée
+  en bloc si le défaut se localise) ; C. désambiguïsation par occurrence et pertinence iconographique, surtout en anglais
+  (définition, protocole, indépendance et non-circularité d'E3 ; généralisation à des descriptions nouvelles).
+- **Corrections conservatrices validées :** signaler partielle toute compilation dont une perte sémantique est démontrée.
+  Les changements des fondements, du langage ou des critères de certification passent par un arbitrage argumenté.
+- **Mesures centrales :** la précision du codage libre (4,5 % fr, 10,3 % en, pondérée) est la baseline de développement.
+  Les effets des corrections de compilation se mesurent sur la précision, la couverture et le rappel, les codes
+  conditionnels, les requêtes compilées, partielles et non prises en charge, la qualité des preuves, les erreurs par
+  construction et par famille, les performances. **L'amélioration par abstention se mesure à part de l'amélioration de
+  la capacité à compiler et à raisonner.** Une baisse des requêtes `compilee` est acceptable si la fidélité progresse.
+- **Préférence :** revue et mesures M0 à M7 à poursuivre, y compris sous contraintes de recherche ; une plausibilité des
+  preuves n'est pas une précision des codes tant qu'elle n'est pas mesurée.
+- **CI :** une version de référence de SWI-Prolog fixée (11.0.0 si sa compatibilité avec les dépendances et la chaîne
+  complète est établie), et une vérification de compatibilité avec les versions récentes (11.0.3). Le dépassement de
+  délai de la PR 32 est documenté ; il ne justifie ni un délai plus long ni une désactivation.
+- **Préférence de la propriétaire :** une couverture réduite mais maîtrisée plutôt qu'une couverture élevée sur des
+  définitions affaiblies. Les résultats négatifs et les contradictions se conservent.
+
 ### D-bis. Q1 (exhaustivité) et Q1-bis (compilation de « and »), préparées le 14/12
 
 Détail : `docs/DECISION_Q1_EXHAUSTIVITE.md`.
