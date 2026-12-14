@@ -73,6 +73,19 @@ L'investigation instrumentée a trouvé que le chargeur de K recalcule la vue, c
    - La cause est la largeur de l'espace d'hypothèses : environ 8 sens supposés par mot français, multipliés par les chaînes d'hyperonymie hypothétiques, et 92 % des codes conclus sur une seule condition.
    - 55 % des sens employés dans les preuves françaises sont absurdes (chutes Angel pour « ange », pièce d'échecs pour « chevalier »).
    - Ces conclusions sont honnêtes, puisqu'elles sont conditionnelles, mais en l'état elles ne sont pas exploitables pour produire des données.
+   - **Précision mesurée le 14/12** (point 2 de la séquence ; `bancs_phase1/v3/precision_codage_libre/RESULTATS.md`).
+     - Méthode : 100 couples (texte, code) par langue, tirés sur le moteur fusionné, puis double annotation à l'aveugle (κ 0,94) et adjudication de 6 désaccords.
+     - Précision = juste / (juste + fausse) :
+
+       | strate | fr | en |
+       |---|---|---|
+       | S1, appui lexical direct, vue (c) | 42,5 % [28,5 ; 57,8] | 42,5 % [28,5 ; 57,8] |
+       | S2, le reste | 3,3 % [0,9 ; 11,4] | 6,7 % [2,6 ; 15,9] |
+       | estimation pondérée par la population | 4,5 % [0,1 ; 8,9] | 10,3 % [4,4 ; 16,2] |
+
+     - La vue (c) est nettement meilleure que le reste, et pas seulement plus concise. Pourtant, plus de la moitié de ses codes sont faux : l'appui lexical direct ne vaut pas plausibilité.
+     - Les points de protocole relevés par l'adjudicateur (frontière fausse/indécidable, parties du corps, codes résiduels) déplacent S1 entre 40 et 45 % ; ils ne changent pas la conclusion.
+     - Limites : bancs de développement, annotateurs agents d'un même type, S1 perceptible dans les feuilles.
 2. **Les noms propres et les identifiants individuels** (tranche 2) : dc-017#2.
 3. **Les omissions.** Ce sont les paires que la référence de développement dit `etablie` et que le moteur n'établit pas.
    - En c5, sur 261 paires en français et 257 en anglais : 11 et 16 deviennent conditionnelles (elles ne sont pas omises,
