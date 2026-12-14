@@ -1,6 +1,7 @@
-# Les usages de la sortie : certifiés, plausibles, exploratoires (protocole 1.2)
+# Les usages de la sortie : certifiés, à appui lexical direct, exploratoires (protocole 1.2)
 
-Statut : spécification approuvée le 14/12 (point 3 de la séquence du 14/12 ; étude `etude_selectivite_c5`, règle b2).
+Statut : spécification approuvée le 14/12 (point 3 de la séquence du 14/12 ; étude `etude_selectivite_c5`, règle b2),
+terminologie arrêtée par la propriétaire le 14/12.
 Version expérimentale, non qualifiée pour la production.
 
 ## 1. Objet et invariant
@@ -10,10 +11,15 @@ emploi un code se prête, d'après sa forme. **Il n'est jamais un statut de vér
 
 - Le statut du code (`satisfaction.statut`), ses preuves, ses hypothèses et son exploitabilité ne changent pas. L'usage
   se lit dans ces champs ; il ne les modifie pas.
-- Un code « plausible » reste conditionnel, avec toutes ses hypothèses.
+- Un code `appui_lexical_direct` reste conditionnel, avec toutes ses hypothèses. L'appui lexical direct est une propriété
+  de forme de la preuve : ce n'est ni une présomption de validité sémantique, ni une pertinence en contexte. Le mot
+  « plausible » est réservé à une future méthode de sélection contextuelle, évaluée indépendamment.
+- La vue (c) n'est jamais le seul accès aux conclusions. Par défaut, les quatre classes sont écrites. `exploratoire`
+  garde les conclusions qui reposent sur une inférence sémantique au-delà des mots du texte (inclusion, sens d'un autre
+  mot), et aucun réglage par défaut ne les retire.
 - Aucun usage ne promeut un code vers `exploitable: true`. Aucun ne masque une hypothèse.
 - La précision des usages n'est pas mesurée par cette spécification. La mesure de précision du codage libre
-  (`precision_codage_libre/`, strates S1 = plausibles et S2 = les autres) la donnera.
+  (`precision_codage_libre/`, strates S1 = appui lexical direct et S2 = les autres) la donnera.
 
 ## 2. Le lien lexical d'un appui, d'une preuve, d'un code
 
@@ -53,7 +59,7 @@ Remarques :
 Les règles s'appliquent dans l'ordre ; la première qui vaut donne l'usage.
 
 1. **`certifie`** : `exploitabilite.exploitable` est vrai.
-2. **`plausible`** : le statut est `etabli` ou `conditionnel`, le code est complet (`complet: true`) et sa classe est
+2. **`appui_lexical_direct`** : le statut est `etabli` ou `conditionnel`, le code est complet (`complet: true`) et sa classe est
    `mot_egal_type`.
 3. **`exploratoire`** : le statut est `etabli`, `conditionnel`, `etablissable` ou `candidat`, et le code a au moins une
    preuve acceptée.
@@ -69,7 +75,7 @@ C'est un ajout de champs : un lecteur 1.1 qui ignore les champs inconnus n'est p
 fermé : il accepte 1.0, 1.1 et 1.2, chacun avec sa forme.
 
 - Par code, `usage: {classe, appui_lexical, raison, nature}` :
-  - `classe` vaut `"certifie"`, `"plausible"`, `"exploratoire"` ou `"hors_usage"` ;
+  - `classe` vaut `"certifie"`, `"appui_lexical_direct"`, `"exploratoire"` ou `"hors_usage"` ;
   - `appui_lexical` vaut `"mot_egal_type"`, `"direct"`, `"inclusion"` ou `null` ;
   - `raison` est la règle du § 3 qui s'applique, en clair ;
   - `nature` vaut toujours `"presentation"`.
@@ -80,16 +86,16 @@ fermé : il accepte 1.0, 1.1 et 1.2, chacun avec sa forme.
   `champ_invalide` (`options.usages`).
 - Le validateur contrôle les règles de cohérence :
   - `certifie` ⇔ `exploitable` ;
-  - `plausible` ⇒ statut `etabli` ou `conditionnel`, `complet`, classe `mot_egal_type` ;
+  - `appui_lexical_direct` ⇒ statut `etabli` ou `conditionnel`, `complet`, classe `mot_egal_type` ;
   - la classe d'un code est la meilleure des classes de ses preuves acceptées ;
   - la somme des `omis` est le nombre de codes non écrits.
 - L'ordre des codes ne change pas. Le classement (b) n'en fait pas partie (§ 5).
 
 ## 5. Ce qui n'en fait pas partie
 
-- **Le classement (b) par rang de traduction cumulé.** L'étude (`etude_hypotheses_kic`, q4d) montre que réordonner les
+- **Le classement (b) par rang de traduction cumulé.** Il relève de la politique de préférence entre preuves admissibles
+  (décision du 14/12, option 1 ; `docs/POLITIQUE_PREFERENCE.md`), qui est indépendante des usages. Historique : l'étude (`etude_hypotheses_kic`, q4d) montre que réordonner les
   preuves que le moteur émet ne donne aucune première preuve aux sens tous plausibles (0/19 en français). Le gain mesuré
   (16/19) ne vient que de preuves non émises, avec d'autres sens témoins. Le classement (b) demande donc de choisir le
-  sens témoin, ce qui revient à toucher au choix du noyau ou à produire de nouvelles preuves. C'est une décision de la
-  propriétaire, formulée à part.
+  sens témoin, dans le noyau.
 - **Aucun filtrage par usage dans le noyau, le vérificateur ou K.**
