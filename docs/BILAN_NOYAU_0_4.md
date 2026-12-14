@@ -306,6 +306,25 @@ Questions pour la propriétaire (détail au § 7 de l'étude) :
 
 Recommandation de l'orchestrateur : D1 (b) ou (c) selon G0, D2 (a) puis (b), D3 (b), D4 (b), D6 (b).
 
+**Résultats de G0 (exploratoire, 14/12 ;** `g0/resultats_g0.json`, `g0/NOTE_ORCHESTRATEUR.md`). 251 sens jugés seuls, sans
+texte, par deux annotateurs isolés, puis adjudication à l'aveugle des 41 désaccords. Ce sont les sens mêmes qui ont suggéré
+le critère : rien n'est généralisé.
+- **Accord :** κ de 0,83 à 0,86 selon le sous-critère ; le critère C1 fixé d'avance est satisfait. L'accord entre deux agents
+  du même modèle ne vaut pas justesse.
+- **Effet du texte :** l'E3 global sur le sens seul s'accorde avec celui de X7.1 (κ = 0,72) mais dit « oui » moins souvent
+  (37,6 % contre 44 % ; écart −6,4 points, IC95 [−10,8 ; −2,0]). Le critère C5 est satisfait.
+- **Halo :** pas de signe. L'association avec E2 est la même avec ou sans texte (φ 0,605 contre 0,617).
+- **« 53 sur 53 » ne tient pas sans le texte.** Sur les appuis corrects, l'E3 sens seul vaut « oui » pour 48 sur 53 (IC95
+  [0,80 ; 0,96]) : 13 sur 16 en français, 35 sur 37 en anglais. Sur les appuis erronés, il écarte 203 sur 288 (70 %, contre
+  66 % avec le texte).
+- **Les sous-critères ne se valent pas.** « Usuel » est proche du global (κ 0,68 avec X7.1). « Représentable » et « littéral »
+  disent « oui » bien plus souvent et suivent mal X7.1 (κ 0,49 et 0,18). La variante (c) de D1 (sans la fréquence) serait
+  donc un autre critère que celui d'X7.1, non une reformulation.
+- **La consigne a des défauts démontrés** (relevés par l'auditeur) : la portée de « sans référent visible » pour `litteral`,
+  et la lecture de « et » dans la question d'origine (l'un ou l'autre, ou les deux).
+- **Conséquence pour la préférence :** un filtre par E3 perdrait des appuis corrects (3 sur 16 en français). E3 ne peut donc
+  servir que de clé d'ordre, conformément à I8, jamais d'exclusion.
+
 ### D-bis. Q1 (exhaustivité) et Q1-bis (compilation de « and »), préparées le 14/12
 
 Détail : `docs/DECISION_Q1_EXHAUSTIVITE.md`.
