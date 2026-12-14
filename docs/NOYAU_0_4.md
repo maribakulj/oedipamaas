@@ -289,7 +289,10 @@ doute. Ces décisions sont de rédaction ou de sûreté. Le seul point qui relè
 - **B4, INC-4 étendue aux connaissances de la tranche 2 (sûreté, garantie « pas d'hypothèses incompatibles »).**
   On tient pour certains les faits des hypothèses `connaissance(…)` d'une preuve. K doit alors rester conforme à
   INV-K5. En particulier, aucun alias supposé ne relie deux classes que K tient pour distinctes de façon certaine, et
-  aucune désignation supposée ne contredit une désignation close. Sinon, la preuve est incompatible au titre d'INC-4 ;
+  rien de plus. La clause d'abord écrite ici, « aucune désignation supposée ne contredit une désignation close », est
+  retirée. Elle n'avait pas de contenu formel distinct : INC-5 et INC-6 étendues retirent déjà les preuves où une
+  désignation supposée heurte des désignations closes, et INV-X2 impose que la liste close égale l'inventaire compilé.
+  Sinon, la preuve est incompatible au titre d'INC-4 ;
   elle est `non_certifiee` si elle est la seule. Exemple de la revue : un alias ABEL vers CAÏN seulement proposé, alors
   que K atteste `distincts` entre les deux. La preuve restait `etablie_sous_hypotheses`.
 - **B2, critères des comparaisons (tests/test_oracle.py).**
@@ -434,7 +437,9 @@ O est l'assertion de l'appui (l'occurrence), W son mot (langue LT), T le type de
   quelconques) tous les nœuds du type de A1 ou tous ceux du type de A2 ;
 - **INC-4** (connaissance supposée vraie) : en tenant pour certains les faits des hypothèses `connaissance(…)` de la
   preuve, aucune prémisse citée (atome, assertion avec son mot, existence d'un porteur, événement d'un rôle) ne devient
-  niée de façon certaine, et aucune `negation_non_etablie` de la preuve ne trouve de couple relié (§ 3.3) ;
+  niée de façon certaine, et aucune `negation_non_etablie` de la preuve ne trouve de couple relié (§ 3.3) ; en tranche 2
+  (B4), K ainsi promu reste conforme à INV-K5 : aucun `distincts` certain n'a ses deux extrémités reliées par des alias
+  certains ou supposés par la preuve ;
 - INC-5, INC-6 : tranche 2 (§ 6).
 
 ## 3. Satisfaction et certification (tranche 1)
