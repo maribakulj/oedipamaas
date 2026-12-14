@@ -1,0 +1,104 @@
+name: Environnement de la CI (Python, SWI-Prolog, paquets pip)
+description: >
+  Installe Python, SWI-Prolog et les paquets pip, puis contrôle que l'environnement effectif est celui que déclarent
+  outils/ci/versions.conf et outils/ci/requirements-ci.txt. Le dépôt doit être extrait (actions/checkout) avant.
+  swipl = reference : SWI-Prolog compilé depuis l'archive officielle (version et empreinte de versions.conf), en cache ; le
+  contrôle exige la version exacte et la provenance. swipl = stable ou devel : SWI-Prolog du PPA officiel, SANS version
+  (c'est le but : mesurer la compatibilité avec ce que le PPA publie) ; le contrôle relève la version sans la comparer.
+  Python et les paquets pip sont les mêmes, épinglés, dans tous les cas.
+
+inputs:
+  swipl:
+    description: "reference, stable ou devel"
+    required: true
+
+runs:
+  using: composite
+  steps:
+    - name: Versions déclarées (outils/ci/versions.conf, source unique)
+      id: ver
+      shell: bash
+      run: |
+        set -euo pipefail
+        case "${{ inputs.swipl }}" in reference|stable|devel) ;; *) echo "swipl : reference, stable ou devel" >&2; exit 1 ;; esac
+        . outils/ci/versions.conf
+        {
+          echo "python=$PYTHON_VERSION"
+          echo "cle=swipl-$SWIPL_VERSION-${SWIPL_SHA256:0:16}-r$SWIPL_RECETTE"
+        } >> "$GITHUB_OUTPUT"
+
+    # actions/setup-python télécharge la version exacte depuis actions/python-versions (publiées, durables).
+    - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1   # v6.3.0
+      with:
+        python-version: ${{ steps.ver.outputs.python }}
+
+    # --- SWI-Prolog de référence : compilé depuis l'archive officielle, mis en cache ---------------------------------------
+    - name: Dépendances de compilation et d'exécution de SWI-Prolog (paquets Ubuntu, non épinglés)
+      if: inputs.swipl == 'reference'
+      shell: bash
+      run: |
+        set -euo pipefail
+        sudo apt-get update
+        sudo DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+          cmake ninja-build gcc g++ pkg-config m4 libgmp-dev libssl-dev libpcre2-dev zlib1g-dev libutf8proc-dev \
+          libncurses-dev libedit-dev libyaml-dev libdb-dev libarchive-dev
+    # Le chemin ~/swipl-ci doit rester le même à la restauration : SWI-Prolog et janus_swi y gravent des chemins (RUNPATH, home).
+    - name: SWI-Prolog de référence (cache)
+      if: inputs.swipl == 'reference'
+      id: cache-swipl
+      uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830   # v4.3.0
+      with:
+        path: ~/swipl-ci
+        key: ${{ steps.ver.outputs.cle }}-ubuntu-24.04-${{ hashFiles('outils/ci/installer_swipl.sh', 'outils/ci/versions.conf') }}
+    - name: SWI-Prolog de référence (compilation depuis l'archive contrôlée ; sans effet si le cache est conforme)
+      if: inputs.swipl == 'reference'
+      shell: bash
+      run: bash outils/ci/installer_swipl.sh "$HOME/swipl-ci"
+    # Enregistré tout de suite après la compilation, pas à la fin du job : un échec des tests ne doit pas coûter une recompilation.
+    - name: SWI-Prolog de référence (enregistrement du cache)
+      if: inputs.swipl == 'reference' && steps.cache-swipl.outputs.cache-hit != 'true'
+      uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830   # v4.3.0
+      with:
+        path: ~/swipl-ci
+        key: ${{ steps.cache-swipl.outputs.cache-primary-key }}
+    - name: SWI-Prolog de référence (PATH)
+      if: inputs.swipl == 'reference'
+      shell: bash
+      run: echo "$HOME/swipl-ci/bin" >> "$GITHUB_PATH"
+
+    # --- SWI-Prolog du PPA, sans version : le job de compatibilité --------------------------------------------------------
+    - name: "SWI-Prolog du PPA ${{ inputs.swipl }} (sans version : c'est ce qu'on mesure)"
+      if: inputs.swipl != 'reference'
+      shell: bash
+      run: |
+        set -euo pipefail
+        sudo add-apt-repository -y "ppa:swi-prolog/${{ inputs.swipl }}"
+        sudo apt-get update
+        sudo DEBIAN_FRONTEND=noninteractive apt-get install -y swi-prolog-nox
+        swipl --version
+
+    # --- Paquets pip : versions exactes et empreintes ---------------------------------------------------------------------
+    # --no-build-isolation : janus-swi (compilé contre le SWI-Prolog installé) et le moteur se construisent avec le setuptools
+    # épinglé (requirements-ci-build.txt, installé d'abord), pas avec le plus récent que pip téléchargerait. Le moteur lui-même n'a aucune dépendance.
+    # --no-cache-dir : janus-swi est compilé CONTRE le SWI-Prolog installé ; une roue gardée dans le cache de pip, compilée contre un
+    # autre SWI-Prolog, serait réemployée telle quelle (constaté, outils/ci/verifier_versions.sh le détecte).
+    - name: Paquets pip (versions exactes, empreintes contrôlées)
+      shell: bash
+      env:
+        PIP_DISABLE_PIP_VERSION_CHECK: "1"
+      run: |
+        set -euo pipefail
+        python -m pip install --no-cache-dir --require-hashes --no-deps -r outils/ci/requirements-ci-build.txt
+        python -m pip install --no-cache-dir --require-hashes --no-build-isolation -r outils/ci/requirements-ci.txt
+        python -m pip install --no-cache-dir --no-deps --no-build-isolation -e .
+
+    # --- Contrôle : l'environnement effectif est celui qui est déclaré -----------------------------------------------------
+    - name: Contrôle des versions effectives
+      shell: bash
+      run: |
+        set -euo pipefail
+        if [ "${{ inputs.swipl }}" = reference ]; then
+          bash outils/ci/verifier_versions.sh --reference --provenance
+        else
+          bash outils/ci/verifier_versions.sh --compat
+        fi
