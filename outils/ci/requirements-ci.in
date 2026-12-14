@@ -1,0 +1,15 @@
+# Dépendances Python de la CI : versions EXACTES, la décision. requirements-ci.txt (les mêmes, avec leurs empreintes SHA-256)
+# s'en déduit par outils/ci/regenerer_requirements_ci.sh ; on ne l'édite pas à la main.
+#
+# Versions de référence = celles de la machine de développement au moment de la décision (voir docs/INSTALLATION.md,
+# « CI : versions de référence et compatibilité »). Aucune dépendance du moteur n'y est ajoutée : ce sont les mêmes paquets
+# que le workflow installait sans version (janus-swi, pytest, numpy), plus leurs dépendances transitives, plus setuptools.
+#
+# setuptools, l'outil de construction, est dans requirements-ci-build.in (installé avant : voir ce fichier).
+janus-swi==1.5.3
+numpy==2.5.3
+pytest==9.1.1
+iniconfig==2.3.0
+packaging==26.3
+pluggy==1.6.0
+Pygments==2.21.0
