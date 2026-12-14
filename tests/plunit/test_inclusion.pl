@@ -48,10 +48,19 @@ test(reflexive_sur_des_requetes_tirees) :-     % la réflexivité, sur des requ�
 
 % --- Contre-exemples de l'audit du comparateur (journal, D37 à D40), attendus d'après la définition seule ------------
 test(distinction_documentaire_non_universelle) :-
-    % la même classe peut porter DAVID et GOLIATH : Q1 y est établie, pas Q2 (x et y sur une seule classe)
+    % la même classe peut porter DAVID et GOLIATH : Q1 n'y est pas contredite, et Q2 (distincts) n'y est pas établie (x et y sur une seule classe)
     Q1 = et([nom(v(x), ['DAVID']), nom(v(y), ['GOLIATH'])]), Q2 = et([nom(v(x), ['DAVID']), nom(v(y), ['GOLIATH']), distincts(v(x), v(y))]),
-    temoin([entite(e1, homme, p_1), nom(n1, e1, david, p_2), nom(n2, e1, goliath, p_3)], Q1, etablie),
-    temoin([entite(e1, homme, p_1), nom(n1, e1, david, p_2), nom(n2, e1, goliath, p_3)], Q2, inconnue),
+    % REQUALIFIÉ (c4473a2, NOYAU_0_4.md § 6 INC-5 : « deux appuis de nom d'une même classe dont les candidats sont non vides et n'ont aucun couple
+    % relié (alias quelconques) » ; pour un appui à désignation close, ses candidats sont les individus de Dom(LT, C) reliés à Dom(LQ, Kq)).
+    % ANCIEN attendu : `etablie` pour Q1 sur une seule classe. RAISON : avec le K convention_cle, DAVID et GOLIATH désignent exhaustivement
+    % deux individus (cle(DAVID), cle(GOLIATH)) sans alias : les candidats des deux appuis de la classe e1 n'ont aucun couple relié, la preuve
+    % de Q1 serait incompatible (INC-5) ; Q1 est donc non_certifiee (la substitution est vraie, non certifiable). La propriété visée
+    % (la distinction documentaire n'est pas universelle : Q1 n'implique pas Q2) est portée par le comparateur (cmp == contient, plus bas) et par
+    % le témoin Q2 (non établie sur la classe unique) ; deux entités distinctes donnent Q1 établie sans conflit INC-5 (classes différentes).
+    G1 = [entite(e1, homme, p_1), nom(n1, e1, david, p_2), nom(n2, e1, goliath, p_3)],
+    temoin(G1, Q1, non_certifiee),
+    temoin(G1, Q2, inconnue),
+    temoin([entite(e1, homme, p_1), nom(n1, e1, david, p_2), entite(e2, homme, p_4), nom(n2, e2, goliath, p_3)], Q1, etablie),
     % TRANCHE 2 (NOYAU_0_4.md, § 8, `inclusion.pl` : « `$cle:C` désigne exhaustivement `$ind:C` ») : K⁺ ne voit pas les individus réels de K, donc ni leurs
     % distinctions ; les noms `$cle:DAVID` et `$cle:GOLIATH` de ses graphes canoniques désignent deux individus sans distinction : Q2 (distincts) n'y est pas établie
     % (distinction_supposee), Q1 ⊆ Q2 a un contre-exemple, Q2 ⊆ Q1 tient. En tranche 1, la distinction documentaire sur les clés rendait le résultat indéterminé.
