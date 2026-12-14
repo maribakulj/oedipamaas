@@ -208,10 +208,12 @@ test(un_lemme_sans_numero_de_sens_est_une_erreur, [throws(error(wordnet_lemme_sa
 test(un_calcul_vide_est_une_erreur, [throws(error(existence_error(rangs, calcul), _))]) :-
     rangs_construction:calculer_rangs([], [], [], _, _).
 
-test(la_construction_ecrit_l_index_son_empreinte_et_son_qlf) :-
+test(la_construction_ecrit_l_index_et_son_empreinte_sans_qlf) :-
+    % le .qlf est produit par le moteur, avec l'empreinte qui le lie à la source (preference.pl) : jamais par le constructeur
     base_indexee(Base, Comptes),
-    forall(member(N, ['rangs_sens.pl', 'rangs_sens.code.empreinte', 'rangs_sens.qlf']),
+    forall(member(N, ['rangs_sens.pl', 'rangs_sens.code.empreinte']),
            ( directory_file_path(Base, N, F), assertion(exists_file(F)) )),
+    directory_file_path(Base, 'rangs_sens.qlf', Q), assertion(\+ exists_file(Q)),
     memberchk(rangs-NR, Comptes), assertion(NR > 0),
     memberchk(duree_s-D, Comptes), assertion(number(D)).
 

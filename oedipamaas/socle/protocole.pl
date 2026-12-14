@@ -345,7 +345,12 @@ c_preference(Ch, X, E) :-
     ;   enfant(Ch, X, politique, t_chaine, E)
     ;   enfant(Ch, X, version, t_entier_pos, E)
     ;   enfant(Ch, X, index, c_index_rangs, E)
+    ;   is_dict(X), get_dict(politique, X, P), get_dict(index, X, I), index_incoherent(P, I, Msg), err(Ch, Msg, E)
     ).
+% la politique `historique` n'a pas d'index ; toute autre en a un (une politique à données). La cohérence est contrôlée ici.
+index_incoherent("historique", I, "la politique historique n'a pas d'index : null attendu") :- I \== null.
+index_incoherent(P, null, "une politique autre que historique porte son index : objet attendu") :- P \== "historique".
+
 c_index_rangs(Ch, X, E) :-
     (   X == null -> fail
     ;   objet(Ch, X, [fichier, sha256, definition, code, convention_noeuds, ressources, parametres], [perime], E)

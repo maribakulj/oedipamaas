@@ -13,7 +13,7 @@
     PREFIXE * 100000000 + décalage (commun_k:noeud_wn/2), préfixe 1 nom, 2 verbe, 3 adjectif (et satellite), 4 adverbe.
 
     construire_index(+Cfg, +Base, +Options)       lit les ressources de Cfg, écrit BASE/rangs_sens.pl, son empreinte du code
-                                                  (rangs_sens.code.empreinte) et son .qlf ; rend les comptes (Options : comptes(-C))
+                                                  (rangs_sens.code.empreinte) ; rend les comptes (Options : comptes(-C))
     calculer_rangs(+Lemmes, +Sens, +Traductions, -Rangs, -Comptes)   le calcul seul, sur des listes (les tests)
     ecrire_index(+Base, +Rangs, +Entete, +Params)  l'écriture seule
     lire_configuration(+Fichier, -Cfg)
@@ -258,12 +258,12 @@ couverture(Rangs, Couv) :-
 
 %!  ecrire_index(+Base, +Rangs, +Entete, +ParamsEmpreinte)
 %   Entete : entete(Parametres, Ressources, Couverture). BASE/rangs_sens.pl (écrit sous un nom temporaire puis renommé), son empreinte du
-%   code (rangs_sens.code.empreinte : ecrire_empreinte_du_programme/4) et son .qlf. Les dérivés d'un index précédent sont d'abord supprimés.
+%   code (rangs_sens.code.empreinte : ecrire_empreinte_du_programme/4). Les dérivés d'un index précédent sont d'abord supprimés.
 ecrire_index(Base, Rangs, entete(Params, Ressources, Couv), ParamsEmpreinte) :-
     must_be(atom, Base), must_be(list, Rangs), must_be(list, ParamsEmpreinte),
     (   Rangs == [] -> domain_error(rangs_non_vides, []) ; true ),
     definition_construite(Def), convention_construite(Conv),
-    forall(member(Ext, ['.pl', '.code.empreinte', '.qlf']),
+    forall(member(Ext, ['.pl', '.code.empreinte', '.qlf', '.qlf.empreinte']),
            ( atom_concat(rangs_sens, Ext, N), directory_file_path(Base, N, F), supprimer_si_present(F) )),
     directory_file_path(Base, 'rangs_sens.pl', Pl),
     current_prolog_flag(pid, Pid), format(atom(Tmp), "~w.~w.tmp", [Pl, Pid]),
@@ -276,13 +276,8 @@ ecrire_index(Base, Rangs, entete(Params, Ressources, Couv), ParamsEmpreinte) :-
                        close(S)),
     rename_file(Tmp, Pl),
     ecrire_empreinte_du_programme(Base, rangs_sens, [], ParamsEmpreinte),
-    % qcompile/1 charge le fichier : un index déjà chargé (un autre processus de test, une autre base) est d'abord déchargé, et celui-ci
-    % l'est ensuite (le moteur charge l'index par preference.pl, qui fait foi de son chargement)
-    decharger_rangs,
-    qcompile(Pl),
-    decharger_rangs.
-
-decharger_rangs :-
-    (   module_property(rangs_sens, file(F)) -> unload_file(F) ; true ).
+    % Le .qlf n'est PAS écrit ici : le moteur le produit, avec l'empreinte qui le lie à la source contrôlée, la première fois qu'il
+    % charge l'index (preference.pl, charger_index/3) ; un .qlf sans cette empreinte n'est jamais servi.
+    true.
 
 supprimer_si_present(F) :- ( ( exists_file(F) ; read_link(F, _, _) ) -> delete_file(F) ; true ).

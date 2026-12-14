@@ -8,9 +8,12 @@
                    pour 0.4 (aucune langue de requête n'est devinée).
         preference(Nom) : la politique de préférence entre preuves admissibles (docs/POLITIQUE_PREFERENCE.md ; preference.pl), Nom
                    enregistré dans preference:politique/3 (sinon l'erreur options_invalides). Facultative, une seule ; sans elle :
-                   historique (le rangement d'avant, inchangé). Elle ne départage que les candidats de MÊME coût L, au seul point
-                   candidats_d_atome/5 ; elle ne crée ni ne retire aucun candidat et ne change ni le statut ni la classe d'une
-                   solution (propositions 1 à 3 du document), ni le budget (proposition 5). Une politique à index demande que
+                   historique (le rangement d'avant, inchangé ; posé par resoudre/6 et solutions_classees_/6 : un module sans
+                   fait preference/1 est une erreur nommée, politique_non_posee). Elle ne départage que les candidats de MÊME coût
+                   L, au seul point candidats_d_atome/5 ; elle ne crée ni ne retire aucun candidat et ne change ni le statut ni la classe d'une
+                   solution (propositions 1 à 3) ni le budget (proposition 5) EN CALCUL COMPLET et SOUS BUDGET SEUL ; SOUS DÉLAI (échéance,
+                   temps(S) : la commande en a toujours un) rien n'est garanti : le coût de la clé et l'ordre des essais changent le moment
+                   où l'échéance tombe, donc un code peut passer entre complet et incomplet (docs/POLITIQUE_PREFERENCE.md, § 6.3). Une politique à index demande que
                    preference:preparer_politique/3 ait chargé son index (la commande le fait une fois) ; sinon une erreur, jamais un repli.
         memo(non) : un diagnostic (jamais la production) : aucun mémo des appuis, aucune table de K ; la vue, les preuves et
                    les statuts sont les mêmes (un test le vérifie).
@@ -919,14 +922,19 @@ candidats_d_atome(K, M, S, A, Ai-Cs) :-
     lie(A, S, Ai), \+ appui(K, M, Ai, neg, _, _),
     findall((L-Hs)-Ap, ( appui_sain(K, M, Ai, Ap), hypotheses_d_appui(K, M, Ai, Ap, Hs), length(Hs, L) ), Cs0),
     Cs0 \== [],
-    (   M:preference(Pol) -> true ; Pol = historique ),
+    (   M:preference(Pol) -> true
+    ;   throw(error(politique_non_posee(M), context(candidats_d_atome/5, 'poser_preference/2 doit précéder tout appel : aucune politique par défaut ici')))
+    ),
     (   Pol == historique
     ->  msort(Cs0, Cs)                                       % le code d'avant, inchangé
     ;   M:langues(LT, LQ),
         findall(c(L, Cle, Hs, Ap),
                 ( member((L-Hs)-Ap, Cs0),
                   Cand = candidat(Ai, Ap, Hs, L),
-                  findall(C0, preference:cle_candidat(Pol, ctx(LT, LQ), Cand, C0), Cles),
+                  % toute exception de la politique remonte telle quelle (§ 4.1, point 5), sauf les deux atomes du noyau : budget_epuise et
+                  % temps_depasse levés par une politique ne doivent jamais passer pour l'épuisement du budget ni pour l'échéance
+                  catch(findall(C0, preference:cle_candidat(Pol, ctx(LT, LQ), Cand, C0), Cles),
+                        Ex, ( memberchk(Ex, [budget_epuise, temps_depasse]) -> throw(error(politique_exception(Pol, Ex), _)) ; throw(Ex) )),
                   (   Cles = [Cle] -> true
                   ;   Cles == [] -> throw(error(politique_cle_absente(Pol, Cand), _))
                   ;   throw(error(politique_cle_non_deterministe(Pol, Cand), _))

@@ -1,4 +1,4 @@
-/*  Construit l'index des rangs de sens de la base : BASE/rangs_sens.pl, son .qlf et son empreinte du code (rangs_sens.code.empreinte)
+/*  Construit l'index des rangs de sens de la base : BASE/rangs_sens.pl, et son empreinte du code (rangs_sens.code.empreinte)
     (docs/POLITIQUE_PREFERENCE.md, § 7.7 ; § 13).
 
         swipl outils/preference/construire_rangs.pl BASE [--config=FICHIER]

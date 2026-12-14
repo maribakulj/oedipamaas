@@ -40,7 +40,9 @@
                         politique_de_l_index/1,
                         convention_noeuds/1,
                         definition_de_l_index/1,
-                        texte_du_refus_rangs/3
+                        texte_du_refus_rangs/3,
+                        texte_du_refus_d_en_tete/2,
+                        controler_registre/0
                       ]).
 :- encoding(utf8).
 :- use_module(library(lists)).
@@ -61,6 +63,16 @@ politique(historique,             1, aucune).
 politique(rang_traduction_cumule, 1, index(rangs_sens)).
 
 politique_connue(Nom) :- politique(Nom, _, _), !.
+
+% le registre de production, figé : la commande le contrôle à son démarrage (controler_registre/0). Les tests enregistrent des politiques
+% adverses (multifile) ; une commande, jamais : un registre ou une clé de plus, ou de moins, est une erreur, pas une politique servie.
+politiques_de_production([historique, rang_traduction_cumule]).
+controler_registre :-
+    politiques_de_production(Attendues),
+    findall(N, politique(N, _, _), Ns), findall(N, clause(cle_candidat(N, _, _, _), _), Cs0), sort(Cs0, Cs),
+    (   Ns == Attendues, sort(Attendues, Cs) -> true
+    ;   throw(error(registre_de_politiques_modifie(Ns, Cs), context(controler_registre/0, 'le registre de production est figé : seules historique et rang_traduction_cumule')))
+    ).
 
 % la définition de l'index que ce code lit, et la convention des nœuds (celle de K : le préfixe 1 nom, 2 verbe, 3 adjectif et
 % satellite, 4 adverbe devant le décalage, commun_k:noeud_wn/2 ; adaptateur_historique, connaissances_k)
@@ -169,6 +181,14 @@ derogation_acceptee :-
     ;   domain_error('OEDIPAMAAS_INDEX_PERIME : « accepter » (ou absente)', V)
     ).
 
+% le texte d'un refus d'en-tête de l'index (définition, convention, illisible) : la commande le rend sous un code nommé, comme index_perime
+texte_du_refus_d_en_tete(index_rangs_illisible(Base), T) :-
+    format(string(T), "l'index des rangs de sens de la base (~w) est illisible : en-tête index_rangs/5 ou rang_sens/6 absent ou mal formé. Le reconstruire : swipl outils/preference/construire_rangs.pl ~w", [Base, Base]).
+texte_du_refus_d_en_tete(index_rangs_definition(Def, Attendue), T) :-
+    format(string(T), "l'index des rangs de sens est de la définition ~w ; ce moteur lit la définition ~w. Le reconstruire avec le code chargé : swipl outils/preference/construire_rangs.pl BASE", [Def, Attendue]).
+texte_du_refus_d_en_tete(index_rangs_convention_noeuds(Conv, Attendue), T) :-
+    format(string(T), "l'index des rangs de sens a la convention de nœuds ~w ; celle de K est ~w. Le reconstruire avec le code chargé : swipl outils/preference/construire_rangs.pl BASE", [Conv, Attendue]).
+
 % le texte d'un refus de l'index des rangs : les maillons (ici rangs_sens seul), la raison et la commande de reconstruction
 texte_du_refus_rangs(Base, Maillons, Texte) :-
     must_be(list, Maillons),
@@ -177,23 +197,65 @@ texte_du_refus_rangs(Base, Maillons, Texte) :-
            "l'index des rangs de sens de la base (~w) n'a pas été produit par le code chargé : ~w. Le reconstruire : swipl outils/preference/construire_rangs.pl ~w (docs/POLITIQUE_PREFERENCE.md, § 13 ; les ressources lexicales sont lues hors de la base ; quelques minutes). Pour une expérience seulement, OEDIPAMAAS_INDEX_PERIME=accepter la laisse servir ; la sortie le dit alors (versions.preference.index.perime). Aucun repli sur la politique historique.",
            [Base, Chaine, Base]).
 
-% le chargement : le .qlf s'il existe et n'est pas plus ancien que le .pl, sinon le .pl. Un .qlf illisible est dit, jamais ignoré en
-% silence : la source fait foi (elle est celle de l'empreinte).
+% le chargement. Un .qlf n'est utilisé que s'il est établi qu'il est celui de la source contrôlée (comme requetes_index.qlf,
+% oedipamaas.pl, charger_requetes/3) : son empreinte (rangs_sens.qlf.empreinte : qlf_rangs(1, Sha256Source, Sha256Qlf, VersionSwi))
+% porte le sha256 des octets de la source que preparer_politique/3 vient de contrôler (celui qui s'affiche dans versions.preference),
+% celui des octets du .qlf, et la version de SWI-Prolog ; JAMAIS la date. Sinon la source est chargée (c'est elle que
+% l'empreinte du code a contrôlée), la raison est dite sur la sortie d'erreur, et le .qlf est régénéré à côté avec son empreinte
+% (un dossier en lecture seule : la source seule, avec un avertissement). Un .qlf sans empreinte, d'une autre source, altéré ou
+% d'une autre version de SWI-Prolog n'est donc jamais servi.
 charger_index(Nom, Base, Src) :-
     file_name_extension(Rac, pl, Src), file_name_extension(Rac, qlf, Qlf),
+    atom_concat(Qlf, '.empreinte', Emp),
     sha256_fichier(Src, Sha), Cle = Src-Sha,
     (   index_pret(Nom, Cle0), Cle0 == Cle -> true
     ;   retractall(index_pret(Nom, _)),
         decharger_index,          % le module rangs_sens d'une autre base (ou d'un autre état du fichier) est remplacé, jamais mêlé
-        (   exists_file(Qlf), time_file(Qlf, TQ), time_file(Src, TS), TQ >= TS
-        ->  catch(load_files(Qlf, [redefine_module(true)]), error(E, _),
-                  ( format(user_error, "avertissement : rangs_sens.qlf illisible (~q) : chargé depuis la source~n", [E]),
-                    decharger_index, load_files(Src, [redefine_module(true)]) ))
-        ;   load_files(Src, [redefine_module(true)])
+        (   qlf_de_la_source(Src, Sha, Qlf, Emp, Raison)
+        ->  (   Raison == ok
+            ->  catch(load_files(Qlf, [redefine_module(true)]), error(E, _),
+                      ( format(user_error, "avertissement : rangs_sens.qlf illisible (~q) : source chargée~n", [E]),
+                        decharger_index, load_files(Src, [redefine_module(true)]) ))
+            ;   format(user_error, "avertissement : rangs_sens.qlf non utilisé (~w) : la source contrôlée est chargée~n", [Raison]),
+                regenerer_qlf(Src, Sha, Qlf, Emp)
+            )
         ),
         controler_en_tete(Base),
         assertz(index_pret(Nom, Cle))
     ).
+
+% qlf_de_la_source(+Src, +ShaSrc, +Qlf, +Emp, -Raison) : Raison vaut ok, ou le motif pour lequel le .qlf n'est pas celui de la source
+qlf_de_la_source(_, ShaSrc, Qlf, Emp, Raison) :-
+    (   \+ exists_file(Qlf) -> Raison = absent
+    ;   \+ exists_file(Emp) -> Raison = sans_empreinte
+    ;   catch(lire_terme(Emp, T), error(_, _), T = illisible), T \= illisible,
+        T = qlf_rangs(1, ShaEmp, ShaQlfEmp, VerEmp), atom(ShaEmp), atom(ShaQlfEmp)
+    ->  current_prolog_flag(version, Ver),
+        (   ShaEmp \== ShaSrc -> Raison = autre_source
+        ;   VerEmp \== Ver -> Raison = version_de_swi_prolog(VerEmp, Ver)
+        ;   sha256_fichier(Qlf, ShaQlf), ShaQlf \== ShaQlfEmp -> Raison = qlf_altere
+        ;   Raison = ok
+        )
+    ;   Raison = empreinte_illisible
+    ).
+
+% la source est chargée (par qcompile/1 quand c'est possible, qui écrit le .qlf) puis l'empreinte du .qlf, sous un nom temporaire
+% puis renommée ; l'ancienne empreinte est supprimée d'abord (un .qlf à moitié écrit n'est jamais cru)
+regenerer_qlf(Src, Sha, Qlf, Emp) :-
+    catch(( supprimer_si_present(Emp), qcompile(Src, [qlf_file(Qlf)]) ), error(E, _),
+          ( format(user_error, "avertissement : rangs_sens.qlf non régénéré (~q) : la source est chargée seule~n", [E]),
+            decharger_index, load_files(Src, [redefine_module(true)]) )),
+    (   exists_file(Qlf), \+ exists_file(Emp)
+    ->  catch(ecrire_empreinte_qlf(Sha, Qlf, Emp), error(E2, _),
+              format(user_error, "avertissement : rangs_sens.qlf.empreinte non écrite (~q)~n", [E2]))
+    ;   true
+    ).
+ecrire_empreinte_qlf(Sha, Qlf, Emp) :-
+    sha256_fichier(Qlf, ShaQlf), current_prolog_flag(version, Ver),
+    current_prolog_flag(pid, Pid), format(atom(Tmp), "~w.~w.tmp", [Emp, Pid]),
+    setup_call_cleanup(open(Tmp, write, S, [encoding(utf8)]), format(S, "~q.~n", [qlf_rangs(1, Sha, ShaQlf, Ver)]), close(S)),
+    rename_file(Tmp, Emp).
+supprimer_si_present(F) :- ( exists_file(F) -> delete_file(F) ; true ).
 
 decharger_index :- ( module_property(rangs_sens, file(F)) -> catch(unload_file(F), _, true) ; true ).
 

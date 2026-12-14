@@ -68,7 +68,7 @@
 :- use_module(protocole).
 :- use_module(sortie_noyau).
 :- use_module(empreinte_code).
-:- use_module(preference, [preparer_politique/3]).
+:- use_module(preference, [preparer_politique/3, texte_du_refus_d_en_tete/2, controler_registre/0]).
 
 
 version_moteur('1.0.0-j1').
@@ -149,8 +149,10 @@ usage(Texte) :-
                        Sur la baseline historique, le délai est une interruption dure (erreur delai_depasse).
   --preference P       la politique de préférence entre preuves admissibles, pour tout le lot : historique (par défaut : l'ordre
                        d'avant, inchangé) ou rang_traduction_cumule (à coût égal, le sens témoin de plus petit rang WordNet de la
-                       traduction ; docs/POLITIQUE_PREFERENCE.md) ; ni l'une ni l'autre ne change un statut, une classe ni ce que
-                       le vérificateur accepte. Elle demande l'index BASE/rangs_sens.pl (refus index_perime, code 2, s'il manque
+                       traduction ; docs/POLITIQUE_PREFERENCE.md). En calcul complet et sous budget seul, ni l'une ni l'autre ne
+                       change un statut, une classe ni ce que le vérificateur accepte. SOUS DÉLAI (--delai-ms : la commande en a
+                       toujours un, 30 s par défaut) rien n'est garanti : une politique change le moment où l'échéance tombe, donc
+                       un code peut passer entre complet et incomplet (§ 6.3 du document). Elle demande l'index BASE/rangs_sens.pl (refus index_perime, code 2, s'il manque
                        ou s'il n'est pas celui du code chargé). Le noyau seulement. versions.preference la dit
   --diagnostic         ajoute au document la liste des notations sans condition suffisante (sans_suffisante)
   --stanza DOSSIER     le dossier des modèles de Stanza (OEDIPAMAAS_ANALYSEUR=stanza ; aussi OEDIPAMAAS_STANZA)
@@ -311,7 +313,12 @@ executer(Opts, Code) :-
 preparer_la_preference(historique, _, _, aucune) :- !.          % la baseline : aucune politique
 preparer_la_preference(noyau, Pref, Base, Desc) :-
     nb_setval(index_rangs_perime, aucun),
-    preparer_politique(Pref, Base, Desc),
+    catch(controler_registre, error(Er, _), echec_nomme(registre_de_politiques_modifie, "~q", [Er])),
+    catch(preparer_politique(Pref, Base, Desc), Err,
+          (   Err = error(E, _), texte_du_refus_d_en_tete(E, Texte)
+          ->  echec_nomme(index_rangs_refuse, "~s", [Texte])
+          ;   throw(Err)
+          )),
     (   is_dict(Desc.index), get_dict(perime, Desc.index, Marque) -> nb_setval(index_rangs_perime, Marque) ; true ).
 
 % --- Le K du noyau -------------------------------------------------------------------------------------------------------------
