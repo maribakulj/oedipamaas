@@ -636,13 +636,16 @@ pas `alias` (dans les deux sens). Comme au § 3.2 :
   référence la contrôlent aussi à la première utilisation d'un K, une fois par signature de K (correction 14), et
   lèvent `error(k_invalide(inv_k5(I1, I2)), _)`. Le vérificateur rejette avec la raison `fondements`. Jamais un
   repli.
-- **INV-X2 des désignations est aussi une précondition de K (14/12, après la revue).** Un `designe(L, Cle, I)` visible,
-  de quelque fondement qu'il soit, dont I n'appartient pas à la liste d'un `exhaustif(designe(L, Cle))` visible, rend K
-  invalide. Le compilateur ne produit pas un tel K, puisque INV-X2 compte tous les `designe` compilés ; un K fourni
-  directement à l'interface peut en produire un. `satisfaire/5` et le moteur de référence le contrôlent comme INV-K5, à
-  la première utilisation par signature de K, et lèvent `error(k_invalide(inv_x2_designation(L, Cle, I)), _)`. Le
-  vérificateur rejette avec la raison `fondements`. C'est ce qui rend redondante la clause « aucune désignation supposée
-  ne contredit une désignation close », retirée de B4.
+- **INV-X1 des désignations est aussi une précondition de K (14/12, après la revue).** Un `exhaustif(designe(L, Cle))`
+  visible de fondement `attestee` dont un `designe(L, Cle, I)` visible n'est pas de fondement `attestee` rend K invalide
+  (INV-X1, § 1.3 et § 6). À l'exécution, `exhaustif(designe(L, Cle))` clôt Dom(L, Cle), l'ensemble des `designe` visibles :
+  INV-X2 y est vrai par construction, et une désignation « contraire à une désignation close » ne peut être qu'un membre
+  non attesté d'une clôture attestée. Le compilateur (`valider.pl`) ne produit pas un tel K ; un K fourni directement à
+  l'interface peut en produire un. `satisfaire/5` et le moteur de référence le contrôlent comme INV-K5, à la première
+  utilisation par signature de K, et lèvent `error(k_invalide(inv_x1(L, Cle, I)), _)`. Le vérificateur rejette avec la
+  raison `fondements`. L'oracle refuse déjà un tel K (`valider_individus`, `KInvalide`). C'est ce qui rend redondante la
+  clause « aucune désignation supposée ne contredit une désignation close », retirée de B4. (Une clôture postulée ou
+  proposée peut avoir des membres non attestés : elle dit seulement que la liste est complète.)
 - Une chaîne est la liste `[I, …, J]` de ses identifiants. Ses faits sont `designe(LT, C, I)`, ses pas et
   `designe(LQ, Kq, J)`, avec Kq la plus petite clé de Ks dont ce fait est certain, sinon la plus petite clé de Ks qui
   désigne J.
