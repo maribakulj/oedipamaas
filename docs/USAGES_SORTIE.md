@@ -1,0 +1,95 @@
+# Les usages de la sortie : certifiés, plausibles, exploratoires (protocole 1.2)
+
+Statut : spécification approuvée le 14/12 (point 3 de la séquence du 14/12 ; étude `etude_selectivite_c5`, règle b2).
+Version expérimentale, non qualifiée pour la production.
+
+## 1. Objet et invariant
+
+La sortie du moteur range chaque code dans un **usage**. L'usage est un classement de présentation : il dit à quel
+emploi un code se prête, d'après sa forme. **Il n'est jamais un statut de vérité.**
+
+- Le statut du code (`satisfaction.statut`), ses preuves, ses hypothèses et son exploitabilité ne changent pas. L'usage
+  se lit dans ces champs ; il ne les modifie pas.
+- Un code « plausible » reste conditionnel, avec toutes ses hypothèses.
+- Aucun usage ne promeut un code vers `exploitable: true`. Aucun ne masque une hypothèse.
+- La précision des usages n'est pas mesurée par cette spécification. La mesure de précision du codage libre
+  (`precision_codage_libre/`, strates S1 = plausibles et S2 = les autres) la donnera.
+
+## 2. Le lien lexical d'un appui, d'une preuve, d'un code
+
+Un **appui lexical** est un jugement `j(C, A, appui(_, _, _, Lien))` d'une preuve `preuve(_, Vs, _, _, Js, _)` dont le
+lien est :
+- `chemin(W, Ch)`, la lecture supposée (R2), qui a pour chaîne `Ch` ;
+- ou `couverture(W, S0, Chs)` (R1), qui a pour chaîne l'unique élément de `Chs` dont la tête est le sens témoin `S0`.
+  S'il n'y en a pas exactement un, c'est une erreur (`domain_error`), jamais un repli.
+
+Les autres liens (`cle/1`, `alias/2`, `egal`, `negation/6`, `contrainte/1`) ne sont pas lexicaux. Ils n'entrent pas dans
+la classe.
+
+La classe d'un appui lexical, où `T` est le type de l'atome (`type(_, T)`, `genre(T)`, `propriete(_, T)`,
+`evenement(_, T)`, `relation(_, T, _)`) et `langues(LT, LQ)` sont les langues de la preuve :
+
+| classe | condition |
+|---|---|
+| `mot_egal_type` | la chaîne a un seul nœud (aucun pas d'inclusion), `LT == LQ` et `W == T` (le même atome) |
+| `direct` | la chaîne a un seul nœud, sans être `mot_egal_type` |
+| `inclusion` | la chaîne a deux nœuds ou plus |
+
+La classe d'une **preuve** est la pire de ses appuis lexicaux, dans l'ordre `mot_egal_type` > `direct` > `inclusion`.
+Une preuve sans appui lexical est de classe `mot_egal_type`, comme dans l'étude, où la règle b2 vaut sur une liste
+vide. Ce cas est compté et déclaré à la mesure.
+
+La classe d'un **code** est la meilleure de ses preuves que le vérificateur a acceptées (`verificateur: "accepte"`).
+Elle vaut `null` si le code n'a aucune preuve acceptée.
+
+Remarques :
+- Une homographie entre langues n'est jamais une identité : `LT \== LQ` exclut `mot_egal_type`. C'est la décision du
+  06/12 : pas de polysémie par homographie interlinguale.
+- Ce sont les définitions de l'étude (`etude_selectivite_c5/scripts/construire_conclusions.py` et `analyser.py`, règles
+  b1 et b2). Tout écart de mesure avec l'étude s'explique ; aucune définition ne s'ajuste aux sorties.
+
+## 3. L'usage d'un code
+
+Les règles s'appliquent dans l'ordre ; la première qui vaut donne l'usage.
+
+1. **`certifie`** : `exploitabilite.exploitable` est vrai.
+2. **`plausible`** : le statut est `etabli` ou `conditionnel`, le code est complet (`complet: true`) et sa classe est
+   `mot_egal_type`.
+3. **`exploratoire`** : le statut est `etabli`, `conditionnel`, `etablissable` ou `candidat`, et le code a au moins une
+   preuve acceptée.
+4. **`hors_usage`** : tous les autres codes. C'est le cas de `rejete_par_le_verificateur`, `incomplet`,
+   `suffisante_ecartee`, `contradictoire`, `non_certifie`, `suffisante_mal_formee`, et des codes sans preuve acceptée.
+
+L'application est totale. Un statut absent de ces listes lève une erreur (`domain_error`) : la liste des statuts du
+protocole est fermée.
+
+## 4. Le protocole 1.2
+
+C'est un ajout de champs : un lecteur 1.1 qui ignore les champs inconnus n'est pas cassé. Le validateur garde le schéma
+fermé : il accepte 1.0, 1.1 et 1.2, chacun avec sa forme.
+
+- Par code, `usage: {classe, appui_lexical, raison, nature}` :
+  - `classe` vaut `"certifie"`, `"plausible"`, `"exploratoire"` ou `"hors_usage"` ;
+  - `appui_lexical` vaut `"mot_egal_type"`, `"direct"`, `"inclusion"` ou `null` ;
+  - `raison` est la règle du § 3 qui s'applique, en clair ;
+  - `nature` vaut toujours `"presentation"`.
+- Par preuve, `appui_lexical`, la classe de la preuve (§ 2).
+- L'option d'entrée `usages` est une liste non vide de classes, par défaut les quatre. Les codes d'une classe absente de
+  la liste ne sont pas écrits, mais le document le dit dans le champ `usages_filtres: {retenus: [...], omis: {classe: n}}`,
+  présent dès que l'option est donnée. Il n'y a pas de filtrage silencieux. Une classe inconnue rend
+  `champ_invalide` (`options.usages`).
+- Le validateur contrôle les règles de cohérence :
+  - `certifie` ⇔ `exploitable` ;
+  - `plausible` ⇒ statut `etabli` ou `conditionnel`, `complet`, classe `mot_egal_type` ;
+  - la classe d'un code est la meilleure des classes de ses preuves acceptées ;
+  - la somme des `omis` est le nombre de codes non écrits.
+- L'ordre des codes ne change pas. Le classement (b) n'en fait pas partie (§ 5).
+
+## 5. Ce qui n'en fait pas partie
+
+- **Le classement (b) par rang de traduction cumulé.** L'étude (`etude_hypotheses_kic`, q4d) montre que réordonner les
+  preuves que le moteur émet ne donne aucune première preuve aux sens tous plausibles (0/19 en français). Le gain mesuré
+  (16/19) ne vient que de preuves non émises, avec d'autres sens témoins. Le classement (b) demande donc de choisir le
+  sens témoin, ce qui revient à toucher au choix du noyau ou à produire de nouvelles preuves. C'est une décision de la
+  propriétaire, formulée à part.
+- **Aucun filtrage par usage dans le noyau, le vérificateur ou K.**
