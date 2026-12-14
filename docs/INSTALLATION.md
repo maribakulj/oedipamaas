@@ -198,7 +198,20 @@ Aucun automatisme ne change `versions.conf`. Procédure :
 
 | Date | SWI-Prolog | Python | Décision | Raison |
 |---|---|---|---|---|
-| 2026-12-14 | 11.0.0 | 3.13.18 | **proposée, en attente de la décision de la propriétaire** | version du poste de développement ; la version du PPA, 11.0.3, casse un test (correctif en cours, hors de ce changement) |
+| 2026-12-14 | 11.0.0 | 3.13.18 | **retenue par la propriétaire le 14/12, sous condition de compatibilité établie** ; condition vérifiée : les jobs de référence `tests` et `chaine-complete-sur-extraits` passent sur 11.0.0 compilé (commit 56bf47f) | version du poste de développement ; la version du PPA, 11.0.3, cassait un test (corrigé par la PR 33) ; la compatibilité avec 11.0.3 reste vérifiée en parallèle (`compat-swipl`) |
+
+### Observations du job de compatibilité
+
+- **14/12, commit 56bf47f, `compat-swipl (stable)`, SWI-Prolog 11.0.3** (job 151854102064) : échec par dépassement de
+  délai. `tests/test_regression_03.py::test_un_autre_ecart_n_est_pas_masque_par_inc3` lance `swipl cas.pl`, qui n'a pas
+  répondu en 210 s. La suite entière a pris 475 s dans ce job, contre 297 s pour le job `tests` de `main` sur 11.0.3.
+  - Non reproduit : en local, sur 11.0.3 compilé, le test prend 0,25 s ; 215 exécutions (15 seules, puis 200 par deux en
+    parallèle) passent toutes, sans dépassement.
+  - Le même job, sur le commit précédent, échouait exactement sur la régression connue (« Illegal cut ») : il détecte
+    bien les régressions.
+  - Cause inconnue (charge du runner, ordonnancement, ou défaut intermittent de 11.0.3). Une relance du job a été refusée
+    (droits). **Cette observation ne justifie ni un délai plus long ni une désactivation du test** (décision du 14/12) :
+    elle se surveille ; une récurrence ouvrirait une étude instrumentée.
 
 ### Ce que la CI ne peut pas fixer
 
