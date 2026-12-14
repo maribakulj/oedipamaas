@@ -176,6 +176,43 @@ l'autre côté l'est pour une autre raison ne prouve rien du premier. Décision 
 Point laissé ouvert, non couvert par C11 : le pluriel d'un nom de subdivision (« HOLY INNOCENTS », « DANAIDS ») ; la règle
 morphologique de WordNet donnerait des faux positifs (« PIETAS », « VIRTUS »).
 
+### 6.3 Après la revue ciblée de R1 à C13 et du § 6.2 (orchestrateur, 14/12)
+
+La revue confirme la conservativité (aucune transition vers `compilee`, aucune requête modifiée, aucune raison perdue)
+et relève les points suivants. Décisions :
+
+- **C10, conformité au § 6.1.** Le code acceptait un lien du possédé vers n'importe quelle entité non événementielle ;
+  le § 6.1 exige un lien au **possesseur**. Contre-exemple : 94B231 « Alcmaeon kills Eriphyle, his mother », où le seul
+  lien est `meme(mother, Eriphyle)`. Désormais :
+  - le possesseur est l'agent ou le sujet de la proposition du possessif ; à défaut, la tête nominale de la racine du
+    libellé ; s'il ne se détermine pas, le possessif est non lié ;
+  - le possessif n'est lié que par un atome `relation` ou `role` qui relie la variable du possédé à celle du
+    possesseur ; un `meme` (apposition) ne lie pas ;
+  - effet attendu : de l'ordre de 50 à 70 `compilee` deviennent `partielle` (estimation de la revue, à mesurer).
+- **R3, ellipse sur segments joints.** La préposition en tête d'un segment se cherche sur les segments **bruts**, avant
+  toute jointure par « / » ou « et/ou » (45B54 fr « réunion de soldats et/ou d'officiers »).
+- **C11, groupes coordonnés.** Le déclencheur s'étend aux clés de subdivision qui nomment un groupe par une coordination
+  de noms (« & », « AND », « ET ») : 11H(JOHN & PAUL), 11H(CRISPIN & CRISPINIAN). Si la compilation lit ces noms comme une
+  union, elle est `partielle` (`groupe_lu_comme_union`). Le pluriel d'un nom de subdivision reste non couvert (§ 6.2).
+- **R5, portée.** Aucun `catch(morphologie:…, _, fail)` ne reste dans le chemin de compilation, y compris
+  `definitions.pl` (l. 93, 205, 208, 316) et `sujets.pl` (l. 211, 269, 280) : l'absence de morphologie lève l'exception du
+  § 6.1 partout où elle est atteinte ; une autre erreur se propage. `compiler_avec_voisins/3` applique la même garde que
+  `compiler/3` et ne fait jamais échouer en silence une notation sans libellé (même statut que `compiler/3`).
+- **Raisons propres et raisons de voisinage (présentation).** Les raisons `divergence_des_langues` (C9) et
+  `collision_de_soeurs` (C8) sont des raisons de **voisinage** : elles disent un symptôme de paire, non une perte
+  localisée dans la ligne. Les outils de mesure et le plan de récupération distinguent les raisons propres des raisons de
+  voisinage ; la raison primaire d'une ligne est sa première raison propre. Le format de l'index ne change pas. Les bornes
+  « raison seule » du plan de récupération se recalculent sur les raisons propres.
+- **Condition de la monotonie du § 6.2.** Elle suppose qu'aucune correction ne retire la suffisante d'un seul côté
+  d'une paire (comme le fait C7 pour une ligne `non_prise_en_charge`). Une correction future qui le ferait doit le
+  déclarer et mesurer les lignes qui sortent ainsi de la comparaison.
+- **À déclarer au § 7 :** C12 se déclenche 17 fois sur le générique « one's » ; C13 se déclenche sur 71L13 par le « : »
+  d'une référence biblique (hors critère, conservateur).
+- **§ 6.2, coût.** Sur un échantillon de 40 des 1 834 lignes déclassées par le seul § 6.2 (un juge, non adjugé), le côté
+  `compilee` est fidèle dans 33/40 cas [0,68 ; 0,91], infidèle dans 7/40 [0,09 ; 0,32]. Le § 6.2 est maintenu comme état
+  conservateur ; le choix entre le maintenir, le restreindre aux divergences que la raison de la jumelle n'explique pas,
+  ou l'adjuger, est un arbitrage du bilan numéroté.
+
 ## 7. Effet mesuré après R1 à R5 et C10 à C13 (même index, copie de la base ; 81 394 compilations)
 
 Procédure : celle du § 5 (`outils/requetes/compiler_tout.pl`, `charger_base`, copie de la base ; la base n'est pas modifiée). Avant : le code
@@ -230,3 +267,28 @@ individu en 1, fr 3 ; récit en 1, fr 1. C10 s'ajoute en outre à 308 lignes dé
   train », « maison de jeu, tripot ») ; effet voulu par le critère écrit (conservateur).
 - C13 compte tout complément prépositionnel, « of » compris : « container of stone: stone vase » (41A772) cesse d'être `compilee`.
 Ces mesures sont gardées. L'index d'après n'est pas une base de certification (A8).
+
+### 7.1 Effet du § 6.2 (C8 et C9 monotones), mesuré séparément
+
+Même procédure et même copie de la base. Code : `fidelite:corriger_voisinage/2` compare toute compilation qui a une suffisante (`compilee` ou
+`partielle` ; ni `non_prise_en_charge` ni `invalide`) ; la raison va à chaque côté (une `compilee` devient `partielle`, une `partielle` la reçoit en
+plus). Résultats : `/home/user/donnees/etudes/compilation_A_1412/resultats/r1_c13_62/` (`SHA256SUMS`).
+
+Index après § 6.2 : `compilee` 11 358, `partielle` 53 576, `non_prise_en_charge` 16 101, `invalide` 359.
+
+**Critères d'acceptation, sur l'index d'avant C1 à C9.** Aucune transition vers `compilee` (les 19 lignes du § 7 redeviennent `partielle`). Les 11 358
+`compilee` restées `compilee` ont toutes la même requête et les mêmes raisons (zéro modifiée). Les 2 220 `compilee` devenues `partielle` gardent leur
+requête, leur type et leur famille, avec des raisons prolongées. Aucune ligne de l'index d'avant ne perd une raison `divergence_des_langues` ou `collision_de_soeurs` (zéro), ce qui rend C8 et C9 monotones.
+
+**Effet du seul § 6.2** (par rapport à l'index du § 7) : 1 845 `compilee` deviennent `partielle` (en 605, fr 1 240) : 1 836 par `divergence_des_langues`
+(en 602, fr 1 234 : la jumelle est `partielle` avec une suffisante divergente) et 9 par `collision_de_soeurs` seule (en 3, fr 6). Au total, avec R1 à C13,
+2 220 `compilee` deviennent `partielle` (en 784, fr 1 436). C8 touche 11 lignes `compilee` (en 5, fr 6, dont deux ont aussi la divergence).
+
+**À signaler : l'extension ajoute des raisons à des lignes déjà `partielle`**, sans changer leur statut : `divergence_des_langues` figure sur 22 111
+lignes (1 254 sur l'index d'avant C1 à C9) et `collision_de_soeurs` sur 6 708 (65 avant). La plupart des `partielle` ont une suffisante, et une suffisante qui
+diffère de celle de la jumelle (union contre conjonction, relation d'un seul côté, nombre de variables) est fréquente. Ce volume de raisons ajoutées (hors
+statuts) dépasse mille lignes ; il est conforme au § 6.2 (« une `partielle` reçoit la raison en plus »).
+
+**Témoin hors ligne : 11D3279 en** (« 'Feiertagschristus', Christ with craftsman's tools ») était `compilee` ; il est maintenant `partielle` par
+`divergence_des_langues` : sa suffisante en est une conjonction, celle du français (`partielle` par `non_lie`) une union. C'est l'effet voulu du § 6.2 ; le
+témoin de R1 (le titre cité n'est pas exigé) reste vrai, et `non_couvert` n'y figure pas. Tous les autres témoins du § 7 sont conformes.
