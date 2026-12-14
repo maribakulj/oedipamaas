@@ -189,6 +189,14 @@ C'est un arbitrage scientifique nouveau. Mesures : `bancs_phase1/v3/etude_hypoth
 - **Sélection contextuelle des sens** (contexte, relations, pertinence iconographique, sans LLM à l'exécution) : étude
   menée en parallèle, sans attendre le classement par rang.
 
+### D-bis. Q1 (exhaustivité) et Q1-bis (compilation de « and »), préparées le 14/12
+
+Détail : `docs/DECISION_Q1_EXHAUSTIVITE.md`.
+- Attester l'exhaustivité des noms anglais de WordNet rendrait 972 codes c5 certifiés, et presque aucun en français.
+- Leur précision observée n'est que de 59 % (13/22) : 73 % pour les requêtes à un seul type, 29 % pour les unions.
+- La cause est la compilation. La règle « "and" = union de classes » rend « Christ and prayer » par `ou(christ, prayer)`, et une partie de l'intitulé se perd sous le statut `compilee`.
+- Recommandation de l'orchestrateur : option (d), qualifier et corriger la compilation avant d'attester quoi que ce soit, ce qui suppose de trancher Q1-bis.
+
 ### E. Questions déjà formulées, inchangées
 
 Elles sont dans les documents de décision et de qualification : D20 général, seuil d'exhaustivité (Q1), lacunes, plafond de preuves par code, 12 groupes de lacunes du guide, lettres Joconde / WoNeF, licence du banc d'origine, historique par K nommé, questions de l'étude de compilation, cadres verbaux dans la base.
