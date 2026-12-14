@@ -92,3 +92,34 @@ total quand une unité porte plusieurs raisons) :
 
 Le détail (attribution marginale, raisons ajoutées) est dans les fichiers de mesure du chantier, hors dépôt. Ces mesures sont
 gardées : le rappel baisse, c'est l'effet attendu (« moins de `compilee`, aucun code de plus »).
+
+## 6. Corrections après la revue ciblée (14/12) : spécification de l'orchestrateur
+
+La revue de C1 à C9 confirme la conservativité. Elle trouve sur l'index des pertes démontrées que la liste ne couvre pas
+encore, ainsi que deux assouplissements de C2 trop larges. Chaque point ci-dessous **retire** seulement, selon le principe du
+§ 1 et l'invariant du § 1 : les raisons ne s'ajoutent qu'à une compilation qui serait `compilee`, aucune requête ne change. Les
+points R1 à R5 corrigent C1 et C2. Les points C10 à C13 sont des raisons nouvelles. Elles relèvent de la décision du 14/12, car
+chaque perte est démontrée par un contre-exemple exécutable (`etablissable` sur un graphe minimal qui ne satisfait pas la
+définition).
+
+| # | raison | critère (écrit, déterministe) | témoins (contre-exemples de la revue) |
+|---|---|---|---|
+| R1 (C2 a) | `non_couvert(Mot)` | Le titre cité en tête n'est du métalangage que si : (1) il va d'un guillemet ouvrant au guillemet fermant suivant, sans guillemet à l'intérieur ; (2) une virgule le suit ; (3) le premier mot après la virgule n'est ni ADP, ni VERB, ni AUX, ni SCONJ, ni CCONJ. Sinon, ses mots doivent être couverts. | 11P1184 fr, 11L61 en partielles ; 11D3279 reste compilee |
+| R2 (C2 b) | `non_couvert(Mot)` | Un mot à trait d'union n'est couvert par ses parties que si un seul et même atome les couvre toutes. | aucune compilation ne change (mesure de la revue) |
+| R3 (C1 i) | `coordination_non_resolue(Termes)` | Ellipse. La coordination n'est pas une union si un segment commence par une préposition (« de villages »), ou si un complément introduit par of, de, du, des, d' figure dans certains segments mais pas dans tous (complément partagé élidé). | 49G83 en, 61E fr, 47B211 fr partielles |
+| R4 (C1 ii) | `coordination_non_resolue(Termes)` | Le critère (c) vaut aussi pour (e) : si l'autre langue a un contre-indice (a) ou une paire lexicalisée (e), la coordination n'est pas une union dans cette langue. | 34B121 fr, 41C331 fr partielles |
+| R5 | exception | Pas de repli silencieux. `compiler/3` lève une exception si la morphologie n'est pas chargée. Pour la lecture de l'autre langue, une erreur n'est pas confondue avec l'absence de libellé : l'erreur rend la compilation partielle par `detecteur_en_erreur`, et seule l'absence avérée vaut « absente ». Le code mort `avec_langue/2` est retiré. | `test_analyse_corrigee_spec` sous `charger_ressources` est à requalifier en conséquence (par le test-engineer) |
+| C10 | `possessif_non_lie(Mot)` | Le libellé contient un déterminant possessif (trait `Poss=Yes` ; his, her, its, their, son, sa, ses, leur, leurs), et la suffisante n'a aucun atome `relation`, `role` ou `meme` qui lie la variable du nom possédé à une autre variable. | 42B541 fr « tuer son père » partielle |
+| C11 | `groupe_lu_comme_union` | Branches individu et récit : la suffisante est une union de noms (un `ou` de `nom`, ou un `nom` à plusieurs clés), et le libellé désigne le groupe. Le groupe est désigné par un numéral (NUM ou nombre en lettres), par together, ensemble, all, tous, toutes, ou par un nom de subdivision au pluriel (« HOLY HELPERS », « SAGES »). | 11H(FOURTEEN HOLY HELPERS) en/fr, 98B(SEVEN SAGES) en/fr partielles |
+| C12 | `non_couvert(Mot)` (C2 étendue) | Les mots restrictifs ne sont pas de classe fermée au sens de C2 et doivent être couverts. Liste fermée : en only, both, alone, sole, solely, single, one, two ; fr seul, seule, seuls, seules, seulement, uniquement, un, une, deux (y compris « les deux », « tous les deux »). Les autres numéraux suivent déjà la règle de C2 (tout NUM doit être couvert). | 31A4191 en, 31A2611 en partielles |
+| C13 | `contexte_coupe` (C5 étendue) | Le contexte n'est abandonné que si, en plus de la condition de C5, la tête du segment de contexte n'a aucun modificateur : adjectif autre qu'un nom propre déjà couvert, adverbe (together, ensemble), numéral ou complément prépositionnel. | 92A en partielle |
+
+**Hors de ce lot** (arbitrages de la propriétaire, `docs/BILAN_NOYAU_0_4.md`) :
+- le critère (d3) de C1, qui seul retient 208 unions (dont 43C7361 « child and rain »), alors que le témoin 41B2 « hearth and stove » ne passe que par lui ;
+- A3 et A6 (11Q73213 « godfather and godmother ») ;
+- A7 (CE22, « (or …) », facultatif dans la nécessaire) ;
+- « (in general) » ;
+- A4 (désignation par le nom seul) ;
+- un nom faux dans une liste (98B(SEVEN SAGES) contient GREECE), défaut de données à corriger à la source et non par la compilation.
+
+**L'index d'après n'est pas une base de certification** : le gel des familles (A8) est maintenu.
