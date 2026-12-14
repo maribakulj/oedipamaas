@@ -189,12 +189,12 @@ def test_toute_sortie_est_conforme_au_validateur(sorties, nom):
 
 
 def test_la_sortie_suit_l_ordre_de_l_entree_et_porte_le_protocole(sorties):
-    """§ 3 : « une ligne JSON par document, dans l'ordre de l'entrée » ; `protocole` vaut "1.1" (NOYAU 0.4, § 7), quelle que soit
+    """§ 3 : « une ligne JSON par document, dans l'ordre de l'entrée » ; `protocole` vaut "1.2" (USAGES_SORTIE § 4) (NOYAU 0.4, § 7), quelle que soit
     la version déclarée par la ligne d'entrée (DOC_ENTIER déclare "1.0", que la commande accepte)."""
     lignes = sorties["noyau"][1]
     assert [l["document"] for l in lignes] == ["fr1", "en1", "diag", 7] or \
            [l["document"] for l in lignes] == ["fr1", "en1", "diag", "7"], [l.get("document") for l in lignes]
-    assert all(l["protocole"] == "1.1" for l in lignes)
+    assert all(l["protocole"] == "1.2" for l in lignes)
     assert all(l["erreur"] is None for l in lignes), [l["erreur"] for l in lignes]
 
 
@@ -460,7 +460,7 @@ def test_historique_est_une_baseline_identifiee(sorties):
         # localisé) : la qualification commence par « baseline historique » et dit ce défaut
         assert l["qualification"].startswith("baseline historique"), l["qualification"]
         assert "interruption" in l["qualification"].lower() or "délai" in l["qualification"].lower(), l["qualification"]
-        assert l["protocole"] == "1.1"
+        assert l["protocole"] == "1.2"
         # NOYAU 0.4, § 7 : la baseline n'a ni K ni langue de requête : `k_mode` et `langues` sont nuls
         assert l["versions"]["k_mode"] is None and l["versions"]["langues"] is None, l["versions"]
         assert set(l["historique"]) >= {"etablis", "candidats", "contredits"}, l["historique"]
@@ -920,7 +920,7 @@ def test_texte_unique_code_de_sortie_et_sortie_conforme(sorties):
     p = lancer(["--base", BASE, "--texte", TEXTE_FR, "--langue", "fr"])
     assert p.returncode == 0, p.stdout + p.stderr
     l = json.loads(p.stdout)
-    assert l["erreur"] is None and l["raisonneur"] == "noyau-0.4" and l["protocole"] == "1.1"
+    assert l["erreur"] is None and l["raisonneur"] == "noyau-0.4" and l["protocole"] == "1.2"
     assert valider_lignes(sorties["dossier"], "texte_unique", [l]) == [[]]
 
 
@@ -1126,7 +1126,7 @@ def test_un_k_d_essai_accepte_est_dit_et_aucun_code_n_est_exploitable(choix_du_k
         assert km["usage"] == "tests" and km["mode"] == "attestees_seules" and km["options"] == [], km
         assert l["erreur"] is None, l["erreur"]
         assert [c["notation"] for c in l["codes"] if exploitable(c)] == [], l["document"]
-        assert l["protocole"] == "1.1"
+        assert l["protocole"] == "1.2"
     assert valider_lignes(choix_du_k["dossier"], "choix_essai", lignes) == [[] for _ in lignes]
 
 
