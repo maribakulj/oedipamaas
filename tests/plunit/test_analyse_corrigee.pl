@@ -71,6 +71,16 @@ avec_lexique :-
 % le même lexique sans les cadres verbaux : la base de WordNet du moteur n'a pas wordnet:fr/3 (doute, la règle s'abstient)
 sans_cadres :- retractall(wordnet:fr(_, _, _)).
 
+% R5 (docs/COMPILATION_CORRECTIONS_CONSERVATRICES.md, § 6.1 et § 6.3) : les lectures de definitions.pl et de sujets.pl exigent la morphologie
+% chargée ET indexée (un index vide ne compte pas ; plus aucun repli silencieux). Le groupe perte_de_condition, qui passe par le compilateur,
+% indexe la morphologie sur le lexique fictif de ce fichier (comme oedipamaas:charger_morphologie/0 le fait sur la vraie base) dans son setup
+% et la retire dans son cleanup. Ses assertions ne changent pas. (Ce fichier tourne sans base, comme en CI.)
+:- use_module('../../oedipamaas/socle/morphologie', []).
+charger_morphologie_essai :- avec_lexique, morphologie:indexer.
+retirer_morphologie_essai :-
+    forall(member(F, [s/6, lexfile/2, hyp/2, ins/2, exc/3, fr/3]), ( F = N/A, functor(H, N, A), retractall(wordnet:H) )),
+    morphologie:indexer.
+
 % une phrase : liste de Forme-Lemme-Categorie-Tete-Relation (les positions en caractères sont fictives : 10 par mot)
 analyse(Specs, [phrase(Ms)]) :-
     findall(M, ( nth1(I, Specs, f(F, L, C, H, R)), D is (I - 1) * 10, Fi is D + 9,
@@ -326,7 +336,7 @@ test(traces_par_segment, Rs == [lemme_corrige(spinning, spinn, spin)]) :-
 
 % --- C1 : la réécriture ne perd aucune condition ----------------------------------------------------------------------------
 
-:- begin_tests(perte_de_condition).
+:- begin_tests(perte_de_condition, [setup(charger_morphologie_essai), cleanup(retirer_morphologie_essai)]).
 
 % la définition entière : l'analyse corrigée par requetes_iconclass:analyse_corrigee/4 (la réécriture, puis la comparaison des contributions)
 corrigee(Specs, Texte, Ph0, Ph) :-
