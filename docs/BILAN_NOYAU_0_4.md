@@ -477,6 +477,37 @@ Ces 27 ne changent pas la classe d'attribution. Les deux motifs mènent à P2b =
 Une amélioration de l'une ne prouve rien sur les autres. En particulier, un κ élevé ne prouve pas la qualité de K, et la
 baisse des `compilee` (fidélité) n'est pas une baisse de précision.
 
+### D-7. Chantier B : d'où viennent les couples faux de K (attribution, 14/12)
+
+Données : `/home/user/donnees/etudes/lexicalisation_fr_1412/qualification_couples/campagne_p2b/RESULTATS_ATTRIBUTION.md`
+(script 29, déterministe ; règle `REGLE_ATTRIBUTION.md` écrite avant les résultats, inchangée). Revue indépendante : recalcul
+par un code séparé, effectifs identiques classe par classe et strate par strate ; estimateur par grappes conforme (couverture
+simulée 94,1 % pour 95 %). Intervalles de Wilson ou par linéarisation, à 95 %.
+
+Cette mesure porte sur la **qualité des connaissances lexicales** (D-6) et la partage entre les défauts des ressources
+elles-mêmes et ceux que nos alignements introduisent (pivot anglais, repli de casse, appariement de catégories). Elle ne dit
+rien de la fidélité de la compilation (chantier A) ni de la précision de l'indexation, et la justesse des annotations n'est
+pas mesurée.
+
+| part parmi les couples faux classés (n = 415 sur 441) | principal | bornes et sensibilités |
+|---|---|---|
+| ressource | 49,0 % [44,0 ; 54,1] | 47,0 à 51,1 % selon les 26 incohérents ; 54,1 % (A seul), 49,7 % (B seul) |
+| transformation (nos alignements) | 38,8 % [34,1 ; 43,9] | 25,5 % si `pivot_polysemique` est réservé au motif « autre sens du mot anglais » |
+| transformation non expliquée | 0,5 % | 13,9 % sous la même lecture |
+| combinaison | 11,5 % | — |
+| ressource et transformation, indéterminée | 0 ; 0,1 % | — |
+
+- **Défauts propres aux ressources :** DBnary, traduction fausse, 16,3 % [12,6 ; 20,8] des unités (D et DW ; 23,5 % en D
+  seul) ; WOLF, lien faux, 40,4 % [36,3 ; 44,6] des couples W et DW (49,5 % en W seul).
+- **Défauts introduits par nos transformations :** sur 284 appuis D faux d'un couple faux, 212 viennent du pivot ou de la
+  casse, 72 de la traduction. Les taux « appui D faux » (80,5 % en D seul) ne sont donc pas des taux d'erreur de DBnary.
+- Le mécanisme dominant est le pivot polysémique (47,5 % des faux classés), puis le lien WOLF faux (44,7 %).
+- 8,9 % [5,4 ; 14,3] des couples justes soutenus par DBnary le sont « par accident » (16,5 % en D seul).
+- Conséquence pour la correction : ne pas retirer une ressource entière. Le défaut se localise par mécanisme (pivot, lien,
+  traduction), comme la propriétaire l'a demandé.
+- **Arbitrage à poser (bilan numéroté) :** l'ambiguïté du § 2 de la règle sur `pivot_polysemique` (13 points de
+  transformation en jeu) et le sort des 26 couples incohérents (renvoyés à l'adjudication, non réadjugés).
+
 ### E. Questions déjà formulées, inchangées
 
 Elles sont dans les documents de décision et de qualification : D20 général, seuil d'exhaustivité (Q1), lacunes, plafond de preuves par code, 12 groupes de lacunes du guide, lettres Joconde / WoNeF, licence du banc d'origine, historique par K nommé, questions de l'étude de compilation, cadres verbaux dans la base.
