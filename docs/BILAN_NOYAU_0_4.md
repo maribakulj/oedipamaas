@@ -86,6 +86,20 @@ L'investigation instrumentée a trouvé que le chargeur de K recalcule la vue, c
      - La vue (c) est nettement meilleure que le reste, et pas seulement plus concise. Pourtant, plus de la moitié de ses codes sont faux : l'appui lexical direct ne vaut pas plausibilité.
      - Les points de protocole relevés par l'adjudicateur (frontière fausse/indécidable, parties du corps, codes résiduels) déplacent S1 entre 40 et 45 % ; ils ne changent pas la conclusion.
      - Limites : bancs de développement, annotateurs agents d'un même type, S1 perceptible dans les feuilles.
+   - **Diagnostic des sens témoins (X7.1, développement, 14/12** ; `bancs_phase1/v3/diagnostic_x71_dev/RESULTATS.md`).
+     - Méthode : appuis de toutes les preuves des 200 codes ci-dessus, double annotation à l'aveugle (κ 0,57 à 0,88), 82 désaccords adjugés.
+     - Répartition des appuis (lecture prudente, puis indulgente) :
+
+       | langue | sens que le mot n'a pas (E1) | sens réel, hors contexte (E2) | corrects |
+       |---|---|---|---|
+       | fr | 70 % (58 %) | 20 % (30 %) | 9 % |
+       | en | 3 % | 69 % | 24 % |
+
+     - **En français, la priorité est la lexicalisation de K** (rattachement des lemmes français aux synsets par DBnary et WOLF), et non le contexte. Le critère d'arrêt de X7.1 est atteint ou frôlé en français.
+     - **En anglais, le contexte est le levier** : 77 % des codes faux ne tiennent qu'à des sens hors contexte.
+     - **L'a priori iconographique (E3) sépare nettement** les appuis corrects (53 sur 54 jugés iconographiques) des appuis erronés (environ deux tiers jugés non iconographiques).
+     - Codes justes atteints par une mauvaise raison : 12 codes justes sur 19 en français et 8 sur 21 en anglais n'ont aucune preuve saine. Une correction peut aussi en faire perdre : ce sera à mesurer.
+     - Conséquence pour la préférence par rang de traduction : en français, le rang vient des mêmes traductions DBnary que les défauts E1, donc son effet y est vraisemblablement limité. C'est à mesurer (M1), pas une conclusion.
 2. **Les noms propres et les identifiants individuels** (tranche 2) : dc-017#2.
 3. **Les omissions.** Ce sont les paires que la référence de développement dit `etablie` et que le moteur n'établit pas.
    - En c5, sur 261 paires en français et 257 en anglais : 11 et 16 deviennent conditionnelles (elles ne sont pas omises,
