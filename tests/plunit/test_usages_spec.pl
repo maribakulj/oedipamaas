@@ -15,8 +15,11 @@
       classe_code         § 2 : la meilleure des preuves acceptées ; null sans preuve acceptée ;
       usage_regles        § 3 : chaque règle, son ordre, chaque condition rendue fausse séparément, chaque statut ;
       invariants          § 1 : la sortie privée de `usage` et des `appui_lexical` égale celle de la version de référence
-                          (git show REF:oedipamaas/socle/sortie_noyau.pl, REF = OEDIPAMAAS_REF_USAGES, défaut origin/main ;
-                          sans cette référence les tests de comparaison sont sautés, par `condition`) ; l'ordre ; `nature` ;
+                          (la référence 1.1 est FIGÉE dans le dépôt : tests/plunit/references/sortie_noyau_1_1.pl.ref, copie exacte
+                          de oedipamaas/socle/sortie_noyau.pl au commit e53ed50, la version précédant 624a87d, sha256
+                          50b31e0689837c053a58545e6f1a6cbc5b01cbaf465f8f5c2d424faf099662dc, contrôlé au chargement ;
+                          absente ou altérée, le groupe ÉCHOUE bruyamment, il n'est jamais sauté ; plus de surcharge par
+                          variable d'environnement : la référence ne dépend ni de git ni de origin/main) ; l'ordre ; `nature` ;
                           le mot « plausible » n'est dans aucune valeur ; sans option, les quatre classes sont écrites ;
       validateur          § 4 : documents 1.0, 1.1, 1.2 ; schéma fermé ; règles de cohérence ; usages_filtres ;
       option_usages       § 4 : l'option d'entrée `usages` (protocole:lire_entree/3) ;
@@ -38,6 +41,7 @@
 :- use_module('../../oedipamaas/socle/codage', []).
 :- use_module('../../oedipamaas/socle/sortie_noyau').
 :- use_module(library(plunit)).
+:- use_module(library(crypto)).
 :- use_module(library(lists)).
 :- use_module(library(apply)).
 :- use_module(library(random)).
@@ -516,21 +520,32 @@ un_lot(Nom, Codes, Vds) :- lots(Ns), member(Nom, Ns), call(Nom, Codes, Vds).
 notations_des_codes_gardes(Codes, Ns) :-
     findall(N, ( member(code(N0, St, _, _), Codes), St \== sans_suffisante, format(string(N), "~w", [N0]) ), Ns).
 
-% la sortie de référence (ancienne version du module de traduction), chargée sous un autre nom de module
+% la sortie de référence (ancienne version du module de traduction, protocole 1.1), chargée sous un autre nom de module.
+% Source : le fichier figé tests/plunit/references/sortie_noyau_1_1.pl.ref (extension .ref : jamais découvert comme test ni comme
+% module). Origine : `git show e53ed50:oedipamaas/socle/sortie_noyau.pl` (identique à 624a87d^). L'empreinte est contrôlée à chaque
+% chargement ; un fichier absent ou différent lève une erreur (le groupe échoue : pas de saut, pas de repli).
 :- dynamic ref_chargee/0.
-ref_git(R) :- ( getenv('OEDIPAMAAS_REF_USAGES', R0) -> R = R0 ; R = 'origin/main' ).
+empreinte_ref_1_1('50b31e0689837c053a58545e6f1a6cbc5b01cbaf465f8f5c2d424faf099662dc').
 
-ref_resolvable :-
-    ref_git(R), dossier_usages(D),
-    catch(( format(atom(Spec), '~w:oedipamaas/socle/sortie_noyau.pl', [R]),
-            process_create(path(git), ['-C', D, show, Spec], [stdout(null), stderr(null), process(Pid)]),
-            process_wait(Pid, exit(0)) ), _, fail).
+fichier_ref(F) :-
+    dossier_usages(D),
+    absolute_file_name('references/sortie_noyau_1_1.pl.ref', F, [relative_to(D)]).
+
+% la référence figée est présente et conforme à son empreinte, sinon erreur
+controler_ref(F) :-
+    fichier_ref(F),
+    (   exists_file(F) -> true
+    ;   throw(error(existence_error(file, F), context(controler_ref/1, 'référence 1.1 figée absente : le groupe invariants ne peut pas être sauté')))
+    ),
+    crypto_file_hash(F, H, [algorithm(sha256), encoding(octet)]), empreinte_ref_1_1(Attendue),
+    (   atom_string(HA, H), HA == Attendue -> true
+    ;   throw(error(domain_error(empreinte_attendue(Attendue), H), context(controler_ref/1, 'référence 1.1 figée altérée')))
+    ).
 
 charger_ref :-
     (   ref_chargee -> true
-    ;   ref_git(R), dossier_usages(D), format(atom(Spec), '~w:oedipamaas/socle/sortie_noyau.pl', [R]),
-        process_create(path(git), ['-C', D, show, Spec], [stdout(pipe(Out)), process(Pid)]),
-        set_stream(Out, encoding(utf8)), read_string(Out, _, S0), close(Out), process_wait(Pid, exit(0)),
+    ;   controler_ref(F), dossier_usages(D),
+        read_file_to_string(F, S0, [encoding(utf8)]),
         absolute_file_name('../../oedipamaas/socle/protocole', Prot, [relative_to(D), file_type(prolog), access(read)]),
         remplacer(S0, ":- module(sortie_noyau,", ":- module(sortie_noyau_ref_usages,", S1),
         format(string(NouvProt), ":- use_module('~w').", [Prot]),
@@ -553,7 +568,7 @@ sans_ajouts(J0, J) :-
     lire(J1, [satisfaction], S0), put_dict(preuves, S0, Ps, S), put_dict(satisfaction, J1, S, J).
 sans_al_preuve(P0, P) :- ( del_dict(appui_lexical, P0, _, P) -> true ; P = P0 ).
 
-:- begin_tests(invariants, [condition(ref_resolvable), setup(charger_ref)]).
+:- begin_tests(invariants, [setup(charger_ref)]).
 
 test(la_sortie_privee_de_usage_est_celle_de_la_reference, [forall(un_lot(Nom, Codes, Vds))]) :-
     forall(( member(Usage, [normal, tests]) ),
