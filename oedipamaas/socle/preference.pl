@@ -66,12 +66,13 @@ politique_connue(Nom) :- politique(Nom, _, _), !.
 
 % le registre de production, figé : la commande le contrôle à son démarrage (controler_registre/0). Les tests enregistrent des politiques
 % adverses (multifile) ; une commande, jamais : un registre ou une clé de plus, ou de moins, est une erreur, pas une politique servie.
-politiques_de_production([historique, rang_traduction_cumule]).
+politiques_de_production([historique-1-aucune, rang_traduction_cumule-1-index(rangs_sens)]).
 controler_registre :-
     politiques_de_production(Attendues),
-    findall(N, politique(N, _, _), Ns), findall(N, clause(cle_candidat(N, _, _, _), _), Cs0), sort(Cs0, Cs),
-    (   Ns == Attendues, sort(Attendues, Cs) -> true
-    ;   throw(error(registre_de_politiques_modifie(Ns, Cs), context(controler_registre/0, 'le registre de production est figé : seules historique et rang_traduction_cumule')))
+    findall(N-V-D, politique(N, V, D), Registre), findall(N, clause(cle_candidat(N, _, _, _), _), Cs0), sort(Cs0, Cs),
+    findall(N, member(N-_-_, Attendues), NomsAttendus0), sort(NomsAttendus0, NomsAttendus),
+    (   Registre == Attendues, Cs == NomsAttendus -> true
+    ;   throw(error(registre_de_politiques_modifie(Registre, Cs), context(controler_registre/0, 'le registre de production est figé : noms, versions et données de historique et de rang_traduction_cumule')))
     ).
 
 % la définition de l'index que ce code lit, et la convention des nœuds (celle de K : le préfixe 1 nom, 2 verbe, 3 adjectif et
@@ -239,23 +240,59 @@ qlf_de_la_source(_, ShaSrc, Qlf, Emp, Raison) :-
     ;   Raison = empreinte_illisible
     ).
 
-% la source est chargée (par qcompile/1 quand c'est possible, qui écrit le .qlf) puis l'empreinte du .qlf, sous un nom temporaire
-% puis renommée ; l'ancienne empreinte est supprimée d'abord (un .qlf à moitié écrit n'est jamais cru)
+% la source est chargée (par qcompile/1, qui écrit le .qlf à côté, sous un nom temporaire qu'il renomme : l'API ne permet pas une autre
+% destination) et le .qlf n'est certifié que s'il est celui que CETTE exécution vient de produire :
+%   1. l'ancienne empreinte puis l'ancien .qlf sont supprimés, et leur absence est vérifiée ; si le .qlf ne peut pas l'être (fichier
+%      immuable, d'un autre utilisateur dans un dossier à bit sticky...), rien n'est écrit : la source seule est chargée, avec un
+%      avertissement nommé ;
+%   2. après qcompile, le .qlf doit exister et avoir été écrit depuis le début de cette exécution (date de modification, qu'un
+%      .qlf resté en place ne peut avoir : il a été supprimé) ; son sha256 est calculé, puis recalculé juste avant l'écriture de
+%      l'empreinte : s'il a changé, aucune empreinte n'est écrite ;
+%   3. l'empreinte (nom temporaire puis renommée) porte le sha256 de la source contrôlée et celui de ce fichier.
+% Dans tous les autres cas : un avertissement, la source contrôlée chargée, aucune empreinte (donc aucun .qlf servi).
 regenerer_qlf(Src, Sha, Qlf, Emp) :-
-    catch(( supprimer_si_present(Emp), qcompile(Src, [qlf_file(Qlf)]) ), error(E, _),
-          ( format(user_error, "avertissement : rangs_sens.qlf non régénéré (~q) : la source est chargée seule~n", [E]),
-            decharger_index, load_files(Src, [redefine_module(true)]) )),
-    (   exists_file(Qlf), \+ exists_file(Emp)
-    ->  catch(ecrire_empreinte_qlf(Sha, Qlf, Emp), error(E2, _),
-              format(user_error, "avertissement : rangs_sens.qlf.empreinte non écrite (~q)~n", [E2]))
-    ;   true
+    (   retirer_ancien_qlf(Emp, Qlf)
+    ->  get_time(T0),
+        compiler_dans(Src, Qlf, T0, Resultat),
+        (   Resultat = ok(ShaQlf)
+        ->  (   exists_file(Qlf), sha256_fichier(Qlf, ShaQlf2), ShaQlf2 == ShaQlf
+            ->  catch(ecrire_empreinte_qlf(Sha, ShaQlf, Emp), error(E2, _),
+                      format(user_error, "avertissement : rangs_sens.qlf.empreinte non écrite (~q) : le .qlf ne sera pas servi~n", [E2]))
+            ;   format(user_error, "avertissement : rangs_sens.qlf a changé pendant la régénération : la source est chargée seule, aucune empreinte écrite~n", [])
+            )
+        ;   Resultat = erreur(E)
+        ->  format(user_error, "avertissement : rangs_sens.qlf non régénéré (~q) : la source est chargée seule, aucune empreinte écrite~n", [E])
+        ;   format(user_error, "avertissement : rangs_sens.qlf non régénéré (~w) : la source est chargée seule, aucune empreinte écrite~n", [Resultat])
+        )
+    ;   true                       % l'ancien .qlf n'a pas pu être retiré : l'avertissement est dit, rien n'est écrit
+    ),
+    (   module_property(rangs_sens, file(_)) -> true ; load_files(Src, [redefine_module(true)]) ).
+
+% la compilation : ok(Sha256 du .qlf produit) | erreur(E) | un motif (atome)
+compiler_dans(Src, Qlf, T0, Resultat) :-
+    catch(( qcompile(Src)
+          ->  (   exists_file(Qlf), time_file(Qlf, TQ), TQ >= T0 - 2
+              ->  sha256_fichier(Qlf, Sha), Resultat = ok(Sha)
+              ;   Resultat = qlf_non_produit_par_cette_execution
+              )
+          ;   Resultat = qcompile_a_echoue ),
+          Err, ( Err = error(E, _) -> Resultat = erreur(E) ; Resultat = erreur(Err) )).
+
+% l'ancienne empreinte puis l'ancien .qlf : réussit seulement s'ils n'existent plus
+retirer_ancien_qlf(Emp, Qlf) :-
+    catch(( supprimer_si_present(Emp), supprimer_si_present(Qlf), Etat = supprime ), error(E, _), Etat = erreur(E)),
+    (   Etat == supprime, \+ exists_file(Qlf), \+ read_link(Qlf, _, _)
+    ->  true
+    ;   format(user_error, "avertissement : rangs_sens.qlf ancien non supprimable (~w) : la source est chargée seule, aucune empreinte écrite~n", [Etat]),
+        fail
     ).
-ecrire_empreinte_qlf(Sha, Qlf, Emp) :-
-    sha256_fichier(Qlf, ShaQlf), current_prolog_flag(version, Ver),
+
+ecrire_empreinte_qlf(Sha, ShaQlf, Emp) :-
+    current_prolog_flag(version, Ver),
     current_prolog_flag(pid, Pid), format(atom(Tmp), "~w.~w.tmp", [Emp, Pid]),
     setup_call_cleanup(open(Tmp, write, S, [encoding(utf8)]), format(S, "~q.~n", [qlf_rangs(1, Sha, ShaQlf, Ver)]), close(S)),
     rename_file(Tmp, Emp).
-supprimer_si_present(F) :- ( exists_file(F) -> delete_file(F) ; true ).
+supprimer_si_present(F) :- ( ( exists_file(F) ; read_link(F, _, _) ) -> delete_file(F) ; true ).
 
 decharger_index :- ( module_property(rangs_sens, file(F)) -> catch(unload_file(F), _, true) ; true ).
 

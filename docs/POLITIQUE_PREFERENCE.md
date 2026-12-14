@@ -1041,11 +1041,12 @@ Tout est en Prolog. Aucun module Python n'est ajouté, aucune dépendance non pl
 - **`rang_traduction_cumule`, version 1** : clé `r(0, R)` si l'index donne un rang au sens témoin du lien lexical
   (chemin ou couverture), `r(1, 0)` sinon (Q3 (a)) ; `r(0, 0)` pour un lien non lexical. Les témoins d'une couverture sont
   rangés comme ceux d'un chemin (Q8 (a)).
-- **Ce que garantit la politique, et ce qu'elle ne garantit pas.** En calcul complet et sous budget seul, aucun statut, aucune
-  classe, aucune exploitabilité ni ce que le vérificateur accepte ne change (propositions 1 à 3 et 5). **Sous délai** (la commande en
-  a toujours un, 30 s par défaut), rien n'est garanti : une politique change le coût de la clé et l'ordre des essais, donc le moment
-  où l'échéance tombe, et un code peut passer entre complet et `incomplet` (§ 6.3, E1/E4). Le texte de `--aide` et l'en-tête de
-  `satisfaction.pl` le disent.
+- **Ce que garantit la politique, et ce qu'elle ne garantit pas.** En calcul complet et sous budget seul, aucun statut ni aucune
+  classe ne change (propositions 1 à 3 et 5, démontrées). Ce que le vérificateur accepte et l'exploitabilité ne changent pas non
+  plus, **sous réserve que le vérificateur accepte toute combinaison compatible : c'est observé (T6), pas démontré** (§ 6.4).
+  **Sous délai** (la commande en a toujours un, 30 s par défaut), rien n'est garanti : une politique change le coût de la clé et
+  l'ordre des essais, donc le moment où l'échéance tombe, et un code peut passer entre complet et `incomplet` (§ 6.3, E1/E4). Le
+  texte de `--aide` et l'en-tête de `satisfaction.pl` le disent.
 - **Rien dans `preuve/6`.** Le vérificateur exige toujours exactement quatre versions.
 - **L'index** (§ 7.7) : produit à part (`BASE/rangs_sens.pl`, `rangs_sens.code.empreinte`, et le `.qlf` que le moteur en tire), indépendant de
   K, construit par les lecteurs existants de K. La chaîne `libelles_lus → definitions_index → requetes_index` est
@@ -1114,22 +1115,35 @@ Tout est en Prolog. Aucun module Python n'est ajouté, aucune dépendance non pl
     `verticale_04_complet` sont identiques octet pour octet aux anciens ; seule la ligne `empreinte_code` du manifeste change.
     La reconstruction de `/home/user/donnees/k/…` et celle de la base de production restent à faire à l'intégration
     (commande : § 13.5 ; `outils/base/reconstruire_chaine.pl --analyses=…`).
-15. **Le `.qlf` de l'index n'est servi que s'il est celui de la source contrôlée** (comme `requetes_index.qlf`, `charger_requetes/3`).
-    `rangs_sens.qlf.empreinte` (`qlf_rangs(1, Sha256Source, Sha256Qlf, VersionSwi)`) lie le `.qlf` aux octets du `.pl` que
-    `preparer_politique/3` vient de contrôler (le sha256 que `versions.preference` affiche), à ses propres octets et à la
-    version de SWI-Prolog ; la date n'est jamais lue. Un `.qlf` absent, sans empreinte, d'une autre source, altéré ou d'une autre
-    version est écarté avec un avertissement explicite, la source contrôlée est chargée et le `.qlf` est régénéré (dossier en
-    lecture seule : la source seule, avec un avertissement). Le constructeur n'écrit donc plus de `.qlf` : le moteur le produit au
-    premier chargement. Constat de la revue (CE-2) : avec le contrôle par la date, un `.qlf` plus récent d'une autre source était
-    servi sous le sha256 de la source contrôlée.
+15. **Le `.qlf` de l'index n'est servi que s'il est établi qu'il est celui de la source contrôlée** (comme `requetes_index.qlf`,
+    `charger_requetes/3`). `rangs_sens.qlf.empreinte` (`qlf_rangs(1, Sha256Source, Sha256Qlf, VersionSwi)`) lie le `.qlf` aux octets
+    du `.pl` que `preparer_politique/3` vient de contrôler (le sha256 que `versions.preference` affiche), à ses propres octets et à
+    la version de SWI-Prolog ; la date n'est jamais lue. Un `.qlf` absent, sans empreinte, d'une autre source, altéré ou d'une autre
+    version est écarté avec un avertissement explicite, et la source contrôlée est chargée. Il est alors régénéré, mais l'empreinte
+    n'est écrite que pour le `.qlf` que l'exécution vient de produire : l'ancien `.qlf` et son empreinte sont d'abord supprimés (si le
+    `.qlf` ne peut pas l'être : fichier immuable, ou d'un autre utilisateur dans un dossier à bit sticky, aucune empreinte n'est écrite
+    et la source seule est chargée) ; après `qcompile/1`, le `.qlf` doit exister, être plus récent que le début de la régénération, et
+    son sha256 est recalculé juste avant l'écriture de l'empreinte. (`qcompile/1` écrit lui-même sous un nom temporaire puis renomme ;
+    son API n'offre pas d'autre destination.) Dossier en lecture seule : la source seule, avec un avertissement. Le constructeur
+    n'écrit plus de `.qlf`. Constats de la revue : CE-2 (un `.qlf` plus récent d'une autre source était servi sous le sha256 de la
+    source contrôlée) et S9 (un `.qlf` étranger qu'on ne pouvait pas remplacer recevait une empreinte), tous deux fermés.
+    **Limite : une empreinte n'est pas une signature.** Qui peut écrire dans la base peut aussi forger `rangs_sens.qlf.empreinte` (ou
+    `rangs_sens.code.empreinte`) ; une empreinte forgée à la main est hors du modèle de menace, comme pour `requetes_index.qlf.empreinte`.
+    Le contrôle protège des accidents (copie d'un ancien couple, fichier d'une autre version, remplacement raté), pas d'une falsification
+    délibérée.
 16. **Les refus d'en-tête de l'index** (`index_rangs_illisible`, `index_rangs_definition`, `index_rangs_convention_noeuds`) sortent en
     code 2 sous le code nommé `index_rangs_refuse`, avec la commande de reconstruction, comme `index_perime`.
-17. **Le registre est figé au démarrage de la commande** (`controler_registre/0`) : `politique/3` et `cle_candidat/4` ne portent
-    que `historique` et `rang_traduction_cumule`, sinon `registre_de_politiques_modifie`. Les tests, qui enregistrent des politiques
+17. **Le registre est figé au démarrage de la commande** (`controler_registre/0`) : `politique/3` porte exactement les deux politiques
+    de production, avec leurs versions et leurs données (`historique` v1 sans données, `rang_traduction_cumule` v1 sur l'index
+    `rangs_sens`), et `cle_candidat/4` n'a de clause que pour elles ; sinon `registre_de_politiques_modifie`. Les tests, qui enregistrent des politiques
     adverses, ne passent pas par la commande.
 18. **Une exception d'une politique remonte telle quelle** (§ 4.1, point 5), sauf `budget_epuise` et `temps_depasse`, les deux atomes
-    du noyau : levés par une politique, ils deviennent `error(politique_exception(Nom, E), _)` et ne peuvent pas passer pour
-    l'épuisement du budget ni pour l'échéance.
+    que le noyau lève lui-même (dans `compter/1` et `controler_echeance/1`, jamais pendant le calcul d'une clé) : levés par une
+    politique, ils deviennent `error(politique_exception(Nom, E), _)` et ne peuvent pas passer pour l'épuisement du budget ni pour
+    l'échéance. Les autres interruptions (`time_limit_exceeded`, l'alarme de `temps(S)`, le délai et la garde de la commande,
+    `soft/1`) passent **telles quelles parce qu'elles peuvent être réelles** : elles sont délivrées par signal, n'importe où, donc
+    pendant le calcul d'une clé. Une politique non conforme qui lèverait elle-même l'une d'elles passerait pour une interruption ;
+    le registre figé de la commande (point 17) exclut de telles politiques, et seuls les tests en enregistrent d'autres.
 19. **Le protocole contrôle** que `versions.preference.index` est `null` si et seulement si la politique est `historique`.
 20. **La lettre `r` a deux sens.** Dans le noyau, `r` est la catégorie d'une **relation** (`relation/3`) ; dans l'index, `r` est
     l'**adverbe** (`data.adv`, `adverb` de DBnary). La clé d'une relation lit donc le rang d'un adverbe de même mot. Aucun sens

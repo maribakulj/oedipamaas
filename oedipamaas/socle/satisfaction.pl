@@ -11,7 +11,8 @@
                    historique (le rangement d'avant, inchangé ; posé par resoudre/6 et solutions_classees_/6 : un module sans
                    fait preference/1 est une erreur nommée, politique_non_posee). Elle ne départage que les candidats de MÊME coût
                    L, au seul point candidats_d_atome/5 ; elle ne crée ni ne retire aucun candidat et ne change ni le statut ni la classe d'une
-                   solution (propositions 1 à 3) ni le budget (proposition 5) EN CALCUL COMPLET et SOUS BUDGET SEUL ; SOUS DÉLAI (échéance,
+                   solution (propositions 1 à 3) ni le budget (proposition 5) EN CALCUL COMPLET et SOUS BUDGET SEUL (ce que le vérificateur accepte et
+                   l'exploitabilité ne changent pas non plus, sous réserve que le vérificateur accepte toute combinaison compatible : OBSERVÉ, T6, non démontré) ; SOUS DÉLAI (échéance,
                    temps(S) : la commande en a toujours un) rien n'est garanti : le coût de la clé et l'ordre des essais changent le moment
                    où l'échéance tombe, donc un code peut passer entre complet et incomplet (docs/POLITIQUE_PREFERENCE.md, § 6.3). Une politique à index demande que
                    preference:preparer_politique/3 ait chargé son index (la commande le fait une fois) ; sinon une erreur, jamais un repli.

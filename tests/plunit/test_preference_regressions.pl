@@ -166,13 +166,13 @@ fait_tire(I, J, f(L, C, M, N, R)) :-
 % CE-2 : la provenance de l'index
 % =====================================================================================================================
 
+faits_lion([ f(fr, n, lion, 102129165, 1), f(fr, n, lion, 102129166, 2), f(en, n, lion, 102129165, 3), f(fr, v, courir, 201000001, 4) ]).
+faits_lion_etrangers([ f(fr, n, lion, 102129165, 99), f(fr, n, lion, 102129166, 2), f(en, n, lion, 102129165, 3), f(fr, v, courir, 201000001, 4) ]).
+
 :- begin_tests(regr_qlf).
 
 % le contre-exemple de la revue (ce_qlf.pl), ramené à une base minimale : lion n'a le rang 1 que dans la source ; le .qlf, plus
 % récent, le met à 99
-faits_lion([ f(fr, n, lion, 102129165, 1), f(fr, n, lion, 102129166, 2), f(en, n, lion, 102129165, 3), f(fr, v, courir, 201000001, 4) ]).
-faits_lion_etrangers([ f(fr, n, lion, 102129165, 99), f(fr, n, lion, 102129166, 2), f(en, n, lion, 102129165, 3), f(fr, v, courir, 201000001, 4) ]).
-
 % la condition qui rend le test non vide : l'index signé seul est accepté et servi (sans .qlf, la source fait foi)
 test(temoin_sans_qlf_la_source_est_servie) :-
     sans_derogation,
@@ -229,6 +229,121 @@ test(l_oracle_detecte_le_service_de_l_index_etranger) :-
     assertion(\+ servis_conformes([f(fr, n, lion, 102129165, 1)], F, Etr)).
 
 :- end_tests(regr_qlf).
+
+% =====================================================================================================================
+% S9 : un .qlf étranger qu'on ne peut pas remplacer, dans un dossier inscriptible, sans empreinte (seconde revue)
+% =====================================================================================================================
+/*  Règle (§ 7.7) : un .qlf dont la provenance n'est pas établie n'est jamais servi, et aucune empreinte ne peut désigner un .qlf qui
+    n'est pas une compilation de la source contrôlée. Le scénario : le remplacement du .qlf échoue (simple avertissement de
+    qcompile), et l'empreinte du .qlf ne doit pas être écrite pour le fichier qui se trouve là. Chaque exécution est un PROCESSUS à
+    part (le cache de l'index d'un même processus masquerait la deuxième).
+    Rendre le .qlf irremplaçable, dans un dossier où l'on peut créer des fichiers : l'attribut « immuable » (chattr +i). Aucun moyen
+    portable sans privilège n'existe (un répertoire du même nom, un lien, la permission du dossier ne reproduisent pas le cas : le
+    fichier temporaire ne peut plus être créé, ou le .qlf n'existe plus pour exists_file/1). Le test est donc conditionnel à la
+    capacité, vérifiée par un essai réel de renommage, et la condition dit à voix haute, sur la sortie d'erreur, qu'il est ignoré.  */
+
+% les trois exécutions rendent chacune un terme res(ok(Faits)) ou res(exception(E)), lu sur la sortie du sous-processus
+sous_processus(But, Terme) :-
+    current_prolog_flag(executable, Exe),
+    setup_call_cleanup(
+        process_create(Exe, ['-q', '-g', But, '-t', halt], [stdout(pipe(Out)), stderr(pipe(Err)), process(P)]),
+        ( read_term(Out, Terme, []), read_string(Out, _, _), read_string(Err, _, _) ),
+        ( close(Out), close(Err) )),
+    process_wait(P, _).
+
+executer_la_preparation(Base, Res) :-
+    regr_racine(R), directory_file_path(R, 'oedipamaas/socle/preference', Pref),
+    format(atom(But),
+      "use_module('~w', []), catch(( preference:preparer_politique(rang_traduction_cumule, '~w', _), findall(f(L,C,M,N,Rg), rangs_sens:rang_sens(L,C,M,N,Rg,_), Fs0), msort(Fs0, Fs), Res = res(ok(Fs)) ), E, Res = res(exception(E))), format(\"~~q.~~n\", [Res])",
+      [Pref, Base]),
+    sans_derogation,
+    sous_processus(But, Res0), ( Res0 = res(X) -> Res = X ; Res = illisible(Res0) ).
+
+faits_du_qlf(Qlf, Faits) :-
+    format(atom(But), "load_files('~w', []), findall(f(L,C,M,N,Rg), rangs_sens:rang_sens(L,C,M,N,Rg,_), Fs0), msort(Fs0, Fs), format(\"~~q.~~n\", [Fs])", [Qlf]),
+    sous_processus(But, Faits).
+
+% une empreinte « désigne » le .qlf présent si le sha256 de ce fichier figure dans un fichier .empreinte de la base (hors celle du .pl)
+empreintes_du_qlf(Base, Qlf, Empreintes) :-
+    sha256_fichier(Qlf, Sha), atom_string(Sha, ShaS),
+    directory_files(Base, Fs),
+    findall(F, ( member(F, Fs), file_name_extension(_, empreinte, F), F \== 'rangs_sens.code.empreinte',
+                 directory_file_path(Base, F, Chemin), read_file_to_string(Chemin, T, [encoding(utf8)]), sub_string(T, _, _, _, ShaS) ),
+            Empreintes).
+
+% l'oracle de S9 après une exécution : issue conforme (les faits de la source, ou une erreur nommée) ; aucune empreinte ne désigne un
+% .qlf qui ne soit pas une compilation de la source contrôlée
+execution_conforme(Base, Faits, N, Res) :-
+    msort(Faits, Ft),
+    (   Res = ok(Servis) -> ( Servis == Ft -> true ; format(user_error, "S9, exécution ~w : faits servis ~q, source ~q~n", [N, Servis, Ft]), fail )
+    ;   Res = exception(E), erreur_nommee(E) -> true
+    ;   format(user_error, "S9, exécution ~w : issue inattendue ~q~n", [N, Res]), fail
+    ),
+    directory_file_path(Base, 'rangs_sens.qlf', Qlf),
+    (   exists_file(Qlf), empreintes_du_qlf(Base, Qlf, [Emp|_])
+    ->  faits_du_qlf(Qlf, Fq),
+        (   Fq == Ft -> true
+        ;   format(user_error, "S9, exécution ~w : l'empreinte ~w désigne un .qlf qui n'est pas une compilation de la source (faits ~q)~n", [N, Emp, Fq]), fail )
+    ;   true
+    ).
+
+% l'immuabilité : chattr +i, vérifiée par un essai réel de remplacement du fichier
+rendre_immuable(Fichier) :- chattr(Fichier, '+i').
+lever_immuable(Fichier) :- catch(chattr(Fichier, '-i'), _, true).
+chattr(Fichier, Drapeau) :-
+    catch(( process_create(path(chattr), [Drapeau, Fichier], [stdout(null), stderr(null), process(P)]), process_wait(P, exit(0)) ), _, fail).
+
+irremplacable_possible :-
+    tmp_file(regr_immuable, D), make_directory_path(D),
+    directory_file_path(D, a, A), directory_file_path(D, b, B),
+    setup_call_cleanup(
+        ( write_file(A, "a"), write_file(B, "b"), rendre_immuable(A) ),
+        \+ catch(( rename_file(B, A) ), _, fail),
+        ( lever_immuable(A) )),
+    !.
+write_file(F, T) :- setup_call_cleanup(open(F, write, S), write(S, T), close(S)).
+
+capacite_s9 :- irremplacable_possible.
+
+% plunit ne dit rien d'un test dont la condition échoue : l'annonce est faite au chargement, sur la sortie d'erreur
+:- initialization(( capacite_s9 -> true
+    ;   format(user_error, "~n!!! S9 IGNORÉ : impossible de rendre un fichier irremplaçable ici (chattr +i indisponible ou sans effet : droits, système de fichiers). Le scénario S9 (regr_s9:s9_qlf_etranger_irremplacable_jamais_servi_ni_certifie) N'EST PAS VÉRIFIÉ dans cet environnement.~n~n", []) )).
+
+:- begin_tests(regr_s9).
+
+% le témoin (sans immuabilité) : le même montage, un .qlf étranger plus récent et remplaçable, trois exécutions successives conformes
+test(temoin_qlf_etranger_remplacable_trois_executions_conformes) :-
+    faits_lion(F), faits_lion_etrangers(Etr), base_signee(F, B), poser_qlf_etranger(B, Etr, 10),
+    forall(between(1, 3, N), ( executer_la_preparation(B, Res), assertion(execution_conforme(B, F, N, Res)) )).
+
+% le témoin du montage : sans .qlf, la préparation par sous-processus rend les faits de la source
+test(temoin_sans_qlf_le_sous_processus_sert_la_source) :-
+    faits_lion(F), base_signee(F, B), msort(F, Ft),
+    executer_la_preparation(B, Res), assertion(Res == ok(Ft)).
+
+% S9 : .qlf étranger immuable, dossier inscriptible, sans empreinte ; trois exécutions (la troisième après la levée de l'immuabilité)
+test(s9_qlf_etranger_irremplacable_jamais_servi_ni_certifie, [condition(capacite_s9)]) :-
+    faits_lion(F), faits_lion_etrangers(Etr), base_signee(F, B), poser_qlf_etranger(B, Etr, 10),
+    directory_file_path(B, 'rangs_sens.qlf', Qlf),
+    msort(Etr, Et), msort(F, Ft), assertion(Et \== Ft),
+    setup_call_cleanup(
+        rendre_immuable(Qlf),
+        ( executer_la_preparation(B, R1), assertion(execution_conforme(B, F, 1, R1)),
+          executer_la_preparation(B, R2), assertion(execution_conforme(B, F, 2, R2)) ),
+        lever_immuable(Qlf)),
+    executer_la_preparation(B, R3), assertion(execution_conforme(B, F, 3, R3)).
+
+% le contrôle de l'oracle : une empreinte qui désigne le .qlf étranger est jugée non conforme
+test(l_oracle_de_s9_detecte_une_empreinte_pour_le_qlf_etranger) :-
+    faits_lion(F), faits_lion_etrangers(Etr), base_signee(F, B), poser_qlf_etranger(B, Etr, 10),
+    directory_file_path(B, 'rangs_sens.qlf', Qlf), sha256_fichier(Qlf, Sha),
+    directory_file_path(B, 'rangs_sens.qlf.empreinte', Emp),
+    setup_call_cleanup(open(Emp, write, S, [encoding(utf8)]), format(S, "qlf_rangs(1,x,~w,0).~n", [Sha]), close(S)),
+    msort(F, Ft),
+    assertion(\+ execution_conforme(B, F, 0, ok(Ft))),
+    assertion(empreintes_du_qlf(B, Qlf, [_])).
+
+:- end_tests(regr_s9).
 
 % =====================================================================================================================
 % Le module sans politique

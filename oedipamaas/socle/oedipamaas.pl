@@ -150,7 +150,8 @@ usage(Texte) :-
   --preference P       la politique de préférence entre preuves admissibles, pour tout le lot : historique (par défaut : l'ordre
                        d'avant, inchangé) ou rang_traduction_cumule (à coût égal, le sens témoin de plus petit rang WordNet de la
                        traduction ; docs/POLITIQUE_PREFERENCE.md). En calcul complet et sous budget seul, ni l'une ni l'autre ne
-                       change un statut, une classe ni ce que le vérificateur accepte. SOUS DÉLAI (--delai-ms : la commande en a
+                       change un statut ni une classe ; ce que le vérificateur accepte et l'exploitabilité non plus, sous réserve
+                       que le vérificateur accepte toute combinaison compatible (observé, test T6, non démontré). SOUS DÉLAI (--delai-ms : la commande en a
                        toujours un, 30 s par défaut) rien n'est garanti : une politique change le moment où l'échéance tombe, donc
                        un code peut passer entre complet et incomplet (§ 6.3 du document). Elle demande l'index BASE/rangs_sens.pl (refus index_perime, code 2, s'il manque
                        ou s'il n'est pas celui du code chargé). Le noyau seulement. versions.preference la dit
