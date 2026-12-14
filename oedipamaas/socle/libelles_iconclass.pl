@@ -138,22 +138,32 @@ nom(mot(_, F, _, C, _, _, _, _, _)) :-
     once(wordnet:s(_, _, W, n, _, _)).
 
 % un verbe : rangé en verbe par l'étiqueteur, ou rangé en classe fermée alors que le mot n'en est pas (erreur de
-% l'étiqueteur) et que la morphologie de WordNet en fait une forme verbale fléchie
+% l'étiqueteur) et que la morphologie de WordNet en fait une forme verbale fléchie. La morphologie est EXIGÉE (R5, chantier A) :
+% un mot sans lemme verbal fait échouer le prédicat (ce n'est pas un verbe), mais une morphologie absente ou en erreur lève une
+% exception (aucun repli silencieux ; requetes_iconclass:compiler/3 la contrôle avant toute lecture)
 verbe(mot(_, _, _, 'VERB', _, _, _, _, _)) :- !.
 verbe(mot(_, F, _, C, _, _, _, _, _)) :-
     memberchk(C, ['ADP', 'DET', 'SCONJ', 'CCONJ', 'PRON', 'PART']), downcase_atom(F, W), \+ sujets:ferme(en, W),
-    catch(morphologie:lemmes(W, v, Ls), _, fail), member(L, Ls), L \== W.
+    morphologie_exigee,
+    morphologie:lemmes(W, v, Ls), member(L, Ls), L \== W.
+
+% R5 (§ 6.3) : la morphologie est exigée chargée ET indexée ; sinon l'exception documentée du § 6.1 (la même que celle de
+% requetes_iconclass:compiler/3, qui la contrôle avant toute lecture ; fidelite:possessifs_non_lies/4 et les lectures ci-dessous la
+% lèvent aussi quand on les appelle hors de compiler/3). Toute autre erreur se propage : aucun repli silencieux.
+morphologie_exigee :- sujets:morphologie_exigee.    % la garde est définie dans sujets.pl (module le plus bas)
 
 % le gabarit d'une notation à nom parle de personnes : la tête de son libellé (le dernier mot avant « of », « with »,
 % une parenthèse ou une ponctuation : la tête d'un groupe nominal anglais précède ses compléments) a pour sens
 % dominant une personne (« male saints », « historical person » ; pas « attributes of Cupid »)
 % (chaque partie séparée par « ~ » compte : « representations ~ gods, demi-gods, heroes etc. (with NAME) »)
+% La morphologie est exigée (R5) : un mot sans lemme nominal garde sa forme, mais une morphologie absente lève une exception.
 gabarit_de_personnes(N) :-
     gabarit_ou_soi(N, G), iconclass:libelle(G, en, T0),
     atomic_list_concat(Qs, ' ~ ', T0), member(T, Qs),
     atom_string(T, St), re_replace("(,|;|:|\\(| of | with | from | in | on | at | by | for | - ).*$", "", St, Tete),
     split_string(Tete, " ", " ", Ms), exclude(==(""), Ms, Ms1), last(Ms1, M0), atom_string(M1, M0), downcase_atom(M1, W),
-    ( catch(morphologie:lemmes(W, n, [L|_]), _, fail) -> true ; L = W ),
+    morphologie_exigee,
+    ( morphologie:lemmes(W, n, [L|_]) -> true ; L = W ),
     sens_dominant(L, S),
     ( wordnet:lexfile(S, 'noun.person') -> true ; sous_personne(S) ), !.   % « person » est dans noun.Tops
 

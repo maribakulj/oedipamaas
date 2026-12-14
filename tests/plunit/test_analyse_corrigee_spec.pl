@@ -175,6 +175,16 @@ avec_lexique :-
 % le même lexique sans cadres verbaux (la base de WordNet du moteur n'a pas wordnet:fr/3)
 sans_cadres :- retractall(wordnet:fr(_, _, _)).
 
+% R5 (docs/COMPILATION_CORRECTIONS_CONSERVATRICES.md, § 6.1 et § 6.3) : les lectures de definitions.pl et de sujets.pl exigent la morphologie
+% chargée ET indexée (un index vide ne compte pas ; plus aucun repli silencieux). Les groupes qui passent par le compilateur (spec_g_perte,
+% spec_statut_adaptateur) indexent donc la morphologie sur le lexique fictif de ce fichier (comme oedipamaas:charger_morphologie/0 le fait
+% sur la vraie base) dans leur setup, et le retirent dans leur cleanup. Leurs assertions ne changent pas.
+:- use_module('../../oedipamaas/socle/morphologie', []).
+charger_morphologie_essai :- avec_lexique, morphologie:indexer.
+retirer_morphologie_essai :-
+    forall(member(F, [s/6, lexfile/2, hyp/2, ins/2, exc/3, fr/3]), ( F = N/A, functor(H, N, A), retractall(wordnet:H) )),
+    morphologie:indexer.
+
 % ================================================================================================================================
 % Les analyses à la main
 % ================================================================================================================================
@@ -608,7 +618,7 @@ test(le_meme_en_anglais_est_reecrit) :-
 % G-perte (C1) : la réécriture ne perd rien ; sinon l'analyse d'origine, pour la définition entière
 % ================================================================================================================================
 
-:- begin_tests(spec_g_perte).
+:- begin_tests(spec_g_perte, [setup(charger_morphologie_essai), cleanup(retirer_morphologie_essai)]).
 
 % la définition entière : l'analyse corrigée par le chemin du compilateur (réécriture, puis comparaison des contributions)
 corrigee(Specs, Texte, Ph0, Ph) :-
@@ -679,7 +689,7 @@ test(abstention_garde_s2) :-
 % C3 : la règle de statut, de bout en bout, par l'adaptateur (analyses écrites à la main)
 % ================================================================================================================================
 
-:- begin_tests(spec_statut_adaptateur).
+:- begin_tests(spec_statut_adaptateur, [setup(charger_morphologie_essai), cleanup(retirer_morphologie_essai)]).
 
 adapte(Texte, Specs, Statut, Raisons) :-
     analyse(Specs, Ph), avec_lexique,
@@ -757,8 +767,10 @@ test(les_deux_cotes_utilisent_la_meme_definition_de_note) :-
 
 base_disponible :-
     getenv('OEDIPAMAAS_BASE', B),
-    atom_concat(B, '/wordnet.qlf', W), atom_concat(B, '/libelles_lus.qlf', L), atom_concat(B, '/iconclass.qlf', I),
-    exists_file(W), exists_file(L), exists_file(I).
+    atom_concat(B, '/wordnet.qlf', W), atom_concat(B, '/iconclass.qlf', I), exists_file(W), exists_file(I),
+    (   atom_concat(B, '/libelles_lus.qlf', L), exists_file(L) -> true       % comme test_compilation_fidelite.pl : le .qlf ou le .pl
+    ;   atom_concat(B, '/libelles_lus.pl', L2), exists_file(L2)
+    ).
 
 graine(S) :- ( getenv('OEDIPAMAAS_GRAINE', A), atom_number(A, S0), integer(S0) -> S = S0 ; S = 20261207 ).
 
@@ -775,8 +787,9 @@ driver_corps(Base, Graine, Taille, C) :-
 :- use_module(library(random)).
 main :- catch(go, E, ( print_message(error, E), halt(1) )), halt(0).
 go :-
-    oedipamaas:charger_ressources(~q),
-    atom_concat(~q, \'/libelles_lus.qlf\', LL), load_files(LL, []),
+    oedipamaas:charger_base(~q),        % R5 : compiler/3 exige la morphologie ; charger_base la charge (charger_ressources : non)
+    (   atom_concat(~q, \'/libelles_lus.qlf\', LL0), exists_file(LL0) -> LL = LL0 ; atom_concat(~q, \'/libelles_lus.pl\', LL) ),
+    load_files(LL, []),
     atom_concat(~q, \'/ressources.qlf\', RR), load_files(RR, []),
     use_module(socle(requetes_iconclass)), use_module(socle(libelles_iconclass)), use_module(socle(sujets)),
     use_module(socle(conllu)), use_module(socle(definitions)),
@@ -792,7 +805,7 @@ emet(N, L) :-
     writeq(r(N, L, St, Rs)), write(\'.\'), nl.
 :- initialization(main).
 ',
-        [Base, Base, Base, Graine, Taille]).
+        [Base, Base, Base, Base, Graine, Taille]).
 
 % charge une fois la sortie du sous-processus (une exception franche si le sous-processus échoue : aucun repli)
 charger_base_reelle :-

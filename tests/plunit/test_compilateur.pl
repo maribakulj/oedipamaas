@@ -110,7 +110,23 @@ test(pluralite, [true(memberchk(pluralite(différents), Rs))]) :-
 % la coordination elliptique (definitions.pl) : un segment qui a son propre modifieur ne reprend pas le contexte ; en
 % français, le contexte avant est ce qui précède le premier nom
 :- use_module('../../oedipamaas/socle/definitions').
-:- begin_tests(ellipse).
+:- use_module('../../oedipamaas/socle/morphologie', []).
+
+% R5 (docs/COMPILATION_CORRECTIONS_CONSERVATRICES.md, § 6.1 et § 6.3) : les lectures de definitions.pl exigent la morphologie chargée ET indexée
+% (un index vide ne compte pas ; plus aucun repli silencieux). Ce fichier n'a pas la base : le groupe écrit les lemmes de ses phrases dans
+% wordnet:s/6 (lexique fictif), indexe la morphologie dessus (comme oedipamaas:charger_morphologie/0 le fait sur la vraie base) et retire le
+% tout à la fin. Les assertions des tests ne changent pas.
+lexique_essai_ellipse([900000101-activity-n, 900000102-event-n, 900000103-trade-n, 900000104-mark-n, 900000105-token-n]).
+charger_morphologie_essai :-
+    lexique_essai_ellipse(Ls),
+    forall(member(S-M-T, Ls), assertz(wordnet:s(S, 1, M, T, 1, 0))),
+    morphologie:indexer.
+retirer_morphologie_essai :-
+    lexique_essai_ellipse(Ls),
+    forall(member(S-_-_, Ls), retractall(wordnet:s(S, _, _, _, _, _))),
+    morphologie:indexer.
+
+:- begin_tests(ellipse, [setup(charger_morphologie_essai), cleanup(retirer_morphologie_essai)]).
 test(segment_complet_anglais, Ss == [[trade, mark], [trade, token]]) :-
     definitions:segments_complets(en, [mot(1, trade, trade, 'NOUN', [], 2, compound, 0, 5), mot(2, mark, mark, 'NOUN', [], 0, root, 6, 10),
         mot(3, ',', ',', 'PUNCT', [], 5, punct, 10, 11), mot(4, trade, trade, 'NOUN', [], 5, compound, 12, 17),

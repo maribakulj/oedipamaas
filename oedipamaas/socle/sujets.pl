@@ -51,6 +51,18 @@
 
 notation_de_sujet(N) :- iconclass:n(N).
 
+% R5 (COMPILATION_CORRECTIONS_CONSERVATRICES.md, § 6.3) : aucune lecture ne se replie en silence sur « pas de morphologie ». Elle est
+% exigée chargée ET indexée ; sinon l'exception documentée du § 6.1 est levée (la même pour toute notation, par compiler/3 en tête,
+% et par chacune des lectures ci-dessous si elles sont appelées hors de compiler/3). Toute autre erreur se propage.
+morphologie_exigee :-
+    (   current_module(morphologie), current_predicate(morphologie:forme_connue/2),
+        predicate_property(morphologie:forme_connue(_, _), number_of_clauses(K)), K > 0
+    ->  true
+    ;   throw(error(existence_error(ressource, morphologie),
+                    context(compiler/3, 'la morphologie n\'est pas chargée et indexée (oedipamaas:charger_base/1)')))
+    ).
+tous_lemmes_exige(W, Ls) :- morphologie_exigee, morphologie:tous_lemmes(W, Ls).
+
 % --- Langue : classes fermées et liens internes des noms --------------------------------------------------------------
 
 ferme(en, W) :- memberchk(W, [the, a, an, this, that, these, those, his, her, its, their, our, your, my, some, any, all,
@@ -208,7 +220,7 @@ non_vide(X) :- X \== [].
 propre_en(F) :- wordnet:s(_, _, F, _, _, _), !.
 propre_en(F) :-
     downcase_atom(F, W), \+ wordnet:s(_, _, W, _, _, _),
-    \+ ( catch(morphologie:tous_lemmes(W, Ls), _, fail), member(X, Ls), wordnet:s(_, _, X, _, _, _) ).
+    \+ ( tous_lemmes_exige(W, Ls), member(X, Ls), wordnet:s(_, _, X, _, _, _) ).
 
 % le texte d'une suite : pris dans la partie lue, de son premier à son dernier mot
 texte_de_suite(S, ctx(_, _, Texte, _), Nom) :-
@@ -266,7 +278,7 @@ mot_plein(t(F, Le0, _, _, _, _, _), ctx(L, _, _, _), W) :-
     atom_codes(W, Cs), forall(member(C, Cs), ( code_type(C, alpha), \+ code_type(C, digit(_)) ; C == 0'- )).
 
 candidats_mot(en, Fm, Lm, Ws) :- !,
-    (   catch(morphologie:tous_lemmes(Fm, Ls), _, fail), memberchk(Lm, Ls) -> Ws = [Lm]
+    (   tous_lemmes_exige(Fm, Ls), memberchk(Lm, Ls) -> Ws = [Lm]
     ;   connus_de_wordnet(Fm, Ks), Ks \== [] -> Ws = Ks             % « midwives » → midwife (UDPipe : midwive)
     ;   Fm == Lm -> Ws = [Lm]
     ;   Ws = [Lm, Fm]
@@ -277,7 +289,7 @@ candidats_mot(_, Fm, Lm, Ws) :-
     ( Ws0 == [] -> Ws = [Lm] ; Ws = Ws0 ).
 
 connus_de_wordnet(Fm, Ks) :-
-    catch(morphologie:tous_lemmes(Fm, Ls), _, fail),
+    tous_lemmes_exige(Fm, Ls),
     include([X]>>once(wordnet:s(_, _, X, _, _, _)), Ls, Ks).
 
 :- dynamic lemme_vu/1, forme_vue/1.

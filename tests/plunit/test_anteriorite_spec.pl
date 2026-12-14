@@ -1460,7 +1460,23 @@ compiler_libelle(N, L, Net, Ph, Comp) :-
     b_setval(definitions_langue, L),
     call_cleanup(requetes_iconclass:compiler(N, L, Comp), retractall(libelles_lus:partie(_, _, _, _, _, _, _))).
 
-:- begin_tests(anteriorite_e7_compilation, [setup(env_propre)]).
+:- use_module('../../oedipamaas/socle/morphologie', []).
+
+% R5 (COMPILATION_CORRECTIONS_CONSERVATRICES.md, § 6 et § 6.1) : compiler/3 lève error(existence_error(ressource, morphologie), _) si la
+% morphologie n'est pas chargée ET indexée (un index vide ne compte pas). Ici le lexique est fictif (wordnet:s/6 dynamique, vide) : le
+% groupe y écrit les trois lemmes de ses libellés, indexe la morphologie sur ce lexique (comme oedipamaas:charger_morphologie/0 le fait
+% sur la vraie base), et retire le tout à la fin. Les assertions des tests ne changent pas.
+lexique_essai_e7([900000001-slay-v, 900000002-dog-n, 900000003-man-n]).
+charger_morphologie_essai :-
+    lexique_essai_e7(Ls),
+    forall(member(S-M-T, Ls), assertz(wordnet:s(S, 1, M, T, 1, 0))),
+    morphologie:indexer.
+retirer_morphologie_essai :-
+    lexique_essai_e7(Ls),
+    forall(member(S-_-_, Ls), retractall(wordnet:s(S, _, _, _, _, _))),
+    morphologie:indexer.
+
+:- begin_tests(anteriorite_e7_compilation, [setup((env_propre, charger_morphologie_essai)), cleanup(retirer_morphologie_essai)]).
 
 test(libelle_anglais_non_prise_en_charge, [true(R == non_prise_en_charge)]) :-
     phrase_libelle_en(Ph), compiler_libelle('99A1(TEST)', en, 'after having slain the dog', Ph, compilation(_, _, _, _, _, R, _, _)).
