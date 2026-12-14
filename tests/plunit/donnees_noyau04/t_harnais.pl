@@ -79,10 +79,15 @@ fondement_de(post(I, _), _, postulat(I, prov(essai))).
 % fait sens non certain est retiré, GARDE ses sens certains (att, post) et perd ses sens incertains (prop, cont) ainsi que
 % tout exhaustif ; il est déclaré retenu/3 ; un inclus non certain retiré retire son sous)
 visibles(complet, Fs, Fs).
+% INV-K4 étendu aux désignations (docs/NOYAU_0_4.md, § 6, arbitrage de la tranche 2, point E) : une clé (L, Cle) dont un fait
+% designe(L, Cle, I) non certain est retiré GARDE ses designe certains et n'a AUCUN exhaustif(designe(L, Cle)) visible, même certain
+% (une clôture sur un domaine amputé rendrait le mode conservateur plus fort que `complet`)
 visibles(attestees_seules, Fs, Vis) :-
     findall(L-C-W, ( member(E, Fs), \+ certain_f(E), fait_f(E, sens(L, C, W, _)) ), R0), sort(R0, Retenus),
-    findall(E, ( member(E, Fs), certain_f(E), fait_f(E, F), \+ exhaustif_retenu(F, Retenus) ), Vis).
+    findall(L-C, ( member(E, Fs), \+ certain_f(E), fait_f(E, designe(L, C, _)) ), A0), sort(A0, Amputees),
+    findall(E, ( member(E, Fs), certain_f(E), fait_f(E, F), \+ exhaustif_retenu(F, Retenus), \+ exhaustif_amputee(F, Amputees) ), Vis).
 exhaustif_retenu(exhaustif(sens(L, C, W)), Retenus) :- memberchk(L-C-W, Retenus).
+exhaustif_amputee(exhaustif(designe(L, C)), Amputees) :- memberchk(L-C, Amputees).
 
 % le module de K pour un K nommé et un mode (créé une fois)
 k_module(Nom, Mode, M) :-

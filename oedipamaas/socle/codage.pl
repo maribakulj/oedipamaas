@@ -63,7 +63,8 @@
     L'index et sa complétude (docs/PLAN_V1.md, C5.3). Chaque requête (suffisante et nécessaire) est rangée sous une
     clé par clause de sa forme normale disjonctive : un atome lexical de la clause (un nom, sinon un type, un genre, un
     prédicat, une propriété, sinon une relation) ; une clause sans atome lexical est rangée sous « toujours ». Les clés
-    d'un graphe sont les noms de ses entités et tous leurs alias (fermés, comme le noyau les ferme), et tous les nœuds
+    d'un graphe sont les noms de ses entités, les clés que K désigne pour les individus que ses noms désignent, ceux-ci clos par alias
+    (NOYAU 0.4, § 6 : la chaîne d'un nom va de Dom(LT, C) à Cibles(LQ, Ks) par des alias), et tous les nœuds
     que K atteint depuis chacun de ses mots, de quelque état qu'ils soient, identifiants de concepts (entiers) compris
     (NOYAU 0.4, § 3.1 : les nœuds de Sens(L, Cat, W) et leurs ascendants par sous/2 ; le type T d'une clé mot(T) est
     retenu quand l'un de ses nœuds, Noeuds(L, Cat, T), est atteint, pour une catégorie quelconque).
@@ -118,14 +119,16 @@ cle_mot(evenement, evenement(_, T), T).
 cle_mot(propriete, propriete(_, T), T).
 cle_mot(relation, relation(_, T, _), T).
 
-% les clés d'un graphe : ses noms et tous leurs alias (fermeture réflexive, symétrique, transitive, comme le noyau),
+% les clés d'un graphe : ses noms, et les clés Kq telles que designe(LQ, Kq, J) pour un individu J de la fermeture par alias (réflexive, symétrique,
+% transitive, comme le noyau) de Dom(LT, C), C étant la clé d'un nom du graphe (NOYAU 0.4, § 6 ; une clé Kq en trop ne coûte qu'une requête essayée),
 % et tout ce que K atteint depuis ses mots (NOYAU 0.4, § 3.1) : les nœuds de Sens(L, Cat, W) et leurs ascendants par sous/2
 % (entiers compris), puis les types T de l'index dont un nœud de Noeuds(L, Cat, T) est atteint. Une clé mot(T) en trop ne
 % coûte qu'une requête essayée ; une clé en moins perdrait un code : l'ensemble est un sur-ensemble de ce que les appuis
 % atteignent (toute catégorie, tout chemin de sous/2 ; le mode exhaustif le contrôle).
 cles_du_graphe(K, L, G, Cs) :-
     satisfaction:ouvrir_session(K),
-    findall(nom(C), ( member(nom(_, _, Nom, _), G), K:cle_de_nom(Nom, C0), alias_fermes(K, C0, Ca), member(C, Ca) ), Cn),
+    findall(LT, ( LT = L ; member(doc(LT, _), G) ), LTs0), sort(LTs0, LTs),
+    findall(nom(C), ( member(nom(_, _, Nom, _), G), K:cle_de_nom(Nom, C0), cles_de_nom_du_graphe(K, L, LTs, C0, Ca), member(C, Ca) ), Cn),
     findall(Cat-W, mot_du_graphe(G, Cat, W), CW0), sort(CW0, CW),
     findall(X, ( member(Cat-W, CW), satisfaction:noeuds_de_type(K, L, Cat, W, S0s), member(S0, S0s), atteint(K, S0, X) ), Xs0),
     sort(Xs0, Xs),
@@ -137,7 +140,15 @@ mot_du_graphe(G, a, W) :- member(propriete(_, _, W, _), G), atom(W).
 mot_du_graphe(G, v, W) :- member(evenement(_, W, _), G), atom(W).
 mot_du_graphe(G, r, W) :- member(relation(_, _, W, _, _), G), atom(W).
 
-alias_fermes(K, C, Cs) :- fermeture(K, [C], [C], Cs).
+% C0 et les clés Kq qui désignent (langue LQ) un individu relié par alias à un individu que C0 désigne (langue du texte parmi LTs) : un K sans designe/3 n'en a aucune
+cles_de_nom_du_graphe(K, LQ, LTs, C0, Cs) :-
+    (   predicate_property(K:designe(_, _, _), defined)
+    ->  findall(I, ( member(LT, LTs), K:designe(LT, C0, I) ), Is0), sort(Is0, Is),
+        fermeture(K, Is, Is, Js),
+        findall(Kq, ( member(J, Js), K:designe(LQ, Kq, J) ), Kqs)
+    ;   Kqs = []
+    ),
+    sort([C0|Kqs], Cs).
 fermeture(K, Front, Vus, Cs) :-
     findall(Y, ( member(X, Front), ( K:alias(X, Y) ; K:alias(Y, X) ), \+ memberchk(Y, Vus) ), Ys0), sort(Ys0, Ys),
     ( Ys == [] -> Cs = Vus ; append(Vus, Ys, Vus1), fermeture(K, Ys, Vus1, Cs) ).

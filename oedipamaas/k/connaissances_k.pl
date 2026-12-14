@@ -2,7 +2,8 @@
 /*  Le module de connaissances du noyau 0.4 pour K compilé (docs/NOYAU_0_4.md, § 1 ; docs/SPECIFICATION_K.md, § 7.1) :
 
         K:sens/4, K:retenu/3, K:lexique_partiel/1, K:concept/1, K:sous/2, K:inclus/2, K:exhaustif/1, K:fondement/2, K:perimetre/1, K:version/1,
-        K:cle_de_nom/2, K:alias/2, K:distincts_documentes/3 (ces trois-là inchangés en tranche 1)
+        K:cle_de_nom/2 (recherche de candidats seulement), K:designe/3, K:alias/2 (identifiants), K:distincts/3 (tranche 2 : ils remplacent alias/2 et
+        distincts_documentes/3 sur des clés)
 
     CHARGEMENT. `charger/1` lit la sortie de oedipamaas/k/construire.pl (manifeste.pl, k.pl, violations.pl) avec la lecture
     sûre de lire_k.pl : aucun `consult`, aucune directive, une liste de foncteurs et d'arités. Il REFUSE (erreur de lecture,
@@ -37,9 +38,11 @@
       - exhaustif(sens(L, Cat, Mot)) : uniquement d'une source déclarée (relation `exhaustivite`, postulat, règle d'exhaustivité) ;
       - fondement(Fait, F) : exactement un fondement par fait visible (attestee/1, postulat/2, hypothese/3) ; `attestees_seules`
         ne rend jamais d'hypothèse ;
-      - cle_de_nom, alias, distincts_documentes : sur des clés de noms, attestés seulement (tranche 1).  */
+      - cle_de_nom : la clé du noyau d'un nom, pour chercher des candidats ; designe(L, Cle, I) : dans L, Cle est un nom de l'individu I (tiré de `individu/3`,
+        pour chaque langue du K nommé) ; alias(I1, I2), distincts(I1, I2, Src) : sur des identifiants, attestés seulement ; chacun a son fondement/2. Aucun
+        exhaustif(designe(L, Cle)) n'est compilé (aucune source déclarée : NOYAU_0_4.md, § 6).  */
 :- module(connaissances_k, [ sens/4, retenu/3, lexique_partiel/1, concept/1, sous/2, inclus/2, exhaustif/1, fondement/2, perimetre/1,
-                             cle_de_nom/2, alias/2, distincts_documentes/3, version/1,
+                             cle_de_nom/2, designe/3, alias/2, distincts/3, version/1,
                              charger/1, dossier_charge/1,
                              qualification/6, statut_effectif/3, hierarchie_documentaire/2, distinction_individus/5,
                              cle_ambigue/2, cle_ambigue/3, mot_retenu/5, mode/1, usage/1, manifeste/1,
@@ -60,7 +63,7 @@
 :- use_module(cle_noyau, []).
 
 :- dynamic dossier_charge/1, k_version/1, k_mode/1, k_usage/1, k_manifeste/1,
-           k_perimetre/1, n_sens/4, n_concept/1, n_inclus/4, n_alias/2, n_distincts/3, n_sans_appui/6, n_qualif/3, n_hdoc/2,
+           k_perimetre/1, n_sens/4, n_concept/1, n_inclus/4, n_designe/3, n_exhd/2, n_alias/2, n_distincts/3, n_sans_appui/6, n_qualif/3, n_hdoc/2,
            n_dist_ind/5, n_ambigue/3, n_retenu/5, n_exh/3, n_fond/2, n_lexique_partiel/1.
 
 % Le mémo des clés d'un mot (cles_du_mot/2) est rempli à la demande, pendant les requêtes : il vit dans un module à part,
@@ -101,7 +104,7 @@ charger(Dossier) :-
     retractall(dossier_charge(_)), retractall(k_version(_)), retractall(k_mode(_)), retractall(k_usage(_)),
     retractall(k_manifeste(_)),
     retractall(k_perimetre(_)), retractall(n_sens(_, _, _, _)), retractall(n_concept(_)), retractall(n_exh(_, _, _)), retractall(n_fond(_, _)),
-    retractall(n_inclus(_, _, _, _)), retractall(n_alias(_, _)),
+    retractall(n_inclus(_, _, _, _)), retractall(n_designe(_, _, _)), retractall(n_exhd(_, _)), retractall(n_alias(_, _)),
     retractall(n_distincts(_, _, _)), retractall(n_sans_appui(_, _, _, _, _, _)), retractall(n_qualif(_, _, _)),
     retractall(n_hdoc(_, _)), retractall(n_dist_ind(_, _, _, _, _)), retractall(n_ambigue(_, _, _)),
     retractall(n_retenu(_, _, _, _, _)), retractall(n_lexique_partiel(_)), retractall(connaissances_k_memo:cache_cle(_, _)),
@@ -243,8 +246,10 @@ poser(exhaustif_k(L, Cat, Cle, _)) :- !,
 poser(fondement_k(Fait, F)) :- !, fait_du_noyau(Fait, Fait1), assertz(n_fond(Fait1, F)).
 poser(inclusion_k(A, B, Regle, Rel, Prov)) :- !,
     noeud(A, NA), noeud(B, NB), poser_noeud(NA), poser_noeud(NB), assertz(n_inclus(NA, NB, Regle, Rel-Prov)).
-poser(alias_k(C1, C2, _, _, _)) :- !, assertz(n_alias(C1, C2)).
-poser(distincts_k(C1, C2, Src, _, _)) :- !, assertz(n_distincts(C1, C2, Src)).
+poser(exhaustif_designe_k(L, C, _)) :- !, ( n_exhd(L, C) -> true ; assertz(n_exhd(L, C)) ).
+poser(designe_k(L, C, I, _)) :- !, ( n_designe(L, C, I) -> true ; assertz(n_designe(L, C, I)) ).
+poser(alias_k(I1, I2, _, _, _)) :- !, ( n_alias(I1, I2) -> true ; assertz(n_alias(I1, I2)) ).
+poser(distincts_k(I1, I2, Src, _, _)) :- !, ( n_distincts(I1, I2, Src) -> true ; assertz(n_distincts(I1, I2, Src)) ).
 poser(sans_appui_k(R, E, A, S, Et, N)) :- !, assertz(n_sans_appui(R, E, A, S, Et, N)).
 poser(qualification(R, S, E, _, _)) :- !, assertz(n_qualif(R, S, E)).
 poser(hierarchie_documentaire_k(E, P, _, _)) :- !, assertz(n_hdoc(E, P)).
@@ -307,6 +312,10 @@ exhaustif(sens(L, Cat, W)) :-
     cles_du_mot(W, Cles),
     member(Cle, Cles), n_exh(L, Cat, Cle), !.
 
+% exhaustif(designe(L, Cle)) : l'ensemble des individus de Dom(L, Cle) est complet (§ 6, P5) ; d'une source déclarée seulement (relation `exhaustivite_designation`
+% ou postulat du K nommé, jamais l'importation) ; aucune n'est déclarée à ce jour
+exhaustif(designe(L, C)) :- ensure, n_exhd(L, C).
+
 %!  fondement(+Fait, -Fondement)  exactement une solution pour un fait visible ; échoue sinon
 fondement(sens(L, Cat, W, N), F) :- !,
     ensure, atom(W), langue_categorie(L, Cat), cles_du_mot(W, Cles),
@@ -314,6 +323,10 @@ fondement(sens(L, Cat, W, N), F) :- !,
 fondement(exhaustif(sens(L, Cat, W)), F) :- !,
     ensure, atom(W), langue_categorie(L, Cat), cles_du_mot(W, Cles),
     findall(F1, ( member(Cle, Cles), n_fond(exhaustif(sens(L, Cat, Cle)), F1) ), Fs0), sort(Fs0, Fs), fusion_fondements(Fs, F).
+fondement(exhaustif(designe(L, C)), F) :- !, ensure, n_fond(exhaustif(designe(L, C)), F).
+fondement(designe(L, C, I), F) :- !, ensure, n_fond(designe(L, C, I), F).
+fondement(alias(I1, I2), F) :- !, ensure, n_fond(alias(I1, I2), F).
+fondement(distincts(I1, I2, S), F) :- !, ensure, n_fond(distincts(I1, I2, S), F).
 fondement(inclus(A, B), F) :- !, ensure, findall(F1, n_fond(inclus(A, B), F1), Fs0), sort(Fs0, Fs), member(F, Fs).
 
 perimetre(P) :- ensure, k_perimetre(P).
@@ -353,8 +366,11 @@ inclus(S, P) :- ensure, findall(S-P, n_inclus(S, P, _, _), Ps0), sort(Ps0, Ps), 
 % la clé du noyau pour un nom propre : la normalisation historique, figée (§ 4)
 cle_de_nom(Nom, C) :- cle_noyau:cle_de_nom(Nom, C).
 
-alias(C1, C2) :- ensure, n_alias(C1, C2).
-distincts_documentes(C1, C2, Src) :- ensure, n_distincts(C1, C2, Src).
+% designe(L, Cle, I) : dans L, Cle est un nom de l'individu I ; alias(I1, I2) : deux identifiants d'un même individu (le noyau les clôt, D33) ;
+% distincts(I1, I2, Src) : deux identifiants que la source donne pour deux individus distincts
+designe(L, C, I) :- ensure, n_designe(L, C, I).
+alias(I1, I2) :- ensure, n_alias(I1, I2).
+distincts(I1, I2, Src) :- ensure, n_distincts(I1, I2, Src).
 
 version(V) :- ensure, k_version(V).
 

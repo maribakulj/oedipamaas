@@ -15,16 +15,24 @@
     OEDIPAMAAS_ADAPTATEUR_OPTIONS : une liste de ces termes, lue comme terme Prolog) :
         exhaustivite(convention_d30)  chaque inventaire non vide est déclaré exhaustif, fondement postulat('convention:d30_inventaire_clos', _) ;
         wolf(convention_d30)          les sens de WOLF sont fondés par le postulat 'convention:d30_wolf' (au lieu d'une hypothèse).
-    Avec les deux options et une seule langue, 0.4 rend la vue de 0.3 (à la forme des hypothèses près).  */
+    Avec les deux options et une seule langue, 0.4 rend la vue de 0.3 (à la forme des hypothèses près).
+
+    TRANCHE 2 (NOYAU_0_4.md, § 1, § 6, § 8) : l'adaptateur n'a AUCUN individu (designe/3, alias/2, distincts/3 vides, exhaustif(designe(_, _)) absent) : les
+    conclusions par nom ne s'y font que sous hypothèses. Une troisième option, pour la comparaison avec 0.3 SEULEMENT :
+        individus(convention_cle)     un individu par clé, cle(C) : designe(L, C, cle(C)) pour chaque langue traitée (protocole:langues/1), exhaustif(designe(L, C))
+                                      pour tout C, fondement postulat('convention:cle_individu', _) ; adapter/3 relève en outre alias/2 et distincts_documentes/3
+                                      de K03 (des clés) en alias(cle(A), cle(B)) et distincts(cle(A), cle(B), Src), attestés comme K03 : c'est la convention
+                                      « une égalité de clés est une identité » de 0.3, que 0.4 refuse sans elle (P6).  */
 :- module(adaptateur_historique, [ sens/4, concept/1, sous/2, inclus/2, exhaustif/1, fondement/2, perimetre/1, version/1,
-                                   cle_de_nom/2, alias/2, distincts_documentes/3, definir_options/1, options_actives/1, adapter/3 ]).
+                                   cle_de_nom/2, designe/3, alias/2, distincts/3, definir_options/1, options_actives/1, adapter/3 ]).
 :- use_module(library(lists)).
 :- use_module(library(apply)).
 :- use_module('../socle/noms_propres', []).
+:- use_module('../socle/protocole', [langues/1]).
 
 :- dynamic option_active/1, options_lues/0.
 
-%!  definir_options(+Options)  remplace les options (une liste de exhaustivite(convention_d30) et wolf(convention_d30))
+%!  definir_options(+Options)  remplace les options (une liste de exhaustivite(convention_d30), wolf(convention_d30) et individus(convention_cle))
 definir_options(Options) :-
     must_be(list, Options),
     forall(member(O, Options), ( option_connue(O) -> true ; domain_error(option_de_l_adaptateur, O) )),
@@ -34,6 +42,7 @@ definir_options(Options) :-
 
 option_connue(exhaustivite(convention_d30)).
 option_connue(wolf(convention_d30)).
+option_connue(individus(convention_cle)).
 
 options_actives(Os) :-
     lire_options,
@@ -82,6 +91,11 @@ pas(S, P, postulat('historique:instance_vaut_inclusion', prov(wordnet30, ins))) 
 exhaustif(sens(L, Cat, W)) :-
     actif(exhaustivite(convention_d30)), atom(W),
     sens_(L, Cat, W, _), !.
+% la désignation est exhaustive par convention de la clé (option individus(convention_cle)), jamais autrement
+exhaustif(designe(L, C)) :-
+    actif(individus(convention_cle)), atom(C), langue_traitee(L).
+
+langue_traitee(L) :- langues(Ls0), sort(Ls0, Ls), member(L, Ls).
 
 % --- le fondement ------------------------------------------------------------------------------------------------------------------
 fondement(sens(L, Cat, W, S), F) :- !,
@@ -89,8 +103,12 @@ fondement(sens(L, Cat, W, S), F) :- !,
     fondement_sens(L, F).
 fondement(inclus(A, B), F) :- !,
     integer(A), findall(F0, pas(A, B, F0), Fs0), sort(Fs0, Fs), member(F, Fs).
-fondement(exhaustif(sens(L, Cat, W)), postulat('convention:d30_inventaire_clos', prov(convention_d30, inventaire_non_vide))) :-
+fondement(exhaustif(sens(L, Cat, W)), postulat('convention:d30_inventaire_clos', prov(convention_d30, inventaire_non_vide))) :- !,
     exhaustif(sens(L, Cat, W)).
+fondement(exhaustif(designe(L, C)), postulat('convention:cle_individu', prov(convention_cle, designation_close))) :- !,
+    exhaustif(designe(L, C)).
+fondement(designe(L, C, I), postulat('convention:cle_individu', prov(convention_cle, cle_de_nom))) :-
+    designe(L, C, I).
 
 fondement_sens(en, attestee(prov(wordnet30, synset))).
 fondement_sens(fr, F) :-
@@ -101,15 +119,24 @@ fondement_sens(fr, F) :-
 
 % --- les noms (tranche 1 : inchangés) ---------------------------------------------------------------------------------------------
 cle_de_nom(Nom, C) :- noms_propres:normaliser_nom(Nom, C).
+% aucun individu (§ 8) : alias/2 et distincts/3 vides ; designe/3 seulement par la convention de la clé (option individus(convention_cle) : cle(C) désigné par C)
 alias(_, _) :- fail.
-distincts_documentes(_, _, _) :- fail.
+distincts(_, _, _) :- fail.
+designe(L, C, I) :-
+    actif(individus(convention_cle)),
+    (   nonvar(I) -> I = cle(C0), C = C0
+    ;   atom(C) -> I = cle(C)
+    ;   throw(error(instantiation_error, context(adaptateur_historique:designe/3, 'la clé ou l individu doit être donné')))
+    ),
+    atom(C), langue_traitee(L).
 
 % --- adapter/3 : un K au format 0.3 (K:sens/3, K:sous/2, K:inclus/2) vu comme un K 0.4 -------------------------------------------
 %
 %!  adapter(+K03, +Options, -K04)
 %   K04 est un module de K au format 0.4 (docs/NOYAU_0_4.md, § 1) sur un module K03 au format 0.3 (docs/NOYAU.md, § 2) : « sens/4 =
 %   les sens conceptuels de 0.3 » (§ 8) ; il sert à rejouer les K de test de 0.3 contre le moteur 0.4, et aux comparaisons de la
-%   propriété (i). Options : langue(L) (obligatoire, répétable : les langues de K03, les mêmes sens dans chacune), exhaustivite(convention_d30), wolf(convention_d30).
+%   propriété (i). Options : langue(L) (obligatoire, répétable : les langues de K03, les mêmes sens dans chacune), exhaustivite(convention_d30), wolf(convention_d30),
+%   individus(convention_cle).
 %     sens(L, Cat, Mot, N)   les sens CONCEPTUELS de 0.3 (D30), comme sens_conceptuels/4 de 0.3 : les identifiants de concepts (entiers) de
 %                            K03:sens(Cat, Mot, N) s'il y en a, sinon tous ses sens (le mot lui-même d'un K de test) ; aucun sens dans une
 %                            autre langue
@@ -119,7 +146,8 @@ distincts_documentes(_, _, _) :- fail.
 %     exhaustif(sens(L, Cat, Mot))   si exhaustivite(convention_d30) : chaque inventaire non vide, postulat 'convention:d30_inventaire_clos'
 %     fondement              sens : attestee(prov(historique03, K03)), ou, si L = fr, hypothese(connaissance_non_attestee, …) sauf
 %                            wolf(convention_d30) (postulat 'convention:d30_wolf') ; pas : attestee(prov(historique03, hyp))
-%   cle_de_nom/2, alias/2, distincts_documentes/3 sont ceux de K03 ; version/1 nomme K03, ses options et la génération de ses faits (un
+%   cle_de_nom/2 est celui de K03 ; sans l'option individus(convention_cle), designe/3, alias/2 et distincts/3 sont vides (aucun individu) ; avec elle, un individu
+%   cle(C) par clé, et les alias/distincts_documentes de K03 relevés sur ces individus (voir l'en-tête) ; version/1 nomme K03, ses options et la génération de ses faits (un
 %   K03 modifié change la version : les tables du noyau ne servent jamais pour un autre état).
 adapter(K03, Options, K04) :-
     must_be(atom, K03), must_be(list, Options),
@@ -134,7 +162,7 @@ adapter(K03, Options, K04) :-
 
 definir_adapte(K03, Ls, Os, K04) :-
     forall(member(N/A, [sens/4, concept/1, sous/2, inclus/2, exhaustif/1, fondement/2, perimetre/1, version/1,
-                        cle_de_nom/2, alias/2, distincts_documentes/3, adapte/2]),
+                        cle_de_nom/2, designe/3, alias/2, distincts/3, adapte/2]),
            ( functor(Hd, N, A), K04:dynamic(N/A), K04:retractall(Hd) )),
     ( memberchk(exhaustivite(convention_d30), Os) -> Exh = true ; Exh = false ),
     ( memberchk(wolf(convention_d30), Os) -> Wolf = true ; Wolf = false ),
@@ -146,8 +174,19 @@ definir_adapte(K03, Ls, Os, K04) :-
     assertz((K04:inclus(A, B) :- K03:inclus(A, B))),
     assertz((K04:sous(A, B) :- K03:sous(A, B))),
     assertz((K04:cle_de_nom(Nom, C) :- K03:cle_de_nom(Nom, C))),
-    assertz((K04:alias(A, B) :- K03:alias(A, B))),
-    assertz((K04:distincts_documentes(A, B, S) :- K03:distincts_documentes(A, B, S))),
+    (   memberchk(individus(convention_cle), Os)
+    ->  assertz((K04:designe(L1, C, cle(C)) :- memberchk(L1, Ls), atom(C))),
+        assertz((K04:alias(cle(A), cle(B)) :- K03:alias(A, B))),
+        assertz((K04:distincts(cle(A), cle(B), S) :- K03:distincts_documentes(A, B, S))),
+        assertz((K04:exhaustif(designe(L1, C)) :- memberchk(L1, Ls), atom(C))),
+        assertz((K04:fondement(exhaustif(designe(L1, C)), postulat('convention:cle_individu', prov(convention_cle, designation_close))) :-
+                     K04:exhaustif(designe(L1, C)))),
+        assertz((K04:fondement(designe(L1, C, I), postulat('convention:cle_individu', prov(convention_cle, cle_de_nom))) :-
+                     K04:designe(L1, C, I))),
+        assertz((K04:fondement(alias(A, B), attestee(prov(historique03, alias))) :- K04:alias(A, B))),
+        assertz((K04:fondement(distincts(A, B, S), attestee(prov(historique03, distincts_documentes))) :- K04:distincts(A, B, S)))
+    ;   true
+    ),
     (   Exh == true
     ->  assertz((K04:exhaustif(sens(L1, Cat, W)) :- memberchk(L1, Ls), atom(W), once(adapte_sens(K03, Cat, W, _))))
     ;   true

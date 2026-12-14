@@ -70,7 +70,7 @@ type(source_j, ressource(N)) :- atom(N).
 type(statut, S) :- memberchk(S, [proposee, attestee, rejetee]).
 type(espece, E) :- memberchk(E, [lexicalisation, inclusion, partie, alias, distinction, incompatibilite,
                                  restriction_de_selection, typique, alignement_concept,
-                                 hyperonymie, instance, hierarchie_documentaire, exhaustivite]).
+                                 hyperonymie, instance, hierarchie_documentaire, exhaustivite, exhaustivite_designation]).
 type(terme, T) :- nonvar(T), ground(T), donnee(T).
 % un sens ouvert (docs/NOYAU_0_4.md, § 1.4) : le nœud ouvert(Id), sans aucun pas ; la liste des sens déclarés d'une relation d'espèce
 % `exhaustivite` (§ 1.3) est une liste de concepts et de sens ouverts
@@ -96,7 +96,8 @@ schema(k, concept/5, [texte, atom, atom, prov, attrs]).
 % cle(Ressource, Version, IdOrigine, CleRecherche, CleVote)
 schema(k, cle/5, [atom, atom, atom, atom, atom]).
 % relation(Id, Espece, Arguments, Methode, Origine, Provenance)
-% Pour l'espèce `exhaustivite` (NOYAU_0_4.md, § 1.3), les arguments sont [Langue, Categorie, Cle, ListeDesSensDeclares]
+% Pour l'espèce `exhaustivite` (NOYAU_0_4.md, § 1.3), les arguments sont [Langue, Categorie, Cle, ListeDesSensDeclares] ; pour l'espèce `exhaustivite_designation`
+% (§ 6, P5), [Langue, Cle, ListeDesIndividusDeclares]
 schema(k, relation/6, [texte, espece, liste(un_de([eref, atom, entier, liste(sens_decl)])), methode, origine, prov]).
 % alignement(Id, Ressource, VersionSource, IdOrigineEntree, Pivot, VersionPivot, Cible, Methode, Statut, Via)
 schema(k, alignement/10, [texte, atom, atom, atom, atom, atom, atom, methode, statut, liste(atom)]).
@@ -154,20 +155,26 @@ schema(k, ouvert_k/6, [atom, atom, atom, texte, atom, prov]).
 % exhaustif_k(Langue, Categorie, CleRecherche, Source) : l'inventaire de cette clé, dans cette langue, est complet (§ 1.3). Source :
 % relation(Rel) (une relation d'espèce `exhaustivite`) | postulat(P, Rel) | regle(IdRegle) (une règle d'exhaustivité attestée)
 schema(k, exhaustif_k/4, [atom, atom, atom, source_x]).
+% exhaustif_designe_k(Langue, CleRecherche, Source) : l'ensemble des individus de cette clé, dans cette langue, est complet (§ 6, P5) ; même Source que exhaustif_k/4
+% (relation d'espèce `exhaustivite_designation` ou postulat du K nommé, jamais l'importation) ; aucune source n'est déclarée à ce jour
+schema(k, exhaustif_designe_k/3, [atom, atom, source_x]).
 type(source_x, relation(R)) :- type(texte, R).
 type(source_x, postulat(P, R)) :- type(texte, P), type(texte, R).
 type(source_x, regle(R)) :- type(texte, R).
 % fondement_k(Fait, Fondement) : le fondement d'un fait visible (NOYAU_0_4.md, § 1.2) ; Fait : sens(Langue, Cat, Cle, Concept) | inclus(A, B) |
-% exhaustif(sens(Langue, Cat, Cle)) ; Fondement : attestee(Prov) | postulat(Id, Prov) | hypothese(Nature, Prov, conditions(Langue, Perimetre))
+% designe(Langue, Cle, Id) | alias(Id1, Id2) | distincts(Id1, Id2, Source) | exhaustif(sens(Langue, Cat, Cle)) | exhaustif(designe(Langue, Cle)) ; Fondement : attestee(Prov) | postulat(Id, Prov) | hypothese(Nature, Prov, conditions(Langue, Perimetre))
 schema(k, fondement_k/2, [terme, terme]).
 % sans_appui_k(Relation, Espece, Arguments, Statut, Etat, Nature)  Nature : connaissance_non_attestee | connaissance_contestee | rejet
 schema(k, sans_appui_k/6, [texte, espece, liste(un_de([eref, atom, entier, liste(sens_decl)])), statut, atom, atom]).
-% alias_k(Cle1, Cle2, Source, Relation, Provenance), distincts_k(Cle1, Cle2, Source, Relation, Provenance)
-schema(k, alias_k/5, [atom, atom, atom, texte, prov]).
-schema(k, distincts_k/5, [atom, atom, atom, texte, prov]).
-% distinction_individus_k(Id1, Id2, Source, Relation, Provenance) : la distinction sur identifiants (sans clé)
+% designe_k(Langue, Cle, Individu, Source) : dans cette langue, Cle est un nom de l'individu (NOYAU_0_4.md, § 6) ; tiré de `individu/3`, pour chaque langue du K nommé
+schema(k, designe_k/4, [atom, atom, texte, atom]).
+% alias_k(Id1, Id2, Source, Relation, Provenance), distincts_k(Id1, Id2, Source, Relation, Provenance) : sur des IDENTIFIANTS d'individus (NOYAU_0_4.md, tranche 2) ;
+% un alias ou une distinction n'est plus filtré par une clé ambiguë
+schema(k, alias_k/5, [texte, texte, atom, texte, prov]).
+schema(k, distincts_k/5, [texte, texte, atom, texte, prov]).
+% distinction_individus_k(Id1, Id2, Source, Relation, Provenance) : la distinction sur identifiants (même contenu que distincts_k, conservée pour la trace)
 schema(k, distinction_individus_k/5, [texte, texte, atom, texte, prov]).
-% cle_ambigue_k(Cle, Individus, Causes) : une clé ambiguë (aucun alias ni distinction sur les clés) ; Causes : individus_de_k (plusieurs
+% cle_ambigue_k(Cle, Individus, Causes) : une clé ambiguë (un rapport seulement depuis la tranche 2 : aucun alias ni distinction n'en dépend) ; Causes : individus_de_k (plusieurs
 % individus de K la portent) | lemme(Ressource) (c'est aussi la clé du noyau d'une forme d'origine de cette ressource, § 7.1 règle 4)
 schema(k, cle_ambigue_k/3, [atom, liste(texte), liste(un_de([atom, causeL]))]).
 type(causeL, lemme(R)) :- atom(R).
