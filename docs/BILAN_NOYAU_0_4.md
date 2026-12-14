@@ -261,6 +261,51 @@ REVISION_FONDEMENTS.md, PROTOCOLE_BANC.md). Comptes heuristiques, à confirmer p
   numéroté. Une contradiction entre documents est relevée : le principe « sûr d'abord » (décision du 24/11, en tête de
   `definitions.pl`) contredit la ligne « classe » de FONDEMENTS § 3.2.
 
+### D-4. Chantier C, critère iconographique E3 : étude et premières décisions (orchestrateur, 14/12)
+
+Étude : `/home/user/donnees/etudes/critere_iconographique_1412/ETUDE_CRITERE_ICONOGRAPHIQUE.md` (scripts et résultats à côté,
+avec leurs empreintes). Toutes les mesures portent sur l'échantillon X7.1 qui a suggéré le critère : elles le décrivent et ne
+démontrent aucune généralisation.
+
+- **Le protocole d'X7.1 ne mesurait pas un E3 indépendant.** La consigne était une seule phrase, sans définition de « oui » ni
+  exemple. Elle était posée après E1 et E2, avec le texte et le mot sous les yeux. Les justifications montrent trois lectures
+  (représentable ; rare ou technique ; figuré). L'adjudicateur en a ajouté une quatrième, plus permissive.
+- **« 53 sur 54 » est presque tautologique.** Un sens employé dans une description d'œuvre est, par définition d'E3, un sens
+  qu'emploient les descriptions d'œuvres. E3 dépend fortement d'E2 en anglais (φ = 0,73). Le test de halo n'est pas
+  concluant avec ces données. L'information utile est dans l'autre sens : 66 % des appuis erronés sont E3 ≠ oui.
+- **Au niveau du code, le signal est faible.** Un code dont une preuve a tous ses appuis E3 = oui est faux dans 71 % des cas
+  (contre 80 % pour l'ensemble).
+- **En anglais, E3 recoupe le rang de sens WordNet.** Dans la strate de rang ≥ 2 (12 appuis corrects, 110 erreurs), E3 garde
+  les 12 corrects et écarte 82 erreurs. C'est là qu'il apporterait quelque chose.
+- **Aucun signal calculé n'approche le jugement humain.** L'AUC de l'E3 humain est de 0,83. Les signaux calculés font de 0,64
+  à 0,70 (IC95 ± 0,10). Les moins circulaires, tirés de la structure de WordNet, sont proches du rang déjà en place. Les
+  signaux tirés d'Iconclass sont les plus circulaires.
+
+Décisions de l'orchestrateur, prises sans préjuger des questions de la propriétaire :
+
+- **G0 est lancé en mode exploratoire** (≈ 600 jugements, sur le sens seul, par d'autres annotateurs). Les trois sous-critères
+  (représentable, littéral, usuel) et le jugement global sont annotés séparément. D1 pourra ainsi se trancher sans réannoter.
+- **Les signaux tirés d'Iconclass servent en diagnostic seulement,** avec exclusion de la lignée de la notation évaluée.
+- **Les critères de succès C1 à C7 et les seuils d'abandon sont figés comme pré-enregistrement de développement.** Ils ne
+  seront pas modifiés d'après les résultats.
+- **L'invariant I8 est adopté :** une table E3 est sans effet sur l'ensemble des conclusions et des statuts. E3 n'entre jamais
+  comme hypothèse, statut ou exclusion. Il découle des garanties du 14/12 sur la préférence.
+
+Questions pour la propriétaire (détail au § 7 de l'étude) :
+
+- **D1.** La définition d'E3 : (a) permissive (un emploi iconographique connu existe) ; (b) usuelle (représentable, littéral et
+  couramment employé) ; (c) scindée, la fréquence étant laissée au rang de traduction ; (d) abandon du jugement humain au profit
+  de signaux calculés.
+- **D2.** Le statut de l'E3 humain : outil de développement ; référence d'entraînement d'un a priori calculé ; ou référence
+  contraignante pour la préférence en production.
+- **D3.** Les signaux d'Iconclass : interdits ; diagnostic seulement (état actuel) ; ou admis en production après G2.
+- **D4.** L'ambition du plan : G0 seul ; G0 et G1 en anglais (≈ 3 000 jugements) ; ou le plan complet (≈ 10 000).
+- **D5.** Ratifier, modifier ou refuser les critères C1 à C7 (figés provisoirement).
+- **D6.** La part humaine de l'annotation : agents seuls ; 15 % d'humains ; ou humains seuls sur G0.
+- **D7.** Les licences d'une table E3 dérivée (DBnary, fastText, WoNeF).
+
+Recommandation de l'orchestrateur : D1 (b) ou (c) selon G0, D2 (a) puis (b), D3 (b), D4 (b), D6 (b).
+
 ### D-bis. Q1 (exhaustivité) et Q1-bis (compilation de « and »), préparées le 14/12
 
 Détail : `docs/DECISION_Q1_EXHAUSTIVITE.md`.
