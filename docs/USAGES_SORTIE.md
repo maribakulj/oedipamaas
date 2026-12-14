@@ -43,7 +43,9 @@ La classe d'un appui lexical, où `T` est le type de l'atome (`type(_, T)`, `gen
 
 La classe d'une **preuve** est la pire de ses appuis lexicaux, dans l'ordre `mot_egal_type` > `direct` > `inclusion`.
 Une preuve sans appui lexical est de classe `mot_egal_type`, comme dans l'étude, où la règle b2 vaut sur une liste
-vide. Ce cas est compté et déclaré à la mesure.
+vide. Ce cas est compté et déclaré à la mesure. Il est aussi déclaré dans la sortie (amendement du 14/12, après revue) :
+la `raison` d'un usage `appui_lexical_direct` le dit quand aucune preuve acceptée du code n'a d'appui lexical (par exemple
+une preuve par la seule clé d'un nom), et le manifeste du lot compte ces codes.
 
 La classe d'un **code** est la meilleure de ses preuves que le vérificateur a acceptées (`verificateur: "accepte"`).
 Elle vaut `null` si le code n'a aucune preuve acceptée.
@@ -82,13 +84,20 @@ fermé : il accepte 1.0, 1.1 et 1.2, chacun avec sa forme.
 - Par preuve, `appui_lexical`, la classe de la preuve (§ 2).
 - L'option d'entrée `usages` est une liste non vide de classes, par défaut les quatre. Les codes d'une classe absente de
   la liste ne sont pas écrits, mais le document le dit dans le champ `usages_filtres: {retenus: [...], omis: {classe: n}}`,
-  présent dès que l'option est donnée. Il n'y a pas de filtrage silencieux. Une classe inconnue rend
-  `champ_invalide` (`options.usages`).
+  présent dans tout document écrit avec ses codes dès que l'option est donnée (une ligne en erreur n'a pas de codes,
+  donc rien d'omis, et ne le porte pas). Il n'y a pas de filtrage silencieux. Une classe inconnue, une liste vide ou une
+  classe répétée rend `champ_invalide` (`options.usages`) (amendement du 14/12 : pas de dédoublonnage implicite).
+  `retenus` suit l'ordre fixe `certifie`, `appui_lexical_direct`, `exploratoire`, `hors_usage`.
+- Le manifeste du lot dit aussi les omissions (amendement du 14/12) : ses comptes de statuts restent ceux des codes
+  écrits, et il ajoute `codes_omis_par_usage: {classe: n}`, la somme des `omis` des documents du lot, ainsi que
+  `codes_appui_lexical_direct_sans_appui_lexical: n`.
 - Le validateur contrôle les règles de cohérence :
   - `certifie` ⇔ `exploitable` ;
   - `appui_lexical_direct` ⇒ statut `etabli` ou `conditionnel`, `complet`, classe `mot_egal_type` ;
   - la classe d'un code est la meilleure des classes de ses preuves acceptées ;
-  - la somme des `omis` est le nombre de codes non écrits.
+  - `omis` a exactement une entrée par classe non retenue, un entier positif ou nul ; aucun code écrit n'est d'une
+    classe non retenue. Que la somme des `omis` soit le nombre de codes non écrits ne se décide pas d'après le seul
+    document : le moteur le garantit et ses tests le contrôlent (amendement du 14/12, après revue).
 - L'ordre des codes ne change pas. Le classement (b) n'en fait pas partie (§ 5).
 
 ## 5. Ce qui n'en fait pas partie
