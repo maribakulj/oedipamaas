@@ -270,6 +270,45 @@ propriétaire) :
   porte désormais, comme INC-6, sur tous les appuis de nom : une telle preuve est incompatible (`non_certifiee` si elle
   est la seule).
 
+## Tranche 2 après la revue sémantique (orchestrateur, 14/12)
+
+La revue ciblée de la tranche 2 ne trouve aucune conclusion inconditionnelle à tort. Elle relève trois défauts et un
+doute. Ces décisions sont de rédaction ou de sûreté. Le seul point qui relève de la propriétaire est P-1, précisé plus bas.
+- **B1, identifiabilité des postulats (§ 7, sûreté).** `qualification.postulats` liste **tous** les postulats dont
+  dépend une preuve du code. Cela vaut pour ceux de ses liens d'appui, mais aussi pour ceux dont dépend chacune de ses
+  contraintes : pour une distinction documentaire, les désignations closes, leur exhaustivité, les `designe` et les
+  alias certains qui la fondent. Il en va de même pour `connaissances_non_attestees` et `connaissances_contestees`. Une
+  conclusion `etablie` par une clôture postulée est donc toujours identifiable. Le contre-exemple de la revue est
+  `et([type(x,homme), type(y,homme), distincts(x,y)])` sous `individus(convention_cle)` : la conclusion était `etablie`
+  sans `'convention:cle_individu'` dans la qualification.
+- **B3, écart déclaré à 0.3 (§ 8).** Sous `individus(convention_cle)`, la distinction documentaire se calcule aux alias
+  certains près (§ 6), alors que 0.3 ne regardait que la paire documentée. Une requête que 0.3 rendait
+  `etablie_sous_hypotheses` par `distinction_supposee` peut donc être `etablie`. Cet écart est sûr : la différence se
+  transmet à tout alias certain, et INV-K5 garantit la cohérence des classes d'alias. Il s'ajoute à INC-3, INC-5 et
+  INC-6 étendues dans la liste des écarts déclarés des comparaisons avec 0.3.
+- **B4, INC-4 étendue aux connaissances de la tranche 2 (sûreté, garantie « pas d'hypothèses incompatibles »).**
+  On tient pour certains les faits des hypothèses `connaissance(…)` d'une preuve. K doit alors rester conforme à
+  INV-K5. En particulier, aucun alias supposé ne relie deux classes que K tient pour distinctes de façon certaine, et
+  aucune désignation supposée ne contredit une désignation close. Sinon, la preuve est incompatible au titre d'INC-4 ;
+  elle est `non_certifiee` si elle est la seule. Exemple de la revue : un alias ABEL vers CAÏN seulement proposé, alors
+  que K atteste `distincts` entre les deux. La preuve restait `etablie_sous_hypotheses`.
+- **B2, critères des comparaisons (tests/test_oracle.py).**
+  - (A) Régression 0.3 sous `individus(convention_cle)` : chaque désaccord doit appartenir à une famille déclarée
+    **avant** l'exécution (INC-3 ; INC-5 et INC-6 étendues ; distinction aux alias certains près, B3). Il doit aussi
+    être recoupé par l'oracle de la tranche 2 sur la vue complète (statuts, σ, hypothèses), avec une traduction fidèle
+    de K (`sens`, `sous` compris). Un cas non classé ou non recoupé fait échouer le test.
+  - (B) En mode `aucun`, les moteurs sont comparés à l'oracle de la tranche 2, avec 0 divergence exigée. On contrôle en
+    plus l'invariant du § 8 : aucune preuve sans hypothèse ne cite un appui de nom.
+  - La comparaison du mode `aucun` avec 0.3 reste une **mesure** gardée (668 désaccords le 14/12), jamais un critère.
+    Le critère « 0 désaccord avec 0.3 en mode `aucun` » contredisait le § 8.
+- **P-1 précisé (propriétaire).** La question : un postulat peut-il clore une désignation ?
+  - (a) Oui, comme fait certain. La conclusion est `etablie`, et elle est identifiable par la qualification (B1).
+  - (b) Non : une clôture postulée vaut absence, ce qui donne `designation_supposee`.
+  - (c) Oui en `complet`, mais la clôture postulée est invisible en `attestees_seules`, ce qui change le § 1.4 pour
+    les désignations.
+  Le code applique (a), conformément au § 1.2. La question est sans effet sur les données tant qu'aucune source de
+  clôture n'est déclarée. La convention `cle_individu` ne sert qu'aux comparaisons.
+
 ## 0. Écarts à des textes existants, et pourquoi
 
 - **E1. `K:sens/3` devient `K:sens/4` (langue), et les inventaires sont par (langue, catégorie, mot)** (P4). Cela
