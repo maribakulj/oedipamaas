@@ -48,7 +48,7 @@
 
 %!  foncteurs_compiles(-Foncteurs)  les faits que le compilateur produit (et que le chargeur recalcule)
 foncteurs_compiles([ mode_k/1, lexique_partiel_k/1, inclusion_k/5, postulat_retenu_k/2, lexicalisation_k/7, mot_retenu_k/5, ouvert_k/6, exhaustif_k/4, fondement_k/2,
-                     hierarchie_documentaire_k/4, individu_k/3, designe_k/4, cle_ambigue_k/3, alias_k/5, distincts_k/5, distinction_individus_k/5,
+                     hierarchie_documentaire_k/4, individu_k/3, designe_k/4, exhaustif_designe_k/3, cle_ambigue_k/3, alias_k/5, distincts_k/5, distinction_individus_k/5,
                      sans_appui_k/6 ]).
 
 %!  compiler(+Cfg, +Termes, -Compile)
@@ -76,6 +76,8 @@ compiler(Cfg, Termes, Compile) :-
     sort(Hd0, Hd),
     % --- les individus : clés, alias, distinctions -----------------------------------------------------------------------------------
     individus_k(Cfg, Termes, Env, Perimetre, IndsK, Ambigues, DesK, Alias, Distincts, DistInd, FondInd),
+    % --- l'exhaustivité des désignations (§ 6, P5, Q2) : d'une source déclarée seulement ; aucune n'est déclarée aujourd'hui, rien n'est émis -------
+    exhaustivites_designation(Termes, Env, Mode, Perimetre, PostulatsDeclares, DesK, ExhDK, FondExhD),
     % --- ce qui n'est pas un appui : la qualification, pour la trace ------------------------------------------------------------------
     findall(Rel, ( member(inclusion_k(_, _, _, Rel, _), Incs) ; member(lexicalisation_k(_, _, _, _, _, Rel, _), Lex) ), Emis0),
     % Emis : arbre assoc (get_assoc, logarithmique) et non liste ordonnée (ord_memberchk, linéaire par appel : quadratique sur un K de ~600 000 faits)
@@ -91,12 +93,12 @@ compiler(Cfg, Termes, Compile) :-
     length(Incs, NI), length(Lex, NL), length(Hd, NH), length(Retenus, NR), length(OuvK, NOv),
     compter(compiler_inclusions, NI), compter(compiler_lexicalisations, NL), compter(compiler_hierarchie_documentaire, NH),
     compter(compiler_mots_retenus, NR), compter(compiler_sens_ouverts_visibles, NOv),
-    append([FondSens, FondInc, FondExh, FondInd], Fond0), sort(Fond0, Fond),
+    append([FondSens, FondInc, FondExh, FondInd, FondExhD], Fond0), sort(Fond0, Fond),
     length(Fond, NF), compter(compiler_fondements, NF),
     % --- le lexique partiel (NOYAU_0_4.md, point 13) : un K à périmètre restreint le déclare pour chacune de ses langues --------------------------------
     lexique_partiel(Restreint, LexPartiel),
     length(LexPartiel, NLP), compter(compiler_lexique_partiel, NLP),
-    append([[mode_k(Mode)], LexPartiel, Incs, PostRet, Lex, OuvK, Retenus, ExhK, Fond, Hd, IndsK, Ambigues, DesK, Alias, Distincts, DistInd, Sa], Compile).
+    append([[mode_k(Mode)], LexPartiel, Incs, PostRet, Lex, OuvK, Retenus, ExhK, ExhDK, Fond, Hd, IndsK, Ambigues, DesK, Alias, Distincts, DistInd, Sa], Compile).
 
 %!  lexique_partiel(+Restreint, -LexiquePartiel)
 %   Restreint vaut `true` : lexique_partiel_k(L) pour CHAQUE langue que le noyau traite (protocole:langues/1, la source qui fait autorité), qu'elle ait ou non
@@ -622,6 +624,42 @@ inventaire_conforme(Inv, L, Cat, Cle, Liste) :-
     ids_declares(Liste, Ids),
     (   memberchk(inv(L, Cat, Cle, Ids0, _, _), Inv) -> true ; Ids0 = [] ),
     Ids == Ids0.
+
+% --- l'exhaustivité d'une désignation (NOYAU_0_4.md, § 6 ; P5, Q2) ----------------------------------------------------------------------------
+% Un fait exhaustif(designe(L, Cle)) n'est compilé que d'une source déclarée : (a) une relation d'espèce `exhaustivite_designation` [L, Cle, ListeDesIndividus],
+% jugée comme toute relation ; (b) un postulat complet du K nommé de même forme. Jamais de l'importation d'une ressource, ni du seul fait qu'un individu est nommé.
+% INV-X2 : la liste déclarée égale les individus de Dom(L, Cle) compilés (les faits designe_k), sinon le fait n'est pas compilé ; INV-X1 : un exhaustif de
+% fondement `attestee` n'a que des membres de fondement `attestee` (les designe_k le sont tous : fondement attestee citant l'individu). Aucune source n'est
+% déclarée à ce jour : le résultat est vide sur les K actuels, et toute conclusion par nom d'un K compilé reste sous designation_supposee.
+exhaustivites_designation(Termes, Env, Mode, Perimetre, PostulatsDeclares, DesK, ExhDK, FondK) :-
+    findall((L-Cle)-sup(rel(Rel, Cls), relation(Rel)),
+            ( member(relation(Rel, exhaustivite_designation, [L, Cle, Liste], _, ressource_externe, _), Termes),
+              classe(Rel, Env, Cls), dom_declare(DesK, L, Cle, Liste) ),
+            S1),
+    findall((L-Cle)-sup(postulat(P, Rel), postulat(P, Rel)),
+            ( member(relation(Rel, exhaustivite_designation, [L, Cle, Liste], redaction, postulat_reference, prov(_, bloc(P), _)), Termes),
+              memberchk(P, PostulatsDeclares), member(Po, Termes), Po = postulat(P, _, _, _, _, _), postulat_complet(Po),
+              dom_declare(DesK, L, Cle, Liste) ),
+            S2),
+    aggregate_all(count, ( member(relation(_, exhaustivite_designation, [L, Cle, Liste], _, _, _), Termes), \+ dom_declare(DesK, L, Cle, Liste) ), NRef),
+    compter(compiler_exhaustivites_designation_non_conformes, NRef),
+    append(S1, S2, S0), keysort(S0, S4), group_pairs_by_key(S4, Cles),
+    findall(Ex-Fk,
+            ( member((L-Cle)-Sups, Cles),
+              findall(Sp, member(sup(Sp, _), Sups), Sps),
+              fondement_des(Sps, Env, conditions(L, Perimetre), complet, Fond), fondement_visible(Mode, Fond),
+              Fk = fondement_k(exhaustif(designe(L, Cle)), Fond),
+              member(sup(Sp1, Src), Sups),
+              (   Sp1 = rel(_, Cls) -> visible_selon(Mode, Cls) ; true ),
+              Ex = exhaustif_designe_k(L, Cle, Src) ),
+            ExFk0),
+    sort(ExFk0, ExFk),
+    pairs_keys_values(ExFk, ExhDK, FondK0), sort(FondK0, FondK),
+    length(ExhDK, NE), compter(compiler_exhaustifs_designation, NE).
+% INV-X2 pour une désignation : la liste déclarée (des identifiants d'individus) égale Dom(L, Cle) compilé, non vide
+dom_declare(DesK, L, Cle, Liste) :-
+    findall(I, member(designe_k(L, Cle, I, _), DesK), Is0), sort(Is0, Is), Is \== [],
+    is_list(Liste), sort(Liste, Declares), Declares == Is.
 
 % --- les individus (NOYAU_0_4.md, § 1 et § 6, tranche 2) ------------------------------------------------------------------
 % Un individu déclaré (`individu(Id, Source, Noms)`) donne, pour chaque nom et pour chaque langue du K nommé (faute de langue du nom : protocole:langues/1),

@@ -29,8 +29,9 @@ Le mode 0.4 est ce module. Ce qui change, par section du contrat :
   § 2           INC-1 à INC-4 ; § 3.4 statuts (tableau de 0.3 inchangé) ;
   § 6 (tranche 2, `tranche=2`, classe `Ctx2` et K04 avec individus) : `designe`, `alias` (clos), `distincts`,
                 `exhaustif(designe)` ; `nom(X, Ks)` atome d'identité (R1, R2, « par la clé ») ; la négation d'un nom (D24) ; la
-                distinction documentaire certaine ; `distincts(X,Y)` ; INC-5, INC-6 ; INV-K5. Les lectures qui ne sont pas dans le
-                contrat sont notées « LECTURE » et rassemblées dans `LECTURES_T2` (section 7).
+                distinction documentaire certaine ; `distincts(X,Y)` ; INC-5, INC-6 ; INV-K5. Le § 6 a été arbitré le 14/12
+                (« Arbitrage de la tranche 2 » de NOYAU_0_4.md) : l'oracle n'a plus de variante de lecture ; ce qu'il
+                suppose encore est noté « LECTURE ».
 
 Termes. Un terme Prolog est : un entier, un atome (str), un composé (tuple `(nom, arg, ...)`), une liste (`Liste`).
 L'ordre standard de Prolog (`ko`) est : Var < Nombre < Atome < Chaîne < Composé ; les nombres par valeur, les
@@ -183,50 +184,6 @@ class KInvalide(ErreurK):
     signale (`vue(..., tranche=2)` lève cette erreur) : il ne raisonne pas dessus."""
 
 
-# Les lectures de la tranche 2 que le contrat ne fixe pas (rassemblées en section 7 ; chacune est citée là où elle sert).
-LECTURES_T2 = {
-    # § 6 « certainement exhaustifs non vides » : `strict` (exhaustif certain ET chaque fait `designe` du membre certain, par
-    # analogie avec le § 3.3) ou `lache` (l'exhaustif certain suffit)
-    "dom_certain": "strict",
-    # § 6, R1/R2/« par la clé » : « par la clé » est une SOURCE de candidats en plus de R1/R2 (`ajoute`, lecture de l'oracle :
-    # la 3e puce ne dit pas « sinon ») ; variante `sinon` : seulement quand ni R1 ni R2 ne donne de lien
-    "par_cle": "ajoute",
-    # § 6, « La prémisse d'un appui de nom n'est contestée de façon certaine que par un nom nié de la même forme d'origine » :
-    # `meme_forme` (la même forme suffit : c'est « que par » lu en « exactement quand »), ou `individus` (la même forme ET la
-    # négation d'atome du § 6 est certaine)
-    "premisse_nom": "meme_forme",
-    # § 6, D26 « sur les candidats » : `admissibles` (les noms portés par l'une contre les noms admissibles de l'autre, comme
-    # 0.3) ou `portes` (les noms portés contre les noms portés)
-    "d26": "admissibles",
-    # § 6, INC-6 : « un même individu » : `composante` (même classe d'alias quelconques, comme INC-5) ou `identifiant`
-    "inc6_meme_individu": "composante",
-    # § 6, INC-5 et INC-6 : « les candidats retenus » (non définis par le contrat) : les candidats d'identité sont les `Cibles` de
-    # l'atome ; le lien retient les extrémités de ses chaînes (R1 : toutes ; R2 : celle de la chaîne citée) ou, « par la clé »,
-    # Dom(LQ, C). Sur les chaînes, cela revient à retenir les classes d'alias des individus de Dom (une chaîne ne sort pas de sa classe
-    # d'alias) ; seul « par la clé » (LQ différente de LT) en diffère.
-    # Variante `dom` : les candidats retenus sont les individus du texte (R1 : Dom ; R2 : le départ de la chaîne ; par la clé : Dom(LT,C)) ;
-    # INC-6 est alors vide de sens pour une distinction supposée ou documentaire (D26), d'où le défaut `cibles`.
-    "retenus": "cibles",
-    # § 2, INC-1 : « tous les liens cités d'une même occurrence ont le même sens témoin S0 (§ 3.2) ». S0 est un SENS : le contrat ne
-    # dit pas que l'individu témoin I0 de `designation(C, I0, Chaines)` doive être le même pour les liens d'une occurrence.
-    # `aucun` : INC-1 ne s'applique pas aux liens de nom. `temoin` : variante, I0 est un témoin au sens d'INC-1 (la première version de
-    # cet oracle l'appliquait, sans que le contrat le dise ; corrigé : § 2 INC-1 ne vise que S0).
-    "inc1_individus": "aucun",
-    # § 6, « de même clé seulement : negation_autre_designation(nom(R,[C])) » : la prémisse d'un appui de nom (clé C) est possiblement
-    # contestée par un nom nié `reliee` (au sens de la négation d'atome : un couple d'individus relié, ou la même clé : lecture large
-    # de l'oracle) ou `meme_cle` (seulement un nom nié de clé C, lecture littérale de « de même clé seulement »).
-    "premisse_cle": "reliee",
-    # § 6, « un `meme` qu'elle touche est vrai sous negation_autre_designation(meme(X,Y)) » : X, Y sont `classes` (les représentants
-    # de classe, comme `nom(R,[C])`) ou `variables` (les variables de la requête, comme `distincts(X,Y)` et `distinction_supposee`).
-    "meme_hyp": "classes",
-    # § 6, « Négation d'un nom : certaine si, pour chaque clé de Ks (D24), [...] ; possible sinon (un couple relié, ou C' ∈ Ks) » :
-    # `toutes_les_cles` (l'oracle étend D24 au cas possible : la négation d'une liste n'est possible que si chaque clé est au moins
-    # possiblement niée, une disjonction ne tombe que si tous ses membres tombent) ou `une_cle` (lecture littérale de la parenthèse :
-    # un seul nom nié relié à une des clés, ou de clé dans Ks, suffit).
-    "neg_possible": "toutes_les_cles",
-}
-
-
 class K04:
     """Un module de connaissances 0.4.
 
@@ -248,11 +205,12 @@ class K04:
 
     def __init__(self, sens, sous, inclus, exhaustif, fond, concepts, noms=None, perimetre="essai",
                  version="oracle_04", mode="complet", nom="k04", retenu=(), lexique_partiel=(),
-                 ind_designe=(), ind_alias=(), ind_distincts=(), ind_exh=(), cles_table=None):
+                 ind_designe=(), ind_alias=(), ind_distincts=(), ind_exh=(), cles_table=None, ind_retenu=()):
         self.ind_designe = frozenset(ind_designe)       # tranche 2 (§ 6) : faits designe(L, Cle, I), triplets (L, Cle, I)
         self.ind_alias = frozenset(ind_alias)           # alias(I1, I2) : paires (I1, I2), NON closes (le noyau les clôt, D33)
         self.ind_distincts = frozenset(ind_distincts)   # distincts(I1, I2, Src) : triplets
         self.ind_exh = frozenset(ind_exh)               # exhaustif(designe(L, Cle)) : paires (L, Cle)
+        self.ind_retenu = frozenset(ind_retenu)         # § 6, INV-K4 étendu : les (L, Cle) dont un `designe` est retiré (attestees_seules)
         self.cles_table = dict(cles_table or {})        # cle_de_nom(Nom, Cle) du harnais : la table, sinon les majuscules
         self.sens = frozenset(sens)
         self.retenu = frozenset(retenu)
@@ -524,18 +482,23 @@ class K04:
         retenu sans aucun sens visible prend le repli `mot(L,W)` non exhaustif (corr. 9). Un inclus retiré retire son sous."""
         retires = {f for f in self.fond if self.fond[f][0] not in CERTAINS}
         mots = {(f[1], f[2], f[3]) for f in retires if f[0] == "sens"}
+        # § 6 (mode `attestees_seules`, INV-K4 étendu) : une clé (L, Cle) dont un `designe` est retiré garde ses `designe` certains et
+        # n'a aucun `exhaustif(designe(L, Cle))` visible
+        cles_retirees = {(f[1], f[2]) for f in retires if f[0] == "designe"}
         gardes = set()
         for f in self.fond:
             if f in retires:
+                continue
+            if f[0] == "exhaustif" and f[1][0] == "designe" and (f[1][1], f[1][2]) in cles_retirees:
                 continue
             if f[0] == "exhaustif" and f[1][0] == "sens" and (f[1][1], f[1][2], f[1][3]) in mots:     # corr. 10 : un mot retenu n'a aucun exhaustif
                 continue
             if not sens_attestes_gardes and f[0] == "sens" and (f[1], f[2], f[3]) in mots:
                 continue
             gardes.add(f)
-        return self._restreint(gardes, "attestees_seules", retenu=mots)
+        return self._restreint(gardes, "attestees_seules", retenu=mots, ind_retenu=cles_retirees)
 
-    def _restreint(self, gardes, mode, retenu=()):
+    def _restreint(self, gardes, mode, retenu=(), ind_retenu=()):
         sens = {(f[1], f[2], f[3], f[4]) for f in gardes if f[0] == "sens"}
         inclus = {(f[1], f[2]) for f in gardes if f[0] == "inclus"}
         sous = {(f[1], f[2]) for f in gardes if f[0] == "sous"} | inclus
@@ -547,7 +510,7 @@ class K04:
                    ind_alias={tuple(f[1:]) for f in gardes if f[0] == "alias"},
                    ind_distincts={tuple(f[1:]) for f in gardes if f[0] == "distincts"},
                    ind_exh={tuple(f[1][1:]) for f in gardes if f[0] == "exhaustif" and f[1][0] == "designe"},
-                   cles_table=self.cles_table)
+                   cles_table=self.cles_table, ind_retenu=ind_retenu)
 
     def avec_lexique_partiel(self, langues):
         """Le même K, qui déclare `lexique_partiel(L)` pour chaque L de `langues` (corr. 13), sans autre changement."""
@@ -620,6 +583,11 @@ class K04:
             if f in self.fond and self.fond[f][0] == "attestee":
                 if any(self.fond[("designe", L, c, i)][0] != "attestee" for i in self._dom.get((L, c), ())):
                     erreurs.append(("INV-X1", f))
+        for (L, c) in self.ind_retenu:                              # INV-K4 étendu (§ 6) : ni exhaustif, designe visibles certains
+            if (L, c) in self.ind_exh:
+                erreurs.append(("retenu_avec_exhaustif", L, c))
+            if any(not self.certain(("designe", L, c, i)) for i in self._dom.get((L, c), ()) if ("designe", L, c, i) in self.fond):
+                erreurs.append(("retenu_avec_designe", L, c))
         for (a, b, src) in self.ind_distincts:                      # INV-K5
             f = ("distincts", a, b, src)
             if f in self.fond and self.certain(f) and b in self.comp_alias(a, True):
@@ -636,15 +604,12 @@ class K04:
         return f in self.fond and self.certain(f)
 
     def dom_certain(self, L, cle) -> bool:
-        """« Certainement exhaustif non vide » (§ 6) : Dom(L, Cle) est non vide, son `exhaustif` est certain et chacun de ses
-        membres est un fait certain. LECTURE (LECTURES_T2['dom_certain']) : le § 6 dit « certainement exhaustifs non vides » ; par
-        analogie avec le § 3.3 (« exhaustif certain ET chaque fait `sens` certain »), les faits `designe` des membres doivent
-        l'être aussi. Variante `lache` : l'exhaustif certain suffit."""
+        """« Certainement exhaustif non vide » (§ 6, négation d'un nom : « Dom(LT, C') et Dom(L, Kq) sont certainement exhaustifs et
+        non vides, que leurs faits `designe` sont certains ») : Dom(L, Cle) est non vide, son `exhaustif` est certain et chacun de ses
+        membres est un fait certain."""
         d = self._dom.get((L, cle))
         if not d or not self.exh_designe_certain(L, cle):
             return False
-        if LECTURES_T2["dom_certain"] == "lache":
-            return True
         return all(self.certain(("designe", L, cle, i)) for i in d)
 
     def comp_alias(self, i, certains: bool) -> frozenset:
@@ -683,22 +648,24 @@ class K04:
         return False
 
     def aretes_alias(self) -> dict:
-        """{i : [(j, fait)]} : un pas `alias` dans les deux sens (§ 6). Quand les deux orientations sont des faits, le pas est le
-        fait certain s'il y en a un, sinon le plus petit dans l'ordre standard."""
+        """{i : [(j, fait)]} : un pas `alias` dans les deux sens (§ 6). Le pas (A, B) se nomme `alias(A, B)` si ce fait est certain,
+        sinon `alias(B, A)` s'il est certain, sinon celui des deux qui existe, en commençant par `alias(A, B)` (§ 6)."""
         cache = self._cache("aretes_alias")
         if "a" not in cache:
-            choisi = {}
-            for (a, b) in self.ind_alias:
-                if a == b:
-                    continue
-                cle = tuple(sorted((a, b), key=ko))
-                f = ("alias", a, b)
-                if cle not in choisi or (not self.certain(f), ko(f)) < (not self.certain(choisi[cle]), ko(choisi[cle])):
-                    choisi[cle] = f
+            paires = {tuple(sorted((a, b), key=ko)) for (a, b) in self.ind_alias if a != b}
             aretes = {}
-            for (a, b), f in choisi.items():
-                aretes.setdefault(a, []).append((b, f))
-                aretes.setdefault(b, []).append((a, f))
+            for (a, b) in paires:
+                for (x, y) in ((a, b), (b, a)):
+                    fxy, fyx = ("alias", x, y), ("alias", y, x)
+                    if fxy in self.fond and self.certain(fxy):
+                        f = fxy
+                    elif fyx in self.fond and self.certain(fyx):
+                        f = fyx
+                    elif (x, y) in self.ind_alias:
+                        f = fxy
+                    else:
+                        f = fyx
+                    aretes.setdefault(x, []).append((y, f))
             for k in aretes:
                 aretes[k].sort(key=lambda p: ko(p[0]))
             cache["a"] = aretes
@@ -706,7 +673,7 @@ class K04:
 
     def chaine_designation(self, LT, cle, i, LQ, Ks):
         """Le chemin canonique de i ∈ Dom(LT, cle) vers Cibles = {J : designe(LQ, Kq, J), Kq ∈ Ks} par des pas `alias` (§ 6 :
-        « Comme au § 3.2 »). LECTURE (LECTURES_T2['chaine']) : ses faits sont les pas, `designe(LT, cle, i)` et `designe(LQ, Kq, J)`
+        « Comme au § 3.2 »). Ses faits sont les pas, `designe(LT, cle, i)` et `designe(LQ, Kq, J)`
         (§ 1.2, G1/G2 : tout fait non certain d'un lien cité laisse son hypothèse), formant un ENSEMBLE (corr. 12) ; le plus petit
         dans l'ordre (nombre de faits non certains, longueur, ordre standard de la liste des nœuds), l'extrémité J étant
         départagée après la recherche ; pour un J, le fait `designe(LQ, Kq, J)` cité est le certain s'il y en a un, puis le plus
@@ -1295,7 +1262,12 @@ class Ctx:
             if O.distinction_documentaire(g, K, r1, r2):
                 cands.append(({}, []))
             if O.distinction_supposee(g, K, r1, r2):
-                cands.append(({("hyp", "identite", ("distinction_supposee", c[1], c[2])): set()}, []))
+                # § 2 : `distinction_supposee(X, Y, N1, N2)` (0.3, inchangé), X et Y les termes de la requête, N1 et N2 les noms (clés, triés)
+                # qui la fondent (ceux de `O.distinction_supposee`)
+                porteur = O.LECTURES["noms_porteur"] == "etat"
+                n1 = triee({cl for cl in O.noms_portes(g, K, r1, False, porteur) if not O.nom_conteste(g, K, r1, cl)})
+                n2 = triee({cl for cl in O.noms_portes(g, K, r2, False, porteur) if not O.nom_conteste(g, K, r2, cl)})
+                cands.append(({("hyp", "identite", ("distinction_supposee", ("v", c[1]), ("v", c[2]), Liste(n1), Liste(n2))): set()}, []))
             return min(cands, key=lambda p: (len(p[0]), tuple(ko(h) for h in triee(p[0])))) if cands else None
         return ({}, [])
 
@@ -1331,18 +1303,21 @@ class Ctx2(Ctx):
     """Le contexte de la tranche 2 (`vue(..., tranche=2)`). Ce qui change par rapport à la tranche 1, tout le reste (types, négations
     lexicales, INC-1 à INC-4, nombres, distinctions établies par le texte) étant hérité :
 
-    § 6, `nom(X, Ks)` est un atome d'IDENTITÉ. Pour l'assertion `nom(A, E, Nom, P)` de la classe σ(X), C = cle_de_nom(Nom),
-        Dom = {I : designe(LT, C, I)}, Cibles = {J : designe(LQ, Kq, J), Kq ∈ Ks} ; une chaîne relie I ∈ Dom à J ∈ Cibles par des
-        pas `alias` (dans les deux sens ; alias clos, D33). Les liens (`liens_nom`) :
+    § 6, `nom(X, Ks)` est un atome d'IDENTITÉ et EXACTEMENT la disjonction de ses clés (arbitrage, suite) : un appui passe par une clé
+        Kq de Ks, Cibles = Dom(LQ, Kq), les hypothèses s'écrivent avec [Kq]. Pour l'assertion `nom(A, E, Nom, P)` de la classe σ(X),
+        C = cle_de_nom(Nom), Dom = {I : designe(LT, C, I)} ; une chaîne relie I ∈ Dom à J ∈ Cibles par des pas `alias` (dans les deux
+        sens ; alias clos, D33). Les liens (`liens_nom`), pour chaque Kq :
           R1  Dom non vide et chaque I a une chaîne : `designation(C, I0, [Chaine, ...])`, une chaîne par I (ordre standard),
-              hypothèses de connaissance de chaque chaîne, et `designation_supposee(A, C, Ks)` sauf si `exhaustif(designe(LT, C))`
+              hypothèses de connaissance de chaque chaîne, et `designation_supposee(A, C, [Kq])` sauf si `exhaustif(designe(LT, C))`
               est certain (monde ouvert par défaut, P7) ;
-          R2  sinon, s'il y a une chaîne : `designation_chaine(C, Chaine)`, `designation_supposee(A, C, Ks)` et ses hypothèses de
+          R2  sinon, s'il y a une chaîne : `designation_chaine(C, Chaine)`, `designation_supposee(A, C, [Kq])` et ses hypothèses de
               connaissance ;
-          par la clé  si C ∈ Ks et ni Dom(LT,C) ni Dom(LQ,C) ne sont certainement exhaustifs non vides : `designation_par_cle(C)`,
-              TOUJOURS avec `designation_supposee(A, C, Ks)` (une égalité de clés n'est jamais une preuve d'identité, P6).
-    § 6, la négation d'un nom (D24) : `nom_negation` ; la distinction documentaire certaine, seule à réfuter `meme` : `doc_certaine` ;
-        `distincts(X,Y)` : établie, documentaire certaine, sinon `distinction_supposee` ; INC-5, INC-6 : `inc_tranche_2`."""
+          par la clé  si C = Kq et ni Dom(LT,C) ni Dom(LQ,C) n'est certainement exhaustif (vide ou non) : `designation_par_cle(C)`,
+              TOUJOURS avec `designation_supposee(A, C, [Kq])` (une égalité de clés n'est jamais une preuve d'identité, P6).
+        Une négation qui touche Kq rend l'appui par Kq conditionnel (`negation_autre_designation(nom(R,[Kq]))`) ou ne certifie rien.
+    § 6, la négation d'un nom (D24) : `touche`, `nom_negation` ; la distinction documentaire certaine, seule à réfuter `meme` :
+        `doc_certaine` ; `distincts(X,Y)` : établie, documentaire certaine, sinon `distinction_supposee` ; INC-5, INC-6 :
+        `inc_tranche_2`."""
 
     # --- les noms d'une classe -----------------------------------------------------------------------------
     def assertions_nom(self, r, etat_voulu: str) -> list:
@@ -1365,10 +1340,10 @@ class Ctx2(Ctx):
         return {(cle, nom) for (_, _, nom, cle, Q) in self.assertions_nom(r, "pos") if not auteur_seul or Q == AUTEUR}
 
     def contestee(self, r, cle, forme) -> bool:
-        """§ 6 : la prémisse d'un appui de nom (le nom reformé avec son mot, `nom(R, [Cle])`, de forme d'origine `forme`) est
-        contestée de façon certaine (D50 : par un nom nié d'un porteur présent)."""
-        n = self.nom_negation(("nom", "_x", [cle], forme), {"_x": r}, self.LT)
-        return n is not None and n[0] == "certaine"
+        """§ 6 : le nom (`nom(R, [Cle])`, de forme d'origine `forme`) est contesté (D50, 0.3 : « non contestés ») quand un nom nié d'un
+        porteur présent le touche, certainement OU possiblement : un nom possiblement contesté certifie sans être admissible
+        (arbitrage, suite, D1)."""
+        return self.nom_negation(("nom", "_x", [cle], forme), {"_x": r}, self.LT) is not None
 
     def noms_adm(self, r) -> set:
         """Les noms admissibles (0.3, D50, cités par le § 6) : de l'auteur, d'un porteur présent selon l'auteur, non contestés."""
@@ -1393,16 +1368,21 @@ class Ctx2(Ctx):
             return "possible"
         return None
 
+    def touche(self, r, Kq, LA):
+        """§ 6 : la négation des noms niés de la classe r touche la clé Kq (lue dans LA) : « certaine », « possible » ou None."""
+        classes = [self.cle_niee(Cn, Kq, LA) for (_, _, _, Cn, _) in self.assertions_nom(r, "neg")]
+        return "certaine" if "certaine" in classes else ("possible" if "possible" in classes else None)
+
     def nom_negation(self, atome, sigma, LA):
-        """La négation d'un atome `nom(X, Ks)` (langue LA des clés demandées) : ('certaine',) | ('possible',) | None, d'après les
-        `nom/4` niés de la classe σ(X) (état neg, porteur présent, tout énonciateur). D24 : chaque clé de Ks doit être niée ;
-        LECTURE : « Dom(LT,C') et Cibles » du § 6 se lit clé par clé (Cibles_k = Dom(LA, k)). Certaine si chaque clé l'est ;
-        possible sinon.
-        L'atome à quatre éléments `("nom", x, [C], forme)` est la PRÉMISSE d'un appui de nom (§ 6) : « n'est contestée de façon
-        certaine que par un nom nié de la classe de même forme d'origine ; de même clé seulement :
-        negation_autre_designation(nom(R,[C]))». LECTURE (LECTURES_T2['premisse_nom']) : la même forme d'origine suffit à la
-        contestation certaine ; un nom nié d'une autre forme, quand la négation d'atome serait certaine ou possible, n'est que
-        possible."""
+        """La négation d'un atome `nom(X, Ks)` (langue LA des clés demandées) : ('certaine',) | None pour l'atome (appui négatif),
+        d'après les `nom/4` niés de la classe σ(X) (état neg, porteur présent, tout énonciateur). § 6 (arbitrage, A et suite) : une
+        liste de clés est une disjonction (D24) ; l'appui négatif de `nom(X, Ks)` demande que CHAQUE clé soit certainement touchée
+        (par un même nom nié ou par plusieurs) ; une négation possible ou une négation qui ne touche qu'une clé de la liste ne
+        retire rien à l'atome : elle est portée clé par clé, par l'appui qui passe par cette clé.
+        L'atome à quatre éléments `("nom", x, [C], forme)` est la PRÉMISSE d'un appui de nom (§ 6, arbitrage B) : l'atome
+        `nom(R, [C])` lu dans LT ; niée de façon CERTAINE par un nom nié de la classe de même forme d'origine, ou dont la clé touche
+        certainement C (règle précédente, L = LT) ; POSSIBLEMENT (`negation_autre_designation(nom(R,[C]))`) par un nom nié dont la
+        clé touche possiblement C (la même clé sous une autre forme, ou un couple relié)."""
         key = ("nom_negation", repr(atome), sigma[atome[1]], LA)
         if key in self.memo:
             return self.memo[key]
@@ -1413,25 +1393,15 @@ class Ctx2(Ctx):
         if negs and len(atome) == 4:
             forme, k = atome[3], Ks[0]
             classes = [self.cle_niee(Cn, k, LA) for (_, _, _, Cn, _) in negs]
-            meme_forme = any(f == forme for (_, _, f, _, _) in negs)
-            if LECTURES_T2["premisse_nom"] == "meme_forme" and meme_forme:
+            if any(f == forme for (_, _, f, _, _) in negs) or "certaine" in classes:
                 res = ("certaine",)
-            elif meme_forme and "certaine" in classes:                    # variante `individus`
-                res = ("certaine",)
-            elif LECTURES_T2["premisse_cle"] == "meme_cle":
-                if any(Cn == k for (_, _, _, Cn, _) in negs):
-                    res = ("possible",)
             elif any(c is not None for c in classes):
                 res = ("possible",)
         elif negs:
-            par_cle = []
-            for k in Ks:
-                classes = [self.cle_niee(Cn, k, LA) for (_, _, _, Cn, _) in negs]
-                par_cle.append("certaine" if "certaine" in classes else ("possible" if "possible" in classes else None))
-            if all(c == "certaine" for c in par_cle):
+            # appui NÉGATIF de la liste (D24) : chaque clé de Ks certainement touchée ; une négation seulement possible d'une clé n'est
+            # pas celle de l'atome : elle est portée par l'appui qui passe par cette clé (`touche`, `candidats_sans_lien_lexical`)
+            if all(self.touche(r, k, LA) == "certaine" for k in Ks):
                 res = ("certaine",)
-            elif all(c is not None for c in par_cle) or (LECTURES_T2["neg_possible"] == "une_cle" and any(c is not None for c in par_cle)):
-                res = ("possible",)
         self.memo[key] = res
         return res
 
@@ -1442,9 +1412,12 @@ class Ctx2(Ctx):
         return super().nie_certain(atome, sigma, LA, K)
 
     def hyps_negation(self, atome, sigma, LA) -> dict:
-        """§ 6 : une négation de nom seulement possible : `negation_autre_designation(A)` (nature `designation`)."""
+        """§ 6 : une négation de nom seulement possible : `negation_autre_designation(A)` (nature `designation`). Pour l'atome
+        `nom(X, Ks)` (liste), c'est l'appui par Kq qui la porte (`candidats_sans_lien_lexical`) : rien ici."""
         if atome[0] != "nom":
             return super().hyps_negation(atome, sigma, LA)
+        if len(atome) == 3:
+            return {}
         n = self.nom_negation(atome, sigma, LA)
         if n is None or n[0] == "certaine":
             return {}
@@ -1463,71 +1436,87 @@ class Ctx2(Ctx):
             return bool(self.liens_nom(atome, occ[0], occ[1]))
         return super().a_lien(atome, occ)
 
+    def ret(self, C, Ks) -> frozenset:
+        """§ 6 (arbitrage C) : Ret(A, C, Ks) = {I ∈ Dom(LT, C) : I est relié, par des alias quelconques, à un individu de
+        Cibles(LQ, Ks)}, Cibles(LQ, Ks) = {J : designe(LQ, Kq, J), Kq ∈ Ks}. Un Ret vide : la désignation supposée porte sur un individu
+        que K ne connaît pas ; il n'entre dans aucune incompatibilité."""
+        K = self.K
+        cibles = {j for k in Ks for j in K.dom(self.LQ, k)}
+        return frozenset(i for i in K.dom(self.LT, C) if any(K.alias_quelconque(i, j) for j in cibles))
+
     def liens_nom(self, atome, a, mot) -> list:
         """Les liens positifs d'une assertion de nom `a` (clé C = mot[1]) pour l'atome `nom(X, Ks)` : [(I0, lien, hyps, faits,
-        retenus)], un par individu témoin I0 (R1 : chaque I de Dom ; R2 : le départ de chaque chaîne ; par la clé : I0 = None).
-        `retenus` : les candidats retenus par le lien (INC-5, INC-6). LECTURE (LECTURES_T2['retenus']) : les candidats d'identité
-        de l'atome sont les `Cibles` ; ceux que le lien retient sont les extrémités de ses chaînes (R1 : celles de toutes ; R2 : celle
-        de la chaîne citée) et, « par la clé », Dom(LQ, C). LECTURE (LECTURES_T2['chaine']) : les faits d'un lien sont
-        les pas `alias` et les faits `designe` de ses extrémités (§ 1.2, G1/G2)."""
+        retenus, Kq)], un par clé Kq de Ks et par individu témoin I0 (R1 : chaque I de Dom ; R2 : le départ de chaque chaîne ; par la
+        clé : I0 = None). § 6 (arbitrage, suite) : `nom(X, Ks)` est la disjonction de ses clés ; les règles valent pour une clé Kq
+        (Cibles = Dom(LQ, Kq), hypothèses avec [Kq]). `retenus` : Ret(A, C, [Kq]) (§ 6, arbitrage C), le même pour R1, R2 et « par la
+        clé » : il ne dépend que du contenu de l'hypothèse, jamais du lien cité (INC-5, INC-6) ; c'est aussi, pour un appui sans
+        `designation_supposee` (R1 clos), l'ensemble des individus de Dom(LT, C) reliés à Dom(LQ, Kq) (INC-6 étendue). Les faits d'un
+        lien sont les pas `alias` et les faits `designe` de ses extrémités (§ 1.2, G1/G2)."""
         K, LT, LQ = self.K, self.LT, self.LQ
-        Ks = tuple(atome[2])
         C = mot[1]
-        key = ("liens_nom", Ks, a)
+        key = ("liens_nom", tuple(atome[2]), a)
         if key in self.memo:
             return self.memo[key]
         dom = sorted(K.dom(LT, C), key=ko)
-        chaines = {i: K.chaine_designation(LT, C, i, LQ, Ks) for i in dom}
-        atteints = [i for i in dom if chaines[i] is not None]
-        supposee = ("hyp", "designation", ("designation_supposee", a, C, Liste(Ks)))
-
-        def faits_de(i):
-            chemin, pas, fin = chaines[i]
-            fs = [("designe", LT, C, i)]
-            fs.extend(pas)
-            if fin not in fs:                                           # un ensemble de faits (corr. 12)
-                fs.append(fin)
-            return fs
         sortie = []
-        if dom and len(atteints) == len(dom):                                # R1
-            tous = []
-            for i in dom:
-                for f in faits_de(i):
-                    if f not in tous:
-                        tous.append(f)
-            hyps = {K.hyp_connaissance(f): set() for f in tous if not K.certain(f)}
-            if not K.exh_designe_certain(LT, C):                             # LECTURE : seul le fait certain l'écarte
-                hyps[supposee] = set()
-            chaines_citees = Liste(Liste(chaines[i][0]) for i in dom)
-            retenus = (frozenset(dom) if LECTURES_T2["retenus"] == "dom" else frozenset(chaines[i][0][-1] for i in dom))
-            for i0 in dom:
-                sortie.append((i0, ("designation", C, i0, chaines_citees), dict(hyps), tuple(tous), retenus))
-        elif atteints:                                                       # R2
-            for i in atteints:
-                fs = faits_de(i)
-                hyps = {K.hyp_connaissance(f): set() for f in fs if not K.certain(f)}
-                hyps[supposee] = set()
-                sortie.append((i, ("designation_chaine", C, Liste(chaines[i][0])), hyps, tuple(fs),
-                               frozenset({i if LECTURES_T2["retenus"] == "dom" else chaines[i][0][-1]})))
-        par_cle = C in Ks and not K.dom_certain(LT, C) and not K.dom_certain(LQ, C)
-        if LECTURES_T2["par_cle"] == "sinon" and sortie:
-            par_cle = False
-        if par_cle:                                                          # par la clé
-            sortie.append((None, ("designation_par_cle", C), {supposee: set()}, (), frozenset(K.dom(LT if LECTURES_T2["retenus"] == "dom" else LQ, C))))
+        for Kq in sorted(set(atome[2]), key=ko):
+            chaines = {i: K.chaine_designation(LT, C, i, LQ, (Kq,)) for i in dom}
+            atteints = [i for i in dom if chaines[i] is not None]
+            supposee = ("hyp", "designation", ("designation_supposee", a, C, Liste([Kq])))
+            retenus = self.ret(C, (Kq,))
+
+            def faits_de(i, chaines=chaines):
+                chemin, pas, fin = chaines[i]
+                fs = [("designe", LT, C, i)]
+                fs.extend(pas)
+                if fin not in fs:                                           # un ensemble de faits (corr. 12)
+                    fs.append(fin)
+                return fs
+            if dom and len(atteints) == len(dom):                                # R1
+                tous = []
+                for i in dom:
+                    for f in faits_de(i):
+                        if f not in tous:
+                            tous.append(f)
+                hyps = {K.hyp_connaissance(f): set() for f in tous if not K.certain(f)}
+                if not K.exh_designe_certain(LT, C):                             # § 6 (arbitrage J) : un exhaustif non certain = absent
+                    hyps[supposee] = set()
+                chaines_citees = Liste(Liste(chaines[i][0]) for i in dom)
+                for i0 in dom:
+                    sortie.append((i0, ("designation", C, i0, chaines_citees), dict(hyps), tuple(tous), retenus, Kq))
+            elif atteints:                                                       # R2
+                for i in atteints:
+                    fs = faits_de(i)
+                    hyps = {K.hyp_connaissance(f): set() for f in fs if not K.certain(f)}
+                    hyps[supposee] = set()
+                    sortie.append((i, ("designation_chaine", C, Liste(chaines[i][0])), hyps, tuple(fs), retenus, Kq))
+            # § 6 : « par la clé » (C = Kq) est un candidat de plus, rangé avec R1 et R2, exclu dès qu'une des deux désignations est
+            # certainement exhaustive (vide ou non : arbitrage, suite, D4)
+            if C == Kq and not K.exh_designe_certain(LT, C) and not K.exh_designe_certain(LQ, C):
+                sortie.append((None, ("designation_par_cle", C), {supposee: set()}, (), retenus, Kq))
         self.memo[key] = sortie
         return sortie
 
     def candidats_sans_lien_lexical(self, atome, sigma, a, mot, entite, hnegs, citees, q) -> list:
+        """Les candidats d'un appui de nom : un par (clé Kq, lien). Une négation qui touche Kq certainement : l'appui par Kq ne
+        certifie rien (il n'est pas candidat) ; possiblement : il porte `negation_autre_designation(nom(R, [Kq]))` (§ 6)."""
         if atome[0] != "nom":
             return super().candidats_sans_lien_lexical(atome, sigma, a, mot, entite, hnegs, citees, q)
         out = []
-        for (i0, lien, hl, faits, retenus) in self.liens_nom(atome, a, mot):
+        r = sigma[atome[1]]
+        for (i0, lien, hl, faits, retenus, Kq) in self.liens_nom(atome, a, mot):
+            t = self.touche(r, Kq, self.LQ)
+            if t == "certaine":
+                continue
             hyps = {h: set() for h in hl}
             fusion(hyps, hnegs)
-            desig = next(((h, sigma[atome[1]], retenus) for h in hl if h[2][0] == "designation_supposee"), None)
-            temoin = i0 is not None and LECTURES_T2["inc1_individus"] == "temoin"
-            out.append(Cand(atome, ("appui", a, entite, "p", lien), a if temoin else None, i0, mot[1], lien, hyps,
-                            citees, faits, q, inc2=False, desig=desig))
+            if t == "possible":
+                hyps[("hyp", "designation", ("negation_autre_designation", ("nom", r, Liste([Kq]))))] = set()
+            h_sup = next((h for h in hl if h[2][0] == "designation_supposee"), None)
+            desig = (h_sup, r, retenus)                                  # INC-5 (si h_sup), INC-6 (tout appui de nom)
+            cit = [(("nom", atome[1], [Kq]), sigma, self.LQ)] + list(citees[1:])      # INC-4 : l'appui par Kq cite nom(X, [Kq])
+            out.append(Cand(atome, ("appui", a, entite, "p", lien), None, i0, mot[1], lien, hyps,       # INC-1 ne vise pas I0 (§ 6)
+                            cit, faits, q, inc2=False, desig=desig))
         return out
 
     def premisses(self, atome, sigma, mot, cites, evenement) -> list:
@@ -1540,29 +1529,22 @@ class Ctx2(Ctx):
 
     # --- INC-5, INC-6 (§ 2, § 6) ---------------------------------------------------------------------------
     def inc_tranche_2(self, combi, tenues):
-        """INC-5 : deux `designation_supposee` d'occurrences d'une même classe dont les candidats retenus n'ont aucun individu
-        relié (alias quelconques). INC-6 : deux classes que la preuve tient pour distinctes (`distinction_supposee` ou
-        documentaire) dont les désignations supposées ne retiennent qu'un même individu. LECTURES : un lien qui ne retient aucun
-        candidat n'impose rien ; les candidats retenus d'une classe sont ceux de TOUTES ses désignations supposées (leur
-        intersection, aux alias quelconques près) ; « un même individu » : la même classe d'alias quelconques
-        (LECTURES_T2['inc6_meme_individu'])."""
+        """INC-5 : deux appuis de nom d'une même classe (de la même occurrence ou de deux), dont les candidats (Ret(O, C, [Kq]) s'il porte
+        `designation_supposee`, sinon Dom(LT, C) relié à Dom(LQ, Kq)) sont non vides et n'ont aucun couple relié (alias quelconques). INC-6 : deux classes A et B que la preuve tient pour distinctes (une
+        contrainte `distincts` de la preuve, QUEL QUE SOIT SON FONDEMENT) ; Comp(R) est l'intersection, sur les APPUIS DE NOM de R
+        dans la preuve, des composantes d'alias quelconques de leurs candidats non vides (Ret(O, C, [Kq]) ; pour un appui sans
+        `designation_supposee`, Dom(LT, C) relié à Dom(LQ, Kq) : la même formule) ; incompatible si Comp(A) et Comp(B) sont non vides
+        et forment ensemble une seule composante. Contrôlé sur la combinaison entière (non monotone)."""
         K = self.K
-        items = {}
-        for c in combi:
-            if c.desig is not None:
-                items[c.desig[0]] = c.desig
-        items = sorted(items.values(), key=lambda d: ko(d[0]))
-        if 5 in self.inc:
-            for (h1, r1, ret1), (h2, r2, ret2) in itertools.combinations(items, 2):
+        appuis = [c.desig for c in combi if c.desig is not None]
+        if 5 in self.inc:                       # INC-5 étendue (c4473a2) : tous les appuis de nom, comme INC-6
+            for (h1, r1, ret1), (h2, r2, ret2) in itertools.combinations(appuis, 2):
                 if r1 == r2 and ret1 and ret2 and not any(K.alias_quelconque(i, j) for i in ret1 for j in ret2):
                     return ("INC-5", h1, h2)
         if tenues and 6 in self.inc:
-            if LECTURES_T2["inc6_meme_individu"] == "identifiant":
-                comp = lambda ret: frozenset(ret)
-            else:
-                comp = lambda ret: frozenset(K.comp_alias(i, False) for i in ret)
+            comp = lambda ret: frozenset(K.comp_alias(i, False) for i in ret)
             eff = {}
-            for (h, r, ret) in items:
+            for (h, r, ret) in appuis:
                 if ret:
                     eff[r] = comp(ret) if r not in eff else eff[r] & comp(ret)
             for (r1, r2) in tenues:
@@ -1584,8 +1566,8 @@ class Ctx2(Ctx):
         """§ 6, la distinction documentaire certaine entre deux classes : les noms admissibles de chacune (0.3 : de l'auteur, porteur
         présent, non contestés, D50) ont une désignation certainement exhaustive (non vide : LECTURE, sinon elle serait vide de
         sens), chaque couple de candidats est certainement `distincts` (aux alias certains près), et D26 vaut sur les candidats
-        (aucun nom porté par l'une n'a un candidat relié, par des alias quelconques, à un candidat de l'autre). LECTURE
-        (LECTURES_T2['d26']) : « un candidat de l'autre » = un candidat d'un nom admissible de l'autre (comme 0.3)."""
+        (aucun nom porté par l'une n'a un candidat relié, par des alias quelconques, à un candidat des noms ADMISSIBLES de l'autre,
+        arbitrage L ; 0.3 : « le nom documenté de l'autre»)."""
         if r1 == r2:
             return False
         key = ("doc", r1, r2)
@@ -1598,10 +1580,7 @@ class Ctx2(Ctx):
             c1, c2 = self.candidats_de(n1), self.candidats_de(n2)
             if self.pairs_certainement_distincts(c1, c2):
                 p1, p2 = self.noms_affirmes(r1), self.noms_affirmes(r2)
-                if LECTURES_T2["d26"] == "portes":
-                    exclu = self.relies(self.candidats_de(p1), self.candidats_de(p2))
-                else:
-                    exclu = (self.relies(self.candidats_de(p1), c2) or self.relies(self.candidats_de(p2), c1))
+                exclu = (self.relies(self.candidats_de(p1), c2) or self.relies(self.candidats_de(p2), c1))      # D26 (arbitrage L)
                 res = not exclu
         self.memo[key] = res
         return res
@@ -1671,7 +1650,7 @@ class Ctx2(Ctx):
         if c[0] == "meme":
             r = sigma[c[1]]
             if self.interne_possible(r):
-                x, y = ((("v", c[1]), ("v", c[2])) if LECTURES_T2["meme_hyp"] == "variables" else (sigma[c[1]], sigma[c[2]]))
+                x, y = ("v", c[1]), ("v", c[2])          # § 6 : X et Y sont les termes de la requête, comme dans distinction_supposee/4
                 return ({("hyp", "designation", ("negation_autre_designation", ("meme", x, y))): set()}, [], None)
             return ({}, [], None)
         r1, r2 = sigma[c[1]], sigma[c[2]]
@@ -1679,7 +1658,7 @@ class Ctx2(Ctx):
                     if not self.existence_niee(a) and not self.existence_niee(b)]
         if O.LECTURES["distinction_niee"] == "etablie_prime" and O.distinction_etablie(self.g, r1, r2) and not etablies:
             return None
-        cands = [(*self.hyps_existence([a, b]), None) for a, b in etablies]
+        cands = [(*self.hyps_existence([a, b]), (r1, r2)) for a, b in etablies]      # INC-6 : toute contrainte distincts, tout fondement
         if self.doc_certaine(r1, r2):
             cands.append(({}, [], (r1, r2)))
         if self.distinction_supposee(r1, r2):
@@ -2826,13 +2805,11 @@ def individus_aleatoires_t2(rng: random.Random, LT: str, LQ: str, g: O.Graphe, f
       - des ponts entre les noms du texte et les clés demandées (un individu commun, ou un alias) ;
       - des chaînes d'alias de 3 à 6 identifiants entre une désignation du texte et une désignation de la requête ;
       - des alias et des distinctions au hasard ; des exhaustivités de désignation tirées ;
-      - quatre scénarios ciblés : une distinction documentaire certaine entre deux classes (« David » / « Goliath ») ; une distinction
-        certaine entre deux noms d'une même classe (`meme` : (1,1)) ; un nom nié dont la négation est certaine ; deux classes tenues
-        pour distinctes dont la requête (LQ différente de LT) désigne le même individu (INC-6) ;
+      - trois scénarios ciblés : une distinction documentaire certaine entre deux classes (« David » / « Goliath ») ; une distinction
+        certaine entre deux noms d'une même classe (`meme` : (1,1)) ; un nom nié dont la négation est certaine ; INC-6 et INC-5 : `gabarit_inc6_t2`, `gabarit_inc5_t2` (6 % des cas chacun) ;
       - `invalide` : un alias certain entre deux individus certainement distincts (INV-K5, que le compilateur refuse).
-    Contraintes du tirage : un `exhaustif(designe(L,C))` attesté n'a que des membres attestés (INV-X1) ; en mode `attestees_seules`
-    (§ 1.4 : seuls les faits certains sont visibles ; le contrat ne dit rien d'un mot de désignation « retenu »), un exhaustif certain
-    n'a que des membres certains, pour que la dérivation du mode ne change pas l'inventaire qu'il clôt."""
+    Contraintes du tirage : un `exhaustif(designe(L,C))` attesté n'a que des membres attestés (INV-X1) ; un exhaustif postulé peut
+    avoir des membres non certains (en `attestees_seules`, la clé qui perd un `designe` perd son exhaustif : § 6, INV-K4 étendu)."""
     faits = {}
     n_id = itertools.count(1)
 
@@ -2922,19 +2899,6 @@ def individus_aleatoires_t2(rng: random.Random, LT: str, LQ: str, g: O.Graphe, f
         clore(LT, cn, ["n1"])
         clore(LQ, k, ["n1"])
     ouverts = set()
-    a_dist = any(x[0] == "distincts" for _, x in O.feuilles(f))
-    if LT != LQ and len(atomes) >= 2 and len(reps) >= 2 and rng.random() < (0.8 if a_dist else 0.25):
-        # INC-6 : deux classes (de noms ka et kb demandés) tenues pour distinctes, que « par la clé » ramène au même individu de LQ
-        paires = [(ka, kb) for ka in atomes[0][2] for kb in atomes[1][2] for ra in reps for rb in reps
-                  if ra != rb and ka in classes[ra] and kb in classes[rb] and ka != kb]
-        if paires:
-            ka, kb = rng.choice(paires)
-            for (L, k, i) in ((LT, ka, "p1"), (LT, kb, "p2"), (LQ, ka, "q1"), (LQ, kb, "q1")):
-                for kk in [x for x in faits if x[0] == "designe" and x[1:3] == (L, k)]:
-                    del faits[kk]
-                faits.pop(("exhaustif", ("designe", L, k)), None)
-                put(("designe", L, k, i), "att", True)
-                ouverts.add((L, k))                                 # « par la clé » : aucune de ces désignations n'est exhaustive
     # les exhaustivités de désignation, tirées
     for (L, c) in sorted({k[1:3] for k in faits if k[0] == "designe"}):
         if ("exhaustif", ("designe", L, c)) not in faits and (L, c) not in ouverts \
@@ -2955,9 +2919,7 @@ def individus_aleatoires_t2(rng: random.Random, LT: str, LQ: str, g: O.Graphe, f
             m = "att" if tous_att and m == "att" else "post"
         elif m == "att" and not tous_att:
             m = "post" if tous_certains else rng.choice(("prop", "cont"))
-        elif m == "post" and not tous_certains and not (mode == "complet" and rng.random() < 0.15):
-            m = rng.choice(("prop", "cont"))
-        if mode == "attestees_seules" and m in ("att", "post") and not tous_certains:
+        elif m == "post" and not tous_certains and not rng.random() < 0.15:     # une clôture postulée sur un domaine non certain (E2)
             m = rng.choice(("prop", "cont"))
         faits[f_] = (m, faits[f_][1])
     if invalide:                                                   # INV-K5 : un alias certain entre deux individus certainement distincts
@@ -2967,6 +2929,54 @@ def individus_aleatoires_t2(rng: random.Random, LT: str, LQ: str, g: O.Graphe, f
         put(("alias", a, b), "att", True)
         put(("distincts", a, b, "bible"), "att", True)
     return faits
+
+
+def gabarit_inc6_t2(rng: random.Random, LT: str, LQ: str, tout_certain: bool = False):
+    """Un gabarit d'INC-6 étendue (§ 6, arbitrage, suite : toute contrainte `distincts`, tout fondement, tout appui de nom) : deux classes
+    que le graphe dit distinctes (`distinct/2`), dont les noms demandés « ka » et « kb » (le même, ou deux clés que K fait désigner
+    un même individu) ont pour candidats, dans LT et dans LQ, ce même individu (désignations closes ou non, tirées). Rend
+    (graphe, requête, faits) ; `faits` : {fait: (marque, identité)}."""
+    ka = rng.choice(("SAUL", "DAVID", "PIERRE", "TOBIE"))
+    kb = ka if rng.random() < 0.5 else rng.choice(("SIMON", "GOLIATH", "JEAN"))
+    g = construire_graphe([("entite", "e1", "homme", "p1"), ("nom", "a1", "e1", ka.capitalize(), "p1"),
+                           ("entite", "e2", "homme", "p2"), ("nom", "a2", "e2", kb.capitalize(), "p2"), ("distinct", "e1", "e2")])
+    f = ("et", [("nom", "x", [ka]), ("nom", "y", [kb]), ("distincts", "x", "y")])
+    marque = lambda: "att" if rng.random() < 0.7 else rng.choice(("post",) if tout_certain else ("post", "prop", "cont"))
+    faits, n = {}, itertools.count(1)
+
+    def put(fait, m):
+        faits[fait] = (m, next(n))
+    for k in sorted({ka, kb}):
+        for L in sorted({LT, LQ}):
+            put(("designe", L, k, "u1"), marque())
+    for k in sorted({ka, kb}):                                       # des clôtures, avec leurs membres certains (INV-X1)
+        for L in sorted({LT, LQ}):
+            if rng.random() < 0.5 and faits[("designe", L, k, "u1")][0] in ("att", "post"):
+                put(("exhaustif", ("designe", L, k)), "att" if faits[("designe", L, k, "u1")][0] == "att" else "post")
+    return g, f, faits
+
+
+def gabarit_inc5_t2(rng: random.Random, LT: str, LQ: str, tout_certain: bool = False):
+    """Un gabarit d'INC-5 étendue (§ 6, c4473a2 : tous les appuis de nom) : une classe à deux noms « ka » et « kb » que K fait désigner,
+    dans LT et dans LQ, deux individus sans lien (désignations closes ou non, tirées) ; la requête demande les deux. Avec un alias
+    tiré entre les deux individus (une fois sur cinq), plus d'incompatibilité. Rend (graphe, requête, faits)."""
+    ka, kb = rng.sample(("SAUL", "DAVID", "PIERRE", "TOBIE", "SIMON", "JEAN"), 2)
+    g = construire_graphe([("entite", "e1", "homme", "p1"), ("nom", "a1", "e1", ka.capitalize(), "p1"),
+                           ("nom", "a2", "e1", kb.capitalize(), "p1")])
+    f = ("et", [("nom", "x", [ka]), ("nom", "x", [kb])])
+    marque = lambda: "att" if rng.random() < 0.7 else rng.choice(("post",) if tout_certain else ("post", "prop", "cont"))
+    faits, n = {}, itertools.count(1)
+
+    def put(fait, m):
+        faits[fait] = (m, next(n))
+    for k, i in ((ka, "u1"), (kb, "u2")):
+        for L in sorted({LT, LQ}):
+            put(("designe", L, k, i), marque())
+            if rng.random() < 0.5 and faits[("designe", L, k, i)][0] in ("att", "post"):
+                put(("exhaustif", ("designe", L, k)), "att" if faits[("designe", L, k, i)][0] == "att" else "post")
+    if rng.random() < 0.2:
+        put(("alias", "u1", "u2"), marque())
+    return g, f, faits
 
 
 def k04_avec_individus(K: K04, faits: dict, reparer: bool = True) -> K04:
@@ -3005,7 +3015,13 @@ def cas_aleatoires_t2(graine: int, n: int, tout_certain: bool = False, invalides
             g = graphe_aleatoire_t2(rng)
             f = requete_aleatoire_t2(rng, g)
         demande_invalide = invalides and not tout_certain and rng.random() < 0.04
-        faits = individus_aleatoires_t2(rng, LT, LQ, g, f, mode, tout_certain, invalide=demande_invalide)
+        tirage = rng.random()
+        if not demande_invalide and tirage < 0.06:                     # INC-6 (étendue) : un gabarit
+            g, f, faits = gabarit_inc6_t2(rng, LT, LQ, tout_certain)
+        elif not demande_invalide and tirage < 0.12:                   # INC-5 (étendue) : un gabarit
+            g, f, faits = gabarit_inc5_t2(rng, LT, LQ, tout_certain)
+        else:
+            faits = individus_aleatoires_t2(rng, LT, LQ, g, f, mode, tout_certain, invalide=demande_invalide)
         K_complet = k04_avec_individus(K0, faits, reparer=not demande_invalide)
         K = K_complet.attestees_seules() if mode == "attestees_seules" else K_complet
         yield Cas04(g, K, f, LT, LQ, mode, tout_certain, K_complet, tranche=2)
@@ -3081,7 +3097,7 @@ def hyps_vers_03(hyps) -> tuple:
         elif c[0] == "negation_autre_sens":
             res.append(("negation_autre_sens", c[2]))
         elif c[0] == "distinction_supposee":
-            res.append(c)
+            res.append(("distinction_supposee", c[1][1], c[2][1]))        # 0.3 (oracle_noyau.py) : sans N1, N2, variables nues
         else:
             raise AssertionError(("hypothèse hors 0.3", h))
     return tuple(sorted(res, key=repr))

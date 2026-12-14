@@ -385,8 +385,6 @@ def main(argv=None):
     ap.add_argument("--tranche", type=int, choices=(1, 2), default=1,
                     help="1 : les cas de la tranche 1 (défaut) ; 2 : individus et noms propres (cas_aleatoires_t2, plus les cas de la "
                          "tranche 1 rejoués avec la sémantique de la tranche 2)")
-    ap.add_argument("--lecture", action="append", default=[], metavar="CLE=VALEUR",
-                    help="une variante de lecture de l'oracle (oracle_noyau_04.LECTURES_T2), répétable : mesure seulement, ne change pas le défaut")
     ap.add_argument("--racine", help="la racine d'un dépôt dont on appelle les moteurs et le harnais (défaut : ce dépôt)")
     ap.add_argument("--exporter")
     ap.add_argument("--relire", action="store_true")
@@ -394,12 +392,6 @@ def main(argv=None):
     ap.add_argument("--sortie", help="écrit le détail des écarts (une ligne Prolog chacun : desaccord(...) pour (a) et (b), ordre(...) pour (c))")
     ap.add_argument("--afficher", type=int, default=10, help="nombre de désaccords affichés")
     a = ap.parse_args(argv)
-    for lec in a.lecture:
-        cle, _, val = lec.partition("=")
-        if cle not in Q.LECTURES_T2:
-            ap.error(f"lecture inconnue : {cle} (connues : {sorted(Q.LECTURES_T2)})")
-        Q.LECTURES_T2[cle] = val
-        print(f"lecture : {cle} = {val}")
     cas = list(Q.cas_aleatoires_04(a.graine, a.n))
     if a.tranche == 2:
         cas = [dataclasses.replace(c, tranche=2) for c in cas] + list(Q.cas_aleatoires_t2(a.graine, a.n))

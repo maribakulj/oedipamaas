@@ -89,7 +89,7 @@ verifier_schema(Termes) :-
 foncteurs_interroges([ ressource/6, licence/5, fichier/5, entree/6, cle/5, concept/5, alignement/10, relation/6, vote/6,
                        qualification/5, jugement/10, postulat/6, k_nomme/6, mode_k/1, mot_retenu_k/5,
                        inclusion_k/5, lexicalisation_k/7, hierarchie_documentaire_k/4, alias_k/5, distincts_k/5, designe_k/4, individu_k/3,
-                       distinction_individus_k/5, fondement_k/2, ouvert_k/6, exhaustif_k/4, lexique_partiel_k/1,
+                       distinction_individus_k/5, fondement_k/2, ouvert_k/6, exhaustif_k/4, exhaustif_designe_k/3, lexique_partiel_k/1,
                        perimetre_restreint_k/1 ]).
 
 :- dynamic valider_db:hyper_ab/3.
@@ -466,6 +466,7 @@ fait_visible_compile(sens(L, Cat, Cle, C)) :- t(lexicalisation_k(C, Cat, Cle, _,
 fait_visible_compile(sens(L, Cat, Cle, ouvert(Id))) :- t(ouvert_k(L, Cat, Cle, Id, _, _)).
 fait_visible_compile(inclus(A, B)) :- t(inclusion_k(A, B, _, _, _)).
 fait_visible_compile(exhaustif(sens(L, Cat, Cle))) :- t(exhaustif_k(L, Cat, Cle, _)).
+fait_visible_compile(exhaustif(designe(L, Cle))) :- t(exhaustif_designe_k(L, Cle, _)).
 fait_visible_compile(designe(L, Cle, I)) :- t(designe_k(L, Cle, I, _)).
 fait_visible_compile(alias(I1, I2)) :- t(alias_k(I1, I2, _, _, _)).
 fait_visible_compile(distincts(I1, I2, Src)) :- t(distincts_k(I1, I2, Src, _, _)).
@@ -540,6 +541,12 @@ k4(V) :-
     ;   t(lexicalisation_k(C, Cat, Cle, _, L, _, _)), \+ fondement_certain(sens(L, Cat, Cle, C)) -> Det = sens_visible_non_certain(C)
     ),
     v('INV-K4', primaire, Cle, mot_retenu_et(Det, L, Cat), V).
+% INV-K4 étendu aux désignations (§ 6, arbitrage E) : en `attestees_seules`, une clé (L, Cle) dont un designe est retiré (un individu qui la porte n'a aucun designe_k visible) n'a
+% aucun exhaustif(designe(L, Cle)) visible : la clôture d'une désignation ne vaut pas pour un domaine amputé
+k4(V) :-
+    t(mode_k(attestees_seules)), t(exhaustif_designe_k(L, Cle, _)),
+    t(individu_k(I, _, Cles)), memberchk(Cle, Cles), \+ t(designe_k(L, Cle, I, _)),
+    v('INV-K4', primaire, Cle, exhaustif_designe_visible_et_designe_retire(L, I), V).
 
 % INV-K5 (NOYAU_0_4.md, § 6) : aucun alias certain entre deux individus certainement distincts ; un fait `distincts` certain dont les deux identifiants sont
 % reliés par des alias certains (dans les deux sens, clos) est une violation (la distinction de deux identifiants d'un même individu se contredit)
@@ -617,6 +624,28 @@ x1(V) :-
         membres_non_attestes(L, Cat, Cle, [M|_]),
         v('INV-X1', primaire, relation(Rel), exhaustivite_attestee_sur_un_membre_non_atteste(L, Cat, Cle, M), V)
     ).
+
+% INV-X1 pour une désignation (§ 6) : un exhaustif(designe(L, Cle)) de fondement `attestee` n'a que des individus de fondement `attestee` ; une relation `exhaustivite_designation` attestée
+% sur une clé qui a un individu non attesté est une violation (le fait n'est pas compilé)
+x1(V) :-
+    (   t(exhaustif_designe_k(L, Cle, _)), t(fondement_k(exhaustif(designe(L, Cle)), attestee(_))),
+        member_non_atteste_designe(L, Cle, I),
+        v('INV-X1', primaire, exhaustif(designe(L, Cle)), membre_non_atteste(I), V)
+    ;   relation_exhaustivite_designation(Rel, L, Cle, _), t(qualification(Rel, attestee, normal, _, _)),
+        member_non_atteste_designe(L, Cle, I),
+        v('INV-X1', primaire, relation(Rel), exhaustivite_designation_attestee_sur_un_membre_non_atteste(L, Cle, I), V)
+    ).
+member_non_atteste_designe(L, Cle, I) :-
+    t(designe_k(L, Cle, I, _)), \+ ( t(fondement_k(designe(L, Cle, I), attestee(_))) ), !.
+relation_exhaustivite_designation(Rel, L, Cle, Liste) :-
+    t(relation(Rel, exhaustivite_designation, [L, Cle, Liste], _, _, _)),
+    \+ t(qualification(Rel, rejetee, _, _, _)).
+% INV-X2 pour une désignation : la liste déclarée égale Dom(L, Cle) compilé
+x2(V) :-
+    relation_exhaustivite_designation(Rel, L, Cle, Liste),
+    findall(I, t(designe_k(L, Cle, I, _)), Is0), sort(Is0, Compile), sort(Liste, Declares),
+    Declares \== Compile,
+    v('INV-X2', primaire, relation(Rel), liste_declaree_differente_designation(L, Cle, declares(Declares), compiles(Compile)), V).
 
 % INV-X2 : la liste déclarée égale l'inventaire compilé ; sinon le fait n'est pas compilé, et la violation est rapportée
 x2(V) :-

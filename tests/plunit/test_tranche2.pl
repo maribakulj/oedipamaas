@@ -15,7 +15,8 @@
       valider             INV-K1 (un fondement par fait), INV-C3 (designe_k), INV-K5 (aucun alias certain entre deux individus certainement distincts)
       k_charge            l'interface de K chargé (designe/3, alias/2, distincts/3, fondement/2) et un calcul du noyau dessus
       inclusion           K⁺ : `$cle:C` désigne exhaustivement `$ind:C`
-      codage              l'index des noms par candidats (clés Kq d'un individu relié par alias)  */
+      codage              l'index des noms par candidats (clés Kq d'un individu relié par alias)
+      arbitrage           A, B, C, D, F, L, M (arbitrage de la tranche 2, 14/12) ; exhaustivite_designation : D, E (INV-K4 étendu, INV-X1, INV-X2)  */
 :- use_module(library(plunit)).
 :- use_module(library(lists)).
 :- use_module(library(apply)).
@@ -350,3 +351,221 @@ test(deux_individus_de_meme_cle_donnent_les_cles_de_tous_les_deux) :-
     t_harnais:k_module(k2, complet, K), cles_nom(K, fr, en, pierre, Cles), Cles == ['PETER', 'PIERRE'].
 
 :- end_tests(codage).
+
+% =====================================================================================================================================================
+% L'arbitrage de la tranche 2 (NOYAU_0_4.md, « Arbitrage de la tranche 2 (orchestrateur, 14/12) » et § 6 réécrit) : A (chaque clé), B (la prémisse d'un nom),
+% C (INC-5, INC-6), D (la source de exhaustif(designe)), E (INV-K4 étendu), F (INV-K5 à la première utilisation), L (D26), M et formes (témoin, I0).
+% Les attendus viennent du texte du contrat (et des cas écrits avant exécution par l'architecte formel), jamais de la sortie du moteur.
+% =====================================================================================================================================================
+
+% un K de test écrit à la main : Fs = [d(L, C, I, Fo), x(L, C, Fo), a(A, B, Fo), n(A, B, Src, Fo)] ; Fo : att | prop | post
+fo_t2(att, attestee(prov(essai))).
+fo_t2(prop, hypothese(connaissance_non_attestee, prov(essai), conditions(toutes, essai))).
+fo_t2(post, postulat(p_essai, prov(essai))).
+fait_t2(d(L, C, I, _), designe(L, C, I)).
+fait_t2(x(L, C, _), exhaustif(designe(L, C))).
+fait_t2(a(A, B, _), alias(A, B)).
+fait_t2(n(A, B, S, _), distincts(A, B, S)).
+fo_de_t2(d(_, _, _, Fo), Fo). fo_de_t2(x(_, _, Fo), Fo). fo_de_t2(a(_, _, Fo), Fo). fo_de_t2(n(_, _, _, Fo), Fo).
+k_t2(Nom, Fs, M) :-
+    atom_concat(t2arb_, Nom, M),
+    (   current_predicate(M:cle_de_nom/2) -> true
+    ;   forall(member(N/A, [sens/4, concept/1, sous/2, inclus/2, exhaustif/1, fondement/2, designe/3, alias/2, distincts/3]), dynamic(M:N/A)),
+        assertz(M:perimetre(essai)), assertz(M:version(Nom)), assertz((M:cle_de_nom(X, C) :- upcase_atom(X, C))),
+        forall(member(F, Fs), ( fait_t2(F, Fait), fo_de_t2(F, Fo), fo_t2(Fo, Fd), assertz(M:Fait), assertz(M:fondement(Fait, Fd)) ))
+    ).
+% Jésus et Christ (français), chacun clos, alias attesté ; Barabbas clos
+k_jcb(M) :- k_t2(jcb, [d(fr, 'JESUS', i_jesus, att), x(fr, 'JESUS', att), d(fr, 'CHRIST', i_christ, att), x(fr, 'CHRIST', att), a(i_jesus, i_christ, att),
+                       d(fr, 'BARABBAS', i_barabbas, att), x(fr, 'BARABBAS', att)], M).
+k_jcb_prop(M) :- k_t2(jcb_prop, [d(fr, 'JESUS', i_jesus, att), x(fr, 'JESUS', att), d(fr, 'CHRIST', i_christ, att), x(fr, 'CHRIST', att), a(i_jesus, i_christ, prop),
+                                 d(fr, 'BARABBAS', i_barabbas, att), x(fr, 'BARABBAS', att)], M).
+k_dg_ouvert(M) :- k_t2(dg_ouvert, [d(en, 'DAVID', i_david, att), d(en, 'GOLIATH', i_goliath, att), n(i_david, i_goliath, bible, att)], M).
+
+resultat_t2(K, LT, LQ, Fs, F, Statut, Preuves) :-
+    t_harnais:graphe_de(LT, Fs, G),
+    satisfaction:satisfaire(K, G, requete(q, F), [langue_requete(LQ)], resultat(Statut, Els, _)),
+    t_harnais:preuves_de(Els, Preuves).
+hyps_t2(Ps, Hs) :- findall(H, ( member(preuve(_, _, _, _, _, Hs0), Ps), member(H, Hs0) ), Hs1), sort(Hs1, Hs).
+
+:- begin_tests(arbitrage).
+
+% --- A : une liste de clés est une disjonction, sa négation demande que CHAQUE clé soit touchée -----------------------------------------------------------
+test(a_une_clef_non_touchee_laisse_la_liste_intacte_d24) :-
+    adaptateur_historique:adapter(connaissances_essai, [langue(fr), individus(convention_cle)], K),
+    resultat_t2(K, fr, fr, [entite(e1, homme, p_1), nom(n1, e1, paul, p_2), nom(n2, e1, pierre, p_3), neg(n2)], nom(v(x), ['PIERRE', 'PAUL']), S, Ps),
+    S == etablie, hyps_t2(Ps, []).
+test(a_la_liste_et_la_disjonction_ont_le_meme_statut_et_les_memes_hypotheses) :-
+    adaptateur_historique:adapter(connaissances_essai, [langue(en), individus(convention_cle)], K),
+    Fs = [entite(e1, homme, p_1), nom(n1, e1, david, p_2), nom(n2, e1, goliath, p_3), neg(n2)],
+    resultat_t2(K, en, en, Fs, nom(v(x), ['DAVID', 'GOLIATH']), S1, P1),
+    resultat_t2(K, en, en, Fs, ou([nom(v(x), ['DAVID']), nom(v(x), ['GOLIATH'])]), S2, P2),
+    S1 == S2, S1 == etablie, hyps_t2(P1, H1), hyps_t2(P2, H2), H1 == H2.
+test(a_sans_individu_l_appui_d_une_liste_passe_par_une_cle_et_ses_hypotheses_s_ecrivent_avec_elle, [nondet]) :-
+    k_vide(K),
+    resultat_t2(K, en, en, [entite(e1, homme, p_1), nom(n1, e1, trois, p_2), neg(n1), nom(n2, e1, deux, p_3)], nom(v(y), ['DEUX', 'TROIS']), S, Ps),
+    S == etablie_sous_hypotheses, hyps_t2(Ps, Hs), Hs == [hyp(designation, designation_supposee(n2, 'DEUX', ['DEUX']))].
+
+% --- B : la prémisse d'un appui de nom est l'atome nom(R, [C]) lu dans LT --------------------------------------------------------------------------------
+% « Jésus ; pas Christ », K : Jésus = Christ, désignations closes : la prémisse nom(e1, [JESUS]) est niée de façon certaine
+test(b_la_premisse_est_niee_certainement_par_un_nom_nie_que_k_dit_le_meme_individu) :-
+    k_jcb(K), Fs = [entite(e1, homme, p_1), nom(n1, e1, jesus, p_2), nom(n2, e1, christ, p_3), neg(n2)],
+    resultat_t2(K, fr, fr, Fs, nom(v(x), ['JESUS', 'BARABBAS']), S1, _), S1 == non_certifiee,
+    resultat_t2(K, fr, fr, Fs, ou([nom(v(x), ['JESUS']), nom(v(x), ['BARABBAS'])]), S2, _), S2 == non_certifiee,
+    resultat_t2(K, fr, fr, Fs, nom(v(x), ['JESUS']), S3, _), S3 == contradictoire.
+test(b_un_alias_seulement_propose_rend_la_premisse_possiblement_niee) :-
+    k_jcb_prop(K), Fs = [entite(e1, homme, p_1), nom(n1, e1, jesus, p_2), nom(n2, e1, christ, p_3), neg(n2)],
+    resultat_t2(K, fr, fr, Fs, nom(v(x), ['JESUS', 'BARABBAS']), S, Ps),
+    S == etablie_sous_hypotheses, hyps_t2(Ps, Hs), Hs == [hyp(designation, negation_autre_designation(nom(e1, ['JESUS'])))].
+% la même clé sous une autre forme, désignation close : les deux formes désignent le même individu
+test(b_la_meme_cle_close_sous_une_autre_forme_nie_certainement_la_premisse) :-
+    k_jcb(K),
+    resultat_t2(K, fr, fr, [entite(e1, homme, p_1), nom(n1, e1, jesus, p_2), nom(n2, e1, 'Jesus', p_3), neg(n2)], nom(v(x), ['JESUS', 'BARABBAS']), S, _),
+    S == non_certifiee.
+
+% --- C : INC-5 sur le contenu des hypothèses, même occurrence comprise ; INC-6 par intersection des composantes ---------------------------------------------
+test(c_inc5_deux_individus_sans_lien_pour_une_meme_classe_ne_sont_pas_certifiables) :-
+    k_dg_ouvert(K),
+    resultat_t2(K, en, en, [entite(e1, homme, p_1), nom(n1, e1, david, p_2), nom(n2, e1, goliath, p_3)], et([nom(v(x), ['DAVID']), nom(v(x), ['GOLIATH'])]), S, _),
+    S == non_certifiee.
+% INC-5 étendue à tous les appuis de nom (c4473a2) : deux désignations closes sur des individus sans lien, pour une même classe : jamais établie
+test(c_inc5_etendue_deux_designations_closes_sans_lien_ne_sont_pas_certifiables) :-
+    k_t2(inc5_clos, [d(en, 'AAA', i1, att), x(en, 'AAA', att), d(en, 'BBB', i2, att), x(en, 'BBB', att)], K),
+    resultat_t2(K, en, en, [entite(e1, homme, p_1), nom(n1, e1, aaa, p_2), nom(n2, e1, bbb, p_3)], et([nom(v(x), ['AAA']), nom(v(x), ['BBB'])]), S, _),
+    S == non_certifiee.
+% limite : les mêmes désignations closes, mais reliées par un alias certain : un seul individu possible, établie sans hypothèse
+test(c_inc5_etendue_designations_closes_reliees_par_alias_restent_etablies) :-
+    k_t2(inc5_clos_alias, [d(en, 'AAA', i1, att), x(en, 'AAA', att), d(en, 'BBB', i2, att), x(en, 'BBB', att), a(i1, i2, att)], K),
+    resultat_t2(K, en, en, [entite(e1, homme, p_1), nom(n1, e1, aaa, p_2), nom(n2, e1, bbb, p_3)], et([nom(v(x), ['AAA']), nom(v(x), ['BBB'])]), S, Ps),
+    S == etablie, hyps_t2(Ps, []).
+% une désignation close et une supposée sur des individus sans lien : non certifiable aussi (les candidats de l'appui non supposé comptent)
+test(c_inc5_etendue_une_close_une_supposee_sans_lien_ne_sont_pas_certifiables) :-
+    k_t2(inc5_mixte, [d(en, 'AAA', i1, att), x(en, 'AAA', att), d(en, 'BBB', i2, att)], K),
+    resultat_t2(K, en, en, [entite(e1, homme, p_1), nom(n1, e1, aaa, p_2), nom(n2, e1, bbb, p_3)], et([nom(v(x), ['AAA']), nom(v(x), ['BBB'])]), S, _),
+    S == non_certifiee.
+
+% INC-6 (§ 6, « suite ») directement, sur la combinaison d'appuis : Comp(R) = intersection, sur les appuis de nom de R, des composantes d'alias de leurs candidats
+% non vides ; un appui de la clé C par la clé d'atome C a pour candidats Dom(en, C). KsA, KsB : les clés des noms (et des atomes) des appuis de A et de B
+inc6_t2(K, KsA, KsB, Violation) :-
+    findall(nom(Id, E, N, p_1), ( member(E-Ks, [e1-KsA, e2-KsB]), nth1(I, Ks, Ke), downcase_atom(Ke, N), atomic_list_concat([n, E, I], Id) ), Noms),
+    t_harnais:graphe_de(en, [entite(e1, homme, p_1), entite(e2, homme, p_2)|Noms], G),
+    in_temporary_module(M, ( satisfaction:charger(M, G), satisfaction:poser_langues(M, [langue_requete(en)]) ),
+        (   findall(r(nom(E, [Ke]), appui(Id, E, p_1, designation(Ke, x, [])), []),
+                    ( member(E-Ks, [e1-KsA, e2-KsB]), nth1(I, Ks, Ke), atomic_list_concat([n, E, I], Id) ), Choix),
+            (   satisfaction:inc6_violee(K, M, Choix, [], [e1-e2]) -> Violation = oui ; Violation = non )
+        )).
+k_inc6(M, Alias) :-
+    atom_concat(inc6_, Alias, Nom),
+    findall(a(i1, i2, att), Alias == avec_alias, As),
+    k_t2(Nom, [d(en, 'K12', i1, att), d(en, 'K12', i2, att), d(en, 'K2', i2, att), d(en, 'K1', i1, att)|As], M).
+% A suppose {i1, i2} puis {i2} ; B suppose {i2} : forcés sur i2 alors que la preuve les tient pour distincts (la réunion {i1, i2}+{i2} n'y verrait rien)
+test(c_inc6_l_intersection_force_les_deux_classes_sur_le_meme_individu) :-
+    k_inc6(K, sans_alias),
+    inc6_t2(K, ['K12', 'K2'], ['K2'], V), V == oui.
+test(c_inc6_une_intersection_vide_n_est_pas_une_violation) :-
+    k_inc6(K, sans_alias),
+    inc6_t2(K, ['K1', 'K2'], ['K2'], V), V == non.
+test(c_inc6_deux_individus_distincts_sans_alias_ne_sont_pas_une_seule_composante) :-
+    k_inc6(K, sans_alias), inc6_t2(K, ['K1'], ['K2'], V), V == non.
+test(c_inc6_deux_individus_relies_par_alias_forment_une_seule_composante) :-
+    k_inc6(K, avec_alias), inc6_t2(K, ['K1'], ['K2'], V), V == oui.
+
+% --- D : sous une désignation exhaustive (d'une source déclarée), R1 est inconditionnelle -------------------------------------------------------------------
+test(d_sous_exhaustif_designe_certain_la_designation_n_est_pas_supposee) :-
+    k_jcb(K),
+    resultat_t2(K, fr, fr, [entite(e1, homme, p_1), nom(n1, e1, jesus, p_2)], nom(v(x), ['CHRIST']), S, Ps),
+    S == etablie, hyps_t2(Ps, []), Ps = [P], liens_de_nom(P, [designation('JESUS', i_jesus, [[i_jesus, i_christ]])]).
+
+% --- F : INV-K5 à la première utilisation d'un K, une fois par signature ------------------------------------------------------------------------------
+k_inv_k5(M) :- k_t2(inv_k5, [d(en, 'A', i_a, att), d(en, 'B', i_b, att), a(i_a, i_b, att), n(i_a, i_b, src, att)], M).
+test(f_un_k_qui_viole_inv_k5_est_refuse_a_chaque_appel_jamais_un_repli) :-
+    k_inv_k5(K), t_harnais:graphe_de(en, [entite(e1, homme, p_1), nom(n1, e1, a, p_2)], G),
+    forall(between(1, 2, _),
+           catch(( satisfaction:satisfaire(K, G, requete(q, nom(v(x), ['A'])), [langue_requete(en)], _), fail ),
+                 error(k_invalide(inv_k5(I1, I2)), _), ( memberchk(I1-I2, [i_a-i_b, i_b-i_a]) ))).
+test(f_un_alias_seulement_propose_n_est_pas_une_violation) :-
+    k_t2(inv_k5_prop, [d(en, 'A', i_a, att), d(en, 'B', i_b, att), a(i_a, i_b, prop), n(i_a, i_b, src, att)], K),
+    t_harnais:graphe_de(en, [entite(e1, homme, p_1), nom(n1, e1, a, p_2)], G),
+    satisfaction:satisfaire(K, G, requete(q, nom(v(x), ['A'])), [langue_requete(en)], resultat(_, _, _)).
+
+% --- L : D26 de la distinction documentaire : les noms PORTÉS de l'une contre les candidats des noms ADMISSIBLES de l'autre -------------------------------------
+k_d26(M) :- k_t2(d26, [d(en, 'AAA', i_a, att), x(en, 'AAA', att), d(en, 'BBB', i_b, att), x(en, 'BBB', att), n(i_a, i_b, s, att),
+                       d(en, 'XXX', i_x, att), d(en, 'YYY', i_x, att)], M).
+test(l_deux_noms_portes_non_admissibles_relies_n_empechent_pas_la_distinction_documentaire) :-
+    k_d26(K),
+    Fs = [entite(e1, homme, p_1), nom(n1, e1, aaa, p_2), nom(n2, e1, xxx, p_3), enon(n2, cite(etude)),
+          entite(e2, homme, p_4), nom(n3, e2, bbb, p_5), nom(n4, e2, yyy, p_6), enon(n4, cite(etude))],
+    resultat_t2(K, en, en, Fs, et([nom(v(x), ['AAA']), nom(v(y), ['BBB']), distincts(v(x), v(y))]), S, [P]),
+    S == etablie, P = preuve(_, _, _, _, Js, _), memberchk(j(_, distincts(_, _), contrainte(documentaire(i_a, i_b, s))), Js).
+test(l_un_nom_porte_relie_a_un_candidat_admissible_de_l_autre_l_empeche) :-
+    k_t2(d26b, [d(en, 'AAA', i_a, att), x(en, 'AAA', att), d(en, 'BBB', i_b, att), x(en, 'BBB', att), n(i_a, i_b, s, att), d(en, 'ZZZ', i_a, att)], K),
+    Fs = [entite(e1, homme, p_1), nom(n1, e1, aaa, p_2), entite(e2, homme, p_4), nom(n3, e2, bbb, p_5), nom(n4, e2, zzz, p_6), enon(n4, cite(etude))],
+    resultat_t2(K, en, en, Fs, et([nom(v(x), ['AAA']), nom(v(y), ['BBB']), distincts(v(x), v(y))]), S, _),
+    S \== etablie.
+
+% --- M : le témoin documentaire = les plus petits candidats, la plus petite source certaine ------------------------------------------------------------
+test(m_le_temoin_documentaire_est_le_plus_petit_couple_de_candidats_et_la_plus_petite_source) :-
+    k_t2(temoin, [d(en, 'AAA', i_a2, att), d(en, 'AAA', i_a1, att), x(en, 'AAA', att), d(en, 'BBB', i_b, att), x(en, 'BBB', att),
+                  n(i_a1, i_b, s2, att), n(i_a1, i_b, s1, att), n(i_a2, i_b, s3, att)], K),
+    Fs = [entite(e1, homme, p_1), nom(n1, e1, aaa, p_2), entite(e2, homme, p_4), nom(n3, e2, bbb, p_5)],
+    resultat_t2(K, en, en, Fs, et([nom(v(x), ['AAA']), nom(v(y), ['BBB']), distincts(v(x), v(y))]), S, [P]),
+    S == etablie, P = preuve(_, _, _, _, Js, _), memberchk(j(_, distincts(_, _), contrainte(documentaire(i_a1, i_b, s1))), Js).
+% I0 : le plus petit individu de Dom(LT, C)
+test(m_i0_est_le_plus_petit_individu_du_domaine) :-
+    k_t2(i0, [d(en, 'AAA', i_b, att), d(en, 'AAA', i_a, att), x(en, 'AAA', att), d(en, 'QQQ', i_a, att), a(i_a, i_b, att)], K),
+    resultat_t2(K, en, en, [entite(e1, homme, p_1), nom(n1, e1, aaa, p_2)], nom(v(x), ['QQQ']), S, [P]),
+    S == etablie, liens_de_nom(P, [designation('AAA', i_a, [[i_a], [i_b, i_a]])]).
+
+:- end_tests(arbitrage).
+
+% --- D et E côté K : la source déclarée de exhaustif(designe), INV-X1, INV-X2 et INV-K4 étendu aux désignations ---------------------------------------------
+termes_exhd([relation(rd1, exhaustivite_designation, [fr, 'JESUS', [i_jesus]], redaction, ressource_externe, prov(f1, bloc(bd1), w)),
+             qualification(rd1, attestee, normal, [j4], []),
+             jugement(j4, rd1, attestee, personne(rel), redaction, p, v, d, ju, [])|T]) :- termes_t2(T).
+termes_exhd_faux([relation(rd1, exhaustivite_designation, [fr, 'JESUS', [i_jesus, i_pierre]], redaction, ressource_externe, prov(f1, bloc(bd1), w)),
+                  qualification(rd1, attestee, normal, [j4], []),
+                  jugement(j4, rd1, attestee, personne(rel), redaction, p, v, d, ju, [])|T]) :- termes_t2(T).
+
+:- begin_tests(exhaustivite_designation).
+
+test(aucune_source_declaree_aucun_exhaustif_de_designe_n_est_compile) :-
+    termes_t2(T), compile_t2(T, K), \+ member(exhaustif_designe_k(_, _, _), K),
+    \+ ( member(fondement_k(exhaustif(designe(_, _)), _), K) ).
+test(une_relation_d_exhaustivite_attestee_dont_la_liste_egale_dom_est_compilee, [nondet]) :-
+    termes_exhd(T), compile_t2(T, K),
+    memberchk(exhaustif_designe_k(fr, 'JESUS', relation(rd1)), K),
+    findall(F, member(fondement_k(exhaustif(designe(fr, 'JESUS')), F), K), [attestee(_)]),
+    \+ memberchk(exhaustif_designe_k(en, 'JESUS', _), K).
+test(une_liste_declaree_differente_de_dom_n_est_pas_compilee_inv_x2) :-
+    termes_exhd_faux(T), compile_t2(T, K), \+ member(exhaustif_designe_k(_, _, _), K).
+test(le_k_compile_avec_une_source_ne_viole_aucun_invariant) :-
+    termes_exhd(T), compile_t2(T, K), violations_t2(T, K, Vs), Vs == [].
+test(exhaustif_designe_k_est_un_foncteur_compile) :-
+    compiler:foncteurs_compiles(Fs), memberchk(exhaustif_designe_k/3, Fs).
+% INV-K4 étendu (E) : en attestees_seules, une clé dont un designe est retiré n'a aucun exhaustif(designe) visible
+test(inv_k4_un_exhaustif_de_designe_visible_sur_une_cle_dont_un_designe_est_retire_est_refuse) :-
+    termes_t2(T0), compile_t2(T0, K0),
+    exclude([F]>>( F = designe_k(fr, 'JESUS', i_jesus, _) ; F = fondement_k(designe(fr, 'JESUS', i_jesus), _) ), K0, K1),
+    violations_t2(T0, [exhaustif_designe_k(fr, 'JESUS', relation(rd1)),
+                       fondement_k(exhaustif(designe(fr, 'JESUS')), attestee(prov_k([rel(rd1)], [])))|K1], Vs),
+    violation_de(Vs, 'INV-K4').
+test(inv_x2_un_exhaustif_de_designe_dont_la_relation_declare_une_autre_liste_est_refuse) :-
+    termes_exhd_faux(T), compile_t2(T, K0),
+    violations_t2(T, [exhaustif_designe_k(fr, 'JESUS', relation(rd1)),
+                      fondement_k(exhaustif(designe(fr, 'JESUS')), attestee(prov_k([rel(rd1)], [j4])))|K0], Vs),
+    violation_de(Vs, 'INV-X2').
+
+:- end_tests(exhaustivite_designation).
+
+:- begin_tests(k_charge_exhaustivite, [setup(( termes_exhd(T), compile_t2(T, K), charger_faits_k(K) )), cleanup(vider_k)]).
+
+test(exhaustif_designe_et_son_fondement_sont_lus, [nondet]) :-
+    connaissances_k:exhaustif(designe(fr, 'JESUS')), \+ connaissances_k:exhaustif(designe(en, 'JESUS')),
+    findall(F, connaissances_k:fondement(exhaustif(designe(fr, 'JESUS')), F), [attestee(_)]).
+test(l_interface_tient_avec_exhaustif_designe) :-
+    controler_interface(connaissances_k, [], Vs), Vs == [].
+% avec une désignation certainement exhaustive d'une source déclarée, la conclusion par la chaîne d'alias n'est plus sous designation_supposee
+test(le_noyau_conclut_sans_hypothese_sous_une_designation_exhaustive_declaree, [nondet]) :-
+    conclusion_nom(connaissances_k, fr, en, jesus, 'CHRIST', Statut, [P]),
+    Statut == etablie, P = preuve(_, _, _, _, _, []).
+
+:- end_tests(k_charge_exhaustivite).

@@ -157,6 +157,10 @@ fait_visible(K, _, inclus(A, B)) :- call(K:inclus(A, B)).
 fait_visible(K, _, designe(L, C, I)) :-
     predicate_property(K:designe(_, _, _), defined),
     catch(call(K:designe(L, C, I)), error(instantiation_error, _), fail).
+% exhaustif(designe(L, C)) : de même, énumérable seulement pour un K qui le dit clés par clés
+fait_visible(K, _, exhaustif(designe(L, C))) :-
+    predicate_property(K:exhaustif(_), defined),
+    catch(call(K:exhaustif(designe(L, C))), error(instantiation_error, _), fail), nonvar(L), nonvar(C).
 fait_visible(K, _, alias(A, B)) :- predicate_property(K:alias(_, _), defined), call(K:alias(A, B)).
 fait_visible(K, _, distincts(A, B, S)) :- predicate_property(K:distincts(_, _, _), defined), call(K:distincts(A, B, S)).
 

@@ -50,8 +50,20 @@ faits_de_k(Nom, Fs) :-
     faits_de_k(Base, Fs0), exclude([X]>>memberchk(X, Retirer), Fs0, Fs1), append(Fs1, Ajouter, Fs).
 
 cas2(Id, K, G, Q, LT, LQ, Attendu) :-
-    cas_0_4:cas04(Id, 2, _, Kn, _, LT, LQ, Fs, Q, Attendu, _),
-    faits_de_k(Kn, KFs), k_t2(Kn, KFs, K), graphe_du_cas(LT, Fs, G).
+    cas_0_4:cas04(Id, 2, _, Kn, Mode, LT, LQ, Fs, Q, Attendu, _),
+    faits_de_k(Kn, KFs0), t2v_visibles(Mode, KFs0, KFs), atomic_list_concat([Kn, Mode], '_', Nk),
+    k_t2(Nk, KFs, K), graphe_du_cas(LT, Fs, G).
+
+% les faits visibles selon le mode. En attestees_seules : seuls les faits certains ; INV-K4 étendu aux désignations (docs/NOYAU_0_4.md,
+% § 6, arbitrage de la tranche 2, point E) : une clé (L, Cle) dont un designe(L, Cle, I) non certain est retiré garde ses designe
+% certains et n'a aucun exhaustif(designe(L, Cle)) visible, même certain.
+t2v_visibles(complet, Fs, Fs).
+t2v_visibles(attestees_seules, Fs, Vis) :-
+    findall(L-C, ( member(X, Fs), \+ t2v_certain(X), t2v_fait(X, designe(L, C, _)) ), A0), sort(A0, Amputees),
+    include(t2v_garde(Amputees), Fs, Vis).
+t2v_garde(Amputees, X) :- t2v_certain(X), \+ ( t2v_fait(X, exhaustif(designe(L, C))), memberchk(L-C, Amputees) ).
+t2v_certain(att(_)). t2v_certain(post(_, _)).
+t2v_fait(att(F), F). t2v_fait(prop(F), F). t2v_fait(cont(F), F). t2v_fait(post(_, F), F).
 
 % =====================================================================================================================
 % Les scénarios de tranche 2 (écrits à la main d'après le § 6)
@@ -95,6 +107,13 @@ k(dg_dawid, [att(designe(en, 'DAVID', i_david)), att(exhaustif(designe(en, 'DAVI
        att(designe(en, 'GOLIATH', i_goliath)), att(exhaustif(designe(en, 'GOLIATH'))), att(distincts(i_david, i_goliath, bible))]).
 k(ac_clos_distincts_propose, [att(designe(en, 'ABEL', i_abel)), att(exhaustif(designe(en, 'ABEL'))),
        att(designe(en, 'CAIN', i_cain)), att(exhaustif(designe(en, 'CAIN'))), prop(distincts(i_abel, i_cain, bible))]).
+% (c4473a2) variante de ac_clos_distincts_propose où les deux individus sont reliés par un alias seulement proposé : INC-5 (alias quelconques) ne
+% s'applique pas, la distinction reste seulement possible (distincts proposé), `meme` reste testé
+k(ac_clos_distincts_propose_alias_propose, [att(designe(en, 'ABEL', i_abel)), att(exhaustif(designe(en, 'ABEL'))),
+       att(designe(en, 'CAIN', i_cain)), att(exhaustif(designe(en, 'CAIN'))), prop(distincts(i_abel, i_cain, bible)), prop(alias(i_abel, i_cain))]).
+% V3 : une même clé Kq doit tenir le lien, Cibles, les hypothèses et les négations. A, P et Q ouverts ; P et A sur i_a, Q sur i_b, alias i_a-i_b proposé
+k(v3_mix, [att(designe(en, 'A', i_a)), att(designe(en, 'P', i_a)), att(designe(en, 'Q', i_b)), prop(alias(i_a, i_b))]).
+k(v3_neg, [att(designe(en, 'A', i_a)), att(designe(en, 'P', i_a)), att(exhaustif(designe(en, 'P'))), att(designe(en, 'Q', i_b)), prop(alias(i_a, i_b))]).
 k(ac_clos_distincts_atteste, [att(designe(en, 'ABEL', i_abel)), att(exhaustif(designe(en, 'ABEL'))),
        att(designe(en, 'CAIN', i_cain)), att(exhaustif(designe(en, 'CAIN'))), att(distincts(i_abel, i_cain, bible))]).
 k(ac_ouvert, [att(designe(en, 'ABEL', i_abel)), att(designe(en, 'CAIN', i_cain)), att(distincts(i_abel, i_cain, bible))]).
@@ -119,6 +138,34 @@ k(david_dawid, [att(designe(en, 'DAVID', i_david)), att(designe(en, 'DAWID', i_d
 k(dg_dawid_clos, [att(designe(en, 'DAVID', i_david)), att(exhaustif(designe(en, 'DAVID'))),
        att(designe(en, 'DAWID', i_david)), att(exhaustif(designe(en, 'DAWID'))),
        att(designe(en, 'GOLIATH', i_goliath)), att(exhaustif(designe(en, 'GOLIATH'))), att(distincts(i_david, i_goliath, bible))]).
+% arbitrage de la tranche 2 : K de Jésus, Christ et Barabbas, en anglais, désignations closes
+k(jcb, [att(designe(en, 'JESUS', i_jesus)), att(exhaustif(designe(en, 'JESUS'))),
+        att(designe(en, 'CHRIST', i_christ)), att(exhaustif(designe(en, 'CHRIST'))), att(alias(i_jesus, i_christ)),
+        att(designe(en, 'BARABBAS', i_barabbas)), att(exhaustif(designe(en, 'BARABBAS')))]).
+k(jcb_alias_propose, [att(designe(en, 'JESUS', i_jesus)), att(exhaustif(designe(en, 'JESUS'))),
+        att(designe(en, 'CHRIST', i_christ)), att(exhaustif(designe(en, 'CHRIST'))), prop(alias(i_jesus, i_christ)),
+        att(designe(en, 'BARABBAS', i_barabbas)), att(exhaustif(designe(en, 'BARABBAS')))]).
+k(pierre_paul, [att(designe(en, 'PIERRE', i_pierre)), att(exhaustif(designe(en, 'PIERRE'))),
+        att(designe(en, 'PAUL', i_paul)), att(exhaustif(designe(en, 'PAUL')))]).
+% Jésus et Christ non clos, alias attesté (INC-5 : candidats reliés)
+k(jc_ouvert_alias, [att(designe(en, 'JESUS', i_j)), att(designe(en, 'CHRIST', i_c)), att(alias(i_j, i_c))]).
+% INC-6 par intersection : A suppose {i1, i2} puis {i2}, B suppose {i3} (ou {i2}, ou {i1})
+k(inc6_inter, [att(designe(en, 'P', i1)), att(designe(en, 'P', i2)), att(designe(en, 'Q', i2)), att(designe(en, 'S', i3))]).
+k(inc6_inter_i2, [att(designe(en, 'P', i1)), att(designe(en, 'P', i2)), att(designe(en, 'Q', i2)), att(designe(en, 'S', i2))]).
+k(inc6_inter_i1, [att(designe(en, 'P', i1)), att(designe(en, 'P', i2)), att(designe(en, 'Q', i2)), att(designe(en, 'S', i1))]).
+k(trois_un, [att(designe(fr, 'TROIS', i3)), att(exhaustif(designe(fr, 'TROIS'))), att(designe(en, 'UN', i3)), post(p_exh, exhaustif(designe(en, 'UN')))]).
+k(simon, [att(designe(fr, 'PIERRE', i_ap)), att(designe(fr, 'PIERRE', i_er)), att(exhaustif(designe(fr, 'PIERRE'))),
+          att(designe(fr, 'SIMON', i_ap)), att(exhaustif(designe(fr, 'SIMON'))),
+          att(designe(fr, 'ERMITE', i_er)), att(exhaustif(designe(fr, 'ERMITE'))),
+          att(designe(fr, 'B', i_b)), att(exhaustif(designe(fr, 'B')))]).
+k(saul_ouvert, [att(designe(en, 'DAVID', i_d)), att(exhaustif(designe(en, 'DAVID'))), att(designe(en, 'GOLIATH', i_g)), att(exhaustif(designe(en, 'GOLIATH'))),
+                att(distincts(i_d, i_g, bible)), att(designe(en, 'SAUL', i_s))]).
+k(saul_clos, [att(designe(en, 'SAUL', i_s)), att(exhaustif(designe(en, 'SAUL')))]).
+k(saul_clos_deux, [att(designe(en, 'SAUL', i_s)), att(designe(en, 'SAUL', i_t)), att(exhaustif(designe(en, 'SAUL')))]).
+k(u_w_clos, [att(designe(en, 'A', i_u)), att(exhaustif(designe(en, 'A'))), att(designe(en, 'C', i_w)), att(exhaustif(designe(en, 'C')))]).
+k(u_w_clos_alias, [att(designe(en, 'A', i_u)), att(exhaustif(designe(en, 'A'))), att(designe(en, 'C', i_w)), att(exhaustif(designe(en, 'C'))), att(alias(i_u, i_w))]).
+k(u2_ab_c, [att(designe(en, 'A', i_u)), att(designe(en, 'B', i_u)), att(designe(en, 'C', i_w))]).
+k(u2_ab_c_alias, [att(designe(en, 'A', i_u)), att(designe(en, 'C', i_w)), att(alias(i_w, i_u))]).
 k(u_deux_cles, [att(designe(en, 'A', i_u)), att(designe(en, 'B', i_u))]).
 k(u_deux_individus, [att(designe(en, 'A', i_u)), att(designe(en, 'B', i_w))]).
 
@@ -191,6 +238,72 @@ sc(n7b_sans_la_negation_l_alias_propose_passe, jc_alias_propose, en, en,
    [entite(e1, homme, p_1), nom(n1, e1, jesus, p_2)],
    requete(q, nom(v(x), ['CHRIST'])), etablie_sous_hypotheses,
    [hyp(connaissance_non_attestee, connaissance(alias(i_jesus, i_christ), prov(essai), conditions(toutes, essai)))]).
+% ---- l'arbitrage de la tranche 2 (docs/NOYAU_0_4.md, § 6 réécrit) : A (liste = disjonction, D24) et E1 (prémisse niée par K) ------------
+% A : « Paul, pas Pierre » ; la liste et la disjonction ont le même statut
+sc(a1_liste_paul_pas_pierre, pierre_paul, en, en,
+   [entite(e1, homme, p_1), nom(n1, e1, paul, p_2), nom(n2, e1, pierre, p_3), neg(n2)],
+   requete(q, nom(v(x), ['PIERRE', 'PAUL'])), etablie, []).
+sc(a2_disjonction_paul_pas_pierre, pierre_paul, en, en,
+   [entite(e1, homme, p_1), nom(n1, e1, paul, p_2), nom(n2, e1, pierre, p_3), neg(n2)],
+   requete(q, ou([nom(v(x), ['PIERRE']), nom(v(x), ['PAUL'])])), etablie, []).
+% REQUALIFIÉ (point A, § 6 « Négation d'un nom »). Ancien attendu : sur K vide, « trois » nié et « deux » affirmé, nom(y,[DEUX,TROIS]) vraie
+% sous negation_autre_designation (une clé de Ks possiblement touchée suffisait) ; maintenant chaque clé de Ks doit être touchée
+% (DEUX ne l'est par rien) : l'atome est intact, et seule designation_supposee demeure.
+% REQUALIFIÉ une seconde fois (« Arbitrage de la tranche 2, suite », f87452e) : nom(X, Ks) est exactement la disjonction de ses clés, un appui passe
+% par UNE clé Kq et ses hypothèses s'écrivent avec [Kq]. ANCIEN ATTENDU : designation_supposee(n2,'DEUX',['DEUX','TROIS']).
+sc(a3_liste_partiellement_niee_k_vide, vide, en, en,
+   [entite(e1, homme, p_1), nom(n1, e1, trois, p_2), neg(n1), nom(n2, e1, deux, p_3)],
+   requete(q, nom(v(y), ['DEUX', 'TROIS'])), etablie_sous_hypotheses,
+   [hyp(designation, designation_supposee(n2, 'DEUX', ['DEUX']))]).
+% E1 : K (Jésus = Christ, désignations closes) nie la prémisse nom(e1,[JESUS]) de façon certaine : ne certifie rien
+sc(e1a_premisse_niee_par_k_liste, jcb, en, en,
+   [entite(e1, homme, p_1), nom(n1, e1, jesus, p_2), nom(n2, e1, christ, p_3), neg(n2)],
+   requete(q, nom(v(x), ['JESUS', 'BARABBAS'])), non_certifiee, sans_objet).
+sc(e1b_premisse_niee_par_k_atome, jcb, en, en,
+   [entite(e1, homme, p_1), nom(n1, e1, jesus, p_2), nom(n2, e1, christ, p_3), neg(n2)],
+   requete(q, nom(v(x), ['JESUS'])), contradictoire, sans_objet).
+sc(e1c_premisse_niee_par_k_disjonction, jcb, en, en,
+   [entite(e1, homme, p_1), nom(n1, e1, jesus, p_2), nom(n2, e1, christ, p_3), neg(n2)],
+   requete(q, ou([nom(v(x), ['JESUS']), nom(v(x), ['BARABBAS'])])), non_certifiee, sans_objet).
+% l'alias n'est que proposé : la prémisse n'est que possiblement niée
+sc(e1d_premisse_possiblement_niee, jcb_alias_propose, en, en,
+   [entite(e1, homme, p_1), nom(n1, e1, jesus, p_2), nom(n2, e1, christ, p_3), neg(n2)],
+   requete(q, nom(v(x), ['JESUS', 'BARABBAS'])), etablie_sous_hypotheses,
+   [hyp(designation, negation_autre_designation(nom(e1, ['JESUS'])))]).
+% la même clé sous une autre forme, désignation close : les deux formes désignent le même individu : niée de façon certaine
+sc(e1e_meme_cle_designation_close, jcb, en, en,
+   [entite(e1, homme, p_1), nom(n1, e1, jesus, p_2), nom(n2, e1, 'Jesus', p_3), neg(n2)],
+   requete(q, nom(v(x), ['JESUS', 'BARABBAS'])), non_certifiee, sans_objet).
+
+% ---- l'arbitrage de la tranche 2, suite (f87452e) : la liste est exactement la disjonction ; INC-6 étendue -------------------------------------
+sc(a1_liste_trois_un, trois_un, en, fr,
+   [entite(e2, homme, p_1), nom(n21, e2, trois, p_2), neg(n21), nom(n22, e2, un, p_3)], requete(q, nom(v(x), ['TROIS', 'UN'])), etablie_sous_hypotheses,
+   [hyp(designation, negation_autre_designation(nom(e2, ['TROIS'])))]).
+sc(a1_disjonction_trois_un, trois_un, en, fr,
+   [entite(e2, homme, p_1), nom(n21, e2, trois, p_2), neg(n21), nom(n22, e2, un, p_3)],
+   requete(q, ou([nom(v(x), ['TROIS']), nom(v(x), ['UN'])])), etablie_sous_hypotheses, [hyp(designation, negation_autre_designation(nom(e2, ['TROIS'])))]).
+sc(a3_liste_simon, simon, fr, fr,
+   [entite(e1, homme, p_1), nom(n1, e1, simon, p_2), nom(n2, e1, ermite, p_3), neg(n2)], requete(q, nom(v(x), ['PIERRE', 'B'])), etablie_sous_hypotheses,
+   [hyp(designation, negation_autre_designation(nom(e1, ['PIERRE'])))]).
+sc(a3_disjonction_simon, simon, fr, fr,
+   [entite(e1, homme, p_1), nom(n1, e1, simon, p_2), nom(n2, e1, ermite, p_3), neg(n2)], requete(q, ou([nom(v(x), ['PIERRE']), nom(v(x), ['B'])])),
+   etablie_sous_hypotheses, [hyp(designation, negation_autre_designation(nom(e1, ['PIERRE'])))]).
+sc(d1_inc6_atteignable, saul_ouvert, en, en,
+   [entite(e1, homme, p_1), nom(n1, e1, david, p_2), nom(n2, e1, 'Saul', p_3), nom(n3, e1, saul, p_4), neg(n3),
+    entite(e2, homme, p_5), nom(n4, e2, goliath, p_6), nom(n5, e2, 'Saul', p_7), nom(n6, e2, saul, p_8), neg(n6)],
+   requete(q, et([nom(v(x), ['SAUL']), nom(v(y), ['SAUL']), distincts(v(x), v(y))])), non_certifiee, sans_objet).
+sc(d1_temoin_documentaire, saul_ouvert, en, en,
+   [entite(e1, homme, p_1), nom(n1, e1, david, p_2), nom(n2, e1, 'Saul', p_3), nom(n3, e1, saul, p_4), neg(n3),
+    entite(e2, homme, p_5), nom(n4, e2, goliath, p_6), nom(n5, e2, 'Saul', p_7), nom(n6, e2, saul, p_8), neg(n6)],
+   requete(q, et([nom(v(x), ['DAVID']), nom(v(y), ['GOLIATH']), distincts(v(x), v(y))])), etablie, []).
+sc(d1b_identite_close_et_distinction, saul_clos, en, en,
+   [entite(e1, homme, p_1), nom(n1, e1, saul, p_2), entite(e2, homme, p_3), nom(n2, e2, saul, p_4), distinct(e1, e2)],
+   requete(q, et([nom(v(x), ['SAUL']), nom(v(y), ['SAUL']), distincts(v(x), v(y))])), non_certifiee, sans_objet).
+% (les deux entités ont des types différents : la solution est unique, sans quoi σ et son symétrique donneraient deux preuves)
+sc(d1b_deux_individus_clos, saul_clos_deux, en, en,
+   [entite(e1, homme, p_1), nom(n1, e1, saul, p_2), entite(e2, femme, p_3), nom(n2, e2, saul, p_4), distinct(e1, e2)],
+   requete(q, et([type(v(x), homme), type(v(y), femme), nom(v(x), ['SAUL']), nom(v(y), ['SAUL']), distincts(v(x), v(y))])), etablie, []).
+
 % la distinction documentaire, `meme` et `distincts`
 sc(d1a_dg_distincts, dg, en, en,
    [entite(e1, homme, p_1), nom(n1, e1, david, p_2), entite(e2, homme, p_3), nom(n2, e2, goliath, p_4)],
@@ -199,10 +312,18 @@ sc(d1b_d26_un_nom_porte_par_l_autre, dg, en, en,
    [entite(e1, homme, p_1), nom(n1, e1, david, p_2), entite(e2, homme, p_3), nom(n2, e2, goliath, p_4),
     nom(n3, e2, david, p_5), enon(n3, cite(x))],
    requete(q, et([nom(v(x), ['DAVID']), nom(v(y), ['GOLIATH']), distincts(v(x), v(y))])), inconnue, sans_objet).
-sc(d2_meme_dans_la_classe_distinction_possible, ac_clos_distincts_propose, en, en,
+% REQUALIFIÉ (c4473a2, § 6 INC-5 : « deux appuis de nom d'une même classe dont les candidats sont non vides et n'ont aucun couple relié »,
+% candidats d'un appui à désignation close : Dom(LT, C) relié à Dom(LQ, Kq)). ANCIEN SCÉNARIO : ABEL et CAIN clos vers i_abel et i_cain SANS lien, dans
+% une même classe, attendu etablie_sous_hypotheses sous negation_autre_designation(meme(X,Y)) : c'est maintenant une violation d'INC-5 (voir
+% d2_ancien_inc5_designations_closes_sans_lien, non_certifiee). NOUVEAU SCÉNARIO : les deux individus sont reliés par un alias seulement proposé
+% (alias quelconque : INC-5 ne s'applique pas), la distinction reste seulement possible (distincts proposé) : la règle de `meme` est inchangée.
+sc(d2_meme_dans_la_classe_distinction_possible, ac_clos_distincts_propose_alias_propose, en, en,
    [entite(e1, homme, p_1), nom(n1, e1, abel, p_2), nom(n2, e1, cain, p_3)],
    requete(q, et([nom(v(x), ['ABEL']), nom(v(y), ['CAIN']), meme(v(x), v(y))])), etablie_sous_hypotheses,
    [hyp(designation, negation_autre_designation(meme(v(x), v(y))))]).
+sc(d2_ancien_inc5_designations_closes_sans_lien, ac_clos_distincts_propose, en, en,
+   [entite(e1, homme, p_1), nom(n1, e1, abel, p_2), nom(n2, e1, cain, p_3)],
+   requete(q, et([nom(v(x), ['ABEL']), nom(v(y), ['CAIN']), meme(v(x), v(y))])), non_certifiee, sans_objet).
 sc(d3_meme_dans_la_classe_distinction_certaine, ac_clos_distincts_atteste, en, en,
    [entite(e1, homme, p_1), nom(n1, e1, abel, p_2), nom(n2, e1, cain, p_3)],
    requete(q, et([nom(v(x), ['ABEL']), nom(v(y), ['CAIN']), meme(v(x), v(y))])), contradictoire, sans_objet).
@@ -212,14 +333,19 @@ sc(d3b_meme_dans_la_classe_distinction_ouverte, ac_ouvert, en, en,       % dési
 sc(d4a_inc5_deux_designations_supposees_sans_individu_commun, ac_ouvert_x, en, en,
    [entite(e1, homme, p_1), nom(n1, e1, abel, p_2), nom(n2, e1, cain, p_3)],
    requete(q, et([nom(v(x), ['ABELX']), nom(v(x), ['CAINX'])])), non_certifiee, sans_objet).
-% lecture : une désignation par la clé ne retient aucun individu, donc elle ne viole pas INC-5 (la clé de chaque nom est dans Ks)
+% REQUALIFIÉ (arbitrage de la tranche 2, point C, § 6 « Les candidats retenus »). Ancien attendu : etablie_sous_hypotheses avec
+% [designation_supposee(n1,'ABEL',['ABEL']), designation_supposee(n2,'CAIN',['CAIN'])], sur la lecture « une désignation par la clé
+% ne retient aucun individu, donc elle ne viole pas INC-5 » : cette variante est écartée. Ret(O, C, Ks) ne dépend que du contenu de
+% l'hypothèse (jamais du lien cité) : ici Ret = {i_abel} et {i_cain}, sans couple relié : INC-5, non_certifiee.
 sc(d4a2_inc5_la_cle_ne_retient_aucun_individu, ac_ouvert, en, en,
    [entite(e1, homme, p_1), nom(n1, e1, abel, p_2), nom(n2, e1, cain, p_3)],
-   requete(q, et([nom(v(x), ['ABEL']), nom(v(x), ['CAIN'])])), etablie_sous_hypotheses,
-   [hyp(designation, designation_supposee(n1, 'ABEL', ['ABEL'])), hyp(designation, designation_supposee(n2, 'CAIN', ['CAIN']))]).
+   requete(q, et([nom(v(x), ['ABEL']), nom(v(x), ['CAIN'])])), non_certifiee, sans_objet).
+% REQUALIFIÉ (c4473a2, § 6 INC-5). ANCIEN ATTENDU : etablie, [] (désignations closes, aucune designation_supposee, donc aucune INC-5 sur des
+% suppositions). Raison : INC-5 porte sur TOUS les appuis de nom ; ici deux appuis de nom d'une même classe visent i_abel et i_cain, sans couple
+% relié : incompatible (non_certifiee) ; le vérificateur rejette avec `incompatibilites` (test d4b_preuve_forgee_rejetee).
 sc(d4b_inc5_designations_closes_pas_de_designation_supposee, ac_clos_aucune_distinction, en, en,
    [entite(e1, homme, p_1), nom(n1, e1, abel, p_2), nom(n2, e1, cain, p_3)],
-   requete(q, et([nom(v(x), ['ABEL']), nom(v(x), ['CAIN'])])), etablie, []).
+   requete(q, et([nom(v(x), ['ABEL']), nom(v(x), ['CAIN'])])), non_certifiee, sans_objet).
 sc(d4c_inc5_individus_relies_par_alias, ac_ouvert_x_alias, en, en,
    [entite(e1, homme, p_1), nom(n1, e1, abel, p_2), nom(n2, e1, cain, p_3)],
    requete(q, et([nom(v(x), ['ABELX']), nom(v(x), ['CAINX'])])), etablie_sous_hypotheses,
@@ -399,32 +525,60 @@ test(k_de_la_tranche_1_sans_individus) :-
     P = preuve(_, _, _, _, [j(_, _, appui(_, _, _, designation_par_cle('JESUS')))], [hyp(designation, designation_supposee(n1, 'JESUS', ['JESUS']))]),
     verifier(Mod, G, requete(q, nom(v(x), ['JESUS'])), fr, P, accepte).
 
-% INC-5 et INC-6 de la référence, appelés sur des combinaisons de candidats construites à la main
-cand_sup(O, Cle, X, I, cand(a(O), nomocc(O, Cle, [Cle], [I]), prem(nom(X, [Cle]), nom_cite(X, Cle, O), [], []),
-                           [hyp(designation, designation_supposee(O, Cle, [Cle]))])).
+% INC-5 et INC-6 de la référence, REMONTÉS AU NIVEAU PUBLIC (statut du moteur de référence, puis verdict du vérificateur sur des preuves forgées).
+% Les trois tests précédents appelaient satisfaction_reference:inc5/3 et inc6/4 sur des candidats construits à la main ; cette interface interne
+% est remplacée (inc5/2, inc6/4 lisent le graphe et K). Les propriétés sont les mêmes : une classe, deux individus sans lien : violation ; un même
+% individu, deux individus reliés, ou deux classes : compatible ; INC-6 : deux classes distinctes, un même individu : violation ; un individu
+% chacune, ou aucune contrainte distincts : compatible.
+g_inc5_une_classe(Cle1, Cle2, G) :- graphe_du_cas(en, [entite(e1, homme, p_1), nom(n1, e1, Cle1, p_2), nom(n2, e1, Cle2, p_3)], G).
+st_ref(K, G, Q, St) :- satisfaire_reference(K, G, Q, [langue_requete(en)], resultat(St, _, _)).
+% une preuve forgée à deux appuis de nom (par la clé) dans la classe e1, avec ses deux designation_supposee
+forger_inc5(K, G, Ca, Cb, P) :-
+    Js = [j([1], nom(v(x), [Ca]), appui(n1, e1, p_2, designation_par_cle(Ca))), j([2], nom(v(x), [Cb]), appui(n2, e1, p_3, designation_par_cle(Cb)))],
+    Hs = [hyp(designation, designation_supposee(n1, Ca, [Ca])), hyp(designation, designation_supposee(n2, Cb, [Cb]))],
+    forger(K, G, en, en, [v(x)-e1], Js, Hs, P).
 test(inc5_de_la_reference) :-
-    k_t2(inc56, [att(designe(en, 'A', i_u)), att(designe(en, 'B', i_u)), att(designe(en, 'C', i_w))], Mod),
-    C = ctx(Mod, [], en, en, []), S = [v(x)-e1, v(y)-e2],
-    cand_sup(n1, 'A', v(x), i_u, Ca), cand_sup(n2, 'B', v(x), i_u, Cb), cand_sup(n3, 'C', v(x), i_w, Cc), cand_sup(n4, 'C', v(y), i_w, Cd),
-    \+ satisfaction_reference:inc5(C, S, [Ca, Cc]),            % une classe, i_u et i_w : aucun individu relié
-    satisfaction_reference:inc5(C, S, [Ca, Cb]),                % une classe, i_u et i_u
-    satisfaction_reference:inc5(C, S, [Ca, Cd]).                % deux classes
+    k(u2_ab_c, F), k_t2(inc56, F, K),
+    g_inc5_une_classe(a, c, G1), Q1 = requete(q, et([nom(v(x), ['A']), nom(v(x), ['C'])])),
+    st_ref(K, G1, Q1, S1), S1 == non_certifiee,                         % une classe, i_u et i_w : aucun individu relié
+    forger_inc5(K, G1, 'A', 'C', P1), ver(K, G1, Q1, en, P1, V1), rejetee_par(V1, incompatibilites),
+    g_inc5_une_classe(a, b, G2), Q2 = requete(q, et([nom(v(x), ['A']), nom(v(x), ['B'])])),
+    st_ref(K, G2, Q2, S2), S2 == etablie_sous_hypotheses,               % une classe, i_u et i_u
+    forger_inc5(K, G2, 'A', 'B', P2), ver(K, G2, Q2, en, P2, V2), \+ rejetee_par(V2, incompatibilites),
+    graphe_du_cas(en, [entite(e1, homme, p_1), nom(n1, e1, a, p_2), entite(e2, homme, p_3), nom(n2, e2, c, p_4)], G3),
+    Q3 = requete(q, et([nom(v(x), ['A']), nom(v(y), ['C'])])),
+    st_ref(K, G3, Q3, S3), S3 == etablie_sous_hypotheses.               % deux classes
 test(inc5_individus_relies_par_alias_de_la_reference) :-
-    k_t2(inc56b, [att(designe(en, 'A', i_u)), att(designe(en, 'C', i_w)), att(alias(i_w, i_u))], Mod),
-    C = ctx(Mod, [], en, en, []), S = [v(x)-e1],
-    cand_sup(n1, 'A', v(x), i_u, Ca), cand_sup(n3, 'C', v(x), i_w, Cc),
-    satisfaction_reference:inc5(C, S, [Ca, Cc]).
+    k(u2_ab_c_alias, F), k_t2(inc56b, F, K),
+    g_inc5_une_classe(a, c, G), Q = requete(q, et([nom(v(x), ['A']), nom(v(x), ['C'])])),
+    st_ref(K, G, Q, S), S == etablie_sous_hypotheses,                   % i_u et i_w reliés par un alias
+    forger_inc5(K, G, 'A', 'C', P), ver(K, G, Q, en, P, V), \+ rejetee_par(V, incompatibilites).
 test(inc6_de_la_reference) :-
-    k_t2(inc56c, [att(designe(en, 'A', i_u)), att(designe(en, 'B', i_u)), att(designe(en, 'C', i_w))], Mod),
-    C = ctx(Mod, [], en, en, []), S = [v(x)-e1, v(y)-e2],
-    cand_sup(n1, 'A', v(x), i_u, Ca), cand_sup(n2, 'B', v(y), i_u, Cb), cand_sup(n3, 'C', v(y), i_w, Cc),
-    Jh = [[3]-j(distincts(v(x), v(y)), hypothese, [])],
-    Jd = [[3]-j(distincts(v(x), v(y)), documentaire(i_u, i_w, bible), [])],
-    \+ satisfaction_reference:inc6(C, S, [Ca, Cb], Jh),         % deux classes distinctes (supposée), un même individu retenu
-    \+ satisfaction_reference:inc6(C, S, [Ca, Cb], Jd),         % idem, distinction documentaire
-    satisfaction_reference:inc6(C, S, [Ca, Cc], Jh),            % deux individus
-    satisfaction_reference:inc6(C, S, [Ca], Jh),                % la classe y n'a aucune désignation supposée
-    satisfaction_reference:inc6(C, S, [Ca, Cb], []).            % les classes ne sont pas tenues pour distinctes
+    k(u2_ab_c, F), k_t2(inc56c, F, K),
+    graphe_du_cas(en, [entite(e1, homme, p_1), nom(n1, e1, a, p_2), entite(e2, homme, p_3), nom(n2, e2, b, p_4)], Gab),
+    % deux classes que K fait désigner i_u : la distinction n'est ni documentaire ni supposée (candidats confondus) : jamais établie
+    st_ref(K, Gab, requete(q, et([nom(v(x), ['A']), nom(v(y), ['B']), distincts(v(x), v(y))])), S1),
+    \+ memberchk(S1, [etablie, etablie_sous_hypotheses]),
+    % la même preuve forgée avec une distinction supposée (hypothèse) : rejetée par incompatibilites (INC-6)
+    Js = [j([1], nom(v(x), ['A']), appui(n1, e1, p_2, designation_par_cle('A'))), j([2], nom(v(y), ['B']), appui(n2, e2, p_4, designation_par_cle('B'))),
+          j([3], distincts(v(x), v(y)), contrainte(hypothese))],
+    Hs = [hyp(designation, designation_supposee(n1, 'A', ['A'])), hyp(designation, designation_supposee(n2, 'B', ['B'])),
+          hyp(identite, distinction_supposee(v(x), v(y), ['A'], ['B']))],
+    forger(K, Gab, en, en, [v(x)-e1, v(y)-e2], Js, Hs, P), ver(K, Gab, requete(q, et([nom(v(x), ['A']), nom(v(y), ['B']), distincts(v(x), v(y))])), en, P, V),
+    rejetee_par(V, incompatibilites),
+    % un individu chacune (i_u, i_w) : etablie_sous_hypotheses ; aucune contrainte distincts : jamais d'incompatibilité
+    graphe_du_cas(en, [entite(e1, homme, p_1), nom(n1, e1, a, p_2), entite(e2, homme, p_3), nom(n2, e2, c, p_4)], Gac),
+    st_ref(K, Gac, requete(q, et([nom(v(x), ['A']), nom(v(y), ['C']), distincts(v(x), v(y))])), S2), S2 == etablie_sous_hypotheses,
+    st_ref(K, Gab, requete(q, et([nom(v(x), ['A']), nom(v(y), ['B'])])), S3), S3 == etablie_sous_hypotheses.
+% INC-5 sur des désignations closes (l'ancien « point de contrat à confirmer » est tranché par c4473a2, § 6 INC-5 : tous les appuis de nom) :
+% deux appuis de nom d'une même classe dont des désignations closes visent deux individus sans lien : non_certifiee (la seule preuve est incompatible).
+% Limite : les mêmes individus reliés par un alias certain : etablie.
+test(inc5_analogue_designations_closes_jamais_etablie) :-
+    k(u_w_clos, F), k_t2(inc5_clos, F, K), g_inc5_une_classe(a, c, G), Q = requete(q, et([nom(v(x), ['A']), nom(v(x), ['C'])])),
+    st_ref(K, G, Q, S), S == non_certifiee.
+test(inc5_analogue_designations_closes_reliees_etablie) :-
+    k(u_w_clos_alias, F), k_t2(inc5_clos_alias, F, K), g_inc5_une_classe(a, c, G), Q = requete(q, et([nom(v(x), ['A']), nom(v(x), ['C'])])),
+    st_ref(K, G, Q, S), S == etablie.
 
 :- end_tests(t2_reference_scenarios).
 
@@ -579,7 +733,12 @@ test(inc4_un_alias_propose_tenu_pour_vrai_nie_l_atome) :-
           hyp(designation, negation_autre_designation(nom(e1, ['CHRIST']))),
           hyp(designation, negation_autre_designation(nom(e1, ['JESUS'])))],
     forger(K, G, en, en, [v(x)-e1], Js, Hs, P),
-    ver(K, G, Q, LQ, P, V), V == rejete([incompatibilites]).
+    ver(K, G, Q, LQ, P, V),
+    % REQUALIFIÉ (arbitrage de la tranche 2, E1, § 6 « La prémisse d'un appui de nom » et § 5 V6). Ancien attendu : V == rejete([incompatibilites])
+    % seule. Ici la désignation de JESUS est close : « Jesus » nié touche certainement la clé JESUS, la prémisse nom(e1,[JESUS]) est niée de
+    % façon certaine (pas_d_appui_negatif), et la négation JESUS n'est plus une négation possible (hypotheses). INC-4 reste violée et
+    % `incompatibilites` est donnée « même quand un autre contrôle échoue aussi ».
+    rejetee_par(V, incompatibilites), rejetee_par(V, pas_d_appui_negatif).
 
 % V7 : une négation certaine d'un nom est un appui négatif
 test(appui_negatif_certain_rejete) :-
@@ -649,3 +808,181 @@ test(preuve_presentee_avec_une_exhaustivite_de_moins_rejetee) :-    % une désig
     ver(K, G, Q, LQ, P, V), rejetee_par(V, hypotheses).
 
 :- end_tests(t2_verificateur_mutations).
+
+% =====================================================================================================================
+% L'arbitrage de la tranche 2 (docs/NOYAU_0_4.md, « Arbitrage de la tranche 2 », § 6 réécrit, § 5 V6) : les attendus viennent du contrat
+% =====================================================================================================================
+
+:- begin_tests(t2_arbitrage).
+
+% E1 : la prémisse d'un appui de nom, niée de façon certaine par K, ne certifie rien : une preuve qui s'en sert est rejetée (V7)
+test(e1_premisse_niee_par_k_rejetee) :-
+    sc_k_g(e1a_premisse_niee_par_k_liste, K, G, Q, LQ),
+    Js = [j([], nom(v(x), ['JESUS', 'BARABBAS']), appui(n1, e1, p_2, designation('JESUS', i_jesus, [[i_jesus]])))],
+    forger(K, G, en, en, [v(x)-e1], Js, [], P),
+    ver(K, G, Q, LQ, P, V), rejetee_par(V, pas_d_appui_negatif).
+% négatif : la prémisse seulement possiblement niée se prouve sous negation_autre_designation, et la preuve est acceptée
+test(e1_premisse_possiblement_niee_acceptee) :-
+    sc_k_g(e1d_premisse_possiblement_niee, K, G, Q, LQ),
+    Js = [j([], nom(v(x), ['JESUS', 'BARABBAS']), appui(n1, e1, p_2, designation('JESUS', i_jesus, [[i_jesus]])))],
+    Hs = [hyp(designation, negation_autre_designation(nom(e1, ['JESUS'])))],
+    forger(K, G, en, en, [v(x)-e1], Js, Hs, P),
+    ver(K, G, Q, LQ, P, V), V == accepte.
+% limite : la même preuve sans l'hypothèse de négation possible manque une hypothèse (G2)
+test(e1_premisse_possiblement_niee_sans_l_hypothese_rejetee) :-
+    sc_k_g(e1d_premisse_possiblement_niee, K, G, Q, LQ),
+    Js = [j([], nom(v(x), ['JESUS', 'BARABBAS']), appui(n1, e1, p_2, designation('JESUS', i_jesus, [[i_jesus]])))],
+    forger(K, G, en, en, [v(x)-e1], Js, [], P),
+    ver(K, G, Q, LQ, P, V), rejetee_par(V, hypotheses).
+
+% A : une liste partiellement niée sur K vide n'a aucune negation_autre_designation : en ajouter une est une hypothèse en trop
+test(a_liste_partiellement_niee_hypothese_en_trop_rejetee) :-
+    sc_k_g(a3_liste_partiellement_niee_k_vide, K, G, Q, LQ),
+    Js = [j([], nom(v(y), ['DEUX', 'TROIS']), appui(n2, e1, p_3, designation_par_cle('DEUX')))],
+    Hs = [hyp(designation, designation_supposee(n2, 'DEUX', ['DEUX'])),
+          hyp(designation, negation_autre_designation(nom(e1, ['DEUX'])))],
+    forger(K, G, en, en, [v(y)-e1], Js, Hs, P),
+    ver(K, G, Q, LQ, P, V), rejetee_par(V, hypotheses).
+test(a_liste_partiellement_niee_preuve_exacte_acceptee) :-
+    sc_k_g(a3_liste_partiellement_niee_k_vide, K, G, Q, LQ),
+    Js = [j([], nom(v(y), ['DEUX', 'TROIS']), appui(n2, e1, p_3, designation_par_cle('DEUX')))],
+    Hs = [hyp(designation, designation_supposee(n2, 'DEUX', ['DEUX']))],
+    forger(K, G, en, en, [v(y)-e1], Js, Hs, P),
+    ver(K, G, Q, LQ, P, V), V == accepte.
+
+% F : INV-K5 est une précondition de K ; le vérificateur rejette avec la raison `fondements`
+t2v_k5_faits(Fs) :- Fs = [att(designe(fr, 'X1', i_a)), att(designe(fr, 'Y1', i_b)), att(alias(i_a, i_b))].
+test(inv_k5_k_viole_rejete_par_fondements) :-
+    t2v_k5_faits(F0), g_k5(G), Q = requete(q, nom(v(x), ['Y1'])),
+    Js = [j([], nom(v(x), ['Y1']), appui(n1, e1, p_2, designation('X1', i_a, [[i_a, i_b]])))],
+    Hs = [hyp(designation, designation_supposee(n1, 'X1', ['Y1']))],
+    k_t2(k5_sain, F0, Ks), forger(Ks, G, fr, fr, [v(x)-e1], Js, Hs, Ps), ver(Ks, G, Q, fr, Ps, accepte),      % témoin : K sain
+    k_t2(k5_viole, [att(distincts(i_a, i_b, src))|F0], Kv), forger(Kv, G, fr, fr, [v(x)-e1], Js, Hs, Pv),
+    ver(Kv, G, Q, fr, Pv, V), rejetee_par(V, fondements).
+% limite : un alias seulement proposé, ou une distinction seulement proposée, n'est pas certain : K admis
+test(inv_k5_non_certain_admis) :-
+    g_k5(G), Q = requete(q, nom(v(x), ['Y1'])),
+    forall(member(Nom-Fs, [k5_alias_prop-[att(designe(fr, 'X1', i_a)), att(designe(fr, 'Y1', i_b)), prop(alias(i_a, i_b)), att(distincts(i_a, i_b, src))],
+                           k5_dist_prop-[att(designe(fr, 'X1', i_a)), att(designe(fr, 'Y1', i_b)), att(alias(i_a, i_b)), prop(distincts(i_a, i_b, src))]]),
+           (   k_t2(Nom, Fs, K), preuves_reference(K, G, Q, [langue_requete(fr)], [P|_]),
+               ver(K, G, Q, fr, P, V), \+ rejetee_par(V, fondements) )).
+g_k5(G) :- graphe_du_cas(fr, [entite(e1, homme, p_1), nom(n1, e1, x1, p_2)], G).
+
+% C : deux preuves de mêmes hypothèses et de liens différents (par la clé, ou une désignation) reçoivent la même décision sur INC-5
+test(inc5_meme_decision_quel_que_soit_le_lien_violation) :-
+    sc_k_g(d4a2_inc5_la_cle_ne_retient_aucun_individu, K, G, Q, LQ),
+    Hs = [hyp(designation, designation_supposee(n1, 'ABEL', ['ABEL'])), hyp(designation, designation_supposee(n2, 'CAIN', ['CAIN']))],
+    Ja = [j([1], nom(v(x), ['ABEL']), appui(n1, e1, p_2, designation_par_cle('ABEL'))),
+          j([2], nom(v(x), ['CAIN']), appui(n2, e1, p_3, designation_par_cle('CAIN')))],
+    Jb = [j([1], nom(v(x), ['ABEL']), appui(n1, e1, p_2, designation('ABEL', i_abel, [[i_abel]]))),
+          j([2], nom(v(x), ['CAIN']), appui(n2, e1, p_3, designation('CAIN', i_cain, [[i_cain]])))],
+    forger(K, G, en, en, [v(x)-e1], Ja, Hs, Pa), forger(K, G, en, en, [v(x)-e1], Jb, Hs, Pb),
+    ver(K, G, Q, LQ, Pa, Va), ver(K, G, Q, LQ, Pb, Vb),
+    rejetee_par(Va, incompatibilites), rejetee_par(Vb, incompatibilites).
+test(inc5_meme_decision_quel_que_soit_le_lien_compatibles) :-
+    k(jc_ouvert_alias, Fs), k_t2(jc_ouvert_alias, Fs, K),
+    graphe_du_cas(en, [entite(e1, homme, p_1), nom(n1, e1, jesus, p_2), nom(n2, e1, christ, p_3)], G),
+    Q = requete(q, et([nom(v(x), ['JESUS']), nom(v(x), ['CHRIST'])])),
+    Hs = [hyp(designation, designation_supposee(n1, 'JESUS', ['JESUS'])), hyp(designation, designation_supposee(n2, 'CHRIST', ['CHRIST']))],
+    Ja = [j([1], nom(v(x), ['JESUS']), appui(n1, e1, p_2, designation_par_cle('JESUS'))),
+          j([2], nom(v(x), ['CHRIST']), appui(n2, e1, p_3, designation_par_cle('CHRIST')))],
+    Jb = [j([1], nom(v(x), ['JESUS']), appui(n1, e1, p_2, designation('JESUS', i_j, [[i_j]]))),
+          j([2], nom(v(x), ['CHRIST']), appui(n2, e1, p_3, designation('CHRIST', i_c, [[i_c]])))],
+    forger(K, G, en, en, [v(x)-e1], Ja, Hs, Pa), forger(K, G, en, en, [v(x)-e1], Jb, Hs, Pb),
+    ver(K, G, Q, en, Pa, Va), ver(K, G, Q, en, Pb, Vb),
+    \+ rejetee_par(Va, incompatibilites), \+ rejetee_par(Vb, incompatibilites).
+
+% C : INC-6 par intersection des composantes. A suppose {i1, i2} puis {i2}, B suppose {i2} : A et B sont forcés sur i2 alors que la preuve
+% les tient pour distincts (la lecture « union » ne le voit pas). B suppose {i3} : aucune violation. B suppose {i1} : A est forcé sur i2, B sur
+% i1, deux composantes : aucune violation.
+g_inc6_inter(G) :-
+    graphe_du_cas(en, [entite(e1, homme, p_1), nom(n1, e1, p, p_2), nom(n2, e1, q, p_3), entite(e2, homme, p_4), nom(n3, e2, s, p_5)], G).
+q_inc6_inter(requete(q, et([nom(v(x), ['P']), nom(v(x), ['Q']), nom(v(y), ['S']), distincts(v(x), v(y))]))).
+t2v_subst(Old, New, T0, T) :-
+    (   T0 == Old -> T = New
+    ;   compound(T0) -> T0 =.. [F|As0], maplist(t2v_subst(Old, New), As0, As), T =.. [F|As]
+    ;   T = T0 ).
+inc6_inter_preuve(KB, K, G, Q, P) :-
+    k(inc6_inter, F0), k_t2(inc6_inter, F0, K0), g_inc6_inter(G), q_inc6_inter(Q),
+    preuves_reference(K0, G, Q, [langue_requete(en)], [preuve(I, [N, _, Gr, L], R, S, J0, H0)|_]),
+    k(KB, FB), k_t2(KB, FB, K), K:version(Vk),
+    (   KB == inc6_inter -> J = J0
+    ;   KB == inc6_inter_i2 -> t2v_subst(i3, i2, J0, J)
+    ;   KB == inc6_inter_i1 -> t2v_subst(i3, i1, J0, J)
+    ),
+    P = preuve(I, [N, connaissances(Vk), Gr, L], R, S, J, H0).
+test(inc6_intersection_violee_rejetee) :-
+    inc6_inter_preuve(inc6_inter_i2, K, G, Q, P),
+    ver(K, G, Q, en, P, V), rejetee_par(V, incompatibilites).
+test(inc6_temoin_b_suppose_i3_accepte) :-
+    inc6_inter_preuve(inc6_inter, K, G, Q, P),
+    ver(K, G, Q, en, P, V), V == accepte.
+test(inc6_deux_composantes_pas_de_violation) :-
+    inc6_inter_preuve(inc6_inter_i1, K, G, Q, P),
+    ver(K, G, Q, en, P, V), \+ rejetee_par(V, incompatibilites).
+
+% INC-6 étendue (§ 6, « Arbitrage de la tranche 2, suite ») : la contrainte distincts n'est justifiée NI par documentaire NI par distinction_supposee
+% (distinction établie par le texte) ; les appuis sont à désignation close (aucune designation_supposee) : une preuve forgée est rejetée
+test(inc6_etendue_d1b_preuve_forgee_rejetee) :-
+    sc_k_g(d1b_identite_close_et_distinction, K, G, Q, LQ),
+    Js = [j([1], nom(v(x), ['SAUL']), appui(n1, e1, p_2, designation('SAUL', i_s, [[i_s]]))),
+          j([2], nom(v(y), ['SAUL']), appui(n2, e2, p_4, designation('SAUL', i_s, [[i_s]]))),
+          j([3], distincts(v(x), v(y)), contrainte(etablie(distinct(e1, e2))))],
+    forger(K, G, en, en, [v(x)-e1, v(y)-e2], Js, [], P),
+    ver(K, G, Q, LQ, P, V), rejetee_par(V, incompatibilites).
+% limite : deux individus clos sous Saul : la preuve du moteur de référence est acceptée, sans incompatibilité (deux composantes)
+test(inc6_etendue_deux_individus_clos_preuve_acceptee) :-
+    preuve_de(sc(d1b_deux_individus_clos), K, G, Q, LQ, P), ver(K, G, Q, LQ, P, V), V == accepte.
+
+% c4473a2 : INC-5 porte sur tous les appuis de nom ; deux appuis à désignation close vers deux individus sans lien : preuve forgée rejetée
+test(d4b_preuve_forgee_rejetee) :-
+    sc_k_g(d4b_inc5_designations_closes_pas_de_designation_supposee, K, G, Q, LQ),
+    Js = [j([1], nom(v(x), ['ABEL']), appui(n1, e1, p_2, designation('ABEL', i_abel, [[i_abel]]))),
+          j([2], nom(v(x), ['CAIN']), appui(n2, e1, p_3, designation('CAIN', i_cain, [[i_cain]])))],
+    forger(K, G, en, en, [v(x)-e1], Js, [], P),
+    ver(K, G, Q, LQ, P, V), rejetee_par(V, incompatibilites).
+test(d2_ancien_scenario_preuve_forgee_rejetee) :-
+    sc_k_g(d2_ancien_inc5_designations_closes_sans_lien, K, G, Q, LQ),
+    Js = [j([1], nom(v(x), ['ABEL']), appui(n1, e1, p_2, designation('ABEL', i_abel, [[i_abel]]))),
+          j([2], nom(v(y), ['CAIN']), appui(n2, e1, p_3, designation('CAIN', i_cain, [[i_cain]]))),
+          j([3], meme(v(x), v(y)), contrainte(egalite))],
+    Hs = [hyp(designation, negation_autre_designation(meme(v(x), v(y))))],
+    forger(K, G, en, en, [v(x)-e1, v(y)-e1], Js, Hs, P),
+    ver(K, G, Q, LQ, P, V), rejetee_par(V, incompatibilites).
+
+% V3 (§ 5, « Arbitrage de la tranche 2, suite ») : pour nom(X, Ks), le lien est valable s'il existe UNE clé Kq pour laquelle le lien, Cibles = Dom(LQ, Kq),
+% les hypothèses exactes et les négations conviennent toutes ensemble. Deux clés qui satisferaient chacune un contrôle séparément, aucune tous : rejet.
+v3_graphe(G) :- graphe_du_cas(en, [entite(e1, homme, p_1), nom(n1, e1, a, p_2)], G).
+v3_q(requete(q, nom(v(x), ['P', 'Q']))).
+v3_lien_p(designation('A', i_a, [[i_a]])).
+v3_lien_q(designation('A', i_a, [[i_a, i_b]])).
+v3_hyps_p([hyp(designation, designation_supposee(n1, 'A', ['P']))]).
+v3_hyps_q([hyp(designation, designation_supposee(n1, 'A', ['Q'])),
+           hyp(connaissance_non_attestee, connaissance(alias(i_a, i_b), prov(essai), conditions(toutes, essai)))]).
+v3_preuve(Lien, Hs, K, G, Q, P) :-
+    k(v3_mix, F), k_t2(v3_mix, F, K), v3_graphe(G), v3_q(Q),
+    forger(K, G, en, en, [v(x)-e1], [j([], nom(v(x), ['P', 'Q']), appui(n1, e1, p_2, Lien))], Hs, P).
+% témoins : chacune des deux clés, prise entièrement, est acceptée
+test(v3_une_cle_entiere_acceptee) :-
+    forall(member(Lien-Hs, [designation('A', i_a, [[i_a]])-[hyp(designation, designation_supposee(n1, 'A', ['P']))],
+                            designation('A', i_a, [[i_a, i_b]])-[hyp(designation, designation_supposee(n1, 'A', ['Q'])),
+                                 hyp(connaissance_non_attestee, connaissance(alias(i_a, i_b), prov(essai), conditions(toutes, essai)))]]),
+           ( v3_preuve(Lien, Hs, K, G, Q, P), ver(K, G, Q, en, P, V), V == accepte )).
+% le lien de la clé P avec les hypothèses de la clé Q, et le lien de la clé Q avec les hypothèses de la clé P : rejetés
+test(v3_lien_d_une_cle_hypotheses_de_l_autre_rejete) :-
+    v3_lien_p(LP), v3_hyps_q(HQ), v3_lien_q(LQ), v3_hyps_p(HP),
+    forall(member(Lien-Hs, [LP-HQ, LQ-HP]),
+           ( v3_preuve(Lien, Hs, K, G, Q, P), ver(K, G, Q, en, P, V), V = rejete(Rs), Rs \== [] )).
+% négations : la clé P est certainement touchée par « p » nié (P clos sur i_a) ; la clé Q ne l'est pas. Le lien et les hypothèses de la clé Q sont acceptés
+% (preuve du moteur de référence), le lien de la clé P avec les hypothèses de la clé Q est rejeté
+test(v3_negation_certaine_de_la_cle_du_lien_rejete) :-
+    k(v3_neg, F), k_t2(v3_neg, F, K),
+    graphe_du_cas(en, [entite(e1, homme, p_1), nom(n1, e1, a, p_2), nom(n2, e1, p, p_3), neg(n2)], G), v3_q(Q),
+    preuves_reference(K, G, Q, [langue_requete(en)], [P0|_]),
+    ver(K, G, Q, en, P0, V0), V0 == accepte,
+    P0 = preuve(I, Vs, R, S, [j(C, A, appui(As, E, Ps, Lien0))], Hs),
+    Lien0 = designation('A', i_a, [[i_a, i_b]]),
+    P = preuve(I, Vs, R, S, [j(C, A, appui(As, E, Ps, designation('A', i_a, [[i_a]])))], Hs),
+    ver(K, G, Q, en, P, V), V = rejete(Rs), Rs \== [].
+
+:- end_tests(t2_arbitrage).

@@ -669,6 +669,8 @@ ecrire_rapport(S, Cfg, KTermes, Annexes, AnomaliesH, Violations, Manifeste) :-
     format(S, '  postulats retenus avec une clé retenue : ~d~n', [PostRet]),
     compte(compiler_exhaustifs, NExh), compte(compiler_exhaustivites_non_conformes, NExhNC),
     format(S, '  exhaustifs compilés : ~d (déclarations non conformes à l inventaire, INV-X2 : ~d)~n', [NExh, NExhNC]),
+    compte(compiler_exhaustifs_designation, NExhD), compte(compiler_exhaustivites_designation_non_conformes, NExhDNC),
+    format(S, '  exhaustifs de désignation compilés (source déclarée seulement, NOYAU_0_4.md, § 6) : ~d (déclarations non conformes à Dom(L, Cle), INV-X2 : ~d)~n', [NExhD, NExhDNC]),
     findall(Fo, member(fondement_k(_, Fo), KTermes), Fos),
     forall(member(Cl, [attestee, postulat, connaissance_non_attestee, connaissance_contestee]),
            ( aggregate_all(count, ( member(Fo, Fos), fondement_classe(Fo, Cl) ), NFo), format(S, '  fondements ~w : ~d~n', [Cl, NFo]) )),

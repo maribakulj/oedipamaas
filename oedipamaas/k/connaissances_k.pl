@@ -63,7 +63,7 @@
 :- use_module(cle_noyau, []).
 
 :- dynamic dossier_charge/1, k_version/1, k_mode/1, k_usage/1, k_manifeste/1,
-           k_perimetre/1, n_sens/4, n_concept/1, n_inclus/4, n_designe/3, n_alias/2, n_distincts/3, n_sans_appui/6, n_qualif/3, n_hdoc/2,
+           k_perimetre/1, n_sens/4, n_concept/1, n_inclus/4, n_designe/3, n_exhd/2, n_alias/2, n_distincts/3, n_sans_appui/6, n_qualif/3, n_hdoc/2,
            n_dist_ind/5, n_ambigue/3, n_retenu/5, n_exh/3, n_fond/2, n_lexique_partiel/1.
 
 % Le mémo des clés d'un mot (cles_du_mot/2) est rempli à la demande, pendant les requêtes : il vit dans un module à part,
@@ -104,7 +104,7 @@ charger(Dossier) :-
     retractall(dossier_charge(_)), retractall(k_version(_)), retractall(k_mode(_)), retractall(k_usage(_)),
     retractall(k_manifeste(_)),
     retractall(k_perimetre(_)), retractall(n_sens(_, _, _, _)), retractall(n_concept(_)), retractall(n_exh(_, _, _)), retractall(n_fond(_, _)),
-    retractall(n_inclus(_, _, _, _)), retractall(n_designe(_, _, _)), retractall(n_alias(_, _)),
+    retractall(n_inclus(_, _, _, _)), retractall(n_designe(_, _, _)), retractall(n_exhd(_, _)), retractall(n_alias(_, _)),
     retractall(n_distincts(_, _, _)), retractall(n_sans_appui(_, _, _, _, _, _)), retractall(n_qualif(_, _, _)),
     retractall(n_hdoc(_, _)), retractall(n_dist_ind(_, _, _, _, _)), retractall(n_ambigue(_, _, _)),
     retractall(n_retenu(_, _, _, _, _)), retractall(n_lexique_partiel(_)), retractall(connaissances_k_memo:cache_cle(_, _)),
@@ -246,6 +246,7 @@ poser(exhaustif_k(L, Cat, Cle, _)) :- !,
 poser(fondement_k(Fait, F)) :- !, fait_du_noyau(Fait, Fait1), assertz(n_fond(Fait1, F)).
 poser(inclusion_k(A, B, Regle, Rel, Prov)) :- !,
     noeud(A, NA), noeud(B, NB), poser_noeud(NA), poser_noeud(NB), assertz(n_inclus(NA, NB, Regle, Rel-Prov)).
+poser(exhaustif_designe_k(L, C, _)) :- !, ( n_exhd(L, C) -> true ; assertz(n_exhd(L, C)) ).
 poser(designe_k(L, C, I, _)) :- !, ( n_designe(L, C, I) -> true ; assertz(n_designe(L, C, I)) ).
 poser(alias_k(I1, I2, _, _, _)) :- !, ( n_alias(I1, I2) -> true ; assertz(n_alias(I1, I2)) ).
 poser(distincts_k(I1, I2, Src, _, _)) :- !, ( n_distincts(I1, I2, Src) -> true ; assertz(n_distincts(I1, I2, Src)) ).
@@ -311,6 +312,10 @@ exhaustif(sens(L, Cat, W)) :-
     cles_du_mot(W, Cles),
     member(Cle, Cles), n_exh(L, Cat, Cle), !.
 
+% exhaustif(designe(L, Cle)) : l'ensemble des individus de Dom(L, Cle) est complet (§ 6, P5) ; d'une source déclarée seulement (relation `exhaustivite_designation`
+% ou postulat du K nommé, jamais l'importation) ; aucune n'est déclarée à ce jour
+exhaustif(designe(L, C)) :- ensure, n_exhd(L, C).
+
 %!  fondement(+Fait, -Fondement)  exactement une solution pour un fait visible ; échoue sinon
 fondement(sens(L, Cat, W, N), F) :- !,
     ensure, atom(W), langue_categorie(L, Cat), cles_du_mot(W, Cles),
@@ -318,6 +323,7 @@ fondement(sens(L, Cat, W, N), F) :- !,
 fondement(exhaustif(sens(L, Cat, W)), F) :- !,
     ensure, atom(W), langue_categorie(L, Cat), cles_du_mot(W, Cles),
     findall(F1, ( member(Cle, Cles), n_fond(exhaustif(sens(L, Cat, Cle)), F1) ), Fs0), sort(Fs0, Fs), fusion_fondements(Fs, F).
+fondement(exhaustif(designe(L, C)), F) :- !, ensure, n_fond(exhaustif(designe(L, C)), F).
 fondement(designe(L, C, I), F) :- !, ensure, n_fond(designe(L, C, I), F).
 fondement(alias(I1, I2), F) :- !, ensure, n_fond(alias(I1, I2), F).
 fondement(distincts(I1, I2, S), F) :- !, ensure, n_fond(distincts(I1, I2, S), F).

@@ -123,7 +123,11 @@ invisibles ne suffit pas : un mot qui a un sens attesté et d'autres sens propos
 4. **Les individus, leurs alias et leurs distinctions portent sur des identifiants (tranche 2, NOYAU_0_4.md, § 6).** `designe_k(Langue, Cle, Individu, Source)` est tiré de
    `individu(Id, Source, Noms)` pour chaque nom et chaque langue traitée (`protocole:langues/1`), de fondement `attestee` citant l'individu ; `alias_k` et `distincts_k` portent sur
    les identifiants, chacun avec son fondement, **sans plus de filtre par clé ambiguë** : `cle_ambigue_k(Cle, Individus, Causes)` (`individus_de_k`, `lemme(Ressource)`) n'est
-   plus qu'un rapport. Aucun `exhaustif(designe(L, Cle))` n'est compilé (le contrat ne déclare aucune source d'une telle clôture) : un K compilé laisse la désignation supposée.
+   plus qu'un rapport. `exhaustif(designe(L, Cle))` (`exhaustif_designe_k/3`) n'est compilé que d'une source déclarée : une relation d'espèce `exhaustivite_designation` `[L, Cle, ListeDesIndividus]`
+   (`config(relation_exhaustivite_designation, rd(Etiquette, L, Cle, Individus))`, jugée comme toute relation) ou un postulat du K nommé ; jamais l'importation d'une ressource ni le seul
+   fait qu'un individu est nommé. INV-X2 : la liste égale Dom(L, Cle) compilé ; INV-X1 : un exhaustif attesté n'a que des individus attestés ; INV-K4 étendu : en `attestees_seules`, une
+   clé dont un `designe` est retiré n'a aucun `exhaustif(designe)` visible. Aucune source n'est déclarée à ce jour (le choix d'une source en production revient à la propriétaire, P-1) : rien n'est
+   émis sur les K actuels, et un K compilé laisse la désignation supposée.
    INV-K5 : aucun alias certain entre deux individus certainement distincts.
 5. **La langue d'une lexicalisation est gardée** (`lexicalisation_k/7`), et l'inventaire est **par langue** (E1, NOYAU_0_4.md) : l'union des langues de 0.3 est
    abandonnée. Le rapport compte, par langue, les retenus et les (langue, clé) que E1 libère.

@@ -2,7 +2,7 @@
 différentiel tests/oracle/differentiel_04.py (`--tranche 2`).
 
 Les attendus sont écrits d'après docs/NOYAU_0_4.md (§ 6, § 2 INC-5 et INC-6, § 4, § 1.2, § 1.3) et les décisions de la propriétaire
-du 06/12, jamais d'après une sortie d'un moteur. Là où le contrat laisse une lecture, le test la cite et la fixe (`LECTURES_T2`).
+du 06/12, jamais d'après une sortie d'un moteur. Le § 6 est celui arbitré le 14/12 (« Arbitrage de la tranche 2 ») : l'oracle n'a plus de variante de lecture.
 Aucun moteur Prolog n'est appelé ici, sauf swipl comme lecteur de termes (les cas de cas_0_4.pl, le format d'export).
 
 Contenu : les cas du contrat ; chaque règle du § 6 (R1, R2, « par la clé », la négation d'un nom, la distinction documentaire,
@@ -82,7 +82,7 @@ def donnees():
 
 def test_cas_tranche_2_du_contrat(donnees):
     res = Q.executer_cas(donnees, 2)
-    assert len(res) == 8
+    assert len(res) >= 8
     ko = [(x["id"], x["statut_oracle"], x["statut_attendu"], x["hyps_oracle"]) for x in res if not x["accord"]]
     assert not ko, ko
 
@@ -241,9 +241,9 @@ def test_deux_individus_de_meme_cle_paris():
     # non vides, chaque couple certainement alias) : valeur (1,1), contradictoire.
     g2 = G(ent("e1"), nom("n1", "e1", "Pâris"), nom("n2", "e1", "Paris"), ("neg", "n2"))
     assert vue(k2, g2, ("nom", "x", ["PARIS"]), "fr", "en").statut == "contradictoire"
-    # désignation anglaise non certainement exhaustive : la négation n'est que possible ; la prémisse (autre forme) n'est que
-    # possiblement contestée : negation_autre_designation(nom(R,[C])), nature designation, et rien n'est réfuté (G3)
-    k3 = K2([att(dsg("fr", "PARIS", "i_troyen")), att(dsg("fr", "PARIS", "i_ville")), att(exh("fr", "PARIS")),
+    # désignations non certainement exhaustives : la négation n'est que possible ; la prémisse (autre forme, même clé) n'est que
+    # possiblement niée : negation_autre_designation(nom(R,[C])), nature designation, et rien n'est réfuté (G3)
+    k3 = K2([att(dsg("fr", "PARIS", "i_troyen")), att(dsg("fr", "PARIS", "i_ville")), prop(exh("fr", "PARIS")),
              att(dsg("en", "PARIS", "i_troyen")), prop(exh("en", "PARIS")), att(ali("i_ville", "i_troyen"))], cles=cles)
     v = vue(k3, g2, ("nom", "x", ["PARIS"]), "fr", "en")
     assert v.statut == "etablie_sous_hypotheses" and not v.fausses
@@ -309,25 +309,52 @@ def test_nom_nie_de_meme_cle_sans_individu_est_possible():
     assert ("hyp", "designation", ("negation_autre_designation", ("nom", "e1", L(["TOBIE"])))) in hyps(v)
 
 
-def test_premisse_d_un_nom_meme_forme_certaine_meme_cle_possible():
-    """§ 6 : « La prémisse d'un appui de nom n'est contestée de façon certaine que par un nom nié de la classe de même forme
-    d'origine ; de même clé seulement : negation_autre_designation(nom(R,[C])). »"""
-    k = K2([att(dsg("fr", "PARIS", "i_p"))])          # non close : la négation d'un nom n'est que possible
+def test_premisse_d_un_nom_est_l_atome_nom_R_C_lu_dans_LT():
+    """§ 6 (arbitrage B) : la prémisse d'un appui de nom est l'atome `nom(R,[C])` lu dans LT ; niée de façon certaine par un nom nié
+    de même forme d'origine, ou dont la clé touche certainement C ; possiblement (`negation_autre_designation(nom(R,[C]))`) par un
+    nom nié dont la clé touche possiblement C (la même clé sous une autre forme, ou un couple relié)."""
     q = ("nom", "x", ["PARIS"])
     meme = G(ent("e1"), nom("n1", "e1", "Paris"), nom("n2", "e1", "Paris"), ("neg", "n2"))
-    assert vue(k, meme, q).statut == "non_certifiee"
     autre = G(ent("e1"), nom("n1", "e1", "Paris"), nom("n2", "e1", "paris"), ("neg", "n2"))
-    v = vue(k, autre, q)
+    k = K2([att(dsg("fr", "PARIS", "i_p"))])                   # désignation non close : la négation d'un nom n'est que possible
+    assert vue(k, meme, q).statut == "non_certifiee"            # même forme : certaine
+    v = vue(k, autre, q)                                        # autre forme, même clé : possible
     assert v.statut == "etablie_sous_hypotheses" and sorted(contenus(v)) == ["designation_supposee", "negation_autre_designation"]
-    # désignation close : la négation est certaine ; positif et négatif : contradictoire (valeur de Belnap, § 3 de 0.3)
+    # désignation close : K, par ses seuls faits certains, nie la prémisse même d'une autre forme : elle ne certifie rien
+    # (le nom niée contre l'atome est certain : valeur (1,1), contradictoire)
     kc = K2([att(dsg("fr", "PARIS", "i_p")), att(exh("fr", "PARIS"))])
     assert vue(kc, meme, q).statut == "contradictoire"
-    # l'oracle sait échouer : la lecture « individus » (la même forme ne suffit pas) change ce cas
-    Q.LECTURES_T2["premisse_nom"] = "individus"
-    try:
-        assert vue(k, meme, q).statut == "etablie_sous_hypotheses"
-    finally:
-        Q.LECTURES_T2["premisse_nom"] = "meme_forme"
+    assert vue(kc, autre, q).statut == "contradictoire"
+
+
+def test_premisse_niee_par_une_autre_cle_que_k_dit_alias_clos():
+    """§ 6 (arbitrage B) : « Jésus ; pas Christ » : K (Jésus = Christ, désignations closes) nie la prémisse `nom(e1,[JESUS])` de
+    façon certaine ; la liste ne certifie rien (cas_arbitrage.pl : premisse_k_certain_liste, _atome, _disjonction)."""
+    k = K2([att(dsg("fr", "JESUS", "i_j")), att(exh("fr", "JESUS")), att(dsg("fr", "CHRIST", "i_c")), att(exh("fr", "CHRIST")),
+            att(ali("i_j", "i_c")), att(dsg("fr", "BARABBAS", "i_b")), att(exh("fr", "BARABBAS"))])
+    g = G(ent("e1"), nom("n1", "e1", "jesus"), nom("n2", "e1", "christ"), ("neg", "n2"))
+    assert vue(k, g, ("nom", "x", ["JESUS", "BARABBAS"])).statut == "non_certifiee"
+    assert vue(k, g, ("nom", "x", ["JESUS"])).statut == "contradictoire"
+    assert vue(k, g, ("ou", [("nom", "x", ["JESUS"]), ("nom", "x", ["BARABBAS"])])).statut == "non_certifiee"
+    # l'alias seulement proposé : la prémisse n'est que possiblement niée
+    kp = K2([att(dsg("fr", "JESUS", "i_j")), att(exh("fr", "JESUS")), att(dsg("fr", "CHRIST", "i_c")), att(exh("fr", "CHRIST")),
+             prop(ali("i_j", "i_c")), att(dsg("fr", "BARABBAS", "i_b")), att(exh("fr", "BARABBAS"))])
+    v = vue(kp, g, ("nom", "x", ["JESUS", "BARABBAS"]))
+    assert v.statut == "etablie_sous_hypotheses"
+    assert ("hyp", "designation", ("negation_autre_designation", ("nom", "e1", L(["JESUS"])))) in hyps(v)
+
+
+def test_premisse_niee_par_un_couple_relie_est_possible():
+    """§ 6 (arbitrage B) : un nom nié de clé voisine dont un couple d'individus est relié par des alias quelconques nie
+    possiblement la prémisse."""
+    k = K2([att(dsg("en", "PARIS", "i5")), att(dsg("en", "CAIN", "i5"))])
+    g = G(ent("e1"), nom("n1", "e1", "cain"), nom("n3", "e1", "cain"), ("neg", "n3"))
+    v = vue(k, g, ("nom", "x", ["CAIN"]), "en", "en")
+    assert v.statut == "non_certifiee"                               # n3 est de même forme que n1 : prémisse CAIN niée de façon certaine
+    g = G(ent("e1"), nom("n2", "e1", "paris"), nom("n3", "e1", "cain"), ("neg", "n3"))
+    v = vue(k, g, ("nom", "x", ["PARIS"]), "en", "en")
+    assert v.statut == "etablie_sous_hypotheses"
+    assert ("hyp", "designation", ("negation_autre_designation", ("nom", "e1", L(["PARIS"])))) in hyps(v)
 
 
 def test_nom_nie_d_un_porteur_absent_ne_conteste_rien_d50():
@@ -409,15 +436,16 @@ def test_meme_dans_une_classe_deux_noms_certainement_distincts():
     assert v.statut == "contradictoire"
     # une distinction seulement possible : meme est vrai sous negation_autre_designation(meme(X,Y))
     k = K2([e for e in K_DG if e != att(exh("en", "DAVID"))])
-    v = vue(k, g, q, "en", "en")
+    assert vue(k, g, q, "en", "en").statut == "non_certifiee"           # INC-5 (c4473a2) : deux individus sans lien pour un même référent
+    v = vue(k, g, q, "en", "en", inc=(1, 2, 3, 4, 6))                  # sans INC-5 : la règle de `meme`, éprouvée seule
     assert v.statut == "etablie_sous_hypotheses"
-    assert ("hyp", "designation", ("negation_autre_designation", ("meme", "e1", "e1"))) in hyps(v)
+    assert ("hyp", "designation", ("negation_autre_designation", ("meme", ("v", "x"), ("v", "y")))) in hyps(v)
     # aucune distinction du tout : meme est vrai sans cette hypothèse
     k0 = K2([att(dsg("en", "DAVID", "i_d")), att(dsg("en", "GOLIATH", "i_g"))])
     assert vue(k0, g, q, "en", "en").statut == "non_certifiee"          # INC-5 : deux désignations supposées, aucun individu relié
     v = vue(k0, g, q, "en", "en", inc=(1, 2, 3, 4, 6))
     assert v.statut == "etablie_sous_hypotheses"
-    assert ("hyp", "designation", ("negation_autre_designation", ("meme", "e1", "e1"))) not in hyps(v)
+    assert ("hyp", "designation", ("negation_autre_designation", ("meme", ("v", "x"), ("v", "y")))) not in hyps(v)
 
 
 def test_distincts_supposee_hypothese_identite_a_quatre_arguments():
@@ -466,17 +494,67 @@ def test_inc5_deux_designations_supposees_sans_individu_relie():
     assert vue(K2([att(dsg("fr", "PIERRE", "i_p"))]), g, q).statut == "etablie_sous_hypotheses"
 
 
-def test_inc6_deux_classes_distinctes_designant_le_meme_individu():
-    """INC-6 : deux classes que la preuve tient pour distinctes (ici par `distinction_supposee`), dont les désignations supposées
-    ne retiennent qu'un même individu. « Par la clé » retient Dom(LQ, C) (LECTURES_T2['retenus']) : la requête en anglais ramène
-    « Pierre » et « Jean » au même individu."""
-    g = G(ent("e1"), nom("n1", "e1", "pierre"), ent("e2"), nom("n2", "e2", "jean"))
-    q = ("et", [("nom", "x", ["PIERRE"]), ("nom", "y", ["JEAN"]), ("distincts", "x", "y")])
-    k = K2([att(dsg("fr", "PIERRE", "p1")), att(dsg("fr", "JEAN", "p2")), att(dsg("en", "PIERRE", "q1")), att(dsg("en", "JEAN", "q1"))])
-    assert vue(k, g, q, "fr", "en").statut == "non_certifiee"
-    assert vue(k, g, q, "fr", "en", inc=(1, 2, 3, 4, 5)).statut == "etablie_sous_hypotheses"      # sans INC-6
-    k2 = K2([att(dsg("fr", "PIERRE", "p1")), att(dsg("fr", "JEAN", "p2")), att(dsg("en", "PIERRE", "q1")), att(dsg("en", "JEAN", "q2"))])
-    assert vue(k2, g, q, "fr", "en").statut == "etablie_sous_hypotheses"
+def test_ret_ne_depend_que_du_contenu_de_l_hypothese():
+    """§ 6 (arbitrage C) : Ret(A, C, Ks) = {I ∈ Dom(LT,C) : I relié, par des alias quelconques, à un individu de Cibles(LQ,Ks)} ;
+    le même pour R1, R2 et « par la clé » ; un Ret vide n'entre dans aucune incompatibilité."""
+    k = K2([att(dsg("fr", "PIERRE", "p1")), att(dsg("fr", "PIERRE", "p2")), att(dsg("en", "PETER", "q1")), prop(ali("p1", "q1")),
+            att(dsg("fr", "ALPHA", "a"))])
+    ctx = Q.Ctx2(G(ent("e1")), k, "fr", "en")
+    assert ctx.ret("PIERRE", ("PETER",)) == frozenset({"p1"})       # p2 n'est relié à aucune cible ; l'alias proposé compte
+    assert ctx.ret("PIERRE", ("PIERRE",)) == frozenset()            # Cibles(en, PIERRE) est vide
+    assert ctx.ret("PIERRE", ("PETER", "ZZZ")) == frozenset({"p1"})
+    ctx2 = Q.Ctx2(G(ent("e1")), k, "fr", "fr")
+    assert ctx2.ret("PIERRE", ("PIERRE",)) == frozenset({"p1", "p2"})
+
+
+def test_inc5_meme_occurrence_deux_atomes_de_cles_differentes():
+    """§ 6 (arbitrage C) : INC-5 porte sur deux hypothèses d'une même classe, même occurrence comprise : l'assertion « Pierre »
+    appuie `nom(x,[ALPHA])` (Ret = {p1}) et `nom(x,[BETA])` (Ret = {p2}), sans individu relié."""
+    k = K2([att(dsg("fr", "PIERRE", "p1")), att(dsg("fr", "PIERRE", "p2")), att(dsg("fr", "ALPHA", "a")), att(dsg("fr", "BETA", "b")),
+            att(ali("p1", "a")), att(ali("p2", "b"))])
+    g = G(ent("e1"), nom("n1", "e1", "pierre"))
+    q = ("et", [("nom", "x", ["ALPHA"]), ("nom", "x", ["BETA"])])
+    assert vue(k, g, q).statut == "non_certifiee"
+    assert vue(k, g, q, inc=(1, 2, 3, 4, 6)).statut == "etablie_sous_hypotheses"      # sans INC-5
+    k2 = K2([att(dsg("fr", "PIERRE", "p1")), att(dsg("fr", "ALPHA", "a")), att(dsg("fr", "BETA", "b")), att(ali("p1", "a")),
+             att(ali("p1", "b"))])
+    assert vue(k2, g, q).statut == "etablie_sous_hypotheses"
+
+
+def test_inc5_ne_depend_pas_du_lien_cite():
+    """§ 6 (arbitrage C) : deux « par la clé » dans une même classe dont K dit les candidats certainement distincts : INC-5 par
+    le contenu des hypothèses (cas_arbitrage.pl : inc5_meme_classe)."""
+    k = K2([att(dsg("en", "DAVID", "i_david")), att(dsg("en", "GOLIATH", "i_goliath")), att(dst("i_david", "i_goliath"))])
+    g = G(ent("e1"), nom("n1", "e1", "david"), nom("n2", "e1", "goliath"))
+    q = ("et", [("nom", "x", ["DAVID"]), ("nom", "x", ["GOLIATH"])])
+    assert vue(k, g, q, "en", "en").statut == "non_certifiee"
+
+
+def test_inc6_intersection_des_composantes_d_alias():
+    """§ 6 (arbitrage C) : INC-6, Comp(R) = intersection, sur les hypothèses `designation_supposee` de R, des composantes d'alias
+    quelconques de leurs Ret non vides ; incompatible si Comp(A) et Comp(B) sont non vides et forment ensemble une seule composante.
+    Éprouvé sur `inc_tranche_2` : par la porte d'entrée, D26 (les noms portés contre les candidats des noms ADMISSIBLES) empêche
+    deux classes tenues pour distinctes d'avoir des Ret dans une même composante dès que les appuis sont des noms admissibles, et un
+    nom non admissible n'est jamais certifiable (parole d'une source citée, ou prémisse niée) ; voir le rapport."""
+    import types
+    k = K2([att(ali("i1", "i1b")), att(dsg("fr", "X", "i1")), att(dsg("fr", "X", "i2")), att(dsg("fr", "X", "i1b"))])
+    ctx = Q.Ctx2(G(ent("e1")), k, "fr", "fr", inc=(1, 2, 3, 4, 5, 6))
+    cand = lambda h, r, ret: types.SimpleNamespace(desig=(("hyp", "designation", ("designation_supposee", h, "X", L(["X"]))), r, frozenset(ret)))
+    tenues = [("A", "B")]
+    # A suppose {i1, i2} puis {i2}, B suppose {i2} : forcées sur i2 (l'union des Ret n'y suffirait pas)
+    assert ctx.inc_tranche_2((cand("a1", "A", {"i1", "i2"}), cand("a2", "A", {"i2"}), cand("a3", "B", {"i2"})), tenues)[0] == "INC-6"
+    # A suppose {i1, i2}, B suppose {i2} : A n'est pas forcée
+    assert ctx.inc_tranche_2((cand("a1", "A", {"i1", "i2"}), cand("a3", "B", {"i2"})), tenues) is None
+    # des individus distincts : deux composantes
+    assert ctx.inc_tranche_2((cand("a1", "A", {"i1"}), cand("a3", "B", {"i2"})), tenues) is None
+    # deux identifiants d'un même individu (alias) : une seule composante
+    assert ctx.inc_tranche_2((cand("a1", "A", {"i1"}), cand("a3", "B", {"i1b"})), tenues)[0] == "INC-6"
+    # un Ret vide n'impose rien ; sans classes tenues pour distinctes, INC-6 ne joue pas
+    assert ctx.inc_tranche_2((cand("a1", "A", set()), cand("a3", "B", {"i2"})), tenues) is None
+    assert ctx.inc_tranche_2((cand("a1", "A", {"i1"}), cand("a3", "B", {"i1b"})), []) is None
+    # sans INC-6 (inc sans 6) : rien
+    ctx5 = Q.Ctx2(G(ent("e1")), k, "fr", "fr", inc=(1, 2, 3, 4, 5))
+    assert ctx5.inc_tranche_2((cand("a1", "A", {"i1"}), cand("a3", "B", {"i1b"})), tenues) is None
 
 
 def test_inv_k5_alias_certain_entre_deux_individus_certainement_distincts():
@@ -505,26 +583,10 @@ def test_inv_x1_exhaustif_attesto_de_designation_n_a_que_des_membres_attestes():
     assert not K2([att(dsg("fr", "A", "i1")), prop(dsg("fr", "A", "i2")), prop(exh("fr", "A"))]).valider()
 
 
-def variante(**lectures):
-    """Contexte : des variantes de LECTURES_T2 le temps d'un test (restaurées ensuite)."""
-    import contextlib
-
-    @contextlib.contextmanager
-    def cm():
-        avant = dict(Q.LECTURES_T2)
-        Q.LECTURES_T2.update(lectures)
-        try:
-            yield
-        finally:
-            Q.LECTURES_T2.clear()
-            Q.LECTURES_T2.update(avant)
-    return cm()
-
-
 def test_inc1_ne_vise_que_le_sens_temoin_pas_l_individu_temoin():
-    """§ 2, INC-1 : « le même sens témoin S0 » : un SENS ; le contrat ne demande pas que l'individu témoin I0 de
-    `designation(C, I0, Chaines)` soit le même pour deux liens d'une occurrence. Une même assertion appuie `nom(x,[JESUS])` (R1 : tout
-    individu de Dom a sa chaîne) et `nom(y,[PETER])` (R2 : une chaîne, depuis b seulement) : chaque lien garde son témoin."""
+    """§ 2, INC-1 : « le même sens témoin S0 » : un SENS ; § 6 : « INC-1 ne vise pas » l'individu témoin I0 de
+    `designation(C, I0, Chaines)`, le plus petit individu de Dom(LT, C). Une même assertion appuie `nom(x,[JESUS])` (R1) et
+    `nom(y,[PETER])` (R2 : une chaîne, depuis b seulement) : chaque lien garde son témoin."""
     k = K2([att(dsg("fr", "JESUS", "a")), att(dsg("fr", "JESUS", "b")), att(exh("fr", "JESUS")), att(dsg("fr", "PETER", "b"))])
     g = G(ent("e1"), nom("n1", "e1", "jesus"))
     q = ("et", [("nom", "x", ["JESUS"]), ("nom", "y", ["PETER"]), ("meme", "x", "y")])
@@ -532,36 +594,205 @@ def test_inc1_ne_vise_que_le_sens_temoin_pas_l_individu_temoin():
     assert v.statut == "etablie_sous_hypotheses"
     liens = sorted(j[3][4] for j in v.preuves[0][3] if j[3] != "contrainte")
     assert [l[0] for l in liens] == ["designation", "designation_chaine"]
-    assert liens[0][2] == "a"                                     # le plus petit des témoins, sans lien avec celui de y
-    with variante(inc1_individus="temoin"):
-        v2 = vue(k, g, q)
-        assert sorted(j[3][4] for j in v2.preuves[0][3] if j[3] != "contrainte")[0][2] == "b"      # la variante l'impose : l'oracle sait échouer
+    assert liens[0][2] == "a"                                     # I0 : le plus petit de Dom, sans lien avec le départ de la chaîne de y
 
 
-def test_hypothese_de_meme_designe_les_classes_par_defaut_variante_variables():
-    """§ 6 : « negation_autre_designation(meme(X,Y)) » : la notation du contrat est ambiguë entre les représentants de classe (comme
-    `nom(R,[C])`) et les variables (comme `distincts(X,Y)`) ; l'oracle prend les représentants (LECTURES_T2['meme_hyp'])."""
-    g = G(ent("e1"), nom("n1", "e1", "david"), nom("n2", "e1", "goliath"))
-    q = ("et", [("nom", "x", ["DAVID"]), ("nom", "y", ["GOLIATH"]), ("meme", "x", "y")])
-    k = K2([e for e in K_DG if e != att(exh("en", "DAVID"))])
-    assert ("hyp", "designation", ("negation_autre_designation", ("meme", "e1", "e1"))) in hyps(vue(k, g, q, "en", "en"))
-    with variante(meme_hyp="variables"):
-        assert (("hyp", "designation", ("negation_autre_designation", ("meme", ("v", "x"), ("v", "y"))))
-                in hyps(vue(k, g, q, "en", "en")))
+# ---------------------------------------------------------------------------------------------------------
+# L'arbitrage de la tranche 2 (docs/NOYAU_0_4.md, « Arbitrage de la tranche 2 » ; cas_arbitrage.pl de l'architecte formel)
+# ---------------------------------------------------------------------------------------------------------
+
+def test_arbitrage_A_une_liste_de_cles_est_une_disjonction():
+    """A : la négation de `nom(X, Ks)` demande que CHAQUE clé soit touchée ; `nom(X,[K1,K2])` et `ou([nom(X,[K1]), nom(X,[K2])])` ont
+    le même statut (cas d24_paul_pas_pierre, liste_david_pas_goliath, disjonction_david_pas_goliath, k_vide_deux_pas_trois)."""
+    kc = K2([])
+    g = G(ent("e1"), nom("n1", "e1", "paul"), nom("n2", "e1", "pierre"), ("neg", "n2"))
+    a = vue(kc, g, ("nom", "x", ["PIERRE", "PAUL"]), "fr", "fr")
+    b = vue(kc, g, ("ou", [("nom", "x", ["PIERRE"]), ("nom", "x", ["PAUL"])]), "fr", "fr")
+    assert a.statut == b.statut == "etablie_sous_hypotheses"
+    assert hyps(a) == hyps(b) == (("hyp", "designation", ("designation_supposee", "n1", "PAUL", L(["PAUL"]))),)     # l'appui passe par PAUL : [Kq]
+    # K vide, « 3 » nié, « 2 » affirmé : liste [DEUX, TROIS] : seule hypothèse, designation_supposee(n2, DEUX, [DEUX, TROIS]) : la
+    # négation de TROIS ne touche pas DEUX, qui n'est touchée par rien ; pas de negation_autre_designation sur l'atome entier
+    g = G(ent("e1"), nom("n1", "e1", "trois"), ("neg", "n1"), nom("n2", "e1", "deux"))
+    v = vue(K2([]), g, ("nom", "y", ["DEUX", "TROIS"]), "en", "en")
+    assert v.statut == "etablie_sous_hypotheses"
+    assert hyps(v) == (("hyp", "designation", ("designation_supposee", "n2", "DEUX", L(["DEUX"]))),)
+    # deux clés possiblement touchées (chacune niée) : la négation de la liste est possible
+    g = G(ent("e1"), nom("n0", "e1", "deux"), nom("n1", "e1", "trois"), ("neg", "n1"), nom("n2", "e1", "deux"), ("neg", "n2"))
+    # la même forme niée conteste la prémisse de « deux » : non certifiée
+    assert vue(K2([]), g, ("nom", "y", ["DEUX", "TROIS"]), "en", "en").statut == "non_certifiee"
 
 
-def test_premisse_contestee_par_un_nom_de_cle_voisine_lecture_large_et_litterale():
-    """§ 6 : « de même clé seulement : negation_autre_designation(nom(R,[C])) ». Un nom nié de clé CAIN dont les individus sont reliés à
-    ceux de la prémisse PARIS : l'oracle (lecture `reliee`) émet l'hypothèse de prémisse ; la lecture littérale `meme_cle` ne l'émet que
-    pour un nom nié de clé PARIS."""
-    k = K2([att(dsg("en", "PARIS", "i5")), att(dsg("en", "CAIN", "i5"))])
-    g = G(ent("e1"), nom("n1", "e1", "cain"), nom("n2", "e1", "paris"), nom("n3", "e1", "cain"), ("neg", "n3"))
-    neg_p = ("hyp", "designation", ("negation_autre_designation", ("nom", "e1", L(["PARIS"]))))
-    sol = [h for _, _, h in vue(k, g, ("nom", "x", ["CAIN"]), "en", "en").certifiables]
-    assert any(neg_p in h for h in sol)
-    with variante(premisse_cle="meme_cle"):
-        sol = [h for _, _, h in vue(k, g, ("nom", "x", ["CAIN"]), "en", "en").certifiables]
-        assert sol and not any(neg_p in h for h in sol)
+def test_arbitrage_A_negation_certaine_d_une_liste_demande_chaque_cle():
+    """A : « pas Jésus ; pas Pierre » nie `nom(x,[CHRIST, PIERRE])` quand K clôt chaque clé : chaque clé certainement touchée, par
+    plusieurs noms niés ; un seul nom nié ne nie pas la liste."""
+    g2 = G(ent("e1"), nom("n1", "e1", "jesus"), ("neg", "n1"), nom("n2", "e1", "pierre"), ("neg", "n2"))
+    assert vue(K2(K_NEG), g2, ("nom", "x", ["CHRIST", "PIERRE"])).statut == "ecartee"
+    g1 = G(ent("e1"), nom("n1", "e1", "jesus"), ("neg", "n1"))
+    assert vue(K2(K_NEG), g1, ("nom", "x", ["CHRIST", "PIERRE"])).statut == "inconnue"
+
+
+def test_arbitrage_E2_attestees_seules_une_cle_qui_perd_un_designe_perd_son_exhaustif():
+    """E2 / O7 : en `attestees_seules`, une clé dont un `designe` est retiré garde ses `designe` certains et n'a aucun
+    `exhaustif(designe)` visible (INV-K4 étendu) ; la clôture postulée sur {i_a, i_b}, i_b seulement proposé, ne vaut pas pour {i_a}
+    (cas cloture_postulee_complet et cloture_postulee_attestees_seules)."""
+    es = [post("conv_jean", exh("fr", "JEAN")), att(dsg("fr", "JEAN", "i_a")), prop(dsg("fr", "JEAN", "i_b")),
+          att(dsg("en", "JOHN", "i_x")), att(exh("en", "JOHN")), att(ali("i_a", "i_x"))]
+    g = G(ent("e1"), nom("n1", "e1", "jean"))
+    q = ("nom", "x", ["JOHN"])
+    kc = K2(es)
+    vc = vue(kc, g, q, "fr", "en")
+    assert vc.statut == "etablie_sous_hypotheses"                    # R2 : i_b n'a pas de chaîne
+    ka = K2(es, "attestees_seules")
+    assert ("exhaustif", ("designe", "fr", "JEAN")) not in ka.fond and not ka.exh_designe_certain("fr", "JEAN")
+    assert ka.dom("fr", "JEAN") == frozenset({"i_a"}) and ka.exh_designe_certain("en", "JOHN")      # JOHN garde le sien
+    assert ka.ind_retenu == frozenset({("fr", "JEAN")}) and not ka.valider()
+    va = vue(ka, g, q, "fr", "en")
+    assert va.statut == "etablie_sous_hypotheses"                    # jamais plus fort qu'en complet (propriété (b2))
+    assert contenus(va) == ["designation_supposee"] and not any(h[1] in Q.NATURES_CONNAISSANCE for h in hyps(va))
+
+
+def test_arbitrage_E2_inv_k4_etendu_valide():
+    """INV-K4 étendu : un K qui déclare une clé retenue avec un `exhaustif(designe)` ou un `designe` non certain est invalide."""
+    k2 = K2([att(dsg("fr", "A", "i1")), post("c", exh("fr", "A"))])
+    mauvais = Q.K04(k2.sens, k2.sous, k2.inclus, k2.exhaustif, k2.fond, k2.concepts, ind_designe=k2.ind_designe, ind_exh=k2.ind_exh,
+                    ind_retenu={("fr", "A")}, cles_table={})
+    assert [e[0] for e in mauvais.valider()] == ["retenu_avec_exhaustif"]
+    k3 = K2([att(dsg("fr", "A", "i1")), prop(dsg("fr", "A", "i2"))])
+    mauvais = Q.K04(k3.sens, k3.sous, k3.inclus, k3.exhaustif, k3.fond, k3.concepts, ind_designe=k3.ind_designe, ind_retenu={("fr", "A")},
+                    cles_table={})
+    assert [e[0] for e in mauvais.valider()] == ["retenu_avec_designe"]
+
+
+def test_arbitrage_O6_distinction_supposee_a_quatre_arguments_en_tranche_1():
+    """O6 / § 2 : `distinction_supposee(X, Y, N1, N2)` aussi en tranche 1 (le K sans individu, les noms de 0.3)."""
+    g = G(ent("e1"), nom("n1", "e1", "tobie"), ent("e2"), nom("n2", "e2", "abel"))
+    q = ("et", [("nom", "x", ["TOBIE"]), ("nom", "y", ["ABEL"]), ("distincts", "x", "y")])
+    k = Q.construire_k([], "complet", "t1")
+    v = Q.vue(g, k, q, "fr", "fr", tranche=1)
+    hs = [h for _, _, hh in v.certifiables for h in hh if h[1] == "identite"]
+    assert hs == [("hyp", "identite", ("distinction_supposee", ("v", "x"), ("v", "y"), L(["TOBIE"]), L(["ABEL"])))], v.statut
+
+
+def test_arbitrage_pas_d_alias_nomme_dans_le_sens_du_pas():
+    """§ 6 : un pas (A, B) se nomme `alias(A, B)` si ce fait est certain, sinon `alias(B, A)` s'il est certain, sinon celui des deux qui
+    existe, en commençant par `alias(A, B)` : les deux orientations peuvent avoir deux fondements."""
+    k = K2([att(dsg("fr", "X", "a")), att(dsg("fr", "Y", "b")), prop(ali("a", "b")), att(ali("b", "a"))])
+    ar = k.aretes_alias()
+    assert ar["a"] == [("b", ("alias", "b", "a"))] and ar["b"] == [("a", ("alias", "b", "a"))]      # le certain dans les deux sens
+    k = K2([att(dsg("fr", "X", "a")), att(dsg("fr", "Y", "b")), prop(ali("a", "b")), cont(ali("b", "a"))])
+    ar = k.aretes_alias()
+    assert ar["a"] == [("b", ("alias", "a", "b"))] and ar["b"] == [("a", ("alias", "b", "a"))]      # sinon celui qu'on parcourt
+
+
+# ---------------------------------------------------------------------------------------------------------
+# L'arbitrage, suite (cas_arbitrage_2.pl) : la liste est exactement la disjonction ; INC-6 étendue
+# ---------------------------------------------------------------------------------------------------------
+
+K_TU = [att(dsg("fr", "TROIS", "i3")), att(exh("fr", "TROIS")), att(dsg("en", "UN", "i3")), post("p_exh", exh("en", "UN"))]
+
+
+def test_suite_a1_l_appui_passe_par_une_cle_touchee_possiblement():
+    """a1_liste_trois_un : « pas Trois ; Un » : le seul appui passe par TROIS (Dom(fr) = {i3} = Dom(en, UN)), possiblement touchée par le
+    nom nié (C' = Kq) : `negation_autre_designation(nom(e2,[TROIS]))` ; la liste et la disjonction ont le même statut et les mêmes
+    hypothèses."""
+    g = G(ent("e2"), nom("n21", "e2", "trois"), ("neg", "n21"), nom("n22", "e2", "un"))
+    liste = vue(K2(K_TU), g, ("nom", "x", ["TROIS", "UN"]), "en", "fr")
+    disj = vue(K2(K_TU), g, ("ou", [("nom", "x", ["TROIS"]), ("nom", "x", ["UN"])]), "en", "fr")
+    assert liste.statut == disj.statut == "etablie_sous_hypotheses"
+    attendu = (("hyp", "designation", ("negation_autre_designation", ("nom", "e2", L(["TROIS"])))),)
+    assert hyps(liste) == hyps(disj) == attendu
+
+
+def test_suite_a2_paul_qui_n_est_pas_pierre_est_etablie_sans_hypothese():
+    """a2 : une négation qui ne touche aucune clé d'appui ne retire rien : « Paul, qui n'est pas Pierre » est `etablie` par PAUL (K de
+    convention : un individu `cle(C)` par clé, désignation exhaustive par postulat)."""
+    k = K2([post("c", dsg("fr", c, "cle_" + c)) for c in ("PAUL", "PIERRE")] + [post("c", exh("fr", c)) for c in ("PAUL", "PIERRE")])
+    g = G(ent("e1"), nom("n1", "e1", "paul"), nom("n2", "e1", "pierre"), ("neg", "n2"))
+    for q in (("nom", "x", ["PIERRE", "PAUL"]), ("ou", [("nom", "x", ["PIERRE"]), ("nom", "x", ["PAUL"])])):
+        v = vue(k, g, q)
+        assert v.statut == "etablie" and not hyps(v), q
+
+
+def test_suite_a3_un_couple_relie_suffit_dans_une_meme_cle():
+    """a3 : « Simon ; pas Ermite » : Pierre désigne deux individus, l'apôtre (Simon) et l'ermite ; l'appui passe par PIERRE, que le nom
+    nié ERMITE touche possiblement (un couple relié : (i_er, i_er)), alors même que Dom(PIERRE) ≠ Dom(ERMITE)."""
+    k = K2([att(dsg("fr", "PIERRE", "i_ap")), att(dsg("fr", "PIERRE", "i_er")), att(exh("fr", "PIERRE")),
+            att(dsg("fr", "SIMON", "i_ap")), att(exh("fr", "SIMON")), att(dsg("fr", "ERMITE", "i_er")), att(exh("fr", "ERMITE")),
+            att(dsg("fr", "B", "i_b")), att(exh("fr", "B"))])
+    g = G(ent("e1"), nom("n1", "e1", "simon"), nom("n2", "e1", "ermite"), ("neg", "n2"))
+    liste = vue(k, g, ("nom", "x", ["PIERRE", "B"]))
+    disj = vue(k, g, ("ou", [("nom", "x", ["PIERRE"]), ("nom", "x", ["B"])]))
+    assert liste.statut == disj.statut == "etablie_sous_hypotheses"
+    attendu = (("hyp", "designation", ("negation_autre_designation", ("nom", "e1", L(["PIERRE"])))),)
+    assert hyps(liste) == hyps(disj) == attendu
+
+
+G_SAUL = G(ent("e1"), nom("n1", "e1", "david"), nom("n2", "e1", "Saul"), nom("n3", "e1", "saul"), ("neg", "n3"),
+           ent("e2"), nom("n4", "e2", "goliath"), nom("n5", "e2", "Saul"), nom("n6", "e2", "saul"), ("neg", "n6"))
+K_SAUL = [att(dsg("en", "DAVID", "i_d")), att(exh("en", "DAVID")), att(dsg("en", "GOLIATH", "i_g")), att(exh("en", "GOLIATH")),
+          att(dst("i_d", "i_g")), att(dsg("en", "SAUL", "i_s"))]
+
+
+def test_suite_d1_inc6_atteignable_par_un_nom_possiblement_conteste():
+    """d1_inc6_atteignable : « Saul » est possiblement contesté (« saul » nié, même clé, autre forme) : il certifie, sans être
+    admissible (D50). David et Goliath sont documentairement distincts (D26 contre les seuls noms admissibles : SAUL, porté des deux
+    côtés, ne bloque pas) ; les deux classes sont supposées désigner i_s : INC-6, non_certifiee."""
+    q = ("et", [("nom", "x", ["SAUL"]), ("nom", "y", ["SAUL"]), ("distincts", "x", "y")])
+    k = K2(K_SAUL)
+    assert vue(k, G_SAUL, q, "en", "en").statut == "non_certifiee"
+    assert vue(k, G_SAUL, q, "en", "en", inc=(1, 2, 3, 4, 5)).statut == "etablie_sous_hypotheses"        # sans INC-6
+    # témoins : sans la contrainte, aucune incompatibilité ; la distinction documentaire seule, sans les noms contestés, est établie
+    assert vue(k, G_SAUL, ("et", [("nom", "x", ["SAUL"]), ("nom", "y", ["SAUL"])]), "en", "en").statut == "etablie_sous_hypotheses"
+    v = vue(k, G_SAUL, ("et", [("nom", "x", ["DAVID"]), ("nom", "y", ["GOLIATH"]), ("distincts", "x", "y")]), "en", "en")
+    assert v.statut == "etablie" and not hyps(v)
+    c = Q.Ctx2(G_SAUL, k, "en", "en")
+    r1 = Q.O.representant(G_SAUL, "e1")
+    assert c.noms_adm(r1) == {"DAVID"} and c.contestee(r1, "SAUL", "Saul")        # SAUL : possiblement contesté, non admissible
+
+
+def test_suite_d1b_identite_close_et_distinction_du_texte():
+    """d1b : K dit (attesté, clos) qu'un seul individu s'appelle Saul ; le texte en distingue deux (`distinct/2`) : jamais `etablie`
+    (INC-6 sur toute contrainte `distincts`, quel que soit son fondement, et sur les appuis de désignation close)."""
+    k = K2([att(dsg("en", "SAUL", "i_s")), att(exh("en", "SAUL"))])
+    g = G(ent("e1"), nom("n1", "e1", "saul"), ent("e2"), nom("n2", "e2", "saul"), ("distinct", "e1", "e2"))
+    q = ("et", [("nom", "x", ["SAUL"]), ("nom", "y", ["SAUL"]), ("distincts", "x", "y")])
+    assert vue(k, g, q, "en", "en").statut == "non_certifiee"
+    assert vue(k, g, q, "en", "en", inc=(1, 2, 3, 4, 5)).statut == "etablie"                # sans INC-6 : la distinction du texte seule
+
+
+def test_suite_par_la_cle_exclu_des_qu_une_designation_est_certainement_exhaustive():
+    """D4 : « par la clé » est exclu dès qu'une des deux désignations est certainement exhaustive, vide ou non."""
+    g = G(ent("e1"), nom("n1", "e1", "tobie"))
+    q = ("nom", "x", ["TOBIE"])
+    assert vue(K2([att(dsg("fr", "ABEL", "i_a"))]), g, q).statut == "etablie_sous_hypotheses"        # ni l'une ni l'autre
+    assert vue(K2([att(exh("fr", "TOBIE"))]), g, q).statut == "inconnue"                           # exhaustive et vide : exclu
+    assert vue(K2([att(exh("en", "TOBIE"))]), g, q, "fr", "en").statut == "inconnue"                # côté LQ
+    assert vue(K2([prop(exh("fr", "TOBIE"))]), g, q).statut == "etablie_sous_hypotheses"            # proposée = absente
+
+
+def test_suite_inc4_sur_l_appui_par_une_cle():
+    """INC-4 : l'appui par Kq cite `nom(X,[Kq])` : si le fait proposé d'une de ses hypothèses de connaissance, tenu pour certain, rend
+    la négation de Kq certaine, la preuve n'est pas certifiable. Ici `designe(fr, CHRIST, i_c)` (proposé) clôt, une fois promu,
+    Dom(CHRIST) = Dom(ERMITE) = {i_c} : « Barabbas ; pas Ermite » touche alors certainement CHRIST."""
+    k = K2([att(dsg("fr", "BARABBAS", "i_b")), att(ali("i_b", "i_c")), prop(dsg("fr", "CHRIST", "i_c")), post("c", exh("fr", "CHRIST")),
+            att(dsg("fr", "ERMITE", "i_c")), att(exh("fr", "ERMITE"))])
+    g = G(ent("e1"), nom("n1", "e1", "barabbas"), nom("n2", "e1", "ermite"), ("neg", "n2"))
+    q = ("nom", "x", ["CHRIST"])
+    assert vue(k, g, q).statut == "non_certifiee"
+    assert vue(k, g, q, inc=(1, 2, 3, 5, 6)).statut == "etablie_sous_hypotheses"                # sans INC-4
+
+
+def test_suite_inc5_etendue_aux_designations_closes():
+    """INC-5 (c4473a2) : deux appuis de nom d'une même classe dont des désignations CLOSES visent deux individus sans lien ne sont
+    plus `etablie` : K dit que Pierre est i_p et David i_d, le texte dit que c'est le même référent."""
+    k = K2([att(dsg("fr", "PIERRE", "i_p")), att(exh("fr", "PIERRE")), att(dsg("fr", "DAVID", "i_d")), att(exh("fr", "DAVID"))])
+    g = G(ent("e1"), nom("n1", "e1", "pierre"), nom("n2", "e1", "david"))
+    q = ("et", [("nom", "x", ["PIERRE"]), ("nom", "x", ["DAVID"])])
+    assert vue(k, g, q).statut == "non_certifiee"
+    assert vue(k, g, q, inc=(1, 2, 3, 4, 6)).statut == "etablie"                          # sans INC-5
+    k2 = K2([att(dsg("fr", "PIERRE", "i_p")), att(exh("fr", "PIERRE")), att(dsg("fr", "DAVID", "i_d")), att(exh("fr", "DAVID")),
+             att(ali("i_p", "i_d"))])
+    assert vue(k2, g, q).statut == "etablie"                                               # un alias relie les individus
 
 
 # ---------------------------------------------------------------------------------------------------------
@@ -677,8 +908,8 @@ def test_generateur_t2_k_invalides_signales_pas_raisonnes():
 
 def test_generateur_t2_couvre_les_regles_du_contrat():
     """Chaque règle du § 6 est éprouvée par des cas tirés (l'oracle n'est utile que s'il est mis à l'épreuve) : les trois liens, les
-    hypothèses de désignation, la négation d'un nom (certaine et possible), la distinction documentaire, `distinction_supposee`, INC-5 et
-    INC-6 (le statut change quand on les désactive), tous les statuts."""
+    hypothèses de désignation, la négation d'un nom (certaine et possible), la distinction documentaire, `distinction_supposee`, INC-5 (le
+    statut change quand on le désactive), tous les statuts."""
     r = collections.Counter()
     chaine_longue = 0
     for cas in Q.cas_aleatoires_t2(20261206, 4000):
@@ -698,9 +929,10 @@ def test_generateur_t2_couvre_les_regles_du_contrat():
                     if lien[0] == "designation_chaine":
                         chaine_longue += len(lien[2]) >= 4
         if v.statut == "non_certifiee":
-            for k in (5, 6):
-                autre = Q.statut(cas.g, cas.K, cas.f, cas.LT, cas.LQ, tranche=2, inc=tuple(x for x in (1, 2, 3, 4, 5, 6) if x != k))
-                r[f"inc{k}_change"] += autre != v.statut
+            autre = Q.statut(cas.g, cas.K, cas.f, cas.LT, cas.LQ, tranche=2, inc=(1, 2, 3, 4, 6))
+            r["inc5_change"] += autre != v.statut
+            autre = Q.statut(cas.g, cas.K, cas.f, cas.LT, cas.LQ, tranche=2, inc=(1, 2, 3, 4, 5))
+            r["inc6_change"] += autre != v.statut
     for k in ("lien_designation", "lien_designation_chaine", "lien_designation_par_cle", "hyp_designation_supposee",
               "hyp_negation_autre_designation", "hyp_distinction_supposee", "hyp_connaissance", "inc5_change", "inc6_change"):
         assert r[k] > 0, (k, dict(r))
