@@ -214,6 +214,20 @@ Détail : `/home/user/donnees/etudes/lexicalisation_fr_1412/ETUDE.md`, § 4. Opt
 - **O7.** Verbes et adjectifs (WOLF seul) : aucun critère n'a de support ; WoNeF est disponible mais sa licence est discordante.
 Recommandation de l'orchestrateur : O4 puis O1 (classe de preuve portée par K, exploitée par la préférence et mesurée), O2 comme variante mesurée et non comme filtre définitif ; O5/O6 seulement après O4.
 
+### D-quater. Tranche 2 : source de la clôture des désignations (P-1), préparée le 14/12
+
+Détail : `docs/NOYAU_0_4.md` (branche `claude/n04-tranche2`), « Arbitrage de la tranche 2 ». L'orchestrateur a tranché
+les lectures du § 6, dont deux corrections de sûreté (prémisse d'un nom niée par K certain ; clôture postulée en
+`attestees_seules`). Il reste une question à la propriétaire : **d'où vient, en production, `exhaustif(designe(L, Clé))` ?**
+Sans elle, toute conclusion par nom est conditionnelle et la distinction documentaire ne réfute plus aucun `meme`.
+- (a) Aucune source pour l'instant : les pertes du K vertical (HIERONYMUS, JEROME, PARIS, TOBIE conditionnels ; JEROME
+  contre JEROME DE PRAGUE `inconnue`) sont gardées comme mesures défavorables.
+- (b) Une relation `exhaustivite_designation` par clé, attestée par un relecteur humain nommé.
+- (c) Une règle de clôture par ressource et par périmètre, qualifiée par une mesure de couverture, avec un seuil.
+- (d) Un postulat du K nommé (« les individus d'Iconclass sont les seuls de leurs clés »), affiché comme convention.
+Recommandation de l'orchestrateur : (a) maintenant, puis (b) sur les clés les plus fréquentes des bancs, (c) seulement
+après une mesure ; (d) est la plus forte des fermetures et ne serait admissible que déclarée et mesurée.
+
 ### E. Questions déjà formulées, inchangées
 
 Elles sont dans les documents de décision et de qualification : D20 général, seuil d'exhaustivité (Q1), lacunes, plafond de preuves par code, 12 groupes de lacunes du guide, lettres Joconde / WoNeF, licence du banc d'origine, historique par K nommé, questions de l'étude de compilation, cadres verbaux dans la base.
