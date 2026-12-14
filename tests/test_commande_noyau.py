@@ -119,11 +119,15 @@ def valider_lignes(dossier, nom, lignes):
 
 
 def ancienne_commande(dossier):
-    """L'ancienne commande (avant l'étape 2), extraite du dépôt sans le modifier : git archive vers un dossier."""
+    """L'ancienne commande (avant l'étape 2), extraite du dépôt sans le modifier : git archive vers un dossier.
+    Commit absent : échec, jamais un saut."""
     r = subprocess.run(["git", "-C", str(RACINE), "archive", COMMIT_ANCIENNE_COMMANDE, "oedipamaas"],
                        capture_output=True)
     if r.returncode != 0:
-        pytest.skip("commit de l'ancienne commande introuvable : " + r.stderr.decode(errors="replace"))
+        pytest.fail("le commit de référence " + COMMIT_ANCIENNE_COMMANDE + " est absent de ce clone "
+                    "(clone superficiel ?) : récupérez-le avec `git fetch --unshallow` ou "
+                    "`git fetch origin " + COMMIT_ANCIENNE_COMMANDE + "`. Sortie de git : "
+                    + r.stderr.decode(errors="replace"))
     dest = dossier / "ancienne"
     dest.mkdir()
     with tarfile.open(fileobj=io.BytesIO(r.stdout)) as t:
