@@ -14,7 +14,11 @@ regression_03.vue_inc3) ou autre écart (un échec : seuls ceux-là sont compté
 désaccords (JSON), imprime la distribution des statuts de l'oracle et les écarts, puis minimise le premier désaccord de chaque famille.
 
 Usage : python3 differentiel.py [-n 500] [--graine 20261126] [--jeu oracle|gen] [--sortie CHEMIN]
-                                [--sans-minimisation] [--minimiser N] [--depot CHEMIN]
+                                [--sans-minimisation] [--minimiser N] [--depot CHEMIN] [--individus aucun|convention_cle]
+  --individus convention_cle : le mode du K avec identifiants individuels de la tranche 2 (docs/NOYAU_0_4.md, § 8 : « Les
+                 comparaisons avec 0.3 emploient l'adaptateur avec ses trois options ») : l'adaptateur reçoit en plus
+                 individus(convention_cle) (un individu cle(C) par clé, désignation exhaustive par postulat). Sans l'option
+                 (défaut, « aucun »), le mode d'avant la tranche 2 : aucun individu, designe/3, alias/2 et distincts/3 vides.
   --inc3-pas inclus|sous : la lecture de « par des pas quelconques » dans INC-3 (regression_03.INC3_LECTURES) ;
   --jeu oracle : le K et le générateur de oracle_noyau.py (types entiers, polysémie, alias non clos, ...) ;
   --jeu gen    : le K des tests génératifs (tests/plunit/connaissances_gen.pl) et la reproduction en Python
@@ -53,7 +57,19 @@ def choisir_depot(depot):
     REP_PLUNIT = f"{depot}/tests/plunit"
 SORTIE = os.path.join(tempfile.gettempdir(), "oedipamaas_oracle_desaccords.json")   # hors du dépôt
 
-ADAPTATION = "[langue(en), exhaustivite(convention_d30), wolf(convention_d30)]"
+ADAPTATION_SANS_INDIVIDUS = "[langue(en), exhaustivite(convention_d30), wolf(convention_d30)]"
+ADAPTATION_CONVENTION_CLE = "[langue(en), exhaustivite(convention_d30), wolf(convention_d30), individus(convention_cle)]"
+ADAPTATION = ADAPTATION_SANS_INDIVIDUS      # le mode (--individus) le remplace : choisir_individus
+INDIVIDUS = ("aucun", "convention_cle")
+
+
+def choisir_individus(mode):
+    """Le mode du K : `aucun` (sans individus : l'adaptation de la tranche 1) ou `convention_cle` (NOYAU_0_4, § 8 :
+    option individus(convention_cle) de l'adaptateur, un individu par clé). Un autre mode est une erreur : aucun repli."""
+    global ADAPTATION
+    if mode not in INDIVIDUS:
+        raise ValueError(f"mode d'individus inconnu : {mode!r} (connus : {INDIVIDUS})")
+    ADAPTATION = ADAPTATION_CONVENTION_CLE if mode == "convention_cle" else ADAPTATION_SANS_INDIVIDUS
 LANGUE = "en"      # une seule langue : celle du texte (doc/2 du graphe) et celle de la requête (NOYAU_0_4, § 1.4)
 
 PILOTE = r"""
@@ -311,12 +327,15 @@ def main():
     ap.add_argument("--sans-minimisation", action="store_true")
     ap.add_argument("--minimiser", type=int, default=5, help="nombre de désaccords à minimiser (un par motif)")
     ap.add_argument("--depot", default=DEPOT)
+    ap.add_argument("--individus", choices=INDIVIDUS, default="aucun",
+                    help="le mode du K : aucun (défaut, comme avant la tranche 2) ou convention_cle (individus de la tranche 2)")
     ap.add_argument("--inc3-pas", choices=("inclus", "sous"), default="inclus",
                     help="lecture de « par des pas quelconques » (NOYAU_0_4, § 2, INC-3) : pas inclus (défaut) ou tout pas")
     ap.add_argument("--lecture", action="append", default=[],
                     help="cle=valeur : une variante de lecture de l'oracle (oracle_noyau.LECTURES)")
     args = ap.parse_args()
     choisir_depot(args.depot)
+    choisir_individus(args.individus)
     R.INC3_LECTURES["pas"] = args.inc3_pas
     for kv in args.lecture:
         cle, val = kv.split("=", 1)
@@ -344,7 +363,7 @@ def main():
 
     distribution = collections.Counter(oracle)
     print(f"{len(cas)} cas tirés (jeu {args.jeu}, graine {args.graine}), moteurs de {args.depot}")
-    print(f"adaptation : {ADAPTATION}, langue du texte et de la requête : {LANGUE}")
+    print(f"adaptation : {ADAPTATION} (individus : {args.individus}), langue du texte et de la requête : {LANGUE}")
     print("distribution des statuts :")
     d1 = collections.Counter(m[0] for m in moteurs)
     d2 = collections.Counter(m[1] for m in moteurs)
@@ -401,7 +420,7 @@ def main():
                 print("  F =", d["minimise"][f]["requete"])
 
     with open(args.sortie, "w", encoding="utf-8") as f:
-        json.dump({"jeu": args.jeu, "graine": args.graine, "n": len(cas), "distribution_oracle": dict(distribution),
+        json.dump({"jeu": args.jeu, "graine": args.graine, "individus": args.individus, "n": len(cas), "distribution_oracle": dict(distribution),
                    "accords": comptes["accord"], "ecarts_inc3": ecarts_inc3, "desaccords": desaccords},
                   f, ensure_ascii=False, indent=1)
     print(f"\nécrit : {args.sortie}")
