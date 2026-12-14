@@ -189,6 +189,8 @@ k2_var(k_dg_post,  k_dg, [att(distincts(i_david,i_goliath,bible))], [post(conv_d
 k2_var(k_dg_david_clos, k_dg, [att(exhaustif(designe(en,'GOLIATH')))], []).
 % (c4473a2) david clos, goliath ouvert, les deux individus reliés par un alias seulement proposé (INV-K5 : non certain)
 k2_var(k_dg_david_clos_alias_prop, k_dg_david_clos, [], [prop(alias(i_david,i_goliath))]).
+% (B4, 14/12) le même, sans la distinction attestée : l'alias proposé ne contredit aucun fait certain de K
+k2_var(k_dg_david_clos_alias_prop_sans_dist, k_dg_david_clos_alias_prop, [att(distincts(i_david,i_goliath,bible))], []).
 k2_var(k_dg_ouvert, k_dg, [att(exhaustif(designe(en,'DAVID'))), att(exhaustif(designe(en,'GOLIATH')))], []).
 k2_var(k_dg_clos_prop, k_dg, [att(exhaustif(designe(en,'GOLIATH')))], [prop(exhaustif(designe(en,'GOLIATH')))]).
 % Abel / Caïn : jamais clos (t2_08)
@@ -197,6 +199,8 @@ k2_var(k_ac_abel_clos, k_ac, [], [att(exhaustif(designe(en,'ABEL')))]).
 % (c4473a2) même K, les deux individus reliés par un alias seulement proposé (alias quelconque : INC-5 ne s'applique pas ; INV-K5 : l'alias
 % n'est pas certain)
 k2_var(k_ac_abel_clos_alias_prop, k_ac_abel_clos, [], [prop(alias(i_abel,i_cain))]).
+% (B5, 14/12) témoin négatif de B5 : le même, SANS le distincts attesté : l'alias proposé n'est réfuté par rien, la preuve de repli (« par la clé ») reste compatible
+k2_var(k_ac_abel_clos_alias_prop_sans_dist, k_ac_abel_clos_alias_prop, [att(distincts(i_abel,i_cain,bible))], []).
 k2_var(k_ac_alias, k_ac, [att(distincts(i_abel,i_cain,bible))], [att(alias(i_abel,i_cain))]).
 k2_var(k_ac_sans_dist, k_ac, [att(distincts(i_abel,i_cain,bible))], []).
 % deux noms d'un même individu, clés différentes
@@ -637,11 +641,13 @@ c2(arb2_a3_disjonction_simon, k_simon, complet, fr, fr,
 % D50) les font désigner i_s par des suppositions : classes distinctes, un même individu : non_certifiee
 c2(arb2_d1_inc6_atteignable, k_saul_ouvert, complet, en, en, F,
    requete(q, et([nom(v(x), ['SAUL']), nom(v(y), ['SAUL']), distincts(v(x), v(y))])), a(non_certifiee, rien), []) :- g_saul_conteste(F).
+% REQUALIFIÉ (B1, 14/12, forme documentaire/5) pour les quatre cas dont l'extra est contrainte(documentaire(_, _, bible, ['DAVID'], ['GOLIATH'])) :
+% ANCIEN ATTENDU contrainte(documentaire(_, _, bible)). Les clés sont celles des noms admissibles de chaque classe (David, Goliath).
 % témoins de d1 : sans la contrainte, aucune incompatibilité (conditionnelle) ; la contrainte documentaire seule (David, Goliath) est etablie
 c2(arb2_d1_temoin_sans_distincts, k_saul_ouvert, complet, en, en, F,
    requete(q, et([nom(v(x), ['SAUL']), nom(v(y), ['SAUL'])])), a(etablie_sous_hypotheses, nat_dans([designation])), []) :- g_saul_conteste(F).
 c2(arb2_d1_temoin_documentaire, k_saul_ouvert, complet, en, en, F,
-   requete(q, et([nom(v(x), ['DAVID']), nom(v(y), ['GOLIATH']), distincts(v(x), v(y))])), a(etablie, exact([])), [contrainte(documentaire(_, _, bible))]) :-
+   requete(q, et([nom(v(x), ['DAVID']), nom(v(y), ['GOLIATH']), distincts(v(x), v(y))])), a(etablie, exact([])), [contrainte(documentaire(_, _, bible, ['DAVID'], ['GOLIATH']))]) :-
     g_saul_conteste(F).
 % d1b : K dit (attesté, clos) qu'un seul individu s'appelle Saul ; le texte en distingue deux (distinction ÉTABLIE par le texte, ni documentaire ni
 % supposée) : INC-6 étendue (désignations closes, sans designation_supposee) : non_certifiee
@@ -661,13 +667,13 @@ g_saul_deux([entite(e1, homme, p_1), nom(n1, e1, saul, p_2), entite(e2, homme, p
 % ---- distinctions : documentaire certaine, possible, établie, supposée -----------------------------------------------------------
 % documentaire certaine (t2_06) : distincts(x,y) établie, contrainte documentaire de source bible
 c2(dist_documentaire_distincts, k_dg, complet, en, en, F, requete(q, et([nom(v(x), ['DAVID']), nom(v(y), ['GOLIATH']), distincts(v(x), v(y))])),
-   a(etablie, exact([])), [contrainte(documentaire(_, _, bible))]) :- g_dg(F).
+   a(etablie, exact([])), [contrainte(documentaire(_, _, bible, ['DAVID'], ['GOLIATH']))]) :- g_dg(F).
 % la distinction dans l'autre ordre (distincts(Goliath, David)) : symétrique
 c2(dist_documentaire_ordre_inverse, k_dg_inv, complet, en, en, F, requete(q, et([nom(v(x), ['DAVID']), nom(v(y), ['GOLIATH']), distincts(v(x), v(y))])),
-   a(etablie, exact([])), [contrainte(documentaire(_, _, bible))]) :- g_dg(F).
+   a(etablie, exact([])), [contrainte(documentaire(_, _, bible, ['DAVID'], ['GOLIATH']))]) :- g_dg(F).
 % documentaire certaine par un postulat (certain)
 c2(dist_documentaire_postulat, k_dg_post, complet, en, en, F, requete(q, et([nom(v(x), ['DAVID']), nom(v(y), ['GOLIATH']), distincts(v(x), v(y))])),
-   a(etablie, exact([])), [contrainte(documentaire(_, _, bible))]) :- g_dg(F).
+   a(etablie, exact([])), [contrainte(documentaire(_, _, bible, ['DAVID'], ['GOLIATH']))]) :- g_dg(F).
 % seule la documentaire certaine réfute meme (t2_07) : refutation(Sigma, substitution, [documentaire(bible)])
 c2(dist_documentaire_refute_meme, k_dg, complet, en, en, F, requete(q, et([nom(v(x), ['DAVID']), nom(v(y), ['GOLIATH']), meme(v(x), v(y))])),
    a(ecartee, fond([documentaire(bible)])), []) :- g_dg(F).
@@ -719,10 +725,24 @@ c2(dist_un_un_dans_la_classe, k_dg, complet, en, en, F, requete(q, et([nom(v(x),
 % non_certifiee). NOUVEAU SCÉNARIO : les deux individus sont reliés par un alias seulement proposé (alias quelconque, D33), la distinction reste
 % seulement possible : la règle de meme est inchangée. Avec l'alias proposé, R1 sur ABEL (domaine clos) atteint i_cain par une chaîne : l'hypothèse
 % de connaissance de l'alias remplace la designation_supposee de CAIN (le contrat n'impose pas le chemin, seulement les hypothèses nécessaires).
+% REQUALIFIÉ (B4, 14/12 : « Tranche 2 après la revue sémantique », INC-4 étendue). ANCIEN ATTENDU : etablie_sous_hypotheses, hypothèses
+% et([nat_dans([designation, connaissance_non_attestee]), contient([hyp(connaissance_non_attestee, connaissance(alias(i_abel, i_cain), _, _)),
+% hyp(designation, negation_autre_designation(meme(_, _)))])]) : la preuve passait par l'alias ABEL -> CAIN seulement proposé. K tient pour
+% certain distincts(i_abel, i_cain) : en tenant pour certain l'alias de l'hypothèse (INC-4 étendue), INV-K5 est violée, la preuve par l'alias est
+% incompatible et disparaît. Elle n'est PAS la seule : CAIN, non clos, se prouve aussi sans alias (R1 sur son propre domaine, ou « par la clé »)
+% sous designation_supposee(n2, 'CAIN', ['CAIN']) ; INC-5 n'est pas violée (candidats {i_abel} et {i_cain} reliés par l'alias QUELCONQUE, § 6).
+% ATTENDU DU 14/12 (B4) : etablie_sous_hypotheses, aucune hypothèse de connaissance, exactement negation_autre_designation(meme) et la designation supposée.
+% REQUALIFIÉ (B5, 14/12 : docs/NOYAU_0_4.md, « B5, INC-5 et un alias que K réfute » et § 6, INC-5). La preuve de repli « par la clé » n'était compatible
+% qu'à travers l'alias proposé que K réfute (distincts attesté) : en B5, un couple de candidats dont les classes d'alias certains sont reliées par un
+% distincts certain n'est pas « relié ». Les candidats {i_abel} et {i_cain} n'ont donc aucun couple relié : INC-5 s'applique, la preuve de repli est
+% incompatible, et la preuve par l'alias l'était déjà (B4). NOUVEL ATTENDU : non_certifiee.
 c2(dist_possible_dans_la_classe_meme_vrai, k_ac_abel_clos_alias_prop, complet, en, en, F, requete(q, et([nom(v(x), ['ABEL']), nom(v(y), ['CAIN']), meme(v(x), v(y))])),
-   a(etablie_sous_hypotheses, et([nat_dans([designation, connaissance_non_attestee]),
-                                  contient([hyp(connaissance_non_attestee, connaissance(alias(i_abel, i_cain), _, _)),
-                                            hyp(designation, negation_autre_designation(meme(_, _)))])])), []) :- g_ac_meme_classe(F).
+   a(non_certifiee, rien), []) :- g_ac_meme_classe(F).
+% (B5, 14/12) témoin négatif : même requête, alias proposé sans distincts certain : le couple reste relié, le statut est etablie_sous_hypotheses (le moteur
+% prouve par l'alias proposé, sous une hypothèse de connaissance ; la preuve de repli (sans negation_autre_designation, rien ne touche le meme) est acceptée par le vérificateur,
+% voir t2_b5:b5_temoin_meme_repli_accepte, sans cette hypothèse) ; sa preuve ne porte pas negation_autre_designation, d'où l'autre base de d29
+c2(b5_meme_alias_sans_distincts_repli_reste, k_ac_abel_clos_alias_prop_sans_dist, complet, en, en, F, requete(q, et([nom(v(x), ['ABEL']), nom(v(y), ['CAIN']), meme(v(x), v(y))])),
+   a(etablie_sous_hypotheses, nat_dans([designation, connaissance_non_attestee])), []) :- g_ac_meme_classe(F).
 % l'ancien scénario : INC-5 étendue aux appuis à désignation close, candidats {i_abel} et {i_cain} sans lien : non certifiable
 c2(dist_possible_dans_la_classe_inc5, k_ac_abel_clos, complet, en, en, F, requete(q, et([nom(v(x), ['ABEL']), nom(v(y), ['CAIN']), meme(v(x), v(y))])),
    a(non_certifiee, rien), []) :- g_ac_meme_classe(F).
@@ -774,10 +794,23 @@ c2(inc5_une_seule_supposee, k_dg_david_clos, complet, en, en, F,
    requete(q, et([nom(v(x), ['DAVID']), nom(v(x), ['GOLIATH'])])), a(non_certifiee, rien), []) :-
     g_dg_meme_classe(F).
 % la limite d'origine, sous INC-5 étendue : l'appui clos et la supposée ont des candidats reliés (alias seulement proposé) : établie sous l'hypothèse de l'alias
-c2(inc5_une_seule_supposee_reliee, k_dg_david_clos_alias_prop, complet, en, en, F,
+% REQUALIFIÉ (B4, 14/12). ANCIEN K : k_dg_david_clos_alias_prop (alias proposé ET distincts(i_david, i_goliath) attesté) ; avec ce K, l'alias
+% supposé relie deux individus certainement distincts : la preuve par l'alias est incompatible (INC-4 étendue), voir le cas suivant. Le test
+% visait INC-5 (« candidats reliés : pas de violation ») : il est joué sur le K sans `distincts`, où B4 ne joue pas. ATTENDU INCHANGÉ.
+c2(inc5_une_seule_supposee_reliee, k_dg_david_clos_alias_prop_sans_dist, complet, en, en, F,
    requete(q, et([nom(v(x), ['DAVID']), nom(v(x), ['GOLIATH'])])),
    a(etablie_sous_hypotheses, et([nat_dans([designation, connaissance_non_attestee]),
                                   contient([hyp(connaissance_non_attestee, connaissance(alias(i_david, i_goliath), _, _))])])), []) :-
+    g_dg_meme_classe(F).
+% B4 (14/12) : le cas d'origine, avec le `distincts` attesté. La preuve par l'alias proposé est incompatible (INV-K5 violée en tenant l'alias pour
+% certain) et disparaît ; elle n'est pas la seule (GOLIATH, non clos, se prouve « par la clé » sous designation_supposee, INC-5 non violée : candidats
+% reliés par l'alias quelconque) : etablie_sous_hypotheses, sans hypothèse de connaissance.
+% REQUALIFIÉ (B5, 14/12). ANCIEN ATTENDU (B4) : a(etablie_sous_hypotheses, et([exact([hyp(designation, designation_supposee(n2, 'GOLIATH', ['GOLIATH']))]),
+% sans([hyp(_, connaissance(_, _, _))])])). Avec B5, les candidats {i_david} et {i_goliath} ont des classes d'alias certains reliées par distincts
+% (attesté) : le couple n'est pas relié, INC-5 s'applique à la preuve de repli. NOUVEL ATTENDU : non_certifiee, comme sans l'alias (inc5_une_seule_supposee, K1).
+c2(inc5_une_seule_supposee_reliee_distincts_b4, k_dg_david_clos_alias_prop, complet, en, en, F,
+   requete(q, et([nom(v(x), ['DAVID']), nom(v(x), ['GOLIATH'])])),
+   a(non_certifiee, rien), []) :-
     g_dg_meme_classe(F).
 % négatif : classes différentes : deux supposées sans incompatibilité (t2_08, atomes seuls)
 c2(inc5_classes_differentes, k_dg_ouvert, complet, en, en, F,
@@ -1011,9 +1044,10 @@ t2_pb_inc56(K, G, LT, preuve(_, _, _, Sigma, Js, Hs), Pb) :-
         Is1 = [Ix], Is2 = [Ix],
         Pb = inc6_violee(Cl1, Cl2, Ix)
     ).
+% (B1, 14/12 : documentaire/5 ; ancien patron documentaire(_, _, _))
 t2_paires_distinctes(Sigma, Js, Hs, Paires) :-
     findall(C1-C2, ( member(hyp(identite, distinction_supposee(X, Y, _, _)), Hs), memberchk(X-C1, Sigma), memberchk(Y-C2, Sigma) ), P1),
-    findall(C1-C2, ( member(j(_, distincts(X, Y), contrainte(documentaire(_, _, _))), Js), memberchk(X-C1, Sigma), memberchk(Y-C2, Sigma) ), P2),
+    findall(C1-C2, ( member(j(_, distincts(X, Y), contrainte(documentaire(_, _, _, _, _))), Js), memberchk(X-C1, Sigma), memberchk(Y-C2, Sigma) ), P2),
     append(P1, P2, Paires).
 
 % =================================================================================================================
@@ -1273,6 +1307,10 @@ test(inc5_viole_non_certifiee) :-
     t2_ok([inc5_meme_classe_candidats_non_relies, inc5_par_coreference, inc5_une_seule_supposee]).
 test(inc5_non_viole_compatibles) :-
     t2_ok([inc5_une_seule_supposee_reliee, inc5_classes_differentes, inc5_candidats_relies, inc5_candidats_relies_en_chaine]).
+% B4 (14/12) : l'alias supposé entre deux individus certainement distincts rend la preuve par l'alias incompatible ; INC-5 reste non violée
+% REQUALIFIÉ (B5, 14/12) : ANCIEN ATTENDU etablie_sous_hypotheses par la preuve de repli ; maintenant non_certifiee (INC-5 s'applique, B5).
+test(b4_inc5_alias_suppose_entre_distincts_ecarte_la_preuve_par_l_alias) :-
+    t2_ok([inc5_une_seule_supposee_reliee_distincts_b4]).
 % INC-6 : le moteur ne tient jamais pour distinctes deux classes aux mêmes seuls candidats
 test(inc6_aucune_distinction_sur_un_meme_individu) :-
     t2_ok([dist_deux_noms_d_un_meme_individu, dist_deux_noms_d_un_meme_individu_meme]).
@@ -1434,11 +1472,17 @@ t2_noms([un, deux, trois]).
 t2_gen_k(Faits) :-
     t2_inds(Is), t2_cles(Cs),
     findall(Es, ( member(L, [fr, en]), member(C, Cs), t2_gen_designe(L, C, Is, Es) ), Dess), append(Dess, Des),
-    findall(E, ( member(L, [fr, en]), member(C, Cs), t2_a_designe(Des, L, C), t2_gen_exh(L, C, E) ), Exh),
+    findall(E, ( member(L, [fr, en]), member(C, Cs), t2_a_designe(Des, L, C), t2_gen_exh(L, C, E0), t2_x1(Des, L, C, E0, E) ), Exh),
     findall(E, ( member(A, Is), member(B, Is), A @< B, t2_peut(0.3), t2_gen_alias(A, B, E) ), Al),
     findall(E, ( member(A, Is), member(B, Is), A @< B, t2_peut(0.25), t2_gen_dist(A, B, E) ), Di0),
     t2_sans_k5(Al, Di0, Di),
     append([Des, Exh, Al, Di], Faits).
+% INV-X1 des désignations (docs/NOYAU_0_4.md § 6, précondition de K, 14/12) : une clôture ATTESTÉE n'a que des membres attestés ; sinon K est invalide
+% (error(k_invalide(inv_x1(L, C, I)), _)). Le générateur, antérieur à cette précondition, tirait un designe postulé sous une clôture attestée : la clôture
+% est alors postulée (aucun tirage de plus : les graines produisent les mêmes K, à la clôture près). ANCIEN : la clôture restait attestée.
+t2_x1(Des, L, C, att(exhaustif(designe(L, C))), post(p_exh, exhaustif(designe(L, C)))) :-
+    member(E, Des), t2_fait(E, designe(L, C, _)), \+ E = att(_), !.
+t2_x1(_, _, _, E, E).
 t2_a_designe(Des, L, C) :- member(E, Des), t2_fait(E, designe(L, C, _)), !.
 t2_gen_designe(L, C, Is, Es) :-
     random_between(0, 2, N), random_permutation(Is, P), length(Pre, N), append(Pre, _, P),
@@ -1648,7 +1692,7 @@ t2_p_cloture(Cas, Pbs) :-
     findall(L-C, ( member(L, [fr, en]), member(C, ['UN', 'DEUX', 'TROIS']), t2_cloturable(KF, L, C) ), Cl),
     (   Cl == [] -> Pbs = []
     ;   random_member(L-C, Cl),
-        t2_sans_exh(KF, L, C, KF1), append(KF1, [att(exhaustif(designe(L, C)))], KF2),
+        t2_sans_exh(KF, L, C, KF1), t2_x1(KF1, L, C, att(exhaustif(designe(L, C))), Ex), append(KF1, [Ex], KF2),   % B1/X1, 14/12 : ancien : att(exhaustif(...)) toujours
         t2_gen_modules(_, _, Mc), t2_construire(Mc, gen_clos, complet, KF2), t2_graphe(LT, GF, G2),
         t2_appel(Mc, G2, Q, LQ, resultat(_, Els1, _)),
         t2_preuves(Els0, P0), t2_preuves(Els1, P1),
@@ -1735,11 +1779,22 @@ mut2(d22, r1_deux_individus_clos, lien(t2_lf_retirer_chaine), [liens]).         
 mut2(d23, r1_deux_individus_clos, lien(t2_lf_r1_vers_r2), [liens, hypotheses]).                       % R1 réécrite en R2 (sans la supposée)
 mut2(d24, r1_deux_individus_clos, et([lien(t2_lf_r1_vers_r2),
                                       ajouter_hyp(hyp(designation, designation_supposee(n1, 'JEAN', ['JOHN'])))]), [liens]).   % R1 réécrite en R2 + supposée
-mut2(d25, dist_documentaire_distincts, contrainte(documentaire(i_david, i_goliath, bible), documentaire(i_david, i_david, bible)), [contraintes]).   % m20
-mut2(d26, dist_documentaire_distincts, contrainte(documentaire(i_david, i_goliath, bible), documentaire(i_david, i_goliath, autre)), [contraintes]).
-mut2(d27, dist_documentaire_distincts, contrainte(documentaire(i_david, i_goliath, bible), hypothese), [contraintes, hypotheses]).
+% REQUALIFIÉES (B1, 14/12, forme documentaire/5 : l'ancienne forme documentaire(i_david, i_goliath, bible) à trois arguments ne s'appliquait plus à la
+% preuve, la mutation était « sans effet »). Mêmes mutations, clés des noms admissibles ['DAVID'] et ['GOLIATH'] ; le vérificateur recalcule les clés.
+mut2(d25, dist_documentaire_distincts, contrainte(documentaire(i_david, i_goliath, bible, ['DAVID'], ['GOLIATH']), documentaire(i_david, i_david, bible, ['DAVID'], ['GOLIATH'])), [contraintes]).   % m20
+mut2(d26, dist_documentaire_distincts, contrainte(documentaire(i_david, i_goliath, bible, ['DAVID'], ['GOLIATH']), documentaire(i_david, i_goliath, autre, ['DAVID'], ['GOLIATH'])), [contraintes]).
+mut2(d27, dist_documentaire_distincts, contrainte(documentaire(i_david, i_goliath, bible, ['DAVID'], ['GOLIATH']), hypothese), [contraintes, hypotheses]).
+% nouvelles (B1, 14/12) : les clés sont recalculées par le vérificateur : liste tronquée, clé en trop, clés échangées entre les deux classes
+mut2(d25b, dist_documentaire_distincts, contrainte(documentaire(i_david, i_goliath, bible, ['DAVID'], ['GOLIATH']), documentaire(i_david, i_goliath, bible, [], ['GOLIATH'])), [contraintes]).
+mut2(d25c, dist_documentaire_distincts, contrainte(documentaire(i_david, i_goliath, bible, ['DAVID'], ['GOLIATH']), documentaire(i_david, i_goliath, bible, ['DAVID', 'ZZZ'], ['GOLIATH'])), [contraintes]).
+mut2(d25d, dist_documentaire_distincts, contrainte(documentaire(i_david, i_goliath, bible, ['DAVID'], ['GOLIATH']), documentaire(i_david, i_goliath, bible, ['GOLIATH'], ['DAVID'])), [contraintes]).
 mut2(d28, dist_supposee_sans_k, retirer_hyp(hyp(identite, distinction_supposee(_, _, _, _))), [hypotheses]).
-mut2(d29, dist_possible_dans_la_classe_meme_vrai, retirer_hyp(hyp(designation, negation_autre_designation(_))), [hypotheses]).
+% REQUALIFIÉE (B5, 14/12) : l'ancienne base dist_possible_dans_la_classe_meme_vrai est devenue non_certifiee (INC-5 B5) : « pas_de_preuve_a_alterer ». Plus aucun
+% cas du moteur ne porte negation_autre_designation(meme(_, _)) : avec un alias proposé non réfuté, le moteur prouve par l'alias (hypothèse de connaissance), et
+% sans alias INC-5 s'applique. La base est un cas qui porte encore une preuve avec negation_autre_designation (arb2_a3_liste_simon), MÊME mutation ;
+% la variante « meme » n'a plus de support : sans distinction possible, negation_autre_designation(meme) est une hypothèse en trop (t2_b5:b5_temoin_meme_repli_hypothese_en_trop_rejetee).
+% ANCIENNE LIGNE : mut2(d29, dist_possible_dans_la_classe_meme_vrai, retirer_hyp(hyp(designation, negation_autre_designation(_))), [hypotheses]).
+mut2(d29, arb2_a3_liste_simon, retirer_hyp(hyp(designation, negation_autre_designation(_))), [hypotheses]).
 mut2(d30, neg_possible_touche_positif, retirer_hyp(hyp(designation, negation_autre_designation(_))), [hypotheses]).
 % (d31 : requalifiée, point B/E1 : sa base est maintenant le cas à désignation ouverte, où la négation de la prémisse n'est que possible ;
 %  ancienne base premisse_forme_differente_meme_cle, devenue non_certifiee : elle n'a plus de preuve à muter)
@@ -1860,3 +1915,687 @@ test(le_validateur_accepte_la_nature_designation) :-
     assertion(protocole:c_nature(D, [hypotheses, 0, nature], "designation_bidon", _)).
 
 :- end_tests(t2_protocole).
+
+% =================================================================================================================
+% REVUE SÉMANTIQUE DE LA TRANCHE 2 (orchestrateur, 14/12) : B1, B4 (INC-4 étendue), et le test unitaire de Q5
+%   Source des attendus : docs/NOYAU_0_4.md, « Tranche 2 après la revue sémantique » (B1, B4), § 2 (INC-4), § 5 (V6 : la raison est
+%   `incompatibilites`), § 6 (distinction documentaire, exhaustivité des désignations), § 7 (qualification.postulats,
+%   connaissances_non_attestees, connaissances_contestees). Les cas de la revue (q1, q1b, q7) sont des DONNÉES de départ : chaque attendu
+%   est tiré du texte ci-dessus, aucun d'une sortie du code.
+%   Groupes : t2_b1_postulats (JSON de sortie_noyau, cas ciblés), t2_b1_generes (propriétés générées, graine fixe et variable),
+%             t2_b4_inc4_etendue (moteur, référence, vérificateur), t2_b4_generes, t2_q5_preuve_sure.
+%   Les tests JSON passent par le vrai codage (codage:coder/5 sur un index de requêtes écrit ici, comme test_codage.pl) puis par
+%   sortie_noyau:codes_vers_json/5 : on lit qualification.postulats, connaissances_non_attestees, connaissances_contestees, satisfaction.statut.
+% =================================================================================================================
+
+:- use_module('../../oedipamaas/socle/codage', []).
+:- use_module('../../oedipamaas/socle/inclusion', []).
+:- use_module(adaptation_04, [k04/2]).
+:- use_module(connaissances_essai, []).
+:- dynamic requetes_index:requete_compilee/8.
+
+% ---- les K de la revue --------------------------------------------------------------------------------------------
+
+% q1b : DAVID et GOLIATH clos par un postulat, distinction attestée (la clôture ne sert qu'à la contrainte documentaire)
+k2(k_b1_clos_post, [att(sens(fr,n,homme,c_homme)), att(exhaustif(sens(fr,n,homme))),
+                    post(p_clos, designe(fr,'DAVID',i_d)), post(p_clos, exhaustif(designe(fr,'DAVID'))),
+                    post(p_clos, designe(fr,'GOLIATH',i_g)), post(p_clos, exhaustif(designe(fr,'GOLIATH'))),
+                    att(distincts(i_d,i_g,bible))]).
+% q1b, E1 généralisé : la distinction est entre i_d2 et i_g, i_d est alias de i_d2 par un postulat
+k2(k_b1_alias_post, [att(sens(fr,n,homme,c_homme)), att(exhaustif(sens(fr,n,homme))),
+                     att(designe(fr,'DAVID',i_d)), att(exhaustif(designe(fr,'DAVID'))),
+                     att(designe(fr,'GOLIATH',i_g)), att(exhaustif(designe(fr,'GOLIATH'))),
+                     post(p_alias, alias(i_d,i_d2)), att(distincts(i_d2,i_g,bible))]).
+% témoin négatif : tout est attesté, aucun postulat nulle part
+k2(k_b1_att, [att(sens(fr,n,homme,c_homme)), att(exhaustif(sens(fr,n,homme))),
+              att(designe(fr,'DAVID',i_d)), att(exhaustif(designe(fr,'DAVID'))),
+              att(designe(fr,'GOLIATH',i_g)), att(exhaustif(designe(fr,'GOLIATH'))),
+              att(distincts(i_d,i_g,bible))]).
+% témoin négatif : un postulat existe dans K, sur une clé que la preuve n'emploie pas
+k2(k_b1_hors, [att(sens(fr,n,homme,c_homme)), att(exhaustif(sens(fr,n,homme))),
+               att(designe(fr,'DAVID',i_d)), att(exhaustif(designe(fr,'DAVID'))),
+               att(designe(fr,'GOLIATH',i_g)), att(exhaustif(designe(fr,'GOLIATH'))),
+               att(distincts(i_d,i_g,bible)),
+               post(p_hors, designe(fr,'ZZZ',i_z)), post(p_hors, exhaustif(designe(fr,'ZZZ')))]).
+% limite : deux postulats distincts, l'un sur les clôtures (p_a), l'autre sur un designe (p_b), chacun nécessaire (une clôture attestée n'a que des membres
+% attestés, INV-X1 des désignations : le designe postulé exige des clôtures postulées ; B1, 14/12 : ancienne version, post(p_a, designe) avec une clôture attestée)
+k2(k_b1_deux, [att(sens(fr,n,homme,c_homme)), att(exhaustif(sens(fr,n,homme))),
+               att(designe(fr,'DAVID',i_d)), post(p_a, exhaustif(designe(fr,'DAVID'))),
+               post(p_b, designe(fr,'GOLIATH',i_g)), post(p_a, exhaustif(designe(fr,'GOLIATH'))),
+               att(distincts(i_d,i_g,bible))]).
+% limite : le postulat porte sur le fait distincts cité (voir l'ambiguïté signalée au rapport)
+k2(k_b1_dist_post, [att(sens(fr,n,homme,c_homme)), att(exhaustif(sens(fr,n,homme))),
+                    att(designe(fr,'DAVID',i_d)), att(exhaustif(designe(fr,'DAVID'))),
+                    att(designe(fr,'GOLIATH',i_g)), att(exhaustif(designe(fr,'GOLIATH'))),
+                    post(p_dist, distincts(i_d,i_g,bible))]).
+
+% limite de B1 (revue, 14/12) : DAVID et ROI sur la même entité ; ROI est clos par un POSTULAT (sur i_b > i_a), DAVID par attestation (i_a) ; GOLIATH (i_c) ;
+% distincts attestés de i_a et de i_b contre i_c, aucun lien entre i_a et i_b. La clôture postulée de ROI ne désigne pas le plus petit candidat de la classe.
+k2(k_b1_roi, [att(sens(fr,n,homme,c_homme)), att(exhaustif(sens(fr,n,homme))),
+              att(designe(fr,'DAVID',i_a)), att(exhaustif(designe(fr,'DAVID'))),
+              post(p_roi, designe(fr,'ROI',i_b)), post(p_roi, exhaustif(designe(fr,'ROI'))),
+              att(designe(fr,'GOLIATH',i_c)), att(exhaustif(designe(fr,'GOLIATH'))),
+              att(distincts(i_a,i_c,bible)), att(distincts(i_b,i_c,bible))]).
+% témoin : ROI n'est pas clos (le postulat ne porte que le designe) : la classe n'a plus de désignations toutes closes
+k2_var(k_b1_roi_ouvert, k_b1_roi, [post(p_roi, exhaustif(designe(fr,'ROI')))], []).
+g_b1_roi([entite(e1, homme, p_1), nom(n1, e1, david, p_2), nom(n3, e1, roi, p_5), entite(e2, homme, p_4), nom(n2, e2, goliath, p_3)]).
+g_b1([entite(e1, homme, p_1), nom(n1, e1, david, p_2), entite(e2, homme, p_4), nom(n2, e2, goliath, p_3)]).
+t2r_req_types(et([type(v(x), homme), type(v(y), homme), distincts(v(x), v(y))])).
+t2r_req_noms(et([nom(v(x), ['DAVID']), nom(v(y), ['GOLIATH']), distincts(v(x), v(y))])).
+
+% q7 : Abel et Caïn
+% S* : l'hypothèse (de connaissance) est réfutée par des faits certains de K (B4) ; G* : témoins qui restent certifiés sous hypothèse
+k2(k_b4_abel_clos, [att(designe(en,'ABEL',i_abel)), att(exhaustif(designe(en,'ABEL'))),
+                    att(designe(en,'CAIN',i_cain)), att(exhaustif(designe(en,'CAIN')))]).
+k2_var(k_b4_alias_refute,   k_b4_abel_clos, [], [att(distincts(i_abel,i_cain,bible)), prop(alias(i_abel,i_cain))]).
+k2_var(k_b4_alias_refute_inv, k_b4_abel_clos, [], [att(distincts(i_abel,i_cain,bible)), prop(alias(i_cain,i_abel))]).
+k2_var(k_b4_alias_refute_cont, k_b4_abel_clos, [], [att(distincts(i_abel,i_cain,bible)), cont(alias(i_abel,i_cain))]).
+k2_var(k_b4_alias_refute_post, k_b4_abel_clos, [], [post(p_dist, distincts(i_abel,i_cain,bible)), prop(alias(i_abel,i_cain))]).
+% limite : chaîne de deux pas, le premier proposé, le second certain ; en prenant le premier pour certain, i_abel et i_cain sont reliés
+k2_var(k_b4_alias_refute_chaine, k_b4_abel_clos, [],
+       [att(distincts(i_abel,i_cain,bible)), prop(alias(i_abel,i_m)), att(alias(i_m,i_cain))]).
+% témoins : sans distincts certain
+k2_var(k_b4_alias_sans_dist, k_b4_abel_clos, [], [prop(alias(i_abel,i_cain))]).
+k2_var(k_b4_alias_dist_propose, k_b4_abel_clos, [], [prop(distincts(i_abel,i_cain,bible)), prop(alias(i_abel,i_cain))]).
+k2_var(k_b4_alias_dist_contestee, k_b4_abel_clos, [], [cont(distincts(i_abel,i_cain,bible)), prop(alias(i_abel,i_cain))]).
+% témoin : une distinction certaine existe, mais entre i_abel et un autre individu : l'alias ne la contredit pas
+k2_var(k_b4_alias_dist_ailleurs, k_b4_abel_clos, [],
+       [att(designe(en,'ZED',i_zed)), att(distincts(i_abel,i_zed,bible)), prop(alias(i_abel,i_cain))]).
+% désignation supposée contraire à une désignation close : CAIN est clos (attesté : tous ses membres le sont, INV-X1) sur i_cain ;
+% la désignation designe(en, CAIN, i_abel) n'est que proposée
+k2_var(k_b4_desig_refute, k_b4_abel_clos, [], [prop(designe(en,'CAIN',i_abel))]).
+% même contradiction, côté clé du texte : ABEL est clos sur i_abel, designe(en, ABEL, i_cain) n'est que proposée (chemin R2)
+k2_var(k_b4_desig_refute_texte, k_b4_abel_clos, [], [prop(designe(en,'ABEL',i_cain))]).
+% témoin : CAIN n'est pas clos, la désignation proposée ne contredit aucune clôture
+k2_var(k_b4_desig_ouverte, k_b4_abel_clos, [att(exhaustif(designe(en,'CAIN')))], [prop(designe(en,'CAIN',i_abel))]).
+
+k2(k_b4_double_alias_base, [att(designe(en,'ABEL',i_b)), att(exhaustif(designe(en,'ABEL'))), att(designe(en,'CAIN',i_a)), att(exhaustif(designe(en,'CAIN'))),
+                            prop(alias(i_a,i_b)), prop(alias(i_b,i_a))]).
+k2_var(k_b4_double_alias_ab, k_b4_double_alias_base, [], [att(distincts(i_a,i_b,bible))]).
+k2_var(k_b4_double_alias_ba, k_b4_double_alias_base, [], [att(distincts(i_b,i_a,bible))]).
+k2_var(k_b4_double_alias_sans_dist, k_b4_double_alias_base, [], []).
+g_b4([entite(e1, homme, p_1), nom(n1, e1, abel, p_2)]).
+g_b4_deux([entite(e1, homme, p_1), nom(n1, e1, abel, p_2), entite(e2, homme, p_3), nom(n2, e2, cain, p_4)]).
+t2r_req_b4(requete(q, nom(v(x), ['CAIN']))).
+
+% les preuves forgées à la main (liens et hypothèses écrits d'après les § 4 et § 6 : chaîne, hypothèse de connaissance de K:fondement)
+t2r_hc(Nat, Fait, Prov, L, hyp(Nat, connaissance(Fait, Prov, conditions(L, essai)))).
+t2r_forge_b4(k_b4_alias_refute, [[i_abel,i_cain]], [H]) :- t2r_hc(connaissance_non_attestee, alias(i_abel,i_cain), prov(essai), toutes, H).
+t2r_forge_b4(k_b4_alias_refute_inv, [[i_abel,i_cain]], [H]) :- t2r_hc(connaissance_non_attestee, alias(i_cain,i_abel), prov(essai), toutes, H).
+t2r_forge_b4(k_b4_alias_refute_cont, [[i_abel,i_cain]], [H]) :- t2r_hc(connaissance_contestee, alias(i_abel,i_cain), prov(essai, [j_essai_1, j_essai_2]), toutes, H).
+t2r_forge_b4(k_b4_alias_refute_post, [[i_abel,i_cain]], [H]) :- t2r_hc(connaissance_non_attestee, alias(i_abel,i_cain), prov(essai), toutes, H).
+t2r_forge_b4(k_b4_alias_refute_chaine, [[i_abel,i_m,i_cain]], [H]) :- t2r_hc(connaissance_non_attestee, alias(i_abel,i_m), prov(essai), toutes, H).
+% D1 (revue finale) : alias(i_a,i_b) ET alias(i_b,i_a), tous deux proposés ; ABEL -> i_b, CAIN -> i_a ; la chaîne est [i_b, i_a] et son pas se nomme
+% alias(i_b, i_a) (§ 6 : « alias(A, B) si certain, sinon alias(B, A) s'il est certain, sinon celui des deux qui existe, en commençant par alias(A, B) »)
+t2r_forge_b4(k_b4_double_alias_ab, [[i_b,i_a]], [H]) :- t2r_hc(connaissance_non_attestee, alias(i_b,i_a), prov(essai), toutes, H).
+t2r_forge_b4(k_b4_double_alias_ba, [[i_b,i_a]], [H]) :- t2r_hc(connaissance_non_attestee, alias(i_b,i_a), prov(essai), toutes, H).
+t2r_forge_b4(k_b4_double_alias_sans_dist, [[i_b,i_a]], [H]) :- t2r_hc(connaissance_non_attestee, alias(i_b,i_a), prov(essai), toutes, H).
+t2r_forge_b4(k_b4_alias_sans_dist, [[i_abel,i_cain]], [H]) :- t2r_hc(connaissance_non_attestee, alias(i_abel,i_cain), prov(essai), toutes, H).
+t2r_forge_b4(k_b4_alias_dist_propose, [[i_abel,i_cain]], [H]) :- t2r_hc(connaissance_non_attestee, alias(i_abel,i_cain), prov(essai), toutes, H).
+t2r_forge_b4(k_b4_alias_dist_contestee, [[i_abel,i_cain]], [H]) :- t2r_hc(connaissance_non_attestee, alias(i_abel,i_cain), prov(essai), toutes, H).
+t2r_forge_b4(k_b4_alias_dist_ailleurs, [[i_abel,i_cain]], [H]) :- t2r_hc(connaissance_non_attestee, alias(i_abel,i_cain), prov(essai), toutes, H).
+t2r_forge_b4(k_b4_desig_refute, [[i_abel]], [H]) :- t2r_hc(connaissance_non_attestee, designe(en,'CAIN',i_abel), prov(essai), en, H).
+t2r_forge_b4(k_b4_desig_ouverte, [[i_abel]], [H]) :- t2r_hc(connaissance_non_attestee, designe(en,'CAIN',i_abel), prov(essai), en, H).
+% k_b4_desig_refute_texte : preuve forgée à part (t2r_preuve_forgee_texte : designation_chaine, designation_supposee)
+
+t2r_preuve_forgee(KNom, K, G, P) :-
+    t2r_forge_b4(KNom, Chaines, Hs),
+    Chaines = [Ch|_], Ch = [I0|_],
+    Js = [j([], nom(v(x), ['CAIN']), appui(n1, e1, p_2, designation('ABEL', I0, Chaines)))],
+    t2_forge(K, G, en, en, [v(x)-e1], Js, Hs, P).
+t2r_preuve_forgee_texte(K, G, P) :-       % k_b4_desig_refute_texte : R2, chaîne [i_cain] (désignation supposée de ABEL)
+    Js = [j([], nom(v(x), ['CAIN']), appui(n1, e1, p_2, designation_chaine('ABEL', [i_cain])))],
+    t2r_hc(connaissance_non_attestee, designe(en,'ABEL',i_cain), prov(essai), en, H1),
+    Hs = [H1, hyp(designation, designation_supposee(n1, 'ABEL', ['CAIN']))],
+    t2_forge(K, G, en, en, [v(x)-e1], Js, Hs, P).
+
+t2r_refute([k_b4_alias_refute, k_b4_alias_refute_inv, k_b4_alias_refute_cont, k_b4_alias_refute_post, k_b4_alias_refute_chaine,
+            k_b4_double_alias_ab, k_b4_double_alias_ba]).
+% (B4) les deux cas k_b4_desig_* : voir le groupe t2_b4_designation_supposee (requalifié le 14/12 : INV-X1 des désignations).
+t2r_garde([k_b4_double_alias_sans_dist, k_b4_alias_sans_dist, k_b4_alias_dist_propose, k_b4_alias_dist_contestee, k_b4_alias_dist_ailleurs, k_b4_desig_ouverte]).
+t2r_est_refute(Id) :- t2r_refute(L), member(Id, L).
+t2r_est_garde(Id) :- t2r_garde(L), member(Id, L).
+
+% ---- la sortie JSON de sortie_noyau (codage de l'index puis traduction) ---------------------------------------------
+
+t2r_index_vide :- retractall(requetes_index:requete_compilee(_, _, _, _, _, _, _, _)), codage:reindexer.
+
+% t2r_json(+K, +LQ, +G, +F, -Code, -J) : la requête F, comme index de requêtes compilées (suffisante seule), codée puis traduite en JSON
+t2r_json(K, LQ, G, F, Code, J) :-
+    retractall(requetes_index:requete_compilee(_, _, _, _, _, _, _, _)),
+    assertz(requetes_index:requete_compilee('T2R', LQ, classe, requete('T2R', F), aucune, compilee, [], f)),
+    codage:reindexer,
+    codage:coder(LQ, G, exhaustif, [k(K), normaliser(non)], R), R = [Code],
+    sortie_noyau:kctx_de(K, "normal", KC),
+    sortie_noyau:codes_vers_json(LQ, reglage(300000, 30000, []), R, KC, sortie([J], _, _, _)).
+
+t2r_qual(J, Champ, Liste) :- get_dict(qualification, J, Q), get_dict(Champ, Q, Liste).
+t2r_ids(Strs, Ids) :- maplist([S, I]>>atom_string(I, S), Strs, Ids0), sort(Ids0, Ids).
+t2r_statut_json(J, S) :- get_dict(satisfaction, J, Sa), get_dict(statut, Sa, S).
+% un fait écrit comme le fait la traduction (~q) ou en ~w : la forme textuelle n'est pas ce qu'on teste
+t2r_fait_liste(F, Strs) :- ( format(string(S1), "~q", [F]) ; format(string(S2), "~w", [F]), S1 = S2 ), memberchk(S1, Strs), !.
+
+% une contrainte documentaire, quelle que soit l'arité du terme (le § 6 écrit documentaire(I1, I2, Src))
+t2r_a_documentaire(Js) :- member(j(_, _, contrainte(C)), Js), compound(C), functor(C, documentaire, _), !.
+% la contrainte documentaire existe dans une preuve du code, le statut est celui du contrat, le JSON garde le statut
+t2r_b1_prealable(K, LQ, G, F) :-
+    t2_appel(K, G, requete(q, F), LQ, resultat(S, Els, _)), assertion(S == etablie),
+    t2_preuves(Els, Ps),
+    assertion(( member(preuve(_, _, _, _, Js, _), Ps), t2r_a_documentaire(Js) )).
+t2r_b1_json(K, LQ, G, F, Ids) :-
+    t2r_json(K, LQ, G, F, code(_, CS, _, _), J),
+    assertion(memberchk(CS, [etabli, etablissable])),                % positif : la conclusion est inchangée
+    t2r_statut_json(J, SJ), atom_string(CS, SJ),
+    t2r_qual(J, postulats, Ps), t2r_ids(Ps, Ids).
+
+:- begin_tests(t2_b1_postulats, [setup(t2r_index_vide), cleanup(t2r_index_vide)]).
+
+% ---- B1, q1 : K de l'adaptateur sous individus(convention_cle) ; la clôture postulée ne sert qu'à la contrainte documentaire
+test(b1_q1_convention_cle_types) :-
+    k04(connaissances_essai, K), g_b1(Fs), t2_graphe(fr, Fs, G), t2r_req_types(F),
+    t2r_b1_prealable(K, fr, G, F),
+    t2r_b1_json(K, fr, G, F, Ids),
+    assertion(memberchk('convention:cle_individu', Ids)),
+    % les postulats des désignations et des clôtures des deux clés (§ 6 : noms admissibles de chaque classe) y sont tous
+    forall(( member(C, ['DAVID', 'GOLIATH']),
+             ( K:designe(fr, C, I), Fait = designe(fr, C, I) ; Fait = exhaustif(designe(fr, C)), call(K:exhaustif(designe(fr, C))) ),
+             K:fondement(Fait, postulat(Id, _)) ),
+           assertion(memberchk(Id, Ids))).
+% contrôle positif : la même conclusion par appuis de nom (la qualification les lisait déjà)
+test(b1_q1_convention_cle_noms) :-
+    k04(connaissances_essai, K), g_b1(Fs), t2_graphe(fr, Fs, G), t2r_req_noms(F),
+    t2r_b1_prealable(K, fr, G, F),
+    t2r_b1_json(K, fr, G, F, Ids), assertion(memberchk('convention:cle_individu', Ids)).
+
+% ---- B1, q1b : K synthétiques, les deux modes
+test(b1_q1b_post_clos_types, [forall(member(Mode, [attestees_seules, complet]))]) :-
+    t2_k(k_b1_clos_post, Mode, K), g_b1(Fs), t2_graphe(fr, Fs, G), t2r_req_types(F),
+    t2r_b1_prealable(K, fr, G, F), t2r_b1_json(K, fr, G, F, Ids), assertion(Ids == [p_clos]).
+test(b1_q1b_post_clos_noms, [forall(member(Mode, [attestees_seules, complet]))]) :-
+    t2_k(k_b1_clos_post, Mode, K), g_b1(Fs), t2_graphe(fr, Fs, G), t2r_req_noms(F),
+    t2r_b1_prealable(K, fr, G, F), t2r_b1_json(K, fr, G, F, Ids), assertion(Ids == [p_clos]).
+test(b1_q1b_post_alias_types, [forall(member(Mode, [attestees_seules, complet]))]) :-
+    t2_k(k_b1_alias_post, Mode, K), g_b1(Fs), t2_graphe(fr, Fs, G), t2r_req_types(F),
+    t2r_b1_prealable(K, fr, G, F), t2r_b1_json(K, fr, G, F, Ids), assertion(Ids == [p_alias]).
+test(b1_q1b_post_alias_noms, [forall(member(Mode, [attestees_seules, complet]))]) :-
+    t2_k(k_b1_alias_post, Mode, K), g_b1(Fs), t2_graphe(fr, Fs, G), t2r_req_noms(F),
+    t2r_b1_prealable(K, fr, G, F), t2r_b1_json(K, fr, G, F, Ids), assertion(Ids == [p_alias]).
+% limite : deux postulats, un designe et une exhaustivité : les deux sont listés
+test(b1_deux_postulats_listes, [forall(member(Mode, [attestees_seules, complet]))]) :-
+    t2_k(k_b1_deux, Mode, K), g_b1(Fs), t2_graphe(fr, Fs, G), t2r_req_types(F),
+    t2r_b1_prealable(K, fr, G, F), t2r_b1_json(K, fr, G, F, Ids), assertion(Ids == [p_a, p_b]).
+% négatif : rien n'est postulé, la qualification n'invente rien
+test(b1_aucun_postulat_aucune_liste, [forall(member(Mode, [attestees_seules, complet]))]) :-
+    t2_k(k_b1_att, Mode, K), g_b1(Fs), t2_graphe(fr, Fs, G), t2r_req_types(F),
+    t2r_b1_prealable(K, fr, G, F), t2r_b1_json(K, fr, G, F, Ids), assertion(Ids == []).
+% négatif : un postulat de K que la preuve n'emploie pas n'est pas listé (§ 7 : « les postulats employés par ses preuves »)
+test(b1_postulat_non_employe_non_liste, [forall(member(Mode, [attestees_seules, complet]))]) :-
+    t2_k(k_b1_hors, Mode, K), g_b1(Fs), t2_graphe(fr, Fs, G), t2r_req_types(F),
+    t2r_b1_prealable(K, fr, G, F), t2r_b1_json(K, fr, G, F, Ids), assertion(Ids == []).
+% limite, AMBIGUÏTÉ (voir le rapport) : le postulat porte sur le fait distincts cité ; B1 dit « tous les postulats dont dépend … chacune de ses
+% contraintes », mais son énumération (désignations, exhaustivité, designe, alias certains) ne nomme pas le fait distincts lui-même
+test(b1_postulat_du_fait_distincts_cite) :-
+    t2_k(k_b1_dist_post, complet, K), g_b1(Fs), t2_graphe(fr, Fs, G), t2r_req_types(F),
+    t2r_b1_prealable(K, fr, G, F), t2r_b1_json(K, fr, G, F, Ids), assertion(Ids == [p_dist]).
+
+% limite de B1 (revue) : le postulat de clôture d'un nom de la classe qui ne désigne pas le plus petit candidat : statut etablie, postulats == [p_roi] ;
+% les clés de la contrainte (documentaire/5, § 6) sont celles des noms admissibles de chaque classe : ['DAVID','ROI'] et ['GOLIATH']
+test(b1_limite_cloture_postulee_d_un_nom_non_minimal, [forall(member(Mode, [attestees_seules, complet]))]) :-
+    t2_k(k_b1_roi, Mode, K), g_b1_roi(Fs), t2_graphe(fr, Fs, G), t2r_req_types(F),
+    t2r_b1_prealable(K, fr, G, F),
+    t2_appel(K, G, requete(q, F), fr, resultat(_, Els, _)), t2_preuves(Els, Ps),
+    forall(( member(preuve(_, _, _, _, Js, _), Ps), member(j(_, _, contrainte(C)), Js), compound(C), functor(C, documentaire, _) ),
+           ( C =.. [documentaire, _, _, _, C1, C2], msort([C1, C2], Cs), assertion(Cs == [['DAVID', 'ROI'], ['GOLIATH']]) )),
+    t2r_b1_json(K, fr, G, F, Ids), assertion(Ids == [p_roi]).
+% témoin : sans la clôture de ROI, pas de distinction documentaire : etablie_sous_hypotheses (distinction supposée), pas etablie
+test(b1_limite_temoin_roi_non_clos) :-
+    t2_k(k_b1_roi_ouvert, complet, K), g_b1_roi(Fs), t2_graphe(fr, Fs, G), t2r_req_types(F),
+    t2_appel(K, G, requete(q, F), fr, resultat(S, Els, _)), assertion(S == etablie_sous_hypotheses),
+    t2_preuves(Els, Ps),
+    forall(member(preuve(_, _, _, _, Js, _), Ps), assertion(\+ t2r_a_documentaire(Js))).
+
+:- end_tests(t2_b1_postulats).
+
+% ---- B1, propriétés générées -------------------------------------------------------------------------------------------
+% Le générateur (K de deux clés UN/DEUX, deux entités, fondements aléatoires att / post / prop / cont, alias de i1 vers i3 une fois sur deux,
+% un candidat de plus une fois sur cinq) vise la distinction documentaire. L'ORACLE de dépendance ne lit pas le code : « une preuve dépend d'un
+% fait de K » se mesure par la sensibilité de la conclusion à ce fait. Si K donne une conclusion positive (etablie ou etablie_sous_hypotheses)
+% et que K privé de ce fait (retiré) en donne une plus faible, une preuve du code employait ce fait : B1 exige alors que son postulat
+% (resp. son fait proposé, contesté) figure dans la qualification JSON.
+
+t2r_pick(F, Ws, E) :- random(X), t2r_pick_(Ws, X, F, E).
+t2r_pick_([_-C], _, F, E) :- !, t2r_con(C, F, E).
+t2r_pick_([W-C|R], X, F, E) :- ( X < W -> t2r_con(C, F, E) ; X1 is X - W, t2r_pick_(R, X1, F, E) ).
+t2r_con(att, F, att(F)). t2r_con(prop, F, prop(F)). t2r_con(cont, F, cont(F)). t2r_con(post(I), F, post(I, F)).
+
+% t2r_gen_doc(-gd(Faits de K, Faits du graphe, Requête))
+t2r_gen_doc(gd(KF, GF, Q)) :-
+    ( t2_peut(0.5) -> Alias = oui, DA = i3 ; Alias = non, DA = i1 ),
+    % la clôture d'abord : une clôture attestée n'a que des membres attestés (INV-X1)
+    t2r_pick(exhaustif(designe(fr,'UN')), [0.45-att, 0.40-post(p_exh), 0.08-prop, 0.07-cont], E3),
+    t2r_pick(exhaustif(designe(fr,'DEUX')), [0.45-att, 0.40-post(p_exh), 0.08-prop, 0.07-cont], E4),
+    t2r_membres(E3, designe(fr,'UN',i1), E1),
+    t2r_membres(E4, designe(fr,'DEUX',i2), E2),
+    (   Alias == oui
+    ->  ( t2_peut(0.5) -> AF = alias(i1,i3) ; AF = alias(i3,i1) ),
+        t2r_pick(AF, [0.40-att, 0.40-post(p_alias), 0.10-prop, 0.10-cont], E5), Al = [E5]
+    ;   Al = [] ),
+    t2r_pick(distincts(DA,i2,bible), [0.45-att, 0.40-post(p_dist), 0.15-prop], E6),
+    (   t2_peut(0.2)
+    ->  t2r_membres(E3, designe(fr,'UN',i4), E7),
+        t2r_pick(distincts(i4,i2,bible), [0.5-att, 0.4-post(p_dist), 0.1-prop], E8), Ex = [E7, E8]
+    ;   Ex = [] ),
+    append([[att(sens(fr,n,homme,c_homme)), att(exhaustif(sens(fr,n,homme))), E1, E2, E3, E4, E6], Al, Ex], KF),
+    GF = [entite(e1, homme, p_1), nom(n1, e1, un, p_2), entite(e2, homme, p_3), nom(n2, e2, deux, p_4)],
+    (   t2_peut(0.75) -> t2r_req_types_gen(Q) ; Q = requete(q, et([nom(v(x), ['UN']), nom(v(y), ['DEUX']), distincts(v(x), v(y))])) ).
+t2r_req_types_gen(requete(q, et([type(v(x), homme), type(v(y), homme), distincts(v(x), v(y))]))).
+% un membre : attesté si la clôture est attestée (INV-X1 des désignations, précondition de K) ; sinon n'importe quel fondement
+t2r_membres(att(_), F, E) :- !, t2r_con(att, F, E).
+t2r_membres(_, F, E) :- t2r_pick(F, [0.55-att, 0.35-post(p_des), 0.10-prop], E).
+
+t2r_k_de(KF, K) :-
+    gensym(t2r_k, M), t2_construire(M, M, complet, KF), K = M.
+
+t2r_propriete(Nom, Seed, Gen, Prop) :-
+    t2_nombre_cas(N), set_random(seed(Seed)),
+    format(user_error, "~w : graine ~w (OEDIPAMAAS_GRAINE_TRANCHE2), ~w cas~n", [Nom, Seed, N]),
+    findall(I-Cas-Pb,
+            ( between(1, N, I), call(Gen, Cas),
+              catch(( call(Prop, Cas, Pbs0) -> Pbs = Pbs0 ; Pbs = [echec_inattendu] ), E, Pbs = [exception(E)]),
+              member(Pb, Pbs) ),
+            Tous),
+    (   Tous == [] -> true
+    ;   format(user_error, "~w : ECHEC, graine ~w~n", [Nom, Seed]),
+        forall(( nth1(J, Tous, T), J =< 3 ), format(user_error, "  ~q~n", [T]))
+    ),
+    Tous == [].
+
+t2r_force(inconnue, 0). t2r_force(non_certifiee, 1). t2r_force(etablie_sous_hypotheses, 2). t2r_force(etablie, 3).
+t2r_force(ecartee, 0). t2r_force(contradictoire, 0).
+t2r_positif(S) :- memberchk(S, [etablie, etablie_sous_hypotheses]).
+t2r_statut(KF, GF, Q, S) :- t2r_k_de(KF, K), t2_graphe(fr, GF, G), t2_appel(K, G, Q, fr, resultat(S, _, _)).
+
+% P-B1a : tout postulat dont dépend la conclusion est listé. Ids : les postulats sur lesquels porte la propriété
+t2r_p_postulats(Ids, gd(KF, GF, Q), Pbs) :-
+    t2r_k_de(KF, K), t2_graphe(fr, GF, G), Q = requete(_, F),
+    t2_appel(K, G, Q, fr, resultat(S0, _, _)),
+    (   t2r_positif(S0)
+    ->  t2r_json(K, fr, G, F, _, J), t2r_qual(J, postulats, Strs), t2r_ids(Strs, Listes),
+        findall(manque(Id, S0, S1),
+                ( member(Id, Ids), memberchk(post(Id, _), KF),
+                  findall(E, ( member(E, KF), \+ E = post(Id, _) ), KF1),
+                  t2r_statut(KF1, GF, Q, S1), t2r_force(S0, F0), t2r_force(S1, F1), F0 > F1,
+                  \+ memberchk(Id, Listes) ),
+                Pbs)
+    ;   Pbs = [] ).
+% P-B1b : tout fait proposé (resp. contesté) dont dépend la conclusion est dans connaissances_non_attestees (resp. contestees)
+t2r_p_faits(Nature, gd(KF, GF, Q), Pbs) :-
+    t2r_k_de(KF, K), t2_graphe(fr, GF, G), Q = requete(_, F),
+    t2_appel(K, G, Q, fr, resultat(S0, _, _)),
+    (   t2r_positif(S0)
+    ->  t2r_json(K, fr, G, F, _, J),
+        ( Nature == prop -> Champ = connaissances_non_attestees ; Champ = connaissances_contestees ), t2r_qual(J, Champ, Strs),
+        findall(manque(Fait, S0, S1),
+                ( member(E, KF), E =.. [Nature, Fait],
+                  findall(E2, ( member(E2, KF), E2 \== E ), KF1),
+                  t2r_statut(KF1, GF, Q, S1), t2r_force(S0, F0), t2r_force(S1, F1), F0 > F1,
+                  \+ t2r_fait_liste(Fait, Strs) ),
+                Pbs)
+    ;   Pbs = [] ).
+% la sensibilité est mesurée sur des cas où la documentaire est effective : on le garantit (garde de la propriété, pas du code testé)
+t2r_p_couverture(gd(KF, GF, Q), Pbs) :-
+    t2r_k_de(KF, K), t2_graphe(fr, GF, G),
+    t2_appel(K, G, Q, fr, resultat(_, Els, _)), t2_preuves(Els, Ps),
+    (   member(preuve(_, _, _, _, Js, _), Ps), t2r_a_documentaire(Js) -> Pbs = [documentaire]
+    ;   Pbs = [] ).
+
+:- begin_tests(t2_b1_generes, [setup(t2r_index_vide), cleanup(t2r_index_vide)]).
+
+test(b1_postulats_listes_graine_fixe) :-
+    t2_graine_fixe(S), t2r_propriete(b1_postulats, S, t2r_gen_doc, t2r_p_postulats([p_des, p_exh, p_alias])).
+test(b1_postulats_listes_graine_variable) :-
+    t2_graine_variable(S), t2r_propriete(b1_postulats, S, t2r_gen_doc, t2r_p_postulats([p_des, p_exh, p_alias])).
+% AMBIGUÏTÉ (voir le rapport) : le postulat sur le fait distincts lui-même (B1 « tous les postulats dont dépend … ») est mesuré à part
+test(b1_postulat_distincts_graine_fixe) :-
+    t2_graine_fixe(S), t2r_propriete(b1_postulat_distincts, S, t2r_gen_doc, t2r_p_postulats([p_dist])).
+test(b1_postulat_distincts_graine_variable) :-
+    t2_graine_variable(S), t2r_propriete(b1_postulat_distincts, S, t2r_gen_doc, t2r_p_postulats([p_dist])).
+test(b1_faits_proposes_listes_graine_fixe) :-
+    t2_graine_fixe(S), t2r_propriete(b1_faits_proposes, S, t2r_gen_doc, t2r_p_faits(prop)).
+test(b1_faits_proposes_listes_graine_variable) :-
+    t2_graine_variable(S), t2r_propriete(b1_faits_proposes, S, t2r_gen_doc, t2r_p_faits(prop)).
+test(b1_faits_contestes_listes_graine_fixe) :-
+    t2_graine_fixe(S), t2r_propriete(b1_faits_contestes, S, t2r_gen_doc, t2r_p_faits(cont)).
+test(b1_faits_contestes_listes_graine_variable) :-
+    t2_graine_variable(S), t2r_propriete(b1_faits_contestes, S, t2r_gen_doc, t2r_p_faits(cont)).
+% garde : le générateur produit bien des contraintes documentaires, sinon les propriétés ci-dessus seraient vides
+test(b1_le_generateur_atteint_la_documentaire) :-
+    t2_graine_fixe(S), set_random(seed(S)), t2_nombre_cas(N),
+    findall(x, ( between(1, N, _), t2r_gen_doc(C), t2r_p_couverture(C, [documentaire]) ), Xs),
+    length(Xs, Nb), Seuil is max(1, N // 10), assertion(Nb >= Seuil).
+
+:- end_tests(t2_b1_generes).
+
+% ---- B4 : INC-4 étendue, les trois composants -------------------------------------------------------------------
+
+t2r_b4_prep(KNom, K, G, Q) :- t2_k(KNom, complet, K), g_b4(Fs), t2_graphe(en, Fs, G), t2r_req_b4(Q).
+
+:- begin_tests(t2_b4_inc4_etendue).
+
+% moteur : l'hypothèse est réfutée par des faits certains de K : la preuve est incompatible, et seule : non_certifiee
+test(b4_moteur_non_certifiee, [forall(t2r_est_refute(Id))]) :-
+    t2r_b4_prep(Id, K, G, Q),
+    t2_appel(K, G, Q, en, resultat(S, Els, Complet)),
+    assertion(S == non_certifiee), assertion(Complet == complet), assertion(t2_preuves(Els, [])),
+    t2_vue(K, G, Q, en, V), assertion(V == vue([], [], [[v(x)-e1]], [])).
+% référence : même statut, même vue
+test(b4_reference_non_certifiee, [forall(t2r_est_refute(Id))]) :-
+    t2r_b4_prep(Id, K, G, Q),
+    t2_statut_ref(K, G, Q, en, SR), assertion(SR == non_certifiee),
+    t2_vue_ref(K, G, Q, en, VR), assertion(VR == vue([], [], [[v(x)-e1]], [])),
+    t2_vue(K, G, Q, en, V), assertion(V == VR).
+% vérificateur : une preuve forgée qui porte l'hypothèse est rejetée par V6 (raison `incompatibilites`)
+test(b4_verificateur_rejette_la_preuve_forgee, [forall(t2r_est_refute(Id))]) :-
+    t2r_b4_prep(Id, K, G, Q), t2r_preuve_forgee(Id, K, G, P),
+    t2_verif(K, G, Q, en, P, V), assertion(V = rejete(_)), V = rejete(Rs), assertion(memberchk(incompatibilites, Rs)).
+
+% témoins négatifs : sans faits certains qui la réfutent, la preuve reste certifiée sous hypothèse, par les trois composants
+test(b4_temoin_moteur_etablie_sous_hypotheses, [forall(t2r_est_garde(Id))]) :-
+    t2r_b4_prep(Id, K, G, Q),
+    t2_appel(K, G, Q, en, resultat(S, Els, _)), assertion(S == etablie_sous_hypotheses),
+    t2_preuves(Els, Ps), assertion(Ps = [_|_]),
+    t2r_forge_b4(Id, _, [hyp(Nat, Contenu)]),
+    assertion(( member(preuve(_, _, _, _, _, Hs), Ps), memberchk(hyp(Nat, Contenu), Hs) )).
+test(b4_temoin_reference_etablie_sous_hypotheses, [forall(t2r_est_garde(Id))]) :-
+    t2r_b4_prep(Id, K, G, Q),
+    t2_statut_ref(K, G, Q, en, SR), assertion(SR == etablie_sous_hypotheses),
+    t2_vue_ref(K, G, Q, en, VR), t2_vue(K, G, Q, en, V), assertion(V == VR).
+test(b4_temoin_verificateur_accepte_la_preuve_forgee, [forall(t2r_est_garde(Id))]) :-
+    t2r_b4_prep(Id, K, G, Q),
+    t2r_preuve_forgee(Id, K, G, P),
+    t2_verif(K, G, Q, en, P, V), assertion(V == accepte).
+
+% limite : l'hypothèse incompatible n'est qu'une solution parmi d'autres : la solution par le nom de Caïn (e2) reste certaine, celle par Abel
+% (e1, via l'alias supposé) est non certifiable ; la vue les classe séparément, et la conclusion est `etablie`
+test(b4_une_preuve_incompatible_ne_gene_pas_la_solution_certaine) :-
+    t2_k(k_b4_alias_refute, complet, K), g_b4_deux(Fs), t2_graphe(en, Fs, G), t2r_req_b4(Q),
+    t2_appel(K, G, Q, en, resultat(S, Els, _)), assertion(S == etablie),
+    t2_preuves(Els, Ps),
+    forall(member(preuve(_, _, _, _, _, Hs), Ps),
+           assertion(\+ memberchk(hyp(_, connaissance(alias(_, _), _, _)), Hs))),
+    t2_vue(K, G, Q, en, V), V = vue(Cert, _, NonCert, _),
+    findall(E, member(cert(_, [v(x)-E], _), Cert), Es), assertion(Es == [e2]),
+    assertion(memberchk([v(x)-e1], NonCert)),
+    t2_vue_ref(K, G, Q, en, VR), assertion(VR == V).
+
+:- end_tests(t2_b4_inc4_etendue).
+
+% désignation supposée contraire à une désignation close.
+% REQUALIFIÉ (14/12, docs/NOYAU_0_4.md § 6, « INV-X1 des désignations est aussi une précondition de K », commit 398d4ee). La clause « aucune désignation
+% supposée ne contredit une désignation close » est retirée de B4. ANCIEN ATTENDU (écrit pour cette clause) : statut non_certifiee pour le moteur et la
+% référence, rejet `incompatibilites` du vérificateur. NOUVEL ATTENDU : un exhaustif(designe(L, Cle)) attesté dont un designe(L, Cle, I) n'est pas attesté rend
+% K invalide : satisfaire/5 et le moteur de référence lèvent error(k_invalide(inv_x1(L, Cle, I)), _) ; le vérificateur rejette avec la raison `fondements`.
+% Témoin : la même clôture POSTULÉE (ou proposée) peut avoir des membres non attestés : aucune erreur.
+t2r_x1([k_b4_desig_refute-inv_x1(en, 'CAIN', i_abel), k_b4_desig_refute_texte-inv_x1(en, 'ABEL', i_cain)]).
+k2_var(k_b4_desig_post, k_b4_abel_clos, [att(exhaustif(designe(en,'CAIN')))], [post(p_cl, exhaustif(designe(en,'CAIN'))), prop(designe(en,'CAIN',i_abel))]).
+:- begin_tests(t2_b4_designation_supposee).
+test(inv_x1_le_moteur_leve_k_invalide, [forall(( t2r_x1(L), member(Id-E, L) ))]) :-
+    t2r_b4_prep(Id, K, G, Q),
+    catch(( t2_appel(K, G, Q, en, _), Err = aucune ), error(k_invalide(Inv), _), Err = Inv),
+    assertion(Err == E).
+test(inv_x1_la_reference_leve_k_invalide, [forall(( t2r_x1(L), member(Id-E, L) ))]) :-
+    t2r_b4_prep(Id, K, G, Q),
+    catch(( t2_statut_ref(K, G, Q, en, _), Err = aucune ), error(k_invalide(Inv), _), Err = Inv),
+    assertion(Err == E).
+test(inv_x1_le_verificateur_rejette_par_fondements, [forall(member(Id, [k_b4_desig_refute, k_b4_desig_refute_texte]))]) :-
+    t2r_b4_prep(Id, K, G, Q),
+    (   Id == k_b4_desig_refute -> t2r_preuve_forgee(Id, K, G, P) ; t2r_preuve_forgee_texte(K, G, P) ),
+    t2_verif(K, G, Q, en, P, V), assertion(V = rejete(_)), V = rejete(Rs), assertion(memberchk(fondements, Rs)).
+% témoin : clôture postulée de CAIN, designe(en, CAIN, i_abel) proposé : aucune erreur, preuve sous hypothèse de connaissance, vérificateur la juge conforme
+test(inv_x1_cloture_postulee_aucune_erreur) :-
+    t2r_b4_prep(k_b4_desig_post, K, G, Q),
+    t2_appel(K, G, Q, en, resultat(S, Els, _)), assertion(S == etablie_sous_hypotheses),
+    t2_preuves(Els, Ps), assertion(Ps = [_|_]),
+    assertion(( member(preuve(_, _, _, _, _, Hs), Ps), memberchk(hyp(connaissance_non_attestee, connaissance(designe(en, 'CAIN', i_abel), _, _)), Hs) )),
+    t2_statut_ref(K, G, Q, en, SR), assertion(SR == etablie_sous_hypotheses),
+    t2r_forge_b4(k_b4_desig_ouverte, Chaines, Hs0), Chaines = [[I0]],
+    Js = [j([], nom(v(x), ['CAIN']), appui(n1, e1, p_2, designation('ABEL', I0, Chaines)))],
+    t2_forge(K, G, en, en, [v(x)-e1], Js, Hs0, P), t2_verif(K, G, Q, en, P, V), assertion(V == accepte).
+:- end_tests(t2_b4_designation_supposee).
+
+% ---- B4, propriété générée : aucune conclusion ne porte un alias supposé qui relie deux individus certainement distincts ----
+% L'oracle est écrit d'après le texte de B4 : on tient pour certains les faits des hypothèses connaissance(alias(…)) ; la fermeture des alias
+% certains et de ces hypothèses ne relie aucun couple de distincts certain. Il ne lit que K (K:alias, K:distincts, K:fondement).
+
+t2r_certain(K, F) :- K:fondement(F, Fo), t2_certain_fo(Fo).
+t2r_alias_clos(Pas, A, B) :- t2r_ac_(Pas, [A], [A], B).
+t2r_ac_(_, _, Vus, B) :- memberchk(B, Vus), !.
+t2r_ac_(Pas, Front, Vus, B) :-
+    findall(Y, ( member(X, Front), ( member(X-Y, Pas) ; member(Y-X, Pas) ), \+ memberchk(Y, Vus) ), Ys0), sort(Ys0, Ys), Ys \== [],
+    append(Vus, Ys, Vus1), t2r_ac_(Pas, Ys, Vus1, B).
+t2r_hyps_incompatibles(K, Hs, Pb) :-
+    findall(X-Y, ( K:alias(X, Y), t2r_certain(K, alias(X, Y)) ), Cert),
+    findall(X-Y, member(hyp(_, connaissance(alias(X, Y), _, _)), Hs), Sup),
+    Sup \== [],
+    append(Cert, Sup, Pas),
+    K:distincts(I, J, Src), t2r_certain(K, distincts(I, J, Src)), t2r_alias_clos(Pas, I, J),
+    Pb = alias_suppose_entre_distincts_certains(I, J, Hs).
+t2r_p_b4(Cas, Pbs) :-
+    Cas = gc(_, _, LQ, _, Q), t2_prep_gen(Cas, K, G),
+    t2_vue(K, G, Q, LQ, vue(C1, _, _, _)), t2_vue_ref(K, G, Q, LQ, vue(C2, _, _, _)),
+    findall(P, ( ( member(cert(sous_hypotheses(Hs), _, _), C1), V = moteur ; member(cert(sous_hypotheses(Hs), _, _), C2), V = reference ),
+                 t2r_hyps_incompatibles(K, Hs, P0), P = V-P0 ), Pbs).
+
+:- begin_tests(t2_b4_generes).
+test(b4_aucun_alias_suppose_entre_distincts_certains_graine_fixe) :-
+    t2_graine_fixe(S), t2r_propriete(b4_alias, S, t2_gen, t2r_p_b4).
+test(b4_aucun_alias_suppose_entre_distincts_certains_graine_variable) :-
+    t2_graine_variable(S), t2r_propriete(b4_alias, S, t2_gen, t2r_p_b4).
+:- end_tests(t2_b4_generes).
+
+% ---- Q5 : inclusion:preuve_sure/4 (une preuve sûre : aucune distinction documentaire) ----------------------------------
+% preuve_sure(K, L, G, Preuve). La revue (Q5) : le mutant de la garde est équivalent tant que K⁺ n'a pas de distinctions ; le test unitaire
+% sur une preuve forgée le rend détectable. Spécification : « une preuve sûre : aucune distinction documentaire, chaque lien transmet la
+% négation, et chaque meme de Q2 tombe sur une classe que Q1 dit une… » (inclusion.pl, commentaire de preuve_sure ; NOYAU_0_4.md § 8 : K⁺).
+
+t2r_preuve_nue(Js, preuve(q, [], figuration, [v(x)-e1, v(y)-e2], Js, [])).
+
+:- begin_tests(t2_q5_preuve_sure).
+
+% négatif : une preuve forgée qui porte une contrainte documentaire n'est pas sûre
+test(q5_preuve_avec_distinction_documentaire_non_sure) :-   % la contrainte du § 6 : documentaire(I1, I2, Src)
+    t2_k(k_vide, complet, K), t2_graphe(en, [entite(e1, homme, p_1), entite(e2, homme, p_2)], G),
+    t2r_preuve_nue([j([3], distincts(v(x), v(y)), contrainte(documentaire(a, b, s)))], P),
+    assertion(\+ inclusion:preuve_sure(K, en, G, P)).
+% la même, avec une contrainte documentaire à cinq arguments (documentaire(I1, I2, Src, Noms1, Noms2) : forme émise par le code après B1) : la garde
+% doit reconnaître la contrainte documentaire quelle que soit la forme du terme
+test(q5_preuve_avec_distinction_documentaire_a_cinq_arguments_non_sure) :-
+    t2_k(k_vide, complet, K), t2_graphe(en, [entite(e1, homme, p_1), entite(e2, homme, p_2)], G),
+    t2r_preuve_nue([j([3], distincts(v(x), v(y)), contrainte(documentaire(a, b, s, ['A'], ['B'])))], P),
+    assertion(\+ inclusion:preuve_sure(K, en, G, P)).
+% limite : la contrainte documentaire parmi d'autres liens sûrs : l'exclusion ne dépend pas de la place
+test(q5_distinction_documentaire_parmi_d_autres_liens_non_sure) :-
+    t2_k(k_vide, complet, K), t2_graphe(en, [entite(e1, homme, p_1), entite(e2, homme, p_2)], G),
+    t2r_preuve_nue([j([1], distincts(v(x), v(y)), contrainte(etablie(distinct(e1, e2)))),
+                    j([2], distincts(v(x), v(y)), contrainte(documentaire(a, b, s)))], P),
+    assertion(\+ inclusion:preuve_sure(K, en, G, P)).
+% positif : sans contrainte documentaire (ici, aucun lien), la preuve est sûre
+test(q5_preuve_sans_contrainte_documentaire_sure) :-
+    t2_k(k_vide, complet, K), t2_graphe(en, [entite(e1, homme, p_1), entite(e2, homme, p_2)], G),
+    t2r_preuve_nue([], P),
+    assertion(inclusion:preuve_sure(K, en, G, P)).
+% positif : une contrainte qui n'est pas documentaire (distinction établie par le texte) ne rend pas la preuve non sûre
+test(q5_distinction_etablie_par_le_texte_sure) :-
+    t2_k(k_vide, complet, K), t2_graphe(en, [entite(e1, homme, p_1), entite(e2, homme, p_2), distinct(e1, e2)], G),
+    t2r_preuve_nue([j([1], distincts(v(x), v(y)), contrainte(etablie(distinct(e1, e2))))], P),
+    assertion(inclusion:preuve_sure(K, en, G, P)).
+
+:- end_tests(t2_q5_preuve_sure).
+
+% =================================================================================================================
+% REVUE FINALE DE LA TRANCHE 2 (orchestrateur, 14/12) : B5 (INC-5 ne relie pas deux candidats certainement distincts), D1 (alias dans les deux
+% orientations), D3 (témoin d'INV-K5 : premier dans l'ordre standard), et la couverture des refus (K invalides tirés).
+%   Source : docs/NOYAU_0_4.md, « B5, INC-5 et un alias que K réfute » (commit ac48dc9), § 6 (INC-5, INC-6, nom des pas d'alias, INV-K5, INV-X1), et la
+%   revue finale (cas q4_non_monotonie, q4_inc6, b4_double_alias, k5_temoin), prise comme DONNÉES.
+% =================================================================================================================
+
+% ---- B5 : cas -----------------------------------------------------------------------------------------------------------
+% limite déclarée : un conflit sur un nœud INTERMÉDIAIRE du chemin d'alias n'est pas regardé. i_david et i_goliath sont reliés par le chemin proposé
+% i_david - i_m - i_goliath ; les classes d'alias certains de i_david et i_goliath ne sont reliées par aucun distincts certain (seul i_david et i_m le sont) :
+% le couple est « relié » (B5), la preuve de repli est compatible, bien que la lecture exacte (« un chemin dont la promotion laisse K conforme à INV-K5 »)
+% la refuserait. Ce cas DOCUMENTE la limite, il ne la défend pas.
+k2(k_b5_intermediaire, [att(designe(en,'DAVID',i_david)), att(exhaustif(designe(en,'DAVID'))), att(designe(en,'GOLIATH',i_goliath)),
+                        prop(alias(i_david,i_m)), prop(alias(i_m,i_goliath)), att(distincts(i_david,i_m,bible))]).
+c2(b5_noeud_intermediaire_limite, k_b5_intermediaire, complet, en, en, F,
+   requete(q, et([nom(v(x), ['DAVID']), nom(v(x), ['GOLIATH'])])), a(etablie_sous_hypotheses, nat_dans([designation])), []) :- g_dg_meme_classe(F).
+% INC-6 inchangée (« alias quelconques », revue finale q4_inc6) : deux entités que le texte distingue, « David » et « Goliath » ; K1 sans alias, K2 avec l'alias
+% proposé que distincts attesté réfute. K2 reste non_certifiee (INC-6 voit une seule composante) ; K1 est certifiable sous la désignation supposée de Goliath.
+g_q4_inc6([entite(e1, homme, p_1), nom(n1, e1, david, p_2), entite(e2, homme, p_3), nom(n2, e2, goliath, p_4), distinct(e1, e2)]).
+c2(b5_inc6_inchangee_k1_sans_alias, k_dg_david_clos, complet, en, en, F,
+   requete(q, et([nom(v(x), ['DAVID']), nom(v(y), ['GOLIATH']), distincts(v(x), v(y))])), a(etablie_sous_hypotheses, nat_dans([designation])), []) :- g_q4_inc6(F).
+c2(b5_inc6_inchangee_k2_alias_refute, k_dg_david_clos_alias_prop, complet, en, en, F,
+   requete(q, et([nom(v(x), ['DAVID']), nom(v(y), ['GOLIATH']), distincts(v(x), v(y))])), a(non_certifiee, rien), []) :- g_q4_inc6(F).
+
+% les preuves de repli (« par la clé »), forgées d'après le § 6 (R1 sur le nom clos, « par la clé » sur l'autre, hypothèse de désignation supposée)
+t2r_repli_david(K, G, P) :-
+    Js = [j([1], nom(v(x), ['DAVID']), appui(n1, e1, p_2, designation('DAVID', i_david, [[i_david]]))),
+          j([2], nom(v(x), ['GOLIATH']), appui(n2, e1, p_3, designation_par_cle('GOLIATH')))],
+    Hs = [hyp(designation, designation_supposee(n2, 'GOLIATH', ['GOLIATH']))],
+    t2_forge(K, G, en, en, [v(x)-e1], Js, Hs, P).
+t2r_repli_abel_cain_sans_neg(K, G, P) :-
+    Js = [j([1], nom(v(x), ['ABEL']), appui(n1, e1, p_2, designation('ABEL', i_abel, [[i_abel]]))),
+          j([2], nom(v(y), ['CAIN']), appui(n2, e1, p_3, designation_par_cle('CAIN'))),
+          j([3], meme(v(x), v(y)), contrainte(egalite))],
+    Hs = [hyp(designation, designation_supposee(n2, 'CAIN', ['CAIN']))],
+    t2_forge(K, G, en, en, [v(x)-e1, v(y)-e1], Js, Hs, P).
+t2r_repli_abel_cain(K, G, P) :-
+    Js = [j([1], nom(v(x), ['ABEL']), appui(n1, e1, p_2, designation('ABEL', i_abel, [[i_abel]]))),
+          j([2], nom(v(y), ['CAIN']), appui(n2, e1, p_3, designation_par_cle('CAIN'))),
+          j([3], meme(v(x), v(y)), contrainte(egalite))],
+    Hs = [hyp(designation, negation_autre_designation(meme(v(x), v(y)))), hyp(designation, designation_supposee(n2, 'CAIN', ['CAIN']))],
+    t2_forge(K, G, en, en, [v(x)-e1, v(y)-e1], Js, Hs, P).
+
+:- begin_tests(t2_b5).
+
+% le contrat : la preuve de repli est incompatible (INC-5) quand un distincts certain relie les classes des candidats : K1 (sans alias), K2 (alias proposé)
+test(b5_k1_k2_non_certifiee_moteur_et_reference, [forall(member(Id, [inc5_une_seule_supposee, inc5_une_seule_supposee_reliee_distincts_b4, dist_possible_dans_la_classe_meme_vrai]))]) :-
+    t2_ok([Id]).
+test(b5_verificateur_rejette_la_preuve_de_repli, [forall(member(KNom, [k_dg_david_clos, k_dg_david_clos_alias_prop]))]) :-
+    t2_k(KNom, complet, K), g_dg_meme_classe(Fs), t2_graphe(en, Fs, G),
+    Q = requete(q, et([nom(v(x), ['DAVID']), nom(v(x), ['GOLIATH'])])),
+    t2r_repli_david(K, G, P), t2_verif(K, G, Q, en, P, V), assertion(V = rejete(_)), V = rejete(Rs), assertion(memberchk(incompatibilites, Rs)).
+test(b5_verificateur_rejette_la_preuve_de_repli_meme) :-
+    t2_k(k_ac_abel_clos_alias_prop, complet, K), g_ac_meme_classe(Fs), t2_graphe(en, Fs, G),
+    Q = requete(q, et([nom(v(x), ['ABEL']), nom(v(y), ['CAIN']), meme(v(x), v(y))])),
+    t2r_repli_abel_cain(K, G, P), t2_verif(K, G, Q, en, P, V), assertion(V = rejete(_)), V = rejete(Rs), assertion(memberchk(incompatibilites, Rs)).
+% témoin négatif : l'alias proposé sans distincts certain : la preuve de repli reste compatible (acceptée), et le statut reste etablie_sous_hypotheses
+test(b5_temoin_sans_distincts_la_preuve_de_repli_reste) :-
+    t2_ok([inc5_une_seule_supposee_reliee]),
+    t2_k(k_dg_david_clos_alias_prop_sans_dist, complet, K), g_dg_meme_classe(Fs), t2_graphe(en, Fs, G),
+    Q = requete(q, et([nom(v(x), ['DAVID']), nom(v(x), ['GOLIATH'])])),
+    t2r_repli_david(K, G, P), t2_verif(K, G, Q, en, P, V), assertion(V == accepte).
+% témoin négatif : un distincts seulement PROPOSÉ ne compte pas (B5 : « distincts certain »)
+test(b5_temoin_distincts_propose_la_preuve_de_repli_reste) :-
+    t2_faits_de(k_dg_david_clos_alias_prop, F0), subtract(F0, [att(distincts(i_david,i_goliath,bible))], F1),
+    append(F1, [prop(distincts(i_david,i_goliath,bible))], F2), t2_construire(t2k_b5_dist_prop, b5_dist_prop, complet, F2),
+    K = t2k_b5_dist_prop, g_dg_meme_classe(Fs), t2_graphe(en, Fs, G),
+    Q = requete(q, et([nom(v(x), ['DAVID']), nom(v(x), ['GOLIATH'])])),
+    t2_appel(K, G, Q, en, resultat(S, _, _)), assertion(S == etablie_sous_hypotheses),
+    t2_statut_ref(K, G, Q, en, SR), assertion(SR == etablie_sous_hypotheses),
+    t2r_repli_david(K, G, P), t2_verif(K, G, Q, en, P, V), assertion(V == accepte).
+% témoin négatif, forme « meme » : sans distincts certain, aucune distinction ne touche le meme : la preuve de repli (par la clé) est acceptée SANS
+% negation_autre_designation(meme) ; avec cette hypothèse en trop (rien ne la fonde), elle est rejetée (hypotheses). Avec le distincts certain, c'est INC-5
+% (test b5_verificateur_rejette_la_preuve_de_repli_meme).
+test(b5_temoin_meme_repli_accepte) :-
+    t2_ok([b5_meme_alias_sans_distincts_repli_reste]),
+    t2_k(k_ac_abel_clos_alias_prop_sans_dist, complet, K), g_ac_meme_classe(Fs), t2_graphe(en, Fs, G),
+    Q = requete(q, et([nom(v(x), ['ABEL']), nom(v(y), ['CAIN']), meme(v(x), v(y))])),
+    t2r_repli_abel_cain_sans_neg(K, G, P), t2_verif(K, G, Q, en, P, V), assertion(V == accepte).
+test(b5_temoin_meme_repli_hypothese_en_trop_rejetee) :-
+    t2_k(k_ac_abel_clos_alias_prop_sans_dist, complet, K), g_ac_meme_classe(Fs), t2_graphe(en, Fs, G),
+    Q = requete(q, et([nom(v(x), ['ABEL']), nom(v(y), ['CAIN']), meme(v(x), v(y))])),
+    t2r_repli_abel_cain(K, G, P), t2_verif(K, G, Q, en, P, V), assertion(V = rejete(_)).
+% limite déclarée : le nœud intermédiaire n'est pas regardé (documente, ne défend pas)
+test(b5_limite_noeud_intermediaire_non_regarde) :- t2_ok([b5_noeud_intermediaire_limite]).
+% INC-6 inchangée
+test(b5_inc6_inchangee) :- t2_ok([b5_inc6_inchangee_k1_sans_alias, b5_inc6_inchangee_k2_alias_refute]).
+
+:- end_tests(t2_b5).
+
+% ---- D3 : le témoin d'INV-K5 est le premier dans l'ordre standard des termes (§ 6, 14/12) -------------------------------
+% deux violations ; la plus grande dans l'ordre standard est écrite d'abord dans K (et l'ordre des clauses est aussi essayé à l'envers)
+t2r_k5_deux([att(designe(fr,'ABEL',i_a)), att(alias(i_z,i_y)), att(distincts(i_z,i_y,s)), att(alias(i_a,i_b)), att(distincts(i_a,i_b,s))]).
+
+:- begin_tests(t2_d3_temoin_k5).
+test(temoin_inv_k5_premier_dans_l_ordre_standard, [forall(member(Sens, [direct, inverse]))]) :-
+    t2r_k5_deux(F0), ( Sens == direct -> KF = F0 ; reverse(F0, KF) ),
+    gensym(t2r_d3_, M), t2_construire(M, M, complet, KF),
+    t2_graphe(fr, [entite(e1, homme, p_1), nom(n1, e1, abel, p_2)], G), Q = requete(q, nom(v(x), ['ABEL'])),
+    catch(( t2_appel(M, G, Q, fr, _), E1 = aucune ), error(k_invalide(W1), _), E1 = W1),
+    catch(( t2_statut_ref(M, G, Q, fr, _), E2 = aucune ), error(k_invalide(W2), _), E2 = W2),
+    assertion(E1 == inv_k5(i_a, i_b)), assertion(E2 == inv_k5(i_a, i_b)).
+% limite : un seul témoin
+test(temoin_inv_k5_unique) :-
+    KF = [att(designe(fr,'ABEL',i_a)), att(alias(i_z,i_y)), att(distincts(i_z,i_y,s))],
+    gensym(t2r_d3_, M), t2_construire(M, M, complet, KF),
+    t2_graphe(fr, [entite(e1, homme, p_1), nom(n1, e1, abel, p_2)], G), Q = requete(q, nom(v(x), ['ABEL'])),
+    catch(( t2_appel(M, G, Q, fr, _), E1 = aucune ), error(k_invalide(W1), _), E1 = W1),
+    catch(( t2_statut_ref(M, G, Q, fr, _), E2 = aucune ), error(k_invalide(W2), _), E2 = W2),
+    assertion(E1 == inv_k5(i_z, i_y)), assertion(E2 == inv_k5(i_z, i_y)).
+% négatif : un K sans violation ne lève rien
+test(k_valide_ne_leve_rien) :-
+    KF = [att(designe(fr,'ABEL',i_a)), att(alias(i_z,i_y)), att(distincts(i_a,i_y,s))],
+    gensym(t2r_d3_, M), t2_construire(M, M, complet, KF),
+    t2_graphe(fr, [entite(e1, homme, p_1), nom(n1, e1, abel, p_2)], G), Q = requete(q, nom(v(x), ['ABEL'])),
+    t2_appel(M, G, Q, fr, _), t2_statut_ref(M, G, Q, fr, _).
+:- end_tests(t2_d3_temoin_k5).
+
+% ---- les refus : K invalides tirés (INV-K5, INV-X1, les deux) ---------------------------------------------------------
+% Le générateur part d'un K valide de t2_gen_k, y injecte une violation, puis le TEST calcule le témoin attendu d'après le contrat : INV-K5 d'abord, puis INV-X1 ;
+% dans chacune le premier dans l'ordre standard des termes (k_invalide(inv_k5(I1, I2)) ; k_invalide(inv_x1(L, Cle, I))). Les deux moteurs doivent lever
+% la même erreur, à chaque appel (la signature d'un K invalide n'est pas retenue).
+t2r_gen_invalide(gi(Genre, Mode, KF, LT)) :-
+    t2_gen_k(Base), t2_un([k5, x1, les_deux], Genre),
+    (   Genre == k5 -> t2_un([complet, attestees_seules], Mode) ; Mode = complet ),
+    ( memberchk(Genre, [k5, les_deux]) -> t2r_inj_k5(Base, B1) ; B1 = Base ),
+    ( memberchk(Genre, [x1, les_deux]) -> t2r_inj_x1(B1, KF) ; KF = B1 ),
+    t2_un([fr, en], LT).
+t2r_sans_paire(KF, A, B, KF1) :-
+    findall(E, ( member(E, KF), \+ ( t2_fait(E, F), ( F = alias(X, Y) ; F = distincts(X, Y, _) ), ( X-Y == A-B ; X-Y == B-A ) ) ), KF1).
+t2r_inj_k5(Base, KF) :-
+    t2_inds(Is), random_permutation(Is, [A0, B0, C|_]), ( A0 @< B0 -> A = A0, B = B0 ; A = B0, B = A0 ),
+    t2_un([att, post], FD), ( FD == att -> D = att(distincts(A, B, viol)) ; D = post(p_dist, distincts(A, B, viol)) ),
+    (   t2_peut(0.5)
+    ->  t2r_sans_paire(Base, A, B, B1), t2r_alias_cert(A, B, E), Nv = [E]
+    ;   t2r_sans_paire(Base, A, B, B0a), t2r_sans_paire(B0a, A, C, B0b), t2r_sans_paire(B0b, C, B, B1),
+        t2r_alias_cert(A, C, E1), t2r_alias_cert(C, B, E2), Nv = [E1, E2] ),
+    append([B1, Nv, [D]], KF).
+t2r_alias_cert(X, Y, E) :-
+    ( t2_peut(0.5) -> F = alias(X, Y) ; F = alias(Y, X) ), ( t2_peut(0.5) -> E = att(F) ; E = post(p_alias, F) ).
+t2r_inj_x1(Base, KF) :-
+    t2_un([fr, en], L), t2_cles(Cs), t2_un(Cs, C), t2_inds(Is), random_permutation(Is, P),
+    random_between(0, 2, Na), random_between(1, 2, Nn), length(Att, Na), length(Non, Nn), append(Att, R, P), append(Non, _, R),
+    findall(E, ( member(E, Base), \+ ( t2_fait(E, F), ( F = designe(L, C, _) ; F = exhaustif(designe(L, C)) ) ) ), B1),
+    findall(att(designe(L, C, I)), member(I, Att), Ea),
+    findall(E, ( member(I, Non), t2_un([prop, post, cont], Fd), ( Fd == post -> E = post(p_alea, designe(L, C, I)) ; Fd == prop -> E = prop(designe(L, C, I)) ; E = cont(designe(L, C, I)) ) ), En),
+    append([B1, Ea, En, [att(exhaustif(designe(L, C)))]], KF).
+% le témoin attendu : calculé d'après le contrat, sur les faits tirés (jamais lu dans un moteur)
+t2r_attendu(KF, Mode, M, W) :-
+    t2_construire(M, M, Mode, KF),
+    t2_inv_k5(M, L5), L5 \== [], !,
+    msort(L5, [inv_k5(I1, I2)|_]), W = inv_k5(I1, I2).
+t2r_attendu(KF, _, _, W) :-
+    findall(inv_x1(L, C, I), ( member(att(exhaustif(designe(L, C))), KF), member(E, KF), t2_fait(E, designe(L, C, I)), E \= att(_) ), Ws),
+    Ws \== [], msort(Ws, [W|_]).
+t2r_p_refus(gi(_, Mode, KF, LT), Pbs) :-
+    gensym(t2r_ref_, M), t2r_attendu(KF, Mode, M, W),
+    t2_graphe(LT, [entite(e1, homme, p_1), nom(n1, e1, un, p_2)], G), Q = requete(q, nom(v(x), ['UN'])),
+    findall(P, ( member(Moteur-Appel, [moteur-t2r_appel_moteur, reference-t2r_appel_reference]), member(Tour, [1, 2]),
+                 catch(( call(Appel, M, G, Q, LT), Err = aucune ), error(k_invalide(W1), _), Err = W1),
+                 Err \== W, P = refus(Moteur, Tour, attendu(W), obtenu(Err)) ), Pbs).
+t2r_appel_moteur(M, G, Q, LT) :- t2_appel(M, G, Q, LT, _).
+t2r_appel_reference(M, G, Q, LT) :- t2_statut_ref(M, G, Q, LT, _).
+:- begin_tests(t2_refus_generes).
+test(refus_des_k_invalides_graine_fixe) :- t2_graine_fixe(S), t2r_propriete(refus, S, t2r_gen_invalide, t2r_p_refus).
+test(refus_des_k_invalides_graine_variable) :- t2_graine_variable(S), t2r_propriete(refus, S, t2r_gen_invalide, t2r_p_refus).
+:- end_tests(t2_refus_generes).

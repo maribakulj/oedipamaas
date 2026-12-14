@@ -733,7 +733,8 @@ mutation04(m17, t2_02_jesus_christ_alias_propose, retirer_hypothese(connaissance
 mutation04(m18, t2_04_pierre_plusieurs_individus, retirer_hypothese(designation), hypotheses).
 mutation04(m19, t2_05_cle_sans_individu, retirer_hypothese(designation), hypotheses).
 mutation04(m20, t2_06_david_goliath_distincts,
-           remplacer_contrainte(documentaire(i_david, i_goliath, bible), documentaire(i_david, i_pierre_apotre, bible)), contraintes).
+           % REQUALIFIÉE (B1, 14/12, forme documentaire/5) ; ancienne : documentaire(i_david, i_goliath, bible) -> documentaire(i_david, i_pierre_apotre, bible)
+           remplacer_contrainte(documentaire(i_david, i_goliath, bible, ['DAVID'], ['GOLIATH']), documentaire(i_david, i_pierre_apotre, bible, ['DAVID'], ['GOLIATH'])), contraintes).
 
 % --- Mutations des cas de l'audit de sûreté (corrections 7, 8, 9) : tranche 1 ---------------------------------------------
 % correction 7 : la preuve correcte de a1 et a2 (negation_non_etablie sans hypothèse de connaissance) puis altérée

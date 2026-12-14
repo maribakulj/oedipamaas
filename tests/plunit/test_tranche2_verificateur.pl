@@ -447,7 +447,8 @@ lien_du_cas(Id, Lien) :-
 test(contrainte_documentaire_t2_06) :-
     cas2(t2_06_david_goliath_distincts, K, G, Q, _, LQ, _),
     preuves_reference(K, G, Q, [langue_requete(LQ)], [preuve(_, _, _, _, Js, _)]),
-    memberchk(j(_, distincts(_, _), contrainte(J)), Js), J == documentaire(i_david, i_goliath, bible).
+    % REQUALIFIÉ (B1, 14/12, forme documentaire/5). ANCIEN ATTENDU : documentaire(i_david, i_goliath, bible). Clés des noms admissibles : DAVID, GOLIATH.
+    memberchk(j(_, distincts(_, _), contrainte(J)), Js), J == documentaire(i_david, i_goliath, bible, ['DAVID'], ['GOLIATH']).
 
 :- end_tests(t2_cas_du_contrat).
 
@@ -622,22 +623,28 @@ mut(t2m25, sc(s3_designe_non_certain),           changer_provenance(prov(essai),
 mut(t2m26, sc(s3_designe_non_certain),           changer_conditions(conditions(fr, essai), conditions(en, essai)), fondements).   % langue du fait designe
 mut(t2m27, sc(s3_designe_non_certain),           changer_nature_de(connaissance_non_attestee, connaissance_contestee), fondements).
 mut(t2m28, sc(s1_chaine_deux_pas_pas_inverse),   retirer_hyp(connaissance), hypotheses).
-mut(t2m29, cas(t2_06_david_goliath_distincts),   remplacer_contrainte(documentaire(i_david, i_goliath, bible), documentaire(i_david, i_pierre_apotre, bible)), contraintes).   % m20
-mut(t2m30, cas(t2_06_david_goliath_distincts),   remplacer_contrainte(documentaire(i_david, i_goliath, bible), documentaire(i_david, i_goliath, autre)), contraintes).
-mut(t2m31, cas(t2_06_david_goliath_distincts),   remplacer_contrainte(documentaire(i_david, i_goliath, bible), documentaire(i_goliath, i_david, bible)), contraintes).
-mut(t2m32, cas(t2_06_david_goliath_distincts),   remplacer_contrainte(documentaire(i_david, i_goliath, bible), egalite), contraintes).
-mut(t2m33, sc(d5_distinction_supposee_de_deux_noms), remplacer_contrainte(hypothese, documentaire(i_abel, i_cain, bible)), contraintes).   % distinction seulement possible prise pour documentaire
+% REQUALIFIÉES (B1, 14/12, forme documentaire/5) : t2m29 à t2m33, t2m36, t2m37 et t2m42 (« sans effet » avec l'ancienne forme à trois arguments :
+% documentaire(i_david, i_goliath, bible), etc.). Mêmes substitutions ; clés des noms admissibles tirées du contrat (['DAVID'], ['GOLIATH'] ; ['ABEL'], ['CAIN'] pour d5).
+% t2m45 à t2m47 : les clés sont recalculées par le vérificateur (liste tronquée, clé en trop, clés échangées).
+mut(t2m45, cas(t2_06_david_goliath_distincts),   remplacer_contrainte(documentaire(i_david, i_goliath, bible, ['DAVID'], ['GOLIATH']), documentaire(i_david, i_goliath, bible, [], ['GOLIATH'])), contraintes).
+mut(t2m46, cas(t2_06_david_goliath_distincts),   remplacer_contrainte(documentaire(i_david, i_goliath, bible, ['DAVID'], ['GOLIATH']), documentaire(i_david, i_goliath, bible, ['DAVID', 'ZZZ'], ['GOLIATH'])), contraintes).
+mut(t2m47, cas(t2_06_david_goliath_distincts),   remplacer_contrainte(documentaire(i_david, i_goliath, bible, ['DAVID'], ['GOLIATH']), documentaire(i_david, i_goliath, bible, ['GOLIATH'], ['DAVID'])), contraintes).
+mut(t2m29, cas(t2_06_david_goliath_distincts),   remplacer_contrainte(documentaire(i_david, i_goliath, bible, ['DAVID'], ['GOLIATH']), documentaire(i_david, i_pierre_apotre, bible, ['DAVID'], ['GOLIATH'])), contraintes).   % m20
+mut(t2m30, cas(t2_06_david_goliath_distincts),   remplacer_contrainte(documentaire(i_david, i_goliath, bible, ['DAVID'], ['GOLIATH']), documentaire(i_david, i_goliath, autre, ['DAVID'], ['GOLIATH'])), contraintes).
+mut(t2m31, cas(t2_06_david_goliath_distincts),   remplacer_contrainte(documentaire(i_david, i_goliath, bible, ['DAVID'], ['GOLIATH']), documentaire(i_goliath, i_david, bible, ['DAVID'], ['GOLIATH'])), contraintes).
+mut(t2m32, cas(t2_06_david_goliath_distincts),   remplacer_contrainte(documentaire(i_david, i_goliath, bible, ['DAVID'], ['GOLIATH']), egalite), contraintes).
+mut(t2m33, sc(d5_distinction_supposee_de_deux_noms), remplacer_contrainte(hypothese, documentaire(i_abel, i_cain, bible, ['ABEL'], ['CAIN'])), contraintes).   % distinction seulement possible prise pour documentaire
 mut(t2m34, sc(d5_distinction_supposee_de_deux_noms), retirer_hyp(distinction_supposee), hypotheses).
 mut(t2m35, sc(d2_meme_dans_la_classe_distinction_possible), retirer_hyp(negation_autre_designation), hypotheses).   % une distinction seulement possible touche meme
-mut(t2m36, sc(d6a_distinction_aux_alias_certains_pres), remplacer_contrainte(documentaire(i_david, i_goliath, bible), documentaire(i_david_bis, i_goliath, bible)), contraintes).
+mut(t2m36, sc(d6a_distinction_aux_alias_certains_pres), remplacer_contrainte(documentaire(i_david, i_goliath, bible, ['DAVID'], ['GOLIATH']), documentaire(i_david_bis, i_goliath, bible, ['DAVID'], ['GOLIATH'])), contraintes).
 mut(t2m38, cas(t2_03_jesus_monde_ouvert),        remplacer_lien(designation_par_cle('JESUS')), liens).         % la clé du nom n'est pas dans Ks
 mut(t2m39, sc(s11_chaine_sans_ermite),           remplacer_lien(designation_chaine('PIERRE', [i_x, i_apotre])), liens).   % départ hors de Dom
 mut(t2m40, sc(s11_chaine_sans_ermite),           remplacer_lien(designation_chaine('PIERRE', [i_apotre, i_x])), liens).   % arrivée hors des Cibles
 mut(t2m41, cas(t2_01_jesus_christ),              remplacer_lien(designation('JESUS', i_christ, [[i_jesus, i_christ]])), liens).   % I0 hors de Dom
-mut(t2m42, sc(d7_un_candidat_non_distinct),      remplacer_contrainte(hypothese, documentaire(i_david1, i_goliath, bible)), contraintes).   % un candidat non distinct
+mut(t2m42, sc(d7_un_candidat_non_distinct),      remplacer_contrainte(hypothese, documentaire(i_david1, i_goliath, bible, ['DAVID'], ['GOLIATH'])), contraintes).   % un candidat non distinct
 mut(t2m43, sc(s12_arrivee_proposee),             retirer_hyp(connaissance), hypotheses).                      % le fait d'arrivée est un fait cité
 mut(t2m44, sc(s12_arrivee_proposee),             changer_fait(designe(en, 'CHRIST', i_christ), designe(en, 'MESSIAH', i_christ)), fondements).
-mut(t2m37, sc(d6a_distinction_aux_alias_certains_pres), remplacer_contrainte(documentaire(i_david, i_goliath, bible), hypothese), contraintes).
+mut(t2m37, sc(d6a_distinction_aux_alias_certains_pres), remplacer_contrainte(documentaire(i_david, i_goliath, bible, ['DAVID'], ['GOLIATH']), hypothese), contraintes).
 
 % les altérations
 muter(retirer_hyp(F), preuve(I, V, R, S, J, Hs), preuve(I, V, R, S, J, Hs2)) :-
@@ -778,7 +785,7 @@ test(documentaire_sans_designation_close_rejetee) :-
     sc_k_g(d5_distinction_supposee_de_deux_noms, K, G, Q, LQ),
     Js = [j([1], nom(v(x), ['ABEL']), appui(n1, e1, p_2, designation_par_cle('ABEL'))),
           j([2], nom(v(y), ['CAIN']), appui(n2, e2, p_4, designation_par_cle('CAIN'))),
-          j([3], distincts(v(x), v(y)), contrainte(documentaire(i_abel, i_cain, bible)))],
+          j([3], distincts(v(x), v(y)), contrainte(documentaire(i_abel, i_cain, bible, ['ABEL'], ['CAIN'])))],   % (B1, 14/12 : forme documentaire/5 ; ancien : documentaire(i_abel, i_cain, bible))
     Hs = [hyp(designation, designation_supposee(n1, 'ABEL', ['ABEL'])), hyp(designation, designation_supposee(n2, 'CAIN', ['CAIN']))],
     forger(K, G, en, en, [v(x)-e1, v(y)-e2], Js, Hs, P),
     ver(K, G, Q, LQ, P, V), V == rejete([contraintes]).
@@ -864,8 +871,17 @@ test(inv_k5_non_certain_admis) :-
     g_k5(G), Q = requete(q, nom(v(x), ['Y1'])),
     forall(member(Nom-Fs, [k5_alias_prop-[att(designe(fr, 'X1', i_a)), att(designe(fr, 'Y1', i_b)), prop(alias(i_a, i_b)), att(distincts(i_a, i_b, src))],
                            k5_dist_prop-[att(designe(fr, 'X1', i_a)), att(designe(fr, 'Y1', i_b)), att(alias(i_a, i_b)), prop(distincts(i_a, i_b, src))]]),
-           (   k_t2(Nom, Fs, K), preuves_reference(K, G, Q, [langue_requete(fr)], [P|_]),
+           (   k_t2(Nom, Fs, K), t2v_preuve_k5(Nom, K, G, Q, P),
                ver(K, G, Q, fr, P, V), \+ rejetee_par(V, fondements) )).
+% REQUALIFIÉ (B4, 14/12 : INC-4 étendue). ANCIEN : la preuve était prise par preuves_reference(K, G, Q, [langue_requete(fr)], [P|_]) pour les deux K.
+% Pour k5_alias_prop (alias proposé, distincts attesté entre les mêmes individus), la preuve par l'alias est désormais incompatible : la référence
+% n'en rend plus. Elle est forgée à la main (chaîne [i_a, i_b], hypothèse de connaissance de l'alias) ; le vérificateur la rejette par V6, mais l'objet
+% du test, « K est admis par INV-K5 » (aucun rejet `fondements`), est inchangé.
+t2v_preuve_k5(k5_alias_prop, K, G, _, P) :- !,
+    Js = [j([], nom(v(x), ['Y1']), appui(n1, e1, p_2, designation('X1', i_a, [[i_a, i_b]])))],
+    Hs = [hyp(connaissance_non_attestee, connaissance(alias(i_a, i_b), prov(essai), conditions(toutes, essai)))],
+    forger(K, G, fr, fr, [v(x)-e1], Js, Hs, P).
+t2v_preuve_k5(_, K, G, Q, P) :- preuves_reference(K, G, Q, [langue_requete(fr)], [P|_]).
 g_k5(G) :- graphe_du_cas(fr, [entite(e1, homme, p_1), nom(n1, e1, x1, p_2)], G).
 
 % C : deux preuves de mêmes hypothèses et de liens différents (par la clé, ou une désignation) reçoivent la même décision sur INC-5

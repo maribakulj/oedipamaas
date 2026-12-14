@@ -149,7 +149,8 @@ test(distinction_documentaire_dans_la_preuve) :-    % K documente David et Golia
     % 0.4, tranche 2 (docs/NOYAU_0_4.md, § 4) : la contrainte porte sur les identifiants des individus, `documentaire(I1, I2,
     % Source)` ; avec la convention d'adaptation `individus(convention_cle)`, l'individu d'une clé C est cle(C)
     david(e1, e2, G), q_decapite(Q), resultat(G, Q, etablie, [preuve(_, _, _, _, Js, [])]),
-    memberchk(j(_, distincts(_, _), contrainte(documentaire(cle('DAVID'), cle('GOLIATH'), _))), Js).
+    % REQUALIFIÉ (B1, 14/12, forme documentaire/5). ANCIEN ATTENDU : documentaire(cle('DAVID'), cle('GOLIATH'), _). Clés des noms admissibles : DAVID, GOLIATH.
+    memberchk(j(_, distincts(_, _), contrainte(documentaire(cle('DAVID'), cle('GOLIATH'), _, ['DAVID'], ['GOLIATH']))), Js).
 test(distinction_supposee_conditionnelle) :-        % des noms différents, sans alias : une hypothèse, jamais une preuve
     graphe([entite(e1, homme, p_1), nom(n1, e1, abel, p_2), entite(e2, homme, p_3), nom(n2, e2, cain, p_4)], G),
     Q = requete(ac, et([nom(v(x), ['ABEL']), nom(v(y), ['CAIN']), distincts(v(x), v(y))])),

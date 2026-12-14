@@ -88,7 +88,9 @@ test(par_la_cle_le_lien_est_toujours_accompagne_de_designation_supposee) :-
 test(la_distinction_documentaire_est_la_contrainte_de_la_preuve) :-
     t_harnais:preparer(t2_06_david_goliath_distincts, K, G, Q, _, LQ, _),
     t_harnais:appeler_optimise(K, G, Q, LQ, resultat(etablie, [preuve(_, _, _, _, Js, [])], complet)),
-    memberchk(j(_, distincts(v(x), v(y)), contrainte(documentaire(i_david, i_goliath, bible))), Js).
+    % REQUALIFIÉ (B1, 14/12 : docs/NOYAU_0_4.md § 4 et § 6, forme documentaire(I1, I2, Src, Cles1, Cles2)). ANCIEN ATTENDU : contrainte(documentaire(i_david, i_goliath, bible)) (trois arguments).
+    % Cles1 et Cles2 : les clés des noms admissibles de chaque classe (David : « DAVID » ; Goliath : « GOLIATH »), tirées du contrat.
+    memberchk(j(_, distincts(v(x), v(y)), contrainte(documentaire(i_david, i_goliath, bible, ['DAVID'], ['GOLIATH']))), Js).
 
 % P6 et P7 sur tous les cas : aucune clé égale ne vaut identité, le monde reste ouvert
 test(p6_p7_un_lien_non_clos_va_avec_une_hypothese_de_designation, [forall(cas_t2_id(Id))]) :-
@@ -495,7 +497,9 @@ test(l_deux_noms_portes_non_admissibles_relies_n_empechent_pas_la_distinction_do
     Fs = [entite(e1, homme, p_1), nom(n1, e1, aaa, p_2), nom(n2, e1, xxx, p_3), enon(n2, cite(etude)),
           entite(e2, homme, p_4), nom(n3, e2, bbb, p_5), nom(n4, e2, yyy, p_6), enon(n4, cite(etude))],
     resultat_t2(K, en, en, Fs, et([nom(v(x), ['AAA']), nom(v(y), ['BBB']), distincts(v(x), v(y))]), S, [P]),
-    S == etablie, P = preuve(_, _, _, _, Js, _), memberchk(j(_, distincts(_, _), contrainte(documentaire(i_a, i_b, s))), Js).
+    % REQUALIFIÉ (B1, 14/12, forme documentaire/5). ANCIEN ATTENDU : contrainte(documentaire(i_a, i_b, s)). Les clés des noms admissibles :
+    % AAA (e1, de l'auteur) et BBB (e2) ; XXX et YYY sont cités par une étude : non admissibles (D50), donc absents des listes de clés.
+    S == etablie, P = preuve(_, _, _, _, Js, _), memberchk(j(_, distincts(_, _), contrainte(documentaire(i_a, i_b, s, ['AAA'], ['BBB']))), Js).
 test(l_un_nom_porte_relie_a_un_candidat_admissible_de_l_autre_l_empeche) :-
     k_t2(d26b, [d(en, 'AAA', i_a, att), x(en, 'AAA', att), d(en, 'BBB', i_b, att), x(en, 'BBB', att), n(i_a, i_b, s, att), d(en, 'ZZZ', i_a, att)], K),
     Fs = [entite(e1, homme, p_1), nom(n1, e1, aaa, p_2), entite(e2, homme, p_4), nom(n3, e2, bbb, p_5), nom(n4, e2, zzz, p_6), enon(n4, cite(etude))],
@@ -508,7 +512,8 @@ test(m_le_temoin_documentaire_est_le_plus_petit_couple_de_candidats_et_la_plus_p
                   n(i_a1, i_b, s2, att), n(i_a1, i_b, s1, att), n(i_a2, i_b, s3, att)], K),
     Fs = [entite(e1, homme, p_1), nom(n1, e1, aaa, p_2), entite(e2, homme, p_4), nom(n3, e2, bbb, p_5)],
     resultat_t2(K, en, en, Fs, et([nom(v(x), ['AAA']), nom(v(y), ['BBB']), distincts(v(x), v(y))]), S, [P]),
-    S == etablie, P = preuve(_, _, _, _, Js, _), memberchk(j(_, distincts(_, _), contrainte(documentaire(i_a1, i_b, s1))), Js).
+    % REQUALIFIÉ (B1, 14/12, forme documentaire/5). ANCIEN ATTENDU : contrainte(documentaire(i_a1, i_b, s1)). Clés : AAA (e1), BBB (e2).
+    S == etablie, P = preuve(_, _, _, _, Js, _), memberchk(j(_, distincts(_, _), contrainte(documentaire(i_a1, i_b, s1, ['AAA'], ['BBB']))), Js).
 % I0 : le plus petit individu de Dom(LT, C)
 test(m_i0_est_le_plus_petit_individu_du_domaine) :-
     k_t2(i0, [d(en, 'AAA', i_b, att), d(en, 'AAA', i_a, att), x(en, 'AAA', att), d(en, 'QQQ', i_a, att), a(i_a, i_b, att)], K),
