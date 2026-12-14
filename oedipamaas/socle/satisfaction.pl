@@ -2,10 +2,16 @@
     §§ 1 à 4, tranche 1).
 
     satisfaire(+K, +Graphe, +Requete, +Options, -Resultat)      Options : [langue_requete(LQ), budget(N), temps(Secondes),
-                                                                 echeance(T), memo(oui|non)]
+                                                                 echeance(T), memo(oui|non), preference(Nom)]
         langue_requete(LQ) est OBLIGATOIRE (NOYAU 0.4, § 3.1) : absente, l'erreur options_invalides(Options). La langue du
                    texte LT est celle de doc(LT, _) du graphe. Il n'y a plus de satisfaire/4 : l'appel de 0.3 n'existe pas
                    pour 0.4 (aucune langue de requête n'est devinée).
+        preference(Nom) : la politique de préférence entre preuves admissibles (docs/POLITIQUE_PREFERENCE.md ; preference.pl), Nom
+                   enregistré dans preference:politique/3 (sinon l'erreur options_invalides). Facultative, une seule ; sans elle :
+                   historique (le rangement d'avant, inchangé). Elle ne départage que les candidats de MÊME coût L, au seul point
+                   candidats_d_atome/5 ; elle ne crée ni ne retire aucun candidat et ne change ni le statut ni la classe d'une
+                   solution (propositions 1 à 3 du document), ni le budget (proposition 5). Une politique à index demande que
+                   preference:preparer_politique/3 ait chargé son index (la commande le fait une fois) ; sinon une erreur, jamais un repli.
         memo(non) : un diagnostic (jamais la production) : aucun mémo des appuis, aucune table de K ; la vue, les preuves et
                    les statuts sont les mêmes (un test le vérifie).
         temps(S) : une limite de temps ; dépassée, le résultat est resultat(incomplet, [temps_depasse], incomplet),
@@ -83,6 +89,7 @@
 :- use_module(library(heaps)).
 :- use_module(requetes).
 :- use_module(assertions, [valider/2]).
+:- use_module(preference, [politique/3]).
 
 version_noyau('noyau 0.4').
 budget(300000).                  % appuis examinés par requête
@@ -107,10 +114,12 @@ satisfaire_(K, G, Id, F, Opts, R) :-
     ).
 
 % les options : une liste close de langue_requete(L) (une, obligatoire), budget(N), N entier >= 1 ou inf, temps(S), S nombre
-% > 0, echeance(T), T nombre, et memo(oui|non) ; sinon une erreur
+% > 0, echeance(T), T nombre, memo(oui|non) et preference(Nom) (au plus une ; Nom enregistré dans preference:politique/3) ;
+% sinon une erreur
 options_valides(Opts) :-
     (   is_list(Opts), ground(Opts), forall(member(O, Opts), option_valide(O)),
-        aggregate_all(count, member(langue_requete(_), Opts), 1)
+        aggregate_all(count, member(langue_requete(_), Opts), 1),
+        aggregate_all(count, member(preference(_), Opts), NPref), NPref =< 1
     ->  true
     ;   throw(error(options_invalides(Opts), _))
     ).
@@ -119,6 +128,7 @@ option_valide(budget(N)) :- ( N == inf -> true ; integer(N), N >= 1 ).
 option_valide(temps(S)) :- number(S), S > 0.
 option_valide(echeance(T)) :- number(T).
 option_valide(memo(X)) :- memberchk(X, [oui, non]).
+option_valide(preference(Nom)) :- atom(Nom), politique(Nom, _, _), !.
 
 % Options : [langue_requete(L), budget(N), echeance(T), memo(_)] : le budget de chaque requête ; l'échéance (absolue)
 % commune à toutes les requêtes du lot. temps(S), accepté comme avant, n'est pas honoré ici : une limite relative serait
@@ -144,7 +154,7 @@ solutions_classees(K, G, requete(Id, F), Opts, Vue) :-
     avec_session(K, Opts, solutions_classees_(K, G, Id, F, Opts, Vue)).
 solutions_classees_(K, G, Id, F, Opts, Vue) :-
     controler(G, requete(Id, F)),
-    in_temporary_module(M, charger(M, G), ( poser_langues(M, Opts), vue(K, M, F, [budget(inf)], Vue) )).
+    in_temporary_module(M, charger(M, G), ( poser_langues(M, Opts), poser_preference(M, Opts), vue(K, M, F, [budget(inf)], Vue) )).
 
 controler(G, requete(Id, F)) :-
     requetes:bien_formee(requete(Id, F), Es),
@@ -159,7 +169,7 @@ empreinte(G, H) :- msort(G, Gs), variant_sha1(Gs, H).
 
 predicats([entite/3, nom/4, propriete/4, evenement/3, role/3, relation/5, coref/2, distinct/2, nombre/2, polarite/2,
            modalite/2, portee/2, enonciateur/2, alternative/2, passage/3, doc/2, classe/2, empreinte/1, cert/1, compteur/1,
-           limite/1, echeance/1, langues/2, memo_trie/1]).
+           limite/1, echeance/1, langues/2, memo_trie/1, preference/1]).
 
 charger(M, G) :-
     predicats(Ps), forall(member(P, Ps), dynamic(M:P)),
@@ -172,6 +182,12 @@ charger(M, G) :-
 poser_langues(M, Opts) :-
     M:doc(LT, _), memberchk(langue_requete(LQ), Opts),
     retractall(M:langues(_, _)), assertz(M:langues(LT, LQ)).
+
+% la politique de préférence de la requête (option preference(Nom), sinon historique) : fixée pour toute la requête, donc la même
+% pour la certification (certifiable/5) et pour la preuve (preuve/6), qui doivent faire le même choix (docs/POLITIQUE_PREFERENCE.md, § 4.2)
+poser_preference(M, Opts) :-
+    (   memberchk(preference(Nom), Opts) -> true ; Nom = historique ),
+    retractall(M:preference(_)), assertz(M:preference(Nom)).
 
 representant(M, E, R) :- composante(M, [E], [E], C), min_member(R, C).
 composante(_, [], Vus, Vus).
@@ -894,10 +910,32 @@ hyps_contraintes(K, M, S, Sel, Hs) :-
 retenus_conjoints(K, M, S, As, Hc, Es, Choix) :-
     maplist(candidats_d_atome(K, M, S), As, Css),
     once(choix_conjoint(K, M, Css, [], Hc, Es, Choix)).
+% LE point d'appel de la politique de préférence (docs/POLITIQUE_PREFERENCE.md, § 4.2), et le seul : ni liens_pos/7, ni les tables, ni
+% l'énumération des arbres, ni la négation ne la voient. Sous `historique` : le rangement d'avant, inchangé. Sous une autre politique,
+% le rangement est (L, Clé, H, Appui) : L (le nombre d'hypothèses) reste la clé primaire, posée ICI par le noyau ; la politique ne
+% rend qu'une clé par candidat (cle_candidat/4 : exactement une solution, close ; sinon une erreur, jamais un repli) ; à clés égales,
+% l'ordre historique départage (H, puis l'appui). Le rangement est une permutation de Cs0 : aucun candidat n'est ajouté ni retiré.
 candidats_d_atome(K, M, S, A, Ai-Cs) :-
     lie(A, S, Ai), \+ appui(K, M, Ai, neg, _, _),
     findall((L-Hs)-Ap, ( appui_sain(K, M, Ai, Ap), hypotheses_d_appui(K, M, Ai, Ap, Hs), length(Hs, L) ), Cs0),
-    Cs0 \== [], msort(Cs0, Cs).
+    Cs0 \== [],
+    (   M:preference(Pol) -> true ; Pol = historique ),
+    (   Pol == historique
+    ->  msort(Cs0, Cs)                                       % le code d'avant, inchangé
+    ;   M:langues(LT, LQ),
+        findall(c(L, Cle, Hs, Ap),
+                ( member((L-Hs)-Ap, Cs0),
+                  Cand = candidat(Ai, Ap, Hs, L),
+                  findall(C0, preference:cle_candidat(Pol, ctx(LT, LQ), Cand, C0), Cles),
+                  (   Cles = [Cle] -> true
+                  ;   Cles == [] -> throw(error(politique_cle_absente(Pol, Cand), _))
+                  ;   throw(error(politique_cle_non_deterministe(Pol, Cand), _))
+                  ),
+                  (   ground(Cle) -> true ; throw(error(politique_cle_non_close(Pol, Cand), _)) ) ),
+                Ks0),
+        msort(Ks0, Ks),                                      % L d'abord (posé par le noyau, pas par la politique), puis la clé, H, l'appui
+        findall((L-Hs)-Ap, member(c(L, _, Hs, Ap), Ks), Cs)
+    ).
 choix_conjoint(_, _, [], Acc, _, _, Choix) :- reverse(Acc, Choix).
 choix_conjoint(K, M, [Ai-Cs|Css], Acc, Hc, Es, Choix) :-
     member((_-Hs)-Ap, Cs), Acc1 = [r(Ai, Ap, Hs)|Acc],
@@ -1049,7 +1087,7 @@ minimales(Ss0, Ms) :- sort(Ss0, Ss), findall(S, ( member(S, Ss), \+ ( member(T, 
 % le résultat est celui de temps(S) dépassé, même si une solution certifiable vraie avait été trouvée (comportement de
 % satisfaire/5 avec temps(S), gardé tel quel ; docs/NOYAU.md, § 4.5).
 resoudre(K, M, Id, F, Opts, Resultat) :-
-    poser_langues(M, Opts),
+    poser_langues(M, Opts), poser_preference(M, Opts),
     retractall(M:echeance(_)),
     retractall(M:cert(_)),                        % le module sert à toute la liste : aucune certification de la requête d'avant (Q3)
     ( memberchk(echeance(T), Opts) -> assertz(M:echeance(T)) ; true ),

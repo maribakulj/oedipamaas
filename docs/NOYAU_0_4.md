@@ -491,6 +491,12 @@ Champ facultatif : `versions.reglages.index_perime` (chaîne non vide), présent
 `OEDIPAMAAS_INDEX_PERIME=accepter`, une chaîne de la base (libelles_lus, definitions_index, requetes_index) que le code chargé n'a pas produite (la chaîne dit quels maillons et pourquoi) ; absent
 sinon. Un client qui ne le connaît pas l'ignore (champ ajouté : version mineure). Voir `docs/INSTALLATION.md`.
 
+Champ facultatif : `versions.preference` (`{politique, version, index}`), la politique de préférence entre preuves admissibles qui a
+rangé les candidats de même coût (option `--preference`, défaut `historique`) ; `index` est `null` sous `historique`, sinon l'identité
+de l'index des rangs de sens (fichier, sha256, définition, empreinte du code, convention de nœuds, ressources, paramètres, et
+`perime` sous la dérogation). Il n'entre pas dans la preuve (`preuve/6` garde ses quatre versions). Voir
+`docs/POLITIQUE_PREFERENCE.md`, § 5 et § 13.
+
 ## 8. Les tranches
 
 **Tranche 1** (langue, `fondement/2`, exhaustivité ; `sens`, `sous`, `inclus`).

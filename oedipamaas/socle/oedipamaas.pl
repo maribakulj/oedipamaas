@@ -27,6 +27,9 @@
     L'index doit avoir été compilé par le code chargé (requetes_index.code.empreinte, outils/requetes/compiler_tout.pl) : sinon la
     commande le refuse (index_perime, code 2), sauf OEDIPAMAAS_INDEX_PERIME=accepter (une expérience : chaque résultat porte alors
     versions.reglages.index_perime ; docs/INSTALLATION.md).
+    La politique de préférence entre preuves admissibles : --preference historique (par défaut : le rangement d'avant, inchangé) ou
+    rang_traduction_cumule (docs/POLITIQUE_PREFERENCE.md ; elle demande BASE/rangs_sens.pl, contrôlé comme l'index des requêtes :
+    index_perime, code 2). Un réglage du lot entier ; versions.preference la dit, avec l'index.
     (ce module est aussi une bibliothèque : analyser_documents/3 est l'ancien chemin T1/T2, inchangé ; commande.pl n'est
     que le point d'entrée)
 */
@@ -65,6 +68,7 @@
 :- use_module(protocole).
 :- use_module(sortie_noyau).
 :- use_module(empreinte_code).
+:- use_module(preference, [preparer_politique/3]).
 
 
 version_moteur('1.0.0-j1').
@@ -124,7 +128,7 @@ preparer_t1t2 :-
 usage(Texte) :-
     Texte = "usage : swipl oedipamaas/socle/commande.pl --base BASE (--texte T [--langue fr|en] | --entree E.jsonl --sortie S.jsonl)
          [--genre G] [--raisonneur noyau|historique-t1t2] [--k historique|DOSSIER [--k-convention d30] [--k-essai]]
-         [--budget N] [--delai-ms N] [--diagnostic] [--stanza DOSSIER]
+         [--budget N] [--delai-ms N] [--diagnostic] [--stanza DOSSIER] [--preference historique|rang_traduction_cumule]
        swipl oedipamaas/socle/commande.pl --aide | --version
   --base BASE          le dossier de la base compilée (obligatoire)
   --texte T            un seul document ; sa ligne de sortie va sur la sortie standard (--langue fr par défaut)
@@ -143,12 +147,17 @@ usage(Texte) :-
                        calculé : le document est incomplet (complet: false, interruption), ses codes gardent leur complet.
                        La garde dure vaut 2 * délai + 5000 ms : au-delà, le document est en erreur delai_depasse, sans code.
                        Sur la baseline historique, le délai est une interruption dure (erreur delai_depasse).
+  --preference P       la politique de préférence entre preuves admissibles, pour tout le lot : historique (par défaut : l'ordre
+                       d'avant, inchangé) ou rang_traduction_cumule (à coût égal, le sens témoin de plus petit rang WordNet de la
+                       traduction ; docs/POLITIQUE_PREFERENCE.md) ; ni l'une ni l'autre ne change un statut, une classe ni ce que
+                       le vérificateur accepte. Elle demande l'index BASE/rangs_sens.pl (refus index_perime, code 2, s'il manque
+                       ou s'il n'est pas celui du code chargé). Le noyau seulement. versions.preference la dit
   --diagnostic         ajoute au document la liste des notations sans condition suffisante (sans_suffisante)
   --stanza DOSSIER     le dossier des modèles de Stanza (OEDIPAMAAS_ANALYSEUR=stanza ; aussi OEDIPAMAAS_STANZA)
   --aide, --version    cette aide ; les versions
   code de sortie : 0 ; 1 si un document est en erreur_interne ou sortie_non_conforme ; 2 pour une erreur d'usage\n".
 
-options_avec_valeur([base, entree, sortie, texte, langue, genre, raisonneur, budget, 'delai-ms', stanza, k, 'k-convention']).
+options_avec_valeur([base, entree, sortie, texte, langue, genre, raisonneur, budget, 'delai-ms', stanza, k, 'k-convention', preference]).
 options_booleennes([diagnostic, aide, version, 'k-essai']).
 
 % analyser_argv(+Argv, -Opts) : un dict ; une option inconnue, sans valeur ou invalide lève usage(format(Fmt, Args))
@@ -199,7 +208,22 @@ valider_options(O) :-
     ( get_dict(langue, O, L), \+ memberchk(L, [fr, en]) -> throw(usage(format("--langue : fr ou en (reçu : ~w)", [L]))) ; true ),
     ( get_dict(genre, O, G), genres(Gs), \+ memberchk(G, Gs)
     -> throw(usage(format("--genre : ~w (reçu : ~w)", [Gs, G]))) ; true ),
+    valider_options_preference(O),
     valider_options_k(O).
+
+% la politique de préférence : une politique enregistrée (preference.pl) ; le noyau seulement (la baseline n'a pas de préférence)
+valider_options_preference(O) :-
+    (   get_dict(preference, O, P)
+    ->  (   preference:politique_connue(P) -> true
+        ;   findall(N, preference:politique(N, _, _), Ns0), sort(Ns0, Ns),
+            throw(usage(format("--preference : ~w (reçu : ~w)", [Ns, P])))
+        ),
+        (   get_dict(raisonneur, O, 'historique-t1t2')
+        ->  throw(usage(format("--preference ne vaut que pour le noyau : la baseline n'a pas de préférence entre preuves", [])))
+        ;   true
+        )
+    ;   true
+    ).
 
 % le K : historique, ou un dossier existant ; la convention D30 et l'essai se disent avec le bon K (aucune option sans effet)
 valider_options_k(O) :-
@@ -270,12 +294,25 @@ executer(Opts, Code) :-
     % le K du noyau, choisi et chargé d'abord : un K refusé (non chargeable, ou d'essai sans --k-essai) est une erreur d'usage
     % (code 2), avant tout document
     ( Raisonneur == noyau -> choisir_k(Opts, KInfo) ; KInfo = aucun ),
-    Ctx = ctx{base: Base, raisonneur: Raisonneur, genre: G, budget: Budget, delai: Delai, diagnostic: Diag, k: KInfo},
-    catch(catch(lancer(Mode, L, Ctx, Code),
+    ( get_dict(preference, Opts, Pref) -> true ; Pref = historique ),
+    catch(catch(( preparer_la_preference(Raisonneur, Pref, Base, PrefDesc),
+                  Ctx = ctx{base: Base, raisonneur: Raisonneur, genre: G, budget: Budget, delai: Delai, diagnostic: Diag, k: KInfo,
+                            preference: Pref, preference_desc: PrefDesc},
+                  lancer(Mode, L, Ctx, Code) ),
                 error(existence_error(reglage, Nom), _),
                 echec_d_usage("le réglage ~w est requis (--stanza DOSSIER)", [Nom])),
           error(index_perime(_, TexteRefus), _),
           echec_nomme(index_perime, "~s", [TexteRefus])).
+
+% la politique de préférence, préparée une fois, avant le premier document et hors délai (docs/POLITIQUE_PREFERENCE.md, §§ 4.3 et 7.7) :
+% historique ne lit rien ; une politique à index charge et contrôle le sien (refus index_perime, code 2 : jamais un repli). La baseline
+% n'a pas de politique (aucune description). Une dérogation acceptée (OEDIPAMAAS_INDEX_PERIME=accepter) marque aussi
+% versions.reglages.index_perime (reglages/2), comme pour la chaîne des requêtes.
+preparer_la_preference(historique, _, _, aucune) :- !.          % la baseline : aucune politique
+preparer_la_preference(noyau, Pref, Base, Desc) :-
+    nb_setval(index_rangs_perime, aucun),
+    preparer_politique(Pref, Base, Desc),
+    (   is_dict(Desc.index), get_dict(perime, Desc.index, Marque) -> nb_setval(index_rangs_perime, Marque) ; true ).
 
 % --- Le K du noyau -------------------------------------------------------------------------------------------------------------
 %
@@ -733,9 +770,10 @@ versions_du_chemin(Ctx, Vs, V0) :-
         format(string(Bn), "~s ; requetes ~s", [V0.base, Rn.requetes]),
         % protocole 1.1 : k (la version de K, empreinte comprise), k_mode (le mode, ses options, son usage), langues (par document :
         % ici null, la langue du texte et celle des requêtes sont dites par chaque document, traiter_un_noyau/6)
+        % protocole 1.1 : preference (facultatif ; docs/POLITIQUE_PREFERENCE.md, § 5) : la politique, sa version et son index
         Vs = _{moteur: V0.moteur, noyau: Vn, regles: Rn.regles, base: Bn, k: KI.version,
                k_mode: _{mode: KI.mode, options: KI.options, usage: KI.usage}, langues: null,
-               analyseur: V0.analyseur, reglages: Rg}
+               analyseur: V0.analyseur, reglages: Rg, preference: Ctx.preference_desc}
     ;   Vs = _{moteur: V0.moteur, noyau: null, regles: V0.regles, base: V0.base, k: null, k_mode: null, langues: null,
                analyseur: V0.analyseur, reglages: Rg}
     ).
@@ -758,8 +796,12 @@ reglages(Ctx, Reglages) :-
     ->  atomic_list_concat(As, ',', V), maplist([A, S]>>atom_string(A, S), As, Surete)
     ;   Surete = []
     ),
-    % l'index accepté par dérogation (OEDIPAMAAS_INDEX_PERIME=accepter) marque chaque résultat ; absent sinon (champ facultatif)
-    (   nb_current(index_perime, Marque), Marque \== aucun -> Reglages = R0.put(index_perime, Marque) ; Reglages = R0 ).
+    % l'index accepté par dérogation (OEDIPAMAAS_INDEX_PERIME=accepter) marque chaque résultat ; absent sinon (champ facultatif) :
+    % la chaîne des requêtes et l'index des rangs (la politique de préférence), réunis
+    findall(M, ( member(Cle, [index_perime, index_rangs_perime]), nb_current(Cle, M), M \== aucun ), Marques),
+    (   Marques == [] -> Reglages = R0
+    ;   atomic_list_concat(Marques, ' ; ', Marque0), atom_string(Marque0, Marque), Reglages = R0.put(index_perime, Marque)
+    ).
 
 % les règles du chemin du noyau : l'empreinte des sources du lecteur, du noyau, du vérificateur et de la commande, et celle
 % de l'index des requêtes compilées de la base (qui n'a pas de manifeste)
@@ -911,7 +953,7 @@ calcul_noyau_(Ctx, Doc, Phrases, Budget, Delai, _, Res) :-
     ;   Err \== [] -> term_string(Err, ES), Res = echec(assertions_invalides, ES)
     ;   nb_getval(delai_echeance, Echeance),           % le délai doux : l'échéance absolue du document, transmise au noyau
         K = Ctx.k,
-        (   codage:coder(L, Fs, indexe, [budget(Budget), echeance(Echeance), k(K.module)], Codes) -> true
+        (   codage:coder(L, Fs, indexe, [budget(Budget), echeance(Echeance), k(K.module), preference(Ctx.preference)], Codes) -> true
         ;   throw(error(echec_du_noyau, _))
         ),
         nb_setval(phase_courante, traduction),

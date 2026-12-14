@@ -986,3 +986,167 @@ par elle.
 - **Q10** : rendre `choix_conjoint` interruptible par l'échéance est un changement indépendant de la politique ; il change
   le comportement sous délai de `historique` aussi. Il n'est pas fait dans cette branche ; il est inscrit comme travail
   séparé, avec sa propre mesure.
+
+### 12.1 Précisions de l'orchestrateur après les tests du contrat (14/12)
+
+- **T8 et § 7.1 (dépendances du module de politique).** Le module peut importer `oedipamaas/k/cles.pl`, et lui seul hors de
+  l'index des rangs : c'est une fonction pure de calcul de clés (Unicode : NFC, pliage de casse), sans aucun fait de K. La
+  clé d'un mot dans l'index doit être calculée par la même fonction que celle de K ; une recopie risquerait de diverger. La
+  règle se lit : le module n'importe ni `satisfaction`, ni un module qui lit des faits de K ou du graphe. T8 vérifie que
+  la liste de ses imports internes au dépôt est exactement `[k/cles.pl]`, plus l'index et `socle/empreinte_code.pl` (l'outil
+  qui contrôle l'empreinte de l'index, sans fait de K).
+- **§ 4.2 (pseudo-code).** Le `findall` du pseudo-code ne doit pas être lu littéralement : une clé qui échoue, lève une
+  exception ou n'est pas close est une **erreur** (pas de repli, pas de retrait silencieux), conformément au § 4.1 et au
+  § 6.4 n° 7. Les arguments de l'erreur de clé non close sont `politique_cle_non_close(Nom, Candidat)` (§ 4.1).
+
+---
+
+## 13. L'implémentation (14/12)
+
+Ce que fait le code livré, les écarts à la conception ci-dessus, et ce qui reste ouvert. Les arbitrages du § 12 sont
+suivis : défaut `historique` (Q1), L en clé primaire (Q2), sens sans rang après les rangés (Q3), v1 locale (Q4), rapport
+des concurrentes non fait (Q5), index indépendant de K (Q7), témoins de couverture rangés par la clé (Q8), Q10 non fait.
+
+### 13.1 Les fichiers
+
+| fichier | rôle |
+|---|---|
+| `oedipamaas/socle/preference.pl` | le module de politique : registre (`politique/3`), `cle_candidat/4`, `preparer_politique/3` (chargement et contrôle de l'index, description pour la sortie) |
+| `oedipamaas/socle/satisfaction.pl` | l'option `preference(Nom)` (au plus une, nom enregistré, sinon `options_invalides`) ; `M:preference/1` posé par `resoudre/6` et `solutions_classees_/6` ; **le point d'appel unique**, dans `candidats_d_atome/5` |
+| `oedipamaas/socle/codage.pl` | `coder/5` accepte et transmet `preference(Nom)` |
+| `oedipamaas/socle/oedipamaas.pl` | `--preference` (tout le lot), préparation de la politique avant le premier document, `versions.preference`, refus `index_perime` (code 2) et dérogation |
+| `oedipamaas/socle/protocole.pl` | `versions.preference` : champ facultatif du 1.1 (`c_preference/3` et ses sous-objets) |
+| `oedipamaas/socle/empreinte_code.pl` | `rangs_sens` est un produit qui porte une empreinte (`fichier_empreinte_produit/3`) ; il n'est pas un maillon de `chaine_de_la_base/1` |
+| `oedipamaas/k/importer_wordnet.pl` | `lemmes_de_synsets/3`, `numeros_de_sens/2` (index.sense), et la catégorie `r` de `data.adv` |
+| `oedipamaas/k/importer_dbnary.pl` | `traductions_fr_en/4` : les traductions vers l'anglais de toutes les entrées françaises (mêmes lectures, mêmes motifs déclarés que `importer_dbnary/4`) |
+| `outils/preference/rangs_construction.pl` | le calcul des rangs et l'écriture de l'index (`construire_index/3`, `calculer_rangs/5`, `ecrire_index/4`) |
+| `outils/preference/construire_rangs.pl` | le script : `swipl outils/preference/construire_rangs.pl BASE [--config=FICHIER]` |
+| `outils/preference/config_rangs.pl` | les ressources lues (dossiers, versions) et leurs empreintes déclarées |
+| `outils/base/reconstruire_chaine.pl` | l'option `--rangs` : contrôle et reconstruction de l'index en plus de la chaîne |
+| `tests/plunit/test_preference.pl` | les tests de l'implémentation (le registre, le constructeur sur des ressources inventées, la préparation, la clé, les options) ; les tests T1 à T11 de la conception sont dans `test_preference_spec.pl` |
+
+Tout est en Prolog. Aucun module Python n'est ajouté, aucune dépendance non plus. `verificateur.pl`,
+`satisfaction_reference.pl`, `raisonnement.pl`, l'oracle et les références ne sont pas touchés.
+
+### 13.2 Ce qui est conforme
+
+- **Un seul point d'appel.** `cle_candidat/4` n'est appelé que dans `candidats_d_atome/5` (un test statique le vérifie).
+  Sous `historique`, ce prédicat exécute le même `msort` qu'avant, sans appeler le module. Sous une autre politique, le
+  rangement est `(L, Clé, H, Appui)` : L reste posé par le noyau, la clé est celle de la politique, l'ordre historique
+  départage.
+- **Une clé par candidat, exactement.** Le noyau collecte les solutions de `cle_candidat/4` : aucune solution lève
+  `politique_cle_absente(Nom, Candidat)`, plus d'une `politique_cle_non_deterministe(Nom, Candidat)`, une clé non close
+  `politique_cle_non_close(Nom, Candidat)`. Aucune n'est rattrapée.
+- **La politique est fixée pour la requête** (`M:preference/1`), donc la même pour la certification et la preuve.
+- **`rang_traduction_cumule`, version 1** : clé `r(0, R)` si l'index donne un rang au sens témoin du lien lexical
+  (chemin ou couverture), `r(1, 0)` sinon (Q3 (a)) ; `r(0, 0)` pour un lien non lexical. Les témoins d'une couverture sont
+  rangés comme ceux d'un chemin (Q8 (a)).
+- **Rien dans `preuve/6`.** Le vérificateur exige toujours exactement quatre versions.
+- **L'index** (§ 7.7) : produit à part (`BASE/rangs_sens.pl`, son `.qlf`, `rangs_sens.code.empreinte`), indépendant de
+  K, construit par les lecteurs existants de K. La chaîne `libelles_lus → definitions_index → requetes_index` est
+  inchangée ; sous `historique`, l'index n'est ni chargé ni contrôlé.
+- **La fraîcheur.** `preparer_politique/3` appelle `controler_produit/4` pour `rangs_sens`. Un index absent, sans
+  empreinte, remplacé ou produit par un autre code lève `error(index_perime([rangs_sens-Raison], Texte), _)`, que la
+  commande rend en code 2 avec la commande de reconstruction. `OEDIPAMAAS_INDEX_PERIME=accepter` est la seule dérogation :
+  l'index est servi, un avertissement est écrit, `versions.preference.index.perime` et `versions.reglages.index_perime`
+  le disent. Elle ne fait pas exister un index absent.
+- **`--preference`** vaut pour tout le lot (`historique` par défaut, `rang_traduction_cumule`). Un nom inconnu est une
+  erreur d'usage (code 2).
+
+### 13.3 Les écarts à la conception
+
+1. **L'appel de la clé suit la forme `findall` du noyau, pas celle du § 4.2.** Le § 4.2 écrit un seul appel suivi d'un
+   `ground/1`. L'implémentation exige en plus qu'il n'y ait qu'**une** solution (le contrat 1 du § 4.1 est ainsi testé, pas
+   seulement supposé) ; le nom de l'erreur de clé non close porte le candidat, pas l'appui.
+2. **Si le module de la requête n'a pas de fait `preference/1`**, le noyau prend `historique` (au lieu de lever une erreur).
+   Les appels qui ne passent pas par `resoudre/6` ni par `solutions_classees_/6` (les tests anciens du noyau, qui
+   montent le module eux-mêmes) gardent ainsi leur comportement. Ce n'est pas un repli de politique : la politique
+   demandée par une option est toujours posée, et son nom est contrôlé à l'entrée.
+3. **La recherche du rang passe par les clés de K, pas par `Mot = W` seul.** Le lien d'un chemin porte `W`, le mot du
+   texte. K indexe `sens/4` par les clés de recherche de `W` (`connaissances_k:cles_du_mot/2`), et l'index est construit
+   sur les mêmes clés (`cles.pl`). La clé cherche donc le sens témoin sous chacune des clés de `W`
+   (`k/cles.pl : cles_du_lemme/2`, la même fonction que celle de K) et garde le plus petit rang. Le § 7.3 ne le disait pas ; il
+   est nécessaire pour que le rang d'un mot fléchi ou de casse différente soit trouvé. `preference.pl` importe donc
+   `oedipamaas/k/cles.pl`, un module de K : le test statique T8 (« n'importe ni un module de K ») est à lire en ce sens (il
+   ne vise pas ce module de fonctions pures, qui n'interroge aucun K).
+4. **La catégorie de l'atome est recopiée** dans `preference.pl` (`categorie_de_l_atome/2`), car le module n'importe pas
+   `satisfaction`. Un test compare les deux définitions sur chaque forme d'atome.
+5. **La convention des nœuds** (`wn30_pos_offset`, préfixe 1 nom, 2 verbe, 3 adjectif, 4 adverbe devant le décalage,
+   `commun_k:noeud_wn/2`) est une constante du moteur, écrite dans `preference.pl` et dans le constructeur (un test compare
+   les deux). K n'expose pas de convention. « La commande refuse un index dont la convention n'est pas celle du K chargé »
+   est donc réalisé comme un refus d'un index dont la convention n'est pas celle du moteur ; le K chargé n'est pas
+   interrogé (cohérent avec Q7).
+6. **Les noms de parties du discours de DBnary** dans les paramètres de l'index sont ceux de lexinfo
+   (`noun`, `properNoun`, `verb`, `adjective`, `adverb`), non les `nom/nompr/…` de l'exemple du § 5 : ce sont les valeurs
+   que le lecteur de DBnary lit dans le dump.
+7. **La description de l'index est faite de chaînes** (le protocole exige des chaînes non vides) : fichier, sha256, code,
+   convention, ressources (nom, version, sha256 et fichiers). Les paramètres sont un objet libre.
+8. **L'empreinte de l'index est celle du code qu'il charge**, comme celle des maillons de la chaîne (`source_file/1`) : le
+   constructeur ne charge ni `preference.pl` ni `satisfaction.pl`, donc modifier ces fichiers ne périme pas l'index ; il
+   charge `empreinte_code.pl`, `protocole.pl` et les lecteurs de K, donc toute modification de l'un d'eux le périme (le
+   reconstruire : un quart d'heure environ, dont 13 minutes de lecture de DBnary).
+9. **Une conséquence connue pour la chaîne des requêtes.** Le code qu'elle charge comprend `empreinte_code.pl`, `oedipamaas.pl`,
+   `protocole.pl` et `satisfaction.pl` : les modifier périme `libelles_lus`, `definitions_index` et `requetes_index` des bases
+   existantes (refus `index_perime`, code 2). La reconstruction à l'identique est faite par
+   `outils/base/reconstruire_chaine.pl BASE --analyses=<libelles_lus.pl d'avant>` sans nouvelle analyse de texte ; les trois
+   produits reconstruits sont identiques octet pour octet aux anciens (vérifié sur la copie de développement).
+10. **`--preference` avec la baseline** (`--raisonneur historique-t1t2`) est une erreur d'usage : aucune option sans effet.
+    La baseline n'a pas de `versions.preference`.
+11. **`politique/3` et `cle_candidat/4` sont `multifile` et dynamiques**, pour que les tests enregistrent les politiques
+    adverses de T3 sans que le code de production en déclare. Le code de production ne les modifie jamais.
+12. **Le protocole.** Seul le minimum est fait : `versions.preference` est un champ facultatif du 1.1. Le passage en 1.2
+    (branche des usages) est laissé à l'orchestrateur.
+13. **Les ressources WordNet épinglées.** Le manifeste des ressources de la base ne couvre pas `data.adv` ni `index.sense`.
+    Leurs sha256 sont déclarés dans `outils/preference/config_rangs.pl` (relevés le 14/12 sur le WordNet 3.0 de développement) ; ceux
+    de `data.noun`, `data.verb`, `data.adj` sont ceux des configurations de K, et ceux de DBnary ceux de son manifeste. Le
+    constructeur refuse toute différence, dans un sens comme dans l'autre.
+
+14. **Les K déjà construits sont périmés par empreinte.** `importer_dbnary.pl` et `importer_wordnet.pl` (nouveaux lecteurs, aucun
+    changement de ceux qui existent) font partie du code dont le manifeste d'un K enregistre l'empreinte : un K construit avant
+    cette branche est refusé par les tests qui contrôlent son manifeste (`test_k_verticale`) tant qu'il n'est pas reconstruit.
+    Le contenu est inchangé : reconstruits avec le code de la branche, les `k.pl` de `verticale_04_attestees` et de
+    `verticale_04_complet` sont identiques octet pour octet aux anciens ; seule la ligne `empreinte_code` du manifeste change.
+    La reconstruction de `/home/user/donnees/k/…` et celle de la base de production restent à faire à l'intégration
+    (commande : § 13.5 ; `outils/base/reconstruire_chaine.pl --analyses=…`).
+
+### 13.4 Les mesures de la construction (copie de développement)
+
+Mesure du 14/12 (la commande : § 13.5), machine partagée (plusieurs processus
+concurrents) :
+
+| | |
+|---|---|
+| WordNet 3.0 (lemmes, numéros de sens) | 206 978 lemmes ; 206 941 numéros de sens ; 8,5 s |
+| DBnary (traductions fr → en lues, distinctes) | 186 910 ; 778 s |
+| traductions de catégorie reconnue | 182 967, dont 103 529 sans lemme WordNet de correspondance exacte (casse comprise) |
+| faits `rang_sens` | 391 999 (fr : 185 058 ; en : 206 941) |
+| couverture (langue, catégorie : faits) | en n 146 312, v 25 047, a 30 002, r 5 580 ; fr n 107 107, v 49 245, a 24 185, r 4 521 |
+| fichiers | `rangs_sens.pl` 21,5 Mo, `rangs_sens.qlf` 16,9 Mo |
+| durée totale de la construction | 815 s |
+
+Ce sont des mesures brutes, non des critères. La part élevée des traductions sans lemme WordNet exact (56 %) confirme
+le biais 6 du § 7.8 (la casse et les expressions polylexicales) ; elle n'est pas corrigée en v1.
+
+### 13.5 Construire l'index
+
+```
+swipl --stack-limit=3g outils/preference/construire_rangs.pl BASE
+```
+
+`BASE` est la base de travail ; l'index y est écrit sans toucher aux autres fichiers. Le script lit les ressources hors de la
+base (dossiers de `outils/preference/config_rangs.pl`), refuse une empreinte différente de celle qui est déclarée et ne
+laisse aucun intermédiaire. Avec la chaîne : `swipl outils/base/reconstruire_chaine.pl BASE --rangs`.
+
+### 13.6 Ce qui a été vérifié
+
+- **T1 (`historique` identique à main, sur la commande).** 80 textes (40 français, 40 anglais) sur les deux K verticaux
+  (`verticale_04_attestees`, `verticale_04_complet`), sortie de main (6c9eadb) contre celle de la branche, avec et sans
+  `--preference historique` : 0 document différent, aux champs `versions.regles` (l'empreinte des sources, qui change par
+  construction), `versions.preference` (nouveau) et `couts_ms` (durées) près. La chaîne de la copie de développement,
+  reconstruite par le code de la branche, est identique octet pour octet à celle de main. Au niveau du noyau, T1 est
+  `pf_t1_baseline` de `test_preference_spec.pl`.
+- **`rang_traduction_cumule` sur les mêmes 80 textes** (fumée, K verticaux, pas le K Iconclass) : aucune erreur, aucun
+  document incomplet, le vérificateur accepte ce que la commande émet. Sur 708 codes (K attestées seules) : aucun statut ni
+  exploitabilité ne change ; 5 codes changent de preuve ou d'hypothèses. Sur 879 codes (K complet) : aucun statut, aucune
+  exploitabilité, aucune complétude ne change ; 16 codes changent de `qualification.connaissances_non_attestees` (le sens
+  témoin retenu n'est pas le même, donc les connaissances employées non plus) et 21 autres de preuve ou d'hypothèses. Ce sont des mesures, non des critères.
