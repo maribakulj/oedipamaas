@@ -583,6 +583,163 @@ def test_inv_x1_exhaustif_attesto_de_designation_n_a_que_des_membres_attestes():
     assert not K2([att(dsg("fr", "A", "i1")), prop(dsg("fr", "A", "i2")), prop(exh("fr", "A"))]).valider()
 
 
+# ---------------------------------------------------------------------------------------------------------
+# B5 : INC-5 et un alias que K réfute (NOYAU_0_4.md, B5, option (b') ; § 6, INC-5) ; l'orientation des alias (revue finale, D1)
+# ---------------------------------------------------------------------------------------------------------
+
+def _k_david(*plus):
+    return K2([att(dsg("en", "DAVID", "i_david")), att(exh("en", "DAVID")), att(dsg("en", "GOLIATH", "i_goliath")), *plus])
+
+
+def _g_david_goliath():
+    return G(ent("e1"), nom("n1", "e1", "david"), nom("n2", "e1", "goliath"))
+
+
+Q_DAVID_GOLIATH = ("et", [("nom", "x", ["DAVID"]), ("nom", "x", ["GOLIATH"])])
+
+
+def test_b5_k1_k2_un_alias_que_k_refute_ne_relie_pas_deux_candidats(monkeypatch):
+    """B5 (revue finale, cas/q4_non_monotonie.pl). K1 : DAVID clos sur i_david, GOLIATH ouvert, `distincts(i_david, i_goliath)` attesté.
+    K2 = K1 + `alias(i_david, i_goliath)` seulement proposé. « David, Goliath » (une entité) : K1 `non_certifiee` ; avant B5, K2 devenait
+    `etablie_sous_hypotheses` (un fait que K réfute de façon certaine rendait certifiable ce que son absence ne rendait pas) ; avec B5,
+    les deux K donnent `non_certifiee` : les classes d'alias certains de i_david et i_goliath sont reliées par un `distincts` certain."""
+    dis = att(dst("i_david", "i_goliath", "bible"))
+    ali_p = prop(ali("i_david", "i_goliath"))
+    g = _g_david_goliath()
+    assert vue(_k_david(dis), g, Q_DAVID_GOLIATH, "en", "en").statut == "non_certifiee"              # K1
+    k2 = _k_david(dis, ali_p)
+    assert k2.valider() == []
+    assert vue(k2, g, Q_DAVID_GOLIATH, "en", "en").statut == "non_certifiee"                         # K2 (B5)
+    with monkeypatch.context() as m:                                                                  # sans B5 : l'ancien résultat
+        m.setattr(Q.Ctx2, "B5", False)
+        assert vue(k2, g, Q_DAVID_GOLIATH, "en", "en").statut == "etablie_sous_hypotheses"
+    # sans distinction certaine, l'alias proposé relie bien les deux candidats (une distinction seulement proposée ne compte pas)
+    assert vue(_k_david(ali_p), g, Q_DAVID_GOLIATH, "en", "en").statut == "etablie_sous_hypotheses"
+    k4 = _k_david(prop(dst("i_david", "i_goliath", "bible")), ali_p)
+    assert vue(k4, g, Q_DAVID_GOLIATH, "en", "en").statut == "etablie_sous_hypotheses"
+    # sans alias : aucun lien (K0)
+    assert vue(_k_david(), g, Q_DAVID_GOLIATH, "en", "en").statut == "non_certifiee"
+
+
+def test_b5_aux_alias_certains_pres():
+    """« les classes d'alias certains de I1 et de I2 ne sont reliées par aucun `distincts` certain » : la distinction peut porter sur des
+    alias certains des candidats ; un alias certain relie (INV-K5 interdit alors une distinction certaine entre eux)."""
+    g = _g_david_goliath()
+    k = _k_david(att(ali("i_goliath", "i_g2")), att(dst("i_david", "i_g2", "bible")), prop(ali("i_david", "i_goliath")))
+    assert k.valider() == []
+    assert vue(k, g, Q_DAVID_GOLIATH, "en", "en").statut == "non_certifiee"
+    k_ok = _k_david(att(ali("i_david", "i_goliath")))                                  # alias certain : relié
+    assert vue(k_ok, g, Q_DAVID_GOLIATH, "en", "en").statut == "etablie"
+
+
+def test_b5_ne_retire_que_des_preuves_et_inc6_ne_change_pas():
+    """B5 est monotone (« ne fait que retirer des preuves ») : sur des cas tirés, les substitutions certifiées avec B5 sont parmi celles
+    d'avant B5. INC-6 garde les alias quelconques : l'interrupteur B5 ne l'atteint pas."""
+    vus = diff = 0
+    jeux = list(Q.cas_aleatoires_t2(20261214, 1500)) + list(Q.cas_aleatoires_t2_double_alias(20261214, 600))
+    for c in jeux:
+        try:
+            v1 = Q.vue(c.g, c.K, c.f, c.LT, c.LQ, tranche=2)
+        except (O.MalFormee, Q.KInvalide):
+            continue
+        Q.Ctx2.B5 = False
+        try:
+            v0 = Q.vue(c.g, c.K, c.f, c.LT, c.LQ, tranche=2)
+        finally:
+            Q.Ctx2.B5 = True
+        vus += 1
+        assert {sg for _, sg, _ in v1.certifiables} <= {sg for _, sg, _ in v0.certifiables}, c.f
+        diff += v1.statut != v0.statut
+    assert vus > 1500 and diff >= 1, (vus, diff)
+
+
+def test_b4_double_alias_les_deux_orientations_d_un_meme_alias(monkeypatch):
+    """Revue finale, D1 (cas/b4_double_alias.pl) : `alias(i_a, i_b)` ET `alias(i_b, i_a)` tous deux proposés, `distincts` attesté dans l'un ou
+    l'autre sens : K est valide, la preuve de CAIN depuis ABEL est incompatible (B4, quelle que soit l'orientation) : `non_certifiee` ;
+    sans distinction, `etablie_sous_hypotheses`."""
+    es = [att(dsg("en", "ABEL", "i_b")), att(exh("en", "ABEL")), att(dsg("en", "CAIN", "i_a")), att(exh("en", "CAIN")),
+          prop(ali("i_a", "i_b")), prop(ali("i_b", "i_a"))]
+    g = G(ent("e1"), nom("n1", "e1", "abel"))
+    q = ("nom", "x", ["CAIN"])
+    assert vue(K2(es), g, q, "en", "en").statut == "etablie_sous_hypotheses"
+    for d in (att(dst("i_a", "i_b")), att(dst("i_b", "i_a"))):
+        k = K2(es + [d])
+        assert k.valider() == []
+        assert vue(k, g, q, "en", "en").statut == "non_certifiee"
+        with monkeypatch.context() as m:
+            m.setattr(Q.Ctx2, "inc4_viole", Q.Ctx.inc4_viole)
+            assert vue(k, g, q, "en", "en").statut == "etablie_sous_hypotheses"        # c'est B4 qui l'écarte
+
+
+def test_generateur_double_alias_tire_les_deux_orientations_et_est_deterministe():
+    a = list(Q.cas_aleatoires_t2_double_alias(20261214, 120))
+    b = list(Q.cas_aleatoires_t2_double_alias(20261214, 120))
+    assert [(c.f, sorted(map(repr, c.K.fond))) for c in a] == [(c.f, sorted(map(repr, c.K.fond))) for c in b]
+    doubles = [c for c in a if ("ia", "ib") in c.K.ind_alias and ("ib", "ia") in c.K.ind_alias]
+    assert len(doubles) >= 60, len(doubles)
+    assert any(("ia", "ib", "bible") in c.K.ind_distincts for c in doubles) and any(("ib", "ia", "bible") in c.K.ind_distincts for c in doubles)
+    assert all(c.K.valider_individus() == [] for c in a)                      # les K sont valides : les moteurs les reçoivent
+    n_b4 = 0
+    for c in a:
+        v = Q.vue(c.g, c.K, c.f, c.LT, c.LQ, tranche=2)
+        with pytest.MonkeyPatch.context() as m:
+            m.setattr(Q.Ctx2, "inc4_viole", Q.Ctx.inc4_viole)
+            n_b4 += Q.vue(c.g, c.K, c.f, c.LT, c.LQ, tranche=2).statut != v.statut
+    assert n_b4 >= 3, n_b4
+
+
+def test_ordre_des_preconditions_inv_k5_puis_inv_x1_temoin_premier_dans_l_ordre_standard():
+    """§ 6 : « INV-K5 se contrôle d'abord, puis INV-X1 ; un K qui viole les deux lève l'erreur d'INV-K5 ; dans chacune, le témoin est le
+    premier dans l'ordre standard des termes »."""
+    import differentiel_04 as D
+    es = [att(dsg("fr", "A", "i_a")), prop(dsg("fr", "A", "i_z")), att(exh("fr", "A")),
+          att(dsg("fr", "B", "i2")), att(ali("i2", "i1")), att(dst("i9", "i2")), att(ali("i9", "i2")), att(dst("i1", "i2"))]
+    k = K2(es)
+    kinds = {e[0] for e in k.valider()}
+    assert kinds == {"INV-K5", "INV-X1"}
+    g = G(ent("e1"), nom("n1", "e1", "a"))
+    c = Q.Cas04(g, k, ("nom", "x", ["A"]), "fr", "fr", "complet", False, k, tranche=2)
+    assert D.temoin_refus(c) == ("k_invalide", ("inv_k5", "i1", "i2"))        # inv_k5(i1,i2) < inv_k5(i9,i2) ; INV-X1 écarté
+
+
+def test_inv_x1_des_designations_temoin_premier_dans_l_ordre_standard():
+    """INV-X1 des désignations est une précondition de K (§ 6, 398d4ee) : les moteurs lèvent `k_invalide(inv_x1(L, Cle, I))`. Le témoin de
+    l'oracle : (L, Cle, I), I un `designe` visible non attesté de la clé d'un `exhaustif` attesté ; le premier dans l'ordre standard."""
+    import differentiel_04 as D
+    es = [att(dsg("fr", "A", "i_a")), cont(dsg("fr", "A", "i_z")), prop(dsg("fr", "A", "i_c")), post("c", dsg("fr", "A", "i_m")),
+          att(exh("fr", "A"))]
+    k = K2(es)
+    assert [e for e in k.valider() if e[0] == "INV-X1"] == [("INV-X1", "fr", "A", "i_c"), ("INV-X1", "fr", "A", "i_m"),
+                                                            ("INV-X1", "fr", "A", "i_z")]
+    g = G(ent("e1"), nom("n1", "e1", "a"))
+    with pytest.raises(Q.KInvalide):
+        vue(k, g, ("nom", "x", ["A"]))
+    c = Q.Cas04(g, k, ("nom", "x", ["A"]), "fr", "fr", "complet", False, k, tranche=2)
+    assert D.temoin_refus(c) == ("k_invalide", ("inv_x1", "fr", "A", "i_c"))
+    # un exhaustif postulé ou proposé peut avoir des membres non attestés (une clôture : la liste est complète) ; un exhaustif attesté, non
+    for marque in (lambda f: post("c", f), prop):
+        assert not K2([att(dsg("fr", "A", "i_a")), prop(dsg("fr", "A", "i_z")), marque(exh("fr", "A"))]).valider()
+    k5 = K2([att(dsg("fr", "A", "i1")), att(dsg("fr", "B", "i2")), att(ali("i1", "i2")), att(dst("i1", "i2"))])
+    c5 = Q.Cas04(g, k5, ("nom", "x", ["B"]), "fr", "fr", "complet", False, k5, tranche=2)
+    assert D.temoin_refus(c5) == ("k_invalide", ("inv_k5", "i1", "i2"))
+    ok = Q.Cas04(g, K2([att(dsg("fr", "A", "i1"))]), ("nom", "x", ["A"]), "fr", "fr", "complet", False, None, tranche=2)
+    assert D.temoin_refus(ok) is None
+
+
+def test_export_des_refus_de_k_invalide(tmp_path):
+    """La différentielle envoie aussi les K refusés, à part : `attendu(k_invalide(Témoin), [])` ; le refus des deux côtés est un accord, un
+    moteur qui conclut une divergence (pilote : statut_egal/2 ; INV-X1 : même témoin)."""
+    import differentiel_04 as D
+    cas = D.cas_refus_inv_x1()
+    assert len(cas) >= 3 and all(D.temoin_refus(c) for c in cas)
+    ecrits = D.exporter_refus(cas + [Q.Cas04(cas[0].g, K2([att(dsg("fr", "A", "i1"))]), ("nom", "x", ["A"]), "fr", "fr", "complet", False, None,
+                                              tranche=2)], str(tmp_path / "r.pl"))
+    assert len(ecrits) == len(cas)                                # un K accepté n'y figure pas
+    texte = (tmp_path / "r.pl").read_text(encoding="utf-8")
+    assert texte.count("attendu(k_invalide(inv_x1(") == len(cas)
+    assert "statut_egal(k_invalide(A), k_invalide(B))" in D.PILOTE_MESURE
+
+
 def test_inc1_ne_vise_que_le_sens_temoin_pas_l_individu_temoin():
     """§ 2, INC-1 : « le même sens témoin S0 » : un SENS ; § 6 : « INC-1 ne vise pas » l'individu témoin I0 de
     `designation(C, I0, Chaines)`, le plus petit individu de Dom(LT, C). Une même assertion appuie `nom(x,[JESUS])` (R1) et
@@ -782,6 +939,127 @@ def test_suite_inc4_sur_l_appui_par_une_cle():
     assert vue(k, g, q, inc=(1, 2, 3, 5, 6)).statut == "etablie_sous_hypotheses"                # sans INC-4
 
 
+# ---------------------------------------------------------------------------------------------------------
+# B4 : INC-4 étendue aux connaissances de la tranche 2 (NOYAU_0_4.md, « Tranche 2 après la revue sémantique »)
+# ---------------------------------------------------------------------------------------------------------
+
+def sans_b4(monkeypatch):
+    """L'oracle sans B4 (INC-4 de la tranche 1 seule) : isole l'effet de B4 des autres incompatibilités."""
+    monkeypatch.setattr(Q.Ctx2, "inc4_viole", Q.Ctx.inc4_viole)
+
+
+def test_b4_exemple_de_la_revue_alias_propose_entre_deux_individus_certainement_distincts(monkeypatch):
+    """B4 : « On tient pour certains les faits des hypothèses connaissance(…) d'une preuve. K doit alors rester conforme à INV-K5 […]
+    un alias ABEL vers CAÏN seulement proposé, alors que K atteste distincts entre les deux. La preuve restait
+    etablie_sous_hypotheses » : elle est désormais incompatible (INC-4), `non_certifiee` puisqu'elle est la seule."""
+    base = [att(dsg("fr", "ABEL", "i_a")), att(dsg("fr", "CAIN", "i_c")), prop(ali("i_a", "i_c")), att(dst("i_a", "i_c"))]
+    g = G(ent("e1"), nom("n1", "e1", "abel"))
+    q = ("nom", "x", ["CAIN"])
+    assert K2(base).valider() == []                                  # K est valide : l'alias n'est que proposé
+    assert vue(K2(base), g, q).statut == "non_certifiee"
+    sans_b4(monkeypatch)
+    v = vue(K2(base), g, q)                                          # sans B4, l'ancien résultat
+    assert v.statut == "etablie_sous_hypotheses"
+    assert "connaissance_non_attestee" in [h[1] for h in hyps(v)]
+
+
+@pytest.mark.parametrize("alias, dist", [
+    (prop(ali("i_c", "i_a")), att(dst("i_a", "i_c"))),               # l'alias proposé, dans l'autre sens
+    (prop(ali("i_a", "i_c")), att(dst("i_c", "i_a"))),               # la distinction, dans l'autre sens
+    (cont(ali("i_a", "i_c")), att(dst("i_a", "i_c"))),               # un alias contesté (même traitement qu'un proposé)
+    (prop(ali("i_a", "i_c")), post("c", dst("i_a", "i_c"))),         # une distinction postulée est certaine
+])
+def test_b4_orientations_et_fondement_de_l_alias(alias, dist):
+    es = [att(dsg("fr", "ABEL", "i_a")), att(dsg("fr", "CAIN", "i_c")), alias, dist]
+    g = G(ent("e1"), nom("n1", "e1", "abel"))
+    assert K2(es).valider() == []
+    assert vue(K2(es), g, ("nom", "x", ["CAIN"])).statut == "non_certifiee"
+
+
+def test_b4_la_cloture_par_alias_est_celle_de_d33():
+    """INV-K5 vaut aux alias certains PRÈS (alias clos : réflexif, symétrique, transitif, D33) : l'alias proposé (i_x, i_c) relie, avec
+    l'alias certain (i_a, i_x), i_a et i_c, que K tient pour distincts."""
+    es = [att(dsg("fr", "ABEL", "i_a")), att(dsg("fr", "CAIN", "i_c")), att(ali("i_a", "i_x")), prop(ali("i_c", "i_x")),
+          att(dst("i_a", "i_c"))]
+    g = G(ent("e1"), nom("n1", "e1", "abel"))
+    assert K2(es).valider() == []
+    assert vue(K2(es), g, ("nom", "x", ["CAIN"])).statut == "non_certifiee"
+
+
+def test_b4_seule_la_distinction_certaine_compte():
+    """« les faits des hypothèses connaissance(…) » sont tenus pour certains ; les autres faits non certains de K le restent : une
+    distinction seulement proposée ou contestée n'est pas une distinction certaine (INV-K5 : « certainement distincts »)."""
+    g = G(ent("e1"), nom("n1", "e1", "abel"))
+    for dist in (prop(dst("i_a", "i_c")), cont(dst("i_a", "i_c"))):
+        es = [att(dsg("fr", "ABEL", "i_a")), att(dsg("fr", "CAIN", "i_c")), prop(ali("i_a", "i_c")), dist]
+        v = vue(K2(es), g, ("nom", "x", ["CAIN"]))
+        assert v.statut == "etablie_sous_hypotheses"
+    es = [att(dsg("fr", "ABEL", "i_a")), att(dsg("fr", "CAIN", "i_c")), prop(ali("i_a", "i_c"))]       # aucune distinction
+    assert vue(K2(es), g, ("nom", "x", ["CAIN"])).statut == "etablie_sous_hypotheses"
+
+
+def test_b4_ne_tient_pour_certains_que_les_faits_de_la_preuve():
+    """Un autre alias proposé, qui violerait INV-K5 s'il était tenu pour certain, mais que la preuve ne cite pas, ne l'incompatibilise pas."""
+    es = [att(dsg("fr", "ABEL", "i_a")), att(dsg("fr", "DAN", "i_d")), att(dsg("fr", "CAIN", "i_c")),
+          prop(ali("i_a", "i_d")), prop(ali("i_a", "i_c")), att(dst("i_a", "i_c"))]
+    g = G(ent("e1"), nom("n1", "e1", "abel"))
+    v = vue(K2(es), g, ("nom", "x", ["DAN"]))
+    assert v.statut == "etablie_sous_hypotheses"
+    cites = [h[2][1] for h in hyps(v) if h[2][0] == "connaissance"]
+    assert cites == [("alias", "i_a", "i_d")]
+    assert vue(K2(es), g, ("nom", "x", ["CAIN"])).statut == "non_certifiee"                      # celle-ci, elle, est citée
+
+
+def test_b4_une_autre_preuve_reste_possible():
+    """INC-4 écarte une COMBINAISON d'appuis : la classe porte deux noms, `abel` (alias proposé vers CAIN, qui viole INV-K5) et `kain`
+    (alias proposé vers CAIN, sans conflit). La preuve par `kain` subsiste : `etablie_sous_hypotheses`, par l'alias de kain."""
+    es = [att(dsg("fr", "ABEL", "i_a")), att(dsg("fr", "KAIN", "i_k")), att(dsg("fr", "CAIN", "i_c")),
+          prop(ali("i_a", "i_c")), prop(ali("i_k", "i_c")), att(dst("i_a", "i_c"))]
+    g = G(ent("e1"), nom("n1", "e1", "abel"), nom("n2", "e1", "kain"))
+    v = vue(K2(es), g, ("nom", "x", ["CAIN"]))
+    assert v.statut == "etablie_sous_hypotheses"
+    assert all(("alias", "i_a", "i_c") not in [h[2][1] for h in hs if h[2][0] == "connaissance"] for _, _, hs in v.certifiables)
+    assert any(("alias", "i_k", "i_c") in [h[2][1] for h in hs if h[2][0] == "connaissance"] for _, _, hs in v.certifiables)
+
+
+def test_b4_n_existe_qu_en_tranche_2_et_l_interrupteur_4_le_coupe():
+    """`inc` sans 4 désactive B4 avec le reste d'INC-4 (interrupteur de diagnostic)."""
+    es = [att(dsg("fr", "ABEL", "i_a")), att(dsg("fr", "CAIN", "i_c")), prop(ali("i_a", "i_c")), att(dst("i_a", "i_c"))]
+    g = G(ent("e1"), nom("n1", "e1", "abel"))
+    q = ("nom", "x", ["CAIN"])
+    assert vue(K2(es), g, q, inc=(1, 2, 3, 5, 6)).statut == "etablie_sous_hypotheses"
+    assert vue(K2(es), g, q, inc=(1, 2, 3, 4, 5, 6)).statut == "non_certifiee"
+
+
+def test_b4_attestees_seules_n_a_aucune_hypothese_donc_aucun_effet():
+    """En `attestees_seules`, l'alias proposé n'est pas visible : pas de chaîne, pas de preuve, donc pas de B4 (inconnue)."""
+    es = [att(dsg("fr", "ABEL", "i_a")), att(dsg("fr", "CAIN", "i_c")), prop(ali("i_a", "i_c")), att(dst("i_a", "i_c"))]
+    g = G(ent("e1"), nom("n1", "e1", "abel"))
+    assert vue(K2(es, "attestees_seules"), g, ("nom", "x", ["CAIN"])).statut == "inconnue"
+
+
+def test_b4_propriete_sur_les_cas_aleatoires_et_couverture(monkeypatch):
+    """Propriété (B4) : pour toute solution certifiable, tenir pour certains les faits de ses hypothèses `connaissance(…)` garde K conforme à
+    INV-K5 ; et le générateur éprouve B4 (au moins un cas change de vue quand on l'ôte). Graine fixe."""
+    changes, vus = 0, 0
+    for c in Q.cas_aleatoires_t2(20261214, 3000):
+        try:
+            v = Q.vue(c.g, c.K, c.f, c.LT, c.LQ, tranche=2)
+        except (O.MalFormee, Q.KInvalide):
+            continue
+        vus += 1
+        for _, _, hs in v.certifiables:
+            faits = [h[2][1] for h in hs if h[2][0] == "connaissance"]
+            assert c.K.avec_certains(faits).inv_k5_violes() == [], (faits, c.f)
+        with monkeypatch.context() as m:
+            m.setattr(Q.Ctx2, "inc4_viole", Q.Ctx.inc4_viole)
+            v0 = Q.vue(c.g, c.K, c.f, c.LT, c.LQ, tranche=2)
+        if (v0.statut, sorted(map(repr, v0.certifiables))) != (v.statut, sorted(map(repr, v.certifiables))):
+            changes += 1
+            assert v0.statut in ("etablie", "etablie_sous_hypotheses") or v0.certifiables      # B4 n'ôte que des preuves
+    assert vus > 2500 and changes >= 1, (vus, changes)
+
+
 def test_suite_inc5_etendue_aux_designations_closes():
     """INC-5 (c4473a2) : deux appuis de nom d'une même classe dont des désignations CLOSES visent deux individus sans lien ne sont
     plus `etablie` : K dit que Pierre est i_p et David i_d, le texte dit que c'est le même référent."""
@@ -809,7 +1087,14 @@ def test_attestees_seules_ne_voit_que_les_faits_certains_d_individus():
     g = G(ent("e1"), nom("n1", "e1", "jesus"))
     v = vue(k, g, ("nom", "x", ["CHRIST"]), "fr", "en")
     assert v.statut == "inconnue"                                   # sans alias visible, aucune chaîne ; JESUS ≠ CHRIST : pas de clé
+    # K complet : l'alias proposé (i_c, i_j) est une hypothèse de connaissance, mais K atteste `distincts(i_j, i_c)` : B4 (INC-4 étendue,
+    # NOYAU_0_4.md, « Tranche 2 après la revue sémantique ») : tenu pour certain, cet alias violerait INV-K5 ; la preuve est incompatible,
+    # `non_certifiee` puisqu'elle est la seule. (Avant B4, ce test attendait `etablie_sous_hypotheses` : c'est l'exemple de la revue.)
     v = vue(K2(es), g, ("nom", "x", ["CHRIST"]), "fr", "en")
+    assert v.statut == "non_certifiee"
+    # Sans la distinction certaine, l'alias proposé reste une simple hypothèse de connaissance.
+    es_sans = [e for e in es if e != att(dst("i_j", "i_c"))]
+    v = vue(K2(es_sans), g, ("nom", "x", ["CHRIST"]), "fr", "en")
     assert v.statut == "etablie_sous_hypotheses"                    # K complet : l'alias proposé est une hypothèse
     assert [h[1] for h in hyps(v)].count("connaissance_non_attestee") >= 1
 

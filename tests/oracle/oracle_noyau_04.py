@@ -29,7 +29,8 @@ Le mode 0.4 est ce module. Ce qui change, par section du contrat :
   § 2           INC-1 à INC-4 ; § 3.4 statuts (tableau de 0.3 inchangé) ;
   § 6 (tranche 2, `tranche=2`, classe `Ctx2` et K04 avec individus) : `designe`, `alias` (clos), `distincts`,
                 `exhaustif(designe)` ; `nom(X, Ks)` atome d'identité (R1, R2, « par la clé ») ; la négation d'un nom (D24) ; la
-                distinction documentaire certaine ; `distincts(X,Y)` ; INC-5, INC-6 ; INV-K5. Le § 6 a été arbitré le 14/12
+                distinction documentaire certaine ; `distincts(X,Y)` ; INC-5, INC-6 ; INV-K5 ; B4 (INC-4 étendue : les faits
+                des hypothèses `connaissance(…)` d'une preuve tenus pour certains, K reste conforme à INV-K5 : `Ctx2.inc4_viole`). Le § 6 a été arbitré le 14/12
                 (« Arbitrage de la tranche 2 » de NOYAU_0_4.md) : l'oracle n'a plus de variante de lecture ; ce qu'il
                 suppose encore est noté « LECTURE ».
 
@@ -581,18 +582,29 @@ class K04:
         for (L, c) in self.ind_exh:
             f = ("exhaustif", ("designe", L, c))
             if f in self.fond and self.fond[f][0] == "attestee":
-                if any(self.fond[("designe", L, c, i)][0] != "attestee" for i in self._dom.get((L, c), ())):
-                    erreurs.append(("INV-X1", f))
+                # le témoin de l'erreur `k_invalide(inv_x1(L, Cle, I))` des moteurs (§ 6) : (L, Cle, I), I un `designe` visible de (L, Cle)
+                # dont le fondement n'est pas `attestee` ; un erreur par membre, dans l'ordre standard des termes (le premier est le témoin)
+                for i in sorted(self._dom.get((L, c), ()), key=ko):
+                    if self.fond[("designe", L, c, i)][0] != "attestee":
+                        erreurs.append(("INV-X1", L, c, i))
         for (L, c) in self.ind_retenu:                              # INV-K4 étendu (§ 6) : ni exhaustif, designe visibles certains
             if (L, c) in self.ind_exh:
                 erreurs.append(("retenu_avec_exhaustif", L, c))
             if any(not self.certain(("designe", L, c, i)) for i in self._dom.get((L, c), ()) if ("designe", L, c, i) in self.fond):
                 erreurs.append(("retenu_avec_designe", L, c))
-        for (a, b, src) in self.ind_distincts:                      # INV-K5
-            f = ("distincts", a, b, src)
-            if f in self.fond and self.certain(f) and b in self.comp_alias(a, True):
-                erreurs.append(("INV-K5", a, b, src))
-        return erreurs
+        return erreurs + self.inv_k5_violes()
+
+    def inv_k5_violes(self) -> list:
+        """§ 6, INV-K5 : « aucun alias certain entre deux individus certainement distincts ». Rend les `("INV-K5", a, b, src)` : un fait
+        `distincts(a, b, src)` certain dont les deux individus sont dans une même classe d'alias certains (`alias` clos par le noyau,
+        D33 : réflexif, symétrique, transitif ; les distinctions se lisent dans les deux sens). Contrôle de K (`valider_individus`) et,
+        pour B4, de K où l'on tient pour certains les faits des hypothèses `connaissance(…)` d'une preuve (`Ctx2.inc4_viole`)."""
+        cache = self._cache("inv_k5")
+        if "v" not in cache:
+            cache["v"] = [("INV-K5", a, b, src) for (a, b, src) in sorted(self.ind_distincts, key=ko)
+                          if ("distincts", a, b, src) in self.fond and self.certain(("distincts", a, b, src))
+                          and b in self.comp_alias(a, True)]
+        return list(cache["v"])
 
     def dom(self, L, cle) -> frozenset:
         """Dom(L, Cle) = {I : K:designe(L, Cle, I)} (§ 6), les faits visibles."""
@@ -1527,10 +1539,37 @@ class Ctx2(Ctx):
         res[0] = (("nom", atome[1], [mot[1]], mot[2]), sigma, self.LT)
         return res
 
+    # --- INC-4 étendue (B4, NOYAU_0_4.md, « Tranche 2 après la revue sémantique ») -----------------------------
+    def inc4_viole(self, hyps: dict, premisses: list) -> Optional[tuple]:
+        """INC-4 de la tranche 1 (prémisses citées, `negation_non_etablie`), plus B4 (§ 2, INC-4, « en tranche 2 (B4), K ainsi promu reste
+        conforme à INV-K5 : aucun `distincts` certain n'a ses deux extrémités reliées par des alias certains ou supposés par la preuve »).
+        Lecture : « K ainsi promu » = `K.avec_certains(faits)`, `faits` ceux des hypothèses `connaissance(…)` de CETTE preuve (les autres faits
+        non certains de K le restent) ; « conforme à INV-K5 » = `inv_k5_violes()` est vide (alias clos par transitivité, D33). Une preuve qui
+        viole B4 est incompatible ; elle est `non_certifiee` si elle est la seule. La clause « aucune désignation supposée ne contredit une
+        désignation close » est retirée de B4 (c4bb0ba) : INV-X1 des désignations est une précondition de K (398d4ee ; `valider_individus`)."""
+        if 4 in self.inc:
+            faits = [h[2][1] for h in hyps if h[2][0] == "connaissance"]
+            if faits:
+                viol = self.K.avec_certains(faits).inv_k5_violes()
+                if viol:
+                    return ("inv_k5", viol[0])
+        return super().inc4_viole(hyps, premisses)
+
     # --- INC-5, INC-6 (§ 2, § 6) ---------------------------------------------------------------------------
+    B5 = True       # interrupteur de diagnostic : False = INC-5 d'avant B5 (alias quelconques seuls), pour mesurer ce que B5 change
+
+    def relies_inc5(self, i, j) -> bool:
+        """Un couple de candidats (I1, I2) d'INC-5 est « relié » (§ 6, INC-5 ; B5, option (b') du 14/12) quand il est dans une même composante
+        d'alias QUELCONQUES (certains ou non) ET que les classes d'alias CERTAINS de I1 et de I2 ne sont reliées par aucun `distincts` certain
+        (`distincts_entre(i, j, True)` : aux alias certains près, par des faits certains). Un alias que K réfute de façon certaine ne relie
+        donc rien. Limite déclarée du contrat : un conflit sur un nœud intermédiaire du chemin d'alias n'est pas regardé."""
+        if not self.K.alias_quelconque(i, j):
+            return False
+        return not (self.B5 and self.K.distincts_entre(i, j, True))
+
     def inc_tranche_2(self, combi, tenues):
         """INC-5 : deux appuis de nom d'une même classe (de la même occurrence ou de deux), dont les candidats (Ret(O, C, [Kq]) s'il porte
-        `designation_supposee`, sinon Dom(LT, C) relié à Dom(LQ, Kq)) sont non vides et n'ont aucun couple relié (alias quelconques). INC-6 : deux classes A et B que la preuve tient pour distinctes (une
+        `designation_supposee`, sinon Dom(LT, C) relié à Dom(LQ, Kq)) sont non vides et n'ont aucun couple relié (alias quelconques, sauf si les classes d'alias certains du couple sont reliées par un `distincts` certain : B5, `relies_inc5`). INC-6 : deux classes A et B que la preuve tient pour distinctes (une
         contrainte `distincts` de la preuve, QUEL QUE SOIT SON FONDEMENT) ; Comp(R) est l'intersection, sur les APPUIS DE NOM de R
         dans la preuve, des composantes d'alias quelconques de leurs candidats non vides (Ret(O, C, [Kq]) ; pour un appui sans
         `designation_supposee`, Dom(LT, C) relié à Dom(LQ, Kq) : la même formule) ; incompatible si Comp(A) et Comp(B) sont non vides
@@ -1539,7 +1578,7 @@ class Ctx2(Ctx):
         appuis = [c.desig for c in combi if c.desig is not None]
         if 5 in self.inc:                       # INC-5 étendue (c4473a2) : tous les appuis de nom, comme INC-6
             for (h1, r1, ret1), (h2, r2, ret2) in itertools.combinations(appuis, 2):
-                if r1 == r2 and ret1 and ret2 and not any(K.alias_quelconque(i, j) for i in ret1 for j in ret2):
+                if r1 == r2 and ret1 and ret2 and not any(self.relies_inc5(i, j) for i in ret1 for j in ret2):
                     return ("INC-5", h1, h2)
         if tenues and 6 in self.inc:
             comp = lambda ret: frozenset(K.comp_alias(i, False) for i in ret)
@@ -2977,6 +3016,53 @@ def gabarit_inc5_t2(rng: random.Random, LT: str, LQ: str, tout_certain: bool = F
     if rng.random() < 0.2:
         put(("alias", "u1", "u2"), marque())
     return g, f, faits
+
+
+def gabarit_double_alias_t2(rng: random.Random, LT: str, LQ: str, tout_certain: bool = False):
+    """Un gabarit des DEUX orientations d'un même alias (alias(a, b) ET alias(b, a), fondements tirés indépendamment : le § 6 nomme le pas
+    selon le fondement et l'ordre, « en commençant par alias(A, B) ») : une classe au nom « ka » que K fait désigner `ia` dans LT, une
+    requête sur « kb » que K fait désigner `ib` dans LQ ; une distinction `distincts(ia, ib)` ou `distincts(ib, ia)` de fondement tiré (ou
+    aucune) ; des clôtures tirées. Aucun générateur ne tirait ces K (un seul fait d'alias par paire) : B4 et B5 en dépendent (revue finale,
+    D1). Rend (graphe, requête, faits)."""
+    ka, kb = rng.sample(("ABEL", "CAIN", "DAVID", "GOLIATH", "SAUL", "JEAN"), 2)
+    deux_noms = rng.random() < 0.4          # B5 : la classe porte les deux noms, la requête demande les deux (INC-5 sur deux appuis)
+    noms = [("nom", "a1", "e1", ka.capitalize(), "p1")] + ([("nom", "a2", "e1", kb.capitalize(), "p1")] if deux_noms else [])
+    g = construire_graphe([("entite", "e1", "homme", "p1")] + noms)
+    f = ("et", [("nom", "x", [ka]), ("nom", "x", [kb])]) if deux_noms or rng.random() < 0.3 else ("nom", "x", [kb])
+    marque = lambda: "att" if rng.random() < 0.35 else rng.choice(("post",) if tout_certain else ("post", "prop", "cont", "prop"))
+    faits, n = {}, itertools.count(1)
+
+    def put(fait, m):
+        faits[fait] = (m, next(n))
+    put(("designe", LT, ka, "ia"), "att")
+    put(("designe", LQ, kb, "ib"), "att")
+    if deux_noms:
+        put(("designe", LT, kb, "ib"), "att")
+        put(("designe", LQ, ka, "ia"), "att")
+    for k, L in ((ka, LT), (kb, LQ)):
+        if rng.random() < 0.5:
+            put(("exhaustif", ("designe", L, k)), rng.choice(("att", "post")))
+    put(("alias", "ia", "ib"), marque())
+    put(("alias", "ib", "ia"), marque())
+    r = rng.random()
+    if r < 0.8:
+        a, b = ("ia", "ib") if r < 0.4 else ("ib", "ia")
+        put(("distincts", a, b, "bible"), marque())
+    return g, f, faits
+
+
+def cas_aleatoires_t2_double_alias(graine: int, n: int, tout_certain: bool = False):
+    """n cas à graine fixe de `gabarit_double_alias_t2` (un `Cas04` de `tranche=2`, mode `complet`), avec un K lexical tiré comme en
+    tranche 2. Séparé de `cas_aleatoires_t2` pour ne pas déplacer ses tirages (ses tests ont des graines fixes). Les K qu'INV-K5 refuserait
+    (alias certain et distinction certaine) sont réparés comme ailleurs (`k04_avec_individus`) : les moteurs ne reçoivent que des K valides."""
+    for i in range(n):
+        rng = random.Random(f"t2da:{graine}:{i}")
+        K0 = k04_aleatoire(rng, tout_certain, "propre")
+        LT = rng.choice(LANGUES)
+        LQ = LT if rng.random() < 0.6 else rng.choice(LANGUES)
+        g, f, faits = gabarit_double_alias_t2(rng, LT, LQ, tout_certain)
+        K = k04_avec_individus(K0, faits)
+        yield Cas04(g, K, f, LT, LQ, "complet", tout_certain, K, tranche=2)
 
 
 def k04_avec_individus(K: K04, faits: dict, reparer: bool = True) -> K04:

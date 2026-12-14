@@ -233,8 +233,8 @@ FAUTES_COMPARATEUR = {
         "    forall(member(j(_, A, appui(_, _, _, Lien)), Js), transmet(K, L, A, Lien)),",
         "    true,"),
     "distinction documentaire acceptée": (
-        "    \\+ member(j(_, _, contrainte(documentaire(_, _, _))), Js),",
-        "    true,"),
+        "    \\+ ( member(j(_, _, contrainte(Cd)), Js), compound(Cd), functor(Cd, documentaire, _) ),       % quelle que soit l'arité de la justification\n",
+        "    true,\n"),
     "normalisation prise pour une équivalence": (
         "    ( S0 == S1 -> G = G0 ; throw(fragment(normalisation_non_equivalente)) ),",
         "    G = G1, S0 = S1,"),
@@ -265,7 +265,9 @@ BANCS_NOYAU = ("test_noyau.pl", "test_noyau_semantique.pl", "test_noyau_robustes
                # tranche 2 (individus et noms propres, docs/NOYAU_0_4.md, § 6) : les cas du contrat, la spécification (négation d'un nom, INC-5 et INC-6
                # étendues, distinction documentaire, INV-K5) et le vérificateur ; sans eux, des défauts sur les noms ne sont vus par aucun banc
                "test_tranche2.pl", "test_tranche2_spec.pl", "test_tranche2_verificateur.pl")
-BANCS_INCLUSION = ("test_inclusion.pl", "test_inclusion_generatif.pl", "test_ressources.pl")
+# test_tranche2_spec.pl : `t2_q5_preuve_sure` tue le mutant « distinction documentaire acceptée » (revue finale, D2) : sans lui, le mutant serait
+# déclaré non détecté alors qu'un banc le voit
+BANCS_INCLUSION = ("test_inclusion.pl", "test_inclusion_generatif.pl", "test_ressources.pl", "test_tranche2_spec.pl")
 
 
 CIBLES = (("moteur optimisé", "satisfaction.pl", FAUTES, BANCS_NOYAU),
