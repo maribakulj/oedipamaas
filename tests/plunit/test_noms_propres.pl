@@ -387,6 +387,50 @@ test(la_reponse_suit_les_facts, [cleanup(lexique_de_lieux)]) :-
 :- end_tests(sens_de_lieu).
 
 % ===================================================================================================================
+% sens_de_lieu/1 : non-régression sur les cycles qui rejoignent la racine, par plusieurs voies (SWI-Prolog 11.0.3).
+% Une coupure placée après l'appel récursif de la clause tabulée élaguait un appel à une table encore incomplète :
+% 11.0.3 lève « Illegal cut ... prunes a call to an incomplete table », 11.0.0 l'acceptait. Contrat, pour un synset
+% clos : vrai si l'on atteint 100027167 par ins/2 ou hyp/2 vers le haut ; la racine est vraie même avec des
+% hyperonymes ; les cycles terminent ; au plus UNE réponse par appel (les réponses d'une table sont un ensemble).
+% ===================================================================================================================
+
+lexique_de_cycles :-
+    abolish_all_tables,
+    retractall(wordnet:ins(_, _)), retractall(wordnet:hyp(_, _)),
+    forall(member(F, [ hyp(1, 2), hyp(2, 1),                         % un cycle 1 <-> 2 ...
+                       ins(2, 3), hyp(2, 100027167),                 % ... dont 2 sort par deux voies (3, puis la racine)
+                       hyp(3, 4), hyp(4, 3), hyp(4, 100027167),      % 3 <-> 4, 4 sort vers la racine
+                       hyp(5, 6), ins(6, 7), hyp(7, 5),              % un cycle à trois, 5 -> 6 -> 7 -> 5 ...
+                       ins(7, 3),                                    % ... qui rejoint le cycle 3 <-> 4
+                       hyp(8, 8),                                    % une boucle sur soi-même, sans issue
+                       hyp(9, 9), hyp(9, 4),                         % une boucle sur soi-même, avec une issue
+                       hyp(100027167, 1)                             % la racine a un hyperonyme qui revient vers elle
+                     ]),
+           ( H = F, assertz(wordnet:H) )).
+
+:- begin_tests(sens_de_lieu_cycles, [setup(lexique_de_cycles), cleanup(( retractall(wordnet:ins(_, _)), retractall(wordnet:hyp(_, _)), abolish_all_tables )) ]).
+
+test(cycle_a_deux_voies_reussit) :- raisonnement:sens_de_lieu(1), raisonnement:sens_de_lieu(2).
+test(cycle_qui_sort_par_un_autre_cycle) :- raisonnement:sens_de_lieu(3), raisonnement:sens_de_lieu(4).
+test(cycle_a_trois_qui_rejoint_un_cycle) :- raisonnement:sens_de_lieu(5), raisonnement:sens_de_lieu(6), raisonnement:sens_de_lieu(7).
+test(boucle_sur_soi_avec_issue) :- raisonnement:sens_de_lieu(9).
+test(boucle_sur_soi_sans_issue, [fail]) :- raisonnement:sens_de_lieu(8).
+test(racine_vraie_malgre_son_cycle) :- raisonnement:sens_de_lieu(100027167).
+% au plus une réponse par appel clos, quel que soit l'ordre des appels (la table se remplit autrement)
+test(au_plus_une_reponse_par_appel_clos, [true(L == [1-1, 2-1, 3-1, 4-1, 5-1, 6-1, 7-1, 8-0, 9-1, 100027167-1])]) :-
+    findall(S-N, ( member(S, [1, 2, 3, 4, 5, 6, 7, 8, 9, 100027167]),
+                   findall(x, raisonnement:sens_de_lieu(S), Xs), length(Xs, N) ), L).
+test(au_plus_une_reponse_dans_l_ordre_inverse, [true(L == [1-1, 2-1, 3-1, 4-1, 5-1, 6-1, 7-1, 8-0, 9-1, 100027167-1])]) :-
+    abolish_all_tables,
+    findall(S-N, ( member(S, [100027167, 9, 8, 7, 6, 5, 4, 3, 2, 1]),
+                   findall(x, raisonnement:sens_de_lieu(S), Xs), length(Xs, N) ), L0),
+    msort(L0, L).
+% un appel clos sous une coupure de l'appelant (comme nom_de_lieu/1 et raisonnement.pl) reste permis, tables incomplètes ou non
+test(appel_clos_sous_coupure_de_l_appelant) :- abolish_all_tables, ( raisonnement:sens_de_lieu(5), ! ).
+
+:- end_tests(sens_de_lieu_cycles).
+
+% ===================================================================================================================
 % ÉTAPE 1 de docs/INTEGRATION_NOYAU.md : le module neutre noms_propres, et la chaîne de chargement du noyau.
 % Ces tests ÉCHOUENT avant l'étape 1 (c'est voulu : ils décrivent la cible) et passent après.
 % ===================================================================================================================
