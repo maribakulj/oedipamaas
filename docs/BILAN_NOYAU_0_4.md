@@ -383,6 +383,100 @@ Sans elle, toute conclusion par nom est conditionnelle et la distinction documen
 Recommandation de l'orchestrateur : (a) maintenant, puis (b) sur les clés les plus fréquentes des bancs, (c) seulement
 après une mesure ; (d) est la plus forte des fermetures et ne serait admissible que déclarée et mesurée.
 
+**P-1 précisé par la revue sémantique de la tranche 2 (14/12).** La revue montre que la convention de comparaison
+`individus(convention_cle)` clôt les désignations **par postulat**, et qu'une conclusion `etablie` fondée sur cette clôture
+n'affichait pas toujours le postulat (défaut B1, en correction : la qualification doit lister tout postulat dont dépend une
+contrainte). La question devient : **un postulat peut-il clore une désignation ?** (a) Oui, comme fait certain, identifiable par
+`qualification.postulats` (ce que le code applique, conformément au § 1.2) ; (b) non, une clôture postulée vaut absence et donne
+`designation_supposee` ; (c) oui en `complet`, invisible en `attestees_seules` (change le § 1.4). Sans effet sur les données tant
+qu'aucune source de clôture n'est déclarée. Recommandation : (a), avec B1 corrigé.
+
+### D-5. Chantier B : unités de comptage, accord et effectifs des trois campagnes (14/12)
+
+Données : `/home/user/donnees/etudes/lexicalisation_fr_1412/qualification_couples/` (campagnes `campagne/`, `campagne_p2a/`,
+`campagne_p2b/` ; réponses initiales, désaccords, justifications et adjudications conservés, sommes de contrôle).
+
+**Unités de comptage.**
+- **P1** juge un *couple* (lemme français, synset) de K. Question : le mot français a-t-il ce sens ? 915 couples, tirés en
+  11 strates.
+- **P2a** juge une *unité* (couple, mot anglais w). Chaque appui DBnary passe par une ou plusieurs traductions anglaises,
+  plafonnées à 3 par couple. Question : w traduit-il un sens du mot français ? 687 unités, issues des couples D et DW de
+  l'échantillon, posées sans dépendre de P1.
+- **P2b** juge les unités dont P2a final vaut « oui ». Question : ce synset est-il le sens traduit par w ? 613 unités
+  retenues sur 701 unités P2b possibles.
+- Chaque élément reçoit, de chaque annotateur, une **réponse** (oui, non ou indecidable) et, si elle vaut « non », un
+  **motif** pris dans une liste fermée. Un élément compte une fois, quel que soit le nombre de ses dimensions.
+
+**Répartition des annotateurs.** Chaque campagne a deux côtés isolés, A et B. Les deux côtés jugent les mêmes éléments, dans
+des ordres différents. Chaque côté a été annoté par deux agents, qui se partagent les lots :
+- P1 : lots 1–4 et 5–8 ;
+- P2a : lots 1–3 et 4–6 ;
+- P2b : lots 1–3 et 4–5.
+Le κ « A contre B » mêle donc quatre paires d'agents. Le κ par paire est donné plus bas. Tous les annotateurs et
+l'adjudicateur sont des agents d'un même modèle : leur accord mesure la reproductibilité de la consigne, **pas la justesse**.
+
+**Calcul du κ.** Le κ de Cohen se calcule sur la seule **réponse**, à trois étiquettes (oui, non, indecidable), avant toute
+adjudication, avec la fonction `kappa` de `scripts/04_estimateur.py`. L'accord sur le motif se compte à part. Un κ bas est un
+résultat : on ne corrige pas la consigne après coup, et l'adjudication ne change pas le κ.
+
+**Effectifs avant adjudication.**
+
+| campagne | éléments | accord sur la réponse | κ (réponse) | réponses différentes | deux « non », motifs différents | accord réponse + motif | adjudiqués |
+|---|---|---|---|---|---|---|---|
+| P1 | 915 | 862 | 0,884 | 53 | 39 | 823 | 92 |
+| P2a | 687 | 645 | 0,764 | 42 | 2 | 643 | 44 |
+| P2b | 613 | 577 | 0,879 | 36 | 27 | 550 | 63 (en cours) |
+
+Les éléments adjudiqués sont des éléments **distincts**. Ce sont, d'une part, ceux dont les réponses diffèrent (oui contre
+indecidable compris) et, d'autre part, ceux où les deux annotateurs disent « non » avec des motifs différents. Pour P2b,
+577/613 est l'accord sur la réponse, d'où 36 désaccords. Parmi ces 577, 27 sont deux « non » de motifs différents
+(19 `autre_sens_du_mot_anglais` contre `sens_voisin`, 8 `autre_casse` contre `autre_sens_du_mot_anglais`). Ils sont adjudiqués
+aussi, ce qui donne 36 + 27 = 63 éléments, et non 63 désaccords sur la réponse.
+
+Ces 27 ne changent pas la classe d'attribution. Les deux motifs mènent à P2b = non, donc à une erreur de transformation
+(`REGLE_ATTRIBUTION.md`, § 2). Seul le mécanisme peut changer (`casse_repliee`). On les adjudique pour les mécanismes.
+
+κ par paire d'agents, sur la réponse :
+
+| campagne | paire (lots A × lots B) | éléments | accord | κ |
+|---|---|---|---|---|
+| P2a | A1–3 × B1–3 / A1–3 × B4–6 / A4–6 × B1–3 / A4–6 × B4–6 | 182 / 163 / 163 / 179 | 170 / 154 / 154 / 167 | 0,742 / 0,735 / 0,797 / 0,771 |
+| P2b | A1–3 × B1–3 / A1–3 × B4–5 / A4–5 × B1–3 / A4–5 × B4–5 | 211 / 158 / 158 / 86 | 193 / 152 / 150 / 82 | 0,825 / 0,921 / 0,898 / 0,902 |
+
+**Effectifs après adjudication.**
+- P1 (gelé) : 823 concordants et 92 adjudiqués ; résultats ci-dessus (D-ter).
+- P2a (gelé) : 643 concordants et 44 adjudiqués. Réponses finales : 599 oui, 84 non (77 `sens_voisin`, 5 `sans_rapport`,
+  1 `autre`, 1 `forme_fautive`) et 4 indecidable. Sur les 44 adjudiqués : 35 oui, 7 non `sens_voisin`, 1 non
+  `forme_fautive`, 1 indecidable.
+- P2b : adjudication aveugle en préparation. Les réponses initiales, les justifications et le procès-verbal d'avant
+  remise sont conservés.
+
+**Défauts de consigne relevés** (consigne gelée, non corrigée en cours de campagne) :
+- P2a :
+  - « la même chose dans la même phrase » s'oppose au motif `sens_voisin` (trop précis ou trop général), ce qui joue sur
+    12 éléments ;
+  - la casse d'une langue à l'autre ;
+  - la partie commune demande « indecidable » en cas de double lecture, alors que la consigne d'adjudication demande de
+    choisir une règle ;
+  - l'existence du mot français n'est pas jugée.
+- P2b : la casse inverse (mot anglais à majuscule, synset en minuscules), et la frontière entre l'indication et le synset
+  (l'indication vise un autre sens du mot français).
+- L'adjudicateur de P2a a retenu la lecture large : 35 oui sur 44. Une lecture stricte du premier défaut ferait passer à
+  « non » plusieurs éléments. Cette sensibilité sera calculée et donnée avec l'estimation.
+
+### D-6. Cinq mesures à ne pas confondre (14/12)
+
+| mesure | ce qu'elle dit | ce qu'elle ne dit pas | état |
+|---|---|---|---|
+| **Accord interannotateurs** | la consigne se lit de la même façon par deux agents isolés (κ, D-5) | que les étiquettes soient justes | P1 0,884 ; P2a 0,764 ; P2b 0,879 ; G0 (E3) 0,83 à 0,86 |
+| **Justesse des annotations** | les étiquettes finales sont celles d'un expert | — | **non mesurée**. Indices seulement : test-retest de G0 (100 %), adjudication aveugle, pilotes. Une contre-annotation humaine d'un sous-échantillon la mesurerait (arbitrage à poser au prochain bilan numéroté) |
+| **Qualité des connaissances lexicales** | part de couples faux de K, et part due aux ressources ou à nos transformations | ce que le moteur en fait | P1 : 56,6 % de couples faux. Attribution ressource ou transformation après le gel de P2b (`REGLE_ATTRIBUTION.md`) |
+| **Fidélité de la compilation** | une définition `compilee` ne perd pas de sens (Q_s ⊑ Φ) | que les sens lexicaux soient justes | chantier A : 32 perdues ou altérées sur 60 (un lecteur, population ciblée) ; C1–C9 : 18 253 → 13 578 `compilee` ; R1–R5 et C10–C13 en cours ; banc indépendant à faire |
+| **Précision effective de l'indexation** | part des codes proposés qui conviennent à l'œuvre | la cause d'une erreur | indexation libre sur c5 : 4,5 % (fr) et 10 % (en), ligne de base ; à remesurer après les chantiers, abstention et capacité séparées |
+
+Une amélioration de l'une ne prouve rien sur les autres. En particulier, un κ élevé ne prouve pas la qualité de K, et la
+baisse des `compilee` (fidélité) n'est pas une baisse de précision.
+
 ### E. Questions déjà formulées, inchangées
 
 Elles sont dans les documents de décision et de qualification : D20 général, seuil d'exhaustivité (Q1), lacunes, plafond de preuves par code, 12 groupes de lacunes du guide, lettres Joconde / WoNeF, licence du banc d'origine, historique par K nommé, questions de l'étude de compilation, cadres verbaux dans la base.
