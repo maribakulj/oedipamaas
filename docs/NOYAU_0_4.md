@@ -265,9 +265,10 @@ propriétaire) :
   désignation proposée sur une chaîne citée donne `connaissance(designe(…))` en plus de `designation_supposee` quand
   celle-ci est due ; une exhaustivité proposée compte comme absente. Dans `distinction_supposee(X, Y, N1, N2)`, N1 et N2
   sont les listes triées des clés des noms affirmés, de porteur présent et non contestés de chaque classe (forme de 0.3).
-- **À vérifier par la revue :** l'analogue d'INC-6 pour INC-5 (deux appuis de nom d'une même classe dont des
-  désignations closes visent des individus sans lien) ; si le texte actuel le laisse passer sans hypothèse, même
-  correction.
+- **INC-5 étendue (sûreté).** Les tests de spécification l'ont confirmé : deux appuis de nom d'une même classe dont des
+  désignations closes visent deux individus sans lien donnaient `etablie` (INC-5 ne voyait que les suppositions). INC-5
+  porte désormais, comme INC-6, sur tous les appuis de nom : une telle preuve est incompatible (`non_certifiee` si elle
+  est la seule).
 
 ## 0. Écarts à des textes existants, et pourquoi
 
@@ -564,8 +565,9 @@ pas `alias` (dans les deux sens). Comme au § 3.2 :
     témoin.
   - Un Ret vide veut dire que la désignation supposée porte sur un individu que K ne connaît pas : il n'entre dans
     aucune incompatibilité.
-- **INC-5** : deux hypothèses `designation_supposee` d'une même classe, de la même occurrence ou de deux occurrences,
-  dont les Ret sont non vides et n'ont aucun couple relié (alias quelconques).
+- **INC-5** : deux appuis de nom d'une même classe, de la même occurrence ou de deux occurrences, dont les candidats
+  sont non vides et n'ont aucun couple relié (alias quelconques). Les candidats d'un appui sont Ret(O, C, [Kq]) s'il
+  porte `designation_supposee`, et sinon les individus de Dom(LT, C) reliés à Dom(LQ, Kq) (comme pour INC-6).
 - **INC-6** : deux classes A et B que la preuve tient pour distinctes (une contrainte `distincts` de la preuve, quel
   que soit son fondement). Pour chacune, Comp(R) est l'intersection, sur les appuis de nom de ses occurrences dans la
   preuve, des composantes d'alias quelconques de leurs candidats non vides. Les candidats d'un appui sont
