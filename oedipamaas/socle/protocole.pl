@@ -34,6 +34,7 @@
     Le validateur contrôle la présence et le type de chaque champ, les vocabulaires (dont les deux listes fermées de codes
     d'erreur), et les règles de cohérence du § 3 : statut et preuves, hypothèses (celles de chaque preuve, et leur réunion au
     niveau du code), exploitabilité, complétude et interruption, raisons de non-établissement, réfutations, historique.
+    Une règle de plus (F-28, R5 ; docs/RENFORCEMENT_SUFFISANTE.md) : un code établi n'a aucune raison de compilation renforcee(...) (coherence_renforcement/4).
 */
 :- module(protocole, [ version_protocole/1,
                        lire_entree/3,
@@ -749,6 +750,7 @@ hypotheses_des_preuves(C, Hs) :-
 coherence_code(D, Ch, C, E) :-
     statut_du_code(C, S),
     (   coherence_etabli(Ch, C, S, E)
+    ;   coherence_renforcement(Ch, C, S, E)
     ;   coherence_statut(Ch, C, S, E)
     ;   coherence_hypotheses(Ch, C, E)
     ;   coherence_exploitabilite(Ch, C, S, E)
@@ -826,6 +828,16 @@ coherence_etabli(Ch, C, etabli, E) :-
     ;   Cs \== compilee, Cs \== inconnue -> Motif = "un code établi a une compilation « compilee »"
     ),
     sous(Ch, 'satisfaction/statut', P1), err(P1, Motif, E).
+
+% F-28, R5 (docs/RENFORCEMENT_SUFFISANTE.md) : un code établi dont les raisons de compilation portent une note renforcee(...) est une
+% erreur : une suffisante renforcée est au plus établissable (R4, codage.pl) ; c'est une seconde barrière, indépendante de R4. Les
+% raisons sont des chaînes (« ~q » des termes de l'index, sortie_noyau.pl) : la note est une chaîne qui commence par « renforcee( ».
+% Le module ne dépend pas du noyau : le motif de la note est écrit ici, comme dans renforcement:note_de_renforcement/1.
+coherence_renforcement(Ch, C, etabli, E) :-
+    noeud(C, compilation, Co), noeud(Co, raisons, Rs), is_list(Rs),
+    member(R, Rs), string(R), sub_string(R, 0, _, _, "renforcee("),
+    sous(Ch, 'compilation/raisons', P),
+    err(P, "un code établi n'a aucune note renforcee(...) dans ses raisons de compilation (une suffisante renforcée est au plus établissable)", E).
 
 % les statuts qui portent des preuves en ont ; un conditionnel a des hypothèses et aucune certification positive vraie ;
 % un code incomplet n'est pas complet
