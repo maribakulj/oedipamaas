@@ -3,7 +3,7 @@
           (outils/definitions/lire_libelles.pl, outils/definitions/compiler_definitions.pl, outils/requetes/compiler_tout.pl)
     puis vérifie que la chaîne obtenue est acceptée par le contrôle de la commande (socle/empreinte_code.pl).
 
-        swipl outils/base/reconstruire_chaine.pl BASE [--tout | --depuis=PRODUIT] [--udpipe] [--analyses=FICHIER] [--controle]
+        swipl outils/base/reconstruire_chaine.pl BASE [--tout | --depuis=PRODUIT] [--udpipe] [--analyses=FICHIER] [--sans-registre] [--controle]
 
     BASE        le dossier de la base : il doit contenir iconclass.qlf, wordnet.qlf et ressources.qlf (compilés avant : docs/INSTALLATION.md,
                 « Base compilée »). Un dossier de liens vers ceux d'une autre base convient : les fichiers de la chaîne y sont écrits
@@ -16,6 +16,9 @@
                 demande OEDIPAMAAS_UDPIPE et OEDIPAMAAS_MODELES. L'analyseur est enregistré dans libelles_lus.code.empreinte.
     --analyses=F  réemploie les analyses d'un libelles_lus.pl antérieur F (OEDIPAMAAS_LIBELLES_ANALYSES : lire_libelles.pl) : seuls les textes
                 nouveaux sont analysés. Même analyseur que celui de F, sinon les analyses réemployées sont fausses : il n'est pas vérifié.
+    --sans-registre  compile requetes_index.pl SANS la correction C14 (défaut de la ressource) : l'absence du registre des défauts est alors
+                déclarée (outils/requetes/compiler_tout.pl : paramètre sans_registre de requetes_index.code.empreinte). Sans cette option,
+                requetes_index.pl exige BASE/defauts_ressource.pl (outils/requetes/defauts_ressource.pl) et la reconstruction s'arrête s'il manque.
     --controle  ne reconstruit rien : dit les maillons périmés et sort avec le code 1 s'il y en a.
 
     Avant de reconstruire un maillon, le script supprime ses fichiers dérivés (.code.empreinte, .qlf, .qlf.empreinte) et son .pl si c'est
@@ -40,7 +43,7 @@ programme(requetes_index, 'outils/requetes/compiler_tout.pl').
 main(Argv) :-
     argv_options(Argv, Positionnels, Opts),
     (   Positionnels = [Base0] -> true
-    ;   throw(error(domain_error(arguments, Argv), context(main/1, 'usage : reconstruire_chaine.pl BASE [--tout | --depuis=PRODUIT] [--udpipe] [--analyses=FICHIER] [--controle]')))
+    ;   throw(error(domain_error(arguments, Argv), context(main/1, 'usage : reconstruire_chaine.pl BASE [--tout | --depuis=PRODUIT] [--udpipe] [--analyses=FICHIER] [--sans-registre] [--controle]')))
     ),
     absolute_file_name(Base0, Base, [file_type(directory), access(read)]),
     forall(member(F, ['iconclass.qlf', 'wordnet.qlf', 'ressources.qlf']),
@@ -50,6 +53,7 @@ main(Argv) :-
     chaine_de_la_base(Chaine),
     option(tout(Tout), Opts, false), option(depuis(Depuis), Opts, auto),
     option(controle(Controle), Opts, false), option(udpipe(Udpipe), Opts, false), option(analyses(Analyses), Opts, aucune),
+    option(sans_registre(SansRegistre), Opts, false), must_be(boolean, SansRegistre),
     (   Analyses == aucune -> true ; must_be(atom, Analyses), ( exists_file(Analyses) -> true ; existence_error(file, Analyses) ) ),
     must_be(boolean, Tout), must_be(boolean, Controle), must_be(boolean, Udpipe),
     (   Depuis \== auto -> must_be(oneof(Chaine), Depuis) ; true ),
@@ -66,13 +70,26 @@ main(Argv) :-
     ;   Debut == aucun
     ->  format(user_error, "chaîne à jour : rien à reconstruire (~w)~n", [Base])
     ;   append(_, [Debut|Suite], Chaine) , A_refaire = [Debut|Suite],
-        forall(member(P, A_refaire), reconstruire(P, Base, Racine, Udpipe, Analyses)),
+        (   memberchk(requetes_index, A_refaire) -> verifier_registre(Base, SansRegistre) ; true ),   % avant toute reconstruction
+        forall(member(P, A_refaire), reconstruire(P, Base, Racine, Udpipe, Analyses, SansRegistre)),
         controler_chaine(Base, Racine, Apres),
         (   Apres == []
         ->  format(user_error, "chaîne reconstruite et acceptée par le contrôle : ~w~n", [Base])
         ;   texte_du_refus(Base, Apres, T2),
             throw(error(chaine_non_acceptee(Apres), context(main/1, T2)))
         )
+    ).
+
+% verifier_registre(+Base, +SansRegistre) : requetes_index.pl (compiler_tout.pl) exige BASE/defauts_ressource.pl, ou --sans-registre, et refuse
+% les deux ensemble ; la chaîne le vérifie AVANT de lancer quoi que ce soit (les maillons amont durent des heures)
+verifier_registre(Base, SansRegistre) :-
+    directory_file_path(Base, 'defauts_ressource.pl', F),
+    (   SansRegistre == true, exists_file(F)
+    ->  throw(error(permission_error(declarer, sans_registre, F), context(main/1, 'BASE/defauts_ressource.pl existe : --sans-registre est refusé')))
+    ;   SansRegistre \== true, \+ exists_file(F)
+    ->  throw(error(existence_error(file, F),
+                    context(main/1, 'le registre des défauts de la ressource manque : le produire (outils/requetes/defauts_ressource.pl REGISTRE.jsonl BASE ; docs/INSTALLATION.md) ou déclarer son absence (--sans-registre)')))
+    ;   true
     ).
 
 % le premier maillon, dans l'ordre, qui est absent de la base ou périmé
@@ -87,7 +104,7 @@ texte_ou_absent(Base, Chaine, Maillons, T) :-
     findall(P-absent_de_la_base, ( member(P, Chaine), \+ present(Base, P) ), Abs),
     append(Maillons, Abs, M0), texte_du_refus(Base, M0, T0), T = T0.
 
-reconstruire(P, Base, Racine, Udpipe, Analyses) :-
+reconstruire(P, Base, Racine, Udpipe, Analyses, SansRegistre) :-
     format(user_error, "~n== ~w ==~n", [P]),
     % les analyses à réemployer sont copiées avant la suppression du maillon : le fichier peut être celui de BASE
     (   P == libelles_lus, Analyses \== aucune
@@ -98,9 +115,10 @@ reconstruire(P, Base, Racine, Udpipe, Analyses) :-
     programme(P, Rel), directory_file_path(Racine, Rel, Prog),
     findall(E, ( P == libelles_lus, (   Udpipe == true, E = ('OEDIPAMAAS_LIBELLES_UDPIPE'='1')
                                       ;   Analyses \== aucune, E = ('OEDIPAMAAS_LIBELLES_ANALYSES'=Copie) ) ), Env),
+    (   P == requetes_index, SansRegistre == true -> Args = [Prog, Base, '--sans-registre'] ; Args = [Prog, Base] ),
     get_time(T0),
     setup_call_cleanup(
-        process_create(path(swipl), [Prog, Base], [process(Pid), cwd(Racine), environment(Env)]),
+        process_create(path(swipl), Args, [process(Pid), cwd(Racine), environment(Env)]),
         process_wait(Pid, Statut),
         ( ( Copie == aucune -> true ; delete_file(Copie) ) )),
     get_time(T1), Dt is T1 - T0,

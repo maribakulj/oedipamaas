@@ -32,6 +32,8 @@
           empreinte_illisible              le fichier ne se lit pas comme code_produit/7 de version 2 (ou est celui d'un autre produit) ;
           empreinte_incoherente            Global ne correspond pas à son contenu (empreinte altérée) ;
           produit_remplace                 ShaProduit n'est pas celui de PRODUIT.pl ;
+          registre_ajoute                  la base a un registre des défauts (BASE/defauts_ressource.pl) que l'index (requetes_index) n'a pas lu
+                                           (il n'est pas dans ses entrées : compilé sans registre, ou avant C14) : il faut recompiler (C14 ; docs/COMPILATION_CORRECTIONS_CONSERVATRICES.md, § 8) ;
           differences(Liste)               Liste : [Nom-Etat], Etat : modifie | absent ; Nom : « Rel » d'un fichier du dépôt, ou
                                            « base:Nom » d'une entrée ; triée.
     controler_chaine(+Base, +Racine, -Maillons)
@@ -166,7 +168,10 @@ controler_produit(Base, Racine, Produit, Verdict) :-
         ;   findall(R-Etat, fichier_different(Racine, FPs, R, Etat), Ds1),
             findall(N2-Etat, ( entree_differente(Base, EPs, N, Etat), atom_concat('base:', N, N2) ), Ds2),
             append(Ds1, Ds2, Ds0), sort(Ds0, Ds),
-            (   Ds == [] -> Verdict = ok ; Verdict = perime(differences(Ds)) )
+            (   Ds \== [] -> Verdict = perime(differences(Ds))
+            ;   Produit == requetes_index, registre_present(Base), \+ memberchk('defauts_ressource.pl'-_, EPs) -> Verdict = perime(registre_ajoute)
+            ;   Verdict = ok
+            )
         )
     ;   Verdict = perime(empreinte_illisible)
     ).
@@ -177,6 +182,8 @@ controler_chaine(Base, Racine, Maillons) :-
     findall(P-R, ( member(P, Chaine), fichier_du_produit(Base, P, Src), exists_file(Src),
                    controler_produit(Base, Racine, P, perime(R)) ),
             Maillons).
+
+registre_present(Base) :- directory_file_path(Base, 'defauts_ressource.pl', F), exists_file(F).
 
 lire_terme(F, T) :- setup_call_cleanup(open(F, read, S, [encoding(utf8)]), read_term(S, T, []), close(S)).
 fichier_bien_forme(fichier(R, H)) :- atom(R), atom(H).
@@ -205,7 +212,7 @@ texte_du_refus(Base, Maillons, Texte) :-
     findall(L, ( member(P-R, Maillons), raison_en_texte(P, R, T), format(string(L), "~w.pl : ~s", [P, T]) ), Ls),
     atomic_list_concat(Ls, " ; ", Liste),
     format(string(Texte),
-           "la chaîne de la base (~w) n'a pas été produite par le code chargé : ~w. La reconstruire : swipl outils/base/reconstruire_chaine.pl ~w (docs/INSTALLATION.md ; quelques minutes, davantage si les libellés sont à relire). Pour une expérience seulement, OEDIPAMAAS_INDEX_PERIME=accepter la laisse servir ; la sortie porte alors versions.reglages.index_perime.",
+           "la chaîne de la base (~w) n'a pas été produite par le code chargé : ~w. La reconstruire : swipl outils/base/reconstruire_chaine.pl ~w (docs/INSTALLATION.md ; quelques minutes, davantage si les libellés sont à relire ; ajouter --sans-registre pour une base sans registre des défauts, C14). Pour une expérience seulement, OEDIPAMAAS_INDEX_PERIME=accepter la laisse servir ; la sortie porte alors versions.reglages.index_perime.",
            [Base, Liste, Base]).
 
 raison_en_texte(P, sans_empreinte_de_code, T) :-
@@ -214,6 +221,8 @@ raison_en_texte(P, empreinte_illisible, T) :- format(string(T), "son empreinte d
 raison_en_texte(P, empreinte_incoherente, T) :- format(string(T), "son empreinte du code (~w.code.empreinte) est incohérente (altérée)", [P]).
 raison_en_texte(P, absent_de_la_base, T) :- format(string(T), "~w.pl est absent de la base", [P]).
 raison_en_texte(_, produit_remplace, "son empreinte du code est celle d'un autre fichier (le produit a été remplacé depuis sa production)").
+raison_en_texte(P, registre_ajoute, T) :-
+    format(string(T), "~w.pl n'a pas lu le registre des défauts de la ressource (defauts_ressource.pl n'est pas dans ses entrées : compilé sans registre, ou avant C14) et la base l'a maintenant", [P]).
 raison_en_texte(_, differences(Ds), Texte) :-
     findall(L, ( member(R-E, Ds), format(string(L), "~w (~w)", [R, E]) ), Ls),
     atomic_list_concat(Ls, ', ', Liste),
