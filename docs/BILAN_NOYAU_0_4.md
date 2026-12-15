@@ -508,6 +508,40 @@ pas mesurée.
 - **Arbitrage à poser (bilan numéroté) :** l'ambiguïté du § 2 de la règle sur `pivot_polysemique` (13 points de
   transformation en jeu) et le sort des 26 couples incohérents (renvoyés à l'adjudication, non réadjugés).
 
+### D-8. Décisions de la propriétaire du 15/12
+
+1. **F-5 tranché : option (b), puis option (a).**
+   - (b) Invariant de sûreté : la condition nécessaire compilée dans le dispositif actuel n'est pas un fondement de
+     réfutation d'une notation ; sa non-satisfaction ne permet pas de conclure à l'exclusion. Les fondements et le contrat
+     du moteur distinguent la non-satisfaction, l'absence de preuve, la négation explicite et la réfutation. L'invariant
+     ne dépend pas des évolutions de la condition suffisante. Tests de régression et métamorphiques demandés, notamment
+     quand une condition suffisante est renforcée.
+   - (a) Compilation séparée de la condition nécessaire, qui garde la distinction obligatoire / facultatif / alternatif,
+     par l'étude de la portée syntaxique et sémantique des modalités (« sometimes », « occasionally », « usually »,
+     « often », « with or without » et leurs équivalents français), jamais par une suppression mécanique. Quand la
+     portée n'est pas sûre, la limite de compilation est signalée. CE22 est corrigé par une règle générale, dont l'effet
+     est mesuré sur toutes les définitions concernées.
+   - Un usage réfutatif futur des conditions nécessaires demandera un arbitrage distinct et une qualification
+     spécifique.
+2. **Ressources Iconclass :** un registre versionné des errata et anomalies, qui distingue erreurs confirmées, anomalies
+   suspectées, erreurs de langue, divergences sémantiques entre libellés, erreurs de traduction et ambiguïtés du
+   référentiel. Les données originales sont conservées ; les corrections proposées sont documentées à part (provenance,
+   justification). Les anomalies non vérifiées le sont avant d'être tenues pour établies. Pas de convergence
+   artificielle du français et de l'anglais quand les libellés divergent réellement. La détection systématique des
+   divergences est étudiée, sans devenir un chantier prioritaire.
+3. **PR #39 et préférence :** pas de fusion avant la conclusion de l'étude formelle, qui doit dire si INC-5 et INC-6
+   invalident seulement la démonstration ou aussi la propriété. Les invariants de sûreté ne sont pas modifiés pour
+   préserver la politique de préférence. La politique historique reste le défaut, le rang de traduction reste
+   expérimental. Si l'étude se prolonge, le traitement en flux peut être intégré séparément, si la séparation est
+   propre.
+4. **Adjudication :** elle continue à lectures premières scellées ; tout est conservé (annotations initiales, révisions,
+   désaccords résiduels et leurs justifications) ; on distingue désaccords d'interprétation, limites du langage de
+   représentation, erreurs des ressources et erreurs des annotateurs ; puis une synthèse quantitative du banc par
+   langue, construction et famille iconographique.
+5. **Chantier A, phase constructive :** une hiérarchie des constructions à prendre en charge selon leur fréquence, leur
+   importance iconographique, leur expressivité dans le langage actuel et le gain de couverture attendu ; le but est de
+   produire progressivement des compilations fidèles et suffisamment riches.
+
 ### E. Questions déjà formulées, inchangées
 
 Elles sont dans les documents de décision et de qualification : D20 général, seuil d'exhaustivité (Q1), lacunes, plafond de preuves par code, 12 groupes de lacunes du guide, lettres Joconde / WoNeF, licence du banc d'origine, historique par K nommé, questions de l'étude de compilation, cadres verbaux dans la base.
