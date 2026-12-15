@@ -343,6 +343,8 @@ Chaque tâche importante y est inscrite, avec :
 | 14/12 | Compléter le journal des délégations | data-operator | Haiku (17) | low | — | — |
 | 15/12 | Étude O3 : alignement au niveau du sens (F-16) | researcher | Sonnet (93) | high | — | `/home/user/donnees/etudes/o3_alignement_sens/ETUDE_O3.md` |
 | 15/12 | Étude des licences O5, O6, D7 (F-16, F-18) | researcher | Sonnet (80) | high | — | `/home/user/donnees/etudes/licences_o5_o6_d7/ETUDE_LICENCES.md` |
+| 15/12 | F-12 et F-19 : révisions de FONDEMENTS § 3.2 et de la minimisation locale | formal-architect | Opus (50) | high | lecture de F-12 à confirmer (A3 distincte de l'union) | `docs/FONDEMENTS.md`, `docs/POLITIQUE_PREFERENCE.md` § 6.1 ter |
+| 15/12 | F-21 : protocole de contre-annotation humaine | researcher | Sonnet (28) | high | — | `docs/CONTRE_ANNOTATION_HUMAINE.md` |
 
 Les délégations du 15/12 antérieures à ces deux lignes (revue de F-5 (a), adjudications aveugles, second arbitre, M1 (c)) ne sont
 pas reportées : leurs transcriptions ne sont pas disponibles dans l'environnement actuel. Elles sont citées au bilan, § D-9.

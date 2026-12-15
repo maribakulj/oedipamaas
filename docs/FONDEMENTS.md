@@ -79,12 +79,51 @@ d'Iconclass) et par WordNet, et chaque type a une sémantique, écrite une fois 
 | Type | Reconnu par | Sémantique de la notation |
 |---|---|---|
 | **rubrique** | division et section (un ou deux caractères), titres en majuscules, termes collectifs du métalangage | aucune condition propre ; atteinte seulement par ses descendants |
-| **classe** | un groupe nominal (« lion », « hearth and stove », « courtesan, hetaera ») ; « : » après une catégorie dont le terme est l'hyponyme (« other birds: dove ») | un référent figuré dont le type est sous l'une des têtes (« , » et « and » font une union de classes ; le nombre est neutre) |
+| **classe** | un groupe nominal (« lion », « hearth and stove », « courtesan, hetaera ») ; « : » après une catégorie dont le terme est l'hyponyme (« other birds: dove ») | un référent figuré dont le type est sous l'une des têtes (« , » et « and » font une union de classes ; le nombre est neutre) *[la parenthèse « « , » et « and » font une union de classes » est remplacée le 15/12 (F-12) : voir la révision sous le tableau]* |
 | **scène** | un prédicat avec ses participants (« David beheads Goliath with a sword », « bath of Venus ») | des référents et un événement ; voir désignation (§ 4.2) |
 | **individu** | une personne d'Iconclass (gabarits 11H(…), 11HH(…), 61B2(…), nom propre avec description biographique : « the apostle Peter, first bishop of Rome ») | **identité** : le nom (ou une variante) ; la description biographique n'est qu'une contrainte de compatibilité |
 | **attribut ou partie** | « attributes of X: Y », « parts of … : Y » (nom relationnel avant « : ») | une relation : Y figuré **et rattaché à** X |
 | **genre ou mode** | les mots de la représentation dans le libellé (« landscapes », « portrayed alone », « view of », « representations ») | un prédicat sur l'œuvre (classement, § 4.3), jamais un référent figuré |
 | **concept** | division 5, « (alleg.) », Ripa, personnifications (« Youth, Adolescence, 'Iuventus' ») | une désignation allégorique : exige un pont allégorique (« personified as », « symbolizing », « allegory of ») |
+
+**Révision du 15/12 : la coordination dans un libellé de classe (décision F-12 (a) de la propriétaire).** Registre :
+`docs/REGISTRE_DECISIONS.md`, F-12. Options et motifs : `docs/BILAN_NOYAU_0_4.md`, § 4.F, F-12. La parenthèse de la
+ligne **classe** disait que « , » et « and » font une union de classes. Le code ne le fait plus depuis le 14/12 : il suit
+l'amendement « sûr d'abord » (en tête de ce document ; commentaire de `definition/3` dans `oedipamaas/socle/definitions.pl`). Le texte
+ci-dessous remplace cette parenthèse. L'ancien texte reste dans le tableau, marqué.
+
+- **Ce qui ne change pas.** Le type se reconnaît comme avant : « hearth and stove » et « courtesan, hetaera » restent des
+  libellés de classe. Pour une seule tête, la sémantique est la même : un référent figuré dont le type est sous la tête.
+  Le nombre reste neutre.
+- **L'union, seulement pour une énumération ou une alternative reconnue.** Une coordination de têtes (« , », « ; »,
+  « and », « or », « et », « ou ») ne fait une union que si sa fonction d'énumération ou d'alternative est reconnue par un
+  critère écrit et déterministe. Ce critère est C1, avec ses révisions R3 (l'ellipse) et R4 (l'autre langue) :
+  `docs/COMPILATION_CORRECTIONS_CONSERVATRICES.md`, § 2 et § 6, et `oedipamaas/socle/fidelite.pl`. Pour un individu ou
+  un récit, une union de noms n'est pas gardée quand le libellé désigne un groupe (C11).
+- **Ailleurs, la compilation est `partielle`.** Une coordination dont la fonction n'est pas reconnue donne une
+  compilation `partielle`, jamais exploitable, avec la raison `coordination_non_resolue` (ou `groupe_lu_comme_union`
+  pour C11). C'est le cas de la coprésence (« Scylla and Charybdis »), de l'objet composé (« flint and steel »), du thème
+  (« Christ and prayer »), de la possession (« Mercury and his children »), d'une portée de « or » (« four or six
+  wings ») et d'une paire lexicalisée (« cup and saucer »). On perd du rappel. On n'admet pas une requête plus faible que
+  la lecture la plus exigeante du libellé.
+- **Pas de règle générale de conjonction.** « and » ne devient pas une conjonction par défaut. C'est la décision de la
+  propriétaire du 14/12 sur Q1-bis (`docs/DECISION_Q1_EXHAUSTIVITE.md`, § « Décision de la propriétaire » ;
+  `docs/BILAN_NOYAU_0_4.md`, § 4.D-bis) : on étudie d'abord les fonctions de la coordination dans Iconclass
+  (chantier A).
+- **A3, la rencontre (décision F-6 (a) du 15/12), à réaliser.** Le cas visé est une coordination ambiguë dont les lectures
+  admissibles sont toutes dans le périmètre {énumération, alternative, coprésence, paire}. On peut alors compiler une
+  suffisante renforcée, qui implique chacune de ces lectures (la rencontre, lemme L3 de l'étude de récupération du
+  chantier A). Elle remplace l'indice (d3) de C1, « l'autre langue énumère aussi » (F-6, (d3) (c)). C'est une requête
+  renforcée, pas une union (bilan, F-6 : la rencontre regagne une part de C1 « en requêtes renforcées »). Elle a quatre
+  conditions :
+  - elle ne devient pas une solution générale aux coordinations ambiguës (réserve de F-6) ;
+  - pour chaque usage, son implication vers toutes les lectures admissibles est établie, documentée et revue (F-6,
+    F-28.Q1 (a)) ;
+  - c'est une règle de récupération, sous le cadre de F-4 (a) ;
+  - elle porte la note `renforcee(Regle)` et reste au plus `etablissable` jusqu'à la qualification indépendante
+    (F-28.Q1).
+
+  Au 15/12, la rencontre n'est pas implémentée, et le critère (d3) est encore dans le code (`fidelite.pl`, C1 (d3)).
 
 ### 3.3 Les parenthèses et les connecteurs se classent, ils ne se jettent pas
 

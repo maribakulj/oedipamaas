@@ -233,6 +233,17 @@ combinaison sans hypothèse existe (`POLITIQUE_PREFERENCE.md`, § 6.1 bis ; corr
 affirmait le contraire). L'écart est sûr : la preuve rendue est valide, et la classe `vraie` n'est jamais rendue pour une
 preuve sous hypothèses.
 
+**Une minimisation locale (15/12, décision F-19 (a) de la propriétaire, provisoire).** Ce choix minimise le coût
+localement. Pour chaque atome, dans l'ordre de la sélection, les choix précédents étant fixés, il prend le premier
+candidat, donc d'abord le moins d'hypothèses, qui a une complétion conjointe. Ce n'est pas une minimisation globale. Le
+choix ne minimise ni le nombre total d'hypothèses de la preuve, ni la somme des coûts des appuis, ni leur vecteur. Ce
+total dépend donc des identifiants, et de la politique de préférence. La valeur et l'existence d'une certification ne
+dépendent pas de ce choix. En calcul complet, le statut ne change pas d'une politique à l'autre
+(`POLITIQUE_PREFERENCE.md`, propositions 1 à 3). La dépendance de la classe à l'ordre des noms (paragraphe précédent)
+est une question distincte. L'énoncé exact, le contre-exemple et les variations mesurées (M3) sont dans
+`POLITIQUE_PREFERENCE.md`, § 6.1 ter. Aucun second parcours coûteux, qui viserait un minimum global, n'est introduit sans
+une démonstration de son intérêt (`docs/REGISTRE_DECISIONS.md`, F-19).
+
 Une substitution de valeur vraie qui n'a aucune solution certifiable sous elle (sa vérité passe par un atome
 contradictoire, ou par la seule parole d'une source citée) est **non certifiable**. Un contradictoire est **interne**
 si un même énonciateur appuie les deux signes d'un atome, **documentaire** sinon.
