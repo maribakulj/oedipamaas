@@ -39,7 +39,9 @@ main :-
                                   format(S, "requete_compilee(~q, ~q, ~q, ~q, ~q, ~q, ~q, ~q).~n", [A, B, T, Su, Ne, St, Rs, Fa]) )) ),
         close(S)),
     % l'empreinte du code qui a compilé et de ses entrées : tout est chargé (le compilateur, ses modules, la commande qui charge la base)
-    ( Opt = [Lim1|_] -> Params = [limite(Lim1)] ; Params = [] ),
+    ( Opt = [Lim1|_] -> Params0 = [limite(Lim1)] ; Params0 = [] ),
+    necessaire_separee:paliers_actifs(Paliers),                       % le palier de la nécessaire séparée (empreinte_code.pl) : écrit s'il n'est pas le défaut
+    ( Paliers == [p1] -> Params = Params0 ; Params = [paliers(Paliers)|Params0] ),
     ecrire_empreinte_du_programme(Base, requetes_index, [], Params),
     findall(St, member(compilation(_, _, _, _, _, St, _, _), Cs), Sts), msort(Sts, Ss), clumped(Ss, Cl),
     format(user_error, "~w~n", [Cl]).

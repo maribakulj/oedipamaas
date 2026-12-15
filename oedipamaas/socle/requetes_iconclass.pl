@@ -53,6 +53,13 @@
     compilation « compilee » peut donc porter des notes. Quand la règle s'abstient (le nom pourrait être le patient du
     gérondif, ou la réécriture perdrait une condition : analyse_corrigee/4), l'analyse d'origine est lue et la trace
     gerondif_non_reecrit(patient_possible | perte(Liste)) est aussi une note.
+
+    La condition nécessaire (Nec) est compilée à part, après tout le reste (F-5 (a), necessaire_separee.pl ; docs/INTEGRATION_NOYAU.md, § 8) :
+    compiler/3 appelle compiler_sans_separation/3 (la compilation décrite ci-dessus, avec Nec = les seuls types, noms et genres de la
+    suffisante), puis necessaire_separee:affiner_compilation/2, qui remplace par ⊤ les atomes que le libellé ne donne que sous un marqueur
+    facultatif (« sometimes », « usually »…) ou comme un des termes d'une alternative (« (or X) », « A or B »). Elle ne change ni la
+    suffisante, ni le statut, ni les raisons propres, ni le type, ni la famille : elle affaiblit Nec et ajoute à la fin des raisons des
+    notes limite_necessaire(R) (analyse_corrigee:note/1) quand la portée d'un marqueur est incertaine.
 */
 :- module(requetes_iconclass, [ compiler/3, compiler_avec_voisins/3, controler_morphologie/0 ]).
 :- encoding(utf8).
@@ -68,8 +75,13 @@
 :- use_module(raisonnement, []).
 :- use_module(arbre).
 :- use_module(fidelite, []).
+:- use_module(necessaire_separee, []).
 
-compiler(N, L, compilation(N, L, Type, Suff, Nec, Statut, Raisons, Famille)) :-
+compiler(N, L, Compilation) :-
+    compiler_sans_separation(N, L, C0),
+    necessaire_separee:affiner_compilation(C0, Compilation).         % F-5 (a) : seule Nec change, et des notes limite_necessaire(_)
+
+compiler_sans_separation(N, L, compilation(N, L, Type, Suff, Nec, Statut, Raisons, Famille)) :-
     controler_morphologie,                                  % R5 : pas de lecture sans morphologie
     ( definitions:type_libelle(N, Type0) -> true ; Type0 = inconnu ),
     b_setval(definitions_langue, L),

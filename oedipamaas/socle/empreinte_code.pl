@@ -49,7 +49,8 @@
                             fichier_empreinte_produit/3,  % +Base, +Produit, -Chemin
                             sha256_fichier/2,             % +Fichier, -Sha256 (les octets)
                             texte_du_refus/3,             % +Base, +[Produit-Raison], -Texte
-                            maillons_en_chaine/2          % +[Produit-Raison], -Chaine (courte : la marque des résultats)
+                            maillons_en_chaine/2,         % +[Produit-Raison], -Chaine (courte : la marque des résultats)
+                            paliers_de_l_environnement/1  % -[Palier] : OEDIPAMAAS_NECESSAIRE_PALIERS validée (necessaire_separee.pl)
                           ]).
 :- encoding(utf8).
 :- use_module(library(crypto)).
@@ -166,7 +167,9 @@ controler_produit(Base, Racine, Produit, Verdict) :-
         ;   findall(R-Etat, fichier_different(Racine, FPs, R, Etat), Ds1),
             findall(N2-Etat, ( entree_differente(Base, EPs, N, Etat), atom_concat('base:', N, N2) ), Ds2),
             append(Ds1, Ds2, Ds0), sort(Ds0, Ds),
-            (   Ds == [] -> Verdict = ok ; Verdict = perime(differences(Ds)) )
+            (   Ds == [] -> ( parametre_perime(Produit, Ps, P) -> Verdict = perime(parametre(P)) ; Verdict = ok )
+            ;   Verdict = perime(differences(Ds))
+            )
         )
     ;   Verdict = perime(empreinte_illisible)
     ).
@@ -214,6 +217,8 @@ raison_en_texte(P, empreinte_illisible, T) :- format(string(T), "son empreinte d
 raison_en_texte(P, empreinte_incoherente, T) :- format(string(T), "son empreinte du code (~w.code.empreinte) est incohérente (altérée)", [P]).
 raison_en_texte(P, absent_de_la_base, T) :- format(string(T), "~w.pl est absent de la base", [P]).
 raison_en_texte(_, produit_remplace, "son empreinte du code est celle d'un autre fichier (le produit a été remplacé depuis sa production)").
+raison_en_texte(_, parametre(P), T) :-
+    format(string(T), "il a été produit avec un autre réglage que celui du code chargé (~w ; OEDIPAMAAS_NECESSAIRE_PALIERS)", [P]).
 raison_en_texte(_, differences(Ds), Texte) :-
     findall(L, ( member(R-E, Ds), format(string(L), "~w (~w)", [R, E]) ), Ls),
     atomic_list_concat(Ls, ', ', Liste),
@@ -229,3 +234,26 @@ maillons_en_chaine(Maillons, Chaine) :-
 raison_courte(differences(Ds), T) :- !,
     findall(L, ( member(R-E, Ds), format(string(L), "~w (~w)", [R, E]) ), Ls), atomic_list_concat(Ls, ', ', T).
 raison_courte(R, R).
+
+% --- Les paramètres de production que le code chargé attend (compilation séparée de la nécessaire, SPEC_F5A) ------------------------
+%
+% Le palier de la compilation séparée de la condition nécessaire change requetes_index.pl sans changer un seul fichier source : il est écrit
+% dans les paramètres de l'empreinte (compiler_tout.pl) et un index produit avec un autre palier est périmé (perime(parametre(P))).
+
+% compiler_tout.pl n'écrit paliers(Ps) que si le palier n'est pas le défaut [p1] : un paramètre absent vaut [p1].
+parametre_perime(requetes_index, Ps, paliers(Attendus)) :- !,
+    paliers_de_l_environnement_ou_drapeau(Attendus),
+    (   memberchk(paliers(Trouves), Ps) -> true ; Trouves = [p1] ),
+    Trouves \== Attendus.
+
+paliers_de_l_environnement_ou_drapeau(Ps) :-
+    (   current_prolog_flag(necessaire_paliers, Ps0) -> Ps = Ps0 ; paliers_de_l_environnement(Ps) ).
+
+% paliers_de_l_environnement(-Paliers) : OEDIPAMAAS_NECESSAIRE_PALIERS : absente = [p1] ; vide = [] (règle désactivée) ; « p1 » ; toute
+% autre valeur lève domain_error(necessaire_paliers, Valeur) (jamais une règle coupée en silence)
+paliers_de_l_environnement(Ps) :-
+    (   getenv('OEDIPAMAAS_NECESSAIRE_PALIERS', V)
+    ->  split_string(V, ", ", " ", Ps0), exclude(==(""), Ps0, Ps1), findall(A, ( member(S, Ps1), atom_string(A, S) ), Ps),
+        (   forall(member(A, Ps), memberchk(A, [p1])) -> true ; domain_error(necessaire_paliers, V) )
+    ;   Ps = [p1]
+    ).
