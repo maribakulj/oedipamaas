@@ -542,6 +542,59 @@ pas mesurée.
    importance iconographique, leur expressivité dans le langage actuel et le gain de couverture attendu ; le but est de
    produire progressivement des compilations fidèles et suffisamment riches.
 
+### D-9. Exécution des décisions du 15/12 (état du 15/12 au soir)
+
+1. **F-5 (b), invariant INV-NEC.** La non-satisfaction de Q_n ne fonde ni réfutation ni exclusion ; non-satisfaction,
+   absence de preuve, négation explicite et réfutation sont distinguées (`docs/FONDEMENTS_SEMANTIQUES.md` § 2.8,
+   `docs/INTEGRATION_NOYAU.md` § 8). Tests de régression et métamorphiques à trois niveaux (relations, chaîne de la CI,
+   base). PR #41 fusionnée, CI de main verte.
+2. **F-5 (a), palier P1 : compilation séparée de Q_n** (branche `claude/a-f5a-necessaire`, `docs/NECESSAIRE_SEPAREE.md`).
+   - La portée des marqueurs est lue (fréquence, option, alternatives parenthésées, libres et de liste, « etc. »,
+     « soit », rattachement prépositionnel), jamais par suppression mécanique ; une portée incertaine porte une note
+     `limite_necessaire(R)` (9 valeurs, liste fermée).
+   - Sur 81 394 lignes : 1 363 Q_n affaiblies, 937 notes, 0 écart hors Q_n ; N0 ⇒ N vérifié par un garde dans le code ;
+     idempotence ; « pas de note = portée sûre » vérifié par un détecteur indépendant. CE22 est corrigé par la règle
+     générale, sans modifier son test.
+   - Revue Opus : accepter avec corrections, toutes faites (avenant à la spécification). Tests indépendants : 230, plus
+     314 de fidélité. Le test ancien `ce39` (92A en) reçoit une attente étroite dérivée de la spécification, golden
+     inchangé.
+   - Deux adjudications aveugles de 60 lignes (juges distincts, jugements scellés) :
+
+     | tour | N0 non sûres | N non sûres | N trop faibles | N correctes | douteuses |
+     |---|---|---|---|---|---|
+     | 1 (avant les avenants) | 52 / 60 | 12 | 27 | 17 | 4 |
+     | 2 (règle finale) | 55 / 60 | 12 | 24 | 20 | 4 |
+
+     Les N non sûres restantes viennent de défauts antérieurs, hors du périmètre de la règle : rôles, causes et négations
+     lus comme des objets, « e.g. » découpé, noms importés par la ressource. Le coût est la faiblesse : environ 500
+     nécessaires vidées, conformément à la préférence pour une couverture réduite mais maîtrisée.
+   - **Non fusionnée** : la mesure de l'effet sur la complétude des documents est en cours (F-27).
+3. **Ressources Iconclass.** Registre versionné des défauts, v1.0.1, sous CC0 comme Iconclass (décision de la
+   propriétaire), sur la branche de données ; les données originales sont intactes. Correction C14 (PR #42 fusionnée) :
+   une ligne `compilee` dont le libellé est au registre devient `partielle` (42 lignes d'index fr, 41 notations) ; la
+   jumelle qui importe un nom du libellé fautif aussi (S1 : 39 lignes en, 95B(NOM)). `compilee` passe de 11 249 à
+   11 168 ; aucune requête n'est modifiée. Registre absent non déclaré ou corrompu : erreur ; registre ajouté, modifié ou
+   supprimé : index périmé.
+4. **Préférence.** L'étude formelle est conclue (`docs/POLITIQUE_PREFERENCE.md` § 6.1, § 6.1 bis, § 12.2) : INC-5 et
+   INC-6 invalidaient la démonstration et la forme générale de la propriété, non la propriété pour
+   `rang_traduction_cumule`, dont la classe et les statuts en calcul complet sont ceux d'`historique`. Aucun invariant
+   de sûreté n'a été touché. Garantie G3 par 26 tests. `historique` reste le défaut, le rang reste expérimental. PR #39
+   fusionnée, CI verte. Restent G1 et le critère A : F-26.
+5. **Adjudication, contrôle par un second arbitre** (136 points, trois arbitres à lecture première scellée, indéterminés
+   jugés à l'aveugle) : accord sur la valeur retenue 92,5 % sur le tirage de contrôle, 95 % sur les erreurs fondées sur
+   une règle, 69,6 % (strict 66,1 %) sur les accords rouverts par le premier arbitre, qui sont la partie fragile.
+   Points du guide v2.2 : F-30.
+6. **Chantier A, phase constructive.** Hiérarchie des constructions et triage (fréquence, importance iconographique,
+   expressivité, gain) ; lot 1 (références bibliques sans verset, libellés d'un seul verbe ; au plus 192 lignes, toutes
+   adjugées) après la fusion de F-5 (a). Questions fermées : F-28, F-29.
+7. **Décisions de l'orchestrateur depuis le matin (révisables).** Doublons de libellés à textes contradictoires gardés
+   comme défauts ; extension S1 de C14 ; règle D-R0-éq (une règle qui lève une raison non fondée, Q_s équivalente au
+   libellé, peut rendre `compilee`, sous les conditions de `/home/user/donnees/etudes/compilation_A_1412/triage_1512/TRI.md`) ; avenants de F-5 (a) (listes, conjoints non
+   nominaux, déterminants, rattachement, « soit » corrélatif, lecture étroite de « a of x or y » avec note) ; attente
+   étroite de `ce39`.
+8. **Base locale.** Les changements d'empreinte (C14, F-5 (a)) la rendent périmée ; elle sera reconstruite une seule
+   fois après la fusion de F-5 (a) (chaîne : environ 20 min ; index des rangs : environ 4 h).
+
 ### E. Questions déjà formulées, inchangées
 
 Elles sont dans les documents de décision et de qualification : D20 général, seuil d'exhaustivité (Q1), lacunes, plafond de preuves par code, 12 groupes de lacunes du guide, lettres Joconde / WoNeF, licence du banc d'origine, historique par K nommé, questions de l'étude de compilation, cadres verbaux dans la base.
@@ -635,6 +688,8 @@ Le plan de récupération compte 19 familles et 8 vagues (`compilation_A_1412/re
   aucun consommateur trouvé ne réfute N par elle ; c'est l'état de fait que (b) écrirait en invariant. Au moins 7 lignes
   `compilee` de l'index portent un marqueur facultatif (sometimes, often, parfois, souvent…), décompte minimal.
 - *Bloque.* V2, V4 ; CE22.
+- *Tranché par la propriétaire le 15/12 : (b), puis (a).* (b) est sur main (PR #41) ; (a) P1 est prêt et corrige CE22
+  (§ D-9). Il reste la question du couplage de Q_n avec la complétude du document : F-27.
 
 **F-6. A3 et (d3). Libellés ambigus et l'indice « l'autre langue énumère aussi ».**
 - *Résultats.* 208 unions dépendent de l'indice (d3), dont « child and rain ». Le témoin est 41B2.
@@ -948,6 +1003,66 @@ nouveau.
   beads, hors des branches de code. (c) Un registre de décisions en texte dans le dépôt (`docs/REGISTRE_DECISIONS.md` :
   identifiant, date, question, options, décision, auteur, fichiers), sans dépendance.
 - *Recommandation.* (c). (b) seulement si le besoin de coordination entre agents concurrents dépasse ce que (c) permet.
+
+#### VII. Nouveaux arbitrages (15/12, soir)
+
+**F-26. Préférence : la garantie G1 et le critère A (« deux phases »).**
+- *Résultats.* La classe ne dépend que de l'ordre des candidats des atomes `nom` (théorème 1). Quand deux atomes `nom`
+  sont couplés, le parcours actuel peut manquer une combinaison sans hypothèse (incomplétude sûre, § 6.1 bis) : 0 cas sur
+  13 415 cas exécutables sans K Iconclass ; non mesuré sur les bancs réels de développement.
+- *Options.* (a) Statu quo : G3, garantie par les tests. (b) G1 : le noyau ne demande aucune clé pour un candidat
+  d'atome `nom` ; garantie structurelle, qui restreint le contrat de l'interface (§ 4.4). (c) Critère A : un parcours en
+  deux phases, qui rend la classe complète, mais modifie `historique`, la référence, l'oracle et le critère de
+  minimisation.
+- *Recommandation.* (a) maintenant ; (b) si la politique de rang devient candidate au défaut (F-20) ; (c) seulement
+  après une mesure de l'incomplétude sur les bancs réels, puisqu'elle change la référence.
+- *Bloque.* Rien.
+
+**F-27. Q_n et la complétude du document ; `necessaire: null`.**
+- *Résultats.* Un calcul de Q_n interrompu rend le code incomplet ; la complétude du document est celle de tous ses
+  codes ; l'exploitabilité d'un code exige celle du document (`codage.pl`, `code/7` ; `sortie_noyau.pl`). Une Q_n vidée
+  n'est pas calculée, donc jamais interrompue : F-5 (a) ne peut que rendre des documents complets plus souvent. Mesure
+  avant/après sur le corpus de développement en cours. Dans la sortie, `necessaire: null` désigne à la fois `aucune` et
+  un calcul interrompu.
+- *Options.* (1) Garder le couplage et le mesurer. (2) Découpler la complétude du document de Q_n. (3) Garder N0 pour
+  le seul calcul de la complétude. Pour `null` : distinguer les deux valeurs dans la sortie (changement de format).
+- *Recommandation.* (2), avec la distinction de `null`. Depuis INV-NEC, Q_n ne fonde aucune conclusion : son
+  interruption ne cache rien, et la complétude devrait ne dépendre que de ce qui peut changer une conclusion. (3) garde
+  un objet que l'on sait trop fort.
+- *Bloque.* La fusion de F-5 (a), si la mesure montre qu'un code change d'exploitabilité.
+
+**F-28. Renforcer la suffisante : Q1 (D-R0-renf), Q2 (A3), Q4 (A-4).** Suite de F-4 ; D-R0-éq a été tranchée par
+l'orchestrateur (§ D-9).
+- **Q1.** Une ligne dont la suffisante exige plus que le libellé (Q_s ⊑ Φ pour toute lecture admissible), avec la
+  preuve écrite, peut-elle être `compilee` ? (a) Oui, note `renforcee(Regle)`, au plus `etablissable` (gel A8). (b) Non,
+  `partielle`. (c) Un statut nouveau `compilee_renforcee` (format, codage, sortie, validateur). Recommandation : (a) ;
+  aucune conclusion que le libellé ne garantit pas, au prix du rappel ; INV-NEC n'est pas touché.
+- **Q2.** Une personne héritée d'un récit ou d'un gabarit, que la lecture ne relie à rien, rend-elle la ligne
+  `compilee` ? (a) Non (statu quo D18). (b) Oui, « présence héritée = participation ». (c) Oui, si le libellé est
+  autonome (tous ses arguments écrits), comme renforcement. Recommandation : (a) maintenant, (c) après Q1. Contre-exemple
+  à (b) : 11H(KILIAN)682 en, « their corpses are buried ».
+- **Q4.** Les 646 lignes `construction_modale(possible)` (316 en, 330 fr), aujourd'hui `non_prise_en_charge`,
+  peuvent-elles recevoir une suffisante qui exige le contenu modalisé ? (a) Non. (b) Oui, renforcement, avec Q_n sans la
+  région (dépend de Q1). (c) Une catégorie unique « facultatif » pour fréquence et possibilité. Recommandation : (a)
+  jusqu'à Q1, puis (b) si Q1 (a).
+- *Bloque.* Les lots de récupération qui renforcent (aspects « groupe », rencontres, fusions de variables).
+
+**F-29. Q3 (sous A4, F-8) : instancier un gabarit à nom par un nom absent de l'index** (« 25G41(ROSE) » hors des
+notations publiées ; 10 158 occurrences d'usage). (a) Non. (b) Oui sous A4 (a), clé de nom exacte. (c) Oui, avec
+variantes. Recommandation : (a), défaut actuel. *Bloque.* Rien.
+
+**F-30. Le guide d'adjudication v2.2.**
+- *Résultats.* Les décisions ordinaires et celles fondées sur une règle sont reproduites à plus de 90 % ; les accords
+  rouverts ne le sont qu'aux deux tiers. Constats : pas de classement pour un accord confirmé ou maintenu ; échappement
+  des apostrophes dans les clés ; « female saint » (lettre du § 5.2 contre la pratique) ; R-25 contre § 5.6 pour un nom
+  d'action écrit comme référent ; lecture de « implique » (§ 6) ; frontière entre désaccord de forme et erreur
+  d'annotation.
+- *Options.* (a) La v2.2 précise ces points pour les campagnes futures ; les décisions passées sont gardées telles
+  quelles. (b) En plus, une réadjudication à l'aveugle des accords rouverts non reproduits, par un troisième lecteur.
+  (c) En plus, l'exigence d'un second arbitre pour toute réouverture d'un accord.
+- *Recommandation.* (a) et (c) ; (b) seulement pour les points qui changent une valeur de la référence de
+  développement.
+- *Bloque.* Rien.
 
 ## 5. Prochaines étapes
 
