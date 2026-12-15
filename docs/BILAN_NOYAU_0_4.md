@@ -627,6 +627,10 @@ Le plan de récupération compte 19 familles et 8 vagues (`compilation_A_1412/re
 - *Conséquences.* (a) rend environ 1 250 lignes en et 1 700 fr, sans code nouveau, mais avec un risque empirique. Ces
   sous-décomptes sont indicatifs (un lecteur, sans adjudication).
 - *Recommandation.* Mesurer d'abord la strate S23 sur la partition de développement, puis décider.
+- *Lien avec le banc (guide v2, E1).* Le guide range tout « ~ » en `theme`. Un contexte partagé par le parent et toutes
+  les sœurs rend donc la lecture non représentable, même quand cet élément n'est pas distinctif. Faut-il compter un
+  contexte partagé dans Φ ? La question relève de la même décision que R-ctx. Le banc garde l'information
+  (`non_distinctif`), si bien que les deux comptes restent calculables.
 
 **F-10. Défauts et sujets : E2b, « (in general) », E2a.**
 
