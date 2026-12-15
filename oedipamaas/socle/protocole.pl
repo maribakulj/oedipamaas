@@ -1,10 +1,16 @@
-/*  Le protocole JSON/JSONL, versions 1.0, 1.1 et 1.2 (docs/INTEGRATION_NOYAU.md, § 3 ; docs/NOYAU_0_4.md, § 7 ; docs/USAGES_SORTIE.md) : l'entrée d'un
+/*  Le protocole JSON/JSONL, versions 1.0 à 1.3 (docs/INTEGRATION_NOYAU.md, § 3 et « Protocole 1.3 » ; docs/NOYAU_0_4.md, § 7 ; docs/USAGES_SORTIE.md) : l'entrée d'un
     document, et le validateur de schéma de la sortie. Le module ne dépend ni du lecteur ni du noyau : il ne lit que des dicts
     (json_read_dict).
 
-    Trois versions. La 1.2 est celle que la commande écrit (raisonneur « noyau-0.4 », ou « historique-t1t2 ») ; la 1.1
-    et la 1.0 (raisonneur « noyau-0.3 », ou « historique-t1t2 ») restent valides : un document dit sa version par `protocole`,
-    et il est contrôlé selon elle. Ce que la 1.2 ajoute (version mineure : champs ajoutés, schéma toujours fermé ; docs/USAGES_SORTIE.md) :
+    Quatre versions. La 1.3 est celle que la commande écrit (raisonneur « noyau-0.4 », ou « historique-t1t2 ») ; la 1.2, la 1.1
+    et la 1.0 (raisonneur « noyau-0.3 », ou « historique-t1t2 ») restent valides, contrôlées selon leur version, inchangées : un
+    document dit sa version par `protocole`, et il est contrôlé selon elle. Ce que la 1.3 ajoute (F-27 : le découplage de la condition
+    nécessaire et de la complétude décisionnelle ; version mineure : des champs ajoutés, schéma toujours fermé, et le SENS de `complet`
+    précisé, ce qui est la raison d'une nouvelle version) : par code, `complet_diagnostic`, `satisfaction.necessaire_etat` (« absente »,
+    « calculee », « interrompue », « mal_formee ») ; pour le document, `complet_diagnostic` et `interruption_diagnostique` (null, ou
+    {cause, necessaires_interrompues}) ; au manifeste, `incomplets_diagnostiques`. En 1.3, `complet` (code, document) est la complétude
+    DÉCISIONNELLE (la suffisante et la vérification de ses preuves) ; la nécessaire interrompue ne la touche pas, se lit dans
+    `complet_diagnostic` et n'ajoute aucune raison de non-établissement. Ce que la 1.2 ajoute (version mineure : champs ajoutés, schéma toujours fermé ; docs/USAGES_SORTIE.md) :
     par code, `usage` {classe, appui_lexical, raison, nature} ; par preuve, `appui_lexical` ; l'option d'entrée `usages` ; le champ
     facultatif `usages_filtres` {retenus, omis} du document ; les règles de cohérence des usages (un classement de présentation :
     il ne change aucun champ existant). Ce que la 1.1 ajoute (version mineure : champs ajoutés, vocabulaire étendu) : versions.k_mode et
@@ -20,8 +26,8 @@
         Les six codes d'entrée (liste fermée) : ligne_illisible, protocole_inconnu, id_manquant, id_invalide, texte_absent,
         champ_invalide. Une langue, un genre ou une option invalide est champ_invalide, de champ « langue », « genre » ou
         « options.CLE » ; un id vide est id_invalide. Les champs inconnus de l'entrée sont ignorés (semver : un champ ajouté
-        ne casse pas un lecteur 1.0) ; les options inconnues sont refusées. `protocole`, facultatif : « 1.0 », « 1.1 » ou « 1.2 »
-        (une entrée 1.0 ou 1.1 reste valide). L'option `usages` (1.2) : une liste non vide de classes d'usage ; une classe inconnue
+        ne casse pas un lecteur 1.0) ; les options inconnues sont refusées. `protocole`, facultatif : « 1.0 », « 1.1 », « 1.2 » ou
+        « 1.3 » (une entrée 1.0, 1.1 ou 1.2 reste valide). L'option `usages` (1.2) : une liste non vide de classes d'usage ; une classe inconnue
         est champ_invalide (options.usages).
 
     valider_sortie(+Dict, -Erreurs)
@@ -64,9 +70,9 @@
 :- use_module(library(lists)).
 :- use_module(library(apply)).
 
-% la version que la commande écrit ; la 1.0 (noyau-0.3) reste valide pour le validateur
-version_protocole("1.2").
-versions_protocole(["1.0", "1.1", "1.2"]).
+% la version que la commande écrit ; la 1.0 (noyau-0.3), la 1.1 et la 1.2 restent valides pour le validateur
+version_protocole("1.3").
+versions_protocole(["1.0", "1.1", "1.2", "1.3"]).
 
 % les usages de la sortie (protocole 1.2, USAGES_SORTIE § 4), dans l'ordre de présentation ; les classes d'un appui lexical, de la meilleure
 % à la pire
@@ -91,6 +97,7 @@ raisonneurs(["noyau-0.3", "noyau-0.4", "historique-t1t2"]).
 raisonneurs_de("1.0", ["noyau-0.3", "historique-t1t2"]).
 raisonneurs_de("1.1", ["noyau-0.4", "historique-t1t2"]).
 raisonneurs_de("1.2", ["noyau-0.4", "historique-t1t2"]).
+raisonneurs_de("1.3", ["noyau-0.4", "historique-t1t2"]).
 % les raisons que le noyau fournit, dans l'ordre où la sortie les donne ; celles que T1/T2 donnait et que le noyau ne
 % fournit pas
 raisons_fournies([sans_suffisante, appui_manquant, hypothese_requise, contradiction, non_certifiable, refutation_locale,
@@ -126,7 +133,7 @@ lire_entree(D, R, GenreDefaut) :-
 
 entree_(D, GenreDefaut, R) :-
     (   get_dict(protocole, D, P), P \== null, \+ ( versions_protocole(Vp), memberchk(P, Vp) )
-    ->  R = erreur(protocole_inconnu, protocole, "version du protocole inconnue (attendu : \"1.0\", \"1.1\" ou \"1.2\")")
+    ->  R = erreur(protocole_inconnu, protocole, "version du protocole inconnue (attendu : \"1.0\", \"1.1\", \"1.2\" ou \"1.3\")")
     ;   \+ ( get_dict(id, D, Id0), Id0 \== null )
     ->  R = erreur(id_manquant, id, "id absent ou nul")
     ;   get_dict(id, D, Id), \+ id_valide(Id)
@@ -247,15 +254,17 @@ t_vocabulaire_chaines(Voc, Ch, X, E) :-
 champs_du_document(D, Tous) :-
     Base = [protocole, document, raisonneur, qualification, versions, complet, interruption, codes, ecartes,
             diagnostic, couts_ms, erreur, historique],
-    (   depuis_1_2(D) -> append(Base, [usages_filtres], Tous) ; Tous = Base ).
+    (   depuis_1_2(D) -> append(Base, [usages_filtres], Tous1) ; Tous1 = Base ),
+    (   depuis_1_3(D) -> append(Tous1, [complet_diagnostic, interruption_diagnostique], Tous) ; Tous = Tous1 ).
 
 racine(D, E) :- \+ is_dict(D), err('', "objet attendu", E).
 racine(D, E) :-
     is_dict(D),
     (   get_dict(erreur, D, Er), Er \== null
     ->  Obl = [protocole, document, erreur]            % une ligne d'erreur : le reste est absent ou nul
-    ;   Obl = [protocole, document, raisonneur, qualification, versions, complet, interruption, codes, ecartes, diagnostic,
-               couts_ms, erreur]
+    ;   Obl0 = [protocole, document, raisonneur, qualification, versions, complet, interruption, codes, ecartes, diagnostic,
+                couts_ms, erreur],
+        (   depuis_1_3(D) -> append(Obl0, [complet_diagnostic, interruption_diagnostique], Obl) ; Obl = Obl0 )
     ),
     champs_du_document(D, Tous), subtract(Tous, Obl, Fac),
     objet('', D, Obl, Fac, E).
@@ -268,6 +277,8 @@ racine(D, E) :- is_dict(D), enfant('', D, qualification, sauf_erreur(D, c_qualif
 racine(D, E) :- is_dict(D), enfant('', D, versions, sauf_erreur(D, c_versions(D)), E).
 racine(D, E) :- is_dict(D), enfant('', D, complet, c_complet(D), E).
 racine(D, E) :- is_dict(D), enfant('', D, interruption, nul_ou(c_interruption), E).
+racine(D, E) :- is_dict(D), depuis_1_3(D), enfant('', D, complet_diagnostic, c_complet_diagnostic(D), E).
+racine(D, E) :- is_dict(D), depuis_1_3(D), enfant('', D, interruption_diagnostique, nul_ou(c_interruption_diagnostique), E).
 racine(D, E) :- is_dict(D), enfant('', D, erreur, c_erreur, E).
 racine(D, E) :- is_dict(D), enfant('', D, codes, sauf_erreur(D, c_codes(D)), E).
 racine(D, E) :- is_dict(D), enfant('', D, ecartes, sauf_erreur(D, c_ecartes(D)), E).
@@ -282,13 +293,15 @@ absence_d_historique(D, E) :-
     get_dict(erreur, D, null), get_dict(raisonneur, D, "historique-t1t2"),
     err(historique, "champ obligatoire absent (raisonneur historique)", E).
 
-c_protocole(Ch, X, E) :- \+ ( versions_protocole(Vs), memberchk(X, Vs) ), err(Ch, "version du protocole : \"1.0\", \"1.1\" ou \"1.2\" attendue", E).
+c_protocole(Ch, X, E) :- \+ ( versions_protocole(Vs), memberchk(X, Vs) ), err(Ch, "version du protocole : \"1.0\", \"1.1\", \"1.2\" ou \"1.3\" attendue", E).
 
 % la version du protocole d'un document (ou du manifeste) ; « 1.0 » si elle est absente ou illisible (l'erreur est donnée ailleurs)
 version_du(D, V) :- ( is_dict(D), get_dict(protocole, D, V0), string(V0), versions_protocole(Vs), memberchk(V0, Vs) -> V = V0 ; V = "1.0" ).
-% les ajouts de la 1.1 valent aussi pour la 1.2 (version mineure) ; ceux de la 1.2 (les usages) ne valent que pour elle
-depuis_1_1(D) :- version_du(D, V), memberchk(V, ["1.1", "1.2"]).
-depuis_1_2(D) :- version_du(D, "1.2").
+% les ajouts de la 1.1 valent aussi pour la 1.2 et la 1.3 (version mineure) ; ceux de la 1.2 (les usages) valent aussi pour la 1.3
+depuis_1_1(D) :- version_du(D, V), memberchk(V, ["1.1", "1.2", "1.3"]).
+depuis_1_2(D) :- version_du(D, V), memberchk(V, ["1.2", "1.3"]).
+% ceux de la 1.3 (la complétude décisionnelle et diagnostique : F-27) ne valent que pour elle
+depuis_1_3(D) :- version_du(D, "1.3").
 % le raisonneur : celui de la version du protocole (noyau-0.3 en 1.0, noyau-0.4 en 1.1 ; la baseline va avec les deux)
 c_raisonneur(D, Ch, X, E) :-
     version_du(D, P), raisonneurs_de(P, Rs),
@@ -308,6 +321,15 @@ c_complet(D, Ch, X, E) :-
     (   get_dict(erreur, D, null) -> t_bool(Ch, X, E)
     ;   X == null -> fail
     ;   X == true -> err(Ch, "un document en erreur n'est pas complet", E)
+    ;   t_bool(Ch, X, E)
+    ).
+
+% 1.3 : la complétude diagnostique du document (les conditions nécessaires de tous ses codes, sans_suffisante compris) ; comme `complet`,
+% un document en erreur ne l'est pas
+c_complet_diagnostic(D, Ch, X, E) :-
+    (   get_dict(erreur, D, null) -> t_bool(Ch, X, E)
+    ;   X == null -> fail
+    ;   X == true -> err(Ch, "un document en erreur n'est pas complet (diagnostic)", E)
     ;   t_bool(Ch, X, E)
     ).
 
@@ -444,6 +466,14 @@ c_interruption(Ch, X, E) :-
     ;   enfant(Ch, X, phase, c_phase, E)
     ).
 c_cause(Ch, X, E) :- causes_interruption(Cs), t_vocabulaire(Cs, Ch, X, E).
+
+% 1.3 : l'interruption diagnostique : {cause, necessaires_interrompues} : le nombre de codes (sans_suffisante compris) dont la condition
+% nécessaire est interrompue ; elle ne dit rien de la complétude décisionnelle
+c_interruption_diagnostique(Ch, X, E) :-
+    (   objet(Ch, X, [cause, necessaires_interrompues], [], E)
+    ;   enfant(Ch, X, cause, c_cause, E)
+    ;   enfant(Ch, X, necessaires_interrompues, entier_positif_ou_nul, E)
+    ).
 c_phase(Ch, X, E) :- phases_interruption(Ps), t_vocabulaire(Ps, Ch, X, E).
 
 c_erreur(Ch, X, E) :-
@@ -530,7 +560,10 @@ c_codes(D, Ch, X, E) :-
     ).
 
 un_code(D, Ch, C, E) :-
-    (   depuis_1_2(D)
+    (   depuis_1_3(D)
+    ->  objet(Ch, C, [notation, satisfaction, compilation, qualification, exploitabilite, hypotheses, complet,
+                      raisons_non_etablissement, usage, complet_diagnostic], [], E)
+    ;   depuis_1_2(D)
     ->  objet(Ch, C, [notation, satisfaction, compilation, qualification, exploitabilite, hypotheses, complet,
                       raisons_non_etablissement, usage], [], E)
     ;   objet(Ch, C, [notation, satisfaction, compilation, qualification, exploitabilite, hypotheses, complet,
@@ -544,14 +577,24 @@ un_code(D, Ch, C, E) :- enfant(Ch, C, qualification, c_qualification_code(D), E)
 un_code(_, Ch, C, E) :- enfant(Ch, C, exploitabilite, c_exploitabilite, E).
 un_code(D, Ch, C, E) :- enfant(Ch, C, hypotheses, t_liste(c_hypothese(D)), E).
 un_code(_, Ch, C, E) :- enfant(Ch, C, complet, t_bool, E).
+un_code(D, Ch, C, E) :- depuis_1_3(D), enfant(Ch, C, complet_diagnostic, t_bool, E).
 un_code(_, Ch, C, E) :- enfant(Ch, C, raisons_non_etablissement, t_liste(c_raison), E).
 un_code(D, Ch, C, E) :- coherence_code(D, Ch, C, E).
 
-c_satisfaction(_, Ch, S, E) :- objet(Ch, S, [statut, necessaire, preuves], [], E).
+c_satisfaction(D, Ch, S, E) :-
+    (   depuis_1_3(D) -> objet(Ch, S, [statut, necessaire, necessaire_etat, preuves], [], E)
+    ;   objet(Ch, S, [statut, necessaire, preuves], [], E)
+    ).
 c_satisfaction(_, Ch, S, E) :- enfant(Ch, S, statut, c_statut, E).
-% la condition nécessaire : booléen, ou null quand la requête n'en a pas (sans objet)
+% la condition nécessaire : booléen, ou null quand la requête n'en a pas (sans objet) ; 1.3 : ou dont le calcul est interrompu sans
+% conclusion, ou qui est mal formée (necessaire_etat les distingue)
 c_satisfaction(_, Ch, S, E) :- enfant(Ch, S, necessaire, nul_ou(t_bool), E).
+c_satisfaction(D, Ch, S, E) :- depuis_1_3(D), enfant(Ch, S, necessaire_etat, c_necessaire_etat, E).
 c_satisfaction(D, Ch, S, E) :- enfant(Ch, S, preuves, t_liste(c_preuve(D)), E).
+% 1.3 : l'état de la condition nécessaire d'un code : absente (aucune requête nécessaire), calculee (calcul complet), interrompue (calcul
+% arrêté avant la fin, quelle que soit la valeur), mal_formee (non calculée : pas une interruption)
+etats_de_la_necessaire(["absente", "calculee", "interrompue", "mal_formee"]).
+c_necessaire_etat(Ch, X, E) :- etats_de_la_necessaire(Vs), t_vocabulaire_chaines(Vs, Ch, X, E).
 c_statut(Ch, X, E) :- statuts_noyau(Ss), t_vocabulaire(Ss, Ch, X, E).
 
 c_preuve(D, Ch, P, E) :-
@@ -756,7 +799,29 @@ coherence_code(D, Ch, C, E) :-
     ;   depuis_1_1(D), coherence_connaissances(Ch, C, E)
     ;   depuis_1_1(D), coherence_k_d_essai(D, Ch, C, E)
     ;   depuis_1_2(D), coherence_usage(Ch, C, S, E)
+    ;   depuis_1_3(D), coherence_necessaire(Ch, C, E)
     ).
+
+% 1.3 (F-27, invariant I-F27-4) : necessaire_etat « absente » ou « mal_formee » : necessaire null ; « calculee » : necessaire true ou false ;
+% « interrompue » : jamais false (D32 : un calcul interrompu ne conclut jamais négativement) ; complet_diagnostic faux <=> « interrompue ».
+% La complétude décisionnelle d'un code (complet) est indépendante de l'état de sa nécessaire : un code complet peut avoir une nécessaire
+% interrompue ; un code qui porte la raison budget_interrompu n'est pas complet (l'interruption de la nécessaire n'ajoute aucune raison).
+coherence_necessaire(Ch, C, E) :-
+    noeud(C, satisfaction, Sa), is_dict(Sa), noeud(Sa, necessaire, Ne), noeud(Sa, necessaire_etat, Et), noeud(C, complet_diagnostic, Cd),
+    (   Et == "interrompue", Ne == false
+    ->  Motif = "une nécessaire interrompue n'est jamais false (D32)", Champ = 'satisfaction/necessaire'
+    ;   memberchk(Et, ["absente", "mal_formee"]), Ne \== null
+    ->  Motif = "une nécessaire absente ou mal formée a necessaire: null", Champ = 'satisfaction/necessaire'
+    ;   Et == "calculee", \+ memberchk(Ne, [true, false])
+    ->  Motif = "une nécessaire calculée a necessaire: true ou false", Champ = 'satisfaction/necessaire'
+    ;   memberchk(Cd, [true, false]), ( Cd == false -> Et \== "interrompue" ; Et == "interrompue" )
+    ->  Motif = "complet_diagnostic: false si et seulement si necessaire_etat vaut « interrompue »", Champ = complet_diagnostic
+    ),
+    sous(Ch, Champ, P), err(P, Motif, E).
+coherence_necessaire(Ch, C, E) :-
+    noeud(C, complet, true), liste_de(C, raisons_non_etablissement, Rs), member(R, Rs), noeud(R, code, "budget_interrompu"),
+    sous(Ch, raisons_non_etablissement, P),
+    err(P, "la raison budget_interrompu ne vient que de l'interruption décisionnelle : un code complet ne la porte pas (1.3)", E).
 
 % 1.2 (USAGES_SORTIE § 4) : certifie <=> exploitable ; appui_lexical_direct => statut etabli ou conditionnel, complet, classe mot_egal_type ; la
 % classe lexicale d'un code est la meilleure de ses preuves acceptées (null sans preuve acceptée)
@@ -903,6 +968,28 @@ coherence_document(D, E) :-
     ;   noeud(D, interruption, I0), I0 \== null
     ->  err(interruption, "un document complet n'a pas d'interruption", E)
     ).
+% 1.3 : la complétude diagnostique du document. Hors erreur : complet_diagnostic vrai <=> interruption_diagnostique null ; un document
+% complet_diagnostic n'a aucun code écrit dont la nécessaire est interrompue ; necessaires_interrompues compte au moins ces codes (les codes
+% non écrits : usages_filtres, sans_suffisante, s'y ajoutent), et au moins un si le document est décisionnellement complet (sa seule
+% incomplétude est alors diagnostique). Un document en erreur n'a pas d'interruption diagnostique.
+coherence_document(D, E) :-
+    depuis_1_3(D), noeud(D, erreur, null), noeud(D, complet_diagnostic, Cd), noeud(D, interruption_diagnostique, Id),
+    (   Cd == true, Id \== null
+    ->  E = erreur(interruption_diagnostique, "un document complet_diagnostic n'a pas d'interruption_diagnostique")
+    ;   Cd == false, Id == null
+    ->  E = erreur(interruption_diagnostique, "un document complet_diagnostic: false dit pourquoi : interruption_diagnostique {cause, necessaires_interrompues}")
+    ;   Cd == true, noeud(D, codes, Cs), is_list(Cs), nth1(I, Cs, C), noeud(C, complet_diagnostic, false)
+    ->  atomic_list_concat([codes, I, complet_diagnostic], '/', P),
+        err(P, "un code dont la nécessaire est interrompue rend le document incomplet au sens diagnostique", E)
+    ;   Cd == false, is_dict(Id), noeud(Id, necessaires_interrompues, N), integer(N), noeud(D, codes, Cs), is_list(Cs),
+        findall(x, ( member(C, Cs), noeud(C, complet_diagnostic, false) ), Xs), length(Xs, Nc), N < Nc
+    ->  E = erreur('interruption_diagnostique/necessaires_interrompues', "au moins autant que les codes écrits dont la nécessaire est interrompue")
+    ;   Cd == false, is_dict(Id), noeud(Id, necessaires_interrompues, 0), noeud(D, interruption, null)
+    ->  E = erreur('interruption_diagnostique/necessaires_interrompues', "un document complet (décisionnel) incomplet au sens diagnostique a au moins une nécessaire interrompue")
+    ).
+coherence_document(D, E) :-
+    depuis_1_3(D), noeud(D, erreur, Er), Er \== null, noeud(D, interruption_diagnostique, Id), Id \== null,
+    E = erreur(interruption_diagnostique, "un document en erreur n'a pas d'interruption diagnostique").
 coherence_document(D, E) :-
     noeud(D, complet, false), noeud(D, erreur, null), noeud(D, interruption, null),
     err(interruption, "un document incomplet dit pourquoi : interruption {cause, phase}", E).
@@ -920,12 +1007,15 @@ manifeste(D, E) :-
     % 1.2 (amendement du 14/12) : le nombre de codes écrits appui_lexical_direct sans appui lexical, et la somme des omis par classe des
     % documents du lot (codes_omis_par_usage, {} si aucun document n'a l'option usages) : toujours écrits
     (   depuis_1_2(D)
-    ->  append(Base, [codes_appui_lexical_direct_sans_appui_lexical, codes_omis_par_usage], Obl), Fac = []
-    ;   Obl = Base, Fac = []
+    ->  append(Base, [codes_appui_lexical_direct_sans_appui_lexical, codes_omis_par_usage], Obl1), Fac = []
+    ;   Obl1 = Base, Fac = []
     ),
+    % 1.3 : les documents incomplets au seul sens diagnostique (`incomplets` compte ceux qui le sont au sens décisionnel)
+    (   depuis_1_3(D) -> append(Obl1, [incomplets_diagnostiques], Obl) ; Obl = Obl1 ),
     objet('', D, Obl, Fac, E).
 manifeste(D, E) :- depuis_1_2(D), enfant('', D, codes_appui_lexical_direct_sans_appui_lexical, entier_positif_ou_nul, E).
 manifeste(D, E) :- depuis_1_2(D), enfant('', D, codes_omis_par_usage, c_omis_du_lot, E).
+manifeste(D, E) :- depuis_1_3(D), enfant('', D, incomplets_diagnostiques, entier_positif_ou_nul, E).
 manifeste(D, E) :- enfant('', D, protocole, c_protocole, E).
 manifeste(D, E) :- enfant('', D, raisonneur, c_raisonneur(D), E).
 manifeste(D, E) :- enfant('', D, versions, c_versions(D), E).
@@ -941,6 +1031,10 @@ manifeste(D, E) :-
 manifeste(D, E) :-
     noeud(D, documents, N), noeud(D, incomplets, Ni), integer(N), integer(Ni), Ni > N,
     err(incomplets, "plus d'incomplets que de documents", E).
+manifeste(D, E) :-
+    depuis_1_3(D), noeud(D, documents, N), noeud(D, incomplets, Ni), noeud(D, incomplets_diagnostiques, Nd),
+    integer(N), integer(Ni), integer(Nd), Ni + Nd > N,
+    err(incomplets_diagnostiques, "plus d'incomplets (décisionnels et diagnostiques) que de documents : un document n'est compté que d'un côté", E).
 entier_positif_ou_nul(Ch, X, E) :- \+ ( integer(X), X >= 0 ), err(Ch, "entier >= 0 attendu", E).
 c_comptes(Ch, X, E) :-
     (   \+ is_dict(X) -> err(Ch, "objet attendu", E)

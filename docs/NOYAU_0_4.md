@@ -696,7 +696,7 @@ Champ facultatif : `versions.reglages.index_perime` (chaîne non vide), présent
 `OEDIPAMAAS_INDEX_PERIME=accepter`, une chaîne de la base (libelles_lus, definitions_index, requetes_index) que le code chargé n'a pas produite (la chaîne dit quels maillons et pourquoi) ; absent
 sinon. Un client qui ne le connaît pas l'ignore (champ ajouté : version mineure). Voir `docs/INSTALLATION.md`.
 
-Champ facultatif, des versions 1.1 et suivantes du protocole (1.1 et 1.2) : `versions.preference` (`{politique, version, index}`), la politique de préférence entre preuves admissibles qui a
+Champ facultatif, des versions 1.1 et suivantes du protocole (1.1, 1.2 et 1.3) : `versions.preference` (`{politique, version, index}`), la politique de préférence entre preuves admissibles qui a
 rangé les candidats de même coût (option `--preference`, défaut `historique`) ; `index` est `null` sous `historique`, sinon l'identité
 de l'index des rangs de sens (fichier, sha256, définition, empreinte du code, convention de nœuds, ressources, paramètres, et
 `perime` sous la dérogation). Il n'entre pas dans la preuve (`preuve/6` garde ses quatre versions). Voir
@@ -704,6 +704,13 @@ de l'index des rangs de sens (fichier, sha256, définition, empreinte du code, c
 
 Version 1.2 : la sortie ajoute par code un classement de présentation, `usage` (certifié, à appui lexical direct, exploratoire, hors
 usage), et par preuve `appui_lexical`, sans changer aucun champ ci-dessus ; voir `docs/USAGES_SORTIE.md` et `docs/INTEGRATION_NOYAU.md`, § 3.
+
+Version 1.3 (F-27, décision du 15/12) : la condition nécessaire compilée ne fonde aucun statut (INV-NEC), son calcul est diagnostique ; `complet`
+(code, document) devient la complétude **décisionnelle** (la condition suffisante et la vérification de ses preuves), et la sortie ajoute
+`complet_diagnostic`, `satisfaction.necessaire_etat` (`absente` | `calculee` | `interrompue` | `mal_formee`), `interruption_diagnostique` et, au
+manifeste, `incomplets_diagnostiques`. L'annexe `annexe(Complet, Necessaire)` de `codage.pl` garde sa forme ; `Necessaire` est un statut d'un
+calcul complet, `aucune`, `mal_formee` ou `interrompue(S)` ; les statuts et la vérification des suffisantes sont calculés avant le lot des
+nécessaires. Voir `docs/INTEGRATION_NOYAU.md`, § 3, « Protocole 1.3 : complétude décisionnelle et diagnostique (F-27) ».
 
 ## 8. Les tranches
 

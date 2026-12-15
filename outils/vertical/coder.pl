@@ -16,6 +16,18 @@
     contradictoire, absent), à part un descendant établi (ascendance documentaire : jamais compté comme la notation
     visée, I11), les codes établis, ceux hors de la branche documentaire, et l'accord des deux modes ; et, pour la
     mesure, le nombre de codes de chaque statut et le compte conditionnels_par_sens (plus haut).
+    La fiche de la notation visée dit la nécessaire comme la 1.3 du protocole (F-27 : la nécessaire est un calcul séparé de la
+    suffisante), dans les termes du noyau et non en booléen (c'est un outil de mesure, pas la sortie de la commande) :
+      complet              la complétude DÉCISIONNELLE (le calcul de la suffisante et la vérification de ses preuves) : « complet » ou
+                           « incomplet ». Avant F-27, elle valait aussi pour la nécessaire ; ce n'est plus le cas
+      necessaire           le statut du noyau de la nécessaire : etablie, etablie_sous_hypotheses, ecartee, contradictoire,
+                           non_certifiee, inconnue (calcul complet) ; aucune (pas de requête) ; mal_formee ; pour un calcul
+                           interrompu, le statut atteint avant l'arrêt (« etablie », « etablie_sous_hypotheses » : D32, jamais une
+                           conclusion négative) ou « incomplet » (aucune conclusion) ; null si la notation visée n'est pas un code
+      necessaire_etat      « absente » (aucune), « calculee » (calcul complet), « interrompue » (arrêté avant la fin, quelle que soit
+                           la valeur), « mal_formee » ; null si la notation visée n'est pas un code
+      complet_diagnostic   la complétude diagnostique du code : faux si, et seulement si, le calcul de la nécessaire est interrompu ;
+                           null si la notation visée n'est pas un code
     Variables d'environnement (mesure) :
       OEDIPAMAAS_NORMALISATION=non   le graphe du lecteur tel quel (codage:coder/5, normaliser(non))
       OEDIPAMAAS_DERIVATIONS=oui     la passe des assertions dérivées (lot 3 : codage:coder/5, derivations(oui)) ;
@@ -195,6 +207,13 @@ coder_texte(T, L, Phrases, Mode, Res, Me) :-
     evaluer(Ml, Mle), ( Mc == null -> Mce = null ; evaluer(Mc, Mce) ),
     Tm is W2 - W0,
     Me = _{lecture: Mle, codage: Mce, total_mur: Tm, assertions: Na1}.
+% necessaire_dite(+Annexe, -Statut, -Etat) : la nécessaire de l'annexe de codage:coder/5, sérialisable (jamais un terme composé : json_write_dict
+% refuse interrompue(S)). Une annexe hors de la forme du noyau est un domain_error : aucun repli.
+necessaire_dite(Ne, Ne, Etat) :- memberchk(Ne, [etablie, etablie_sous_hypotheses, ecartee, contradictoire, non_certifiee, inconnue]), !, Etat = "calculee".
+necessaire_dite(aucune, aucune, "absente") :- !.
+necessaire_dite(mal_formee, mal_formee, "mal_formee") :- !.
+necessaire_dite(interrompue(S), S, "interrompue") :- memberchk(S, [incomplet, etablie, etablie_sous_hypotheses]), !.
+necessaire_dite(Ne, _, _) :- domain_error(necessaire_de_l_annexe, Ne).
 evaluer(M0, M) :- dict_pairs(M0, T, Ps0), findall(K-V, ( member(K-E, Ps0), V is E ), Ps), dict_pairs(M, T, Ps).
 
 fiche(Fi, Res, J) :-
@@ -209,7 +228,8 @@ visee(_, erreur, _, Me, _{statut: erreur, temps: Me.total_mur}) :- !.
 visee(_, interrompu(C, Ph), _, Me, _{statut: interrompu, interruption: C, phase: Ph, temps: Me.total_mur}) :- !.
 visee(N, R, A, Me, _{statut: St, complet: Co, necessaire: Ne, descendant_etabli: De, etablis: Es, etablissables: Eb,
                      hors_branche: Hs, hors_branche_etablissables: Hb, accord: A, temps: Me.total_mur, comptes: Cp,
-                     conditionnels_par_sens: Nsens, derivations_par_regle: Dr, visee_derivations: Vd}) :-
+                     conditionnels_par_sens: Nsens, derivations_par_regle: Dr, visee_derivations: Vd,
+                     necessaire_etat: NeEtat, complet_diagnostic: CoDiag}) :-
     findall(S, member(code(_, S, _, _), R), Ss), msort(Ss, Ss1), clumped(Ss1, Cl), dict_pairs(Cp, c, Cl),
     aggregate_all(count, ( member(code(_, conditionnel, Ps, _), R), member(preuve(_, _, _, _, _, Hs0), Ps),
                            memberchk(hyp(lecture_sens, sens_suppose(_, _, _)), Hs0) ), Nsens),
@@ -221,7 +241,10 @@ visee(N, R, A, Me, _{statut: St, complet: Co, necessaire: Ne, descendant_etabli:
     ->  hyp_derivations(Hv, Hvl), findall(Rg, member(derivation(_, Rg, _, _), Hvl), Vd0), msort(Vd0, Vd)
     ;   Vd = []
     ),
-    ( memberchk(code(N, S0, _, annexe(C0, N0)), R) -> St = S0, Co = C0, Ne = N0 ; St = absent, Co = null, Ne = null ),
+    (   memberchk(code(N, S0, _, annexe(C0, N0)), R)
+    ->  St = S0, Co = C0, necessaire_dite(N0, Ne, NeEtat), ( NeEtat == "interrompue" -> CoDiag = false ; CoDiag = true )
+    ;   St = absent, Co = null, Ne = null, NeEtat = null, CoDiag = null
+    ),
     ( member(code(N2, etabli, _, _), R), arbre:ancetre(N2, N) -> De = N2 ; De = null ),
     findall(E, member(code(E, etabli, _, _), R), Es),
     findall(E, ( member(E, Es), E \== N, \+ arbre:ancetre(E, N), \+ arbre:ancetre(N, E) ), Hs),
