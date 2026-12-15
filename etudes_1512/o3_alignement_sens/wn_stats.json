@@ -1,0 +1,50 @@
+{
+ "n": {
+  "synsets": 82115,
+  "synsets_ge2_lemmes": 40061,
+  "part_synsets_ge2": 0.488,
+  "lemmes_exacts": 119034,
+  "lemmes_repliés": 117798,
+  "part_monosemiques_exacts": 0.87,
+  "part_monosemiques_repliés": 0.865,
+  "cles_repliees_a_casses_multiples": 1221,
+  "synsets_moyens_par_cle_repliee_polysemique": 2.79,
+  "cles_monosemiques_exactes_mais_polysemiques_repliees": 1101
+ },
+ "v": {
+  "synsets": 13767,
+  "synsets_ge2_lemmes": 5726,
+  "part_synsets_ge2": 0.416,
+  "lemmes_exacts": 11531,
+  "lemmes_repliés": 11529,
+  "part_monosemiques_exacts": 0.545,
+  "part_monosemiques_repliés": 0.544,
+  "cles_repliees_a_casses_multiples": 2,
+  "synsets_moyens_par_cle_repliee_polysemique": 3.57,
+  "cles_monosemiques_exactes_mais_polysemiques_repliees": 2
+ },
+ "a": {
+  "synsets": 18156,
+  "synsets_ge2_lemmes": 6803,
+  "part_synsets_ge2": 0.375,
+  "lemmes_exacts": 21538,
+  "lemmes_repliés": 21479,
+  "part_monosemiques_exacts": 0.77,
+  "part_monosemiques_repliés": 0.768,
+  "cles_repliees_a_casses_multiples": 59,
+  "synsets_moyens_par_cle_repliee_polysemique": 2.71,
+  "cles_monosemiques_exactes_mais_polysemiques_repliees": 54
+ },
+ "r": {
+  "synsets": 3621,
+  "synsets_ge2_lemmes": 1221,
+  "part_synsets_ge2": 0.337,
+  "lemmes_exacts": 4481,
+  "lemmes_repliés": 4481,
+  "part_monosemiques_exacts": 0.836,
+  "part_monosemiques_repliés": 0.836,
+  "cles_repliees_a_casses_multiples": 0,
+  "synsets_moyens_par_cle_repliee_polysemique": 2.5,
+  "cles_monosemiques_exactes_mais_polysemiques_repliees": 0
+ }
+}
