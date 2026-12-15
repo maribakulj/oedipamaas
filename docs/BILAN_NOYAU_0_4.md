@@ -671,6 +671,25 @@ E2b (a) et E2a (a) modifient le langage et le noyau : ce sont des décisions de 
 **F-13. A8, le gel des familles.** Recommandation : le ratifier. Aucune justification de famille et aucune attestation
 d'exhaustivité avant qualification.
 
+**F-24. Les tailles du banc indépendant de compilation et le passage au scellé.**
+- *Résultats.* La vague 0 est lancée le 15/12 :
+  - le détecteur de strates S1 à S23, écrit sur le libellé seul ;
+  - l'affectation des groupes de fratrie, 25 % au développement et 75 % au scellé ;
+  - un tirage de développement de 20 `compilee` et 10 non `compilee` par strate × langue, plus 30 lignes « voisinage
+    seul » par langue pour F-11 (`compilation_A_1412/banc/SPEC_V0.md`).
+
+  Le scellé n'est pas tiré.
+- *Options pour le scellé.*
+  - (a) 60 `compilee` et 20 non `compilee` par strate × langue, soit environ 4 000 unités au plus. Avec 0 échec, cela
+    borne l'affaiblissement à 5 % (95 %, Clopper-Pearson).
+  - (b) 300 `compilee` sur les seules strates de phase 1, pour une borne de 1 %.
+  - (c) La phase 1 seulement (S3, S7, S8, S9, S10, S12, S13, S14, S16, S17), puis la phase 2.
+- *Conséquences.* Chaque unité demande une lecture Φ écrite par deux annotateurs, puis une adjudication. (a) représente
+  plusieurs jours d'annotation par agents. (b) quintuple la charge sur les strates de phase 1.
+- *Recommandation.* (a) en deux phases (c), avec la contre-annotation humaine de F-21 sur au moins 10 % par strate de
+  phase 1.
+- *Bloque.* Le niveau 5 (qualification empirique), donc tout statut `etabli` d'une règle de récupération.
+
 #### III. Lexicalisation de K (chantier B)
 
 **F-14. L'ambiguïté de `pivot_polysemique` dans la règle d'attribution (§ 2).**
