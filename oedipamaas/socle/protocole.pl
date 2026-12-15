@@ -1,10 +1,13 @@
-/*  Le protocole JSON/JSONL, versions 1.0 et 1.1 (docs/INTEGRATION_NOYAU.md, § 3 ; docs/NOYAU_0_4.md, § 7) : l'entrée d'un
+/*  Le protocole JSON/JSONL, versions 1.0, 1.1 et 1.2 (docs/INTEGRATION_NOYAU.md, § 3 ; docs/NOYAU_0_4.md, § 7 ; docs/USAGES_SORTIE.md) : l'entrée d'un
     document, et le validateur de schéma de la sortie. Le module ne dépend ni du lecteur ni du noyau : il ne lit que des dicts
     (json_read_dict).
 
-    Deux versions. La 1.1 est celle que la commande écrit (raisonneur « noyau-0.4 », ou « historique-t1t2 ») ; la 1.0
-    (raisonneur « noyau-0.3 », ou « historique-t1t2 ») reste valide : un document dit sa version par `protocole`, et il est
-    contrôlé selon elle. Ce que la 1.1 ajoute (version mineure : champs ajoutés, vocabulaire étendu) : versions.k_mode et
+    Trois versions. La 1.2 est celle que la commande écrit (raisonneur « noyau-0.4 », ou « historique-t1t2 ») ; la 1.1
+    et la 1.0 (raisonneur « noyau-0.3 », ou « historique-t1t2 ») restent valides : un document dit sa version par `protocole`,
+    et il est contrôlé selon elle. Ce que la 1.2 ajoute (version mineure : champs ajoutés, schéma toujours fermé ; docs/USAGES_SORTIE.md) :
+    par code, `usage` {classe, appui_lexical, raison, nature} ; par preuve, `appui_lexical` ; l'option d'entrée `usages` ; le champ
+    facultatif `usages_filtres` {retenus, omis} du document ; les règles de cohérence des usages (un classement de présentation :
+    il ne change aucun champ existant). Ce que la 1.1 ajoute (version mineure : champs ajoutés, vocabulaire étendu) : versions.k_mode et
     versions.langues ; versions.reglages.index_perime (facultatif : l'index servi n'est pas celui que le code chargé compile,
     par dérogation) ; des hypothèses {nature, contenu} dont celles de connaissance portent aussi fait, provenance,
     conditions ; la liste fermée de six natures ; qualification.connaissances_non_attestees et connaissances_contestees en
@@ -12,13 +15,14 @@
 
     lire_entree(+Dict, -Resultat, +GenreParDefaut)
         Resultat : ok(Doc) (Doc : _{id, texte|titre|description, langue, genre, options}, langue et genre en atomes,
-                   les options en dict avec budget, delai_ms, diagnostic éventuels)
+                   les options en dict avec budget, delai_ms, diagnostic, usages éventuels)
                    erreur(Code, Champ, Message) pour une ligne fautive (l'entrée est refusée, le lot continue)
         Les six codes d'entrée (liste fermée) : ligne_illisible, protocole_inconnu, id_manquant, id_invalide, texte_absent,
         champ_invalide. Une langue, un genre ou une option invalide est champ_invalide, de champ « langue », « genre » ou
         « options.CLE » ; un id vide est id_invalide. Les champs inconnus de l'entrée sont ignorés (semver : un champ ajouté
-        ne casse pas un lecteur 1.0) ; les options inconnues sont refusées. `protocole`, facultatif : « 1.0 » ou « 1.1 »
-        (une entrée 1.0 reste valide).
+        ne casse pas un lecteur 1.0) ; les options inconnues sont refusées. `protocole`, facultatif : « 1.0 », « 1.1 » ou « 1.2 »
+        (une entrée 1.0 ou 1.1 reste valide). L'option `usages` (1.2) : une liste non vide de classes d'usage ; une classe inconnue
+        est champ_invalide (options.usages).
 
     valider_sortie(+Dict, -Erreurs)
         Erreurs : [] si le document est conforme, sinon la liste complète des erreur(Champ, Message). Champ est le chemin
@@ -43,6 +47,8 @@
                        natures_hypotheses/1,
                        natures_hypotheses_1_1/1,
                        versions_protocole/1,
+                       usages_de_sortie/1,
+                       classes_d_appui_lexical/1,
                        mention_calcul_incomplet/1,
                        phases_couts/1,
                        phases_interruption/1,
@@ -59,8 +65,13 @@
 :- use_module(library(apply)).
 
 % la version que la commande écrit ; la 1.0 (noyau-0.3) reste valide pour le validateur
-version_protocole("1.1").
-versions_protocole(["1.0", "1.1"]).
+version_protocole("1.2").
+versions_protocole(["1.0", "1.1", "1.2"]).
+
+% les usages de la sortie (protocole 1.2, USAGES_SORTIE § 4), dans l'ordre de présentation ; les classes d'un appui lexical, de la meilleure
+% à la pire
+usages_de_sortie([certifie, appui_lexical_direct, exploratoire, hors_usage]).
+classes_d_appui_lexical([mot_egal_type, direct, inclusion]).
 
 % la mention de chaque entrée de diagnostic.preuves_avant_interruption (NOYAU 0.4, Q3)
 mention_calcul_incomplet("calcul incomplet : d'autres solutions, peut-être sans hypothèse, n'ont pas été cherchées").
@@ -79,6 +90,7 @@ raisonneurs(["noyau-0.3", "noyau-0.4", "historique-t1t2"]).
 % le raisonneur admis selon la version du protocole : la 1.0 est celle de noyau-0.3, la 1.1 celle de noyau-0.4 ; la baseline va avec les deux
 raisonneurs_de("1.0", ["noyau-0.3", "historique-t1t2"]).
 raisonneurs_de("1.1", ["noyau-0.4", "historique-t1t2"]).
+raisonneurs_de("1.2", ["noyau-0.4", "historique-t1t2"]).
 % les raisons que le noyau fournit, dans l'ordre où la sortie les donne ; celles que T1/T2 donnait et que le noyau ne
 % fournit pas
 raisons_fournies([sans_suffisante, appui_manquant, hypothese_requise, contradiction, non_certifiable, refutation_locale,
@@ -114,7 +126,7 @@ lire_entree(D, R, GenreDefaut) :-
 
 entree_(D, GenreDefaut, R) :-
     (   get_dict(protocole, D, P), P \== null, \+ ( versions_protocole(Vp), memberchk(P, Vp) )
-    ->  R = erreur(protocole_inconnu, protocole, "version du protocole inconnue (attendu : \"1.0\" ou \"1.1\")")
+    ->  R = erreur(protocole_inconnu, protocole, "version du protocole inconnue (attendu : \"1.0\", \"1.1\" ou \"1.2\")")
     ;   \+ ( get_dict(id, D, Id0), Id0 \== null )
     ->  R = erreur(id_manquant, id, "id absent ou nul")
     ;   get_dict(id, D, Id), \+ id_valide(Id)
@@ -151,17 +163,29 @@ texte_present(D) :-
 options_(D, Os, Ch, Msg) :-
     (   get_dict(options, D, O), O \== null
     ->  (   \+ is_dict(O) -> Os = erreur, Ch = options, Msg = "objet attendu"
-        ;   get_dict(K, O, _), \+ memberchk(K, [budget, delai_ms, diagnostic])
-        ->  Os = erreur, atom_concat('options.', K, Ch), Msg = "option inconnue (budget, delai_ms, diagnostic)"
+        ;   get_dict(K, O, _), \+ memberchk(K, [budget, delai_ms, diagnostic, usages])
+        ->  Os = erreur, atom_concat('options.', K, Ch), Msg = "option inconnue (budget, delai_ms, diagnostic, usages)"
         ;   member(K, [budget, delai_ms]), get_dict(K, O, V), V \== null, \+ ( integer(V), V >= 1 )
         ->  Os = erreur, atom_concat('options.', K, Ch), Msg = "entier >= 1 attendu"
         ;   get_dict(diagnostic, O, B), B \== null, \+ memberchk(B, [true, false])
         ->  Os = erreur, Ch = 'options.diagnostic', Msg = "booléen attendu"
-        ;   findall(K-V, ( member(K, [budget, delai_ms, diagnostic]), get_dict(K, O, V), V \== null ), Ps),
+        ;   get_dict(usages, O, U), U \== null, \+ usages_valides(U, _)
+        ->  Os = erreur, Ch = 'options.usages', Msg = "liste non vide de classes, chacune une fois, attendue (certifie, appui_lexical_direct, exploratoire, hors_usage)"
+        ;   findall(K-V, ( member(K, [budget, delai_ms, diagnostic]), get_dict(K, O, V), V \== null ), Ps0),
+            (   get_dict(usages, O, U), U \== null -> usages_valides(U, Us), Ps = [usages-Us|Ps0] ; Ps = Ps0 ),
             dict_pairs(Os, o, Ps)
         )
     ;   dict_pairs(Os, o, [])
     ), !.
+
+% l'option usages : une liste non vide de classes (chaînes), sans classe répétée (amendement du 14/12 : pas de dédoublonnage implicite) ;
+% les classes retenues, dans l'ordre fixe de présentation (atomes)
+usages_valides(U, Us) :-
+    is_list(U), U \== [],
+    usages_de_sortie(Vs),
+    forall(member(X, U), ( string(X), atom_string(A, X), memberchk(A, Vs) )),
+    msort(U, Tri), sort(U, Sans), length(Tri, N), length(Sans, N),            % aucune classe répétée
+    findall(A, ( member(A, Vs), atom_string(A, S), memberchk(S, U) ), Us).
 
 % --- Le validateur : des contrôles qui engendrent chacun leurs erreurs ---------------------------------------------------
 
@@ -220,8 +244,10 @@ t_vocabulaire_chaines(Voc, Ch, X, E) :-
 
 % --- Le document -------------------------------------------------------------------------------------------------------
 
-champs_du_document([protocole, document, raisonneur, qualification, versions, complet, interruption, codes, ecartes,
-                    diagnostic, couts_ms, erreur, historique]).
+champs_du_document(D, Tous) :-
+    Base = [protocole, document, raisonneur, qualification, versions, complet, interruption, codes, ecartes,
+            diagnostic, couts_ms, erreur, historique],
+    (   depuis_1_2(D) -> append(Base, [usages_filtres], Tous) ; Tous = Base ).
 
 racine(D, E) :- \+ is_dict(D), err('', "objet attendu", E).
 racine(D, E) :-
@@ -231,7 +257,7 @@ racine(D, E) :-
     ;   Obl = [protocole, document, raisonneur, qualification, versions, complet, interruption, codes, ecartes, diagnostic,
                couts_ms, erreur]
     ),
-    champs_du_document(Tous), subtract(Tous, Obl, Fac),
+    champs_du_document(D, Tous), subtract(Tous, Obl, Fac),
     objet('', D, Obl, Fac, E).
 racine(D, E) :- is_dict(D), enfant('', D, protocole, c_protocole, E).
 racine(D, E) :- is_dict(D), enfant('', D, document, c_document(D), E).
@@ -248,6 +274,7 @@ racine(D, E) :- is_dict(D), enfant('', D, ecartes, sauf_erreur(D, c_ecartes(D)),
 racine(D, E) :- is_dict(D), enfant('', D, diagnostic, c_diagnostic(D), E).
 racine(D, E) :- is_dict(D), enfant('', D, couts_ms, sauf_erreur(D, c_couts(D)), E).
 racine(D, E) :- is_dict(D), enfant('', D, historique, c_historique(D), E).
+racine(D, E) :- is_dict(D), enfant('', D, usages_filtres, c_usages_filtres(D), E).
 racine(D, E) :- is_dict(D), \+ get_dict(historique, D, _), absence_d_historique(D, E).
 racine(D, E) :- is_dict(D), coherence_document(D, E).
 
@@ -255,10 +282,13 @@ absence_d_historique(D, E) :-
     get_dict(erreur, D, null), get_dict(raisonneur, D, "historique-t1t2"),
     err(historique, "champ obligatoire absent (raisonneur historique)", E).
 
-c_protocole(Ch, X, E) :- \+ ( versions_protocole(Vs), memberchk(X, Vs) ), err(Ch, "version du protocole : \"1.0\" ou \"1.1\" attendue", E).
+c_protocole(Ch, X, E) :- \+ ( versions_protocole(Vs), memberchk(X, Vs) ), err(Ch, "version du protocole : \"1.0\", \"1.1\" ou \"1.2\" attendue", E).
 
 % la version du protocole d'un document (ou du manifeste) ; « 1.0 » si elle est absente ou illisible (l'erreur est donnée ailleurs)
 version_du(D, V) :- ( is_dict(D), get_dict(protocole, D, V0), string(V0), versions_protocole(Vs), memberchk(V0, Vs) -> V = V0 ; V = "1.0" ).
+% les ajouts de la 1.1 valent aussi pour la 1.2 (version mineure) ; ceux de la 1.2 (les usages) ne valent que pour elle
+depuis_1_1(D) :- version_du(D, V), memberchk(V, ["1.1", "1.2"]).
+depuis_1_2(D) :- version_du(D, "1.2").
 % le raisonneur : celui de la version du protocole (noyau-0.3 en 1.0, noyau-0.4 en 1.1 ; la baseline va avec les deux)
 c_raisonneur(D, Ch, X, E) :-
     version_du(D, P), raisonneurs_de(P, Rs),
@@ -291,12 +321,15 @@ c_qualification(D, Ch, X, E) :-
 
 % 1.1 : versions.k_mode et versions.langues s'ajoutent (le K choisi et son mode ; la langue du texte et celle des requêtes)
 c_versions(D, Ch, V, E) :-
-    (   version_du(D, "1.1")
-    ->  objet(Ch, V, [moteur, noyau, regles, base, k, analyseur, reglages, k_mode, langues], [], E)
+    (   depuis_1_1(D)
+    ->  objet(Ch, V, [moteur, noyau, regles, base, k, analyseur, reglages, k_mode, langues], [preference], E)
     ;   objet(Ch, V, [moteur, noyau, regles, base, k, analyseur, reglages], [], E)
     ).
-c_versions(D, Ch, V, E) :- version_du(D, "1.1"), enfant(Ch, V, k_mode, c_k_mode(D), E).
-c_versions(D, Ch, V, E) :- version_du(D, "1.1"), enfant(Ch, V, langues, c_langues(D), E).
+c_versions(D, Ch, V, E) :- depuis_1_1(D), enfant(Ch, V, k_mode, c_k_mode(D), E).
+c_versions(D, Ch, V, E) :- depuis_1_1(D), enfant(Ch, V, langues, c_langues(D), E).
+% depuis 1.1 (1.1 et 1.2) : versions.preference (facultatif ; docs/POLITIQUE_PREFERENCE.md, § 5) : la politique de préférence entre preuves admissibles du lot
+% (le noyau ; absent de la baseline et d'une ligne qui ne la dit pas), sa version, et son index (null sans index)
+c_versions(D, Ch, V, E) :- depuis_1_1(D), enfant(Ch, V, preference, c_preference, E).
 c_versions(_, Ch, V, E) :- enfant(Ch, V, moteur, t_chaine, E).
 c_versions(_, Ch, V, E) :- enfant(Ch, V, regles, t_chaine, E).
 c_versions(_, Ch, V, E) :- enfant(Ch, V, base, t_chaine, E).
@@ -334,6 +367,46 @@ c_langue_ou_liste(D, Ch, X, E) :-
     ->  t_liste(t_vocabulaire_chaines(Vs), Ch, X, E)
     ;   t_vocabulaire_chaines(Vs, Ch, X, E)
     ).
+
+% versions.preference : {politique, version, index} ; index : null (historique), ou l'index lu (fichier, sha256, définition, code, convention,
+% ressources, paramètres ; perime : présent seulement si la dérogation OEDIPAMAAS_INDEX_PERIME=accepter l'a servi)
+c_preference(Ch, X, E) :-
+    (   objet(Ch, X, [politique, version, index], [], E)
+    ;   enfant(Ch, X, politique, t_chaine, E)
+    ;   enfant(Ch, X, version, t_entier_pos, E)
+    ;   enfant(Ch, X, index, c_index_rangs, E)
+    ;   is_dict(X), get_dict(politique, X, P), get_dict(index, X, I), index_incoherent(P, I, Msg), err(Ch, Msg, E)
+    ).
+% la politique `historique` n'a pas d'index ; toute autre en a un (une politique à données). La cohérence est contrôlée ici.
+index_incoherent("historique", I, "la politique historique n'a pas d'index : null attendu") :- I \== null.
+index_incoherent(P, null, "une politique autre que historique porte son index : objet attendu") :- P \== "historique".
+
+c_index_rangs(Ch, X, E) :-
+    (   X == null -> fail
+    ;   objet(Ch, X, [fichier, sha256, definition, code, convention_noeuds, ressources, parametres], [perime], E)
+    ;   enfant(Ch, X, fichier, t_chaine, E)
+    ;   enfant(Ch, X, sha256, t_chaine, E)
+    ;   enfant(Ch, X, definition, t_entier_pos, E)
+    ;   enfant(Ch, X, code, t_chaine_ou_nul, E)
+    ;   enfant(Ch, X, convention_noeuds, t_chaine, E)
+    ;   enfant(Ch, X, ressources, t_liste(c_ressource_rangs), E)
+    ;   enfant(Ch, X, parametres, c_objet_libre, E)
+    ;   enfant(Ch, X, perime, t_chaine, E)
+    ).
+c_ressource_rangs(Ch, X, E) :-
+    (   objet(Ch, X, [nom, version, sha256, fichiers], [], E)
+    ;   enfant(Ch, X, nom, t_chaine, E)
+    ;   enfant(Ch, X, version, t_chaine, E)
+    ;   enfant(Ch, X, sha256, t_chaine, E)
+    ;   enfant(Ch, X, fichiers, t_liste(c_fichier_rangs), E)
+    ).
+c_fichier_rangs(Ch, X, E) :-
+    (   objet(Ch, X, [nom, sha256], [], E)
+    ;   enfant(Ch, X, nom, t_chaine, E)
+    ;   enfant(Ch, X, sha256, t_chaine, E)
+    ).
+% les paramètres de construction de l'index : un objet dont la forme est celle de la définition de l'index (en-tête de rangs_sens.pl)
+c_objet_libre(Ch, X, E) :- \+ is_dict(X), err(Ch, "objet attendu", E).
 
 versions_noyau(D, Ch, X, E) :-
     (   get_dict(raisonneur, D, "historique-t1t2") -> t_chaine_ou_nul(Ch, X, E)
@@ -386,7 +459,7 @@ c_code_erreur(Ch, X, E) :- codes_d_erreur(Cs), t_vocabulaire(Cs, Ch, X, E).
 
 c_diagnostic(D, Ch, X, E) :-
     X \== null,
-    (   version_du(D, "1.1")
+    (   depuis_1_1(D)
     ->  (   objet(Ch, X, [sans_suffisante, preuves_avant_interruption], [], E)
         ;   enfant(Ch, X, sans_suffisante, sans_suffisante_ou_nul(D), E)
         ;   enfant(Ch, X, preuves_avant_interruption, c_preuves_avant_interruption(D), E)
@@ -456,8 +529,14 @@ c_codes(D, Ch, X, E) :-
         sous(Ch, I, Ci), sous(Ci, notation, Cn), err(Cn, "un code apparaît une seule fois par document (E6)", E)
     ).
 
-un_code(_, Ch, C, E) :- objet(Ch, C, [notation, satisfaction, compilation, qualification, exploitabilite, hypotheses, complet,
-                                      raisons_non_etablissement], [], E).
+un_code(D, Ch, C, E) :-
+    (   depuis_1_2(D)
+    ->  objet(Ch, C, [notation, satisfaction, compilation, qualification, exploitabilite, hypotheses, complet,
+                      raisons_non_etablissement, usage], [], E)
+    ;   objet(Ch, C, [notation, satisfaction, compilation, qualification, exploitabilite, hypotheses, complet,
+                      raisons_non_etablissement], [], E)
+    ).
+un_code(D, Ch, C, E) :- depuis_1_2(D), enfant(Ch, C, usage, c_usage, E).
 un_code(_, Ch, C, E) :- enfant(Ch, C, notation, t_chaine, E).
 un_code(D, Ch, C, E) :- enfant(Ch, C, satisfaction, c_satisfaction(D), E).
 un_code(_, Ch, C, E) :- enfant(Ch, C, compilation, c_compilation, E).
@@ -475,7 +554,12 @@ c_satisfaction(_, Ch, S, E) :- enfant(Ch, S, necessaire, nul_ou(t_bool), E).
 c_satisfaction(D, Ch, S, E) :- enfant(Ch, S, preuves, t_liste(c_preuve(D)), E).
 c_statut(Ch, X, E) :- statuts_noyau(Ss), t_vocabulaire(Ss, Ch, X, E).
 
-c_preuve(_, Ch, P, E) :- objet(Ch, P, [referents, belnap, derivation, certification, verificateur, hypotheses, terme], [], E).
+c_preuve(D, Ch, P, E) :-
+    (   depuis_1_2(D)
+    ->  objet(Ch, P, [referents, belnap, derivation, certification, verificateur, hypotheses, terme, appui_lexical], [], E)
+    ;   objet(Ch, P, [referents, belnap, derivation, certification, verificateur, hypotheses, terme], [], E)
+    ).
+c_preuve(D, Ch, P, E) :- depuis_1_2(D), enfant(Ch, P, appui_lexical, c_classe_de_preuve, E).
 c_preuve(_, Ch, P, E) :- enfant(Ch, P, verificateur, c_verdict, E).
 c_preuve(_, Ch, P, E) :- enfant(Ch, P, referents, c_referents, E).
 c_preuve(_, Ch, P, E) :- enfant(Ch, P, belnap, c_belnap, E).
@@ -501,6 +585,7 @@ c_preuve(_, Ch, P, E) :-
     noeud(P, certification, Ce), noeud(Ce, negative, true),
     sous(Ch, 'certification/negative', C),
     err(C, "une réfutation va dans ecartes, jamais dans les preuves d'un code (L6)", E).
+c_classe_de_preuve(Ch, X, E) :- classes_d_appui_lexical(Vs), t_vocabulaire(Vs, Ch, X, E).
 c_verdict(Ch, X, E) :- t_vocabulaire_chaines(["accepte", "rejete", "non_verifie"], Ch, X, E).
 c_belnap(Ch, X, E) :- belnap(Bs), t_vocabulaire_chaines(Bs, Ch, X, E).
 c_signes(Ch, X, E) :-
@@ -523,16 +608,16 @@ c_statut_compilation(Ch, X, E) :- statuts_compilation(Ss), t_vocabulaire(Ss, Ch,
 % 1.1 (NOYAU 0.4, § 7) : listes (les faits des hypothèses de connaissance des preuves du code) ; null est réservé à noyau-0.3, une
 % liste vide dit qu'aucun fait non attesté ni contesté n'est employé ; postulats : les postulats que les preuves emploient
 c_qualification_code(D, Ch, Q, E) :-
-    (   version_du(D, "1.1")
+    (   depuis_1_1(D)
     ->  objet(Ch, Q, [k, famille_justifiee, connaissances_non_attestees, connaissances_contestees, postulats], [], E)
     ;   objet(Ch, Q, [k, famille_justifiee, connaissances_non_attestees, connaissances_contestees], [], E)
     ).
 c_qualification_code(_, Ch, Q, E) :- enfant(Ch, Q, k, t_chaine, E).
 c_qualification_code(_, Ch, Q, E) :- enfant(Ch, Q, famille_justifiee, t_bool, E).
 c_qualification_code(D, Ch, Q, E) :-
-    (   version_du(D, "1.1") -> K = t_liste_chaines_distinctes ; K = nul_ou(t_liste_chaines_non_vide) ),
+    (   depuis_1_1(D) -> K = t_liste_chaines_distinctes ; K = nul_ou(t_liste_chaines_non_vide) ),
     member(F, [connaissances_non_attestees, connaissances_contestees]), enfant(Ch, Q, F, K, E).
-c_qualification_code(D, Ch, Q, E) :- version_du(D, "1.1"), enfant(Ch, Q, postulats, t_liste_chaines_distinctes, E).
+c_qualification_code(D, Ch, Q, E) :- depuis_1_1(D), enfant(Ch, Q, postulats, t_liste_chaines_distinctes, E).
 % des chaînes non vides, sans doublon
 t_liste_chaines_distinctes(Ch, X, E) :-
     (   \+ is_list(X) -> err(Ch, "liste attendue", E)
@@ -546,14 +631,14 @@ c_exploitabilite(Ch, X, E) :- enfant(Ch, X, raison, t_chaine, E).
 
 % une hypothèse : {nature, contenu} ; 1.1 : une hypothèse de connaissance porte aussi fait, provenance, conditions (les trois ensemble)
 c_hypothese(D, Ch, H, E) :-
-    (   version_du(D, "1.1")
+    (   depuis_1_1(D)
     ->  objet(Ch, H, [nature, contenu], [fait, provenance, conditions], E)
     ;   objet(Ch, H, [nature, contenu], [], E)
     ).
 c_hypothese(D, Ch, H, E) :- enfant(Ch, H, nature, c_nature(D), E).
 c_hypothese(_, Ch, H, E) :- enfant(Ch, H, contenu, t_chaine, E).
 c_hypothese(D, Ch, H, E) :-
-    version_du(D, "1.1"), is_dict(H),
+    depuis_1_1(D), is_dict(H),
     (   member(K, [fait, provenance, conditions]), enfant(Ch, H, K, t_chaine, E)
     ;   member(K, [fait, provenance, conditions]), \+ get_dict(K, H, _), member(K2, [fait, provenance, conditions]), get_dict(K2, H, _),
         sous(Ch, K, C), err(C, "fait, provenance et conditions vont ensemble", E)
@@ -561,7 +646,7 @@ c_hypothese(D, Ch, H, E) :-
         sous(Ch, fait, C), err(C, "fait, provenance et conditions ne se disent que d'une hypothèse de connaissance", E)
     ).
 c_nature(D, Ch, X, E) :-
-    (   version_du(D, "1.1") -> natures_hypotheses_1_1(Ns) ; natures_hypotheses(Ns) ),
+    (   depuis_1_1(D) -> natures_hypotheses_1_1(Ns) ; natures_hypotheses(Ns) ),
     t_vocabulaire(Ns, Ch, X, E).
 
 c_raison(Ch, R, E) :- objet(Ch, R, [code, disponible, detail], [], E).
@@ -582,6 +667,49 @@ c_detail(_, true, Det, Ch, E) :-
     (   Det == null ; Det == "" ; is_dict(Det), dict_pairs(Det, _, []) ; is_list(Det), Det == [] ),
     err(Ch, "une raison disponible a un detail", E).
 c_detail(_, false, Det, Ch, E) :- \+ ( string(Det), Det \== "" ), err(Ch, "une raison non disponible s'explique par un texte", E).
+
+% --- Les usages (1.2 ; docs/USAGES_SORTIE.md, § 4) ---------------------------------------------------------------------------------
+% usage : {classe, appui_lexical, raison, nature} ; la classe est dans la liste fermée, l'appui lexical est une classe ou null, la raison
+% est un texte non vide, la nature vaut toujours « presentation »
+c_usage(Ch, U, E) :-
+    (   objet(Ch, U, [classe, appui_lexical, raison, nature], [], E)
+    ;   enfant(Ch, U, classe, c_classe_d_usage, E)
+    ;   enfant(Ch, U, appui_lexical, nul_ou(c_classe_de_preuve), E)
+    ;   enfant(Ch, U, raison, t_chaine, E)
+    ;   enfant(Ch, U, nature, t_vocabulaire_chaines(["presentation"]), E)
+    ).
+c_classe_d_usage(Ch, X, E) :- usages_de_sortie(Vs), t_vocabulaire(Vs, Ch, X, E).
+
+% usages_filtres : {retenus, omis} ; retenus, une liste non vide de classes sans doublon ; omis, un entier >= 0 pour chaque classe non
+% retenue (et seulement elles)
+c_usages_filtres(D, Ch, X, E) :-
+    (   X == null -> err(Ch, "objet attendu", E)
+    ;   objet(Ch, X, [retenus, omis], [], E)
+    ;   enfant(Ch, X, retenus, c_retenus, E)
+    ;   enfant(Ch, X, omis, c_omis(X), E)
+    ;   noeud(X, retenus, Rs), is_list(Rs), usages_de_sortie(Vs), forall(member(R, Rs), ( string(R), atom_string(A, R), memberchk(A, Vs) )),
+        noeud(D, codes, Cs), is_list(Cs), nth1(I, Cs, C), noeud(C, usage, U), noeud(U, classe, Cl), string(Cl), \+ memberchk(Cl, Rs),
+        atomic_list_concat([codes, I, 'usage/classe'], '/', P),
+        err(P, "un code d'une classe non retenue n'est pas écrit (usages_filtres.retenus)", E)
+    ).
+c_retenus(Ch, X, E) :-
+    (   \+ is_list(X) -> err(Ch, "liste attendue", E)
+    ;   X == [] -> err(Ch, "liste non vide attendue", E)
+    ;   usages_de_sortie(Vs), nth1(I, X, R), sous(Ch, I, Ci), t_vocabulaire(Vs, Ci, R, E)
+    ;   nth1(I, X, R), nth1(J, X, R2), J < I, R2 == R, sous(Ch, I, Ci), err(Ci, "doublon", E)
+    ).
+c_omis(Dc, Ch, X, E) :-
+    (   \+ is_dict(X) -> err(Ch, "objet attendu", E)
+    ;   usages_de_sortie(Vs), noeud(Dc, retenus, Rs), is_list(Rs),
+        (   get_dict(K, X, V), sous(Ch, K, C),
+            (   \+ ( atom_string(K, KS), memberchk(KS, ["certifie", "appui_lexical_direct", "exploratoire", "hors_usage"]) ) -> err(C, "classe d'usage inconnue", E)
+            ;   atom_string(K, KS), memberchk(KS, Rs) -> err(C, "une classe retenue n'a pas de code omis", E)
+            ;   \+ ( integer(V), V >= 0 ) -> err(C, "entier >= 0 attendu", E)
+            )
+        ;   member(A, Vs), atom_string(A, S), \+ memberchk(S, Rs), \+ get_dict(A, X, _), sous(Ch, A, C),
+            err(C, "chaque classe non retenue a son nombre de codes omis", E)
+        )
+    ).
 
 % --- Les réfutations -----------------------------------------------------------------------------------------------------
 
@@ -625,9 +753,37 @@ coherence_code(D, Ch, C, E) :-
     ;   coherence_hypotheses(Ch, C, E)
     ;   coherence_exploitabilite(Ch, C, S, E)
     ;   coherence_raisons(Ch, C, S, E)
-    ;   version_du(D, "1.1"), coherence_connaissances(Ch, C, E)
-    ;   version_du(D, "1.1"), coherence_k_d_essai(D, Ch, C, E)
+    ;   depuis_1_1(D), coherence_connaissances(Ch, C, E)
+    ;   depuis_1_1(D), coherence_k_d_essai(D, Ch, C, E)
+    ;   depuis_1_2(D), coherence_usage(Ch, C, S, E)
     ).
+
+% 1.2 (USAGES_SORTIE § 4) : certifie <=> exploitable ; appui_lexical_direct => statut etabli ou conditionnel, complet, classe mot_egal_type ; la
+% classe lexicale d'un code est la meilleure de ses preuves acceptées (null sans preuve acceptée)
+coherence_usage(Ch, C, S, E) :-
+    noeud(C, usage, U), is_dict(U), noeud(U, classe, Cl), string(Cl), noeud(U, appui_lexical, Lex),
+    (   noeud(C, exploitabilite, X), noeud(X, exploitable, Ex), memberchk(Ex, [true, false]),
+        (   Cl == "certifie", Ex \== true
+        ->  Motif = "un code certifie est exploitable"
+        ;   Cl \== "certifie", Ex == true
+        ->  Motif = "un code exploitable est certifie"
+        ),
+        sous(Ch, 'usage/classe', P), err(P, Motif, E)
+    ;   Cl == "appui_lexical_direct",
+        (   \+ memberchk(S, [etabli, conditionnel]) -> Motif = "un code appui_lexical_direct est établi ou conditionnel"
+        ;   noeud(C, complet, B), B \== true -> Motif = "un code appui_lexical_direct est complet"
+        ;   Lex \== "mot_egal_type" -> Motif = "un code appui_lexical_direct a l'appui lexical mot_egal_type"
+        ),
+        sous(Ch, 'usage/classe', P), err(P, Motif, E)
+    ;   preuves_du(C, Ps), findall(L, ( member(Pr, Ps), noeud(Pr, verificateur, "accepte"), noeud(Pr, appui_lexical, L), string(L) ), Ls),
+        meilleure_classe(Ls, Attendue), Lex \== Attendue,
+        sous(Ch, 'usage/appui_lexical', P),
+        err(P, "l'appui lexical d'un code est la meilleure classe de ses preuves acceptées (null sans preuve acceptée)", E)
+    ).
+% la meilleure classe d'une liste de classes d'appui lexical (chaînes) ; null si elle est vide
+meilleure_classe([], null) :- !.
+meilleure_classe(Ls, C) :-
+    member(C, ["mot_egal_type", "direct", "inclusion"]), memberchk(C, Ls), !.
 
 % 1.1 : les connaissances que le code dit employer sont celles de ses hypothèses : le fait de chaque hypothèse de connaissance
 % figure dans la liste de sa nature ; chaque entrée des listes est le fait d'une hypothèse du code, ou un fait cité par une
@@ -759,8 +915,17 @@ coherence_document(D, E) :-
 % --- Le manifeste ------------------------------------------------------------------------------------------------------------
 
 manifeste(D, E) :-
-    objet('', D, [protocole, raisonneur, versions, entree, documents, erreurs, incomplets, lignes_vides, codes, duree_s,
-                  couts_ms, sha256_sortie], [], E).
+    Base = [protocole, raisonneur, versions, entree, documents, erreurs, incomplets, lignes_vides, codes, duree_s,
+            couts_ms, sha256_sortie],
+    % 1.2 (amendement du 14/12) : le nombre de codes écrits appui_lexical_direct sans appui lexical, et la somme des omis par classe des
+    % documents du lot (codes_omis_par_usage, {} si aucun document n'a l'option usages) : toujours écrits
+    (   depuis_1_2(D)
+    ->  append(Base, [codes_appui_lexical_direct_sans_appui_lexical, codes_omis_par_usage], Obl), Fac = []
+    ;   Obl = Base, Fac = []
+    ),
+    objet('', D, Obl, Fac, E).
+manifeste(D, E) :- depuis_1_2(D), enfant('', D, codes_appui_lexical_direct_sans_appui_lexical, entier_positif_ou_nul, E).
+manifeste(D, E) :- depuis_1_2(D), enfant('', D, codes_omis_par_usage, c_omis_du_lot, E).
 manifeste(D, E) :- enfant('', D, protocole, c_protocole, E).
 manifeste(D, E) :- enfant('', D, raisonneur, c_raisonneur(D), E).
 manifeste(D, E) :- enfant('', D, versions, c_versions(D), E).
@@ -781,6 +946,14 @@ c_comptes(Ch, X, E) :-
     (   \+ is_dict(X) -> err(Ch, "objet attendu", E)
     ;   get_dict(K, X, V), sous(Ch, K, C),
         (   \+ ( statuts_noyau(Ss), atom_string(A, K), memberchk(A, Ss) ) -> err(C, "statut inconnu du noyau", E)
+        ;   entier_positif_ou_nul(C, V, E)
+        )
+    ).
+% codes_omis_par_usage : un entier >= 0 par classe d'usage non retenue dans au moins un document du lot (la somme de leurs omis) ; {} si aucun
+c_omis_du_lot(Ch, X, E) :-
+    (   \+ is_dict(X) -> err(Ch, "objet attendu", E)
+    ;   get_dict(K, X, V), sous(Ch, K, C),
+        (   \+ ( atom_string(K, KS), memberchk(KS, ["certifie", "appui_lexical_direct", "exploratoire", "hors_usage"]) ) -> err(C, "classe d'usage inconnue", E)
         ;   entier_positif_ou_nul(C, V, E)
         )
     ).

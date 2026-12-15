@@ -1,6 +1,8 @@
 """Injection de défauts dans le moteur optimisé du noyau, pour vérifier que les tests savent échouer.
 
-Usage : python outils/noyau/injection.py [--motifs]
+Usage : python outils/noyau/injection.py [--motifs] [--seulement "NOM DU DÉFAUT" ...]
+  --seulement : ne mesure que les défauts nommés (répétable ; un nom inconnu est une erreur) ; tous les motifs sont tout de même contrôlés.
+  OEDIPAMAAS_INJECTION_PROCESSUS : borne le nombre de processus swipl simultanés (défaut : un par cœur).
 
 Chaque défaut est une altération d'une copie de oedipamaas/socle/satisfaction.pl, verificateur.pl ou inclusion.pl, dans un
 dossier temporaire qui reproduit l'arborescence du dépôt (oedipamaas/socle, oedipamaas/k, tests/plunit) ; les tests du
@@ -41,8 +43,9 @@ FAUTES = {
         "    \\+ ( M:alternative(_, As), memberchk(A, As) ).\npresent(M, E)",
         "    true.\npresent(M, E)"),
     "certification malgré un appui négatif": (
-        "    lie(A, S, Ai), \\+ appui(K, M, Ai, neg, _, _),\n    findall((L-Hs)-Ap,",
-        "    lie(A, S, Ai),\n    findall((L-Hs)-Ap,"),
+        # tranche 2 : le candidat est une paire (appui, atome de clé) ; le retrait du contrôle vise le même défaut
+        "            ( atome_par_cle(Ai, Ai2), \\+ appui(K, M, Ai2, neg, _, _),\n",
+        "            ( atome_par_cle(Ai, Ai2),\n"),
     "source citée certifiée": (
         "arbre(pos(auteur), K, M, F, F, [], [], S0, [], Sel0)",
         "arbre(pos(tout), K, M, F, F, [], [], S0, [], Sel0)"),
@@ -63,10 +66,13 @@ FAUTES = {
         "qualifie(M, E, neg, represente, Q), nue(M, E), lien_neg(K, M, P0, L, n, T, W, Lien),",
         "qualifie(M, E, neg, represente, Q), lien_neg(K, M, P0, L, n, T, W, Lien),"),
     "liste de noms niée par un seul nom": (
-        "nom_nie(K, M, R, K1, Q, Ap), forall(member(Ki, Kr), nom_nie(K, M, R, Ki, _, _)).",
-        "member(Ki, [K1|Kr]), nom_nie(K, M, R, Ki, Q, Ap)."),
+        # tranche 2 : la négation d'une liste demande que chaque clé soit certainement touchée (forall) ; le défaut : une seule suffit
+        "    (   forall(member(Kq, Ks), nom_niee(K, M, P0, LT, LQ, R, Kq, _, _, _, _, certain))\n"
+        "    ->  Sg = neg, nom_niee(K, M, P0, LT, LQ, R, K1, Q, A, E, P, certain)\n",
+        "    (   once(( member(Kq, Ks), nom_niee(K, M, P0, LT, LQ, R, Kq, _, _, _, _, certain) ))\n"
+        "    ->  Sg = neg, member(Kq, Ks), nom_niee(K, M, P0, LT, LQ, R, Kq, Q, A, E, P, certain)\n"),
     "prémisse contredite certifiée": (
-        "conteste(K, M, Ai, Ap) :- M:langues(LT, _), base(Ai, Ap, B), once(appui_(K, M, LT, B, neg, _, _)), !.",
+        "conteste(K, M, Ai, Ap) :- M:langues(LT, _), base(M, Ai, Ap, B), once(appui_(K, M, LT, B, neg, _, _)), !.",
         "conteste(_, _, _, _) :- fail."),
     "porteur d'une source citée certifié": (
         "Q0 == auteur, member(E, Es), \\+ present_auteur(M, E) -> once(qualifie(M, E, pos, represente, Q1)), Q = Q1",
@@ -75,8 +81,9 @@ FAUTES = {
         "M:classe(E, R), M:nombre(E, Nb), present(M, E) -> Pv = p",
         "M:classe(E, R), M:nombre(E, Nb) -> Pv = p"),
     "contrainte à trois valeurs": (
-        "( A == B -> ( Neg == 1 -> V = b ; V = v(egalite) ) ; Neg == 1 -> V = f ; V = i ).",
-        "( A == B -> V = v(egalite) ; Neg == 1 -> V = f ; V = i )."),
+        # la contradiction (meme de deux termes d'une même classe qu'une distinction certaine sépare : valeur b) n'est plus produite
+        "    ->  (   Neg == 1 -> V = b\n        ;   documentee_possible_dans(K, M, A) -> V = h(negation_autre_designation(meme(X, Y)))\n",
+        "    ->  (   documentee_possible_dans(K, M, A) -> V = h(negation_autre_designation(meme(X, Y)))\n"),
     "distinction documentaire sur un nom cité": (
         "qualifie(M, A, pos, represente, auteur), present_auteur(M, E),\n                 \\+ porteur_nie(K, M, E), ",
         "qualifie(M, A, pos, represente, _),\n                 \\+ porteur_nie(K, M, E), "),
@@ -122,8 +129,8 @@ FAUTES = {
         "    ;   Extra == suppose, H = hyp(lecture_sens, sens_suppose(O, W, T))",
         "    ;   Extra == suppose, H = hyp(lecture_sens, sens_suppose(lemme, W, T))"),
     "choix des appuis sans retour arrière": (
-        "    member((_-Hs)-Ap, Cs), Acc1 = [r(Ai, Ap, Hs)|Acc],",
-        "    Cs = [(_-Hs)-Ap|_], Acc1 = [r(Ai, Ap, Hs)|Acc],"),
+        "    member((_-Hs)-(Ap-Ai2), Cs), Acc1 = [r(Ai2, Ap, Hs)|Acc],",
+        "    Cs = [(_-Hs)-(Ap-Ai2)|_], Acc1 = [r(Ai2, Ap, Hs)|Acc],"),
     "lecture conjointe sans la négation au sens": (
         "    ->  M:langues(LT, _), au_sens(B, S0, Bs), \\+ appui_(K, M, LT, Bs, neg, _, _)\n",
         "    ->  M:langues(LT, _), au_sens(B, S0, Bs), LT = LT, Bs = Bs\n"),
@@ -135,8 +142,9 @@ FAUTES_VERIFICATEUR = {
     # 0.4 : les lectures conjointes de 0.3 sont INC-1 (un sens témoin par occurrence) et INC-2 (l'assertion prise en ce sens n'est
     # pas niée de façon certaine), contrôlés par le point « incompatibilites »
     "lectures conjointes non contrôlées": (
-        "    inc1(C, S, Js), inc2(C, S, Js), inc3(C, Hs), inc4(C, S, Js, Hs).",
-        "    inc3(C, Hs), inc4(C, S, Js, Hs)."),
+        # tranche 2 : inc4, inc5 et inc6 sont dans une alternative (avec ou sans appui de nom) ; on retire inc1 et inc2, comme avant
+        "    inc1(C, S, Js), inc2(C, S, Js), inc3(C, Hs),\n    (   \\+ a_un_nom(Js)",
+        "    inc3(C, Hs),\n    (   \\+ a_un_nom(Js)"),
     # lot 1 (contrôle indexé / exhaustif) : une exception de ressource n'est pas un verdict
     "budget épuisé pris pour un rejet": (
         "echec_ou_ressource(E) :- ressource(E), !, throw(E).",
@@ -164,8 +172,8 @@ FAUTES_VERIFICATEUR = {
         "         ;   fail\n",
         "         ;   instancie(B, S, Bg), nie_certain(C2, LT, Bg)\n",
         "         ;   fail\n",
-        "    inc1(C, S, Js), inc2(C, S, Js), inc3(C, Hs), inc4(C, S, Js, Hs).",
-        "    inc1(C, S, Js), inc3(C, Hs), inc4(C, S, Js, Hs)."),
+        "    inc1(C, S, Js), inc2(C, S, Js), inc3(C, Hs),\n    (   \\+ a_un_nom(Js)",
+        "    inc1(C, S, Js), inc3(C, Hs),\n    (   \\+ a_un_nom(Js)"),
     "contrainte contradictoire acceptée": (
         "    \\+ ( member(distinct(E1, E2), G), meme_classe(G, E1, A), meme_classe(G, E2, A), porteur_admis(G, E1),\n         porteur_admis(G, E2) ),",
         "    true,"),
@@ -225,8 +233,8 @@ FAUTES_COMPARATEUR = {
         "    forall(member(j(_, A, appui(_, _, _, Lien)), Js), transmet(K, L, A, Lien)),",
         "    true,"),
     "distinction documentaire acceptée": (
-        "    \\+ member(j(_, _, contrainte(documentaire(_, _, _))), Js),",
-        "    true,"),
+        "    \\+ ( member(j(_, _, contrainte(Cd)), Js), compound(Cd), functor(Cd, documentaire, _) ),       % quelle que soit l'arité de la justification\n",
+        "    true,\n"),
     "normalisation prise pour une équivalence": (
         "    ( S0 == S1 -> G = G0 ; throw(fragment(normalisation_non_equivalente)) ),",
         "    G = G1, S0 = S1,"),
@@ -253,8 +261,13 @@ BANCS_NOYAU = ("test_noyau.pl", "test_noyau_semantique.pl", "test_noyau_robustes
                "test_sens_occurrence.pl", "test_ressources.pl",
                "test_verificateur_04.pl", "test_verificateur_04_mutants.pl", "test_noyau_04.pl", "test_noyau_04_audit.pl",
                "test_noyau_04_chemin_canonique.pl", "test_noyau_04_proprietes.pl", "test_reference_04.pl",
-               "test_surete_lecteur.pl")
-BANCS_INCLUSION = ("test_inclusion.pl", "test_inclusion_generatif.pl", "test_ressources.pl")
+               "test_surete_lecteur.pl",
+               # tranche 2 (individus et noms propres, docs/NOYAU_0_4.md, § 6) : les cas du contrat, la spécification (négation d'un nom, INC-5 et INC-6
+               # étendues, distinction documentaire, INV-K5) et le vérificateur ; sans eux, des défauts sur les noms ne sont vus par aucun banc
+               "test_tranche2.pl", "test_tranche2_spec.pl", "test_tranche2_verificateur.pl")
+# test_tranche2_spec.pl : `t2_q5_preuve_sure` tue le mutant « distinction documentaire acceptée » (revue finale, D2) : sans lui, le mutant serait
+# déclaré non détecté alors qu'un banc le voit
+BANCS_INCLUSION = ("test_inclusion.pl", "test_inclusion_generatif.pl", "test_ressources.pl", "test_tranche2_spec.pl")
 
 
 CIBLES = (("moteur optimisé", "satisfaction.pl", FAUTES, BANCS_NOYAU),
@@ -290,7 +303,8 @@ def lancer(d, bancs):
         r = subprocess.run(["swipl", "-g", "run_tests", "-t", "halt", f], cwd=d / "tests" / "plunit",
                            capture_output=True, text=True, env={**os.environ, "LANG": "C.UTF-8", "LC_ALL": "C.UTF-8"})
         return r.returncode
-    with ThreadPoolExecutor(max_workers=os.cpu_count() or 1) as pool:       # des processus swipl indépendants
+    # des processus swipl indépendants ; OEDIPAMAAS_INJECTION_PROCESSUS borne leur nombre (machine partagée), sinon un par cœur
+    with ThreadPoolExecutor(max_workers=int(os.environ.get("OEDIPAMAAS_INJECTION_PROCESSUS") or os.cpu_count() or 1)) as pool:
         codes = list(pool.map(un_banc, bancs))
     return [f.replace("test_noyau", "").replace("test_", "").replace(".pl", "").strip("_") or "deterministes"
             for f, c in zip(bancs, codes) if c]
@@ -315,6 +329,11 @@ def essayer(d, nom, fichier, source, modifs, bancs=BANCS_NOYAU):
 
 
 def main(argv):
+    seulement = [argv[i + 1] for i, a in enumerate(argv) if a == "--seulement" and i + 1 < len(argv)]
+    connus = {nom for _, _, fautes, _ in CIBLES for nom in fautes}
+    inconnus = [n for n in seulement if n not in connus]
+    if inconnus:
+        raise MesureImpossible(f"défaut inconnu : {inconnus}")
     manquants = motifs_introuvables()
     for fichier, nom, rang in manquants:
         print(f"{fichier} : {nom} : motif {rang + 1} introuvable (le code a changé, mettre l'injection à jour)", file=sys.stderr)
@@ -339,9 +358,11 @@ def main(argv):
             print(f"— {titre} —", flush=True)
             source = (ICI / "oedipamaas" / "socle" / fichier).read_text(encoding="utf-8")
             for nom, modifs in fautes.items():
+                if seulement and nom not in seulement:
+                    continue
                 if not essayer(d, nom, fichier, source, modifs, bancs):
                     non_detectees.append(nom)
-    total = sum(len(f) for _, _, f, _ in CIBLES)
+    total = len(seulement) if seulement else sum(len(f) for _, _, f, _ in CIBLES)
     print(f"{total - len(non_detectees)} défauts détectés sur {total}" + (f" ; non détectés : {non_detectees}" if non_detectees else ""))
     return 1 if non_detectees else 0
 

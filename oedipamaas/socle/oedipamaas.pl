@@ -8,8 +8,8 @@
     Par défaut : le lecteur C7, puis codage.pl et le noyau 0.4 (le vérificateur certifie chaque preuve), sortie « noyau-0.4 »,
     qui se dit non qualifiée pour la production. Avec --raisonneur historique-t1t2 : l'ancien chemin (T1/T2), une baseline
     historique dont la sortie d'origine est gardée telle quelle dans le champ « historique ». Les deux chemins écrivent le
-    protocole 1.1 (protocole.pl ; la 1.0 de noyau-0.3 reste valide pour le validateur) ; chaque ligne écrite est contrôlée par
-    son validateur avant d'être donnée.
+    protocole 1.2 (protocole.pl ; la 1.0 de noyau-0.3 et la 1.1 restent valides pour le validateur ; docs/USAGES_SORTIE.md pour
+    les usages) ; chaque ligne écrite est contrôlée par son validateur avant d'être donnée.
 
     Le K du noyau : --k historique (par défaut : l'adaptateur du K historique, WordNet et WOLF, sans aucune convention ; la
     convention D30 de la comparaison avec 0.3 n'est active qu'avec --k-convention d30, et versions.k_mode la dit) ou
@@ -17,9 +17,12 @@
     porte usage(tests) est refusé (erreur k_d_essai_refuse, code 2) sauf avec --k-essai ; versions.k_mode dit alors
     « usage: tests », et aucun code n'est exploitable : les jugements d'essai restent distingués des jugements validés.
 
-    ENTREE.jsonl : un document par ligne, {"id", "texte" | "titre" et "description", "langue", "genre", "options"} (§ 3).
+    ENTREE.jsonl : un document par ligne, {"id", "texte" | "titre" et "description", "langue", "genre", "options"} (§ 3) ;
+    options : budget, delai_ms, diagnostic, usages (la liste des classes d'usage écrites ; usages_filtres le dit).
     SORTIE.jsonl : une ligne par document, dans l'ordre de l'entrée ; plus SORTIE.manifeste.json (comptes, versions, coûts
-    par phase). Une ligne fautive donne une ligne « erreur » pour ce document, sans arrêter le lot.
+    par phase). Une ligne fautive donne une ligne « erreur » pour ce document, sans arrêter le lot. Chaque ligne est écrite et vidée
+    dès que son document est traité (dans SORTIE.jsonl.partiel, renommé en SORTIE.jsonl à la fin normale du lot) : la mémoire ne
+    grossit pas avec le nombre de documents (hors les analyses de la langue et les coûts mesurés, quelques nombres par document).
     Réglages : OEDIPAMAAS_UDPIPE et OEDIPAMAAS_MODELES (socle/udpipe.pl) ; Stanza : OEDIPAMAAS_ANALYSEUR=stanza et son
     dossier de modèles, --stanza DOSSIER ou OEDIPAMAAS_STANZA (aucun chemin par défaut) ; OEDIPAMAAS_REFONTE,
     OEDIPAMAAS_SURETE (le lecteur). BASE : le dossier de la base compilée (iconclass.qlf, wordnet.qlf, ressources.qlf,
@@ -27,6 +30,9 @@
     L'index doit avoir été compilé par le code chargé (requetes_index.code.empreinte, outils/requetes/compiler_tout.pl) : sinon la
     commande le refuse (index_perime, code 2), sauf OEDIPAMAAS_INDEX_PERIME=accepter (une expérience : chaque résultat porte alors
     versions.reglages.index_perime ; docs/INSTALLATION.md).
+    La politique de préférence entre preuves admissibles : --preference historique (par défaut : le rangement d'avant, inchangé) ou
+    rang_traduction_cumule (docs/POLITIQUE_PREFERENCE.md ; elle demande BASE/rangs_sens.pl, contrôlé comme l'index des requêtes :
+    index_perime, code 2). Un réglage du lot entier ; versions.preference la dit, avec l'index.
     (ce module est aussi une bibliothèque : analyser_documents/3 est l'ancien chemin T1/T2, inchangé ; commande.pl n'est
     que le point d'entrée)
 */
@@ -65,6 +71,7 @@
 :- use_module(protocole).
 :- use_module(sortie_noyau).
 :- use_module(empreinte_code).
+:- use_module(preference, [preparer_politique/3, texte_du_refus_d_en_tete/2, controler_registre/0]).
 
 
 version_moteur('1.0.0-j1').
@@ -124,7 +131,7 @@ preparer_t1t2 :-
 usage(Texte) :-
     Texte = "usage : swipl oedipamaas/socle/commande.pl --base BASE (--texte T [--langue fr|en] | --entree E.jsonl --sortie S.jsonl)
          [--genre G] [--raisonneur noyau|historique-t1t2] [--k historique|DOSSIER [--k-convention d30] [--k-essai]]
-         [--budget N] [--delai-ms N] [--diagnostic] [--stanza DOSSIER]
+         [--budget N] [--delai-ms N] [--diagnostic] [--stanza DOSSIER] [--preference historique|rang_traduction_cumule]
        swipl oedipamaas/socle/commande.pl --aide | --version
   --base BASE          le dossier de la base compilée (obligatoire)
   --texte T            un seul document ; sa ligne de sortie va sur la sortie standard (--langue fr par défaut)
@@ -143,12 +150,20 @@ usage(Texte) :-
                        calculé : le document est incomplet (complet: false, interruption), ses codes gardent leur complet.
                        La garde dure vaut 2 * délai + 5000 ms : au-delà, le document est en erreur delai_depasse, sans code.
                        Sur la baseline historique, le délai est une interruption dure (erreur delai_depasse).
+  --preference P       la politique de préférence entre preuves admissibles, pour tout le lot : historique (par défaut : l'ordre
+                       d'avant, inchangé) ou rang_traduction_cumule (à coût égal, le sens témoin de plus petit rang WordNet de la
+                       traduction ; docs/POLITIQUE_PREFERENCE.md). En calcul complet et sous budget seul, ni l'une ni l'autre ne
+                       change un statut ni une classe ; ce que le vérificateur accepte et l'exploitabilité non plus, sous réserve
+                       que le vérificateur accepte toute combinaison compatible (observé, test T6, non démontré). SOUS DÉLAI (--delai-ms : la commande en a
+                       toujours un, 30 s par défaut) rien n'est garanti : une politique change le moment où l'échéance tombe, donc
+                       un code peut passer entre complet et incomplet (§ 6.3 du document). Elle demande l'index BASE/rangs_sens.pl (refus index_perime, code 2, s'il manque
+                       ou s'il n'est pas celui du code chargé). Le noyau seulement. versions.preference la dit
   --diagnostic         ajoute au document la liste des notations sans condition suffisante (sans_suffisante)
   --stanza DOSSIER     le dossier des modèles de Stanza (OEDIPAMAAS_ANALYSEUR=stanza ; aussi OEDIPAMAAS_STANZA)
   --aide, --version    cette aide ; les versions
   code de sortie : 0 ; 1 si un document est en erreur_interne ou sortie_non_conforme ; 2 pour une erreur d'usage\n".
 
-options_avec_valeur([base, entree, sortie, texte, langue, genre, raisonneur, budget, 'delai-ms', stanza, k, 'k-convention']).
+options_avec_valeur([base, entree, sortie, texte, langue, genre, raisonneur, budget, 'delai-ms', stanza, k, 'k-convention', preference]).
 options_booleennes([diagnostic, aide, version, 'k-essai']).
 
 % analyser_argv(+Argv, -Opts) : un dict ; une option inconnue, sans valeur ou invalide lève usage(format(Fmt, Args))
@@ -199,7 +214,22 @@ valider_options(O) :-
     ( get_dict(langue, O, L), \+ memberchk(L, [fr, en]) -> throw(usage(format("--langue : fr ou en (reçu : ~w)", [L]))) ; true ),
     ( get_dict(genre, O, G), genres(Gs), \+ memberchk(G, Gs)
     -> throw(usage(format("--genre : ~w (reçu : ~w)", [Gs, G]))) ; true ),
+    valider_options_preference(O),
     valider_options_k(O).
+
+% la politique de préférence : une politique enregistrée (preference.pl) ; le noyau seulement (la baseline n'a pas de préférence)
+valider_options_preference(O) :-
+    (   get_dict(preference, O, P)
+    ->  (   preference:politique_connue(P) -> true
+        ;   findall(N, preference:politique(N, _, _), Ns0), sort(Ns0, Ns),
+            throw(usage(format("--preference : ~w (reçu : ~w)", [Ns, P])))
+        ),
+        (   get_dict(raisonneur, O, 'historique-t1t2')
+        ->  throw(usage(format("--preference ne vaut que pour le noyau : la baseline n'a pas de préférence entre preuves", [])))
+        ;   true
+        )
+    ;   true
+    ).
 
 % le K : historique, ou un dossier existant ; la convention D30 et l'essai se disent avec le bon K (aucune option sans effet)
 valider_options_k(O) :-
@@ -270,12 +300,30 @@ executer(Opts, Code) :-
     % le K du noyau, choisi et chargé d'abord : un K refusé (non chargeable, ou d'essai sans --k-essai) est une erreur d'usage
     % (code 2), avant tout document
     ( Raisonneur == noyau -> choisir_k(Opts, KInfo) ; KInfo = aucun ),
-    Ctx = ctx{base: Base, raisonneur: Raisonneur, genre: G, budget: Budget, delai: Delai, diagnostic: Diag, k: KInfo},
-    catch(catch(lancer(Mode, L, Ctx, Code),
+    ( get_dict(preference, Opts, Pref) -> true ; Pref = historique ),
+    catch(catch(( preparer_la_preference(Raisonneur, Pref, Base, PrefDesc),
+                  Ctx = ctx{base: Base, raisonneur: Raisonneur, genre: G, budget: Budget, delai: Delai, diagnostic: Diag, k: KInfo,
+                            preference: Pref, preference_desc: PrefDesc},
+                  lancer(Mode, L, Ctx, Code) ),
                 error(existence_error(reglage, Nom), _),
                 echec_d_usage("le réglage ~w est requis (--stanza DOSSIER)", [Nom])),
           error(index_perime(_, TexteRefus), _),
           echec_nomme(index_perime, "~s", [TexteRefus])).
+
+% la politique de préférence, préparée une fois, avant le premier document et hors délai (docs/POLITIQUE_PREFERENCE.md, §§ 4.3 et 7.7) :
+% historique ne lit rien ; une politique à index charge et contrôle le sien (refus index_perime, code 2 : jamais un repli). La baseline
+% n'a pas de politique (aucune description). Une dérogation acceptée (OEDIPAMAAS_INDEX_PERIME=accepter) marque aussi
+% versions.reglages.index_perime (reglages/2), comme pour la chaîne des requêtes.
+preparer_la_preference(historique, _, _, aucune) :- !.          % la baseline : aucune politique
+preparer_la_preference(noyau, Pref, Base, Desc) :-
+    nb_setval(index_rangs_perime, aucun),
+    catch(controler_registre, error(Er, _), echec_nomme(registre_de_politiques_modifie, "~q", [Er])),
+    catch(preparer_politique(Pref, Base, Desc), Err,
+          (   Err = error(E, _), texte_du_refus_d_en_tete(E, Texte)
+          ->  echec_nomme(index_rangs_refuse, "~s", [Texte])
+          ;   throw(Err)
+          )),
+    (   is_dict(Desc.index), get_dict(perime, Desc.index, Marque) -> nb_setval(index_rangs_perime, Marque) ; true ).
 
 % --- Le K du noyau -------------------------------------------------------------------------------------------------------------
 %
@@ -317,7 +365,8 @@ charger_k_compile(Dossier, Opts, DirK, k{module: connaissances_k, version: Versi
 lancer(texte(T), L, Ctx, Code) :-
     atom_string(T, S),
     Item = item(1, ok(_{id: "texte", texte: S, langue: L, genre: Ctx.genre, options: _{}})),
-    traiter(Ctx, [Item], _, [Ligne-_], _),
+    preparer(Ctx, [Item], Vs, _, Prep),
+    une_ligne(Prep, Ctx, Vs, Item, Ligne-_),
     ecrire_ligne(current_output, Ligne),
     code_de_sortie([Ligne], Code).
 lancer(lot(E, S), _, Ctx, Code) :-
@@ -326,19 +375,63 @@ lancer(lot(E, S), _, Ctx, Code) :-
     ->  true
     ;   echec_d_usage("--entree : fichier illisible : ~w", [E])
     ),
-    traiter(Ctx, Items, Vs, Lignes, Chargement),
-    setup_call_cleanup(open(S, write, Out, [encoding(utf8)]),
-                       forall(member(Ligne-_, Lignes), ecrire_ligne(Out, Ligne)), close(Out)),
+    preparer(Ctx, Items, Vs, Chargement, Prep),
+    % chaque ligne est écrite puis vidée dès qu'elle est établie (flux) : rien de ce qui grossit avec le nombre de documents ne garde
+    % les lignes ; le manifeste se calcule sur les comptes cumulés (compte_initial/1, compter_ligne/4)
+    % les lignes vont dans S.partiel (même dossier que S : le renommage est atomique), un fichier écrasé au démarrage ; S n'est remplacé
+    % qu'à la fin normale du lot. Sur une exception en plein lot, S et le manifeste d'un lancement précédent restent intacts et
+    % cohérents entre eux (comme avant le flux), et S.partiel reste sur le disque pour le diagnostic
+    compte_initial(C0),
+    atom_concat(S, '.partiel', Partiel),
+    setup_call_cleanup(open(Partiel, write, Out, [encoding(utf8)]),
+                       parcourir(Ctx, Vs, Prep, Items, ecrire_et_compter(Out), C0, Compte),
+                       close(Out)),
+    rename_file(Partiel, S),
     get_time(T1), Duree is T1 - T0,
-    manifeste_du_lot(Ctx, Vs, E, S, Lignes, Vides, Chargement, Duree, M),
+    manifeste_du_lot(Ctx, Vs, E, S, Compte, Vides, Chargement, Duree, M),
     file_name_extension(Racine, _, S), atom_concat(Racine, '.manifeste.json', FM),
     verifier_manifeste(M),
     setup_call_cleanup(open(FM, write, Mo, [encoding(utf8)]), json_write_dict(Mo, M, [width(80)]), close(Mo)),
-    length(Lignes, N), aggregate_all(count, ( member(L0-_, Lignes), get_dict(erreur, L0, Er), Er \== null ), Ne),
+    N = Compte.documents, Ne = Compte.erreurs,
     Ms is round(1000 * Duree / max(1, N)),
     json_write_dict(current_output, _{documents: N, erreurs: Ne, incomplets: M.incomplets, ms_par_document: Ms,
                                        chargement_ms: M.couts_ms.chargement}, [width(0)]), nl,
-    findall(Ligne, member(Ligne-_, Lignes), Ls), code_de_sortie(Ls, Code).
+    Code = Compte.code.
+
+% ecrire_et_compter(+Out, +Ligne-Mesures, +Compte0, -Compte) : la ligne est écrite et vidée, puis comptée (elle n'est pas gardée)
+ecrire_et_compter(Out, Ligne-Mes, C0, C) :-
+    ecrire_ligne(Out, Ligne), flush_output(Out),
+    compter_ligne(Ligne, Mes, C0, C).
+
+% Le compte du lot (les seules choses que le manifeste et le résumé lisent des lignes) : documents, erreurs, incomplets, codes par
+% statut, couts (par phase, la liste des valeurs mesurées : les agrégats de phase en ont besoin, médiane comprise : un petit nombre par
+% document, jamais une ligne), langues des documents, code de sortie, sans_appui (les codes écrits d'usage appui_lexical_direct sans appui
+% lexical, protocole 1.2), omis (la liste des classe-somme des omis par classe, des documents qui ont l'option usages ; omis_de_ligne/3).
+compte_initial(compte{documents: 0, erreurs: 0, incomplets: 0, statuts: [], couts: Cs, langues: [], code: 0, sans_appui: 0, omis: []}) :-
+    findall(P-[], ( phases_couts(Phs), member(P, Phs) ), Cs).
+
+compter_ligne(L, Mes, C0, C) :-
+    N is C0.documents + 1,
+    (   get_dict(erreur, L, E), E \== null -> Ne is C0.erreurs + 1 ; Ne = C0.erreurs ),
+    % incomplet : tout document interrompu, par le budget ou par le délai (la garde dure y compte, parmi les erreurs aussi)
+    (   get_dict(interruption, L, I), I \== null -> Ni is C0.incomplets + 1 ; Ni = C0.incomplets ),
+    findall(S, ( get_dict(codes, L, Cs), is_list(Cs), member(Co, Cs), S0 = Co.satisfaction.statut, atom_string(S, S0) ), Ss),
+    foldl(ajouter_statut, Ss, C0.statuts, Sts),
+    maplist(ajouter_couts(L, Mes), C0.couts, Couts),
+    (   get_dict(versions, L, Vl), get_dict(langues, Vl, Lg), is_dict(Lg), get_dict(texte, Lg, La)
+    ->  sort([La|C0.langues], Las) ; Las = C0.langues ),
+    code_de_sortie([L], Cd), Code is max(C0.code, Cd),
+    aggregate_all(count, ( get_dict(codes, L, Cs2), is_list(Cs2), member(C2, Cs2), get_dict(usage, C2, U2), usage_sans_appui_lexical(U2) ), Sa1),
+    Sa is C0.sans_appui + Sa1,
+    omis_de_ligne(L, C0.omis, Omis),
+    C = C0.put(_{documents: N, erreurs: Ne, incomplets: Ni, statuts: Sts, couts: Couts, langues: Las, code: Code, sans_appui: Sa, omis: Omis}).
+
+ajouter_statut(S, Ps0, Ps) :-
+    (   select(S-N0, Ps0, Ps1) -> N is N0 + 1, Ps = [S-N|Ps1] ; Ps = [S-1|Ps0] ).
+
+% les valeurs de la phase des documents mesurés (les documents sans erreur)
+ajouter_couts(L, Mes, P-Vs0, P-Vs) :-
+    (   Mes = m(Couts, _), get_dict(erreur, L, null), get_dict(P, Couts, V), number(V) -> Vs = [V|Vs0] ; Vs = Vs0 ).
 
 verifier_manifeste(M) :-
     atom_json_dict_ecrit(M, M1), valider_manifeste(M1, Es),
@@ -374,17 +467,30 @@ message_texte(E, M) :- message_to_codes(E, M).
 
 % --- Le traitement des documents ---------------------------------------------------------------------------------------
 
-% traiter(+Ctx, +Items, -Versions, -Lignes, -ChargementMs) : Lignes : [Dict-Mesures], une par item, dans l'ordre
-traiter(Ctx, Items, Vs, Lignes, ChargementMs) :-
+% preparer(+Ctx, +Items, -Versions, -ChargementMs, -Prep) : charge le chemin (base, K, politique), puis fait ce qui se fait une fois pour
+% tout le lot (l'analyse de chaque langue) ; Prep sert à parcourir/7
+preparer(Ctx, Items, Vs, ChargementMs, Prep) :-
     findall(Doc, member(item(_, ok(Doc)), Items), Valides),
     findall(L, ( member(D, Valides), get_dict(langue, D, L) ), Ls0), sort(Ls0, Langues),
     (   Valides == [] -> ChargementMs = 0.0
     ;   mesure_mur(charger_chemin(Ctx, Langues), ChargementMs)
     ),
     versions_du_chemin(Ctx, Vs, V0),
-    (   Ctx.raisonneur == noyau -> traiter_noyau(Ctx, Vs, Items, Lignes)
-    ;   traiter_historique(Ctx, Vs, V0, Items, Lignes)
+    (   Ctx.raisonneur == noyau -> preparer_noyau(Items, Prep)
+    ;   preparer_historique(Items, V0, Prep)
     ).
+
+% parcourir(+Ctx, +Vs, +Prep, +Items, +Pour, +E0, -E) : la ligne de chaque item, dans l'ordre, est donnée à Pour au moment où elle est établie :
+% call(Pour, Ligne-Mesures, E0, E1), en fil d'état ; aucune liste de lignes n'est construite. Un item en erreur donne sa ligne comme les autres.
+parcourir(_, _, _, [], _, E, E).
+parcourir(Ctx, Vs, Prep, [Item|Items], Pour, E0, E) :-
+    une_ligne(Prep, Ctx, Vs, Item, Ligne-Mes),
+    call(Pour, Ligne-Mes, E0, E1),
+    parcourir(Ctx, Vs, Prep, Items, Pour, E1, E).
+
+% (la préparation en premier argument : l'indexation rend l'appel déterministe, aucun point de choix ne retient les piles d'un document)
+une_ligne(noyau(Analyses), Ctx, Vs, Item, L) :- ligne_noyau(Ctx, Vs, Analyses, Item, L).
+une_ligne(historique(Vold, ParLangue, Tr), Ctx, Vs, Item, L) :- ligne_historique(Ctx, Vs, Vold, ParLangue, Tr, Item, L).
 
 charger_chemin(Ctx, Langues) :-
     (   Ctx.raisonneur == noyau -> charger_noyau(Ctx.base, Langues, Ctx.k)
@@ -733,9 +839,10 @@ versions_du_chemin(Ctx, Vs, V0) :-
         format(string(Bn), "~s ; requetes ~s", [V0.base, Rn.requetes]),
         % protocole 1.1 : k (la version de K, empreinte comprise), k_mode (le mode, ses options, son usage), langues (par document :
         % ici null, la langue du texte et celle des requêtes sont dites par chaque document, traiter_un_noyau/6)
+        % protocole 1.1 : preference (facultatif ; docs/POLITIQUE_PREFERENCE.md, § 5) : la politique, sa version et son index
         Vs = _{moteur: V0.moteur, noyau: Vn, regles: Rn.regles, base: Bn, k: KI.version,
                k_mode: _{mode: KI.mode, options: KI.options, usage: KI.usage}, langues: null,
-               analyseur: V0.analyseur, reglages: Rg}
+               analyseur: V0.analyseur, reglages: Rg, preference: Ctx.preference_desc}
     ;   Vs = _{moteur: V0.moteur, noyau: null, regles: V0.regles, base: V0.base, k: null, k_mode: null, langues: null,
                analyseur: V0.analyseur, reglages: Rg}
     ).
@@ -758,8 +865,12 @@ reglages(Ctx, Reglages) :-
     ->  atomic_list_concat(As, ',', V), maplist([A, S]>>atom_string(A, S), As, Surete)
     ;   Surete = []
     ),
-    % l'index accepté par dérogation (OEDIPAMAAS_INDEX_PERIME=accepter) marque chaque résultat ; absent sinon (champ facultatif)
-    (   nb_current(index_perime, Marque), Marque \== aucun -> Reglages = R0.put(index_perime, Marque) ; Reglages = R0 ).
+    % l'index accepté par dérogation (OEDIPAMAAS_INDEX_PERIME=accepter) marque chaque résultat ; absent sinon (champ facultatif) :
+    % la chaîne des requêtes et l'index des rangs (la politique de préférence), réunis
+    findall(M, ( member(Cle, [index_perime, index_rangs_perime]), nb_current(Cle, M), M \== aucun ), Marques),
+    (   Marques == [] -> Reglages = R0
+    ;   atomic_list_concat(Marques, ' ; ', Marque0), atom_string(Marque0, Marque), Reglages = R0.put(index_perime, Marque)
+    ).
 
 % les règles du chemin du noyau : l'empreinte des sources du lecteur, du noyau, du vérificateur et de la commande, et celle
 % de l'index des requêtes compilées de la base (qui n'a pas de manifeste)
@@ -781,9 +892,8 @@ regles_noyau(Base, _{regles: Regles, requetes: Req}) :-
 
 % --- Le chemin du noyau ------------------------------------------------------------------------------------------------
 
-traiter_noyau(Ctx, Vs, Items, Lignes) :-
-    lecture_par_langue(Items, Analyses),
-    maplist(ligne_noyau(Ctx, Vs, Analyses), Items, Lignes).
+preparer_noyau(Items, noyau(Analyses)) :-
+    lecture_par_langue(Items, Analyses).
 
 % l'analyseur, une fois par langue pour tout le lot : N-analyse(Phrases, MsParDocument) ou N-erreur(Message)
 lecture_par_langue(Items, Analyses) :-
@@ -847,7 +957,7 @@ diagnostic_du_document(Ctx, Doc, D) :- ( get_dict(diagnostic, Doc.options, D0) -
 mapmap_ms(Ps, Dict) :- findall(K-V, ( member(K-S, Ps), en_ms(S, V) ), Vs), dict_pairs(Dict, couts, Vs).
 
 % la ligne d'un document d'après le résultat du calcul
-document_du_calcul(_, Vs, Doc, ok(Codes, Ecartes, SansSuff, Complet, Cause, Phase, Avant), _, _, Couts, Diag, L) :- !,
+document_du_calcul(_, Vs, Doc, ok(Codes0, Ecartes, SansSuff, Complet, Cause, Phase, Avant), _, _, Couts, Diag, L) :- !,
     qualification_du_noyau(Q),
     % un document interrompu n'a pas pu calculer toutes ses listes : ecartes et diagnostic.sans_suffisante valent null, et non
     % [] (5e précision) ; ses codes sont ceux qu'il a calculés, chacun avec son complet
@@ -857,20 +967,43 @@ document_du_calcul(_, Vs, Doc, ok(Codes, Ecartes, SansSuff, Complet, Cause, Phas
         Ss = null
     ),
     diagnostic_de_sortie(Diag, Ss, Avant, Dg),
+    usages_du_document(Doc, Codes0, Codes, Filtres),
     enveloppe(Doc.id, "noyau-0.4", Q, Vs,
               _{complet: Complet, interruption: Int, codes: Codes, ecartes: Ec, diagnostic: Dg,
-                couts_ms: Couts, erreur: null}, L).
+                couts_ms: Couts, erreur: null}.put(Filtres), L).
 document_du_calcul(_, Vs, Doc, interrompu(Phase), _, _, Couts, Diag, L) :- !,
     qualification_du_noyau(Q),
     atom_string(Phase, PhaseS),
     % ce que le document n'a pas pu calculer est null, et non [] (5e précision) ; aucune preuve n'a pu être trouvée avant : []
     diagnostic_de_sortie(Diag, null, [], Diagnostic),
+    usages_du_document(Doc, [], Codes, Filtres),
     enveloppe(Doc.id, "noyau-0.4", Q, Vs,
-              _{complet: false, interruption: _{cause: "delai", phase: PhaseS}, codes: [], ecartes: null,
-                diagnostic: Diagnostic, couts_ms: Couts, erreur: null}, L).
+              _{complet: false, interruption: _{cause: "delai", phase: PhaseS}, codes: Codes, ecartes: null,
+                diagnostic: Diagnostic, couts_ms: Couts, erreur: null}.put(Filtres), L).
 document_du_calcul(Ctx, Vs, Doc, Res, Delai, PhaseCourante, _, _, L) :-
     erreur_du_calcul(Res, Delai, PhaseCourante, Code, Champ, Msg, Int),
     ligne_en_erreur(Ctx, Vs, Doc.id, Code, Champ, Msg, Int, L).
+
+% les usages (protocole 1.2 ; docs/USAGES_SORTIE.md, § 4) : l'option `usages` du document est la liste des classes écrites ; les codes d'une
+% autre classe ne sont pas écrits, et le document le dit (usages_filtres : {retenus, omis : {classe: n}}), présent dès que l'option est
+% donnée : aucun filtrage silencieux. L'ordre des codes écrits est celui des codes calculés. Sans l'option, tous les codes sont écrits et
+% aucun champ n'est ajouté. Le filtre ne touche ni le noyau, ni le vérificateur, ni K : il ne lit que `usage.classe` des codes déjà
+% traduits (une classe inconnue d'un code est une erreur, jamais un repli).
+usages_du_document(Doc, Codes, Ecrits, Filtres) :-
+    (   get_dict(options, Doc, Opts), get_dict(usages, Opts, Us)
+    ->  usages_de_sortie(Tous),
+        maplist(classe_d_usage_du_code(Tous), Codes, Classes),
+        findall(C, ( nth1(I, Codes, C), nth1(I, Classes, A), memberchk(A, Us) ), Ecrits),
+        findall(A-N, ( member(A, Tous), \+ memberchk(A, Us), aggregate_all(count, member(A, Classes), N) ), Omis),
+        dict_pairs(OmisD, omis, Omis),
+        maplist(classe_en_chaine, Us, Retenus),
+        Filtres = _{usages_filtres: _{retenus: Retenus, omis: OmisD}}
+    ;   Ecrits = Codes, Filtres = _{}
+    ).
+classe_en_chaine(A, S) :- atom_string(A, S).
+classe_d_usage_du_code(Tous, Code, Classe) :-
+    get_dict(usage, Code, U), get_dict(classe, U, S), atom_string(Classe, S),
+    (   memberchk(Classe, Tous) -> true ; domain_error(usage_du_code, Classe) ).
 
 % diagnostic (protocole 1.1) : {sans_suffisante, preuves_avant_interruption}. sans_suffisante : la liste, ou null (document
 % interrompu : non calculée) ; preuves_avant_interruption (NOYAU 0.4, Q3) : [] pour un document complet, ou sans preuve trouvée avant
@@ -911,7 +1044,7 @@ calcul_noyau_(Ctx, Doc, Phrases, Budget, Delai, _, Res) :-
     ;   Err \== [] -> term_string(Err, ES), Res = echec(assertions_invalides, ES)
     ;   nb_getval(delai_echeance, Echeance),           % le délai doux : l'échéance absolue du document, transmise au noyau
         K = Ctx.k,
-        (   codage:coder(L, Fs, indexe, [budget(Budget), echeance(Echeance), k(K.module)], Codes) -> true
+        (   codage:coder(L, Fs, indexe, [budget(Budget), echeance(Echeance), k(K.module), preference(Ctx.preference)], Codes) -> true
         ;   throw(error(echec_du_noyau, _))
         ),
         nb_setval(phase_courante, traduction),
@@ -957,7 +1090,7 @@ preuves_avant_interruption(K, LQ, Codes, Echeance, Avant) :-
 % d'origine est celle de l'ancienne commande, gardée telle quelle dans le champ « historique ». Les documents sont
 % numérotés (un id répété n'est plus confondu avec un autre), et l'id d'origine est remis dans le résultat.
 % La baseline ne rend rien de partiel : delai_ms est une interruption dure (erreur delai_depasse, sans code).
-traiter_historique(Ctx, Vs0, Vold, Items, Lignes) :-
+preparer_historique(Items, Vold, historique(Vold, ParLangue, Tr)) :-
     findall(N-Doc, member(item(N, ok(Doc)), Items), Valides),
     findall(L, ( member(_-D, Valides), get_dict(langue, D, L) ), Ls0), sort(Ls0, Ls),
     findall(Dold, ( member(N-D, Valides), doc_ancien(N, D, Dold) ), Dolds),
@@ -967,8 +1100,7 @@ traiter_historique(Ctx, Vs0, Vold, Items, Lignes) :-
               Part is (T1 - T0) / max(1, Nb) ),
             Tr),
     findall(L-Analyses, member(L-Analyses-_, Tr), ParLangue),
-    installer_mesure_historique,
-    maplist(ligne_historique(Ctx, Vs0, Vold, ParLangue, Tr), Items, Lignes).
+    installer_mesure_historique.
 
 doc_ancien(N, D, Dold) :-
     atom_string(D.langue, L), atom_string(D.genre, G),
@@ -1015,9 +1147,10 @@ ligne_historique(Ctx, Vs, Vold, ParLangue, Tr, item(N, ok(Doc)), Ligne-Mes) :-
         (   get_dict(erreur, Old, EMsg)
         ->  ligne_en_erreur(Ctx, Vs, Id, erreur_historique, null, EMsg, L1a), L1 = L1a.put(historique, Old)
         ;   qualification_baseline(QB),
+            usages_du_document(Doc, [], CodesB, FiltresB),
             enveloppe(Id, "historique-t1t2", QB, Vs,
-                      _{complet: true, interruption: null, codes: [], ecartes: [], diagnostic: null, couts_ms: Couts,
-                        erreur: null, historique: Old}, L1)
+                      _{complet: true, interruption: null, codes: CodesB, ecartes: [], diagnostic: null, couts_ms: Couts,
+                        erreur: null, historique: Old}.put(FiltresB), L1)
         )
     ),
     valider_ligne(Ctx, Vs, L1, Ligne).
@@ -1059,33 +1192,67 @@ ecrire_ligne(Out, L) :- json_write_dict(Out, L, [width(0)]), nl(Out).
 
 % --- Le manifeste du lot -----------------------------------------------------------------------------------------------
 
-manifeste_du_lot(Ctx, Vs, Entree, Sortie, Lignes, Vides, ChargementMs, Duree, M) :-
-    length(Lignes, N),
-    findall(L, member(L-_, Lignes), Ls),
-    aggregate_all(count, ( member(L, Ls), get_dict(erreur, L, E), E \== null ), Ne),
-    % incomplet : tout document interrompu, par le budget ou par le délai (la garde dure y compte, parmi les erreurs aussi)
-    aggregate_all(count, ( member(L, Ls), get_dict(interruption, L, I), I \== null ), Ni),
-    findall(S, ( member(L, Ls), get_dict(codes, L, Cs), is_list(Cs), member(C, Cs), S0 = C.satisfaction.statut, atom_string(S, S0) ), Ss0),
-    msort(Ss0, Ss1), clumped(Ss1, Ss2),
+% manifeste_du_lot(+Ctx, +Vs, +Entree, +Sortie, +Compte, +Vides, +ChargementMs, +Duree, -M) : Compte est le compte cumulé des lignes écrites
+% (compte_initial/1, compter_ligne/4) ; la somme de contrôle est celle des octets du fichier de sortie, lu par blocs
+manifeste_du_lot(Ctx, Vs, Entree, Sortie, Compte, Vides, ChargementMs, Duree, M) :-
+    N = Compte.documents, Ne = Compte.erreurs, Ni = Compte.incomplets,
+    msort(Compte.statuts, Ss2),
     dict_pairs(Comptes, codes, Ss2),
-    findall(P-Agg, ( phases_couts(Phs), member(P, Phs), agregat_phase(P, Lignes, Agg) ), Aggs),
+    findall(P-Agg, ( phases_couts(Phs), member(P, Phs), memberchk(P-Vals, Compte.couts), agregat_phase(Vals, Agg) ), Aggs),
+    % protocole 1.2 : les codes écrits d'usage appui_lexical_direct dont aucune preuve acceptée n'a d'appui lexical (la raison de leur usage
+    % le dit) ; et la somme de leurs omis par classe (codes_omis_par_usage : {} si aucun document du lot n'a l'option usages) : l'un et l'autre
+    % sont cumulés ligne par ligne (compter_ligne/4), jamais relus sur une liste de lignes
+    SansAppui = Compte.sans_appui,
+    omis_en_dict(Compte.omis, OmisLot),
     dict_pairs(Couts0, couts, Aggs), Couts = Couts0.put(chargement, ChargementMs),
-    read_file_to_string(Sortie, Out, [encoding(utf8)]), crypto_data_hash(Out, H, [algorithm(sha256)]),
+    sha256_du_fichier(Sortie, H),
     version_protocole(P0),
     ( Ctx.raisonneur == noyau -> Rn = "noyau-0.4" ; Rn = "historique-t1t2" ),
     atom_string(Entree, ES),
     % protocole 1.1 : les langues des documents du lot (texte, requêtes) ; la baseline n'en a pas (null)
     (   Ctx.raisonneur == noyau
-    ->  findall(La, ( member(Li-_, Lignes), get_dict(versions, Li, Vl), get_dict(langues, Vl, Lg), is_dict(Lg), get_dict(texte, Lg, La) ), Las0),
-        sort(Las0, Las), Vm = Vs.put(langues, _{texte: Las, requete: Las})
+    ->  Las = Compte.langues, Vm = Vs.put(langues, _{texte: Las, requete: Las})
     ;   Vm = Vs
     ),
     M = _{protocole: P0, raisonneur: Rn, versions: Vm, entree: ES, documents: N, erreurs: Ne, incomplets: Ni,
-          lignes_vides: Vides, codes: Comptes, duree_s: Duree, couts_ms: Couts, sha256_sortie: H}.
+          lignes_vides: Vides, codes: Comptes, duree_s: Duree, couts_ms: Couts, sha256_sortie: H,
+          codes_appui_lexical_direct_sans_appui_lexical: SansAppui}.put(OmisLot).
 
-% les agrégats d'une phase sur les documents mesurés (les documents sans erreur) : somme, moyenne, médiane, max
-agregat_phase(P, Lignes, Agg) :-
-    findall(V, ( member(L-m(Couts, _), Lignes), get_dict(erreur, L, null), get_dict(P, Couts, V), number(V) ), Vs0),
+% omis_du_lot(+Lignes, -Dict) : _{codes_omis_par_usage: {classe: n}}, toujours écrit : la somme des `omis` des documents du lot, une clé par
+% classe non retenue dans au moins un document (sa valeur peut être 0), dans l'ordre de présentation ; {} si aucun document du lot n'a
+% l'option usages (USAGES_SORTIE § 4, précisé le 14/12). Le lot en flux cumule ligne par ligne (omis_de_ligne/3) : cette forme sur une liste
+% de lignes est la même somme, pour les tests et les petites listes ; le manifeste lit le cumul (omis_en_dict/2).
+omis_du_lot(Ls, Dict) :- foldl(omis_de_ligne, Ls, [], Acc), omis_en_dict(Acc, Dict).
+
+% omis_de_ligne(+Ligne, +Acc0, -Acc) : Acc est une liste classe-somme (les classes de usages_de_sortie/1 dont au moins un document a une valeur) ;
+% la ligne qui n'a pas usages_filtres.omis ne change rien
+omis_de_ligne(L, Acc0, Acc) :-
+    (   get_dict(usages_filtres, L, F), get_dict(omis, F, O)
+    ->  usages_de_sortie(Tous), foldl(omis_de_classe(O), Tous, Acc0, Acc)
+    ;   Acc = Acc0
+    ).
+omis_de_classe(O, A, Acc0, Acc) :-
+    (   get_dict(A, O, V)
+    ->  (   select(A-N0, Acc0, Acc1) -> N is N0 + V, Acc = [A-N|Acc1] ; Acc = [A-V|Acc0] )
+    ;   Acc = Acc0
+    ).
+omis_en_dict(Acc, _{codes_omis_par_usage: Somme}) :-
+    usages_de_sortie(Tous),
+    findall(A-N, ( member(A, Tous), memberchk(A-N, Acc) ), Ps),
+    dict_pairs(Somme, omis, Ps).
+
+% le sha256 des octets du fichier, lu par blocs (la sortie d'un lot ne tient pas en mémoire) ; le même que celui du texte relu en UTF-8
+sha256_du_fichier(Fichier, H) :-
+    crypto_context_new(C0, [algorithm(sha256), encoding(octet)]),
+    setup_call_cleanup(open(Fichier, read, In, [type(binary)]), hacher_flux(In, C0, C), close(In)),
+    crypto_context_hash(C, H).
+hacher_flux(In, C0, C) :-
+    (   at_end_of_stream(In) -> C = C0
+    ;   read_pending_codes(In, Octets, []), crypto_data_context(Octets, C0, C1), hacher_flux(In, C1, C)
+    ).
+
+% les agrégats d'une phase sur les valeurs des documents mesurés (les documents sans erreur) : somme, moyenne, médiane, max
+agregat_phase(Vs0, Agg) :-
     (   Vs0 == [] -> Agg = null
     ;   msort(Vs0, Vs), sum_list(Vs, Somme), length(Vs, N), Moy is Somme / N,
         mediane(Vs, N, Med), last(Vs, Max),

@@ -70,7 +70,7 @@ verifier_c3(Termes, Violations) :-
 %   Pour tout autre terme, appeler verifier_c3/2.
 verifier_c3_termes_lus(Termes, Violations) :-
     charger_db(Termes),
-    findall(V, ( c3(V) ; modes(V) ; k1(V) ; k3(V) ; k4(V) ; k6(V) ; x1(V) ; x2(V) ), Vs0), sort(Vs0, Violations).
+    findall(V, ( c3(V) ; modes(V) ; k1(V) ; k3(V) ; k4(V) ; k5(V) ; k6(V) ; c3_designe(V) ; x1(V) ; x2(V) ), Vs0), sort(Vs0, Violations).
 
 option_(Opt, Opts, Defaut) :- ( memberchk(Opt, Opts) -> true ; Opt =.. [_, Defaut] ).
 
@@ -88,8 +88,8 @@ verifier_schema(Termes) :-
 % centaines de milliers de clauses de plus. Un test (tests/plunit/test_k_echelle.pl) compare cette liste aux t(foncteur(...)) du source.
 foncteurs_interroges([ ressource/6, licence/5, fichier/5, entree/6, cle/5, concept/5, alignement/10, relation/6, vote/6,
                        qualification/5, jugement/10, postulat/6, k_nomme/6, mode_k/1, mot_retenu_k/5,
-                       inclusion_k/5, lexicalisation_k/7, hierarchie_documentaire_k/4, alias_k/5, distincts_k/5,
-                       distinction_individus_k/5, fondement_k/2, ouvert_k/6, exhaustif_k/4, lexique_partiel_k/1,
+                       inclusion_k/5, lexicalisation_k/7, hierarchie_documentaire_k/4, alias_k/5, distincts_k/5, designe_k/4, individu_k/3,
+                       distinction_individus_k/5, fondement_k/2, ouvert_k/6, exhaustif_k/4, exhaustif_designe_k/3, lexique_partiel_k/1,
                        perimetre_restreint_k/1 ]).
 
 :- dynamic valider_db:hyper_ab/3.
@@ -116,7 +116,7 @@ t(P) :- call(valider_db:P).
 % --- les règles ---------------------------------------------------------------------------------------------------------
 regle(Hist, Decl, Diff, V) :-
     (   r1(V) ; r2(Decl, V) ; id1(V) ; id2(V) ; id3(V) ; a1(V) ; a2(V) ; v1(V) ; v2(V)
-    ;   q1(V) ; q2(V) ; p1(V) ; j1(Hist, V) ; n1(V) ; n2(V) ; n3(V) ; c1(V) ; c3(V) ; modes(V) ; k1(V) ; k3(V) ; k4(V) ; k6(V) ; x1(V) ; x2(V) ; e1(V) ; e2(V)
+    ;   q1(V) ; q2(V) ; p1(V) ; j1(Hist, V) ; n1(V) ; n2(V) ; n3(V) ; c1(V) ; c3(V) ; modes(V) ; k1(V) ; k3(V) ; k4(V) ; k5(V) ; k6(V) ; c3_designe(V) ; x1(V) ; x2(V) ; e1(V) ; e2(V)
     ;   l1(Diff, V)
     ).
 
@@ -439,12 +439,12 @@ incoherent(lexicalisation_k, lexicalisation_k(C, Cat, Cle, _, L, Rel, _), Rel, D
     ).
 incoherent(hierarchie_documentaire_k, hierarchie_documentaire_k(E, P, Rel, _), Rel, relation_de_hierarchie_documentaire_attendue) :-
     \+ t(relation(Rel, hierarchie_documentaire, [E, P, _], lecture, ressource_externe, _)).
-incoherent(alias_k, alias_k(_, _, _, Rel, _), Rel, relation_d_alias_attendue) :-
-    \+ t(relation(Rel, alias, _, _, _, _)).
-incoherent(distincts_k, distincts_k(_, _, _, Rel, _), Rel, relation_de_distinction_attendue) :-
-    \+ t(relation(Rel, distinction, _, _, _, _)).
-incoherent(distinction_individus_k, distinction_individus_k(_, _, _, Rel, _), Rel, relation_de_distinction_attendue) :-
-    \+ t(relation(Rel, distinction, _, _, _, _)).
+incoherent(alias_k, alias_k(I1, I2, _, Rel, _), Rel, relation_d_alias_attendue) :-
+    \+ t(relation(Rel, alias, [I1, I2], _, _, _)).
+incoherent(distincts_k, distincts_k(I1, I2, _, Rel, _), Rel, relation_de_distinction_attendue) :-
+    \+ t(relation(Rel, distinction, [I1, I2], _, _, _)).
+incoherent(distinction_individus_k, distinction_individus_k(I1, I2, _, Rel, _), Rel, relation_de_distinction_attendue) :-
+    \+ t(relation(Rel, distinction, [I1, I2], _, _, _)).
 
 % le domaine de la règle de passage : l'hyperonymie nominale d'une ressource de la famille wordnet, dans sa version déclarée
 domaine_de_la_regle(A, B) :-
@@ -466,6 +466,10 @@ fait_visible_compile(sens(L, Cat, Cle, C)) :- t(lexicalisation_k(C, Cat, Cle, _,
 fait_visible_compile(sens(L, Cat, Cle, ouvert(Id))) :- t(ouvert_k(L, Cat, Cle, Id, _, _)).
 fait_visible_compile(inclus(A, B)) :- t(inclusion_k(A, B, _, _, _)).
 fait_visible_compile(exhaustif(sens(L, Cat, Cle))) :- t(exhaustif_k(L, Cat, Cle, _)).
+fait_visible_compile(exhaustif(designe(L, Cle))) :- t(exhaustif_designe_k(L, Cle, _)).
+fait_visible_compile(designe(L, Cle, I)) :- t(designe_k(L, Cle, I, _)).
+fait_visible_compile(alias(I1, I2)) :- t(alias_k(I1, I2, _, _, _)).
+fait_visible_compile(distincts(I1, I2, Src)) :- t(distincts_k(I1, I2, Src, _, _)).
 
 % INV-K1 : exactement un fondement par fait visible, aucun fondement sans fait, aucune hypothèse en mode attestees_seules
 k1(V) :-
@@ -537,6 +541,37 @@ k4(V) :-
     ;   t(lexicalisation_k(C, Cat, Cle, _, L, _, _)), \+ fondement_certain(sens(L, Cat, Cle, C)) -> Det = sens_visible_non_certain(C)
     ),
     v('INV-K4', primaire, Cle, mot_retenu_et(Det, L, Cat), V).
+% INV-K4 étendu aux désignations (§ 6, arbitrage E) : en `attestees_seules`, une clé (L, Cle) dont un designe est retiré (un individu qui la porte n'a aucun designe_k visible) n'a
+% aucun exhaustif(designe(L, Cle)) visible : la clôture d'une désignation ne vaut pas pour un domaine amputé
+k4(V) :-
+    t(mode_k(attestees_seules)), t(exhaustif_designe_k(L, Cle, _)),
+    t(individu_k(I, _, Cles)), memberchk(Cle, Cles), \+ t(designe_k(L, Cle, I, _)),
+    v('INV-K4', primaire, Cle, exhaustif_designe_visible_et_designe_retire(L, I), V).
+
+% INV-K5 (NOYAU_0_4.md, § 6) : aucun alias certain entre deux individus certainement distincts ; un fait `distincts` certain dont les deux identifiants sont
+% reliés par des alias certains (dans les deux sens, clos) est une violation (la distinction de deux identifiants d'un même individu se contredit)
+k5(V) :-
+    t(distincts_k(I1, I2, Src, _, _)), fondement_certain(distincts(I1, I2, Src)),
+    alias_certains_relies(I1, I2),
+    v('INV-K5', primaire, distincts(I1, I2, Src), extremites_reliees_par_des_alias_certains, V).
+
+alias_certains_relies(A, B) :- ferme_alias_certains([A], [A], Fermeture), memberchk(B, Fermeture), !.
+ferme_alias_certains([], Vus, Vus).
+ferme_alias_certains([X|Q], Vus, F) :-
+    findall(Y, ( voisin_alias_certain(X, Y), \+ memberchk(Y, Vus) ), Ys0), sort(Ys0, Ys),
+    append(Vus, Ys, Vus1), append(Q, Ys, Q1), ferme_alias_certains(Q1, Vus1, F).
+voisin_alias_certain(X, Y) :- t(alias_k(X, Y, _, _, _)), fondement_certain(alias(X, Y)).
+voisin_alias_certain(X, Y) :- t(alias_k(Y, X, _, _, _)), fondement_certain(alias(Y, X)).
+
+% INV-C3 pour designe_k/4 : l'individu est déclaré (individu_k/3), la clé est l'une de ses clés, la langue est traitée par le noyau
+c3_designe(V) :-
+    protocole:langues(Ls),
+    t(designe_k(L, C, I, _)),
+    (   \+ t(individu_k(I, _, _)) -> Det = individu_non_declare
+    ;   \+ ( t(individu_k(I, _, Cs)), memberchk(C, Cs) ) -> Det = cle_non_portee_par_l_individu
+    ;   \+ memberchk(L, Ls) -> Det = langue_non_traitee
+    ),
+    v('INV-C3', primaire, fait(designe_k, designe(L, C, I)), Det, V).
 
 % INV-K6 (point 13 : K:lexique_partiel/1) : lexique_partiel_k(L) n'est déclaré que pour une langue que le noyau traite (protocole:langues/1) ; et, quand la
 % configuration dit son périmètre (perimetre_restreint_k/1), il l'est pour chaque langue traitée si le périmètre est restreint (qu'elle ait ou non des faits dans
@@ -589,6 +624,28 @@ x1(V) :-
         membres_non_attestes(L, Cat, Cle, [M|_]),
         v('INV-X1', primaire, relation(Rel), exhaustivite_attestee_sur_un_membre_non_atteste(L, Cat, Cle, M), V)
     ).
+
+% INV-X1 pour une désignation (§ 6) : un exhaustif(designe(L, Cle)) de fondement `attestee` n'a que des individus de fondement `attestee` ; une relation `exhaustivite_designation` attestée
+% sur une clé qui a un individu non attesté est une violation (le fait n'est pas compilé)
+x1(V) :-
+    (   t(exhaustif_designe_k(L, Cle, _)), t(fondement_k(exhaustif(designe(L, Cle)), attestee(_))),
+        member_non_atteste_designe(L, Cle, I),
+        v('INV-X1', primaire, exhaustif(designe(L, Cle)), membre_non_atteste(I), V)
+    ;   relation_exhaustivite_designation(Rel, L, Cle, _), t(qualification(Rel, attestee, normal, _, _)),
+        member_non_atteste_designe(L, Cle, I),
+        v('INV-X1', primaire, relation(Rel), exhaustivite_designation_attestee_sur_un_membre_non_atteste(L, Cle, I), V)
+    ).
+member_non_atteste_designe(L, Cle, I) :-
+    t(designe_k(L, Cle, I, _)), \+ ( t(fondement_k(designe(L, Cle, I), attestee(_))) ), !.
+relation_exhaustivite_designation(Rel, L, Cle, Liste) :-
+    t(relation(Rel, exhaustivite_designation, [L, Cle, Liste], _, _, _)),
+    \+ t(qualification(Rel, rejetee, _, _, _)).
+% INV-X2 pour une désignation : la liste déclarée égale Dom(L, Cle) compilé
+x2(V) :-
+    relation_exhaustivite_designation(Rel, L, Cle, Liste),
+    findall(I, t(designe_k(L, Cle, I, _)), Is0), sort(Is0, Compile), sort(Liste, Declares),
+    Declares \== Compile,
+    v('INV-X2', primaire, relation(Rel), liste_declaree_differente_designation(L, Cle, declares(Declares), compiles(Compile)), V).
 
 % INV-X2 : la liste déclarée égale l'inventaire compilé ; sinon le fait n'est pas compilé, et la violation est rapportée
 x2(V) :-

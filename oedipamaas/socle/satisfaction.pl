@@ -2,10 +2,20 @@
     §§ 1 à 4, tranche 1).
 
     satisfaire(+K, +Graphe, +Requete, +Options, -Resultat)      Options : [langue_requete(LQ), budget(N), temps(Secondes),
-                                                                 echeance(T), memo(oui|non)]
+                                                                 echeance(T), memo(oui|non), preference(Nom)]
         langue_requete(LQ) est OBLIGATOIRE (NOYAU 0.4, § 3.1) : absente, l'erreur options_invalides(Options). La langue du
                    texte LT est celle de doc(LT, _) du graphe. Il n'y a plus de satisfaire/4 : l'appel de 0.3 n'existe pas
                    pour 0.4 (aucune langue de requête n'est devinée).
+        preference(Nom) : la politique de préférence entre preuves admissibles (docs/POLITIQUE_PREFERENCE.md ; preference.pl), Nom
+                   enregistré dans preference:politique/3 (sinon l'erreur options_invalides). Facultative, une seule ; sans elle :
+                   historique (le rangement d'avant, inchangé ; posé par resoudre/6 et solutions_classees_/6 : un module sans
+                   fait preference/1 est une erreur nommée, politique_non_posee). Elle ne départage que les candidats de MÊME coût
+                   L, au seul point candidats_d_atome/5 ; elle ne crée ni ne retire aucun candidat et ne change ni le statut ni la classe d'une
+                   solution (propositions 1 à 3) ni le budget (proposition 5) EN CALCUL COMPLET et SOUS BUDGET SEUL (ce que le vérificateur accepte et
+                   l'exploitabilité ne changent pas non plus, sous réserve que le vérificateur accepte toute combinaison compatible : OBSERVÉ, T6, non démontré) ; SOUS DÉLAI (échéance,
+                   temps(S) : la commande en a toujours un) rien n'est garanti : le coût de la clé et l'ordre des essais changent le moment
+                   où l'échéance tombe, donc un code peut passer entre complet et incomplet (docs/POLITIQUE_PREFERENCE.md, § 6.3). Une politique à index demande que
+                   preference:preparer_politique/3 ait chargé son index (la commande le fait une fois) ; sinon une erreur, jamais un repli.
         memo(non) : un diagnostic (jamais la production) : aucun mémo des appuis, aucune table de K ; la vue, les preuves et
                    les statuts sont les mêmes (un test le vérifie).
         temps(S) : une limite de temps ; dépassée, le résultat est resultat(incomplet, [temps_depasse], incomplet),
@@ -19,7 +29,9 @@
                    Une requête mal formée reste une erreur (satisfaire/5) ou mal_formee(Erreurs) (satisfaire_lot/5),
                    même en retard.
         K        le module de connaissances 0.4 (docs/NOYAU_0_4.md, § 1) : sens/4, concept/1, sous/2, inclus/2,
-                 exhaustif/1, fondement/2, version/1, cle_de_nom/2, alias/2, distincts_documentes/3
+                 exhaustif/1, fondement/2, version/1, cle_de_nom/2 (candidats seulement), et, tranche 2 (docs/NOYAU_0_4.md, § 6) : designe/3,
+                 alias/2 (sur des IDENTIFIANTS d'individus), distincts/3, exhaustif(designe(L, Cle)) ; chacun avec son fondement/2. Un K qui ne
+                 définit pas designe/3 ou distincts/3 les a vides : aucun individu, donc aucune conclusion par nom sans hypothèse
                  (et, facultatif, retenu/3 : K:retenu(L, Cat, Mot), des sens existent mais ne sont pas visibles ; absent,
                  il se lit comme vide ; correction 9 : le repli mot(L, W) d'un mot retenu n'est pas exhaustif ;
                  et, facultatif, lexique_partiel/1 : K:lexique_partiel(L), dans la langue L un mot sans sens/4 peut avoir des
@@ -83,6 +95,7 @@
 :- use_module(library(heaps)).
 :- use_module(requetes).
 :- use_module(assertions, [valider/2]).
+:- use_module(preference, [politique/3]).
 
 version_noyau('noyau 0.4').
 budget(300000).                  % appuis examinés par requête
@@ -107,10 +120,12 @@ satisfaire_(K, G, Id, F, Opts, R) :-
     ).
 
 % les options : une liste close de langue_requete(L) (une, obligatoire), budget(N), N entier >= 1 ou inf, temps(S), S nombre
-% > 0, echeance(T), T nombre, et memo(oui|non) ; sinon une erreur
+% > 0, echeance(T), T nombre, memo(oui|non) et preference(Nom) (au plus une ; Nom enregistré dans preference:politique/3) ;
+% sinon une erreur
 options_valides(Opts) :-
     (   is_list(Opts), ground(Opts), forall(member(O, Opts), option_valide(O)),
-        aggregate_all(count, member(langue_requete(_), Opts), 1)
+        aggregate_all(count, member(langue_requete(_), Opts), 1),
+        aggregate_all(count, member(preference(_), Opts), NPref), NPref =< 1
     ->  true
     ;   throw(error(options_invalides(Opts), _))
     ).
@@ -119,6 +134,7 @@ option_valide(budget(N)) :- ( N == inf -> true ; integer(N), N >= 1 ).
 option_valide(temps(S)) :- number(S), S > 0.
 option_valide(echeance(T)) :- number(T).
 option_valide(memo(X)) :- memberchk(X, [oui, non]).
+option_valide(preference(Nom)) :- atom(Nom), politique(Nom, _, _), !.
 
 % Options : [langue_requete(L), budget(N), echeance(T), memo(_)] : le budget de chaque requête ; l'échéance (absolue)
 % commune à toutes les requêtes du lot. temps(S), accepté comme avant, n'est pas honoré ici : une limite relative serait
@@ -144,7 +160,7 @@ solutions_classees(K, G, requete(Id, F), Opts, Vue) :-
     avec_session(K, Opts, solutions_classees_(K, G, Id, F, Opts, Vue)).
 solutions_classees_(K, G, Id, F, Opts, Vue) :-
     controler(G, requete(Id, F)),
-    in_temporary_module(M, charger(M, G), ( poser_langues(M, Opts), vue(K, M, F, [budget(inf)], Vue) )).
+    in_temporary_module(M, charger(M, G), ( poser_langues(M, Opts), poser_preference(M, Opts), vue(K, M, F, [budget(inf)], Vue) )).
 
 controler(G, requete(Id, F)) :-
     requetes:bien_formee(requete(Id, F), Es),
@@ -159,7 +175,7 @@ empreinte(G, H) :- msort(G, Gs), variant_sha1(Gs, H).
 
 predicats([entite/3, nom/4, propriete/4, evenement/3, role/3, relation/5, coref/2, distinct/2, nombre/2, polarite/2,
            modalite/2, portee/2, enonciateur/2, alternative/2, passage/3, doc/2, classe/2, empreinte/1, cert/1, compteur/1,
-           limite/1, echeance/1, langues/2, memo_trie/1]).
+           limite/1, echeance/1, langues/2, memo_trie/1, preference/1]).
 
 charger(M, G) :-
     predicats(Ps), forall(member(P, Ps), dynamic(M:P)),
@@ -172,6 +188,12 @@ charger(M, G) :-
 poser_langues(M, Opts) :-
     M:doc(LT, _), memberchk(langue_requete(LQ), Opts),
     retractall(M:langues(_, _)), assertz(M:langues(LT, LQ)).
+
+% la politique de préférence de la requête (option preference(Nom), sinon historique) : fixée pour toute la requête, donc la même
+% pour la certification (certifiable/5) et pour la preuve (preuve/6), qui doivent faire le même choix (docs/POLITIQUE_PREFERENCE.md, § 4.2)
+poser_preference(M, Opts) :-
+    (   memberchk(preference(Nom), Opts) -> true ; Nom = historique ),
+    retractall(M:preference(_)), assertz(M:preference(Nom)).
 
 representant(M, E, R) :- composante(M, [E], [E], C), min_member(R, C).
 composante(_, [], Vus, Vus).
@@ -209,13 +231,13 @@ predicative(M, R) :- M:classe(E, R), present(M, E), !.
 % =================================================================================================================
 
 :- dynamic t_sig/2, t_fond/3, t_pas/3, t_dij/3, t_dij_ok/3, t_reach/3, t_reach_liste/3, t_reach_ok/3, t_sens/3, t_noeuds/3,
-           t_exh/3, t_liens/3, t_classe/3.
+           t_exh/3, t_liens/3, t_classe/3, t_noms/3.
 
 % oublier_tables : vide toutes les tables de session (tous les K)
 oublier_tables :-
     forall(member(T, [t_sig(_, _), t_fond(_, _, _), t_pas(_, _, _), t_dij(_, _, _), t_dij_ok(_, _, _), t_reach(_, _, _),
                       t_reach_liste(_, _, _), t_reach_ok(_, _, _), t_sens(_, _, _), t_noeuds(_, _, _), t_exh(_, _, _),
-                      t_liens(_, _, _), t_classe(_, _, _)]),
+                      t_liens(_, _, _), t_classe(_, _, _), t_noms(_, _, _)]),
            retractall(T)).
 
 % une table n'a de sens que pour l'état de K où elle a été calculée : sa version et la génération de ses prédicats
@@ -238,8 +260,35 @@ signature_de_k(K, Sig) :- signature_k(K, Sig).
 verifier_session(K) :-
     signature_k(K, Sig),
     (   t_sig(K, Sig0), Sig0 == Sig -> true
-    ;   purger_k(K), retractall(t_sig(K, _)), assertz(t_sig(K, Sig))
+    ;   purger_k(K), retractall(t_sig(K, _)),
+        controler_inv_k5(K),                               % une fois par signature de K ; une violation n'enregistre pas la signature : l'erreur se répète
+        controler_inv_x1(K),                               % idem (INV-X1 des désignations)
+        assertz(t_sig(K, Sig))
     ).
+
+% INV-K5 (§ 6, arbitrage F) : aucun alias certain entre deux individus certainement distincts, précondition de K. Un K qui la viole n'est pas utilisé :
+% error(k_invalide(inv_k5(I1, I2)), _), jamais un repli. Un fait distincts/3 certain dont les deux extrémités sont reliées par des alias certains
+% Le témoin est la première paire (I1, I2) dans l'ordre standard des termes (§ 6), non la première dans l'ordre des clauses de K.
+controler_inv_k5(K) :-
+    findall(I1-I2, ( k_defini(K, distincts/3), K:distincts(I1, I2, S), fait_certain(K, [], distincts(I1, I2, S)), alias_mem(K, cert, [], I1, I2) ), Vs0),
+    sort(Vs0, Vs),
+    (   Vs = [A-B|_] -> throw(error(k_invalide(inv_k5(A, B)), _))
+    ;   true
+    ).
+% INV-X1 des désignations (§ 6), précondition de K : un exhaustif(designe(L, Cle)) visible de fondement attestee dont un designe(L, Cle, I) visible n'est pas
+% de fondement attestee rend K invalide : error(k_invalide(inv_x1(L, Cle, I)), _), jamais un repli. Le fondement est celui que K:fondement/2 donne (fondement_de/3,
+% sans fait tenu pour certain : un postulat n'est pas attestee). Le témoin est le premier (L, Cle, I) dans l'ordre standard des termes.
+controler_inv_x1(K) :-
+    findall(t(L, Cle, I), inv_x1_viole(K, L, Cle, I), Vs0),
+    sort(Vs0, Vs),
+    (   Vs = [t(L1, Cle1, I1)|_] -> throw(error(k_invalide(inv_x1(L1, Cle1, I1)), _))
+    ;   true
+    ).
+inv_x1_viole(K, L, Cle, I) :-
+    k_defini(K, exhaustif/1), k_defini(K, designe/3),
+    K:exhaustif(designe(L, Cle)), ground(L-Cle),                  % un schéma non clos (celui de K+, inclusion.pl : toute clé, attesté par construction) ne s'énumère pas
+    fondement_de(K, exhaustif(designe(L, Cle)), attestee(_)),
+    K:designe(L, Cle, I), fondement_de(K, designe(L, Cle, I), F), F \= attestee(_).
 % La signature de K : sa version (lue d'abord : un K paresseux se charge à cet appel), la génération de chaque prédicat de
 % l'interface, et l'ensemble de ses prédicats définis dans le module (nombre et génération la plus récente : toute
 % assertion, toute rétractation, tout rechargement d'un prédicat de K, interface ou auxiliaire, la change ; un prédicat
@@ -247,7 +296,7 @@ verifier_session(K) :-
 signature_k(K, sig(V, Gs, Tous)) :-
     K:version(V),
     findall(N/A-G, ( member(N/A, [sens/4, concept/1, sous/2, inclus/2, exhaustif/1, fondement/2, perimetre/1, retenu/3, lexique_partiel/1, cle_de_nom/2,
-                                  alias/2, distincts_documentes/3]),
+                                  alias/2, designe/3, distincts/3]),
                      functor(H, N, A),
                      ( predicate_property(K:H, last_modified_generation(G0)) -> G = G0 ; G = absent ) ), Gs),
     findall(G, ( current_predicate(_, K:H), \+ predicate_property(K:H, imported_from(_)),
@@ -257,7 +306,7 @@ signature_k(K, sig(V, Gs, Tous)) :-
 % les clés des tables sont K-Fait, K-Rel-A, K-L-Cat-W, K-LT-LQ-Cat-W-T, … : des « - » emboîtés à gauche, K le plus à gauche
 purger_k(K) :-
     forall(member(Tab, [t_fond, t_pas, t_dij, t_dij_ok, t_reach, t_reach_liste, t_reach_ok, t_sens, t_noeuds, t_exh,
-                        t_liens, t_classe]),
+                        t_liens, t_classe, t_noms]),
            (   Fait =.. [Tab, _, Cle, _],
                findall(Fait, ( call(Fait), cle_de_k(K, Cle) ), Fs),
                forall(member(F, Fs), retract(F)) )).
@@ -416,19 +465,23 @@ ensure_dij(K, S0) :-
 % une écriture de table qui n'est jamais interrompue en son milieu : le but de setup de setup_call_cleanup/3 n'est pas
 % interruptible (un signal de call_with_time_limit/2 y est différé) ; la table est écrite entière, ou pas du tout
 ecrire_entiere(But) :- setup_call_cleanup(once(But), true, true).
-dij_calcul(K, S0, Pairs) :-
+dij_calcul(K, S0, Pairs) :- dij_calcul(K, sous, S0, Pairs).
+% Rel : sous (les chemins de sens, § 3.1) | alias (les chaînes de désignation entre identifiants d'individus, § 6)
+dij_calcul(K, Rel, S0, Pairs) :-
     singleton_heap(H0, c(0, 0, [S0]), S0),
-    dij_boucle(K, H0, t, Vus), assoc_to_list(Vus, Pairs).
-dij_boucle(K, H0, Vus0, Vus) :-
+    dij_boucle(K, Rel, H0, t, Vus), assoc_to_list(Vus, Pairs).
+dij_boucle(K, Rel, H0, Vus0, Vus) :-
     (   get_from_heap(H0, c(C, Len, P), N, H1)
-    ->  (   get_assoc(N, Vus0, _) -> dij_boucle(K, H1, Vus0, Vus)
+    ->  (   get_assoc(N, Vus0, _) -> dij_boucle(K, Rel, H1, Vus0, Vus)
         ;   put_assoc(N, Vus0, c(C, Len, P), Vus1),
-            pas_de(K, sous, N, Pas),
+            pas_dij(K, Rel, N, Pas),
             foldl(dij_pousser(Vus1, C, Len, P), Pas, H1, H2),
-            dij_boucle(K, H2, Vus1, Vus)
+            dij_boucle(K, Rel, H2, Vus1, Vus)
         )
     ;   Vus = Vus0
     ).
+pas_dij(K, sous, N, Pas) :- pas_de(K, sous, N, Pas).
+pas_dij(K, alias, N, Pas) :- alias_pas(K, N, Pas).
 dij_pousser(Vus, C, Len, P, p(B, _, Ct), H0, H) :-
     (   get_assoc(B, Vus, _) -> H = H0
     ;   ( Ct == c -> C1 = C ; C1 is C + 1 ), Len1 is Len + 1, append(P, [B], P1), add_to_heap(H0, c(C1, Len1, P1), B, H)
@@ -465,7 +518,154 @@ reach_fermer(K, Mode, P, [X|File], Vus0, Vus) :-
     append(Vus0, Bs, Vus1), append(File, Bs, File1),
     reach_fermer(K, Mode, P, File1, Vus1, Vus).
 pas_admis(tout, _, _, _).
-pas_admis(cert, P, F, C) :- ( C == c -> true ; memberchk(F, P) ).
+% un pas non certain n'est admis que si un des deux faits d'alias qui le portent est promu par P (§ 6 : le pas (A, B) se nomme alias(A, B) ou alias(B, A) ;
+% sous P, l'un ou l'autre, comme la référence et le vérificateur) ; C == c : un des deux est certain
+pas_admis(cert, P, F, C) :-
+    (   C == c -> true
+    ;   memberchk(F, P) -> true
+    ;   F = alias(A, B), memberchk(alias(B, A), P)
+    ).
+
+% =================================================================================================================
+% Les individus et les noms propres (NOYAU 0.4, § 6, tranche 2). nom(X, Ks) est un atome d'IDENTITÉ : « X est un individu
+% que désignent ces clés ». K:cle_de_nom(Nom, C) ne sert qu'à trouver des candidats ; K:designe(L, Cle, I) (dans L, Cle est
+% un nom de l'individu I), K:alias(I1, I2) (deux identifiants d'un même individu ; clos par le noyau : réflexif, symétrique,
+% transitif, D33), K:distincts(I1, I2, Source), K:exhaustif(designe(L, Cle)) : chacun avec son fondement (K:fondement/2).
+% Un K qui ne définit pas designe/3 (ou distincts/3) se lit comme si elle était vide : aucun individu. Une égalité de clés
+% n'est jamais une preuve d'identité (P6), et le monde reste ouvert (P7) : designation_supposee est présente sauf si
+% exhaustif(designe(LT, C)) est certain.
+% =================================================================================================================
+
+k_defini(K, N/A) :- functor(H, N, A), predicate_property(K:H, defined).
+designe_k(K, L, C, I) :- k_defini(K, designe/3), K:designe(L, C, I).
+distincts_k(K, I, J, S) :- k_defini(K, distincts/3), K:distincts(I, J, S).
+
+% Dom(L, C) = {I : designe(L, C, I)} ; Cibles(L, Ks) = {J : designe(L, Kq, J), Kq dans Ks}
+dom_designe(K, L, C, Dom) :- cache(t_noms, K-dom-L-C, Dom, dom_calcul(K, L, C, Dom)).
+dom_calcul(K, L, C, Dom) :- findall(I, designe_k(K, L, C, I), Is), sort(Is, Dom).
+cibles_designe(K, L, Ks, Cibles) :-
+    findall(J, ( member(Kq, Ks), dom_designe(K, L, Kq, Ds), member(J, Ds) ), Js), sort(Js, Cibles).
+
+% l'exhaustivité d'une désignation : certain | hyp(Nature, Provenance, Conditions) | absent
+exh_des_etat(K, L, C, Etat) :- cache(t_noms, K-exh-L-C, Etat, exh_des_calcul(K, L, C, Etat)).
+exh_des_calcul(K, L, C, Etat) :-
+    Fait = exhaustif(designe(L, C)),
+    (   K:exhaustif(designe(L, C))
+    ->  fondement_de(K, Fait, F),
+        (   certain_fondement(F) -> Etat = certain
+        ;   F = hypothese(Nat, Prov, Cond) -> Etat = hyp(Nat, Prov, Cond)
+        ;   throw(error(fondement_inconnu(Fait, F), _))
+        )
+    ;   Etat = absent
+    ).
+exh_des_certain(K, P, L, C) :-
+    (   memberchk(exhaustif(designe(L, C)), P) -> true ; exh_des_etat(K, L, C, certain) ).
+% la désignation de C dans L est certainement exhaustive et non vide (Dom : ses individus)
+ferme_non_vide(K, P, L, C, Dom) :- exh_des_certain(K, P, L, C), dom_designe(K, L, C, Dom), Dom \== [].
+
+% --- les pas alias, dans les deux sens (D33) : un pas (A, B) se nomme alias(A, B) si K:alias(A, B), sinon alias(B, A) ---------
+
+% alias_pas(K, A, Pas) : Pas = [p(B, Fait, c|nc)], c si le fait est certain (sans promotion)
+alias_pas(K, A, Pas) :- cache(t_pas, K-alias-A, Pas, alias_pas_calcul(K, A, Pas)).
+alias_pas_calcul(K, A, Pas) :-
+    findall(B, ( ( K:alias(A, B) ; K:alias(B, A) ), B \== A ), Bs0), sort(Bs0, Bs),
+    findall(p(B, F, C), ( member(B, Bs), nom_pas_alias(K, A, B, F), ( fait_certain(K, [], F) -> C = c ; C = nc ) ), Pas).
+nom_pas_alias(K, A, B, F) :-
+    findall(F0, ( member(F0, [alias(A, B), alias(B, A)]), call(K:F0) ), Fs),
+    (   member(F, Fs), fait_certain(K, [], F) -> true ; Fs = [F|_] ).
+
+% alias_mem(K, Mode, P, A, B) : B est atteint depuis A par des pas alias (réflexivement) ; Mode : cert (pas certains, ou promus par P) | tout
+alias_mem(K, Mode, P, A, B) :-
+    (   A == B -> true ; alias_liste(K, Mode, P, A, Xs), memberchk(B, Xs) ).
+alias_liste(K, Mode, P, A, Xs) :- alias_fermer(K, Mode, P, [A], [A], Vus), sort(Vus, Xs).
+alias_fermer(_, _, _, [], Vus, Vus).
+alias_fermer(K, Mode, P, [X|File], Vus0, Vus) :-
+    alias_pas(K, X, Pas),
+    findall(B, ( member(p(B, F, C), Pas), pas_admis(Mode, P, F, C), \+ memberchk(B, Vus0) ), Bs0), sort(Bs0, Bs),
+    append(Vus0, Bs, Vus1), append(File, Bs, File1),
+    alias_fermer(K, Mode, P, File1, Vus1, Vus).
+% deux ensembles d'individus ont un individu relié (alias quelconques, ou le même)
+lies_par_alias(K, Is, Js) :- member(I, Is), member(J, Js), alias_mem(K, tout, [], I, J), !.
+% INC-5 (B5, § 6) : un couple (I, J) de candidats n'est « relié » que s'il est dans une même composante d'alias quelconques ET si les classes d'alias
+% certains de I et de J ne sont reliées par aucun distincts certain (certainement_distincts/4). Deux ensembles sont reliés si un de leurs couples l'est.
+lies_inc5(K, Is, Js) :-
+    member(I, Is), member(J, Js), alias_mem(K, tout, [], I, J), \+ certainement_distincts(K, I, J, _), !.
+
+% --- les chaînes de désignation (§ 6) : de I dans Dom(LT, C) à J dans Cibles(LQ, Ks) ---------------------------------------------
+% Chaine : la liste [I, ..., J] des identifiants (sans répétition) ; chaque pas est un alias, dans un sens ou l'autre. Ses faits :
+% designe(LT, C, I), designe(LQ, Kq, J) (Kq : la clé de Ks qui désigne J, la certaine si elle existe, sinon la plus petite) et ses pas
+% alias, nommés comme ci-dessus. La chaîne canonique de I est la plus petite dans l'ordre (nombre de faits non certains hors
+% designe(LT, C, I), longueur, ordre standard de la liste) : Dijkstra, comme les chemins de § 3.1.
+cle_fin(K, LQ, Ks, J, Kq) :-
+    findall(Kq0, ( member(Kq0, Ks), dom_designe(K, LQ, Kq0, Ds), memberchk(J, Ds) ), Kqs0), sort(Kqs0, Kqs),
+    (   member(Kq, Kqs), fait_certain(K, [], designe(LQ, Kq, J)) -> true ; Kqs = [Kq|_] ).
+chaine_canon(K, LT, C, LQ, Ks, Cibles, I, Ch) :-
+    dij_calcul(K, alias, I, Pairs),
+    findall(c(C1, Len, P),
+            ( member(J, Cibles), memberchk(J-c(Cn, Len, P), Pairs), cout_fin_nom(K, LT, C, LQ, Ks, I, J, E), C1 is Cn + E ),
+            Cs),
+    Cs \== [], msort(Cs, [c(_, _, Ch)|_]).
+cout_fin_nom(K, LT, C, LQ, Ks, I, J, E) :-
+    cle_fin(K, LQ, Ks, J, Kq),
+    (   LT == LQ, C == Kq, I == J -> E = 0                    % le même fait que designe(LT, C, I)
+    ;   fait_certain(K, [], designe(LQ, Kq, J)) -> E = 0
+    ;   E = 1
+    ).
+faits_chaine_nom(K, LT, C, LQ, Ks, Ch, Fs) :-
+    Ch = [I0|_], last(Ch, In), cle_fin(K, LQ, Ks, In, Kq),
+    findall(F, ( append(_, [A, B|_], Ch), alias_pas(K, A, Pas), memberchk(p(B, F, _), Pas) ), Fp),
+    append([[designe(LT, C, I0), designe(LQ, Kq, In)], Fp], Fs0), sort(Fs0, Fs).
+
+% --- les liens d'un nom vers les clés d'un atome (§ 6) -------------------------------------------------------------------------
+% liens_nom(+K, +LT, +LQ, +C, +Ks, -Liens) : Liens = [l(I0, Lien, HypsK, Extra)] ; Lien : designation(C, I0, Chaines) (R1 : Dom non
+% vide et une chaîne pour chaque I) | designation_chaine(C, Chaine) (R2 : une par individu qui a une chaîne) | designation_par_cle(C)
+% (C dans Ks, et ni Dom(LT, C) ni Dom(LQ, C) certainement exhaustifs non vides) ; HypsK : les hypothèses de connaissance des faits non
+% certains des chaînes citées ; Extra : none | supposee (designation_supposee(O, C, Ks) : toujours, sauf R1 sous
+% exhaustif(designe(LT, C)) certain)
+liens_nom(K, LT, LQ, C, Ks, Liens) :-
+    cache(t_noms, K-liens-LT-LQ-C-Ks, Liens, liens_nom_calcul(K, LT, LQ, C, Ks, Liens)).
+liens_nom_calcul(K, LT, LQ, C, Ks, Liens) :-
+    dom_designe(K, LT, C, Dom), cibles_designe(K, LQ, Ks, Cibles),
+    findall(I-Ch, ( member(I, Dom), chaine_canon(K, LT, C, LQ, Ks, Cibles, I, Ch) ), CPs),
+    length(Dom, ND), length(CPs, NC),
+    (   ND > 0, NC =:= ND
+    ->  pairs_values(CPs, Chs),                                              % R1 : chaque individu a une chaîne
+        findall(F, ( member(Ch, Chs), faits_chaine_nom(K, LT, C, LQ, Ks, Ch, Fs), member(F, Fs) ), Fs0), sort(Fs0, Fs1),
+        hyps_faits(K, Fs1, Hs),
+        (   exh_des_certain(K, [], LT, C) -> Extra = none ; Extra = supposee ),
+        Dom = [I0|_],                                                          % I0 : le plus petit individu de Dom(LT, C) (§ 6)
+        L1 = [l(I0, designation(C, I0, Chs), Hs, Extra)]
+    ;   findall(l(I0, designation_chaine(C, Ch), Hs, supposee),              % R2 : la désignation supposée
+                ( member(I0-Ch, CPs), faits_chaine_nom(K, LT, C, LQ, Ks, Ch, Fs), hyps_faits(K, Fs, Hs) ), L1)
+    ),
+    (   par_cle_possible(K, LT, LQ, C, Ks) -> L2 = [l(par_cle, designation_par_cle(C), [], supposee)] ; L2 = [] ),
+    append(L1, L2, Liens).
+par_cle_possible(K, LT, LQ, C, Ks) :-
+    Ks = [C], \+ exh_des_certain(K, [], LT, C), \+ exh_des_certain(K, [], LQ, C).     % C = Kq ; exclu dès qu'une des deux désignations est certainement exhaustive (vide ou non)
+
+% les individus qu'une désignation supposée retient : ceux de Dom(LT, C) qu'une chaîne (alias quelconques) relie à Cibles(LQ, Ks)
+individus_retenus(K, LT, LQ, C, Ks, Is) :-
+    dom_designe(K, LT, C, Dom), cibles_designe(K, LQ, Ks, Cibles),
+    findall(I, ( member(I, Dom), member(J, Cibles), alias_mem(K, tout, [], I, J) ), Is0), sort(Is0, Is).
+
+% --- la négation d'un nom (§ 6) -------------------------------------------------------------------------------------------------
+% nom_classe(+K, +P, +LT, +LQ, +C2, +Kq, -Cl) : un nom nié de clé C2 (langue LT) nie la clé Kq (langue LQ) :
+%   certain  si Dom(LT, C2) et Dom(LQ, Kq) sont certainement exhaustifs et non vides, leurs faits designe certains, et chaque couple
+%            certainement alias (pas certains, ou promus par P)
+%   possible si un couple est relié (alias quelconques), ou si C2 = Kq ; échoue sinon
+nom_classe(K, P, LT, LQ, C2, Kq, Cl) :-
+    (   nom_certain(K, P, LT, LQ, C2, Kq) -> Cl = certain
+    ;   nom_possible(K, LT, LQ, C2, Kq) -> Cl = possible
+    ).
+nom_certain(K, P, LT, LQ, C2, Kq) :-
+    ferme_non_vide(K, P, LT, C2, Dom), ferme_non_vide(K, P, LQ, Kq, Cib),
+    forall(member(I, Dom), fait_certain(K, P, designe(LT, C2, I))),
+    forall(member(J, Cib), fait_certain(K, P, designe(LQ, Kq, J))),
+    forall(( member(I, Dom), member(J, Cib) ), alias_mem(K, cert, P, I, J)).
+nom_possible(K, LT, LQ, C2, Kq) :-
+    (   C2 == Kq -> true
+    ;   dom_designe(K, LT, C2, Dom), dom_designe(K, LQ, Kq, Cib), lies_par_alias(K, Dom, Cib)
+    ).
 
 % --- les liens positifs d'un mot vers un type (§ 3.2) -------------------------------------------------------------------
 
@@ -564,9 +764,13 @@ genre_de_signe(pos, pos).
 genre_de_signe(neg, neg).
 genre_de_signe(negl, neg).
 genre_de_signe(negc, neg).
-% le signe d'un appui négatif : la classe que porte son lien (les noms n'ont que la négation certaine)
+% le signe d'un appui négatif : la classe que porte son lien (négation d'un nom : negation_nom(neg | negl), NOYAU_0_4.md § 6)
 signe_du_lien(pos, _) :- !.
-signe_du_lien(S, appui(_, _, _, Lien)) :- ( Lien = negation(Cl, _, _, _, _, _) -> S == Cl ; S == neg ).
+signe_du_lien(S, appui(_, _, _, Lien)) :-
+    (   Lien = negation(Cl, _, _, _, _, _) -> S == Cl
+    ;   Lien = negation_nom(Cl) -> S == Cl
+    ;   S == neg
+    ).
 
 solutions_appui(K, M, P, L, A, Genre, Sols) :-
     (   P == [], cache_actif, M:memo_trie(T)
@@ -599,12 +803,29 @@ appui_core(K, M, P0, L, type(R, T), neg, Q, appui(E, E, P, Lien)) :-
     ;   \+ ( M:classe(E2, R0), E2 \== E )              % seule dans sa classe : existentielle
     ->  ( var(R) -> classes(M, Rs), member(R, Rs) ; true )
     ).                                                 % une classe d'autres membres, aucun présent : rien
+% nom(X, Ks) est exactement la disjonction de ses clés (§ 6, arbitrage « suite ») : un appui passe par UNE clé Kq de Ks (Cibles = Dom(LQ, Kq))
 appui_core(K, M, _, _, nom(R, Ks), pos, Q, appui(A, E, P, L)) :-
-    M:nom(A, E, Nom, P), M:classe(E, R), qualifie(M, A, pos, represente, Q0), present(M, E), lien_de_nom(K, Nom, Ks, L),
+    M:nom(A, E, Nom, P), M:classe(E, R), qualifie(M, A, pos, represente, Q0), present(M, E), member(Kq, Ks), lien_de_nom(K, M, Nom, [Kq], L),
     effectif(M, Q0, [E], Q1), Q = Q1.
-% une liste de noms est une disjonction : elle n'est niée que si chacun de ses noms l'est (D24)
-appui_core(K, M, _, _, nom(R, [K1|Kr]), neg, Q, Ap) :-
-    nom_nie(K, M, R, K1, Q, Ap), forall(member(Ki, Kr), nom_nie(K, M, R, Ki, _, _)).
+% la négation de nom(X, [Kq]) (L = LQ) est certaine (signe neg) si Kq est certainement touchée, possible (signe negl) si elle l'est possiblement ; l'appui négatif d'une
+% LISTE demande que chaque clé soit certainement touchée (par un même nom nié de la classe ou par plusieurs). Une négation possible d'une liste n'existe pas : l'appui
+% positif d'une liste passe par une clé, et c'est la négation de cette clé qui le rend conditionnel (§ 6, arbitrage « suite »)
+appui_core(K, M, P0, _, nom(R, Ks), neg, Q, appui(A, E, P, negation_nom(Sg))) :-
+    Ks = [K1|Reste], M:langues(LT, LQ),
+    (   forall(member(Kq, Ks), nom_niee(K, M, P0, LT, LQ, R, Kq, _, _, _, _, certain))
+    ->  Sg = neg, nom_niee(K, M, P0, LT, LQ, R, K1, Q, A, E, P, certain)
+    ;   Reste == []
+    ->  Sg = negl, nom_niee(K, M, P0, LT, LQ, R, K1, Q, A, E, P, _)
+    ).
+% la prémisse d'un appui de nom (l'assertion avec son propre nom) est l'atome nom(R, [C]) lu dans LT (§ 6, arbitrage B) : niée de façon certaine par un nom nié de la
+% classe de MÊME FORME d'origine (le même Nom) ou dont la clé touche certainement C (la règle de la négation d'un nom, L = LT) ; possiblement (negl) par un nom nié dont la
+% clé touche possiblement C (la même clé sous une autre forme, ou un couple relié)
+appui_core(K, M, P0, _, nom_prem(R, Nom, C), neg, Q, appui(A, E, P, negation_nom(Sg))) :-
+    M:langues(LT, _),
+    M:nom(A, E, Nom2, P), M:classe(E, R), qualifie(M, A, neg, represente, Q), present(M, E),
+    (   Nom2 == Nom -> Sg = neg
+    ;   K:cle_de_nom(Nom2, C2), nom_classe(K, P0, LT, LT, C2, C, Cl), ( Cl == certain -> Sg = neg ; Sg = negl )
+    ).
 appui_core(K, M, _, L, propriete(R, Pr), pos, Q, appui(A, E, P, Lien)) :-
     M:propriete(A, E, W, P), M:classe(E, R), qualifie(M, A, pos, represente, Q0), present(M, E),
     lien_pos(K, M, L, a, W, Pr, Lien), effectif(M, Q0, [E], Q1), Q = Q1.
@@ -633,21 +854,15 @@ appui_core(K, M, _, L, genre(T), pos, Q, appui(E, E, P, Lien)) :-
 appui_core(K, M, P0, L, genre(T), neg, Q, appui(E, E, P, Lien)) :-                 % niée : nue seulement (§ 1.1)
     M:entite(E, W, P), W \== nom_propre, qualifie(M, E, neg, oeuvre, Q), nue(M, E), lien_neg(K, M, P0, L, n, T, W, Lien).
 
-lien_de_nom(K, Nom, Ks, L) :-
-    K:cle_de_nom(Nom, C),
-    (   memberchk(C, Ks) -> L = cle(C)
-    ;   member(Ka, Ks), alias_clos(K, C, Ka) -> L = alias(C, Ka)
-    ).
-% l'alias est clos par le noyau (réflexif, symétrique, transitif), quel que soit K (D33)
-alias_clos(K, A, B) :- A \== B, alias_atteint(K, [A], [A], B).
-alias_atteint(_, _, Vus, B) :- memberchk(B, Vus), !.
-alias_atteint(K, Front, Vus, B) :-
-    findall(Y, ( member(X, Front), ( K:alias(X, Y) ; K:alias(Y, X) ), \+ memberchk(Y, Vus) ), Ys0), sort(Ys0, Ys),
-    Ys \== [], append(Vus, Ys, Vus1), alias_atteint(K, Ys, Vus1, B).
-meme_nom(K, A, B) :- ( A == B -> true ; alias_clos(K, A, B) ).
+% le lien d'un nom vers les clés de l'atome (§ 6) : designation/3, designation_chaine/2 ou designation_par_cle/1
+lien_de_nom(K, M, Nom, Ks, Lien) :-
+    M:langues(LT, LQ), K:cle_de_nom(Nom, C), liens_nom(K, LT, LQ, C, Ks, Liens), member(l(_, Lien, _, _), Liens).
 
-nom_nie(K, M, R, Ki, Q, appui(A, E, P, L)) :-
-    M:nom(A, E, Nom, P), M:classe(E, R), qualifie(M, A, neg, represente, Q), present(M, E), lien_de_nom(K, Nom, [Ki], L).
+% un nom nié (assertion niée, classe R, porteur présent) de clé C2 nie la clé Kq : sa classe (certain | possible)
+nom_niee(K, M, P0, LT, LQ, R, Kq, Q, A, E, P, Cl) :-
+    M:nom(A, E, Nom, P), M:classe(E, R), qualifie(M, A, neg, represente, Q), present(M, E),
+    K:cle_de_nom(Nom, C2), nom_classe(K, P0, LT, LQ, C2, Kq, Cl).
+
 compter(M) :-
     controler_echeance(M),
     ( M:limite(B) -> true ; B = inf ),        % le budget est celui du module de l'appel : un appel imbriqué a le sien
@@ -694,10 +909,20 @@ lie(T, _, T).
 %   source citée seule donne) | b contradictoire | f fausse | i inconnue
 paire_contrainte(v(_), 1-0). paire_contrainte(h(_), 1-0). paire_contrainte(p, 1-0).
 paire_contrainte(b, 1-1). paire_contrainte(f, 0-1). paire_contrainte(i, 0-0).
+% meme : seule une distinction documentaire CERTAINE (ou établie par le texte) réfute ; une distinction seulement possible ne réfute rien :
+% un meme qu'elle touche (une classe, deux noms dont un couple de candidats est possiblement distinct) est vrai sous
+% negation_autre_designation(meme(X, Y)) (§ 6)
 contrainte_valeur(K, M, meme(X, Y), S, V) :-
     memberchk(X-A, S), memberchk(Y-B, S),
     ( ( distinction(K, M, A, B, D), D \= supposee(_) ; A == B, documentee_dans(K, M, A) ) -> Neg = 1 ; Neg = 0 ),
-    ( A == B -> ( Neg == 1 -> V = b ; V = v(egalite) ) ; Neg == 1 -> V = f ; V = i ).
+    (   A == B
+    ->  (   Neg == 1 -> V = b
+        ;   documentee_possible_dans(K, M, A) -> V = h(negation_autre_designation(meme(X, Y)))
+        ;   V = v(egalite)
+        )
+    ;   Neg == 1 -> V = f
+    ;   V = i
+    ).
 contrainte_valeur(K, M, distincts(X, Y), S, V) :-
     memberchk(X-A, S), memberchk(Y-B, S),
     (   A == B -> V = i                    % une substitution invalide, pas une réfutation par le texte
@@ -719,7 +944,7 @@ contrainte_valeur(K, M, nombre(X, Nb), S, V) :-
 
 % la documentaire, sinon la supposée (une établie dont l'existence est niée n'empêche pas l'une ou l'autre)
 distinction_sans_etablie(K, M, A, B, D) :-
-    ( D = documentaire(_, _, _) ; D = supposee(_) ), distinction(K, M, A, B, D), !.
+    ( D = documentaire(_, _, _, _, _) ; D = supposee(_) ), distinction(K, M, A, B, D), !.
 % une distinction établie dont les deux entités existent selon le texte (cycle 7)
 % (parmi plusieurs, celle qui demande le moins d'hypothèses sur l'existence de ses entités : D30, audit final B2)
 etablie_saine(K, M, A, B, E1, E2) :-
@@ -740,27 +965,76 @@ existence_supposee(K, M, Es, Hs) :-
 hypotheses_de_contrainte(K, M, v(etablie(distinct(E1, E2))), Hs) :- !, existence_supposee(K, M, [E1, E2], Hs).
 hypotheses_de_contrainte(K, M, v(nombre(E)), Hs) :- !, existence_supposee(K, M, [E], Hs).
 hypotheses_de_contrainte(_, _, _, []).
-% la distinction de deux classes (§ 1) : etablie(distinct(E1, E2)) | documentaire(C1, C2, Source) | supposee(Noms)
+% la distinction de deux classes (§ 1 ; NOYAU 0.4, § 6) : etablie(distinct(E1, E2)) | documentaire(I1, I2, Source) | supposee(Noms)
 % établie : entre deux entités présentes selon l'auteur (une entité seulement possible ne distingue rien)
 distinction(_, M, A, B, etablie(distinct(E1, E2))) :-
     M:classe(E1, A), M:classe(E2, B), ( M:distinct(E1, E2) ; M:distinct(E2, E1) ),
     present_auteur(M, E1), present_auteur(M, E2), !.
-% documentaire : des noms admissibles (de l'auteur, porteur présent selon l'auteur, non contredits), et aucune des
-% deux classes ne porte (à alias près) le nom de l'autre (D26)
-distinction(K, M, A, B, documentaire(C1, C2, Src)) :-
-    noms_admissibles(K, M, A, Ns1), noms_admissibles(K, M, B, Ns2), member(C1, Ns1), member(C2, Ns2),
-    ( K:distincts_documentes(C1, C2, Src) ; K:distincts_documentes(C2, C1, Src) ),
+% documentaire CERTAINE (§ 6) : les noms admissibles (de l'auteur, porteur présent selon l'auteur, non contredits : D50) de chaque
+% classe ont une désignation certainement exhaustive et non vide, aux faits designe certains, et chaque couple de candidats est
+% certainement distinct (aux alias certains près) ; et D26 vaut sur les candidats : aucun nom porté par l'une n'a un candidat relié (alias
+% quelconques) à un candidat des noms ADMISSIBLES de l'autre (arbitrage L). Seule elle réfute meme. Les identifiants cités sont les plus petits candidats de chaque
+% classe, et la plus petite source d'un fait distincts/3 certain entre leurs classes d'alias certains ; Ns1 et Ns2 sont les clés des noms admissibles de chaque classe
+% (B1 : les faits dont dépend la distinction sont ceux des désignations de ces clés ; la justification les porte, pour que la qualification les retrouve).
+distinction(K, M, A, B, documentaire(I1, I2, Src, Ns1, Ns2)) :-
+    M:langues(LT, _),
+    noms_admissibles(K, M, A, Ns1), Ns1 \== [], noms_admissibles(K, M, B, Ns2), Ns2 \== [],
+    candidats_certains(K, LT, Ns1, D1), candidats_certains(K, LT, Ns2, D2),
+    tous_distincts(K, D1, D2, I1-I2-Src),
     noms_portes(K, M, A, Ts1), noms_portes(K, M, B, Ts2),
-    \+ ( member(T, Ts2), meme_nom(K, C1, T) ), \+ ( member(T, Ts1), meme_nom(K, C2, T) ), !.
+    aucun_porte_relie(K, LT, Ts1, D2), aucun_porte_relie(K, LT, Ts2, D1), !.
 distinction(K, M, A, B, supposee(Ns1-Ns2)) :-
+    M:langues(LT, _),
     noms_de_classe(K, M, A, Ns1), Ns1 \== [], noms_de_classe(K, M, B, Ns2), Ns2 \== [],
-    noms_portes(K, M, A, Ps1), noms_portes(K, M, B, Ps2),      % aucun nom, même possible ou contesté, en commun
-    \+ ( member(C1, Ps1), member(C2, Ps2), meme_nom(K, C1, C2) ).
-% une classe dont deux noms admissibles sont, selon K, deux individus : `meme` y est contredit (D12, cycle 7)
-source_documentee_dans(K, M, R, Src) :-
-    noms_admissibles(K, M, R, Ns), member(C1, Ns), member(C2, Ns), K:distincts_documentes(C1, C2, Src), !.
-documentee_dans(K, M, R) :-
-    noms_admissibles(K, M, R, Ns), member(C1, Ns), member(C2, Ns), K:distincts_documentes(C1, C2, _), !.
+    noms_portes(K, M, A, Ps1), noms_portes(K, M, B, Ps2),      % aucune clé commune et aucun candidat relié, même possible ou contesté
+    aucun_nom_commun(K, LT, Ps1, Ps2).
+% D26 de la distinction documentaire (§ 6, arbitrage L ; 0.3 : « le nom documenté de l'autre ») : aucun candidat d'un nom PORTÉ par une classe n'est relié (alias
+% quelconques, ou le même) à un candidat D des noms ADMISSIBLES de l'autre
+aucun_porte_relie(K, LT, Portes, D) :-
+    candidats_de(K, LT, Portes, T), \+ lies_par_alias(K, T, D).
+% aucune clé commune, et aucun candidat (alias quelconques) d'une clé de l'une relié à un candidat d'une clé de l'autre
+% (D26 vaut sur les candidats ; une clé commune sans individu connu ne distingue rien non plus : lecture prudente)
+aucun_nom_commun(K, LT, Cs1, Cs2) :-
+    \+ ( member(C, Cs1), memberchk(C, Cs2) ),
+    candidats_de(K, LT, Cs1, T1), candidats_de(K, LT, Cs2, T2),
+    \+ lies_par_alias(K, T1, T2).
+candidats_de(K, L, Cs, Is) :- findall(I, ( member(C, Cs), dom_designe(K, L, C, Ds), member(I, Ds) ), Is0), sort(Is0, Is).
+% les candidats de noms de désignation certainement exhaustive et non vide, tous aux faits designe certains
+candidats_certains(K, L, Cs, Is) :-
+    forall(member(C, Cs),
+           ( ferme_non_vide(K, [], L, C, Dom), forall(member(I, Dom), fait_certain(K, [], designe(L, C, I))) )),
+    candidats_de(K, L, Cs, Is).
+% chaque couple (I, J) de D1 x D2 est certainement distinct ; T = I0-J0-Source : le plus petit couple de candidats (I0 dans D1, J0 dans
+% D2) et la source du fait distincts/3 certain qui le distingue (aux alias certains près). Les identifiants cités par la contrainte
+% documentaire sont ceux des candidats (§ 6 : « chaque couple de candidats est certainement distinct ») : lecture du vérificateur.
+tous_distincts(K, D1, D2, I0-J0-Src) :-
+    D1 = [_|_], D2 = [_|_],
+    forall(( member(I, D1), member(J, D2) ), certainement_distincts(K, I, J, _)),
+    D1 = [I0|_], D2 = [J0|_], certainement_distincts(K, I0, J0, Src).
+% la plus petite source d'un fait distincts/3 certain entre les classes d'alias certains de I et de J (§ 6 : le témoin documentaire)
+certainement_distincts(K, I, J, Src) :-
+    alias_liste(K, cert, [], I, Xs), alias_liste(K, cert, [], J, Ys),
+    findall(S0, ( member(X0, Xs), member(Y0, Ys), fait_distincts_certain(K, X0, Y0, S0) ), Ss0),
+    sort(Ss0, [Src|_]).
+fait_distincts_certain(K, X, Y, S) :-
+    (   distincts_k(K, X, Y, S), fait_certain(K, [], distincts(X, Y, S))
+    ;   distincts_k(K, Y, X, S), fait_certain(K, [], distincts(Y, X, S))
+    ).
+% distincts, mais seulement possiblement : un couple de candidats relié par des alias quelconques à un fait distincts/3 quelconque
+possiblement_distincts(K, I, J) :-
+    alias_liste(K, tout, [], I, Xs), alias_liste(K, tout, [], J, Ys),
+    member(X, Xs), member(Y, Ys), ( distincts_k(K, X, Y, _) ; distincts_k(K, Y, X, _) ), !.
+% une classe dont deux noms admissibles sont, selon K, deux individus certainement distincts : `meme` y est contredit (D12, cycle 7)
+documentee_dans(K, M, R) :- documentee_dans(K, M, R, _).
+documentee_dans(K, M, R, Src) :-
+    M:langues(LT, _), noms_admissibles(K, M, R, Ns), member(C1, Ns), member(C2, Ns), C1 @< C2,
+    candidats_certains(K, LT, [C1], D1), candidats_certains(K, LT, [C2], D2), tous_distincts(K, D1, D2, _-_-Src), !.
+source_documentee_dans(K, M, R, Src) :- documentee_dans(K, M, R, Src).
+% la même classe, deux noms admissibles dont un couple de candidats est seulement possiblement distinct : `meme` y est vrai, sous
+% negation_autre_designation(meme(X, Y)) (§ 6)
+documentee_possible_dans(K, M, R) :-
+    M:langues(LT, _), noms_admissibles(K, M, R, Ns), member(C1, Ns), member(C2, Ns), C1 @< C2,
+    dom_designe(K, LT, C1, D1), dom_designe(K, LT, C2, D2), member(I, D1), member(J, D2), possiblement_distincts(K, I, J), !.
 % les noms qu'une classe porte, pour exclure une distinction documentaire : tout nom affirmé positivement, quels que
 % soient ses qualificatifs, contesté ou non (la lecture prudente)
 noms_portes(K, M, R, Ns) :-
@@ -771,10 +1045,15 @@ noms_admissibles(K, M, R, Ns) :-
                  K:cle_de_nom(Nom, C), \+ nom_conteste(K, M, R, C) ), Ns0),
     sort(Ns0, Ns).
 % un nom contesté : nié par une assertion admissible comme négation, de porteur présent (D50 : un nom nié d'un porteur
-% seulement possible, absent ou d'un autre contexte n'est pas une contestation logique)
+% seulement possible, absent ou d'un autre contexte n'est pas une contestation logique) ; de même clé, ou de clé dont un candidat est
+% relié à un candidat de la sienne (alias quelconques) : la lecture prudente de 0.3, sur les individus
 nom_conteste(K, M, R, C) :-
     M:classe(E, R), M:nom(A, E, Nom, _), qualifie(M, A, neg, represente, _), present(M, E), K:cle_de_nom(Nom, C2),
-    meme_nom(K, C, C2), !.
+    cles_liees(K, M, C, C2), !.
+cles_liees(K, M, C1, C2) :-
+    (   C1 == C2 -> true
+    ;   M:langues(LT, _), dom_designe(K, LT, C1, D1), dom_designe(K, LT, C2, D2), lies_par_alias(K, D1, D2)
+    ).
 noms_de_classe(K, M, R, Ns) :-
     findall(C, ( M:classe(E, R), M:nom(A, E, Nom, _), qualifie(M, A, pos, represente, _), present(M, E),
                  K:cle_de_nom(Nom, C), \+ nom_conteste(K, M, R, C) ), Ns0),
@@ -868,8 +1147,8 @@ vue(K, M, F, Opts, vue(Cert, Cmin, NCmin, Fmin)) :-
 
 certifiable(K, M, S, Sel, Cl) :-
     findall(A, ( member(_-A, Sel), requetes:atome(A) ), As),
-    hyps_contraintes(K, M, S, Sel, Hc), entites_citees(K, M, S, Sel, Es),
-    retenus_conjoints(K, M, S, As, Hc, Es, Choix),
+    hyps_contraintes(K, M, S, Sel, Hc), entites_citees(K, M, S, Sel, Es), classes_distinctes(K, M, S, Sel, Ds),
+    retenus_conjoints(K, M, S, As, Hc, Es, Ds, Choix),
     findall(H, ( member(r(_, _, Ha0), Choix), member(H, Ha0) ), Ha),
     append(Hc, Ha, Hs0), sort(Hs0, Hs),
     ( Hs == [] -> Cl = vraie ; Cl = sous_hypotheses(Hs) ).
@@ -877,10 +1156,14 @@ certifiable(K, M, S, Sel, Cl) :-
 % les hypothèses des contraintes d'une sélection sous σ : les distinctions supposées (identité) et celles de l'existence de
 % leurs entités (une négation seulement possible)
 hyps_contraintes(K, M, S, Sel, Hs) :-
-    findall(hyp(identite, H), ( member(_-Co, Sel), requetes:contrainte(Co), contrainte_valeur(K, M, Co, S, h(H)) ), Hh),
+    findall(hyp(Nat, H), ( member(_-Co, Sel), requetes:contrainte(Co), contrainte_valeur(K, M, Co, S, h(H)), nature_h(H, Nat) ), Hh),
     findall(H, ( member(_-Co, Sel), requetes:contrainte(Co), contrainte_valeur(K, M, Co, S, X),
                  hypotheses_de_contrainte(K, M, X, Hx), member(H, Hx) ), Hk),
     append(Hh, Hk, Hs0), sort(Hs0, Hs).
+
+% la nature de l'hypothèse d'une contrainte vraie sous hypothèse : l'identité (une distinction supposée) ou la désignation (§ 6)
+nature_h(distinction_supposee(_, _, _, _), identite).
+nature_h(negation_autre_designation(_), designation).
 
 % Les appuis retenus d'une solution (lot 4, L1 ; NOYAU 0.4, § 3.2) : un par atome, choisis ensemble. Les candidats d'un
 % atome sont ses appuis positifs de l'auteur (un couple (appui, S0) : le sens témoin S0 est dans le lien) dont l'assertion
@@ -891,24 +1174,63 @@ hyps_contraintes(K, M, S, Sel, Hs) :-
 % incompatibilités INC-1 à INC-4 (avec les hypothèses des contraintes) ; aucune : la substitution n'est pas certifiable.
 % Chaque incompatibilité ne fait que croître avec la combinaison : une combinaison partielle incompatible est abandonnée.
 % Es : les entités citées par les justifications etablie(distinct(E1, E2)) et nombre(E) des contraintes (INC-4, correction 8)
-retenus_conjoints(K, M, S, As, Hc, Es, Choix) :-
+retenus_conjoints(K, M, S, As, Hc, Es, Ds, Choix) :-
     maplist(candidats_d_atome(K, M, S), As, Css),
-    once(choix_conjoint(K, M, Css, [], Hc, Es, Choix)).
+    once(( choix_conjoint(K, M, Css, [], Hc, Es, Choix), \+ inc6_violee(K, M, Choix, Hc, Ds) )).
+% LE point d'appel de la politique de préférence (docs/POLITIQUE_PREFERENCE.md, § 4.2), et le seul : ni liens_pos/7, ni les tables, ni
+% l'énumération des arbres, ni la négation ne la voient. Un atome nom(R, Ks) est la disjonction de ses clés : ses candidats sont ceux de nom(R, [Kq]) pour chaque Kq de Ks,
+% rangés ensemble ; un appui par une clé certainement touchée par une négation ne certifie rien (le candidat est écarté), un appui par une clé possiblement touchée porte
+% negation_autre_designation(nom(R, [Kq])). Un candidat est (L-Hs)-(Ap-Ai2), Ai2 étant l'atome de la clé (l'atome lui-même hors nom).
+% Sous `historique` : le rangement d'avant, inchangé. Sous une autre politique, le rangement est (L, Clé, H, Appui-Atome) : L (le nombre
+% d'hypothèses) reste la clé primaire, posée ICI par le noyau ; la politique ne rend qu'une clé par candidat (cle_candidat/4 : exactement une solution,
+% close ; sinon une erreur, jamais un repli), calculée sur l'atome de la clé Ai2 (celui que l'appui soutient et que le choix conjoint retient) ; à clés égales,
+% l'ordre historique départage (H, puis Appui-Atome). Le rangement est une permutation de Cs0 : aucun candidat n'est ajouté ni retiré.
 candidats_d_atome(K, M, S, A, Ai-Cs) :-
-    lie(A, S, Ai), \+ appui(K, M, Ai, neg, _, _),
-    findall((L-Hs)-Ap, ( appui_sain(K, M, Ai, Ap), hypotheses_d_appui(K, M, Ai, Ap, Hs), length(Hs, L) ), Cs0),
-    Cs0 \== [], msort(Cs0, Cs).
+    lie(A, S, Ai),
+    findall((L-Hs)-(Ap-Ai2),
+            ( atome_par_cle(Ai, Ai2), \+ appui(K, M, Ai2, neg, _, _),
+              appui_sain(K, M, Ai2, Ap), hypotheses_d_appui(K, M, Ai2, Ap, Hs), length(Hs, L) ),
+            Cs0),
+    Cs0 \== [],
+    (   M:preference(Pol) -> true
+    ;   throw(error(politique_non_posee(M), context(candidats_d_atome/5, 'poser_preference/2 doit précéder tout appel : aucune politique par défaut ici')))
+    ),
+    (   Pol == historique
+    ->  msort(Cs0, Cs)                                       % le code d'avant, inchangé
+    ;   M:langues(LT, LQ),
+        findall(c(L, Cle, Hs, Ap-Ai2),
+                ( member((L-Hs)-(Ap-Ai2), Cs0),
+                  Cand = candidat(Ai2, Ap, Hs, L),
+                  % toute exception de la politique remonte telle quelle (§ 4.1, point 5), sauf les deux atomes du noyau : budget_epuise et
+                  % temps_depasse levés par une politique ne doivent jamais passer pour l'épuisement du budget ni pour l'échéance
+                  catch(findall(C0, preference:cle_candidat(Pol, ctx(LT, LQ), Cand, C0), Cles),
+                        Ex, ( memberchk(Ex, [budget_epuise, temps_depasse]) -> throw(error(politique_exception(Pol, Ex), _)) ; throw(Ex) )),
+                  (   Cles = [Cle] -> true
+                  ;   Cles == [] -> throw(error(politique_cle_absente(Pol, Cand), _))
+                  ;   throw(error(politique_cle_non_deterministe(Pol, Cand), _))
+                  ),
+                  (   ground(Cle) -> true ; throw(error(politique_cle_non_close(Pol, Cand), _)) ) ),
+                Ks0),
+        msort(Ks0, Ks),                                      % L d'abord (posé par le noyau, pas par la politique), puis la clé, H, l'appui
+        findall((L-Hs)-ApAi, member(c(L, _, Hs, ApAi), Ks), Cs)
+    ).
+% l'atome d'une clé : nom(R, Ks) donne nom(R, [Kq]) pour chaque Kq ; tout autre atome est lui-même
+atome_par_cle(nom(R, Ks), nom(R, [Kq])) :- !, member(Kq, Ks).
+atome_par_cle(A, A).
 choix_conjoint(_, _, [], Acc, _, _, Choix) :- reverse(Acc, Choix).
-choix_conjoint(K, M, [Ai-Cs|Css], Acc, Hc, Es, Choix) :-
-    member((_-Hs)-Ap, Cs), Acc1 = [r(Ai, Ap, Hs)|Acc],
+choix_conjoint(K, M, [_-Cs|Css], Acc, Hc, Es, Choix) :-
+    member((_-Hs)-(Ap-Ai2), Cs), Acc1 = [r(Ai2, Ap, Hs)|Acc],
     compatibles(K, M, Acc1, Hc, Es),
     choix_conjoint(K, M, Css, Acc1, Hc, Es, Choix).
 
-% INC-1 à INC-4 (§ 2) sur une combinaison d'appuis et les hypothèses des contraintes
+% INC-1 à INC-5 (§ 2, § 6) sur une combinaison d'appuis et les hypothèses des contraintes ; INC-6, qui n'est pas monotone (un individu
+% de plus peut défaire l'identité de deux désignations), n'est contrôlée que sur la combinaison entière (retenus_conjoints/8)
 compatibles(K, M, Acc, Hc, Es) :-
     inc1(Acc),
     findall(H, ( member(r(_, _, Hs), Acc), member(H, Hs) ), Ha), append(Hc, Ha, Hs0), sort(Hs0, Hs),
     \+ inc3_violee(K, M, Hs),
+    \+ inc5_violee(K, M, Hs),
+    \+ inc5_appuis_violee(K, M, Acc),
     \+ inc4_violee(K, M, Acc, Es, Hs).
 
 % INC-1 : tous les liens cités d'une même occurrence ont le même sens témoin
@@ -933,23 +1255,82 @@ negation_commune(K, M, L1, A1, L2, A2) :-
     forall(member(S, Ws), ( tous_inclus(K, N1, S) ; tous_inclus(K, N2, S) )), !.
 tous_inclus(K, Ns, S) :- forall(member(N, Ns), reach_mem(K, tout, [], N, S)).
 
+% INC-5 (§ 6) : deux designation_supposee d'occurrences d'une même classe dont les candidats retenus (les individus de Dom(LT, C) qu'une
+% chaîne relie à Cibles(LQ, Ks), alias quelconques) sont tous deux non vides et n'ont aucun individu relié (alias quelconques, ou le
+% même, sauf un couple dont les classes d'alias certains sont reliées par un distincts certain : B5) : le nom supposerait deux individus sans lien pour une même classe. Une désignation supposée sans individu connu (par la clé,
+% ou hors de K) ne retient aucun candidat et n'est contredite par aucune autre.
+inc5_violee(K, M, Hs) :-
+    findall(O-C-Ks, member(hyp(designation, designation_supposee(O, C, Ks)), Hs), Ds0), sort(Ds0, Ds), Ds = [_, _|_],
+    M:langues(LT, LQ),
+    member(O1-C1-Ks1, Ds), member(O2-C2-Ks2, Ds), O1-C1-Ks1 @< O2-C2-Ks2,
+    classe_de_nom(M, O1, R), classe_de_nom(M, O2, R),
+    individus_retenus(K, LT, LQ, C1, Ks1, I1), I1 \== [],
+    individus_retenus(K, LT, LQ, C2, Ks2, I2), I2 \== [],
+    \+ lies_inc5(K, I1, I2), !.
+classe_de_nom(M, O, R) :- M:nom(O, E, _, _), M:classe(E, R).
+% INC-5 étendue (complément du contrat, c4473a2) : à TOUS les appuis de nom, désignation supposée ou non. Les candidats d'un appui (occurrence O, clé C, clé d'atome Kq)
+% sont Ret(O, C, [Kq]) s'il porte designation_supposee, sinon les individus de Dom(LT, C) reliés à Dom(LQ, Kq) : dans les deux cas individus_retenus(LT, LQ, C, [Kq]).
+% Deux appuis de nom d'une même classe dont les candidats sont non vides et sans couple relié (alias quelconques, ou le même individu) rendent la preuve incompatible
+% (deux désignations closes sur des individus sans lien ne sont jamais établies).
+inc5_appuis_violee(K, M, Acc) :-
+    M:langues(LT, LQ),
+    findall(R-O-Is, ( member(r(nom(R, [Kq]), appui(O, _, _, _), _), Acc), M:nom(O, _, Nom, _), K:cle_de_nom(Nom, C),
+                      individus_retenus(K, LT, LQ, C, [Kq], Is), Is \== [] ),
+            Ps),
+    append(Pre, [R-_-I2|_], Ps), member(R-_-I1, Pre),
+    \+ lies_inc5(K, I1, I2), !.
+
+% INC-6 (§ 6, arbitrage C et « suite ») : deux classes A et B que la preuve tient pour distinctes (une contrainte distincts de la preuve, quel que soit son fondement).
+% Comp(R) est l'intersection, sur les appuis de nom des occurrences de R dans la preuve, des composantes d'alias (quelconques) de leurs candidats non vides ; les candidats
+% d'un appui (occurrence O, clé C, clé d'atome Kq) sont les individus de Dom(LT, C) reliés à Dom(LQ, Kq) (Ret(O, C, [Kq]) s'il porte designation_supposee). La preuve est
+% incompatible si Comp(A) et Comp(B) sont non vides et forment ensemble une seule composante (tous leurs individus sont reliés par des alias)
+inc6_violee(K, M, Choix, _, Ds) :-
+    Ds \== [],
+    M:langues(LT, LQ),
+    member(Ra-Rb, Ds),
+    comp_de_classe(K, M, LT, LQ, Choix, Ra, Ca), Ca \== [],
+    comp_de_classe(K, M, LT, LQ, Choix, Rb, Cb), Cb \== [],
+    append(Ca, Cb, Is), \+ ( member(X, Is), member(Y, Is), \+ alias_mem(K, tout, [], X, Y) ), !.
+comp_de_classe(K, M, LT, LQ, Choix, R, Comp) :-
+    findall(Cl, ( member(r(nom(R, [Kq]), appui(O, _, _, _), _), Choix), M:nom(O, _, Nom, _), K:cle_de_nom(Nom, C),
+                  individus_retenus(K, LT, LQ, C, [Kq], Is), Is \== [], composantes(K, Is, Cl) ),
+            Cls),
+    (   Cls = [C1|Reste] -> foldl([X, A0, A]>>intersection(A0, X, A), Reste, C1, Comp0), sort(Comp0, Comp) ; Comp = [] ).
+% la réunion des composantes d'alias (quelconques) qui contiennent un individu de Is
+composantes(K, Is, Cl) :-
+    findall(Y, ( member(I, Is), alias_liste(K, tout, [], I, Ys), member(Y, Ys) ), Ys0), sort(Ys0, Cl).
+% les paires de classes (représentants) que la sélection tient pour distinctes : une contrainte distincts vraie, quel que soit son fondement (établie, documentaire, supposée)
+classes_distinctes(K, M, S, Sel, Ds) :-
+    findall(A-B, ( member(_-Co, Sel), Co = distincts(X, Y), memberchk(X-A, S), memberchk(Y-B, S),
+                   contrainte_valeur(K, M, Co, S, V), ( V = h(distinction_supposee(_, _, _, _)) ; V = v(_) ) ),
+            Ds0),
+    sort(Ds0, Ds).
+
 % INC-4 (NOYAU 0.4, § 2 et corrections 7 et 8) : on tient pour certains les faits P des hypothèses de connaissance de la
 % preuve. Alors (a) aucune prémisse citée ne devient niée de façon certaine (les appuis retenus, et l'existence des entités
 % citées par les justifications distinct(E1, E2) et nombre(E)) ; (b) chaque negation_non_etablie de la preuve, reclassée selon
-% le § 3.3 sous P, ne devient ni certaine ni possible par lecture. Sans hypothèse de connaissance (P vide), rien ne change :
-% INC-4 ne se déclenche jamais.
+% le § 3.3 sous P, ne devient ni certaine ni possible par lecture ; (c) (B4, tranche 2) K, avec P pour certain, reste conforme à INV-K5 :
+% aucun alias supposé (de P) ne relie deux individus que K tient pour distincts de façon certaine. Sans hypothèse de connaissance (P vide),
+% rien ne change : INC-4 ne se déclenche jamais.
 inc4_violee(K, M, Acc, Es, Hs) :-
     findall(F, member(hyp(_, connaissance(F, _, _)), Hs), Fs0), sort(Fs0, P),
     P \== [],
-    (   premisse_niee(K, M, P, Acc) -> true
+    (   inv_k5_promu_violee(K, P) -> true
+    ;   premisse_niee(K, M, P, Acc) -> true
     ;   existence_niee(K, M, P, Es) -> true
     ;   member(hyp(_, negation_non_etablie(L, A, Faits)), Hs), negation_reclassee(K, M, P, L, A, Faits)
     ), !.
+% INV-K5 sous P (B4) : un fait distincts/3 certain (par son fondement, ou promu par P) dont les deux extrémités sont reliées par des alias certains ou
+% promus par P. Seuls un alias ou un distincts promu par P changent la fermeture de K (qui respecte INV-K5 sans P : précondition, controler_inv_k5/1) ;
+% sans eux, rien n'est à recalculer.
+inv_k5_promu_violee(K, P) :-
+    once(( member(F, P), ( F = alias(_, _) ; F = distincts(_, _, _) ) )),
+    k_defini(K, distincts/3), K:distincts(I1, I2, S), fait_certain(K, P, distincts(I1, I2, S)), alias_mem(K, cert, P, I1, I2), !.
 premisse_niee(K, M, P, Acc) :-
     M:langues(LT, LQ),
     member(r(Ai, Ap, _), Acc),
     (   L = LQ, At = Ai
-    ;   base(Ai, Ap, At), L = LT
+    ;   base(M, Ai, Ap, At), L = LT
     ;   porteur(M, Ai, Ap, E), M:entite(E, W, _), W \== nom_propre, M:classe(E, R), L = LT, At = type(R, W)
     ;   Ai = role(V, _, _), M:evenement(V, W, _), L = LT, At = evenement(V, W)
     ),
@@ -980,7 +1361,7 @@ appui_sain(K, M, Ai, Ap) :-
     M:langues(_, LQ),
     appui_(K, M, LQ, Ai, pos, auteur, Ap), \+ conteste(K, M, Ai, Ap), lecture_possible(K, M, Ai, Ap).
 lecture_possible(K, M, Ai, Ap) :-
-    (   Ap = appui(_, _, _, Lien), lien_s0(Lien, _, S0), base(Ai, Ap, B)
+    (   Ap = appui(_, _, _, Lien), lien_s0(Lien, _, S0), base(M, Ai, Ap, B)
     ->  M:langues(LT, _), au_sens(B, S0, Bs), \+ appui_(K, M, LT, Bs, neg, _, _)
     ;   true
     ).
@@ -997,8 +1378,16 @@ hypothese_d_appui(K, M, Ai, appui(O, _, _, Lien), H) :-
     ;   Extra == inventorie, H = hyp(inventaire_non_exhaustif, sens_inventorie(O, W))
     ;   Extra == suppose, H = hyp(lecture_sens, sens_suppose(O, W, T))
     ).
+% un appui de nom (§ 6) : les hypothèses de connaissance des chaînes citées, et designation_supposee(O, C, Ks) sauf si la désignation de C
+% dans LT est certainement exhaustive (R1 seulement)
+hypothese_d_appui(K, M, nom(_, Ks), appui(O, _, _, Lien), H) :-
+    M:nom(O, _, Nom, _), K:cle_de_nom(Nom, C), M:langues(LT, LQ),
+    liens_nom(K, LT, LQ, C, Ks, Liens), member(l(_, Lien, HypsK, Extra), Liens),
+    (   member(H, HypsK)
+    ;   Extra == supposee, H = hyp(designation, designation_supposee(O, C, Ks))
+    ).
 hypothese_d_appui(K, M, Ai, _, H) :- M:langues(_, LQ), hyps_neg(K, M, LQ, Ai, Hs), member(H, Hs).
-hypothese_d_appui(K, M, Ai, Ap, H) :- M:langues(LT, _), base(Ai, Ap, B), hyps_neg(K, M, LT, B, Hs), member(H, Hs).
+hypothese_d_appui(K, M, Ai, Ap, H) :- M:langues(LT, _), base(M, Ai, Ap, B), hyps_neg(K, M, LT, B, Hs), member(H, Hs).
 hypothese_d_appui(K, M, Ai, Ap, H) :-
     M:langues(LT, _), porteur(M, Ai, Ap, E), M:entite(E, W, _), W \== nom_propre, M:classe(E, R),
     hyps_neg(K, M, LT, type(R, W), Hs), member(H, Hs).
@@ -1008,9 +1397,17 @@ hypothese_d_appui(K, M, role(V, _, _), _, H) :-
 % les hypothèses des négations seulement possibles d'un atome (de langue L) : par lecture (negation_autre_sens) et par
 % connaissance (negation_non_etablie, avec ses faits, dont la nature dit s'il y en a un de contesté)
 hyps_neg(K, M, L, A, Hs) :- findall(H, hyp_neg(K, M, L, A, H), Hs0), sort(Hs0, Hs).
-hyp_neg(K, M, L, A, hyp(lecture_sens, negation_autre_sens(L, A))) :- once(appui_(K, M, L, A, negl, _, _)).
-hyp_neg(K, M, L, A, hyp(Nat, negation_non_etablie(L, A, Faits))) :-
-    appui_(K, M, L, A, negc, _, appui(_, _, _, negation(negc, Faits, _, _, _, _))), nature_faits(K, Faits, Nat).
+hyp_neg(K, M, L, A, H) :-
+    (   nom_atome(A, Ha)                                    % § 6 : la négation possible d'un nom est de nature designation
+    ->  once(appui_(K, M, L, A, negl, _, _)), H = hyp(designation, negation_autre_designation(Ha))
+    ;   (   once(appui_(K, M, L, A, negl, _, _)), H = hyp(lecture_sens, negation_autre_sens(L, A))
+        ;   appui_(K, M, L, A, negc, _, appui(_, _, _, negation(negc, Faits, _, _, _, _))), nature_faits(K, Faits, Nat),
+            H = hyp(Nat, negation_non_etablie(L, A, Faits))
+        )
+    ).
+% l'atome d'un nom, et ce que dit son hypothèse : l'atome lui-même, ou, pour la prémisse d'un appui de nom, nom(R, [C])
+nom_atome(nom(R, Ks), nom(R, Ks)).
+nom_atome(nom_prem(R, _, C), nom(R, [C])).
 
 categorie(type(_, T), n, T). categorie(genre(T), n, T). categorie(propriete(_, T), a, T).
 categorie(evenement(_, T), v, T). categorie(relation(_, T, _), r, T).
@@ -1021,7 +1418,7 @@ au_sens(genre(_), S, genre(noeud(S))).
 % les prémisses d'un appui (cycle 7) : l'assertion avec son mot ; l'existence de chaque porteur (le type de son entité
 % n'est pas nié : « un homme nommé Pierre ; il n'y a pas d'homme ») ; pour un rôle, son événement (« la femme ne tient
 % pas l'enfant » contre le rôle de « la femme tient l'enfant »)
-conteste(K, M, Ai, Ap) :- M:langues(LT, _), base(Ai, Ap, B), once(appui_(K, M, LT, B, neg, _, _)), !.
+conteste(K, M, Ai, Ap) :- M:langues(LT, _), base(M, Ai, Ap, B), once(appui_(K, M, LT, B, neg, _, _)), !.
 conteste(K, M, Ai, Ap) :- porteur(M, Ai, Ap, E), porteur_nie(K, M, E), !.
 conteste(K, M, role(V, _, _), _) :-
     M:langues(LT, _), M:evenement(V, W, _), once(appui_(K, M, LT, evenement(V, W), neg, _, _)), !.
@@ -1030,13 +1427,17 @@ porteur(M, relation(_, _, _), appui(A, _, _, _), E2) :- M:relation(A, _, _, E2, 
 porteur_nie(K, M, E) :-
     M:langues(LT, _), M:entite(E, W, _), W \== nom_propre, M:classe(E, R), once(appui_(K, M, LT, type(R, W), neg, _, _)).
 % l'assertion de l'appui reformée avec son propre mot (langue LT)
-base(type(R, _), appui(_, _, _, Lien), type(R, W)) :- lien_s0(Lien, W, _).
-base(nom(R, _), appui(_, _, _, cle(C)), nom(R, [C])).
-base(nom(R, _), appui(_, _, _, alias(C, _)), nom(R, [C])).
-base(propriete(R, _), appui(_, _, _, Lien), propriete(R, W)) :- lien_s0(Lien, W, _).
-base(evenement(V, _), appui(_, _, _, Lien), evenement(V, W)) :- lien_s0(Lien, W, _).
-base(relation(R1, _, R2), appui(_, _, _, Lien), relation(R1, W, R2)) :- lien_s0(Lien, W, _).
-base(genre(_), appui(_, _, _, Lien), genre(W)) :- lien_s0(Lien, W, _).
+base(_, type(R, _), appui(_, _, _, Lien), type(R, W)) :- lien_s0(Lien, W, _).
+% la prémisse d'un appui de nom : l'assertion avec son propre nom ; contestée de façon certaine par un nom nié de même forme d'origine
+% (§ 6), possiblement par un nom de même clé : nom_prem(R, Nom, C), dont l'hypothèse s'écrit negation_autre_designation(nom(R, [C]))
+base(M, nom(R, _), appui(A, _, _, Lien), nom_prem(R, Nom, C)) :- lien_nom_cle(Lien, C), M:nom(A, _, Nom, _).
+base(_, propriete(R, _), appui(_, _, _, Lien), propriete(R, W)) :- lien_s0(Lien, W, _).
+base(_, evenement(V, _), appui(_, _, _, Lien), evenement(V, W)) :- lien_s0(Lien, W, _).
+base(_, relation(R1, _, R2), appui(_, _, _, Lien), relation(R1, W, R2)) :- lien_s0(Lien, W, _).
+base(_, genre(_), appui(_, _, _, Lien), genre(W)) :- lien_s0(Lien, W, _).
+lien_nom_cle(designation(C, _, _), C).
+lien_nom_cle(designation_chaine(C, _), C).
+lien_nom_cle(designation_par_cle(C), C).
 
 union_coherente(P, N, S) :-
     forall(( member(V-X, P), memberchk(V-Y, N) ), X == Y), append(P, N, S0), sort(S0, S).
@@ -1049,7 +1450,7 @@ minimales(Ss0, Ms) :- sort(Ss0, Ss), findall(S, ( member(S, Ss), \+ ( member(T, 
 % le résultat est celui de temps(S) dépassé, même si une solution certifiable vraie avait été trouvée (comportement de
 % satisfaire/5 avec temps(S), gardé tel quel ; docs/NOYAU.md, § 4.5).
 resoudre(K, M, Id, F, Opts, Resultat) :-
-    poser_langues(M, Opts),
+    poser_langues(M, Opts), poser_preference(M, Opts),
     retractall(M:echeance(_)),
     retractall(M:cert(_)),                        % le module sert à toute la liste : aucune certification de la requête d'avant (Q3)
     ( memberchk(echeance(T), Opts) -> assertz(M:echeance(T)) ; true ),
@@ -1115,7 +1516,7 @@ refutation(K, M, F, S, refutation(S, substitution, Fondements)) :-
             ( member(_-Co, As), requetes:contrainte(Co), requetes:variables(Co, Vs), forall(member(V, Vs), memberchk(V-_, S)),
               contrainte_valeur(K, M, Co, S, X), memberchk(X, [f, b]), Co = meme(X1, Y1), memberchk(X1-A1, S),
               memberchk(Y1-B1, S),
-              ( A1 == B1 -> source_documentee_dans(K, M, A1, Src) ; distinction(K, M, A1, B1, documentaire(_, _, Src)) ) ),
+              ( A1 == B1 -> source_documentee_dans(K, M, A1, Src) ; distinction(K, M, A1, B1, documentaire(_, _, Src, _, _)) ) ),
             Ds),
     findall(texte, ( member(_-Co, As), requetes:contrainte(Co), requetes:variables(Co, Vs), forall(member(V, Vs), memberchk(V-_, S)),
                      contrainte_valeur(K, M, Co, S, X), memberchk(X, [f, b]),
@@ -1129,14 +1530,16 @@ regime(_, figuration).
 preuve(K, M, Id, Rg, cert(Cl, S, Sel), preuve(Id, [noyau(V), connaissances(Vk), graphe(H), langues(LT, LQ)], Rg, S, Js, Hs)) :-
     version_noyau(V), K:version(Vk), M:empreinte(H), M:langues(LT, LQ),
     findall(C-A, ( member(C-A, Sel), requetes:atome(A) ), CAs), pairs_values(CAs, As),
-    hyps_contraintes(K, M, S, Sel, Hc), entites_citees(K, M, S, Sel, Es),
-    retenus_conjoints(K, M, S, As, Hc, Es, Choix),          % les mêmes appuis que la certification (lot 4)
+    hyps_contraintes(K, M, S, Sel, Hc), entites_citees(K, M, S, Sel, Es), classes_distinctes(K, M, S, Sel, Ds),
+    retenus_conjoints(K, M, S, As, Hc, Es, Ds, Choix),      % les mêmes appuis que la certification (lot 4)
     findall(j(C, A, Ap), ( nth1(I, CAs, C-A), nth1(I, Choix, r(_, Ap, _)) ), Ja),
     findall(j(C, Co, contrainte(J)), ( member(C-Co, Sel), requetes:contrainte(Co),
                                        contrainte_valeur(K, M, Co, S, X), justification(X, J) ), Jc),
     append(Ja, Jc, Js0), sort(Js0, Js),
     ( Cl = sous_hypotheses(Hs) -> true ; Hs = [] ).
 justification(v(J), J).
+% un meme vrai sous negation_autre_designation(meme(X, Y)) (§ 6) reste une contrainte d'égalité ; l'hypothèse est dans la liste des hypothèses de la preuve
+justification(h(negation_autre_designation(meme(_, _))), egalite) :- !.
 justification(h(_), hypothese).
 
 % une correspondance partielle : les atomes qui ont un appui positif quelque part

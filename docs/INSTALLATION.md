@@ -17,6 +17,10 @@ pip install -e .
 
 Version obtenue : SWI-Prolog 11.0.0.
 
+Ces commandes prennent la version courante du PPA, qui change : elles ne retrouvent plus 11.0.0 (le PPA retire les anciennes
+versions). Pour travailler dans les mêmes conditions que la CI, voir « CI : versions de référence et compatibilité »
+(`outils/ci/installer_swipl.sh`, `outils/ci/requirements-ci.txt`).
+
 ## Sources
 
 ```bash
@@ -108,6 +112,151 @@ bash outils/ci/construire_base_ci.sh /tmp/base_ci                              #
 OEDIPAMAAS_CI_CHAINE=1 python3 -m pytest -q tests/test_donnees_ci.py tests/test_chaine_ci.py
 ```
 
+## CI : versions de référence et compatibilité
+
+**Pourquoi.** Le 14 décembre 2026, le PPA `ppa:swi-prolog/stable` est passé d'une version 11.0.x à 11.0.3 (publiée le 14 décembre 2026 à 11 h 20 UTC)
+entre la CI d'une PR et celle de sa fusion, et un test a échoué : l'environnement de validation avait changé sans que personne l'ait décidé. La CI distingue donc
+deux familles de jobs (`.github/workflows/tests.yml`).
+
+| Famille | Jobs | Rôle | Bloquant |
+|---|---|---|---|
+| **Référence** | `tests`, `chaine-complete-sur-extraits` | Versions fixées et contrôlées : une même entrée donne le même environnement, aujourd'hui comme dans un an | oui |
+| **Compatibilité** | `compat-swipl (stable)`, `compat-swipl (devel)` | Mêmes tests avec le SWI-Prolog le plus récent du PPA officiel, sans version : dit à l'avance ce que la prochaine montée va casser | **non** |
+
+### Ce qui est fixé, et comment
+
+| Élément | Fixé par | Où |
+|---|---|---|
+| SWI-Prolog | version, URL et SHA-256 de l'archive officielle des sources ; compilé par `outils/ci/installer_swipl.sh` ; en cache | `outils/ci/versions.conf` |
+| Python | version corrective exacte (`actions/python-versions` publie chacune) | `outils/ci/versions.conf` |
+| Paquets pip, directs et transitifs, et setuptools | versions exactes **et** empreintes SHA-256, `--require-hashes --no-build-isolation --no-cache-dir` | `outils/ci/requirements-ci-build.in` et `requirements-ci.in` (la décision), les `.txt` du même nom (générés par `outils/ci/regenerer_requirements_ci.sh`) |
+| Actions GitHub | SHA de commit, le tag en commentaire (`actions/checkout`, `setup-python`, `cache`) | `.github/workflows/tests.yml`, `.github/actions/environnement-ci/action.yml` |
+| UDPipe et ses modèles | commit et SHA-256 (déjà le cas) | `.github/workflows/tests.yml` |
+| Contrôle | `outils/ci/verifier_versions.sh` échoue si l'environnement effectif diffère de ce qui est déclaré | étape « Contrôle des versions effectives » |
+
+`outils/ci/verifier_versions.sh` contrôle : la version de SWI-Prolog (mode référence) ; sa **provenance** (la marque laissée par
+l'installateur porte la SHA-256 déclarée, donc un autre `swipl` du PATH est refusé même à la bonne version) ; la version de
+Python ; chaque paquet pip à la version exacte, et `pip check` ; que `janus_swi` s'importe (sans quoi `pytest.importorskip` SAUTE
+les tests qui l'exigent, sans erreur) et qu'il charge le **même** SWI-Prolog que `swipl` (version, dossier d'installation et
+`libswipl` effectivement chargée) ; que les bibliothèques de SWI-Prolog que le moteur charge se chargent (une dépendance de
+compilation absente les retire sans bruit : `libutf8proc-dev` pour `library(unicode)`, constaté). En mode `--compat`, la version de
+SWI-Prolog est relevée dans le résumé du job sans être comparée ; tout le reste reste strict.
+
+Pourquoi `--no-build-isolation --no-cache-dir`, et setuptools à part (Python 3.12 et suivants n'embarquent plus setuptools : sans lui, la compilation de `janus-swi` échoue, constaté) : `janus-swi` n'a pas de roue pour Linux, il est compilé à l'installation **contre
+le SWI-Prolog présent** (`setup.py` : `swipl` du `PATH` ou variable `SWIPL`, SWI-Prolog 9.1.12 ou plus) ; d'après le README et le `setup.py`, il n'y a pas de table de
+correspondance entre versions de `janus-swi` et de SWI-Prolog, c'est la compilation qui les lie. Un cache de pip réemploie une roue
+compilée contre un autre SWI-Prolog (constaté pendant l'étude : `verifier_versions.sh` l'a signalé). Le `pyproject.toml` de
+`janus-swi` demande en outre `setuptools` et `setuptools-scm` sans version : on donne le premier épinglé et on n'a pas besoin du
+second (le `setup.py` fixe la version).
+
+### Mettre un poste de développement dans les mêmes conditions
+
+```bash
+sudo apt-get install -y cmake ninja-build gcc g++ pkg-config m4 libgmp-dev libssl-dev libpcre2-dev zlib1g-dev \
+     libutf8proc-dev libncurses-dev libedit-dev libyaml-dev libdb-dev libarchive-dev
+bash outils/ci/installer_swipl.sh "$HOME/swipl-ref"            # environ 3 à 5 minutes, 25 Mo
+export PATH="$HOME/swipl-ref/bin:$PATH"
+python -m pip install --no-cache-dir --require-hashes --no-deps -r outils/ci/requirements-ci-build.txt   # setuptools d'abord
+python -m pip install --no-cache-dir --require-hashes --no-build-isolation -r outils/ci/requirements-ci.txt
+python -m pip install --no-cache-dir --no-deps --no-build-isolation -e .
+bash outils/ci/verifier_versions.sh --reference --provenance   # doit finir par « Versions conformes »
+```
+
+### Le job de compatibilité
+
+- **Versions** : `stable` (la dernière version stable du PPA) et `devel` (la dernière version de développement), soit deux jobs
+  (`compat-swipl (stable)` et `compat-swipl (devel)`), chacun jouant les deux suites (tests sans données, puis chaîne complète sur
+  extraits). Les paquets pip restent épinglés : la seule variable est SWI-Prolog.
+- **Déclencheurs** : chaque PR (on voit la casse au moment de la PR, pas de la fusion), chaque lundi à 05:17 UTC, et à la demande
+  (`workflow_dispatch`). Pas sur `push` : la PR couvre la branche.
+- **Non bloquant** : il ne doit pas figurer parmi les contrôles obligatoires de la branche (réglage GitHub : Settings, Branches,
+  règle de protection de `main`, « Require status checks » ; à vérifier à la mise en place). On n'utilise PAS `continue-on-error` au
+  niveau du job : il rendrait le job vert et cacherait l'échec.
+- **Visible** : le job est rouge dans la PR ; l'étape « Verdict » écrit dans le résumé du job quelle suite a échoué ; la version
+  effective est dans le résumé (étape « Contrôle des versions effectives ») ; sur la CI planifiée, GitHub prévient l'auteur du
+  dernier changement de l'horaire. Aucun ticket n'est ouvert automatiquement (pas d'écriture du workflow sur le dépôt).
+- **Lecture d'un échec** : (1) la version effective du résumé ; (2) si les tests de référence passent et que ceux-ci échouent, le code
+  ou un test dépend d'un comportement de SWI-Prolog qui a changé ; (3) on corrige le code, la référence ne bouge pas ; (4) on monte
+  la référence quand le job `stable` est vert et que la montée est décidée (ci-dessous).
+
+### Monter la version de référence : une décision, consignée
+
+Aucun automatisme ne change `versions.conf`. Procédure :
+
+1. Condition : `compat-swipl (stable)` est vert sur `main` pour la version visée, et la propriétaire a décidé la montée.
+2. Une seule PR, intitulée « Montée de la référence SWI-Prolog X vers Y », qui change : `SWIPL_VERSION`, `SWIPL_URL` et
+   `SWIPL_SHA256` de `outils/ci/versions.conf` (l'empreinte se calcule sur l'archive téléchargée
+   `curl -sSfL URL | sha256sum` et se recoupe avec le `SWIPL_CHECKSUM` du Dockerfile de l'image officielle,
+   `https://raw.githubusercontent.com/SWI-Prolog/docker-swipl/master/Y/trixie/Dockerfile`) ; `SWIPL_RECETTE` repasse à 1 ; si
+   `janus-swi` ou un paquet pip doit changer, `requirements-ci.in` puis `outils/ci/regenerer_requirements_ci.sh` ; une ligne au
+   journal ci-dessous ; une entrée dans `DECISIONS.md`.
+3. La CI de cette PR est la preuve : les jobs de référence tournent avec la nouvelle version et le contrôle de versions les y oblige.
+4. À la fusion, les postes de développement se mettent à niveau (« Mettre un poste de développement… »).
+5. Les montées de Python (`PYTHON_VERSION`), des paquets pip et des actions suivent la même procédure (une PR, une ligne au journal).
+
+### Journal des versions de référence
+
+| Date | SWI-Prolog | Python | Décision | Raison |
+|---|---|---|---|---|
+| 2026-12-14 | 11.0.0 | 3.13.18 | **retenue par la propriétaire le 14/12, sous condition de compatibilité établie** ; condition vérifiée : les jobs de référence `tests` et `chaine-complete-sur-extraits` passent sur 11.0.0 compilé (commit 56bf47f) | version du poste de développement ; la version du PPA, 11.0.3, cassait un test (corrigé par la PR 33) ; la compatibilité avec 11.0.3 reste vérifiée en parallèle (`compat-swipl`) |
+
+### Observations du job de compatibilité
+
+- **14/12, commit 56bf47f, `compat-swipl (stable)`, SWI-Prolog 11.0.3** (job 151854102064) : échec par dépassement de
+  délai. `tests/test_regression_03.py::test_un_autre_ecart_n_est_pas_masque_par_inc3` lance `swipl cas.pl`, qui n'a pas
+  répondu en 210 s. La suite entière a pris 475 s dans ce job, contre 297 s pour le job `tests` de `main` sur 11.0.3.
+  - Non reproduit : en local, sur 11.0.3 compilé, le test prend 0,25 s ; 215 exécutions (15 seules, puis 200 par deux en
+    parallèle) passent toutes, sans dépassement.
+  - Le même job, sur le commit précédent, échouait exactement sur la régression connue (« Illegal cut ») : il détecte
+    bien les régressions.
+  - Cause inconnue (charge du runner, ordonnancement, ou défaut intermittent de 11.0.3). Une relance du job a été refusée
+    (droits). **Cette observation ne justifie ni un délai plus long ni une désactivation du test** (décision du 14/12) :
+    elle se surveille ; une récurrence ouvrirait une étude instrumentée.
+
+### Ce que la CI ne peut pas fixer
+
+- **L'image du runner.** `runs-on: ubuntu-24.04` désigne une image que GitHub met à jour régulièrement
+  (https://github.com/actions/runner-images/blob/main/images/ubuntu/Ubuntu2404-Readme.md : « Image Version 20261129.29.1 » le
+  14 décembre 2026). Rien dans un workflow ne permet de la fixer : ni les paquets système, ni le noyau, ni gcc, ni le `pip` fourni
+  avec Python. Le label `ubuntu-24.04` fixe la distribution, pas l'image.
+- **Les paquets Ubuntu** installés par `apt` pour compiler SWI-Prolog (`libgmp`, `libssl`, `libpcre2`, `libutf8proc`…), et les
+  bibliothèques d'exécution que le binaire en cache charge. Une mise à jour de sécurité d'un de ces paquets est possible entre
+  deux exécutions ; une incompatibilité ABI est improbable à l'intérieur d'une version d'Ubuntu, et le contrôle de versions charge
+  les bibliothèques de SWI-Prolog pour la détecter. Les fixer demanderait un conteneur à digest fixe : voir « Options écartées ».
+- **Les services extérieurs** : `www.swi-prolog.org` (archive des sources), PyPI, LINDAT (modèles d'UDPipe), GitHub. Un échec de
+  téléchargement est un échec de la CI, jamais un repli. L'archive de SWI-Prolog est contrôlée par SHA-256 ; garder une copie de
+  l'archive et des modèles hors de GitHub est une option laissée à la propriétaire.
+- **Le cache de GitHub** : il est purgé après sept jours sans accès, et limité à 10 Go par dépôt ; un cache créé par une PR n'est lisible que par cette PR
+  (https://docs.github.com/en/actions/reference/workflows-and-actions/dependency-caching). La CI recompile alors SWI-Prolog
+  (3 à 5 minutes), sans changer de version : le cache n'est qu'un gain de temps, jamais une source de vérité.
+- **La CI planifiée** ne tourne que sur la branche par défaut (elle n'existe qu'après la fusion de ce changement) et peut être retardée
+  aux heures de charge ; dans un dépôt public, GitHub la désactive après 60 jours sans activité
+  (https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows).
+
+### Options écartées pour fixer SWI-Prolog (étude du 14 décembre 2026)
+
+| Option | Constat vérifié | Verdict |
+|---|---|---|
+| Paquets `.deb` versionnés du PPA | Le PPA retire les anciennes versions : le `.deb` de `11.0.0` répond 404 (publication retirée le 26 novembre) ; celle de `11.0.1` est retirée depuis le 10 décembre ; celle de `11.0.2` est programmée pour le 15 décembre (API Launchpad : `date_removed`, `scheduled_deletion_date`). Avant `11.0.0`, les versions `10.0.x` ont suivi le même sort | écartée : non reproductible |
+| Image Docker officielle `swipl` | Les étiquettes `11.0.0`, `11.0.1`, `11.0.2` existent avec digest ; `11.0.3` n'existe pas encore ; image Debian trixie, non Ubuntu ; Python et gcc à installer dans le conteneur ; tags reconstruits (11.0.0 poussée le 24 novembre, 6 jours après la version) ; limite de tirages anonymes de Docker Hub | possible, plus invasive : tous les jobs deviennent des jobs de conteneur, Python n'est plus celui de `setup-python` |
+| Snap | « As of SWI-Prolog 9.3.26, SWI-Prolog moved to Flatpak. No new snap images will be provided » | écartée : pas de 11.x |
+| Flatpak | Paquet Flathub `org.swi_prolog.swipl` ; pas d'en-têtes ni de bibliothèque pour compiler `janus-swi` documentés ; non adapté à la ligne de commande | écartée |
+| conda-forge | `swi-prolog` s'arrête à 10.0.0 ; pas de `janus-swi` | écartée |
+| Compilation depuis l'étiquette git `V11.0.0` | Même résultat que l'archive, mais sous-modules à cloner, plus lent, sans empreinte d'archive | écartée au profit de l'archive |
+
+Sources de ce tableau (consultées le 14 décembre 2026) :
+- PPA : `https://api.launchpad.net/devel/~swi-prolog/+archive/ubuntu/stable?ws.op=getPublishedSources&source_name=swi-prolog` (et
+  `ws.op=getPublishedBinaries`), `https://launchpad.net/~swi-prolog/+archive/ubuntu/stable/+files/swi-prolog-nox_VERSION-nobleppa2_amd64.deb`.
+- Docker : `https://hub.docker.com/v2/repositories/library/swipl/tags`,
+  `https://raw.githubusercontent.com/docker-library/official-images/master/library/swipl`,
+  `https://raw.githubusercontent.com/SWI-Prolog/docker-swipl/master/11.0.0/trixie/Dockerfile` (son `SWIPL_CHECKSUM` est la SHA-256 de
+  l'archive de `versions.conf`), `https://docs.docker.com/docker-hub/usage/pulls/` (100 tirages anonymes par 6 heures et par adresse).
+- Archives des sources : `https://www.swi-prolog.org/download/stable/src/` ; étiquettes git : `https://github.com/SWI-Prolog/swipl-devel`
+  (`V11.0.0`, `V11.0.3`).
+- Snap et Flatpak : `https://www.swi-prolog.org/build/snap.html`, `https://www.swi-prolog.org/build/flatpak.html`.
+- conda-forge : `https://api.anaconda.org/package/conda-forge/swi-prolog`.
+- `janus-swi` : `https://pypi.org/project/janus-swi/` (README, « SWI-Prolog 9.1.12 or later ») et le `setup.py` de l'archive source 1.5.3.
+
 ## Avant publication : campagne intégrale obligatoire
 
 **Aucune publication sans une campagne intégrale réussie sur le commit publié.** La campagne lance toute la suite sur les ressources
@@ -174,6 +323,8 @@ swipl outils/base/reconstruire_chaine.pl $B --tout      # les trois maillons
 swipl outils/base/reconstruire_chaine.pl $B --depuis=requetes_index      # ou definitions_index, libelles_lus
 swipl outils/base/reconstruire_chaine.pl $B --controle  # ne reconstruit rien : dit les maillons périmés (code de sortie 1 s'il y en a)
 swipl outils/base/reconstruire_chaine.pl $B --udpipe    # libellés lus par UDPipe 1 (la CI : OEDIPAMAAS_UDPIPE, OEDIPAMAAS_MODELES)
+swipl outils/base/reconstruire_chaine.pl $B --sans-registre    # requetes_index sans C14 (la CI) ; sans cette option, $B/defauts_ressource.pl est exigé
+swipl outils/requetes/defauts_ressource.pl REGISTRE.jsonl $B     # produit $B/defauts_ressource.pl (C14 ; registre des défauts de la ressource)
 ```
 
 Le script supprime les dérivés du maillon qu'il refait (`.code.empreinte`, `.qlf`, et le `.pl` si c'est un lien : le fichier vers lequel

@@ -226,9 +226,12 @@ d'hypothèses, puis dans l'ordre standard de (Hypothèses, Appui). Les appuis re
 combinaison, dans l'ordre lexicographique des atomes de la sélection (dans l'ordre de leurs chemins), dont les lectures
 sont conjointes ; s'il n'y en a aucune, la solution n'est pas certifiable. Le moteur optimisé la trouve par un parcours
 en profondeur qui abandonne une combinaison partielle dès qu'elle n'a plus de lecture conjointe (une contrainte de plus
-ne la rend jamais possible) ; le moteur de référence énumère toutes les combinaisons dans le même ordre. S'il existe
-une combinaison sans hypothèse, c'est la première (chaque atome y prend un candidat sans hypothèse, et des lectures
-sans sens supposé sont conjointes dès que chacune est possible).
+ne la rend jamais possible) ; le moteur de référence énumère toutes les combinaisons dans le même ordre. La première
+combinaison n'est pas toujours une combinaison sans hypothèse quand il en existe une : depuis INC-5 étendue et INC-6,
+deux atomes `nom` couplés peuvent conduire le parcours à rendre une combinaison sous hypothèses alors qu'une
+combinaison sans hypothèse existe (`POLITIQUE_PREFERENCE.md`, § 6.1 bis ; correction du 15/12, la phrase antérieure
+affirmait le contraire). L'écart est sûr : la preuve rendue est valide, et la classe `vraie` n'est jamais rendue pour une
+preuve sous hypothèses.
 
 Une substitution de valeur vraie qui n'a aucune solution certifiable sous elle (sa vérité passe par un atome
 contradictoire, ou par la seule parole d'une source citée) est **non certifiable**. Un contradictoire est **interne**

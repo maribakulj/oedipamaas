@@ -274,6 +274,86 @@ des chemins.
 - Le compilateur des libellés y **renvoie,** au lieu de recompiler la définition dans chaque libellé.
 - La réutilisation se mesure : combien de notations chaque concept sert.
 
+### 2.8 La condition nécessaire compilée ne réfute pas (INV-NEC, décision du 15/12)
+
+**La décision.** Le 15/12, la propriétaire a choisi l'option (b) de F-5 (`docs/BILAN_NOYAU_0_4.md`, F-5, A7) : « la
+condition nécessaire compilée dans le dispositif actuel ne constitue pas un fondement de réfutation d'une notation. Sa
+non-satisfaction ne doit pas permettre de conclure à l'exclusion de la notation. » Ce paragraphe l'écrit en invariant.
+Le contrat du moteur le reprend (`docs/INTEGRATION_NOYAU.md`, § 8).
+
+**L'objet.** La condition nécessaire compilée Q_n(N, L) est la requête `Nec` de `requete_compilee/8`
+(`requetes_iconclass.pl`, `necessaire/2`). Elle garde les types, les noms et les genres de la lecture du libellé (à
+défaut, ses événements). Pour un individu ou un récit, elle garde les noms ; pour une classe, l'union des alternatives.
+Elle n'est pas une **condition nécessaire établie** au sens du § 2.7 :
+- aucune attestation ne la fonde ;
+- rien ne démontre que N ⇒ Q_n. Elle peut exiger plus que le libellé. C'est le cas CE22 : pour 11F42122, « Madonna (or
+  Mary alone) on the throne of Solomon, sometimes surrounded by virtues », Q_n exige `type(virtue)`, que le libellé ne
+  donne que sous « sometimes » ;
+- rien ne démontre non plus que Q_s ⇒ Q_n. Sur un même graphe, Q_s peut être établie et Q_n écartée.
+
+Dans le sens de la réfutation, son statut est donc au mieux celui d'une « relation inconnue » (§ 2.7).
+
+**Quatre notions distinctes.**
+1. **La non-satisfaction de Q_n.** Sur un graphe G, avec K et la langue de la requête, le noyau n'établit pas Q_n au
+   terme d'un calcul complet. Le statut de Q_n est alors `ecartee`, `contradictoire`, `non_certifiee` ou `inconnue`
+   (`docs/NOYAU.md`, § 4.4), et la sortie écrit `satisfaction.necessaire: false`. Un calcul interrompu (`incomplet`)
+   n'est pas une non-satisfaction : la sortie écrit `null` (D32). La non-satisfaction est un fait sur Q_n, pas sur N.
+2. **L'absence de preuve.** Aucune preuve positive de N n'est trouvée : Q_s n'est pas établie (`inconnue`,
+   `incomplet`), ou N n'a pas été examinée. En monde ouvert, c'est la valeur N de Belnap (§ 1.1) : rien n'est dit. On
+   n'en tire aucune conclusion sur la notation.
+3. **La négation explicite.** C'est un appui négatif dit, et non tiré d'un silence :
+   - dans le graphe : une assertion niée par un énonciateur (l'auteur, une source citée), une contrainte du graphe
+     fausse, ou une distinction documentaire de K (`docs/NOYAU.md`, § 1.1 et § 4.4, D31) ;
+   - dans une requête : une construction négative du libellé. Le langage des requêtes du noyau n'a pas encore `non/1`
+     (§ 7). Le compilateur déclare ces libellés `non_prise_en_charge` (`construction_negative`).
+
+   Une négation explicite rend un atome faux (F) ou contradictoire (B) sous une liaison. Elle écarte des
+   substitutions, pour ces référents.
+4. **La réfutation d'une notation.** C'est la conclusion certifiée que la description D ne relève pas de N :
+   v_D(Δ_N) = F, et pas seulement pour quelques référents. Elle demande une condition nécessaire établie (§ 2.7) et une
+   réfutation globale certifiée (`docs/LANGAGE_REFERENCE.md`, § 3.13, D1). Le moteur actuel n'en produit aucune : ses
+   réfutations portent sur une substitution (D31).
+
+   **L'exclusion** est la forme opératoire de la réfutation : retirer N de l'examen (l'index), des codes ou des
+   candidats, ou lui donner un statut de rejet.
+
+**L'invariant INV-NEC.** Pour toute description, tout K, toute langue et toute notation N :
+- **(a)** la non-satisfaction de Q_n(N) ne fonde aucune réfutation de N : ni locale, ni globale, ni sous hypothèse ;
+- **(b)** elle ne fonde aucune exclusion de N. Elle ne retire N ni de l'examen, ni des codes, ni des candidats. Elle ne
+  fait passer aucun statut vers un rejet ou une réfutation ;
+- **(c)** (a) et (b) ne dépendent pas de la condition suffisante. Ils valent quelle que soit Q_s, et quel que soit le
+  lien entre Q_s et Q_n. Ils valent en particulier quand Q_s est renforcée : des conjoints ajoutés, une disjonction
+  restreinte, une compilation `partielle` devenue `compilee`, une correction de la compilation. INV-NEC ne suppose ni
+  Q_s ⇒ Q_n, ni N ⇒ Q_n ;
+- **(d)** une sortie qui dit que Q_n n'est pas satisfaite le dit comme une non-satisfaction de Q_n, jamais comme une
+  réfutation ou une exclusion de N.
+
+**Ce que le moteur peut conclure, cas par cas.**
+
+| cas | ce que le moteur peut conclure | ce qu'il ne conclut jamais |
+|---|---|---|
+| Q_n non satisfaite | « Q_n n'est pas établie sur ce graphe » ; si Q_n est `ecartee`, que des substitutions de Q_n sont fausses pour ces référents | que N est réfutée, exclue ou moins établie : le statut de N reste celui que donne Q_s |
+| absence de preuve de N | rien sur N (`sans_suffisante`, ou aucun code) ; `incomplet` si le calcul s'est arrêté | une conclusion négative sur N |
+| négation explicite | les substitutions de Q_s touchées sont écartées pour ces référents (`suffisante_ecartee`, `ecartes`, avec leurs fondements) ; une contradiction (`contradictoire`) ; une certification retirée | la réfutation de N, ni par Q_s, ni par Q_n |
+| réfutation de N | aucune, dans le moteur actuel | une réfutation fondée sur Q_n |
+
+**Ce que Q_n peut faire.** Deux choses seulement :
+- **ajouter** des notations à examiner, par les clés de l'index. Elle n'en retire aucune : le § 6 n'écarte de l'examen
+  que par une condition nécessaire **établie**, et Q_n ne l'est pas. Une notation ainsi examinée reçoit le statut que
+  donne Q_s ; ses réfutations éventuelles sont celles de Q_s, fondées sur les atomes de Q_s ;
+- **informer** : le champ `satisfaction.necessaire`, et la liste de diagnostic `sans_suffisante`.
+
+**Un usage réfutatif futur.** Faire de Q_n, ou d'une autre condition nécessaire compilée, un fondement de réfutation ou
+d'exclusion demande deux choses :
+- un arbitrage scientifique distinct de la propriétaire. Il ne découle ni de F-5, ni de la compilation séparée de Q_n
+  (option (a) de F-5) ;
+- une qualification spécifique : au moins l'attestation de la nécessité (§ 2.7), et une mesure sur un banc scellé de ce
+  que la condition réfuterait à tort.
+
+Jusque-là, aucune Q_n ne devient la condition nécessaire F_n d'une définition du langage de référence
+(`docs/LANGAGE_REFERENCE.md`, § 1.9). Pas même avec le statut `non_etablie` : dans ce langage, un appui négatif de F_n
+fonde une réfutation sous hypothèse.
+
 ## 3. La canonisation : une forme commune, non une collection de réécritures
 
 ### 3.1 Ce qui doit être préservé

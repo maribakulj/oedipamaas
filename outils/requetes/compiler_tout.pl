@@ -1,8 +1,24 @@
 /*  Compile en requêtes (requetes_iconclass.pl) toutes les notations de la base, dans les deux langues, en parallèle.
-        swipl outils/requetes/compiler_tout.pl BASE [LIMITE]
+        swipl outils/requetes/compiler_tout.pl BASE [LIMITE] [--sans-registre]
     Écrit BASE/requetes_index.pl : requete_compilee(N, Langue, Type, Suff, Nec, Statut, Raisons, Famille)
     (LIMITE : les LIMITE premières notations seulement, pour mesurer le temps). Comptes par statut sur la sortie
     d'erreur.
+
+    Les corrections conservatrices C1 à C7, C10 et C11 (et R1 à R5, C12, C13) sont dans requetes_iconclass:compiler/3 ; C8 et C9, qui
+    comparent plusieurs compilations, sont appliquées ici, sur l'ensemble (fidelite:corriger_voisinage/2). Voir
+    docs/COMPILATION_CORRECTIONS_CONSERVATRICES.md. Sans morphologie la commande s'arrête (R5), elle ne produit pas d'index.
+
+    C14 (défaut de la ressource ; § 8 du même document) vient ensuite, sur l'ensemble : fidelite:corriger_defauts/2, d'après
+    BASE/defauts_ressource.pl (produit par outils/requetes/defauts_ressource.pl à partir du registre des défauts). Ce fichier est une
+    entrée de l'index : il figure dans requetes_index.code.empreinte (entrées de la base), et un registre changé rend l'index périmé.
+    Pas de repli silencieux : si BASE/defauts_ressource.pl manque, la commande s'arrête (existence_error(file, ...)), sauf si
+    l'option --sans-registre est donnée : l'index est alors compilé sans C14, et le paramètre sans_registre est inscrit dans
+    requetes_index.code.empreinte (la CI procède ainsi : le registre, CC0 comme Iconclass, n'a aucune entrée sur les extraits d'Iconclass
+    de tests/donnees_ci ; outils/ci/construire_base_ci.sh). L'option est refusée si BASE/defauts_ressource.pl existe : une base ne dit pas
+    à la fois « registre » et « sans registre ». Avec le registre, la version et le sha256 du registre sont dans BASE/defauts_ressource.pl
+    (version_registre/2), qui est une entrée. Le relevé, UNE LIGNE PAR LIGNE D'INDEX : les lignes que le registre désigne, avec leur statut
+    avant et après C14 (changées ou non), les lignes non désignées passées à partielle par S1 (defaut_de_ressource_importe), et les défauts
+    en/fr qui ne désignent aucune ligne de l'index, est écrit dans BASE/requetes_index.defauts.tsv (un relevé : ce n'est une entrée de rien).
 
     Écrit aussi BASE/requetes_index.code.empreinte : le sha256 de l'index, de chaque fichier source du dépôt que ce programme a chargé
     et de chaque fichier de la base qu'il a lu (source_file/1, à la fin : socle/empreinte_code.pl). La commande refuse un index dont
@@ -14,16 +30,24 @@
 :- use_module(socle(empreinte_code)).
 
 main :-
-    current_prolog_flag(argv, [Base|Opt]),
+    current_prolog_flag(argv, [Base|Opt0]),
+    options(Opt0, Opt, Sans),
+    verifier_registre(Base, Sans),                               % avant toute charge : l'erreur est immédiate
     oedipamaas:charger_base(Base),
     forall(member(F, ['/ressources.qlf', '/libelles_lus', '/definitions_index']), ( atom_concat(Base, F, C), load_files(C, []) )),
     use_module(socle(requetes_iconclass)),
+    ( Sans == true -> true ; charger_registre(Base) ),
+    requetes_iconclass:controler_morphologie,                    % R5 : lève l'exception documentée si la morphologie manque
     findall(N-L, ( distinct(N, libelles_lus:partie(N, _, 1, _, _, _, _)), member(L, [en, fr]),
                    libelles_lus:partie(N, L, 1, _, _, _, _) ), Ps0),
     ( Opt = [Lim0|_] -> atom_number(Lim0, Lim), length(Ps, Lim), append(Ps, _, Ps0) ; Ps = Ps0 ),
     length(Ps, Total), format(user_error, "~d compilations~n", [Total]),
     get_time(T0),
-    concurrent_maplist(compiler_un, Ps, Cs),
+    concurrent_maplist(compiler_un, Ps, Cs0),
+    % C8 (collision de sœurs) et C9 (divergence des deux langues) : sur l'ensemble des compilations (fidelite.pl)
+    fidelite:corriger_voisinage(Cs0, Cs1),
+    % C14 (défaut de la ressource) : après C8 et C9, ligne par ligne ; sans registre déclaré, rien
+    (   Sans == true -> Cs = Cs1 ; fidelite:corriger_defauts(Cs1, Cs) ),
     get_time(T1), Dt is T1 - T0, format(user_error, "~1f s~n", [Dt]),
     atom_concat(Base, '/requetes_index.pl', Sortie),
     setup_call_cleanup(open(Sortie, write, S, [encoding(utf8)]),
@@ -32,13 +56,82 @@ main :-
                                   format(S, "requete_compilee(~q, ~q, ~q, ~q, ~q, ~q, ~q, ~q).~n", [A, B, T, Su, Ne, St, Rs, Fa]) )) ),
         close(S)),
     % l'empreinte du code qui a compilé et de ses entrées : tout est chargé (le compilateur, ses modules, la commande qui charge la base)
-    ( Opt = [Lim1|_] -> Params = [limite(Lim1)] ; Params = [] ),
+    ( Opt = [Lim1|_] -> Params0 = [limite(Lim1)] ; Params0 = [] ),
+    (   Sans == true -> Params = [sans_registre|Params0] ; Params = Params0 ),
     ecrire_empreinte_du_programme(Base, requetes_index, [], Params),
     findall(St, member(compilation(_, _, _, _, _, St, _, _), Cs), Sts), msort(Sts, Ss), clumped(Ss, Cl),
-    format(user_error, "~w~n", [Cl]).
+    format(user_error, "~w~n", [Cl]),
+    findall(N-L, ( member(compilation(N, L, _, _, _, partielle, Rs, _), Cs), member(defaut_de_ressource(_), Rs) ), Ds),
+    findall(N-L, ( member(compilation(N, L, _, _, _, partielle, Rs, _), Cs), member(defaut_de_ressource_importe(_), Rs) ), Is),
+    length(Ds, ND), length(Is, NI), format(user_error, "C14 : ~d lignes portent defaut_de_ressource, ~d defaut_de_ressource_importe~n", [ND, NI]),
+    (   Sans == true -> true ; releve_des_defauts(Base, Cs1, Cs, Opt) ).
+
+% releve_des_defauts(+Base, +ApresVoisinage, +ApresC14, +Opt) : le relevé BASE/requetes_index.defauts.tsv, UNE LIGNE PAR LIGNE D'INDEX :
+%   - motif « designee » : chaque ligne (notation, langue) que le registre désigne, avec son statut avant et après C14 (changée ou non) ;
+%   - motif « importe » : chaque ligne non désignée qui porte une raison defaut_de_ressource_importe (S1) ;
+%   - motif « absent_de_l_index » : les défauts en ou fr qui ne désignent aucune ligne de l'index (sauf si LIMITE est donnée : l'index est partiel).
+% Les comptes (motif, avant -> après : nombre) vont sur la sortie d'erreur.
+releve_des_defauts(Base, Cs1, Cs, Opt) :-
+    findall(N-L-Id-Cat, defauts_ressource:defaut_ressource(N, L, Id, Cat), Ds0), sort(Ds0, Ds),
+    findall(N-L, member(N-L-_-_, Ds), Ks0), sort(Ks0, Ks),
+    maplist([A, B, A-B]>>true, Cs1, Cs, Paires),
+    findall(l(designee, N, L, Avant, Apres, Ids),
+            ( member(compilation(N, L, _, _, _, Avant, _, _)-compilation(N, L, _, _, _, Apres, _, _), Paires), memberchk(N-L, Ks),
+              findall(Id, member(N-L-Id-_, Ds), Ids) ),
+            Designees),
+    findall(l(importe, N, L, Avant, Apres, Ids),
+            ( member(compilation(N, L, _, _, _, Avant, _, _)-compilation(N, L, _, _, _, Apres, Rs, _), Paires),
+              findall(Id, member(defaut_de_ressource_importe(Id), Rs), Ids), Ids \== [] ),
+            Importes),
+    (   Opt == [] -> findall(l(absent_de_l_index, N, L, absent_de_l_index, absent_de_l_index, Ids),
+                             ( member(N-L, Ks), memberchk(L, [en, fr]), \+ memberchk(compilation(N, L, _, _, _, _, _, _), Cs),
+                               findall(Id, member(N-L-Id-_, Ds), Ids) ),
+                             Absentes)
+    ;   Absentes = []
+    ),
+    append([Designees, Importes, Absentes], Tout),
+    atom_concat(Base, '/requetes_index.defauts.tsv', F),
+    setup_call_cleanup(open(F, write, S, [encoding(utf8)]),
+        ( format(S, "notation\tlangue\tmotif\tentrees\tstatut_avant_C14\tstatut_apres_C14~n", []),
+          forall(member(l(M, N, L, A, B, Ids), Tout),
+                 ( atomic_list_concat(Ids, ',', IdsT), format(S, "~w\t~w\t~w\t~w\t~w\t~w~n", [N, L, M, IdsT, A, B]) )) ),
+        close(S)),
+    findall(M-A-B, member(l(M, _, _, A, B, _), Tout), Cp0), msort(Cp0, Cp1), clumped(Cp1, Comptes),
+    format(user_error, "C14, relevé (motif-avant-après : nombre de lignes d'index) : ~w ; relevé : ~w~n", [Comptes, F]).
 
 compiler_un(N-L, C) :-
     (   catch(requetes_iconclass:compiler(N, L, C0), E, ( C0 = compilation(N, L, inconnu, aucune, aucune, invalide, [exception(E)], aucune) ))
     ->  C = C0
     ;   C = compilation(N, L, inconnu, aucune, aucune, invalide, [echec], aucune)
     ).
+
+% options(+Argv, -Positionnels, -SansRegistre) : [LIMITE] et --sans-registre ; toute autre option est une erreur
+options(Argv, Pos, Sans) :-
+    partition([A]>>sub_atom(A, 0, _, _, '--'), Argv, Flags, Pos),
+    (   Flags == [] -> Sans = false
+    ;   Flags == ['--sans-registre'] -> Sans = true
+    ;   throw(error(domain_error(options, Flags), context(main/0, 'seule l''option --sans-registre est connue')))
+    ),
+    (   Pos == [] -> true ; Pos = [Lim], atom_number(Lim, N), integer(N), N > 0 -> true
+    ;   throw(error(domain_error(arguments, Pos), context(main/0, 'usage : compiler_tout.pl BASE [LIMITE] [--sans-registre]'))) ).
+
+% verifier_registre(+Base, +Sans) : avant toute charge. Sans --sans-registre, BASE/defauts_ressource.pl est exigé ; avec, il est refusé
+% (une base ne dit pas à la fois « registre » et « sans registre »)
+verifier_registre(Base, Sans) :-
+    directory_file_path(Base, 'defauts_ressource.pl', F),
+    (   Sans == true, exists_file(F)
+    ->  throw(error(permission_error(declarer, sans_registre, F),
+                    context(main/0, 'BASE/defauts_ressource.pl existe : --sans-registre est refusé (retirer le fichier de la base, ou retirer l''option)')))
+    ;   Sans \== true, \+ exists_file(F)
+    ->  throw(error(existence_error(file, F),
+                    context(main/0, 'le registre des défauts de la ressource manque : le produire (outils/requetes/defauts_ressource.pl REGISTRE.jsonl BASE) ou déclarer son absence (option --sans-registre)')))
+    ;   true
+    ).
+
+% charger_registre(+Base) : le fichier des défauts de la base (son existence est vérifiée avant). Aucune erreur ni aucun avertissement de la
+% charge ne se tait, et le nombre de clauses chargées doit égaler le bilan du fichier (fidelite:charger_registre_fichier/1)
+charger_registre(Base) :-
+    directory_file_path(Base, 'defauts_ressource.pl', F),
+    fidelite:charger_registre_fichier(F),
+    (   fidelite:registre_des_defauts_charge -> true
+    ;   throw(error(existence_error(ressource, registre_des_defauts), context(main/0, F))) ).

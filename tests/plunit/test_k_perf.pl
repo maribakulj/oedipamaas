@@ -206,7 +206,7 @@ deux_k(Tmp, K1, K2) :-
     ).
 
 % la vue chargée : les tables du module de K (poser/1) et l'index hyper_ab de valider_db
-tables([n_sens/4, n_concept/1, n_inclus/4, n_alias/2, n_distincts/3, n_sans_appui/6, n_qualif/3, n_hdoc/2, n_dist_ind/5, n_ambigue/3,
+tables([n_sens/4, n_concept/1, n_inclus/4, n_designe/3, n_alias/2, n_distincts/3, n_sans_appui/6, n_qualif/3, n_hdoc/2, n_dist_ind/5, n_ambigue/3,
         n_retenu/5, n_exh/3, n_fond/2, n_lexique_partiel/1, k_version/1, k_mode/1, k_usage/1, k_manifeste/1, k_perimetre/1, dossier_charge/1]).
 vue(Vue) :-
     tables(Ts),

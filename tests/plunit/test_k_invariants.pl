@@ -2182,28 +2182,34 @@ test(la_langue_d_une_lexicalisation_est_gardee) :-
 test(les_postulats_complets_du_k_nomme_restent_visibles) :-
     base_run(R), verifie(R, ( charge_au_chargement(R.sortie), connaissances_k:inclus(terme_a, terme_b), connaissances_k:inclus(terme_c, terme_a) ), "postulats complets invisibles"),
     verifie(R, \+ connaissances_k:inclus(terme_b, terme_a), "contre-exemple : inclusion inverse visible").
-% règle 4 : alias et distinction ne sont émis que pour une clé non ambiguë au-delà des individus de K
+% règle 4, REMPLACÉE EN TRANCHE 2 (NOYAU_0_4.md, § 1 et § 6, E8 : « les alias et distinctions passent des clés aux identifiants d'individus » ; « sans plus filtrer
+% par clé ambiguë (`cle_ambigue_k` devient un rapport) ») : l'alias et la distinction portent sur les IDENTIFIANTS des individus, ils sont émis même si une clé est
+% ambiguë (plusieurs individus, ou lemme d'une ressource), et la clé ambiguë n'est plus qu'un rapport. Les attendus de 0.4 tranche 1 (« rien n'est émis pour une clé
+% homonyme d'un lemme », « K:alias/2 sur des clés ») sont ceux de la primitive remplacée : ils ne tiennent plus.
 alias_en_config(NomA, NomB, [cfg(individu('k:ind_a', 'redaction:essai', [NomA])), cfg(individu('k:ind_b', 'redaction:essai', [NomB])),
                              ajoute_cfg(relation_individus(r_alias_essai, alias, 'k:ind_a', 'k:ind_b', 'redaction:essai')),
                              jug_ajoute(J)]) :-
     format(string(J), "~q.~n", [jugement(j_alias_essai, alias('k:ind_a', 'k:ind_b'), attestee, personne(relectrice_a), relecture_de_test, iconographie_fr, guide_0_1, '2026-11-29', 'meme saint', [])]).
-test(un_alias_de_cles_non_ambigues_est_emis) :-
+test(un_alias_est_emis_sur_les_identifiants_des_individus) :-
     alias_en_config('Hieronymus', 'Jérôme', Ms), lance(Ms, R), coherent(R), termes_k(R, Ts),
-    verifie(R, ( member(alias_k(_, _, _, _, _), Ts) ), "alias_k attendu pour des clés non ambiguës"),
-    verifie(R, ( charge_au_chargement(R.sortie), connaissances_k:cle_de_nom('Hieronymus', H), connaissances_k:cle_de_nom('Jérôme', Jr),
-                 ( connaissances_k:alias(H, Jr) ; connaissances_k:alias(Jr, H) ) ), "K:alias/2 attendu").
-test(une_cle_d_alias_homonyme_d_un_lemme_n_emet_rien) :-
-    % « machin » est un lemme de WOLF et de DBnary : la clé de l'individu « machin » est ambiguë au-delà des individus de K
+    verifie(R, ( member(alias_k('k:ind_a', 'k:ind_b', _, _, _), Ts) ), "alias_k sur les identifiants attendu"),
+    verifie(R, ( charge_au_chargement(R.sortie), connaissances_k:alias('k:ind_a', 'k:ind_b'),
+                 connaissances_k:cle_de_nom('Hieronymus', H), connaissances_k:cle_de_nom('Jérôme', Jr),
+                 connaissances_k:designe(fr, H, 'k:ind_a'), connaissances_k:designe(en, Jr, 'k:ind_b'),
+                 connaissances_k:fondement(alias('k:ind_a', 'k:ind_b'), attestee(_)),
+                 \+ connaissances_k:alias(H, Jr), \+ connaissances_k:alias(Jr, H) ), "K:alias/2 sur les identifiants, jamais sur les clés").
+test(une_cle_d_alias_homonyme_d_un_lemme_emet_l_alias_et_la_cle_est_rapportee_ambigue) :-
+    % « machin » est un lemme de WOLF et de DBnary : la clé de l'individu « machin » est ambiguë au-delà des individus de K ; elle n'empêche plus l'alias
     alias_en_config('machin', 'Hieronymus', Ms), lance(Ms, R), coherent(R), termes_k(R, Ts),
-    verifie(R, \+ ( member(T, Ts), compound(T), functor(T, F, _), memberchk(F, [alias_k, distincts_k]) ), "un alias a été émis pour une clé homonyme d'un lemme"),
-    % elle est rapportée comme ambiguë, avec sa cause
-    verifie(R, ( member(cle_ambigue_k(Cle, _), Ts), sub_atom(Cle, _, _, _, 'MACHIN') ; sortie_texte(R, 'rapport.txt', Rap), sub_string(Rap, _, _, _, "mbigu") ),
-            "la clé ambiguë doit être rapportée").
-test(une_distinction_documentaire_sur_une_cle_homonyme_d_un_lemme_n_emet_rien) :-
+    verifie(R, member(alias_k('k:ind_a', 'k:ind_b', _, _, _), Ts), "l'alias doit être émis malgré la clé ambiguë (§ 6 : sans plus filtrer par clé ambiguë)"),
+    verifie(R, ( member(cle_ambigue_k('MACHIN', ['k:ind_a'], Causes), Ts), member(lemme(_), Causes) ), "la clé ambiguë doit être rapportée, avec sa cause").
+test(une_distinction_documentaire_sur_une_cle_homonyme_d_un_lemme_est_emise_sur_les_identifiants) :-
     J = "jugement(j_dist_essai, distinction('k:ind_a', 'k:ind_b'), attestee, personne(relectrice_a), relecture_de_test, iconographie_fr, guide_0_1, '2026-11-29', 'deux', []).\n",
     lance([cfg(individu('k:ind_a', 'redaction:essai', ['bidule'])), cfg(individu('k:ind_b', 'redaction:essai', ['Autrenom'])),
            ajoute_cfg(relation_individus(r_dist_essai, distinction, 'k:ind_a', 'k:ind_b', 'redaction:essai')), jug_ajoute(J)], R), coherent(R), termes_k(R, Ts),
-    verifie(R, \+ ( member(distincts_k(_, _, _, _, _), Ts) ), "distincts_k émis pour une clé homonyme d'un lemme").
+    verifie(R, member(distincts_k('k:ind_a', 'k:ind_b', _, _, _), Ts), "distincts_k attendu sur les identifiants malgré la clé homonyme d'un lemme"),
+    verifie(R, ( charge_au_chargement(R.sortie), connaissances_k:distincts('k:ind_a', 'k:ind_b', 'redaction:essai'),
+                 connaissances_k:fondement(distincts('k:ind_a', 'k:ind_b', 'redaction:essai'), attestee(_)) ), "K:distincts/3 sur les identifiants").
 % règle 6 : l'usage : un jugement d'un relecteur d'essai donne usage(tests)
 test(un_jugement_d_un_relecteur_d_essai_donne_usage_tests) :-
     j_ligne(j_fixture, lexicalisation(wolf, '90000004-n/chose', 'wn30:90000004-n'), attestee, personne(fixture_a), relecture_de_test, [], J),

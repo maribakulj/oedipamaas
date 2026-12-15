@@ -657,8 +657,8 @@ ecrire_rapport(S, Cfg, KTermes, Annexes, AnomaliesH, Violations, Manifeste) :-
     format(S, '~nComptes de la construction~n', []),
     forall(member(comptes(K, N), Manifeste), format(S, '  ~w : ~w~n', [K, N])),
     compte(compiler_mots_retenus, Retenus), compte(compiler_e1_langue_cle_liberes, Liberes), compte(compiler_sens_ouverts_visibles, OuvVis),
-    compte(compiler_alias_distinctions_bloques_cle_ambigue, Bloques),
-    compte(compiler_alias_distinctions_bloques_par_un_lemme, BloquesLemme),
+    aggregate_all(count, member(cle_ambigue_k(_, _, _), KTermes), NAmbigues),
+    aggregate_all(count, ( member(cle_ambigue_k(_, _, Cau), KTermes), memberchk(lemme(_), Cau) ), NAmbiguesLemme),
     format(S, '~nInventaires de sens (NOYAU_0_4.md, E1 : par langue)~n', []),
     format(S, '  (langue, clé) retenus (mode attestees_seules ; inventaire de sens non attesté ; seuls les sens certains restent visibles) : ~d~n', [Retenus]),
     forall(( member(L1, [en, fr]), compte(compiler_mots_retenus_langue(L1), NRL) ), format(S, '    langue ~w : ~d retenus~n', [L1, NRL])),
@@ -669,14 +669,16 @@ ecrire_rapport(S, Cfg, KTermes, Annexes, AnomaliesH, Violations, Manifeste) :-
     format(S, '  postulats retenus avec une clé retenue : ~d~n', [PostRet]),
     compte(compiler_exhaustifs, NExh), compte(compiler_exhaustivites_non_conformes, NExhNC),
     format(S, '  exhaustifs compilés : ~d (déclarations non conformes à l inventaire, INV-X2 : ~d)~n', [NExh, NExhNC]),
+    compte(compiler_exhaustifs_designation, NExhD), compte(compiler_exhaustivites_designation_non_conformes, NExhDNC),
+    format(S, '  exhaustifs de désignation compilés (source déclarée seulement, NOYAU_0_4.md, § 6) : ~d (déclarations non conformes à Dom(L, Cle), INV-X2 : ~d)~n', [NExhD, NExhDNC]),
     findall(Fo, member(fondement_k(_, Fo), KTermes), Fos),
     forall(member(Cl, [attestee, postulat, connaissance_non_attestee, connaissance_contestee]),
            ( aggregate_all(count, ( member(Fo, Fos), fondement_classe(Fo, Cl) ), NFo), format(S, '  fondements ~w : ~d~n', [Cl, NFo]) )),
     (   findall(L1-Ck, member(lexicalisation_k(_, _, Ck, _, L1, _, _), KTermes), Ls1), sort(Ls1, Ls), length(Ls, NV)
     ->  format(S, '  (langue, clé) visibles du noyau : ~d~n', [NV])
     ;   true ),
-    format(S, '  alias ou distinctions bloqués par une clé ambiguë : ~d (dont ~d par un lemme d une ressource importée)~n',
-           [Bloques, BloquesLemme]),
+    format(S, '  clés ambiguës, rapport seulement (NOYAU_0_4.md, § 6 : plus aucun alias ni distinction n est filtré par elles) : ~d (dont ~d aussi lemme d une ressource importée)~n',
+           [NAmbigues, NAmbiguesLemme]),
     (   memberchk(historique(HF, HE, HN), Manifeste)
     ->  compte(construire_jugements_ajoutes_a_l_historique, JA),
         format(S, '~nHistorique des jugements (INV-J1, hors de la sortie)~n  fichier : ~w~n  état : ~w (~d ajouts de blocs) ; jugements ajoutés par cette construction : ~d~n', [HF, HE, HN, JA])

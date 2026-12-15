@@ -155,6 +155,16 @@ def croise_d30(tmp_path_factory):
 
 
 def test_croiser_d30_rend_la_vue_de_0_3(croise_d30):
+    # Requalifié (B2, 14/12 ; docs/NOYAU_0_4.md, § 8 et « Tranche 2 après la revue sémantique », B2). Ancien attendu, daté « B2, 14/12 » :
+    #     assert c["satisfaction"] == o["conditions"][nom]["satisfaction"], (t["k"], nom)
+    #     assert c.get("partiel") == o["conditions"][nom].get("partiel"), (t["k"], nom)
+    #     assert str(c["qualification"]) == str(o["conditions"][nom]["qualification"]), (t["k"], nom)
+    # Il contredisait le § 8 : l'outil tourne avec --k-convention d30, donc sans l'option individus(convention_cle) (mode « aucun ») ;
+    # « sans individus ni convention, aucune conclusion par nom n'est sans hypothèse » (§ 8, tranche 2). La vue de 0.3 reste la vue de
+    # référence, mesurée ; la seule différence admise est la conséquence du § 8 : une conclusion par nom « etablie » en 0.3 devient
+    # « etablie_sous_hypotheses », avec pour seules hypothèses des désignations supposées (nature « designation »), et sa qualification
+    # est alors « conditionnel » (codage.pl : la suffisante n'est établie que sous hypothèses). Les atomes manquants sont ceux de 0.3.
+    # Hors cette différence : l'égalité avec 0.3 (satisfaction, atomes manquants, qualification).
     if not ANCIEN_CROISE.exists():
         pytest.skip("la mesure de 0.3 manque")
     ancien = {(o["k"], o["genre"]): o for o in json.loads(ANCIEN_CROISE.read_text(encoding="utf-8"))}
@@ -163,10 +173,16 @@ def test_croiser_d30_rend_la_vue_de_0_3(croise_d30):
         o = ancien[(t["k"], t["genre"])]
         assert set(t["conditions"]) == set(o["conditions"])
         for nom, c in t["conditions"].items():
-            # satisfaction, atomes manquants et qualification : ceux de 0.3 ; la nécessaire est exclue (INC-3, E7)
-            assert c["satisfaction"] == o["conditions"][nom]["satisfaction"], (t["k"], nom)
-            assert c.get("partiel") == o["conditions"][nom].get("partiel"), (t["k"], nom)
-            assert str(c["qualification"]) == str(o["conditions"][nom]["qualification"]), (t["k"], nom)
+            o_c = o["conditions"][nom]
+            assert c.get("partiel") == o_c.get("partiel"), (t["k"], nom)
+            if c["satisfaction"] == o_c["satisfaction"] and str(c["qualification"]) == str(o_c["qualification"]):
+                continue
+            # une différence avec 0.3 : celle du § 8, et nulle autre (la nécessaire est exclue : INC-3, E7)
+            ou = (t["k"], nom, c["satisfaction"], o_c["satisfaction"])
+            assert o_c["satisfaction"] == "etablie" and c["satisfaction"] == "etablie_sous_hypotheses", ou
+            assert c["natures_hypotheses"] == ["designation"], ou
+            assert c["hypotheses"] and all(h.startswith("hyp(designation,designation_supposee(") for h in c["hypotheses"]), ou
+            assert str(c["qualification"]) == "conditionnel", ou
 
 
 def test_croiser_dit_les_langues_le_mode_et_la_condition(croise_d30):
