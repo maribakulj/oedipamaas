@@ -595,6 +595,11 @@ Le plan de récupération compte 19 familles et 8 vagues (`compilation_A_1412/re
 - *Conséquences.* Sans (b), tout renforcement de la suffisante (V2, V4) rend Q_n dangereuse. CE22 est le contre-exemple
   laissé rouge à dessein.
 - *Recommandation.* (b) tout de suite, puis (a).
+- *Constat du 15/12 (base réelle reconstruite sur main c6745e4).* CE22 échoue toujours, sans changement depuis 467c586 :
+  la nécessaire compilée de 11F42122 (en) exige `type(virtue)`, que le libellé ne donne que sous « sometimes ». Le défaut
+  reste latent : la sortie lit une nécessaire non satisfaite comme un non-établissement, jamais comme une réfutation, et
+  aucun consommateur trouvé ne réfute N par elle ; c'est l'état de fait que (b) écrirait en invariant. Au moins 7 lignes
+  `compilee` de l'index portent un marqueur facultatif (sometimes, often, parfois, souvent…), décompte minimal.
 - *Bloque.* V2, V4 ; CE22.
 
 **F-6. A3 et (d3). Libellés ambigus et l'indice « l'autre langue énumère aussi ».**
