@@ -11,8 +11,9 @@ les lanceurs de production (--base BASE --entree E.jsonl --sortie S.jsonl). Prop
       sortie. Pour le i-ième document valide, ce nombre est celui des lignes d'entrée non vides qui le précèdent (chacune donne une
       ligne de sortie, document traité ou erreur). Une sortie écrite seulement à la fin, ou gardée en tampon, donne 0 partout.
   (b) IDENTITÉ AVEC LA RÉFÉRENCE : la sortie complète est identique, octet pour octet, à celle de la version de référence
-      (commit c5f8ca7, avant le passage au flux) sur la même entrée. Les valeurs attendues sont dans tests/donnees_flux/
-      (produites avec ce commit, procédure : tests/donnees_flux/LISEZMOI.md). Seuls les champs que deux exécutions de la MÊME version ne
+      (commit c5f8ca7 fusionné avec c6745e4 de main, SANS le passage au flux) sur la même entrée. Les valeurs attendues sont dans
+      tests/donnees_flux/ (produites avec ce code sans flux, jamais avec le code testé ; provenance et procédure :
+      tests/donnees_flux/LISEZMOI.md). Seuls les champs que deux exécutions de la MÊME version ne
       reproduisent pas sont neutralisés, avant la comparaison : les coûts mesurés en ms (`couts_ms`, `duree_s`, `chargement_ms`,
       `ms_par_document`) et `versions.regles` (l'empreinte des sources du noyau, dont oedipamaas.pl : elle change avec tout changement de ce
       fichier, par construction). Tout le reste est comparé octet pour octet : codes, preuves, statuts, versions, ordre, erreurs.
@@ -146,7 +147,7 @@ def test_b_la_commande_rend_le_code_0_et_la_sortie_existe(lots, nom):
 @pytest.mark.parametrize("nom", sorted(LOTS))
 def test_b_la_sortie_est_identique_a_la_reference_octet_pour_octet(lots, nom):
     """Positif : la sortie JSONL normalisée (seules les mesures et l'empreinte des sources neutralisées) est égale, octet pour octet,
-    à la référence produite avec le commit c5f8ca7 (HEAD avant le flux)."""
+    à la référence produite par c5f8ca7 fusionné avec c6745e4 (main), sans le flux (provenance : tests/donnees_flux/LISEZMOI.md)."""
     _, sortie = lots[nom]
     obtenu = normaliser_texte(sortie.read_bytes().decode("utf-8")).encode("utf-8")
     attendu = lire_gz(f"sortie_reference_{nom}.jsonl.gz").encode("utf-8")
@@ -507,7 +508,7 @@ def test_e_lot_vide_un_fichier_vide_des_comptes_a_zero_et_le_code_0(base, tmp_pa
     assert (m["documents"], m["erreurs"], m["incomplets"], m["lignes_vides"], m["codes"]) == (0, 0, 0, 0, {})
     assert all(m["couts_ms"][ph] is None for ph in PHASES)               # aucune valeur mesurée : pas d'agrégat (null, que le validateur accepte)
     assert (recap["documents"], recap["erreurs"], recap["incomplets"]) == (0, 0, 0)
-    assert m["raisonneur"] == "noyau-0.4" and m["protocole"] == "1.1"
+    assert m["raisonneur"] == "noyau-0.4" and m["protocole"] == "1.2"
 
 
 def test_e_lot_de_lignes_blanches_aucune_ligne_de_sortie_et_les_lignes_vides_comptees(base, tmp_path):

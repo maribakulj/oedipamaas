@@ -50,7 +50,8 @@ qualifier(Cfg, Termes, Resultat) :-
     % les relations jugeables : celles des ressources, plus les rédigées (individus, exhaustivités), plus les règles de passage et d'exhaustivité
     findall(R, ( member(R, Termes), R = relation(_, _, _, _, ressource_externe, _) ), RelsRes),
     relations_exhaustivite(Cfg, IdF, RelsEx),
-    append([RelsRes, RelsInd, RelsEx], Rels),
+    relations_exhaustivite_designation(Cfg, IdF, RelsExD),
+    append([RelsRes, RelsInd, RelsEx, RelsExD], Rels),
     % les jugements
     include(est_jugement, Cfg, JBruts),
     resoudre_jugements(JBruts, Rels, Regles, Jugements, ViosJ),
@@ -100,6 +101,14 @@ relations_exhaustivite(Cfg, IdF, Rels) :-
     findall(relation(Id, exhaustivite, [L, Cat, Cle, Sens], redaction, ressource_externe, prov(IdF, bloc(Nom), Nom)),
             ( member(config(relation_exhaustivite, rx(Nom, L, Cat, Cle, Sens)), Cfg),
               id_relation(exhaustivite, [L, Cat, Cle, Sens], redaction, ressource_externe, Id) ),
+            Rels).
+
+% les relations d'exhaustivité d'une désignation (NOYAU_0_4.md, § 6, P5) : « les individus de cette clé, dans cette langue, sont exactement cette liste », une relation
+% d'espèce `exhaustivite_designation` jugée comme toute relation ; config(relation_exhaustivite_designation, rd(Etiquette, Langue, Cle, Individus)). Aucune n'est déclarée à ce jour
+relations_exhaustivite_designation(Cfg, IdF, Rels) :-
+    findall(relation(Id, exhaustivite_designation, [L, Cle, Is], redaction, ressource_externe, prov(IdF, bloc(Nom), Nom)),
+            ( member(config(relation_exhaustivite_designation, rd(Nom, L, Cle, Is)), Cfg),
+              id_relation(exhaustivite_designation, [L, Cle, Is], redaction, ressource_externe, Id) ),
             Rels).
 
 postulats(Cfg, IdF, Postulats, Rels) :-
@@ -161,6 +170,8 @@ selectionner(regle(Id), _, Regles, Id) :- !,
     ;   memberchk(regle_exhaustivite(Id, _, _, _, _, _, _), Regles) ).
 selectionner(exhaustivite(L, Cat, Cle), Rels, _, Id) :- !,
     findall(I, member(relation(I, exhaustivite, [L, Cat, Cle|_], _, ressource_externe, _), Rels), Is0), sort(Is0, [Id]).
+selectionner(exhaustivite_designation(L, Cle), Rels, _, Id) :- !,
+    findall(I, member(relation(I, exhaustivite_designation, [L, Cle|_], _, ressource_externe, _), Rels), Is0), sort(Is0, [Id]).
 selectionner(lexicalisation(R, IdO, Concept), Rels, _, Id) :- !,
     findall(I, ( member(relation(I, lexicalisation, [e(R, _, IdO), Concept], _, _, _), Rels) ), Is0), sort(Is0, [Id]).
 selectionner(alias(I1, I2), Rels, _, Id) :- !, member(relation(Id, alias, [I1, I2], _, _, _), Rels), !.

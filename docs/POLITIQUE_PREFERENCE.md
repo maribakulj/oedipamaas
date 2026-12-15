@@ -382,6 +382,18 @@ les combinaisons rendues.
 
 ### 6.1 L'équivalence sémantique en calcul complet
 
+> **Avertissement (15/12, revue de la fusion de main c6745e4).** Le lemme 2 ci-dessous (« si Hc = [], une combinaison de
+> candidats tous de L = 0 est compatible si et seulement si elle satisfait INC-1 ») est **faux** depuis main : INC-5 étendue
+> (sur les appuis de nom) et INC-6 (sur la combinaison entière) rendent incompatibles des candidats de L = 0 sans aucune
+> hypothèse. Contre-exemple exécuté : sous une politique de test qui garde L en clé primaire, la classe passe de
+> `etablie_sous_hypotheses` (historique) à `etablie`, la preuve restant valide (le vérificateur l'accepte) ; la cause est le
+> parcours de main, qui rend la première combinaison trouvée et non une combinaison de L = 0 partout quand il en existe une.
+> Les **propositions 2 et 3 sont donc suspendues** pour « toute politique qui garde L en clé primaire », ainsi que les
+> garanties 1 et 6 du § 6.4 dans leur forme générale. La politique `historique` (défaut) reste identique à main (différentiel
+> exécuté, 606 lignes identiques). Pour `rang_traduction_cumule`, l'invariance de classe n'est ni démontrée ni réfutée : étude
+> formelle en cours ; l'énoncé corrigé remplacera ce paragraphe. Le choix entre restreindre l'énoncé et changer le parcours
+> (qui modifierait `historique`, donc le critère de minimisation) est porté au bilan comme arbitrage de la propriétaire.
+
 **Proposition 1 (existence).** Pour toute politique, (σ, Sel) est certifiable sous p si et seulement s'il l'est sous
 historique.
 
@@ -1018,7 +1030,7 @@ des concurrentes non fait (Q5), index indépendant de K (Q7), témoins de couver
 | `oedipamaas/socle/satisfaction.pl` | l'option `preference(Nom)` (au plus une, nom enregistré, sinon `options_invalides`) ; `M:preference/1` posé par `resoudre/6` et `solutions_classees_/6` ; **le point d'appel unique**, dans `candidats_d_atome/5` |
 | `oedipamaas/socle/codage.pl` | `coder/5` accepte et transmet `preference(Nom)` |
 | `oedipamaas/socle/oedipamaas.pl` | `--preference` (tout le lot), préparation de la politique avant le premier document, `versions.preference`, refus `index_perime` (code 2) et dérogation |
-| `oedipamaas/socle/protocole.pl` | `versions.preference` : champ facultatif du 1.1 (`c_preference/3` et ses sous-objets) |
+| `oedipamaas/socle/protocole.pl` | `versions.preference` : champ facultatif des versions 1.1 et 1.2 (`depuis_1_1/1` ; `c_preference/3` et ses sous-objets) |
 | `oedipamaas/socle/empreinte_code.pl` | `rangs_sens` est un produit qui porte une empreinte (`fichier_empreinte_produit/3`) ; il n'est pas un maillon de `chaine_de_la_base/1` |
 | `oedipamaas/k/importer_wordnet.pl` | `lemmes_de_synsets/3`, `numeros_de_sens/2` (index.sense), et la catégorie `r` de `data.adv` |
 | `oedipamaas/k/importer_dbnary.pl` | `traductions_fr_en/4` : les traductions vers l'anglais de toutes les entrées françaises (mêmes lectures, mêmes motifs déclarés que `importer_dbnary/4`) |
@@ -1104,8 +1116,8 @@ Tout est en Prolog. Aucun module Python n'est ajouté, aucune dépendance non pl
     La baseline n'a pas de `versions.preference`.
 11. **`politique/3` et `cle_candidat/4` sont `multifile` et dynamiques**, pour que les tests enregistrent les politiques
     adverses de T3 sans que le code de production en déclare. Le code de production ne les modifie jamais.
-12. **Le protocole.** Seul le minimum est fait : `versions.preference` est un champ facultatif du 1.1. Le passage en 1.2
-    (branche des usages) est laissé à l'orchestrateur.
+12. **Le protocole.** Seul le minimum est fait : `versions.preference` est un champ facultatif du 1.1, et du 1.2 depuis la fusion avec
+    la branche des usages (`depuis_1_1/1` : les versions 1.1 et 1.2 le portent).
 13. **Les ressources WordNet épinglées.** Le manifeste des ressources de la base ne couvre pas `data.adv` ni `index.sense`.
     Leurs sha256 sont déclarés dans `outils/preference/config_rangs.pl` (relevés le 14/12 sur le WordNet 3.0 de développement) ; ceux
     de `data.noun`, `data.verb`, `data.adj` sont ceux des configurations de K, et ceux de DBnary ceux de son manifeste. Le

@@ -215,6 +215,119 @@ fondement `hypothese(…)`, et la directive du 06/12 veut qu'une connaissance in
   ses conclusions restent marquées `usage(tests)`. Le K Iconclass n'en a aucun ; toutes ses conclusions qui passent par la
   hiérarchie sont donc conditionnelles.
 
+## Arbitrage de la tranche 2 (orchestrateur, 14/12)
+
+Les trois composants écrits indépendamment (moteur, référence et vérificateur, oracle) lisaient le § 6 différemment.
+L'architecte formel a proposé un arbitrage point par point, avec des cas exécutés (attendus écrits avant l'exécution) ;
+l'orchestrateur l'adopte. Le § 6, le § 5 (V6) et le § 8 sont réécrits en conséquence.
+- **Deux défauts du texte touchaient la sûreté.**
+  - **E1.** La prémisse d'un appui de nom n'était contestée de façon certaine que par un nom nié de même forme. K, par
+    ses seuls faits certains (Jésus = Christ, désignations closes), ne pouvait donc pas la nier : « Jésus ; pas Christ »
+    donnait `nom(x,[JESUS,BARABBAS])` conditionnelle, et inconditionnelle sous la lecture « chaque clé ». Correction :
+    la prémisse est l'atome `nom(R,[C])` lu dans LT, nié par la règle de négation d'un nom (0.3, § 4.3 ; N4).
+  - **E2.** En `attestees_seules`, une clôture de désignation par postulat gardait son effet après le retrait d'un
+    membre non certain : le mode conservateur concluait plus fort que `complet`. Correction : INV-K4 s'étend aux
+    désignations (application du point 10).
+- **A. Une liste de clés est une disjonction (D24) :** `nom(X, Ks)` est exactement `ou` de ses clés (rédaction
+  corrigée le même jour, voir « Arbitrage de la tranche 2, suite »). A et la correction E1 vont ensemble : A seule
+  rendrait inconditionnelle une preuve dont la prémisse est niée. Le test D24 `paul_qui_n_est_pas_pierre` est conforme.
+- **C. Candidats retenus :** fonction du seul contenu de l'hypothèse, jamais du lien cité (sinon une preuve contourne
+  INC-5 par le choix de son lien). INC-6 par intersection des composantes d'alias. La variante plus permissive (« par
+  la clé » n'engage aucun candidat) est écartée.
+- **F. INV-K5 est une précondition**, contrôlée au chargement **et** par les moteurs à la première utilisation d'un K
+  (erreur nommée), et par le vérificateur (raison `fondements`). La variante « chargement seulement » est écartée.
+- **L. D26 :** les noms portés de l'une contre les candidats des noms **admissibles** de l'autre (0.3).
+- **Formes** (chaînes, pas d'alias, I0, `meme`, témoin documentaire, rang de « par la clé ») : fixées au § 6.
+- **K⁺** garde ses individus fictifs ; ses contre-exemples à nom ne valent que dans K⁺ (limite déclarée, § 8).
+- **Source de `exhaustif(designe)` :** le canal est fixé (§ 6, relation déclarée ou postulat du K nommé, jamais
+  l'importation). **Le choix d'une source en production revient à la propriétaire (P-1).** D'ici là, toute conclusion
+  par nom d'un K compilé est conditionnelle ; les pertes observées sur le K vertical (HIERONYMUS, JEROME, PARIS, TOBIE ;
+  JEROME contre JEROME DE PRAGUE) sont voulues et se gardent comme mesures.
+
+## Arbitrage de la tranche 2, suite (orchestrateur, 14/12)
+
+Les tests de spécification ont montré que la première rédaction de A restait contradictoire : une négation peut toucher
+la clé cible par laquelle un appui atteint Cibles sans toucher sa prémisse (égalité de clés entre langues, couple relié
+vers un autre individu). La liste concluait alors sans hypothèse là où la disjonction restait conditionnelle (cas
+exécutés de l'architecte formel). Décisions, toutes de rédaction ou de sûreté (aucune n'est un arbitrage nouveau de la
+propriétaire) :
+- **A, corrigée.** `nom(X, Ks)` est exactement la disjonction de ses clés : un appui passe par une clé Kq, ses
+  hypothèses s'écrivent avec `[Kq]`, et une négation qui touche Kq le rend conditionnel (ou ne certifie rien si elle la
+  touche certainement). On perd seulement le raisonnement par cas entre clés, ce qui est prudent.
+- **INC-6 étendue (sûreté).** Deux classes que la preuve tient pour distinctes et que K, par des désignations closes,
+  fait désigner un même individu, donnaient `etablie` : INC-6 ne voyait que les suppositions. Elle porte désormais sur
+  tous les appuis de nom et sur toute contrainte `distincts`. L'autre option (une « identité documentaire » qui
+  réfuterait `distincts`) changerait le tableau des contraintes de 0.3 : écartée. Écart à 0.3 sous
+  `individus(convention_cle)` à déclarer par les comparaisons. INC-6 n'est pas un lemme : un nom possiblement contesté
+  certifie sans être admissible (D50).
+- **Précisions.** La distinction documentaire exige des désignations certainement exhaustives, non vides, aux `designe`
+  certains. « Par la clé » est exclu dès qu'une des deux désignations est certainement exhaustive, vide ou non. Une
+  désignation proposée sur une chaîne citée donne `connaissance(designe(…))` en plus de `designation_supposee` quand
+  celle-ci est due ; une exhaustivité proposée compte comme absente. Dans `distinction_supposee(X, Y, N1, N2)`, N1 et N2
+  sont les listes triées des clés des noms affirmés, de porteur présent et non contestés de chaque classe (forme de 0.3).
+- **INC-5 étendue (sûreté).** Les tests de spécification l'ont confirmé : deux appuis de nom d'une même classe dont des
+  désignations closes visent deux individus sans lien donnaient `etablie` (INC-5 ne voyait que les suppositions). INC-5
+  porte désormais, comme INC-6, sur tous les appuis de nom : une telle preuve est incompatible (`non_certifiee` si elle
+  est la seule).
+
+## Tranche 2 après la revue sémantique (orchestrateur, 14/12)
+
+La revue ciblée de la tranche 2 ne trouve aucune conclusion inconditionnelle à tort. Elle relève trois défauts et un
+doute. Ces décisions sont de rédaction ou de sûreté. Le seul point qui relève de la propriétaire est P-1, précisé plus bas.
+- **B1, identifiabilité des postulats (§ 7, sûreté).** `qualification.postulats` liste **tous** les postulats dont
+  dépend une preuve du code. Cela vaut pour ceux de ses liens d'appui, mais aussi pour ceux dont dépend chacune de ses
+  contraintes : pour une distinction documentaire, les désignations closes, leur exhaustivité, les `designe` et les
+  alias certains qui la fondent. Il en va de même pour `connaissances_non_attestees` et `connaissances_contestees`. Une
+  conclusion `etablie` par une clôture postulée est donc toujours identifiable. Le contre-exemple de la revue est
+  `et([type(x,homme), type(y,homme), distincts(x,y)])` sous `individus(convention_cle)` : la conclusion était `etablie`
+  sans `'convention:cle_individu'` dans la qualification.
+- **B3, écart déclaré à 0.3 (§ 8).** Sous `individus(convention_cle)`, la distinction documentaire se calcule aux alias
+  certains près (§ 6), alors que 0.3 ne regardait que la paire documentée. Une requête que 0.3 rendait
+  `etablie_sous_hypotheses` par `distinction_supposee` peut donc être `etablie`. Cet écart est sûr : la différence se
+  transmet à tout alias certain, et INV-K5 garantit la cohérence des classes d'alias. Il s'ajoute à INC-3, INC-5 et
+  INC-6 étendues dans la liste des écarts déclarés des comparaisons avec 0.3.
+- **B4, INC-4 étendue aux connaissances de la tranche 2 (sûreté, garantie « pas d'hypothèses incompatibles »).**
+  On tient pour certains les faits des hypothèses `connaissance(…)` d'une preuve. K doit alors rester conforme à
+  INV-K5. En particulier, aucun alias supposé ne relie deux classes que K tient pour distinctes de façon certaine, et
+  rien de plus. La clause d'abord écrite ici, « aucune désignation supposée ne contredit une désignation close », est
+  retirée. Elle n'avait pas de contenu formel distinct : INC-5 et INC-6 étendues retirent déjà les preuves où une
+  désignation supposée heurte des désignations closes, et INV-X2 impose que la liste close égale l'inventaire compilé.
+  Sinon, la preuve est incompatible au titre d'INC-4 ;
+  elle est `non_certifiee` si elle est la seule. Exemple de la revue : un alias ABEL vers CAÏN seulement proposé, alors
+  que K atteste `distincts` entre les deux. La preuve restait `etablie_sous_hypotheses`.
+- **B5, INC-5 et un alias que K réfute (orchestrateur, 14/12, après la revue finale ; option (b')).** Dans INC-5, un
+  couple de candidats (I1, I2) n'est « relié » que s'il est dans une même composante d'alias quelconques **et** si les
+  classes d'alias certains de I1 et de I2 ne sont reliées par aucun `distincts` certain. Contre-exemple de la revue :
+  DAVID clos sur i_david, `distincts(i_david, i_goliath)` attesté ; l'ajout d'un `alias(i_david, i_goliath)` seulement
+  proposé faisait passer « David, Goliath » (une entité) de `non_certifiee` à `etablie_sous_hypotheses` : un fait que K
+  réfute de façon certaine rendait certifiable ce que son absence ne rendait pas. Avec B5, les deux K donnent
+  `non_certifiee`.
+  - B5 ne fait que retirer des preuves (INC-5 plus stricte) : changement monotone et sûr.
+  - Limite déclarée : un conflit sur un nœud **intermédiaire** du chemin d'alias n'est pas regardé. La lecture exacte
+    (« il existe un chemin dont la promotion laisse K conforme à INV-K5 ») revient à chercher un chemin qui évite des
+    paires interdites, problème NP-complet ; la règle par paire en est une approximation, plus permissive que la
+    lecture exacte, plus stricte que la lettre antérieure.
+  - INC-6 garde les alias quelconques : son excès de prudence (une preuve écartée à cause d'un alias que K réfute) est
+    une limite déclarée. L'appliquer aussi à INC-6 (option (b)) rendrait des preuves : à décider plus tard, sur mesure.
+  - Traiter le conflit dans K (refuser ou reclasser un alias non certain qui contredit un `distincts` certain, option
+    (c)) touche la politique de K : question pour la propriétaire, au bilan numéroté.
+- **B2, critères des comparaisons (tests/test_oracle.py).**
+  - (A) Régression 0.3 sous `individus(convention_cle)` : chaque désaccord doit appartenir à une famille déclarée
+    **avant** l'exécution (INC-3 ; INC-5 et INC-6 étendues ; distinction aux alias certains près, B3). Il doit aussi
+    être recoupé par l'oracle de la tranche 2 sur la vue complète (statuts, σ, hypothèses), avec une traduction fidèle
+    de K (`sens`, `sous` compris). Un cas non classé ou non recoupé fait échouer le test.
+  - (B) En mode `aucun`, les moteurs sont comparés à l'oracle de la tranche 2, avec 0 divergence exigée. On contrôle en
+    plus l'invariant du § 8 : aucune preuve sans hypothèse ne cite un appui de nom.
+  - La comparaison du mode `aucun` avec 0.3 reste une **mesure** gardée (668 désaccords le 14/12), jamais un critère.
+    Le critère « 0 désaccord avec 0.3 en mode `aucun` » contredisait le § 8.
+- **P-1 précisé (propriétaire).** La question : un postulat peut-il clore une désignation ?
+  - (a) Oui, comme fait certain. La conclusion est `etablie`, et elle est identifiable par la qualification (B1).
+  - (b) Non : une clôture postulée vaut absence, ce qui donne `designation_supposee`.
+  - (c) Oui en `complet`, mais la clôture postulée est invisible en `attestees_seules`, ce qui change le § 1.4 pour
+    les désignations.
+  Le code applique (a), conformément au § 1.2. La question est sans effet sur les données tant qu'aucune source de
+  clôture n'est déclarée. La convention `cle_individu` ne sert qu'aux comparaisons.
+
 ## 0. Écarts à des textes existants, et pourquoi
 
 - **E1. `K:sens/3` devient `K:sens/4` (langue), et les inventaires sont par (langue, catégorie, mot)** (P4). Cela
@@ -340,7 +453,9 @@ O est l'assertion de l'appui (l'occurrence), W son mot (langue LT), T le type de
   quelconques) tous les nœuds du type de A1 ou tous ceux du type de A2 ;
 - **INC-4** (connaissance supposée vraie) : en tenant pour certains les faits des hypothèses `connaissance(…)` de la
   preuve, aucune prémisse citée (atome, assertion avec son mot, existence d'un porteur, événement d'un rôle) ne devient
-  niée de façon certaine, et aucune `negation_non_etablie` de la preuve ne trouve de couple relié (§ 3.3) ;
+  niée de façon certaine, et aucune `negation_non_etablie` de la preuve ne trouve de couple relié (§ 3.3) ; en tranche 2
+  (B4), K ainsi promu reste conforme à INV-K5 : aucun `distincts` certain n'a ses deux extrémités reliées par des alias
+  certains ou supposés par la preuve ;
 - INC-5, INC-6 : tranche 2 (§ 6).
 
 ## 3. Satisfaction et certification (tranche 1)
@@ -410,7 +525,7 @@ preuve(Id, [noyau('noyau 0.4'), connaissances(Vk), graphe(H), langues(LT, LQ)], 
   Appui       appui(Assertion, Entite, Passage, Lien)
   Lien        couverture(W, S0, [Chemin, …]) | chemin(W, Chemin) | egal | cle(C) | alias(C, Ca)    (tranche 1)
               | designation(C, I0, [Chaine, …]) | designation_chaine(C, Chaine) | designation_par_cle(C)    (tranche 2)
-  Contrainte  comme en 0.3 ; en tranche 2, contrainte(documentaire(I1, I2, Source)) porte sur des identifiants
+  Contrainte  comme en 0.3 ; en tranche 2, contrainte(documentaire(I1, I2, Source, Cles1, Cles2)) porte sur des identifiants
   Hypotheses  [hyp(Nature, Contenu), …]   triées, sans doublon ; vide pour une preuve sans hypothèse
 ```
 
@@ -422,7 +537,8 @@ preuve). Il garde les contrôles 1 à 9 de 0.3 et **n'accepte qu'après avoir é
   dicte le contenu (§ 2 ; pour `connaissance/3`, celle de `K:fondement`) ;
 - **V2 versions** : `noyau('noyau 0.4')`, `K:version`, l'empreinte, `langues(LT, LQ)` avec LT = langue de `doc/2` et LQ
   l'argument ;
-- **V3 liens** : chaque chemin cité est valide contre K (§ 3.1) ; une `couverture` a exactement un chemin par sens de
+- **V3 liens** : chaque chemin cité est valide contre K (§ 3.1) ; pour `nom(X, Ks)` (tranche 2), le lien est valable
+  s'il existe une clé Kq de Ks pour laquelle le lien, Cibles = Dom(LQ, Kq) et les hypothèses (V5) conviennent exactement ; une `couverture` a exactement un chemin par sens de
   Sens(LT,Cat,W) recalculé, dont un qui part de S0 ; `couverture` si chaque sens a un chemin (recalculé), `chemin`
   sinon ;
 - **V4 fondements** : pour chaque fait de chaque chemin cité, et pour `exhaustif`, `K:fondement` a une solution
@@ -430,7 +546,8 @@ preuve). Il garde les contrôles 1 à 9 de 0.3 et **n'accepte qu'après avoir é
   l'identique, et `Cond` a la langue du fait et `K:perimetre` ;
 - **V5 hypothèses exactes** : l'ensemble des hypothèses est **égal** à celui que demandent les liens cités (R1/R2), les
   négations possibles recalculées (§ 3.3) et les contraintes : aucune manquante, aucune en trop (G2) ;
-- **V6 incompatibilités** : INC-1 à INC-4 (et INC-5, INC-6 en tranche 2) recalculées ;
+- **V6 incompatibilités** : INC-1 à INC-4 (et INC-5, INC-6 en tranche 2) recalculées. INC-5 et INC-6 se recalculent sur les hypothèses de la preuve et sur K (Ret, § 6), sans regarder les liens cités.
+Chaque incompatibilité violée donne la raison `incompatibilites`, même quand un autre contrôle échoue aussi. ;
 - **V7** : les négations « certaines » du contrôle 8 de 0.3 sont celles du § 3.3.
 Raisons de rejet ajoutées (noms des contrôles) : `langues`, `fondements`, `liens`, `hypotheses`, `incompatibilites`.
 **Banc de mutations, en plus de 0.3** (chacune rejetée) : hypothèse de connaissance retirée, au début, au milieu ou à la
@@ -451,30 +568,114 @@ l'individu I) ; `K:alias(I1, I2)` (deux identifiants d'un même individu ; clos 
 Invariant **INV-K5** : aucun alias certain entre deux individus certainement distincts.
 
 **`nom(X, Ks)` est un atome d'identité.** Pour l'assertion `nom(A, E, Nom, P)` de la classe σ(X), C = cle_de_nom(Nom) :
-Dom = `{I : designe(LT,C,I)}` ; Cibles = `{J : designe(LQ,Kq,J), Kq ∈ Ks}`. Une chaîne relie I ∈ Dom à J ∈ Cibles par des
+Une liste de clés est une disjonction (D24) : `nom(X, [K1, …, Kn])` a la valeur, les appuis, le statut et les
+hypothèses de `ou([nom(X, [K1]), …, nom(X, [Kn])])`. Les règles qui suivent valent donc pour **une** clé Kq de Ks :
+Cibles = Dom(LQ, Kq), et les hypothèses s'écrivent avec `[Kq]` (`designation_supposee(A, C, [Kq])`,
+`negation_autre_designation(nom(R, [Kq]))`). Un appui de `nom(X, Ks)` est un appui de `nom(X, [Kq])` pour une clé Kq de
+Ks. Les candidats de toutes les clés sont rangés ensemble (§ 3.2).
+Dom = `{I : designe(LT,C,I)}` ; Cibles = `{J : designe(LQ,Kq,J)}`. Une chaîne relie I ∈ Dom à J ∈ Cibles par des
 pas `alias` (dans les deux sens). Comme au § 3.2 :
 - **R1** : Dom non vide et chaque I a une chaîne ; lien `designation(C, I0, Chaines)` ; hypothèses de connaissance de
-  chaque chaîne ; **et `designation_supposee(A, C, Ks)` sauf si `exhaustif(designe(LT,C))` est certain** (monde ouvert
+  chaque chaîne ; **et `designation_supposee(A, C, [Kq])` sauf si `exhaustif(designe(LT,C))` est certain** (monde ouvert
   par défaut, P7) ;
-- **R2** : sinon, s'il y a une chaîne : `designation_chaine(C, Chaine)`, `designation_supposee(A, C, Ks)` et ses
+- **R2** : sinon, s'il y a une chaîne : `designation_chaine(C, Chaine)`, `designation_supposee(A, C, [Kq])` et ses
   hypothèses de connaissance ;
-- **par la clé** : si C ∈ Ks et ni Dom(LT,C) ni Dom(LQ,C) ne sont certainement exhaustifs non vides :
-  `designation_par_cle(C)`, **toujours** avec `designation_supposee(A, C, Ks)`. Une égalité de clés n'est jamais une
+- **par la clé** : si C = Kq et ni Dom(LT,C) ni Dom(LQ,C) n'est certainement exhaustif (vide ou non) :
+  `designation_par_cle(C)`, **toujours** avec `designation_supposee(A, C, [Kq])`. Une égalité de clés n'est jamais une
   preuve d'identité (P6).
-- **Négation d'un nom** : certaine si, pour chaque clé de Ks (D24), Dom(LT,C') et Cibles sont certainement exhaustifs et
-  non vides et chaque couple certainement alias ; possible sinon (un couple relié, ou C' ∈ Ks) :
-  `negation_autre_designation(A)`. La prémisse d'un appui de nom n'est contestée de façon certaine que par un nom nié de
-  la classe de **même forme d'origine** ; de même clé seulement : `negation_autre_designation(nom(R,[C]))`.
+- **Négation d'un nom.** Soit une assertion niée `nom(A', E', Nom', P')` de porteur présent, de la classe σ(X), de
+  clé C' = `cle_de_nom(Nom')`, et une clé Kq lue dans la langue L. La négation de C' **touche Kq** :
+  - *certainement* si Dom(LT, C') et Dom(L, Kq) sont certainement exhaustifs et non vides, que leurs faits `designe`
+    sont certains et que chaque couple de Dom(LT, C') × Dom(L, Kq) est certainement alias ;
+  - *possiblement*, sinon, si C' = Kq ou si un couple de Dom(LT, C') × Dom(L, Kq) est relié par des alias
+    quelconques ;
+  - *pas du tout* sinon.
+
+  La négation de l'atome `nom(X, [Kq])` (L = LQ) est **certaine** si Kq est certainement touchée, par un nom nié de la
+  classe. Elle est **possible** si Kq est possiblement touchée, sans l'être certainement :
+  `negation_autre_designation(nom(R, [Kq]))` ; un appui par Kq la porte alors. Si Kq est certainement touchée, un appui
+  par Kq ne certifie rien.
+
+  Pour une liste (D24), l'appui négatif de `nom(X, Ks)` demande que chaque clé de Ks soit certainement touchée. Une
+  négation qui ne touche aucune clé d'appui ne retire rien : « Paul, qui n'est pas Pierre » est `etablie` par PAUL. Une
+  négation qui touche la clé par laquelle passe l'appui le rend conditionnel, même si une autre clé de la liste n'est
+  pas touchée.
+- **La prémisse d'un appui de nom** (assertion `nom(A, E, Nom, P)`, clé C, classe R) est l'atome `nom(R, [C])` lu dans
+  LT. Elle est niée **de façon certaine** par un nom nié de la classe (porteur présent, tout énonciateur) de **même
+  forme d'origine** (le même `Nom`), ou dont la clé touche certainement C (règle précédente, L = LT). Elle est niée
+  **possiblement**, avec `negation_autre_designation(nom(R, [C]))`, par un nom nié dont la clé touche possiblement
+  C : la même clé sous une autre forme, ou un couple relié. Une prémisse que K, par ses seuls faits certains, dit
+  niée ne certifie rien (0.3, § 4.3), comme en 0.3 avec l'alias clos.
 - **Distinction documentaire certaine** entre deux classes : les noms admissibles (0.3 : de l'auteur, porteur présent,
-  non contestés, D50) de chacune ont une désignation certainement exhaustive et chaque couple de candidats est
+  non contestés, D50) de chacune ont une désignation certainement exhaustive et non vide, aux faits `designe`
+  certains, et chaque couple de candidats est
   certainement `distincts` (aux alias certains près), et D26 vaut sur les candidats (aucun nom porté par l'une n'a un
-  candidat relié, par des alias quelconques, à un candidat de l'autre). **Seule elle réfute `meme`** (fondement
+  candidat relié, par des alias quelconques, à un candidat **des noms admissibles** de l'autre ; 0.3 : « le nom
+  documenté de l'autre »). **Seule elle réfute `meme`** (fondement
   `documentaire(Source)`) ou donne (1,1) dans une classe. Une distinction seulement possible ne réfute rien ; un `meme`
   qu'elle touche est vrai sous `negation_autre_designation(meme(X,Y))`. `distincts(X,Y)` : établie, documentaire
   certaine, sinon `distinction_supposee` (aucune clé commune et aucun candidat relié).
-- **INC-5** : deux `designation_supposee` d'occurrences d'une même classe dont les candidats retenus n'ont aucun
-  individu relié (alias quelconques) ; **INC-6** : deux classes que la preuve tient pour distinctes
-  (`distinction_supposee` ou documentaire) dont les désignations supposées ne retiennent qu'un même individu.
+- La contrainte est `documentaire(I1, I2, Src, Cles1, Cles2)`, avec I1 et I2 les plus petits candidats des classes de X
+  et de Y, Src la plus petite source d'un fait `distincts/3` certain entre leurs classes d'alias certains, et Cles1, Cles2
+  les listes triées des clés des noms admissibles de chaque classe (B1, 14/12). Le vérificateur recalcule ces clés et
+  rejette une liste tronquée ou augmentée. La sortie en déduit les postulats et les connaissances dont la contrainte
+  dépend. Avant cet ajout, une clôture postulée sur un nom de la classe qui ne désigne pas le plus petit candidat
+  échappait à `qualification.postulats` (contre-exemple : DAVID et ROI sur une même entité, clôture de ROI postulée).
+- Dans `negation_autre_designation(meme(X, Y))`, X et Y sont les termes de la requête, comme dans
+  `distinction_supposee(X, Y, N1, N2)`. Le `meme` est justifié par `contrainte(egalite)`.
+- **Les candidats retenus** d'une hypothèse `designation_supposee(O, C, Ks)` sont Ret(O, C, Ks) = {I ∈ Dom(LT, C) : I
+  est relié, par des alias quelconques, à un individu de Cibles(LQ, Ks)}.
+  - Ils ne dépendent que du contenu de l'hypothèse, jamais du lien cité (R1, R2, « par la clé ») ni de l'individu
+    témoin.
+  - Un Ret vide veut dire que la désignation supposée porte sur un individu que K ne connaît pas : il n'entre dans
+    aucune incompatibilité.
+- **INC-5** : deux appuis de nom d'une même classe, de la même occurrence ou de deux occurrences, dont les candidats
+  sont non vides et n'ont aucun couple relié (alias quelconques ; un couple dont les classes d'alias certains sont
+  reliées par un `distincts` certain n'est pas relié, B5). Les candidats d'un appui sont Ret(O, C, [Kq]) s'il
+  porte `designation_supposee`, et sinon les individus de Dom(LT, C) reliés à Dom(LQ, Kq) (comme pour INC-6).
+- **INC-6** : deux classes A et B que la preuve tient pour distinctes (une contrainte `distincts` de la preuve, quel
+  que soit son fondement). Pour chacune, Comp(R) est l'intersection, sur les appuis de nom de ses occurrences dans la
+  preuve, des composantes d'alias quelconques de leurs candidats non vides. Les candidats d'un appui sont
+  Ret(O, C, [Kq]) s'il porte `designation_supposee`, et sinon les individus de Dom(LT, C) reliés à Dom(LQ, Kq).
+  La preuve est incompatible si Comp(A) et Comp(B) sont non vides et forment ensemble une seule composante. INC-6 se
+  contrôle sur la combinaison entière d'appuis : elle n'est pas monotone.
+- **L'exhaustivité d'une désignation** (P5, Q2). Un fait `exhaustif(designe(L, Cle))` n'est compilé que d'une source
+  déclarée : une relation `exhaustivite_designation` (langue, clé, liste des individus déclarés), jugée comme toute
+  relation, ou un postulat du K nommé. Jamais de l'importation d'une ressource, ni du seul fait qu'un individu est
+  nommé.
+  - INV-X1 et INV-X2 valent pour lui, avec pour membres les individus de Dom(L, Cle).
+  - Aucune source n'est déclarée à ce jour : toute conclusion par nom d'un K compilé porte `designation_supposee`. Le
+    choix d'une source en production revient à la propriétaire.
+- **En mode `attestees_seules`**, une clé (L, Cle) dont un fait `designe(L, Cle, I)` est retiré garde ses `designe`
+  certains et n'a aucun `exhaustif(designe(L, Cle))` visible. **INV-K4** s'étend : une clé dont un `designe` est retiré
+  n'a aucun `exhaustif(designe/2)` visible.
+- **INV-K5** est une précondition de K, contrôlée au chargement et par le validateur. `satisfaire/5` et le moteur de
+  référence la contrôlent aussi à la première utilisation d'un K, une fois par signature de K (correction 14), et
+  lèvent `error(k_invalide(inv_k5(I1, I2)), _)`. Le vérificateur rejette avec la raison `fondements`. Jamais un
+  repli.
+- **INV-X1 des désignations est aussi une précondition de K (14/12, après la revue).** Un `exhaustif(designe(L, Cle))`
+  visible de fondement `attestee` dont un `designe(L, Cle, I)` visible n'est pas de fondement `attestee` rend K invalide
+  (INV-X1, § 1.3 et § 6). À l'exécution, `exhaustif(designe(L, Cle))` clôt Dom(L, Cle), l'ensemble des `designe` visibles :
+  INV-X2 y est vrai par construction, et une désignation « contraire à une désignation close » ne peut être qu'un membre
+  non attesté d'une clôture attestée. Le compilateur (`valider.pl`) ne produit pas un tel K ; un K fourni directement à
+  l'interface peut en produire un. `satisfaire/5` et le moteur de référence le contrôlent comme INV-K5, à la première
+  utilisation par signature de K, et lèvent `error(k_invalide(inv_x1(L, Cle, I)), _)`. Le vérificateur rejette avec la
+  raison `fondements`. L'oracle refuse déjà un tel K (`valider_individus`, `KInvalide`). C'est ce qui rend redondante la
+  clause « aucune désignation supposée ne contredit une désignation close », retirée de B4. (Une clôture postulée ou
+  proposée peut avoir des membres non attestés : elle dit seulement que la liste est complète.) **Ordre des deux préconditions :**
+  INV-K5 se contrôle d'abord, puis INV-X1 ; un K qui viole les deux lève l'erreur d'INV-K5. Dans chacune, le témoin est le
+  premier dans l'ordre standard des termes. Le contrôle porte sur les `exhaustif(designe(L, Cle))` clos (L et Cle
+  instanciés) : les faits schématiques du K⁺ de `inclusion.pl`, attestés par construction, n'y entrent pas.
+- Une chaîne est la liste `[I, …, J]` de ses identifiants. Ses faits sont `designe(LT, C, I)`, ses pas et
+  `designe(LQ, Kq, J)`, avec Kq la plus petite clé de Ks dont ce fait est certain, sinon la plus petite clé de Ks qui
+  désigne J.
+- Un pas (A, B) se nomme `alias(A, B)` si ce fait est certain, sinon `alias(B, A)` s'il est certain, sinon celui des
+  deux qui existe, en commençant par `alias(A, B)`.
+- La chaîne canonique est la plus petite pour (faits non certains, longueur, ordre standard).
+- I0, dans `designation(C, I0, Chaines)`, est le plus petit individu de Dom(LT, C). INC-1 ne le vise pas.
+- Un `exhaustif(designe(LT, C))` visible et non certain se traite comme absent : `designation_supposee`, sans
+  hypothèse de connaissance sur l'exhaustif.
+- « Par la clé » est un candidat de plus, rangé avec R1 et R2 par le § 3.2.
 
 ## 7. Le protocole JSON (version 1.1)
 
@@ -491,11 +692,14 @@ Champ facultatif : `versions.reglages.index_perime` (chaîne non vide), présent
 `OEDIPAMAAS_INDEX_PERIME=accepter`, une chaîne de la base (libelles_lus, definitions_index, requetes_index) que le code chargé n'a pas produite (la chaîne dit quels maillons et pourquoi) ; absent
 sinon. Un client qui ne le connaît pas l'ignore (champ ajouté : version mineure). Voir `docs/INSTALLATION.md`.
 
-Champ facultatif : `versions.preference` (`{politique, version, index}`), la politique de préférence entre preuves admissibles qui a
+Champ facultatif, des versions 1.1 et suivantes du protocole (1.1 et 1.2) : `versions.preference` (`{politique, version, index}`), la politique de préférence entre preuves admissibles qui a
 rangé les candidats de même coût (option `--preference`, défaut `historique`) ; `index` est `null` sous `historique`, sinon l'identité
 de l'index des rangs de sens (fichier, sha256, définition, empreinte du code, convention de nœuds, ressources, paramètres, et
 `perime` sous la dérogation). Il n'entre pas dans la preuve (`preuve/6` garde ses quatre versions). Voir
 `docs/POLITIQUE_PREFERENCE.md`, § 5 et § 13.
+
+Version 1.2 : la sortie ajoute par code un classement de présentation, `usage` (certifié, à appui lexical direct, exploratoire, hors
+usage), et par preuve `appui_lexical`, sans changer aucun champ ci-dessus ; voir `docs/USAGES_SORTIE.md` et `docs/INTEGRATION_NOYAU.md`, § 3.
 
 ## 8. Les tranches
 
@@ -518,8 +722,19 @@ de l'index des rangs de sens (fichier, sha256, définition, empreinte du code, c
 **Tranche 2** (individus et noms propres). Fichiers : les mêmes moteurs et le vérificateur (§ 6), `k/compiler.pl`
 (`designe`, alias et distinctions sur identifiants), `k/connaissances_k.pl`, l'adaptateur (aucun individu ; option
 `individus(convention_cle)` : un individu `cle(C)` par clé, désignation exhaustive par postulat, pour la comparaison
-seulement), `codage.pl` (index des noms par candidats), `inclusion.pl` (`$cle:C` désigne exhaustivement `$ind:C`),
+seulement), `codage.pl` (index des noms par candidats), `inclusion.pl` (voir ci-dessous),
 l'oracle. Invariant : sans individus ni convention, aucune conclusion par nom n'est sans hypothèse.
+
+`inclusion.pl` : `$cle:C` désigne exhaustivement `$ind:C`. K⁺ remplace les individus, alias et distinctions de K par
+ces individus fictifs.
+- Ses `incluse` restent sûrs : la négation d'une liste de clés se lit clé par clé, et la prémisse d'un nom suit la
+  négation d'atome (§ 6).
+- Ses `non(Cas)` qui dépendent d'un nom sont des contre-exemples **dans K⁺**, pas forcément dans K : un alias certain
+  de K n'y est pas vu (limite déclarée). Les mesures les comptent à part.
+
+Les comparaisons avec 0.3 (différentiel 0.3, `outils/`, `tests/test_oracle.py`) emploient l'adaptateur avec ses trois
+options `exhaustivite(convention_d30)`, `wolf(convention_d30)` et `individus(convention_cle)`. L'invariant du § 1.4 s'y
+étend : la vue de 0.3, hors INC-3.
 
 ## 9. Les mesures attendues (agent de qualification ; bancs de développement seulement)
 

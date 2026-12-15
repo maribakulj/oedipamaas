@@ -35,8 +35,8 @@
         preference(Nom) de satisfaire/5, satisfaire_lot/5 et solutions_classees/5, les erreurs options_invalides,
         politique_cle_non_close(Nom, _), index_perime(Maillons, Texte), l'index BASE/rangs_sens.pl (faits
         rang_sens/6, en-tête index_rangs/5) et son empreinte BASE/rangs_sens.code.empreinte (§ 4, § 5, § 7.7) ;
-      - hérité de main (les noms lus en 6c9eadb) : satisfaction:retenus_conjoints/7, candidats_d_atome/5 (rendant Ai-Cs,
-        Cs = [(L-Hs)-Appui, ...], § 4.2), compatibles/5, compter/1, oublier_tables/0, preuves_interrompues/1 ;
+      - hérité de main (les noms lus en 6c9eadb) : satisfaction:retenus_conjoints/8 (avec Ds, les paires de classes distinctes, pour INC-6),
+        candidats_d_atome/5 (rendant Ai-Cs, Cs = [(L-Hs)-(Appui-Atome), ...], § 4.2), inc6_violee/5, compatibles/5, compter/1, oublier_tables/0, preuves_interrompues/1 ;
       - les politiques de test (inverse, hachées, constante, clé non close, exception, qui échoue) sont ajoutées à
         preference:politique/3 et preference:cle_candidat/4 DANS CE FICHIER SEULEMENT (multifile), jamais en production ;
       - l'index de rangs est synthétique, construit ici, signé par empreinte_code:ecrire_empreinte_produit/6 ; son format
@@ -142,44 +142,48 @@ pf_inv_charge(c, T, c(NA, PN, PA)) :-
 pf_codes_neg(Cs, P) :- maplist([C, N]>>(N is -C), Cs, Ns), append(Ns, [0], P).
 
 % =====================================================================================================================
-% L'instrumentation : des enveloppes de satisfaction:retenus_conjoints/7 et satisfaction:compter/1 (aucun fichier modifié)
+% L'instrumentation : des enveloppes de satisfaction:retenus_conjoints/8 et satisfaction:compter/1 (aucun fichier modifié)
 % =====================================================================================================================
 
 pf_installer :-
     (   pf_instr -> true
-    ;   wrap_predicate(satisfaction:retenus_conjoints(K, M, S, As, Hc, Es, Choix), pf_capture, W1,
-                       ( W1, ( user:pf_actif(capture) -> user:pf_noter(K, M, S, As, Hc, Es, Choix) ; true ) )),
+    ;   wrap_predicate(satisfaction:retenus_conjoints(K, M, S, As, Hc, Es, Ds, Choix), pf_capture, W1,
+                       ( W1, ( user:pf_actif(capture) -> user:pf_noter(K, M, S, As, Hc, Es, Ds, Choix) ; true ) )),
         wrap_predicate(satisfaction:compter(_), pf_compte, W2,
                        ( ( user:pf_actif(compte) -> flag(pf_compter, N0, N0 + 1) ; true ), W2 )),
         assertz(pf_instr)
     ).
 
-% pf_noter : appelé dans le module M vivant, à la sortie de retenus_conjoints/7, pour une solution certifiable
-pf_noter(K, M, S, As, Hc, Es, Choix) :-
+% pf_noter : appelé dans le module M vivant, à la sortie de retenus_conjoints/8, pour une solution certifiable
+pf_noter(K, M, S, As, Hc, Es, Ds, Choix) :-
     M:langues(LT, LQ), nb_getval(pf_pol, Pol),
     maplist(satisfaction:candidats_d_atome(K, M, S), As, Css),
     pf_ranger_tous(Pol, LT, LQ, Css, Mine),
-    pf_atteignables(K, M, Hc, Es, Mine, 250, All, Trunc),
+    pf_atteignables(K, M, Hc, Es, Ds, Mine, 250, All, Trunc),
     (   All = [First|_] -> true ; First = aucun ),
     assertz(pf_capt(capt(Pol, LT, LQ, S, As, Hc, Choix, Css, Mine, First, All, Trunc))).
 
-% toutes les combinaisons atteignables (chaque préfixe compatible), dans l'ordre lexicographique des listes données
-pf_atteignables(K, M, Hc, Es, Css, Max, All, Trunc) :-
+% toutes les combinaisons atteignables, dans l'ordre lexicographique des listes données : chaque préfixe compatible (INC-1 à
+% INC-5, comme choix_conjoint/7), puis, sur la combinaison entière seulement, l'INC-6 (comme retenus_conjoints/8 : INC-6 n'est pas
+% monotone, elle n'est pas contrôlée sur les préfixes) ; Ds : les paires de classes distinctes de la sélection
+pf_atteignables(K, M, Hc, Es, Ds, Css, Max, All, Trunc) :-
     Max1 is Max + 1,
-    findall(C, limit(Max1, pf_combo(K, M, Css, [], Hc, Es, C)), All0),
+    findall(C, limit(Max1, pf_combo(K, M, Css, [], Hc, Es, Ds, C)), All0),
     (   length(All0, N), N > Max -> Trunc = oui, length(All, Max), append(All, _, All0) ; Trunc = non, All = All0 ).
-pf_combo(_, _, [], Acc, _, _, C) :- reverse(Acc, C).
-pf_combo(K, M, [Ai-Cs|T], Acc, Hc, Es, C) :-
-    member((_-Hs)-Ap, Cs), Acc1 = [r(Ai, Ap, Hs)|Acc],
+% un candidat est (L-Hs)-(Ap-Ai2), Ai2 l'atome de la clé que l'appui soutient : la combinaison retient r(Ai2, Ap, Hs)
+pf_combo(K, M, [], Acc, Hc, _, Ds, C) :- reverse(Acc, C), \+ satisfaction:inc6_violee(K, M, C, Hc, Ds).
+pf_combo(K, M, [_-Cs|T], Acc, Hc, Es, Ds, C) :-
+    member((_-Hs)-(Ap-Ai2), Cs), Acc1 = [r(Ai2, Ap, Hs)|Acc],
     satisfaction:compatibles(K, M, Acc1, Hc, Es),
-    pf_combo(K, M, T, Acc1, Hc, Es, C).
+    pf_combo(K, M, T, Acc1, Hc, Es, Ds, C).
 
-% le rangement attendu par le document : (L, clé, H, Appui) ; la clé de rang vient de la TABLE de ce fichier (§ 7.2),
-% celle des autres politiques de cle_candidat/4 ; historique : aucune clé
+% le rangement attendu par le document : (L, clé, H, Appui-Atome) ; la clé de rang vient de la TABLE de ce fichier (§ 7.2),
+% celle des autres politiques de cle_candidat/4 ; historique : aucune clé ; la clé est calculée sur l'atome Ai2 de la clé
+% (celui que l'appui soutient), non sur l'atome de la sélection (qui diffère pour nom(R, Ks))
 pf_ranger_tous(Pol, LT, LQ, Css, Mine) :- maplist(pf_ranger_un(Pol, LT, LQ), Css, Mine).
 pf_ranger_un(Pol, LT, LQ, Ai-Cs, Ai-Cs2) :-
-    findall(k(L, Cle, Hs, Ap), ( member((L-Hs)-Ap, Cs), pf_cle(Pol, LT, LQ, Ai, Ap, Hs, L, Cle) ), Ks0),
-    msort(Ks0, Ks), findall((L-Hs)-Ap, member(k(L, _, Hs, Ap), Ks), Cs2).
+    findall(k(L, Cle, Hs, Ap-Ai2), ( member((L-Hs)-(Ap-Ai2), Cs), pf_cle(Pol, LT, LQ, Ai2, Ap, Hs, L, Cle) ), Ks0),
+    msort(Ks0, Ks), findall((L-Hs)-ApAi, member(k(L, _, Hs, ApAi), Ks), Cs2).
 pf_cle(Pol, LT, LQ, Ai, Ap, Hs, L, Cle) :-
     (   Pol == historique -> Cle = h
     ;   Pol == rang_traduction_cumule -> pf_cle_rang(LT, Ai, Ap, Cle)
@@ -1238,7 +1242,7 @@ test(cle_candidat_totale_et_deterministe_sur_les_candidats_reels) :-
     findall(Pol-Id-Pb, ( member(Pol, [rang_traduction_cumule, t_inverse, t_hache_2, t_constante]),
                          member(Src, [cas72, toy]), pf_cas(Src, Id, K, G, Q, LQ),
                          pf_captures_cas(Pol, K, G, Q, LQ, Cs),
-                         member(capt(_, LT, LQc, _, _, _, _, Css, _, _, _, _), Cs), member(Ai-Cands, Css), member((L-Hs)-Ap, Cands),
+                         member(capt(_, LT, LQc, _, _, _, _, Css, _, _, _, _), Cs), member(_-Cands, Css), member((L-Hs)-(Ap-Ai), Cands),
                          C = candidat(Ai, Ap, Hs, L),
                          findall(Cle, preference:cle_candidat(Pol, ctx(LT, LQc), C, Cle), Cles),
                          (   Cles = [Cle1], ground(Cle1)

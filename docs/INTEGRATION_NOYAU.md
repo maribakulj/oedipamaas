@@ -390,6 +390,33 @@ deux chemins, et accepte `"1.0"` ou `"1.1"` en entrée. La sortie 1.0 de `noyau-
   `budget_interrompu {delai_ms, phase: "verification"}` ; le document est incomplet et garde ses codes ; un appel du
   vérificateur déjà commencé n'est jamais interrompu.
 
+**Version 1.2 (les usages de la sortie ; `docs/USAGES_SORTIE.md`).** La commande écrit `"protocole": "1.2"` ; la 1.0 et la 1.1
+restent valides pour le validateur (chacune avec sa forme : le schéma reste fermé), et la 1.0, la 1.1 et la 1.2 sont acceptées en entrée.
+Un champ ajouté : version mineure. Ajouts de la 1.2 (un classement de présentation, jamais un statut de vérité : les champs existants
+ne changent pas, aucun usage ne rend un code exploitable, l'ordre des codes est conservé) :
+- par code, `usage` : `{classe, appui_lexical, raison, nature}`, `classe` ∈ `certifie` | `appui_lexical_direct` | `exploratoire` |
+  `hors_usage`, `appui_lexical` ∈ `mot_egal_type` | `direct` | `inclusion` | `null`, `raison` la règle qui s'applique, `nature` toujours
+  `presentation`. La raison d'un `appui_lexical_direct` dit, en clair, quand aucune preuve acceptée du code n'a d'appui lexical (une
+  preuve par la seule clé d'un nom : la classe `mot_egal_type` y vaut par défaut, comme dans l'étude) : elle se termine alors par
+  « aucune preuve acceptée n'a d'appui lexical (preuve par clé, alias ou égalité) » ;
+- par preuve, `appui_lexical` : la classe de la preuve ;
+- l'option d'entrée `options.usages` : une liste non vide de classes, par défaut les quatre ; les codes d'une classe absente de la
+  liste ne sont pas écrits, et le document le dit par `usages_filtres: {retenus, omis: {classe: n}}`, présent dans tout document
+  écrit avec ses codes dès que l'option est donnée (aucun filtrage silencieux ; `retenus` suit l'ordre fixe `certifie`,
+  `appui_lexical_direct`, `exploratoire`, `hors_usage`). Une classe inconnue, une liste vide ou une classe répétée rend `champ_invalide`
+  (`options.usages`) : il n'y a pas de dédoublonnage implicite. Une ligne en erreur n'a pas de codes, donc rien d'omis : elle ne porte
+  pas `usages_filtres` ;
+- le manifeste du lot garde les comptes de statuts des codes écrits et ajoute, toujours présents : `codes_appui_lexical_direct_sans_appui_lexical`
+  (le nombre de codes écrits d'usage `appui_lexical_direct` dont la raison porte la mention ci-dessus ; 0 s'il n'y en a pas) et
+  `codes_omis_par_usage: {classe: n}` (la somme des `omis` des documents du lot ; une clé par classe non retenue dans au moins un
+  document, de valeur éventuellement 0 ; `{}` si aucun document du lot n'a l'option `usages`) ;
+- le validateur contrôle : `certifie` ⇔ `exploitable` ; `appui_lexical_direct` ⇒ statut `etabli` ou `conditionnel`, code complet,
+  classe `mot_egal_type` ; la classe d'un code est la meilleure de ses preuves acceptées ; les classes écrites sont des classes
+  retenues, et `omis` a une entrée par classe non retenue. Que la somme des `omis` soit le nombre de codes non écrits ne se décide pas
+  d'après le seul document : le moteur le garantit et ses tests le contrôlent. Dans le manifeste 1.2,
+  `codes_appui_lexical_direct_sans_appui_lexical` et `codes_omis_par_usage` sont obligatoires ; les manifestes 1.0 et 1.1 n'ont ni
+  l'un ni l'autre.
+
 ## 4. Les dépendances par catégorie
 
 | catégorie | dépendances | qui en a besoin |

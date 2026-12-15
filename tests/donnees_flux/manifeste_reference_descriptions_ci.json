@@ -1,20 +1,20 @@
 {
  "codes": {
-  "candidat": 1,
-  "conditionnel": 486,
-  "etablissable": 6,
+  "conditionnel": 493,
   "non_certifie": 10
  },
+ "codes_appui_lexical_direct_sans_appui_lexical": 7,
+ "codes_omis_par_usage": {},
  "documents": 10,
  "entree": "tests/donnees_ci/textes/descriptions.jsonl",
  "erreurs": 0,
  "incomplets": 0,
  "lignes_vides": 0,
- "protocole": "1.1",
+ "protocole": "1.2",
  "raisonneur": "noyau-0.4",
  "versions": {
   "analyseur": "udpipe ; english-ewt-ud-2.5-191206.udpipe 784bd0fa85e3d831fd02a55290d0acfd05c953159dc38cc33d52e1b28add9957 ; french-gsd-ud-2.5-191206.udpipe 3b10b4c87e7667ac4cf5b301fa075720303c6a1d101cd11a62abde670bebea30",
-  "base": "iconclass 0595358b0e6e1635f254124ca37db49091102614 ; wordnet 3.0 ; requetes sha256:548d8a132eca19e49e342aed2c9f8ddf19429f62213bc9722456ae74c65d1ad2",
+  "base": "iconclass 0595358b0e6e1635f254124ca37db49091102614 ; wordnet 3.0 ; requetes sha256:c1a55771a45de4a07858a219cc7b490e1edef4c5f74b4fd6e638694b1cd12ec0",
   "k": "adaptateur_historique 0.4 ; wordnet 3.0 ; wolf omw-1.4 ; perimetre(historique) ; options([])",
   "k_mode": {
    "mode": "historique",

@@ -48,7 +48,7 @@
 
 %!  foncteurs_compiles(-Foncteurs)  les faits que le compilateur produit (et que le chargeur recalcule)
 foncteurs_compiles([ mode_k/1, lexique_partiel_k/1, inclusion_k/5, postulat_retenu_k/2, lexicalisation_k/7, mot_retenu_k/5, ouvert_k/6, exhaustif_k/4, fondement_k/2,
-                     hierarchie_documentaire_k/4, individu_k/3, cle_ambigue_k/3, alias_k/5, distincts_k/5, distinction_individus_k/5,
+                     hierarchie_documentaire_k/4, individu_k/3, designe_k/4, exhaustif_designe_k/3, cle_ambigue_k/3, alias_k/5, distincts_k/5, distinction_individus_k/5,
                      sans_appui_k/6 ]).
 
 %!  compiler(+Cfg, +Termes, -Compile)
@@ -75,7 +75,9 @@ compiler(Cfg, Termes, Compile) :-
             Hd0),
     sort(Hd0, Hd),
     % --- les individus : clés, alias, distinctions -----------------------------------------------------------------------------------
-    individus_k(Cfg, Termes, Env, IndsK, Ambigues, Alias, Distincts, DistInd),
+    individus_k(Cfg, Termes, Env, Perimetre, IndsK, Ambigues, DesK, Alias, Distincts, DistInd, FondInd),
+    % --- l'exhaustivité des désignations (§ 6, P5, Q2) : d'une source déclarée seulement ; aucune n'est déclarée aujourd'hui, rien n'est émis -------
+    exhaustivites_designation(Termes, Env, Mode, Perimetre, PostulatsDeclares, DesK, ExhDK, FondExhD),
     % --- ce qui n'est pas un appui : la qualification, pour la trace ------------------------------------------------------------------
     findall(Rel, ( member(inclusion_k(_, _, _, Rel, _), Incs) ; member(lexicalisation_k(_, _, _, _, _, Rel, _), Lex) ), Emis0),
     % Emis : arbre assoc (get_assoc, logarithmique) et non liste ordonnée (ord_memberchk, linéaire par appel : quadratique sur un K de ~600 000 faits)
@@ -91,12 +93,12 @@ compiler(Cfg, Termes, Compile) :-
     length(Incs, NI), length(Lex, NL), length(Hd, NH), length(Retenus, NR), length(OuvK, NOv),
     compter(compiler_inclusions, NI), compter(compiler_lexicalisations, NL), compter(compiler_hierarchie_documentaire, NH),
     compter(compiler_mots_retenus, NR), compter(compiler_sens_ouverts_visibles, NOv),
-    append([FondSens, FondInc, FondExh], Fond0), sort(Fond0, Fond),
+    append([FondSens, FondInc, FondExh, FondInd, FondExhD], Fond0), sort(Fond0, Fond),
     length(Fond, NF), compter(compiler_fondements, NF),
     % --- le lexique partiel (NOYAU_0_4.md, point 13) : un K à périmètre restreint le déclare pour chacune de ses langues --------------------------------
     lexique_partiel(Restreint, LexPartiel),
     length(LexPartiel, NLP), compter(compiler_lexique_partiel, NLP),
-    append([[mode_k(Mode)], LexPartiel, Incs, PostRet, Lex, OuvK, Retenus, ExhK, Fond, Hd, IndsK, Ambigues, Alias, Distincts, DistInd, Sa], Compile).
+    append([[mode_k(Mode)], LexPartiel, Incs, PostRet, Lex, OuvK, Retenus, ExhK, ExhDK, Fond, Hd, IndsK, Ambigues, DesK, Alias, Distincts, DistInd, Sa], Compile).
 
 %!  lexique_partiel(+Restreint, -LexiquePartiel)
 %   Restreint vaut `true` : lexique_partiel_k(L) pour CHAQUE langue que le noyau traite (protocole:langues/1, la source qui fait autorité), qu'elle ait ou non
@@ -623,14 +625,57 @@ inventaire_conforme(Inv, L, Cat, Cle, Liste) :-
     (   memberchk(inv(L, Cat, Cle, Ids0, _, _), Inv) -> true ; Ids0 = [] ),
     Ids == Ids0.
 
-% --- les individus -----------------------------------------------------------------------------------------------------
-% Une clé est ambiguë si plusieurs individus de K la portent, ou si elle est aussi la clé du noyau d'une forme d'origine d'une
-% ressource importée (un nom commun, un nom de lieu, un nom propre de WordNet, de WOLF, de DBnary, un libellé de l'AAT) : un
-% alias ou une distinction portent sur des CLÉS dans l'interface du noyau, et le noyau ferme l'alias sur les clés (§ 7.1, règle 4).
-individus_k(_Cfg, Termes, Env, IndsK, Ambigues, Alias, Distincts, DistInd) :-
+% --- l'exhaustivité d'une désignation (NOYAU_0_4.md, § 6 ; P5, Q2) ----------------------------------------------------------------------------
+% Un fait exhaustif(designe(L, Cle)) n'est compilé que d'une source déclarée : (a) une relation d'espèce `exhaustivite_designation` [L, Cle, ListeDesIndividus],
+% jugée comme toute relation ; (b) un postulat complet du K nommé de même forme. Jamais de l'importation d'une ressource, ni du seul fait qu'un individu est nommé.
+% INV-X2 : la liste déclarée égale les individus de Dom(L, Cle) compilés (les faits designe_k), sinon le fait n'est pas compilé ; INV-X1 : un exhaustif de
+% fondement `attestee` n'a que des membres de fondement `attestee` (les designe_k le sont tous : fondement attestee citant l'individu). Aucune source n'est
+% déclarée à ce jour : le résultat est vide sur les K actuels, et toute conclusion par nom d'un K compilé reste sous designation_supposee.
+exhaustivites_designation(Termes, Env, Mode, Perimetre, PostulatsDeclares, DesK, ExhDK, FondK) :-
+    findall((L-Cle)-sup(rel(Rel, Cls), relation(Rel)),
+            ( member(relation(Rel, exhaustivite_designation, [L, Cle, Liste], _, ressource_externe, _), Termes),
+              classe(Rel, Env, Cls), dom_declare(DesK, L, Cle, Liste) ),
+            S1),
+    findall((L-Cle)-sup(postulat(P, Rel), postulat(P, Rel)),
+            ( member(relation(Rel, exhaustivite_designation, [L, Cle, Liste], redaction, postulat_reference, prov(_, bloc(P), _)), Termes),
+              memberchk(P, PostulatsDeclares), member(Po, Termes), Po = postulat(P, _, _, _, _, _), postulat_complet(Po),
+              dom_declare(DesK, L, Cle, Liste) ),
+            S2),
+    aggregate_all(count, ( member(relation(_, exhaustivite_designation, [L, Cle, Liste], _, _, _), Termes), \+ dom_declare(DesK, L, Cle, Liste) ), NRef),
+    compter(compiler_exhaustivites_designation_non_conformes, NRef),
+    append(S1, S2, S0), keysort(S0, S4), group_pairs_by_key(S4, Cles),
+    findall(Ex-Fk,
+            ( member((L-Cle)-Sups, Cles),
+              findall(Sp, member(sup(Sp, _), Sups), Sps),
+              fondement_des(Sps, Env, conditions(L, Perimetre), complet, Fond), fondement_visible(Mode, Fond),
+              Fk = fondement_k(exhaustif(designe(L, Cle)), Fond),
+              member(sup(Sp1, Src), Sups),
+              (   Sp1 = rel(_, Cls) -> visible_selon(Mode, Cls) ; true ),
+              Ex = exhaustif_designe_k(L, Cle, Src) ),
+            ExFk0),
+    sort(ExFk0, ExFk),
+    pairs_keys_values(ExFk, ExhDK, FondK0), sort(FondK0, FondK),
+    length(ExhDK, NE), compter(compiler_exhaustifs_designation, NE).
+% INV-X2 pour une désignation : la liste déclarée (des identifiants d'individus) égale Dom(L, Cle) compilé, non vide
+dom_declare(DesK, L, Cle, Liste) :-
+    findall(I, member(designe_k(L, Cle, I, _), DesK), Is0), sort(Is0, Is), Is \== [],
+    is_list(Liste), sort(Liste, Declares), Declares == Is.
+
+% --- les individus (NOYAU_0_4.md, § 1 et § 6, tranche 2) ------------------------------------------------------------------
+% Un individu déclaré (`individu(Id, Source, Noms)`) donne, pour chaque nom et pour chaque langue du K nommé (faute de langue du nom : protocole:langues/1),
+% un fait designe_k(Langue, Cle, Id, Source), de fondement `attestee` citant l'individu (SPECIFICATION_K.md, § 4 : un identifiant de K est déclaré avec sa
+% source). Les alias et les distinctions portent sur des IDENTIFIANTS : alias_k(I1, I2, ...), distincts_k(I1, I2, ...), chacun avec son fondement ; ils
+% ne sont plus filtrés par une clé ambiguë (une clé ambiguë, plusieurs individus ou aussi lemme d'une ressource, n'est plus qu'un rapport : cle_ambigue_k/3).
+% Seules les relations attestées et non contestées sont émises (comme en tranche 1) : un fait non certain n'est pas compilé.
+individus_k(_Cfg, Termes, Env, Perimetre, IndsK, Ambigues, DesK, Alias, Distincts, DistInd, FondInd) :-
     findall(individu_k(Id, Noms, Cles),
             ( member(individu(Id, _, Noms), Termes), maplist(cle_noyau:cle_de_nom, Noms, Cles0), sort(Cles0, Cles) ),
             IndsK),
+    protocole:langues(Ls0), sort(Ls0, Ls),
+    findall(designe_k(L, C, Id, Src)-fondement_k(designe(L, C, Id), attestee(prov_k([individu(Id)], []))),
+            ( member(individu(Id, Src, Noms), Termes), member(Nom, Noms), cle_noyau:cle_de_nom(Nom, C), member(L, Ls) ),
+            Des0), sort(Des0, Des),
+    pairs_keys_values(Des, DesK, FondDes),
     findall(C-I, ( member(individu_k(I, _, Cs), IndsK), member(C, Cs) ), CI0), sort(CI0, CI),
     group_pairs_by_key(CI, Gs),
     (   Gs == []
@@ -645,50 +690,39 @@ individus_k(_Cfg, Termes, Env, IndsK, Ambigues, Alias, Distincts, DistInd) :-
               findall(Ca, ( ( Is = [_, _|_], Ca = individus_de_k ) ; member(C-R, CR), Ca = lemme(R) ), Causes0),
               sort(Causes0, Causes), Causes \== [] ),
             Ambigues),
-    findall(alias_k(C1, C2, Src, Rel, Prov),
+    length(Ambigues, NAmb), compter(compiler_cles_ambigues_rapport, NAmb),
+    % les alias : sur les identifiants, sans filtre par clé ; un fondement par couple
+    findall((I1-I2)-(rel(Rel, attestee)-alias_k(I1, I2, Src, Rel, Prov)),
             ( member(relation_individus_k(Nom, alias, I1, I2, Src), Termes),
               member(relation(Rel, alias, [I1, I2], _, _, Prov), Termes), Prov = prov(_, bloc(Nom), _),
-              appui_permis(Rel, Env),
-              paire_de_cles(IndsK, Ambigues, I1, I2, C1, C2, emise) ),
-            Alias0), sort(Alias0, Alias),
-    findall(distincts_k(C1, C2, Src, Rel, Prov),
+              appui_permis(Rel, Env) ),
+            Al0), sort(Al0, Al1),
+    findall(Fk, ( group_pairs_by_key(Al1, AlG), member((I1-I2)-Ms, AlG), fondement_groupe(Ms, Env, Perimetre, fondement_k(alias(I1, I2), _), Fk) ), FondAl),
+    findall(Fa, ( member(_-(_-Fa), Al1) ), Alias0), sort(Alias0, Alias),
+    findall((I1-I2-Src)-(rel(Rel, attestee)-distincts_k(I1, I2, Src, Rel, Prov)),
             ( member(relation_individus_k(Nom, distinction, I1, I2, Src), Termes),
               member(relation(Rel, distinction, [I1, I2], _, _, Prov), Termes), Prov = prov(_, bloc(Nom), _),
-              appui_permis(Rel, Env),
-              paire_de_cles(IndsK, Ambigues, I1, I2, C1, C2, emise) ),
-            Dist0), sort(Dist0, Distincts),
+              appui_permis(Rel, Env) ),
+            Di0), sort(Di0, Di1),
+    findall(Fk, ( group_pairs_by_key(Di1, DiG), member((I1-I2-Src)-Ms, DiG), fondement_groupe(Ms, Env, Perimetre, fondement_k(distincts(I1, I2, Src), _), Fk) ), FondDi),
+    findall(Fd, ( member(_-(_-Fd), Di1) ), Distincts0), sort(Distincts0, Distincts),
     findall(distinction_individus_k(I1, I2, Src, Rel, Prov),
             ( member(relation_individus_k(Nom, distinction, I1, I2, Src), Termes),
               member(relation(Rel, distinction, [I1, I2], _, _, Prov), Termes), Prov = prov(_, bloc(Nom), _),
               appui_permis(Rel, Env) ),
             DistInd0), sort(DistInd0, DistInd),
-    % ce qui n'est pas émis sur les clés est compté, jamais perdu : par clé ambiguë, et par cause (lemme d'une ressource)
+    % une relation d'individus qui n'est pas attestée n'est pas compilée : comptée, jamais perdue
     findall(x, ( member(relation_individus_k(Nom, Esp, I1, I2, _), Termes), memberchk(Esp, [alias, distinction]),
-                 member(relation(Rel, Esp, [I1, I2], _, _, prov(_, bloc(Nom), _)), Termes), appui_permis(Rel, Env),
-                 once(paire_de_cles(IndsK, Ambigues, I1, I2, _, _, _Etat0)), \+ paire_de_cles(IndsK, Ambigues, I1, I2, _, _, emise) ), Bloques),
-    length(Bloques, NB), compter(compiler_alias_distinctions_bloques_cle_ambigue, NB),
-    findall(x, ( member(relation_individus_k(Nom, Esp, I1, I2, _), Termes), memberchk(Esp, [alias, distinction]),
-                 member(relation(Rel, Esp, [I1, I2], _, _, prov(_, bloc(Nom), _)), Termes), appui_permis(Rel, Env),
-                 once(paire_de_cles(IndsK, Ambigues, I1, I2, _, _, bloquee_par_lemme)) ), BL),
-    length(BL, NBL), compter(compiler_alias_distinctions_bloques_par_un_lemme, NBL),
-    findall(x, ( member(relation_individus_k(_, Esp, I1, I2, _), Termes), memberchk(Esp, [alias, distinction]),
-                 \+ paire_de_cles(IndsK, Ambigues, I1, I2, _, _, emise) ), NonEm),
-    length(NonEm, NN), compter(compiler_relations_d_individus_sans_cle_emise, NN).
+                 member(relation(Rel, Esp, [I1, I2], _, _, prov(_, bloc(Nom), _)), Termes), \+ appui_permis(Rel, Env) ), NonAtt),
+    length(NonAtt, NNA), compter(compiler_relations_d_individus_non_attestees, NNA),
+    append([FondDes, FondAl, FondDi], FondInd0), sort(FondInd0, FondInd),
+    length(DesK, ND), compter(compiler_designe, ND),
+    length(Alias, NA), compter(compiler_alias, NA), length(Distincts, NDi), compter(compiler_distincts, NDi).
 
-% une paire de clés distinctes de deux individus, chacune non ambiguë : l'alias ou la distinction est émis sur les clés
-paire_de_cles(IndsK, Ambigues, I1, I2, C1, C2, emise) :-
-    member(individu_k(I1, _, Cs1), IndsK), member(individu_k(I2, _, Cs2), IndsK),
-    member(C1, Cs1), member(C2, Cs2), C1 \== C2,
-    \+ ambigue(Ambigues, C1, _), \+ ambigue(Ambigues, C2, _).
-% une paire dont l'une des clés est ambiguë : rien n'est émis ; la cause dit si un lemme d'une ressource importée en est la raison
-paire_de_cles(IndsK, Ambigues, I1, I2, C1, C2, Etat) :-
-    Etat \== emise,
-    member(individu_k(I1, _, Cs1), IndsK), member(individu_k(I2, _, Cs2), IndsK),
-    member(C1, Cs1), member(C2, Cs2), C1 \== C2,
-    (   ambigue(Ambigues, C1, Ca) ; ambigue(Ambigues, C2, Ca) ),
-    (   memberchk(lemme(_), Ca) -> Etat = bloquee_par_lemme ; Etat = bloquee ).
-
-ambigue(Ambigues, C, Causes) :- member(cle_ambigue_k(C, _, Causes), Ambigues).
+% le fondement d'un groupe de relations qui portent le même fait : attestee, citant les relations et leurs jugements
+fondement_groupe(Ms, Env, Perimetre, fondement_k(Fait, _), fondement_k(Fait, Fond)) :-
+    findall(Sp, member(Sp-_, Ms), Sps),
+    fondement_des(Sps, Env, conditions(toutes, Perimetre), complet, Fond).
 
 % --- l'écriture atomique ------------------------------------------------------------------------------------------------
 %!  ecrire_atomique(+Dossier, +NomFichier, +Schema, +Termes)

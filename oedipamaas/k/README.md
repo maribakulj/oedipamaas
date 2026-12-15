@@ -44,8 +44,9 @@ rien n'est écrit sous le nom final (les sorties du diagnostic ont le suffixe `.
 ## L'interface 0.4, et les deux modes (NOYAU_0_4.md, § 1 ; § 7.1 et § 7.2)
 
 L'interface de K (`connaissances_k`, `adaptateur_historique`) : `sens(L, Cat, Mot, N)`, `retenu(L, Cat, Mot)` (`connaissances_k` seulement), `concept(N)`, `sous(A, B)` (= `inclus`, jamais une lexicalisation),
-`inclus(A, B)`, `exhaustif(sens(L, Cat, Mot))`, `fondement(Fait, F)`, `perimetre(P)`, `version(V)` ; `cle_de_nom/2`, `alias/2` et
-`distincts_documentes/3` inchangés. `sens/4` ne rend jamais le mot lui-même ; un sens ouvert est `ouvert(Id)`.
+`inclus(A, B)`, `exhaustif(sens(L, Cat, Mot))`, `fondement(Fait, F)`, `perimetre(P)`, `version(V)` ; `cle_de_nom(Nom, Cle)` (la recherche de candidats seulement) et, en
+tranche 2 (NOYAU_0_4.md, § 1 et § 6), `designe(L, Cle, I)` (dans L, Cle est un nom de l'individu I), `alias(I1, I2)` (deux identifiants d'un même individu, clos par le noyau),
+`distincts(I1, I2, Src)` et `exhaustif(designe(L, Cle))`, chacun avec son `fondement/2` : ils remplacent `alias/2` et `distincts_documentes/3` sur des clés. `sens/4` ne rend jamais le mot lui-même ; un sens ouvert est `ouvert(Id)`.
 `retenu(L, Cat, Mot)` (NOYAU_0_4.md, points 9 et 10 des corrections) : dans la langue L, des sens de Mot existent dans les ressources mais ne sont pas visibles dans le mode ;
 K calcule lui-même la clé, comme pour `sens/4`. Elle est définie, pour chaque (langue, catégorie, clé) retenu, par `mot_retenu_k/5` (mode `attestees_seules`) ; elle est vide en
 mode `complet`, et l'adaptateur historique ne la définit pas (le noyau lit un K qui ne définit pas `retenu/3` comme un K sans mot retenu). Le noyau ne tient jamais
@@ -119,9 +120,15 @@ invisibles ne suffit pas : un mot qui a un sens attesté et d'autres sens propos
    l'attesté » ; le § 3.4 rend les postulats visibles dans le K complet aussi. **Sauf un postulat qui porte sur une clé retenue :**
    il est retenu avec elle (`postulat_retenu_k(Postulat, Cles)`, aucune inclusion visible), sinon la conclusion portée par l'atome
    du mot deviendrait certaine pendant que ses sens sont masqués.
-4. **Un alias ou une distinction ne sont émis que pour une clé non ambiguë au-delà des individus de K.** `K:alias/2` et
-   `K:distincts_documentes/3` portent sur des clés. Une clé qui est aussi la clé du noyau d'un lemme d'une ressource importée n'émet
-   rien ; elle est compilée en `cle_ambigue_k(Cle, Individus, Causes)` (`individus_de_k`, `lemme(Ressource)`).
+4. **Les individus, leurs alias et leurs distinctions portent sur des identifiants (tranche 2, NOYAU_0_4.md, § 6).** `designe_k(Langue, Cle, Individu, Source)` est tiré de
+   `individu(Id, Source, Noms)` pour chaque nom et chaque langue traitée (`protocole:langues/1`), de fondement `attestee` citant l'individu ; `alias_k` et `distincts_k` portent sur
+   les identifiants, chacun avec son fondement, **sans plus de filtre par clé ambiguë** : `cle_ambigue_k(Cle, Individus, Causes)` (`individus_de_k`, `lemme(Ressource)`) n'est
+   plus qu'un rapport. `exhaustif(designe(L, Cle))` (`exhaustif_designe_k/3`) n'est compilé que d'une source déclarée : une relation d'espèce `exhaustivite_designation` `[L, Cle, ListeDesIndividus]`
+   (`config(relation_exhaustivite_designation, rd(Etiquette, L, Cle, Individus))`, jugée comme toute relation) ou un postulat du K nommé ; jamais l'importation d'une ressource ni le seul
+   fait qu'un individu est nommé. INV-X2 : la liste égale Dom(L, Cle) compilé ; INV-X1 : un exhaustif attesté n'a que des individus attestés ; INV-K4 étendu : en `attestees_seules`, une
+   clé dont un `designe` est retiré n'a aucun `exhaustif(designe)` visible. Aucune source n'est déclarée à ce jour (le choix d'une source en production revient à la propriétaire, P-1) : rien n'est
+   émis sur les K actuels, et un K compilé laisse la désignation supposée.
+   INV-K5 : aucun alias certain entre deux individus certainement distincts.
 5. **La langue d'une lexicalisation est gardée** (`lexicalisation_k/7`), et l'inventaire est **par langue** (E1, NOYAU_0_4.md) : l'union des langues de 0.3 est
    abandonnée. Le rapport compte, par langue, les retenus et les (langue, clé) que E1 libère.
 6. **Le manifeste et `K:version/1` portent le mode et l'usage.** Le mode est lu dans le manifeste, et un mode inconnu est refusé.
