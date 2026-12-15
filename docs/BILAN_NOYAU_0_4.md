@@ -595,11 +595,69 @@ pas mesurée.
 8. **Base locale.** Les changements d'empreinte (C14, F-5 (a)) la rendent périmée ; elle sera reconstruite une seule
    fois après la fusion de F-5 (a) (chaîne : environ 20 min ; index des rangs : environ 4 h).
 
+### D-10. Décisions de la propriétaire du 15/12 sur F-0 à F-30 (second message)
+
+La propriétaire a tranché l'ensemble du bilan numéroté. Chaque décision, ses conditions et ses suites sont inscrites au
+registre versionné `docs/REGISTRE_DECISIONS.md` (F-23 (c)), qui fait foi. Le § 4.F est conservé tel qu'il a été
+soumis, options écartées comprises.
+
+| | décision | conditions principales |
+|---|---|---|
+| F-0 | décisions autonomes ratifiées | conserver leurs limites, notamment celle de B5 (règle par couple ; lecture exacte NP-complète ; nœud intermédiaire) |
+| F-1 | postulat (a) avec B1 ; source (a) puis (b) sur les clés prioritaires | postulats toujours affichés ; une clôture postulée n'est pas une attestation empirique et ne qualifie pas seule une donnée d'entraînement ; pas de clôture conventionnelle générale |
+| F-2 | (a) | mesurer les conflits avant de modifier les invariants de K |
+| F-3 | (a) | revenir sur INC-6 si une perte significative de preuves pertinentes est démontrée |
+| F-4 | (a), cinq conditions | pas d'autorisation par règle si le cadre est respecté |
+| F-5 | (b) puis (a), maintenu | fusion de (a) après la mesure de F-27 |
+| F-6 | A3 (a) restreinte, (d3) (c) | pas de solution générale aux coordinations ; compatibilité avec toutes les lectures admissibles établie |
+| F-7 | (b) puis (a) | extension du langage seulement sur des limites d'expressivité démontrées |
+| F-8 | A2 (a), A4 (a), A5 (b), A6 (a) | qualification par construction et par règle, héritage typé, provenance explicite |
+| F-9 | mesurer S23 d'abord | la coprésence ne démontre pas une relation contextuelle |
+| F-10 | E2b (c) jusqu'à V7, puis nouvel arbitrage avant INC-7 ; E2a (b) jusqu'après V3 ; « in general » après S15 | |
+| F-11 | (a) maintenu, (c) à réaliser rapidement, puis (b) si qualifiée | 33/40 fidèles : le contrôle est peut-être trop conservateur |
+| F-12 | (a) | réviser FONDEMENTS § 3.2 sans attendre |
+| F-13 | A8 ratifié | gel des familles jusqu'à leur qualification |
+| F-14 | (c) | règle v2 écrite avant toute nouvelle campagne |
+| F-15 | (a) | contrôle indépendant ciblé possible, sans réécrire les résultats initiaux |
+| F-16 | O1 et O2 en variante expérimentale ; **O3 prioritaire** ; O5/O6 : licences et pertinence ; O7 : diagnostic séparé | O1 ne corrige pas les alignements faux ; distinguer faux démontré et incertain ; comparer O1, O2, O3 |
+| F-17 | diagnostiques | signal expérimental possible dans O3 |
+| F-18 | D1 (b), D2 (a) puis (b), D3 (b), D4 (b), C1 à C7 ratifiés, D6 (b) 15 %, D7 licences | I8 maintenu ; trois pertinences distinguées (sens, sens dans le texte, notation) |
+| F-19 | (a) provisoire | documenter que la minimisation est locale ; pas de second parcours sans intérêt démontré |
+| F-20 | (b) | `historique` reste le défaut ; le rang reste expérimental |
+| F-21 | (b), 10 à 15 % stratifiés | feuilles, consignes, protocole, charge ; ne pas présenter comme faite |
+| F-22 | (b) | les deux lectures de l'arbitre sont conservées |
+| F-23 | (c) | `docs/REGISTRE_DECISIONS.md`, sans beads |
+| F-24 | (a) en deux phases (c) | qualification renforcée (300 cas ou plus) des familles destinées aux données d'entraînement ; dépendances, tailles effectives, intervalles ; scellé non tiré avant protocole définitif |
+| F-25 | (c) | deux mesures ; le libellé local ne suffit pas en production si une contrainte héritée pertinente manque ; pas d'héritage logique automatique de toute la hiérarchie |
+| F-26 | (b) G1, avec revue ciblée | critère A non implémenté ; mesurer d'abord l'incomplétude sur bancs réels avec K Iconclass |
+| F-27 | (2) | trois complétudes distinguées ; nécessaire absente ≠ calcul interrompu ; protocole versionné ; mesure avant fusion de F-5 (a) |
+| F-28 | Q1 (a), Q2 (a), Q4 (b) après Q1 | `renforcee(Regle)` explicite, au plus `etablissable` ; mesures équivalentes / renforcées séparées ; présence héritée ≠ participation |
+| F-29 | (a) | aucune notation hors index dans les sorties qualifiées |
+| F-30 | (a) et (c) ; (b) pour les cas qui touchent la référence de développement | versions précédentes conservées |
+
+**Priorités (VIII).** (1) Récupération constructive de compilations fidèles ; (2) correction structurelle des
+alignements lexicaux français ; (3) sélection contextuelle des sens et pertinence effective des codes. Le noyau n'est
+plus étendu systématiquement quand l'erreur vient de la compilation ou de K. Une campagne comparable à la baseline du
+14/12 (précision du codage libre) suit la reconstruction des index et les premières récupérations, avec des gains
+séparés par abstention, correction des connaissances, compilation et sélection des preuves.
+
+**Constat de conservation (15/12, relecture).** Les fichiers de travail cités dans ce bilan sous
+`/home/user/donnees/etudes/compilation_A_1412/`, `/home/user/donnees/etudes/lexicalisation_fr_1412/` et
+`/home/user/donnees/bancs_phase1/v3/` ne sont présents ni dans l'environnement de travail actuel ni sur la branche de
+données `donnees/banc-graphes`. Les résultats chiffrés de ce bilan restent ceux qui ont été mesurés ; les fichiers qui
+les portent devront être retrouvés ou les mesures rejouées avant toute réutilisation (banc v0 de compilation, guide
+gelé, campagnes P1, P2a, P2b, X7.1, c5, M0 à M7). Les études du 15/12 (O3, licences) sont archivées sur la branche de
+données.
+
 ### E. Questions déjà formulées, inchangées
 
 Elles sont dans les documents de décision et de qualification : D20 général, seuil d'exhaustivité (Q1), lacunes, plafond de preuves par code, 12 groupes de lacunes du guide, lettres Joconde / WoNeF, licence du banc d'origine, historique par K nommé, questions de l'étude de compilation, cadres verbaux dans la base.
 
 ### F. Arbitrages scientifiques en attente : bilan numéroté (15/12)
+
+> **Tranché le 15/12.** La propriétaire a tranché F-0 à F-30 le 15/12 (§ D-10 et `docs/REGISTRE_DECISIONS.md`). Le texte
+> ci-dessous est conservé tel qu'il a été soumis, avec ses options et recommandations, y compris les options écartées.
+> F-24 et F-25 sont rangés en II (compilation) par thème, bien que numérotés après F-23.
 
 Ce bilan regroupe les questions qui reviennent à la propriétaire. Chacune est donnée avec les résultats disponibles, les
 options, leurs conséquences et la recommandation de l'orchestrateur. Les décisions déjà prises par l'orchestrateur, dans
@@ -618,7 +676,7 @@ bloque les corrections conservatrices, qui se poursuivent. La colonne « bloque 
   11 249. 2 329 lignes passent de `compilee` à `partielle` (en 840, fr 1 489). Aucune ligne ne devient `compilee`, et
   aucune requête ne change.
 - Chantier B : la règle d'attribution est écrite avant les résultats et appliquée sans changement. Les ambiguïtés sont
-  rapportées en sensibilités (F-13, F-14), pas tranchées.
+  rapportées en sensibilités (F-14, F-17), pas tranchées. *(Renvoi corrigé le 15/12 : la version initiale disait « F-13, F-14 » ; F-13 est le gel A8.)*
 - Préférence : Q1 (a) `historique` par défaut ; Q2 (a) ; Q3 à Q8 (a) ou (b), selon `docs/POLITIQUE_PREFERENCE.md`, § 12.
 
 #### I. Noyau (tranche 2)
@@ -660,7 +718,7 @@ bloque les corrections conservatrices, qui se poursuivent. La colonne « bloque 
 #### II. Compilation des définitions (chantier A)
 
 Résultats communs : la typologie compte 17 pertes. Les corrections C1 à C13 et les § 6.2 et 6.3 sont fusionnées (PR 38).
-Le plan de récupération compte 19 familles et 8 vagues (`compilation_A_1412/recuperation/PLAN_RECUPERATION.md`).
+Le plan de récupération compte 19 familles et 8 vagues (`/home/user/donnees/etudes/compilation_A_1412/recuperation/PLAN_RECUPERATION.md`).
 
 **F-4. D-R0. Une règle qui *ajoute* des conclusions (une récupération) est-elle admise ? À quelles conditions ?**
 - *Options.* (a) Oui, règle par règle, à cinq conditions :
@@ -774,7 +832,7 @@ d'exhaustivité avant qualification.
   - le détecteur de strates S1 à S23, écrit sur le libellé seul ;
   - l'affectation des groupes de fratrie, 25 % au développement et 75 % au scellé ;
   - un tirage de développement de 20 `compilee` et 10 non `compilee` par strate × langue, plus 30 lignes « voisinage
-    seul » par langue pour F-11 (`compilation_A_1412/banc/SPEC_V0.md`).
+    seul » par langue pour F-11 (`/home/user/donnees/etudes/compilation_A_1412/banc/SPEC_V0.md`).
 
   Le scellé n'est pas tiré.
 - *Options pour le scellé.*
@@ -789,7 +847,7 @@ d'exhaustivité avant qualification.
 - *Bloque.* Le niveau 5 (qualification empirique), donc tout statut `etabli` d'une règle de récupération.
 
 **F-25. La lecture fidèle Φ d'une notation inclut-elle les conditions de ses ancêtres ?**
-- *Résultats.* Le guide d'annotation v1 du banc est gelé le 15/12 (`compilation_A_1412/banc/guide/`, avec ses
+- *Résultats.* Le guide d'annotation v1 du banc est gelé le 15/12 (`/home/user/donnees/etudes/compilation_A_1412/banc/guide/`, avec ses
   empreintes). Il porte, à part de Φ, un champ `contexte_ancetres` : les conditions des ancêtres que le libellé ne
   reprend pas. Les deux lectures restent donc calculables sans réannoter.
 - *Options.* (a) Φ du libellé seul : c'est la définition de TYPOLOGIE, retenue comme métrique principale. (b) Φ avec
@@ -856,6 +914,10 @@ Ils viennent de D pour 17 et de DW pour 9. Le motif P1 est `sens_voisin` pour 19
 
 I8 reste en vigueur : E3 ne sert que de clé d'ordre, jamais d'exclusion (3 appuis corrects sur 16 perdus en fr par un
 filtre).
+
+*Ajout du 15/12 (relecture).* Les questions Q1 à Q10 de `docs/ETUDE_SELECTION_CONTEXTUELLE.md` (§ 7) n'avaient pas été
+reprises dans ce bilan. Elles ne sont donc pas tranchées par les décisions du 15/12. Elles sont inscrites au registre
+comme questions ouvertes (`SEL.Q1` à `SEL.Q10`), avec leur rattachement éventuel (F-21, F-18.D7, I8, F-20).
 
 #### V. Préférence entre preuves
 
@@ -1066,11 +1128,28 @@ variantes. Recommandation : (a), défaut actuel. *Bloque.* Rien.
 
 ## 5. Prochaines étapes
 
+### 5.1 Au 08/12 (conservé)
+
 1. Selon la décision A, la couche d'ordre et de présentation (b) et (c), qui ne touche pas au noyau.
 2. La tranche 2 : identifiants individuels et noms propres (dc-017#2).
 3. Le contrôle de fraîcheur des autres index de la base, puis leur reconstruction.
 4. Le lecteur : appliquer F1 aux textes, les limites (« witch burning at the stake »), le défaut `ordre_k`.
 5. L'archivage des mesures sur `donnees/banc-graphes`, après vérification des licences.
 6. La campagne sur les ressources intégrales, obligatoire avant toute publication, à lancer après la décision A.
+
+### 5.2 Au 15/12, après les décisions de la propriétaire
+
+1. **Récupération constructive (chantier A).** F-11 (c) rapidement : banc stratifié à deux juges du § 6.2, puis (b) si
+   la restriction est qualifiée ; règles de récupération sous F-4 (a) ; F-28 (renforcement) ; F-12 (révision de
+   FONDEMENTS § 3.2) ; mesure de S23 (F-9) et de S15 (F-10).
+2. **Alignements lexicaux français (chantier B).** O1, O2 et O3 en parallèle, comparés sur la précision des couples, la
+   couverture, la précision du codage libre et les omissions ; règle d'attribution v2 (F-14) ; diagnostic O7 ; suites de
+   l'étude de licences O5/O6.
+3. **Sélection contextuelle (chantier C).** D1 à D6 selon F-18 ; trois pertinences distinguées ; I8 maintenu.
+4. **Noyau.** G1 (F-26 (b)) avec revue ciblée ; mesures de l'incomplétude (F-26), des conflits d'alias (F-2) ; F-27 et la
+   fusion de F-5 (a) ; documentation de la minimisation locale (F-19).
+5. **Méthode.** Contre-annotation humaine (F-21) : feuilles, consignes, protocole, charge ; guide v2.2 (F-30) ;
+   adjudication à lecture première (F-22) ; protocole de qualification renforcée (F-24) avant tout tirage du scellé.
+6. **Campagne comparable au 14/12**, après la reconstruction des index et les premières récupérations.
 
 Mesures : `/home/user/donnees/bancs_phase1/v3/mesure_noyau04_6f09031/` (état final), `mesure_noyau04_3eccd53/` (qualification du 07/12), `etude_hypotheses_kic/`, `etude_selectivite_c5/`, `diagnostic_co022/` ; `/home/user/donnees/k/etude_chargeur_iconclass/`.

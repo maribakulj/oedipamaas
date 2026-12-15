@@ -341,3 +341,8 @@ Chaque tâche importante y est inscrite, avec :
 | 14/12 | Revue Opus ciblée : préférence dans le noyau | semantic-auditor | Opus (124) | high | — | — |
 | 14/12 | Étude factuelle de beads et alternatives | researcher | Sonnet (48) | high | — | — |
 | 14/12 | Compléter le journal des délégations | data-operator | Haiku (17) | low | — | — |
+| 15/12 | Étude O3 : alignement au niveau du sens (F-16) | researcher | Sonnet (93) | high | — | `/home/user/donnees/etudes/o3_alignement_sens/ETUDE_O3.md` |
+| 15/12 | Étude des licences O5, O6, D7 (F-16, F-18) | researcher | Sonnet (80) | high | — | `/home/user/donnees/etudes/licences_o5_o6_d7/ETUDE_LICENCES.md` |
+
+Les délégations du 15/12 antérieures à ces deux lignes (revue de F-5 (a), adjudications aveugles, second arbitre, M1 (c)) ne sont
+pas reportées : leurs transcriptions ne sont pas disponibles dans l'environnement actuel. Elles sont citées au bilan, § D-9.
