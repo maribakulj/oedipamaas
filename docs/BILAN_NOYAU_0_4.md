@@ -778,8 +778,29 @@ nouveau.
   - Condition dure : 0 changement de statut en calcul complet.
   - Le surcoût de temps et le taux d'`incomplet` sous des seuils fixés par la propriétaire.
   - Un gain à l'aveugle en M1(c).
-- *Résultats M0 à M7.* En cours (base de préférence dédiée). Ils seront ajoutés ici, sans changer les critères
-  ci-dessus.
+- *Résultats M0 à M7 (15/12).* Détail dans `/home/user/donnees/bancs_phase1/v3/mesure_preference_c5f8ca7/RESULTATS.md`,
+  avec les empreintes (H = `historique`, R = `rang_traduction_cumule`).
+  - **Condition dure tenue.** En calcul complet, aucun statut ne change : 71 161 codes fr et 19 031 en, et 1 494 paires
+    qui gardent leurs statuts, leur complétude, leur nombre de preuves et leurs solutions. En production, sur les
+    documents complets des deux passes, aucun changement non plus. Les 70 394 codes conclus en fr et les 18 714 en sont
+    identiques.
+  - **Effet observé sur les témoins.** La part des premières preuves dont tous les sens sont plausibles (RG1) passe de
+    9,1 % à 10,5 % en fr et de 18,9 % à 20,3 % en en. Sur tous les sens lexicaux, elle passe de 21,5 % à 29,8 % en en.
+    Il s'agit d'une plausibilité des témoins, **pas d'une précision des codes**. M1 (c), qui la mesure à l'aveugle,
+    est en annotation : 240 éléments, deux annotateurs par langue.
+  - **Constat 1 confirmé (Q2).** Le total d'hypothèses |Hs| d'une solution change dans 59 solutions fr (19 hausses,
+    40 baisses) et dans 12 solutions en (7 hausses, 5 baisses). Les natures diffèrent dans 59 et 13 cas en production.
+    La garde de coût (Q2, option (b)) supprimerait ces écarts, au prix d'un second parcours.
+  - **Coût.** Le raisonnement fr prend environ 10 à 12 % de temps en plus (codage complet : 2 387 s → 2 673 s). En en,
+    il ne change presque pas (277 s → 263 s).
+  - **Sens sans rang (M0).** 53,7 % des sens de K en fr et 31,2 % en en n'ont pas de rang, surtout hors de WordNet.
+    Trois sens fr sans rang restent sans explication.
+  - **Écart non expliqué.** Sous R, il arrive encore qu'un sens de meilleur rang, à coût égal, ne soit pas retenu :
+    470 liens fr et 97 en, contre 15 543 et 3 283 sous H. La cause n'est pas vérifiée, peut-être le cumul local (Q4).
+  - **Défaut opérationnel, indépendant de la politique.** La commande de production garde en mémoire toutes les lignes
+    de sortie d'un lot et dépasse la pile de 3 Go à 600 documents. Il faut la corriger avant la campagne intégrale.
+- *Ce que la propriétaire peut fixer dès maintenant :* les seuils de surcoût de temps et de taux d'`incomplet`. Le
+  gain à l'aveugle attendra M1 (c).
 
 #### VI. Méthode
 
