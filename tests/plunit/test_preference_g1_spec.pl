@@ -37,6 +37,12 @@
 
     Les politiques de test sont enregistrées à l'exécution (assertz, retirées en fin de groupe), jamais en production.
 
+    Portée des tests (revue du 15/12, C5) : les tests sur les sources cas72 (72 cas du harnais), gen (cas tirés) et toy (mondes
+    jouets) sont des RÉGRESSIONS, non des épreuves de G1 : ils passent aussi contre un noyau sans G1, car aucun candidat de nom
+    n'y atteint la politique (c'est le cas de cles_de_nom_72_cas, cles_de_nom_cas_tires, cles_de_nom_mondes_jouets, des
+    defauts_sur_les_noms_* sur ces trois sources, et de zero_appel_sur_un_atome_nom_72_cas et _cas_tires). Seuls le générateur
+    sensible (deux atomes nom couplés) et les contre-exemples discriminent G1 : sans G1, 21 des 48 tests de ce fichier échouent.
+
     Génération : graine OEDIPAMAAS_GRAINE_G1 (entier ; défaut 20261216). Nombre de cas tirés et de mondes jouets :
     OEDIPAMAAS_CAS_G1 (défaut 30) ; nombre de cas du générateur sensible : OEDIPAMAAS_CAS_SENSIBLES_G1 (défaut 150). La graine est
     affichée ; un échec la rappelle. Les contrôles de couverture (le générateur atteint des cas sensibles) ne valent que pour la graine

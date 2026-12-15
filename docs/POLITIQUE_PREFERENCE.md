@@ -600,13 +600,20 @@ Un document que ni le délai ni la garde n'interrompent sous aucune des deux pol
 Chacune est énoncée pour la conception du § 4 : une clé par candidat, L en clé primaire posé par le noyau, un seul
 point d'appel.
 
-1. **Ne jamais transformer une conclusion conditionnelle en inconditionnelle.** C'est la proposition 2, pour toute
-   politique : le noyau range les candidats des atomes `nom` dans l'ordre historique, sans consulter la politique
-   (garantie G1 du § 6.1, dans le contrat de l'interface ; G3, contrôlée par les tests pour `rang_traduction_cumule`,
-   reste un contrôle supplémentaire), et sa classe `vraie` est alors celle de `historique`. La proposition 3 en tire la même chose pour le statut `etablie` contre
-   `etablie_sous_hypotheses`. Une politique ne peut plus ranger les noms (G1) : l'interface ne le permet pas
-   (ancien texte : « n'est pas admise sans requalification », proposition 2 bis). Sous délai, une requête peut être interrompue autrement (E4). Mais la règle D32 (§ 3.4 (c)
-   de NOYAU 0.4) ne rend `etablie` que pour une solution vraie, entièrement certifiée, sous toute politique.
+1. **Ne jamais transformer une conclusion conditionnelle en inconditionnelle.**
+   - *Ancien texte, remplacé le 15/12 par G1 :* « C'est la proposition 2, pour toute politique admise : une politique
+     admise range les candidats des atomes `nom` dans l'ordre historique (garantie G3 du § 6.1, contrôlée par les tests
+     pour `rang_traduction_cumule`), et sa classe `vraie` est alors celle de `historique`. La proposition 3 en tire la
+     même chose pour le statut `etablie` contre `etablie_sous_hypotheses`. Une politique qui rangerait les noms n'est
+     pas admise sans requalification (proposition 2 bis). Sous délai, une requête peut être interrompue autrement (E4).
+     Mais la règle D32 (§ 3.4 (c) de NOYAU 0.4) ne rend `etablie` que pour une solution vraie, entièrement certifiée,
+     sous toute politique. »
+   - *Texte nouveau (15/12) :* C'est la proposition 2, pour toute politique : le noyau range les candidats des atomes `nom` dans l'ordre historique, sans consulter la politique
+     (garantie G1 du § 6.1, dans le contrat de l'interface ; G3, contrôlée par les tests pour `rang_traduction_cumule`,
+     reste un contrôle supplémentaire), et sa classe `vraie` est alors celle de `historique`. La proposition 3 en tire la même chose pour le statut `etablie` contre
+     `etablie_sous_hypotheses`. Une politique ne peut plus ranger les noms (G1) : l'interface ne le permet pas
+     (proposition 2 bis). Sous délai, une requête peut être interrompue autrement (E4). Mais la règle D32 (§ 3.4 (c)
+     de NOYAU 0.4) ne rend `etablie` que pour une solution vraie, entièrement certifiée, sous toute politique.
 2. **Ne jamais supprimer une hypothèse nécessaire.**
    - Les hypothèses d'une preuve sont exactement celles qu'exigent ses appuis cités (`hypotheses_d_appui/5`). V5 les
      recalcule et exige l'égalité. La politique ne touche pas à ce calcul.
@@ -866,14 +873,23 @@ Les jeux :
 - **T3 (politiques adverses, de test seulement).** `inverse`, `hache(Graine)` pour au moins cinq graines, et `constante`.
   - Les mêmes contrôles que T2. Ces politiques varient aussi sur les candidats des atomes `nom` : sur les jeux
     cas72, gen et toy, l'identité des statuts et des classes est une assertion de **régression** sur ces jeux, et non
-    une conséquence de la proposition 2 (révision du 15/12).
+    une conséquence de la proposition 2 (révision du 15/12) (ancien texte, remplacé le 15/12 par G1).
+  - **T3, après G1 (15/12, § 12.3).** Sous G1, aucune politique ne range les candidats des atomes `nom` : l'identité des
+    statuts et des classes sur cas72, gen et toy **est** désormais une conséquence de la proposition 2 (proposition 2
+    avec G1). Les tests sur ces jeux restent des assertions de régression (ils passent aussi contre un noyau sans G1, car
+    aucun candidat de nom n'y atteint la politique) ; seuls le générateur sensible et les contre-exemples discriminent
+    G1.
   - **T3a (assertion, 15/12).** Des politiques adverses dont la clé ne varie que sur les candidats lexicaux, ou que
     sur les rôles, laissent statut, projection, `Cmin`, `NCmin` et `Fmin` identiques, y compris sur un générateur qui
     atteint les cas sensibles (deux atomes `nom` couplés par INC-5 étendue ou INC-6) : c'est l'épreuve directe des
     propositions 2 et 3.
   - **T3b (15/12).** Le contre-exemple de la proposition 2 bis et celui du renommage (§ 6.1 bis) sont des tests
     unitaires qui documentent la limite ; G3 : la clé de `rang_traduction_cumule` est constante sur des candidats de nom
-    générés et ne dépend que de `lien_lexical/3`.
+    générés et ne dépend que de `lien_lexical/3` (ancien texte, remplacé le 15/12 par G1).
+  - **T3b, après G1 (15/12).** La limite est maintenant documentée contre un noyau sans G1 reconstitué en mémoire, dans
+    le test seulement (`cl_sans_g1/1` de `test_preference_classe.pl`, § 12.3) : les tests de sensibilité `_sans_g1`
+    montrent qu'une politique à clé de nom change la classe sans G1, et leurs jumeaux `_sous_g1`, sous le noyau réel,
+    montrent qu'elle ne la change plus. G3 reste un contrôle supplémentaire.
   - `constante` redonne **exactement** les preuves de `historique`.
   - Ces politiques ne sont enregistrées que dans les tests, jamais dans `politique/3` de production.
 - **T6 (complétude du vérificateur relativement au moteur).** Pour chaque solution certifiée des jeux de T2, on énumère
@@ -931,7 +947,8 @@ Les jeux :
   | contre-exemple | attendu | si on le trouve |
   |---|---|---|
   | un changement de statut en calcul complet, sous une politique admise (ordre historique sur les atomes `nom`) | inexistant (propositions 1 à 3) | escalade : une preuve fausse ou une implémentation fautive |
-  | un changement de classe sous une politique adverse qui range les noms | possible (proposition 2 bis) | ce n'est **pas** une preuve fausse : mesure, et vérification que toutes les preuves sont acceptées |
+  | *(remplacée le 15/12 par G1)* un changement de classe sous une politique adverse qui range les noms | possible (proposition 2 bis) | ce n'est **pas** une preuve fausse : mesure, et vérification que toutes les preuves sont acceptées |
+  | un changement de classe ou de statut en calcul complet, sous **n'importe quelle** politique (G1 : aucune ne range les noms) | inexistant (proposition 2 avec G1, théorème 1) | escalade : une rupture de G1 ou du théorème 1 |
   | un changement de statut sous budget seul | inexistant (proposition 5) | escalade |
   | un rejet du vérificateur sur une combinaison compatible (T6) | inexistant | escalade : une divergence latente moteur-vérificateur |
   | une hausse du nombre d'hypothèses de la preuve rendue | existe (constat 1) | mesure et liste ; sujet de Q2 |
@@ -1141,9 +1158,9 @@ propriété, sans modifier les invariants de sûreté pour préserver la politiq
   de `historique` (§ 6.1, propositions 2 et 3, démontrées ; 17 000 cas générés, dont les cas sensibles : 0 écart, 0 rejet
   du vérificateur). Aucun invariant de sûreté n'a été modifié.
 - **Décision de l'orchestrateur : option « restreindre », garantie G3 (par les tests).** Elle ne touche ni main, ni
-  `historique`, ni le contrat de l'interface.
+  `historique`, ni le contrat de l'interface. *(Remplacé le 15/12 par G1 : G3 devient un contrôle supplémentaire, § 12.3.)*
 - **Portés au bilan comme arbitrages de la propriétaire :** (i) G1, la garantie structurelle (le noyau ne demande aucune
-  clé pour un candidat d'atome `nom`), qui restreint le contrat de l'interface (§ 4.4) ; (ii) le changement du parcours
+  clé pour un candidat d'atome `nom`), qui restreint le contrat de l'interface (§ 4.4) *(décidée le 15/12, § 12.3)* ; (ii) le changement du parcours
   (critère A, « deux phases »), qui rendrait la classe complète (§ 6.1 bis) mais modifierait `historique`, la référence
   et l'oracle, et le critère de minimisation.
 - **La phrase de `NOYAU.md`, § 4.3** (« S'il existe une combinaison sans hypothèse, c'est la première ») était fausse
@@ -1182,7 +1199,9 @@ propriété, sans modifier les invariants de sûreté pour préserver la politiq
   puis la restaure (clause d'origine, de nouveau statique), aucun fichier du dépôt n'étant modifié. Le test jumeau `_sous_g1`,
   sous le noyau réel, affirme le contraire : la politique « préfère n2 » (clé de nom) ne change ni la classe, ni le statut
   (`ce_incompletude` reste `etablie_sous_hypotheses`, mêmes hypothèses et mêmes appuis que `historique`). Contrôle positif :
-  sans la reconstitution, les tests `_sans_g1` échouent (5 échecs sur 5, reconstitution neutralisée dans une copie jetable).
+  sans la reconstitution (neutralisée dans une copie jetable), 5 tests échouent : les 4 tests de sensibilité `_sans_g1` et
+  `la_reconstitution_sans_g1_agit_puis_est_restauree`. Le cinquième test `_sans_g1`,
+  `le_temoin_de_nom_sans_g1_rend_des_preuves_acceptees`, passe : c'est un test de sûreté, pas de sensibilité.
 
 ## 13. L'implémentation (14/12)
 
