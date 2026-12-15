@@ -276,12 +276,24 @@ cle_candidat(+Nom, +Contexte, +Candidat, -Cle)
 4. **Sans retrait.** Elle ne rend qu'une clé. Elle ne voit ni ne rend de liste, et ne peut donc rien retirer.
 5. **Sans exception rattrapée.** Une exception remonte telle quelle, comme une erreur. Elle n'est jamais remplacée par
    l'ordre historique.
+6. **Domaine : la politique n'est jamais consultée pour un atome `nom`** (G1, décision F-26 (b) de la propriétaire,
+   15/12 ; § 12.3). `cle_candidat/4` n'est appelée que pour un candidat dont l'atome lié n'est pas `nom(_, _)` (donc un
+   atome `type`, `propriete`, `evenement`, `role`, `relation` ou `genre`). Pour un atome `nom(_, _)`, le noyau range
+   les candidats par `msort` de la liste des candidats admissibles (l'ordre historique), quelle que soit la politique ;
+   la politique ne voit ni ne peut influencer ce rangement : une politique qui lèverait une exception, rendrait une clé
+   non close ou une clé qui varie sur un candidat de `nom` n'est pas appelée pour lui. Les points 1 à 5 valent pour les
+   seuls candidats que le noyau lui présente. La restriction est une propriété de l'interface, vérifiée par un test
+   (`tests/plunit/test_preference_g1.pl`), et non plus seulement un contrôle des politiques de production (G3).
 
 ### 4.2 L'appel dans le noyau, et lui seul
 
 Le noyau appelle la politique en **un seul point** : le rangement des candidats d'un atome, l. 899-900. Les deux
 appelants, `certifiable/5` et `preuve/5`, passent par lui. Spécification de la modification (à implémenter après
 approbation) :
+
+> **Complété le 15/12 (G1, § 12.3).** Le point d'appel est `candidats_d_atome/5` ; il ne demande **aucune clé** pour un
+> atome lié `nom(_, _)`. Le pseudo-code ci-dessous est l'état du 14/12, conservé ; la branche ajoutée par G1 est donnée
+> après lui.
 
 ```prolog
 candidats_d_atome(K, M, S, A, Ai-Cs) :-
@@ -301,9 +313,21 @@ candidats_d_atome(K, M, S, A, Ai-Cs) :-
     ).
 ```
 
+**Remplacé le 15/12 par G1.** Entre `Pol == historique` et la branche des clés, le noyau ajoute :
+
+```prolog
+    ;   Ai = nom(_, _)
+    ->  msort(Cs0, Cs)        % G1 : jamais de clé pour un atome nom ; l'ordre historique, quelle que soit la politique
+```
+
+Pour un atome lié `nom(_, _)`, tous les `Ai2` issus de `atome_par_cle/2` sont des `nom(R, [Kq])` : le rangement est le
+même que sous `historique`, et `preference:cle_candidat/4` n'est jamais appelée pour lui.
+
 Ce que le noyau garantit seul, quelle que soit la politique :
 - **L reste la clé primaire.** La politique ne départage qu'à L égal.
 - **Le rangement est une permutation de la liste des candidats admissibles.** Il n'y a ni ajout, ni retrait.
+- **L'ordre des candidats d'un atome `nom` est l'ordre historique** (G1, ajouté le 15/12) : la politique n'y est pas
+  consultée.
 - **L'ordre historique départage les clés égales.** Le rangement reste total et déterministe. Une politique constante
   redonne exactement l'ordre historique.
 - **La politique est fixée pour toute la requête** par `M:preference/1`. Elle l'est donc pour `certifiable` et
@@ -336,6 +360,11 @@ précalculés et versionnés comme l'index. Deux extensions sont prévues :
   combinaisons compatibles de même vecteur de coûts. Elle n'est pas dans la v1 (Q4).
 
 Une méthode ne peut ni ajouter, ni retirer de candidats, ni changer L : l'interface ne le permet pas.
+
+**Une méthode ne peut ranger ni les noms ni les individus** (G1, 15/12 ; § 4.1, point 6). Le noyau ne lui demande aucune
+clé pour un candidat d'atome `nom(_, _)`, le seul atome d'identité (NOYAU 0.4, § 6) ; une méthode future, contextuelle
+ou statistique, n'y a pas de prise, et un rang sur les individus ou les noms propres demanderait de changer le contrat
+de l'interface (donc une décision de la propriétaire), non un nouvel enregistrement.
 
 ---
 
@@ -443,7 +472,9 @@ et seulement si les trois conditions suivantes tiennent :
 *Preuve* : par récurrence sur les atomes (théorème 1 de la note formelle). Les deux parcours restent prolongeables dans
 Z, avec la même partie `nom`, tant qu'ils ne quittent pas Z (lemmes 1, 2 et 4) ; ils en sortent ensemble. ∎
 
-**Proposition 2 bis (limite).** Pour une politique dont la clé varie sur les candidats d'un atome `nom`, la proposition
+**Proposition 2 bis (limite).** *(Depuis le 15/12 elle ne vaut plus que pour un noyau sans G1 : sous G1, aucune politique ne
+peut varier sur les candidats d'un atome `nom`. Le contre-exemple reste un fait sur `historique` et sur l'ancien contrat.)*
+Pour une politique dont la clé varie sur les candidats d'un atome `nom`, la proposition
 2 est fausse. Contre-exemple exécutable (`ce_incompletude.pl`) : un atome `type` et deux atomes `nom` ; la politique de
 test « préfère n2 » rend `etablie` là où `historique` et `rang_traduction_cumule` rendent `etablie_sous_hypotheses`,
 toutes les preuves étant acceptées par le vérificateur.
@@ -461,13 +492,23 @@ qui garde L en clé primaire et range les candidats des atomes `nom` dans l'ordr
 
 Sous budget seul, la proposition 5 donne le même résultat.
 
-**La garantie imposée (décision de l'orchestrateur, 15/12) : G3, par les tests.** La condition exacte des propositions
+**La garantie imposée depuis le 15/12 : G1, par l'interface (décision F-26 (b) de la propriétaire ; § 12.3).** Le noyau ne
+demande aucune clé de préférence pour un candidat d'atome `nom(_, _)` : leur ordre est toujours l'ordre historique
+(`msort` des candidats), quelle que soit la politique (§ 4.1, point 6). La condition des propositions 2 et 3 (la
+politique range les candidats des atomes `nom` dans l'ordre historique) est donc vraie **pour toute politique**, de
+production ou non, par construction ; la proposition 2 bis (limite) ne s'applique plus à aucune politique admise par
+l'interface. G3 reste un **contrôle supplémentaire** : la clé de `rang_traduction_cumule` est constante sur des
+candidats de nom et ne dépend que de `lien_lexical/3` (tests `cl_g3`), et le test `pref_g1` vérifie que la politique
+n'est jamais appelée sur un nom.
+
+**Ancien texte, conservé (remplacé le 15/12 par G1) : G3, par les tests.** La condition exacte des propositions
 2 et 3 est que la politique range les candidats des atomes `nom` dans l'ordre historique. Elle est garantie pour les
 politiques de production par des tests : la clé de `rang_traduction_cumule` est constante sur des candidats de nom
 générés, et ne dépend que de `lien_lexical/3` (contrôle statique). Une politique future qui rangerait des noms ou des
 individus (§ 4.4) sortirait du domaine des propositions 2 et 3 et devrait être requalifiée. Deux options plus fortes
 sont portées au bilan comme arbitrages de la propriétaire : G1 (le noyau ne demande aucune clé pour un candidat
-d'atome `nom` ; restreint le contrat de l'interface) et le changement du parcours (§ 6.1 bis).
+d'atome `nom` ; restreint le contrat de l'interface) et le changement du parcours (§ 6.1 bis). *(G1 a été décidée le
+15/12 : voir le paragraphe qui précède ; le changement du parcours reste ouvert.)*
 
 #### 6.1 bis L'incomplétude de la première combinaison
 
@@ -560,11 +601,11 @@ Chacune est énoncée pour la conception du § 4 : une clé par candidat, L en c
 point d'appel.
 
 1. **Ne jamais transformer une conclusion conditionnelle en inconditionnelle.** C'est la proposition 2, pour toute
-   politique admise : une politique admise range les candidats des atomes `nom` dans l'ordre historique (garantie G3
-   du § 6.1, contrôlée par les tests pour `rang_traduction_cumule`), et sa classe `vraie` est alors celle de
-   `historique`. La proposition 3 en tire la même chose pour le statut `etablie` contre
-   `etablie_sous_hypotheses`. Une politique qui rangerait les noms n'est pas admise sans requalification
-   (proposition 2 bis). Sous délai, une requête peut être interrompue autrement (E4). Mais la règle D32 (§ 3.4 (c)
+   politique : le noyau range les candidats des atomes `nom` dans l'ordre historique, sans consulter la politique
+   (garantie G1 du § 6.1, dans le contrat de l'interface ; G3, contrôlée par les tests pour `rang_traduction_cumule`,
+   reste un contrôle supplémentaire), et sa classe `vraie` est alors celle de `historique`. La proposition 3 en tire la même chose pour le statut `etablie` contre
+   `etablie_sous_hypotheses`. Une politique ne peut plus ranger les noms (G1) : l'interface ne le permet pas
+   (ancien texte : « n'est pas admise sans requalification », proposition 2 bis). Sous délai, une requête peut être interrompue autrement (E4). Mais la règle D32 (§ 3.4 (c)
    de NOYAU 0.4) ne rend `etablie` que pour une solution vraie, entièrement certifiée, sous toute politique.
 2. **Ne jamais supprimer une hypothèse nécessaire.**
    - Les hypothèses d'une preuve sont exactement celles qu'exigent ses appuis cités (`hypotheses_d_appui/5`). V5 les
@@ -1108,6 +1149,33 @@ propriété, sans modifier les invariants de sûreté pour préserver la politiq
 - **La phrase de `NOYAU.md`, § 4.3** (« S'il existe une combinaison sans hypothèse, c'est la première ») était fausse
   depuis INC-5 étendue et INC-6. Elle est corrigée dans cette branche pour décrire le comportement actuel ; elle
   redeviendrait vraie si le critère A était adopté.
+
+### 12.3 G1 : la politique n'est jamais consultée pour un atome `nom` (15/12, décision F-26 (b))
+
+- **Ce qui a changé.** Le noyau (`candidats_d_atome/5`, `oedipamaas/socle/satisfaction.pl`) ne demande plus aucune clé de
+  préférence pour un candidat d'atome `nom(_, _)` : l'ordre de ses candidats est `msort(Cs0, Cs)`, l'ordre historique,
+  quelle que soit la politique. Pour tout autre atome, le comportement est inchangé. `historique` est inchangé bit à
+  bit. L reste la clé primaire, le rangement est une permutation des candidats, et la référence, l'oracle, le
+  vérificateur et `raisonnement.pl` ne changent pas. Le contrat de l'interface le dit (§ 4.1 point 6, § 4.2, § 4.4,
+  § 6.1) ; `preference.pl` le rappelle dans son en-tête.
+- **Pourquoi.** L'étude formelle du 15/12 montre que la classe ne dépend que de l'ordre des candidats des atomes `nom`
+  (théorème 1). L'orchestrateur avait retenu la garantie G3, par les tests (§ 12.2), et porté G1 au bilan. La
+  propriétaire a décidé (F-26, option (b)) : « La politique de préférence ne doit pas pouvoir modifier l'ordre des
+  candidats des atomes nom lorsque cet ordre est nécessaire à la préservation des classes. Je préfère inscrire cette
+  restriction dans le contrat de l'interface plutôt que de dépendre uniquement de G3 et de tests de régression. »
+- **Ce qui est remplacé.** « G3, par les tests » (§ 6.1, § 12.2) devient un contrôle supplémentaire : le texte du 14/12 et du
+  matin du 15/12 est conservé, marqué « remplacé le 15/12 par G1 ». Le critère A (parcours en deux phases, § 6.1 bis)
+  n'est pas touché : il reste un arbitrage de la propriétaire.
+- **Les autres atomes dont l'ordre porterait la classe.** Aucun. La grammaire des atomes (`requetes:atome/1`) est
+  `type`, `nom`, `propriete`, `evenement`, `role`, `relation`, `genre` ; `nom(_, _)` est le seul atome d'identité
+  (NOYAU 0.4, § 6, E8), le seul dont les appuis portent INC-5 et INC-6 (les couplages qui rendent la classe dépendante
+  de l'ordre). Les rôles n'ont qu'un candidat par σ (§ 6.1 bis).
+- **Les tests.** `tests/plunit/test_preference_g1.pl` : une politique adverse qui lève une exception, rend une clé non
+  close ou « préfère n2 » sur un candidat de nom n'est jamais appelée sur un nom, et ne change ni l'ordre, ni la classe, ni
+  la vue ; hors nom, elle est toujours appelée.
+- **Les tests de sensibilité de `test_preference_classe.pl`** (une politique à clé de nom qui change la classe : § 6.1,
+  proposition 2 bis) décrivaient l'ancien contrat ; ils ne peuvent plus voir cet effet sous G1 (voir le rapport de la
+  livraison).
 
 ## 13. L'implémentation (14/12)
 
