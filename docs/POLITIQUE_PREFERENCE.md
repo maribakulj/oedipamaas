@@ -382,17 +382,18 @@ les combinaisons rendues.
 
 ### 6.1 L'équivalence sémantique en calcul complet
 
-> **Avertissement (15/12, revue de la fusion de main c6745e4).** Le lemme 2 ci-dessous (« si Hc = [], une combinaison de
-> candidats tous de L = 0 est compatible si et seulement si elle satisfait INC-1 ») est **faux** depuis main : INC-5 étendue
-> (sur les appuis de nom) et INC-6 (sur la combinaison entière) rendent incompatibles des candidats de L = 0 sans aucune
-> hypothèse. Contre-exemple exécuté : sous une politique de test qui garde L en clé primaire, la classe passe de
-> `etablie_sous_hypotheses` (historique) à `etablie`, la preuve restant valide (le vérificateur l'accepte) ; la cause est le
-> parcours de main, qui rend la première combinaison trouvée et non une combinaison de L = 0 partout quand il en existe une.
-> Les **propositions 2 et 3 sont donc suspendues** pour « toute politique qui garde L en clé primaire », ainsi que les
-> garanties 1 et 6 du § 6.4 dans leur forme générale. La politique `historique` (défaut) reste identique à main (différentiel
-> exécuté, 606 lignes identiques). Pour `rang_traduction_cumule`, l'invariance de classe n'est ni démontrée ni réfutée : étude
-> formelle en cours ; l'énoncé corrigé remplacera ce paragraphe. Le choix entre restreindre l'énoncé et changer le parcours
-> (qui modifierait `historique`, donc le critère de minimisation) est porté au bilan comme arbitrage de la propriétaire.
+> **Correction (15/12).** Les lemmes 1 et 2 et les propositions 2 et 3 de la version du 14/12 étaient faux sous la
+> forme « pour toute politique qui garde L en clé primaire » : depuis INC-5 étendue (sur les appuis de nom) et INC-6
+> (sur la combinaison entière), des candidats de L = 0 sans aucune hypothèse peuvent être incompatibles, et le parcours,
+> qui rend la première combinaison atteignable, peut alors rendre une combinaison sous hypothèses alors qu'il en existe
+> une sans hypothèse. L'étude formelle du 15/12 (note `etudes/preference/formel_classe_pref/NOTE.md` du dossier de
+> données, avec ses scripts et relevés ; hors de la branche de code) a établi les énoncés corrigés ci-dessous. Ils répondent à la question de la propriétaire : INC-5 et
+> INC-6 invalidaient **la preuve**, et la propriété « pour toute politique » ; ils n'invalident **pas** la propriété pour
+> `rang_traduction_cumule`, dont la classe est celle de `historique` (proposition 2). L'incomplétude du parcours
+> (§ 6.1 bis) est sûre et préexiste sous `historique`, sur main. Aucun invariant de sûreté n'a été modifié.
+
+**Notations.** N : les atomes `nom(_, _)` de la sélection ; F : les autres, lexicaux (X) ou rôles. Un candidat de L = 0
+est dit *nul*. V : les combinaisons atteignables qui passent INC-6 ; Z : celles de V qui sont nulles partout.
 
 **Proposition 1 (existence).** Pour toute politique, (σ, Sel) est certifiable sous p si et seulement s'il l'est sous
 historique.
@@ -405,47 +406,98 @@ historique.
 
 Cette preuve n'utilise pas la monotonie des incompatibilités. ∎
 
-**Proposition 2 (classe).** Pour toute politique qui garde L en clé primaire : Cl(γₚ) = `vraie` ⟺ Cl(γₕ) = `vraie`.
+**Lemme 1 (les candidats nuls).**
+- Un candidat nul d'un atome lexical est une couverture R1, d'exhaustivité certaine et sans hypothèse de connaissance.
+  Tous les témoins S0 ∈ Sane(O) de son occurrence O donnent un candidat nul du même atome (re-témoignage).
+  Sane(O) = {S0 ∈ Sens(W) : `lecture_possible`} ne dépend que de l'assertion O reformée avec son mot (`base/3`) : il est
+  le même pour tous les atomes qui citent O.
+- Un candidat nul d'un atome `nom` est une `designation/3` R1 sous exhaustivité certaine, à chaînes certaines.
+- Un candidat nul de rôle est un `egal` sans négation possible de son événement.
+- Aucune prémisse d'un candidat nul n'est niée de façon certaine sous aucun ensemble P de faits promus. Une négation
+  certaine sous P est déjà une négation, certaine ou possible, sous ∅, qui écarterait le candidat ou lui ajouterait une
+  hypothèse.
 
-*Lemme 1.*
-- Un candidat de L = 0 est une couverture (R1), un nom (`cle`, `alias`) ou un rôle (`egal`). En effet, un chemin (R2)
-  porte `sens_suppose`, et une couverture non exhaustive porte `sens_inventorie`.
-- En R1, les candidats d'un même appui pour les différents S0 ont tous les mêmes hypothèses (l. 483-487, et
-  `hyps_neg` ne dépend pas de S0). Ils ont donc le même L.
-- L'ensemble des S0 admissibles d'une couverture sur l'occurrence O est Sane(O) = {S0 ∈ Sens(W) : `lecture_possible`}.
-  `lecture_possible` ne dépend que de l'assertion O reformée avec son mot (`base/3`). Cet ensemble est donc le même pour
-  tous les atomes qui citent O.
+**Lemme 2 (factorisation).** Si Hc = [], une combinaison nulle est dans V si et seulement si :
+- ses candidats lexicaux satisfont INC-1 ;
+- ses candidats de nom satisfont INC-5 (étendue) et INC-6.
 
-*Lemme 2.* Si Hc = [], une combinaison de candidats tous de L = 0 est compatible si et seulement si elle satisfait INC-1.
-- INC-3 demande deux hypothèses `negation_autre_sens`.
-- INC-4 demande P ≠ ∅ (l. 943).
+INC-3, INC-4 et INC-5 (sur les hypothèses) sont muettes. Donc Z = Z_F × Z_N, et Z_F n'est pas vide si et seulement si
+chaque atome de F a un candidat nul.
 
-*Preuve de la proposition 2.*
-- Si Hc ≠ [], aucune des deux classes n'est vraie. On suppose donc Hc = [].
-- Soit Z une combinaison atteignable dont tous les candidats ont L = 0. Soit p = (z₁, …, zₖ) un préfixe atteignable de
-  candidats de L = 0 (lemme 2 : INC-1 seulement).
-- On complète p ainsi : pour chaque atome j > k, on prend Zⱼ, et, si Zⱼ cite une occurrence O déjà fixée par p au sens
-  s_O, on prend le candidat du même appui de témoin s_O. Il existe (lemme 1 : s_O ∈ Sane(O)) et a L = 0.
-- La complétion satisfait INC-1. Chaque préfixe est donc atteignable (lemme 2).
-- Dans tout ordre où L est la clé primaire, les candidats de L = 0 de chaque atome viennent en tête. Le parcours fixe
-  donc, de proche en proche, un candidat de L = 0, et la complétion existe à chaque pas.
-- La combinaison rendue est donc de L = 0 partout, et Cl = `vraie`.
-- Réciproquement, si aucune combinaison atteignable n'est de L = 0 partout, aucun ordre n'en rend une. ∎
+**Lemme 3 (monotonie et inertie).** INC-1 à INC-5 (étendue comprise) sont croissantes dans les appuis et les
+hypothèses de la combinaison. INC-6 ne lit que les candidats de nom. Un candidat nul hors `nom` n'ajoute aucune
+contrainte, sauf INC-1.
 
-**Proposition 3 (statuts en calcul complet).** Sous `budget(inf)` et sans échéance, `satisfaire/5` rend le même statut
-sous toute politique qui garde L en clé primaire.
+**Lemme 4 (découplage).** Après un préfixe nul prolongeable dans Z, le fait qu'un candidat d'un atome `nom` se
+prolonge dans V ne dépend que de la partie `nom` du préfixe.
 
-C'est vrai aussi de `solutions_classees/5`, en projection : l'ensemble des {(σ, vraie | sous_hypotheses)}, et `Cmin`,
-`NCmin`, `Fmin` identiques.
+**Proposition 2 (classe).** Soient deux politiques qui gardent L en clé primaire et rangent de la même façon les
+candidats de chaque atome `nom`. Alors elles rendent la même classe pour chaque solution certifiable. En particulier,
+c'est le cas de toute politique dont la clé est constante sur les candidats d'atomes `nom`, comme
+`rang_traduction_cumule`, qui y rend `r(0,0)` : elle rend la classe de `historique`. De plus, la classe est vraie si
+et seulement si les trois conditions suivantes tiennent :
+- Hc = [] ;
+- chaque atome hors `nom` a un candidat nul ;
+- le parcours réduit aux atomes `nom` rend une combinaison nulle.
+
+*Preuve* : par récurrence sur les atomes (théorème 1 de la note formelle). Les deux parcours restent prolongeables dans
+Z, avec la même partie `nom`, tant qu'ils ne quittent pas Z (lemmes 1, 2 et 4) ; ils en sortent ensemble. ∎
+
+**Proposition 2 bis (limite).** Pour une politique dont la clé varie sur les candidats d'un atome `nom`, la proposition
+2 est fausse. Contre-exemple exécutable (`ce_incompletude.pl`) : un atome `type` et deux atomes `nom` ; la politique de
+test « préfère n2 » rend `etablie` là où `historique` et `rang_traduction_cumule` rendent `etablie_sous_hypotheses`,
+toutes les preuves étant acceptées par le vérificateur.
+
+**Proposition 3 (statuts en calcul complet).** Sous `budget(inf)` et sans échéance, `satisfaire/5` rend le même statut,
+et `solutions_classees/5` la même projection {(σ, classe)} et les mêmes `Cmin`, `NCmin` et `Fmin`, sous toute politique
+qui garde L en clé primaire et range les candidats des atomes `nom` dans l'ordre historique, donc sous
+`rang_traduction_cumule`.
 
 *Preuve.*
 - Les arbres et la valeur de Belnap n'appellent pas `candidats_d_atome`.
 - L'ensemble des `cert` est fixé, à ses hypothèses près, par les propositions 1 et 2.
 - `NCmin` ne lit que les σ des `cert`.
-- Le tableau des statuts (l. 1086-1091) ne lit que l'existence d'une `cert` vraie et d'une `cert`. ∎
+- Le tableau des statuts ne lit que l'existence d'une `cert` vraie et d'une `cert`. ∎
+
+Sous budget seul, la proposition 5 donne le même résultat.
+
+**La garantie imposée (décision de l'orchestrateur, 15/12) : G3, par les tests.** La condition exacte des propositions
+2 et 3 est que la politique range les candidats des atomes `nom` dans l'ordre historique. Elle est garantie pour les
+politiques de production par des tests : la clé de `rang_traduction_cumule` est constante sur des candidats de nom
+générés, et ne dépend que de `lien_lexical/3` (contrôle statique). Une politique future qui rangerait des noms ou des
+individus (§ 4.4) sortirait du domaine des propositions 2 et 3 et devrait être requalifiée. Deux options plus fortes
+sont portées au bilan comme arbitrages de la propriétaire : G1 (le noyau ne demande aucune clé pour un candidat
+d'atome `nom` ; restreint le contrat de l'interface) et le changement du parcours (§ 6.1 bis).
+
+#### 6.1 bis L'incomplétude de la première combinaison
+
+Le critère de NOYAU, § 4.3 (la première combinaison admissible dans l'ordre lexicographique des atomes) n'est pas
+complet pour la classe depuis INC-5 étendue et INC-6. Le parcours prend, pour chaque atome dans l'ordre de la
+sélection, le premier candidat qui a une complétion ; ce n'est le minimum ni du vecteur des L, ni de leur somme, ni du
+nombre d'hypothèses. Avec au moins deux atomes `nom` couplés par INC-5 étendue ou INC-6, et un candidat avec
+hypothèse qui échappe au conflit (typiquement `designation_par_cle`), il peut rendre `sous_hypotheses` alors qu'une
+combinaison sans hypothèse existe.
+
+- **L'écart est sûr.** La preuve rendue est toujours valide et acceptée par le vérificateur ; la classe `vraie` n'est
+  rendue que pour une preuve sans hypothèse. Jamais une preuve fausse, jamais une conclusion plus forte que sa preuve.
+- **Ce qui en dépend :** la classe des certifications, le statut (`etablie` contre `etablie_sous_hypotheses`) et, au
+  codage, `etabli` contre `conditionnel`. Sous `historique`, le statut dépend de l'ordre des identifiants des
+  occurrences de noms : échanger les identifiants n1 et n2 fait passer un cas de « sous hypothèses » à `etablie`
+  (`ce_renommage.pl`).
+- **Ce qui n'en dépend pas :** la négation (valeurs de Belnap, réfutations, contradictions), l'existence des
+  certifications, `NCmin` et le budget.
+- **La référence et l'oracle 0.4** (mode « premier ») appliquent le même critère que le moteur : ils s'accordent avec
+  lui. La mesure `ecart_choix` (premier contre min) ne voit pas ce motif ; son générateur ne produit pas deux atomes
+  `nom` couplés avec un candidat qui échappe à INC-5 (relancée sur 1 434 cas de tranche 2 : 0 écart).
+- **Rendre le parcours complet** (critère A, « deux phases » : la première combinaison sans hypothèse s'il en existe,
+  sinon la première combinaison) changerait `historique` sur ces seuls cas, au prix d'au plus deux fois le parcours
+  exhaustif actuel, et demanderait la même modification de la référence et de l'oracle. C'est un arbitrage de la
+  propriétaire, porté au bilan ; sa fréquence sur les bancs de développement est en cours de mesure.
 
 **Proposition 4 (ce qui n'est pas invariant).** Les hypothèses `Hs` d'une solution sous hypothèses, ses témoins, ses
 appuis et son nombre total d'hypothèses dépendent de la politique, et, sous historique, des identifiants (constat 1).
+Sous `historique` même, le statut dépend de l'ordre des identifiants des occurrences de noms (§ 6.1 bis), et pas
+seulement les hypothèses.
 
 Le nombre total d'hypothèses peut monter ou descendre. Les natures aussi peuvent changer, par exemple une
 `connaissance_contestee` qui apparaît ou disparaît. L'ordre des preuves rendues change avec leur contenu.
@@ -500,9 +552,12 @@ Un document que ni le délai ni la garde n'interrompent sous aucune des deux pol
 Chacune est énoncée pour la conception du § 4 : une clé par candidat, L en clé primaire posé par le noyau, un seul
 point d'appel.
 
-1. **Ne jamais transformer une conclusion conditionnelle en inconditionnelle.** C'est la proposition 2 : la classe
-   `vraie` ne dépend pas de la politique. La proposition 3 en tire la même chose pour le statut `etablie` contre
-   `etablie_sous_hypotheses`. Sous délai, une requête peut être interrompue autrement (E4). Mais la règle D32 (§ 3.4 (c)
+1. **Ne jamais transformer une conclusion conditionnelle en inconditionnelle.** C'est la proposition 2, pour toute
+   politique admise : une politique admise range les candidats des atomes `nom` dans l'ordre historique (garantie G3
+   du § 6.1, contrôlée par les tests pour `rang_traduction_cumule`), et sa classe `vraie` est alors celle de
+   `historique`. La proposition 3 en tire la même chose pour le statut `etablie` contre
+   `etablie_sous_hypotheses`. Une politique qui rangerait les noms n'est pas admise sans requalification
+   (proposition 2 bis). Sous délai, une requête peut être interrompue autrement (E4). Mais la règle D32 (§ 3.4 (c)
    de NOYAU 0.4) ne rend `etablie` que pour une solution vraie, entièrement certifiée, sous toute politique.
 2. **Ne jamais supprimer une hypothèse nécessaire.**
    - Les hypothèses d'une preuve sont exactement celles qu'exigent ses appuis cités (`hypotheses_d_appui/5`). V5 les
@@ -521,7 +576,8 @@ point d'appel.
    `appui_sain/4`. Elle n'est appelée ni par `appui_core` négatif, ni par `classe_neg/8`, `valeur/5`, `conteste/4` ou
    `lecture_possible/4`. Les valeurs de Belnap, les réfutations et les contradictions ne la voient pas.
 6. **Ne jamais modifier les conditions de certification.**
-   - Ce qui est certifiable, et dans quelle classe, ne change pas (propositions 1 et 2).
+   - Ce qui est certifiable ne change pas (proposition 1). La classe ne change pas pour toute politique admise
+     (proposition 2).
    - Le budget non plus (proposition 5).
    - Le vérificateur et D32 sont inchangés.
    - Ce qui change, c'est **quelle** preuve atteste une solution : ses témoins et ses hypothèses (proposition 4).
@@ -760,7 +816,16 @@ Les jeux :
   - toute preuve acceptée par `verificateur:verifier/6` ;
   - Δ|Hs|, Δ du vecteur des L et Δ des natures enregistrés. Un écart n'est pas un échec, c'est une mesure (proposition 4).
 - **T3 (politiques adverses, de test seulement).** `inverse`, `hache(Graine)` pour au moins cinq graines, et `constante`.
-  - Les mêmes contrôles que T2 : c'est l'épreuve directe des propositions 1 à 3.
+  - Les mêmes contrôles que T2. Ces politiques varient aussi sur les candidats des atomes `nom` : sur les jeux
+    cas72, gen et toy, l'identité des statuts et des classes est une assertion de **régression** sur ces jeux, et non
+    une conséquence de la proposition 2 (révision du 15/12).
+  - **T3a (assertion, 15/12).** Des politiques adverses dont la clé ne varie que sur les candidats lexicaux, ou que
+    sur les rôles, laissent statut, projection, `Cmin`, `NCmin` et `Fmin` identiques, y compris sur un générateur qui
+    atteint les cas sensibles (deux atomes `nom` couplés par INC-5 étendue ou INC-6) : c'est l'épreuve directe des
+    propositions 2 et 3.
+  - **T3b (15/12).** Le contre-exemple de la proposition 2 bis et celui du renommage (§ 6.1 bis) sont des tests
+    unitaires qui documentent la limite ; G3 : la clé de `rang_traduction_cumule` est constante sur des candidats de nom
+    générés et ne dépend que de `lien_lexical/3`.
   - `constante` redonne **exactement** les preuves de `historique`.
   - Ces politiques ne sont enregistrées que dans les tests, jamais dans `politique/3` de production.
 - **T6 (complétude du vérificateur relativement au moteur).** Pour chaque solution certifiée des jeux de T2, on énumère
@@ -811,12 +876,14 @@ Les jeux :
 - L'oracle et la référence restent inchangés (§ 3). `differentiel_04.py` tourne en `historique`, comme aujourd'hui.
   Sous une autre politique, il ne compare que les statuts et la projection.
 - `ecart_choix` (premier contre min) reste une mesure régulière. La valeur relevée le 14/12 est de 0 statut changé sur
-  2 000 cas.
+  2 000 cas. Ce 0 n'est **pas** une preuve d'absence d'écart : le générateur de l'oracle ne produit pas le motif de
+  l'incomplétude du § 6.1 bis (relance du 15/12 sur 1 434 cas de tranche 2 : 0 écart, motif absent).
 - **Contre-exemples recherchés, et ce qu'on en fait :**
 
   | contre-exemple | attendu | si on le trouve |
   |---|---|---|
-  | un changement de statut en calcul complet, sous une politique | inexistant (propositions 1 à 3) | escalade : une preuve fausse ou une implémentation fautive |
+  | un changement de statut en calcul complet, sous une politique admise (ordre historique sur les atomes `nom`) | inexistant (propositions 1 à 3) | escalade : une preuve fausse ou une implémentation fautive |
+  | un changement de classe sous une politique adverse qui range les noms | possible (proposition 2 bis) | ce n'est **pas** une preuve fausse : mesure, et vérification que toutes les preuves sont acceptées |
   | un changement de statut sous budget seul | inexistant (proposition 5) | escalade |
   | un rejet du vérificateur sur une combinaison compatible (T6) | inexistant | escalade : une divergence latente moteur-vérificateur |
   | une hausse du nombre d'hypothèses de la preuve rendue | existe (constat 1) | mesure et liste ; sujet de Q2 |
@@ -1015,6 +1082,25 @@ par elle.
   § 6.4 n° 7. Les arguments de l'erreur de clé non close sont `politique_cle_non_close(Nom, Candidat)` (§ 4.1).
 
 ---
+
+### 12.2 Après l'étude formelle de la classe (15/12)
+
+La propriétaire a demandé (15/12) de déterminer si INC-5 et INC-6 invalidaient seulement la preuve ou aussi la
+propriété, sans modifier les invariants de sûreté pour préserver la politique.
+
+- **Réponse.** Ils invalidaient la preuve et la forme générale de la propriété (« toute politique qui garde L en clé
+  primaire »). La propriété tient pour `rang_traduction_cumule` : sa classe et ses statuts en calcul complet sont ceux
+  de `historique` (§ 6.1, propositions 2 et 3, démontrées ; 17 000 cas générés, dont les cas sensibles : 0 écart, 0 rejet
+  du vérificateur). Aucun invariant de sûreté n'a été modifié.
+- **Décision de l'orchestrateur : option « restreindre », garantie G3 (par les tests).** Elle ne touche ni main, ni
+  `historique`, ni le contrat de l'interface.
+- **Portés au bilan comme arbitrages de la propriétaire :** (i) G1, la garantie structurelle (le noyau ne demande aucune
+  clé pour un candidat d'atome `nom`), qui restreint le contrat de l'interface (§ 4.4) ; (ii) le changement du parcours
+  (critère A, « deux phases »), qui rendrait la classe complète (§ 6.1 bis) mais modifierait `historique`, la référence
+  et l'oracle, et le critère de minimisation.
+- **La phrase de `NOYAU.md`, § 4.3** (« S'il existe une combinaison sans hypothèse, c'est la première ») était fausse
+  depuis INC-5 étendue et INC-6. Elle est corrigée dans cette branche pour décrire le comportement actuel ; elle
+  redeviendrait vraie si le critère A était adopté.
 
 ## 13. L'implémentation (14/12)
 
