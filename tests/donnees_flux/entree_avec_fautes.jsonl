@@ -1,0 +1,7 @@
+{"id": "ok-1", "texte": "A lion lies down.", "langue": "en", "genre": "description"}
+{ceci n'est pas du JSON
+
+{"id": "sans-texte", "langue": "en"}
+{"texte": "Un lion couché.", "langue": "fr"}
+{"id": "ok-2", "texte": "A hermit prays beside a sleeping lion.", "langue": "en", "genre": "description"}
+{"id": "fr-1", "texte": "Un ermite prie près d'un lion endormi.", "langue": "fr", "genre": "description"}

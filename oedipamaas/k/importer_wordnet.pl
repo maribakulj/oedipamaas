@@ -35,7 +35,8 @@
       concept(wn30:OFFSET-n, wordnet30, V, prov, [categorie-n, glose-G, lemmes-[...]])
       entree(wordnet30, V, 'wn30:OFFSET-n/lemme', lemme, prov, [concept-..., categorie-n, lex_id-N])
       relation(Id, hyperonymie | instance, [Enfant, Parent], lecture, ressource_externe, prov)  */
-:- module(importer_wordnet, [ importer_wordnet/3, sens_ouverts_wordnet/4, graines_wordnet/7 ]).    % +Cfg, -Termes, -ConceptsSelectionnes
+:- module(importer_wordnet, [ importer_wordnet/3, sens_ouverts_wordnet/4, graines_wordnet/7,
+                              lemmes_de_synsets/3, numeros_de_sens/2 ]).    % +Cfg, -Termes, -ConceptsSelectionnes
 :- use_module(library(lists)).
 :- use_module(library(apply)).
 :- use_module(library(assoc)).
@@ -128,6 +129,7 @@ analyser(Pos, Fichier, N, Ligne, Synset) :-
 type_ss(n, ["n"]).
 type_ss(v, ["v"]).
 type_ss(a, ["a", "s"]).
+type_ss(r, ["r"]).                                  % les adverbes : lus seulement par lemmes_de_synsets/3 (l'index des rangs de sens)
 
 jetons(Pos, [Off, _Lex, Type, WCnt|R0], Offset, Mots, Ptrs) :-
     type_ss(Pos, Types), memberchk(Type, Types),
@@ -294,3 +296,47 @@ ligne_graine(Pos, IdxEn, IdxTr, Version, IdF, Fichier, N, Ligne) :-
 % la clé d'un lemme de WordNet : les traits de soulignement sont des espaces (cles.pl, cle_de_l_entree/2)
 cle_du_lemme_wn(Lemme, Cle) :-
     atomic_list_concat(Ps, '_', Lemme), atomic_list_concat(Ps, ' ', L2), cle_recherche(L2, Cle).
+
+% --- les lemmes et les numéros de sens (l'index des rangs de sens : docs/POLITIQUE_PREFERENCE.md, § 7.7) -----------------------------------
+%!  lemmes_de_synsets(+Pos, +Fichier, -Lemmes)
+%   Lemmes : [lemme(Offset, Mot)], un par couple (synset, lemme) du fichier data.POS, dans l'ordre du fichier ; Pos : n, v, a (satellites
+%   compris) ou r. Le lemme est tel que le fichier le donne : la casse d'origine et les traits de soulignement, le marqueur syntaxique d'un
+%   adjectif retiré (comme analyser/5). Une ligne qui ne suit pas le format est une erreur de lecture (INV-R3), comme partout ici.
+:- dynamic lemme_lu/2.
+lemmes_de_synsets(Pos, Fichier, Lemmes) :-
+    must_be(oneof([n, v, a, r]), Pos), must_be(atom, Fichier),
+    retractall(lemme_lu(_, _)),
+    lire_lignes(fichier(Fichier), [encodage(utf8)], lemmes_ligne(Pos, Fichier)),
+    findall(lemme(O, M), lemme_lu(O, M), Lemmes),
+    retractall(lemme_lu(_, _)),
+    (   Lemmes == [] -> erreur_lecture('INV-E1', Fichier, aucun_lemme_lu) ; true ).
+lemmes_ligne(_, _, _, Ligne) :- sub_string(Ligne, 0, 1, _, " "), !.
+lemmes_ligne(Pos, Fichier, N, Ligne) :-
+    analyser(Pos, Fichier, N, Ligne, synset(O, Mots, _, _)),
+    forall(member(M-_, Mots), ( atom_string(MA, M), assertz(lemme_lu(O, MA)) )).
+
+%!  numeros_de_sens(+Fichier, -Sens)
+%   Fichier : index.sense (« clé_de_sens décalage numéro_de_sens nombre_d_annotations »). Sens : [sens(Lemme, SsType, Offset, Numero,
+%   Annotations)] ; Lemme : celui de la clé de sens (en minuscules, traits de soulignement) ; SsType : 1 à 5 (5 : satellite d'adjectif).
+%   Le numéro de sens ordonne les sens d'un lemme par nombre d'annotations décroissant (SemCor) puis par l'ordre du lexicographe.
+:- dynamic sens_lu/5.
+numeros_de_sens(Fichier, Sens) :-
+    must_be(atom, Fichier),
+    retractall(sens_lu(_, _, _, _, _)),
+    lire_lignes(fichier(Fichier), [encodage(utf8)], sens_ligne(Fichier)),
+    findall(sens(L, T, O, N, C), sens_lu(L, T, O, N, C), Sens),
+    retractall(sens_lu(_, _, _, _, _)),
+    (   Sens == [] -> erreur_lecture('INV-E1', Fichier, aucun_sens_lu) ; true ).
+sens_ligne(Fichier, N, Ligne) :-
+    (   catch(sens_de_la_ligne(Ligne, L, T, O, Num, C), _, fail)
+    ->  assertz(sens_lu(L, T, O, Num, C))
+    ;   erreur_lecture('INV-R3', Fichier, ligne(N, 'index.sense : format inattendu'))
+    ).
+sens_de_la_ligne(Ligne, Lemme, SsType, Offset, Numero, Cnt) :-
+    split_string(Ligne, " ", "", [Cle, Off, Num, C]),
+    sub_string(Cle, Av, 1, Ap, "%"), Av >= 1,
+    sub_string(Cle, _, Ap, 0, Reste0), sub_string(Reste0, 0, 2, _, T0), sub_string(T0, 1, 1, 0, ":"),
+    sub_string(T0, 0, 1, _, Ts), number_string(SsType, Ts), between(1, 5, SsType), !,
+    sub_string(Cle, 0, Av, _, Lem0),
+    string_length(Off, 8), number_string(Offset, Off), number_string(Numero, Num), Numero >= 1, number_string(Cnt, C), Cnt >= 0,
+    atom_string(Lemme, Lem0).

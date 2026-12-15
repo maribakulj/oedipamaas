@@ -322,11 +322,14 @@ c_qualification(D, Ch, X, E) :-
 % 1.1 : versions.k_mode et versions.langues s'ajoutent (le K choisi et son mode ; la langue du texte et celle des requêtes)
 c_versions(D, Ch, V, E) :-
     (   depuis_1_1(D)
-    ->  objet(Ch, V, [moteur, noyau, regles, base, k, analyseur, reglages, k_mode, langues], [], E)
+    ->  objet(Ch, V, [moteur, noyau, regles, base, k, analyseur, reglages, k_mode, langues], [preference], E)
     ;   objet(Ch, V, [moteur, noyau, regles, base, k, analyseur, reglages], [], E)
     ).
 c_versions(D, Ch, V, E) :- depuis_1_1(D), enfant(Ch, V, k_mode, c_k_mode(D), E).
 c_versions(D, Ch, V, E) :- depuis_1_1(D), enfant(Ch, V, langues, c_langues(D), E).
+% depuis 1.1 (1.1 et 1.2) : versions.preference (facultatif ; docs/POLITIQUE_PREFERENCE.md, § 5) : la politique de préférence entre preuves admissibles du lot
+% (le noyau ; absent de la baseline et d'une ligne qui ne la dit pas), sa version, et son index (null sans index)
+c_versions(D, Ch, V, E) :- depuis_1_1(D), enfant(Ch, V, preference, c_preference, E).
 c_versions(_, Ch, V, E) :- enfant(Ch, V, moteur, t_chaine, E).
 c_versions(_, Ch, V, E) :- enfant(Ch, V, regles, t_chaine, E).
 c_versions(_, Ch, V, E) :- enfant(Ch, V, base, t_chaine, E).
@@ -364,6 +367,46 @@ c_langue_ou_liste(D, Ch, X, E) :-
     ->  t_liste(t_vocabulaire_chaines(Vs), Ch, X, E)
     ;   t_vocabulaire_chaines(Vs, Ch, X, E)
     ).
+
+% versions.preference : {politique, version, index} ; index : null (historique), ou l'index lu (fichier, sha256, définition, code, convention,
+% ressources, paramètres ; perime : présent seulement si la dérogation OEDIPAMAAS_INDEX_PERIME=accepter l'a servi)
+c_preference(Ch, X, E) :-
+    (   objet(Ch, X, [politique, version, index], [], E)
+    ;   enfant(Ch, X, politique, t_chaine, E)
+    ;   enfant(Ch, X, version, t_entier_pos, E)
+    ;   enfant(Ch, X, index, c_index_rangs, E)
+    ;   is_dict(X), get_dict(politique, X, P), get_dict(index, X, I), index_incoherent(P, I, Msg), err(Ch, Msg, E)
+    ).
+% la politique `historique` n'a pas d'index ; toute autre en a un (une politique à données). La cohérence est contrôlée ici.
+index_incoherent("historique", I, "la politique historique n'a pas d'index : null attendu") :- I \== null.
+index_incoherent(P, null, "une politique autre que historique porte son index : objet attendu") :- P \== "historique".
+
+c_index_rangs(Ch, X, E) :-
+    (   X == null -> fail
+    ;   objet(Ch, X, [fichier, sha256, definition, code, convention_noeuds, ressources, parametres], [perime], E)
+    ;   enfant(Ch, X, fichier, t_chaine, E)
+    ;   enfant(Ch, X, sha256, t_chaine, E)
+    ;   enfant(Ch, X, definition, t_entier_pos, E)
+    ;   enfant(Ch, X, code, t_chaine_ou_nul, E)
+    ;   enfant(Ch, X, convention_noeuds, t_chaine, E)
+    ;   enfant(Ch, X, ressources, t_liste(c_ressource_rangs), E)
+    ;   enfant(Ch, X, parametres, c_objet_libre, E)
+    ;   enfant(Ch, X, perime, t_chaine, E)
+    ).
+c_ressource_rangs(Ch, X, E) :-
+    (   objet(Ch, X, [nom, version, sha256, fichiers], [], E)
+    ;   enfant(Ch, X, nom, t_chaine, E)
+    ;   enfant(Ch, X, version, t_chaine, E)
+    ;   enfant(Ch, X, sha256, t_chaine, E)
+    ;   enfant(Ch, X, fichiers, t_liste(c_fichier_rangs), E)
+    ).
+c_fichier_rangs(Ch, X, E) :-
+    (   objet(Ch, X, [nom, sha256], [], E)
+    ;   enfant(Ch, X, nom, t_chaine, E)
+    ;   enfant(Ch, X, sha256, t_chaine, E)
+    ).
+% les paramètres de construction de l'index : un objet dont la forme est celle de la définition de l'index (en-tête de rangs_sens.pl)
+c_objet_libre(Ch, X, E) :- \+ is_dict(X), err(Ch, "objet attendu", E).
 
 versions_noyau(D, Ch, X, E) :-
     (   get_dict(raisonneur, D, "historique-t1t2") -> t_chaine_ou_nul(Ch, X, E)
