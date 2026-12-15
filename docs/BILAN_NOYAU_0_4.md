@@ -838,9 +838,25 @@ nouveau.
   - **Coût.** Le raisonnement fr prend environ 10 à 12 % de temps en plus (codage complet : 2 387 s → 2 673 s). En en,
     il ne change presque pas (277 s → 263 s).
   - **Sens sans rang (M0).** 53,7 % des sens de K en fr et 31,2 % en en n'ont pas de rang, surtout hors de WordNet.
-    Trois sens fr sans rang restent sans explication.
-  - **Écart non expliqué.** Sous R, il arrive encore qu'un sens de meilleur rang, à coût égal, ne soit pas retenu :
-    470 liens fr et 97 en, contre 15 543 et 3 283 sous H. La cause n'est pas vérifiée, peut-être le cumul local (Q4).
+    Les trois sens fr sans rang sont expliqués ci-dessous.
+  - **Écart désormais expliqué (diagnostic du 15/12).** Sous R, il arrive encore qu'un sens de meilleur rang, à coût
+    égal, ne soit pas retenu : 470 liens fr et 97 en, contre 15 543 et 3 283 sous H.
+    - *Méthode.* Les 567 liens ont tous été rejoués en calcul complet.
+    - *Résultat.* Tous viennent de la contrainte d'un seul sens témoin par occurrence (INC-1) et du cumul local de la
+      v1 (Q4) :
+      - (a) 184 fr et 72 en : le meilleur sens ne laisse aucun candidat à un atome suivant de la même occurrence,
+        presque toujours un atome `type` ;
+      - (b) 286 fr et 25 en : il est incompatible avec les choix précédents.
+    - *Ce qui est exclu.* Aucun lien ne vient d'une différence de coût, d'un défaut de la mesure ou d'un défaut de
+      l'implémentation.
+    - *M0, les trois sens fr sans rang.*
+      - `canard_siffleur` est un artefact de M0 : la clé testée était exacte, sans le pliage du moteur. Avec ce
+        pliage, 9 faits fr gagnent un rang.
+      - Les deux sens d'`efficacité` viennent d'une traduction DBnary précédée d'une espace insécable, que le
+        constructeur de l'index ne rogne pas. Deux formes sont concernées.
+      - *Décision de l'orchestrateur.* Normaliser les blancs de bord, y compris insécables, dans le constructeur de
+        l'index des rangs. C'est une correction de forme, sans effet sur la sémantique. Elle sera faite avec un test,
+        dans la PR de la préférence.
   - **Défaut opérationnel, indépendant de la politique.** La commande de production garde en mémoire toutes les lignes
     de sortie d'un lot et dépasse la pile de 3 Go à 600 documents. Il faut la corriger avant la campagne intégrale.
 - *Décision à prendre par la propriétaire.*
