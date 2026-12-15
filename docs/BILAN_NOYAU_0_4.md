@@ -647,7 +647,7 @@ séparés par abstention, correction des connaissances, compilation et sélectio
 données `donnees/banc-graphes`. Les résultats chiffrés de ce bilan restent ceux qui ont été mesurés ; les fichiers qui
 les portent devront être retrouvés ou les mesures rejouées avant toute réutilisation (banc v0 de compilation, guide
 gelé, campagnes P1, P2a, P2b, X7.1, c5, M0 à M7). Les études du 15/12 (O3, licences) sont archivées sur la branche de
-données.
+données, dans `etudes_1512/`.
 
 ### E. Questions déjà formulées, inchangées
 

@@ -202,6 +202,7 @@ reproduites ci-dessous sans reformulation de leur portée.
   - **O7** : diagnostic séparé pour les verbes et les adjectifs, sans extrapoler les résultats nominaux.
 - **Fichiers :** études du 15/12 : `/home/user/donnees/etudes/o3_alignement_sens/ETUDE_O3.md`,
   `/home/user/donnees/etudes/licences_o5_o6_d7/ETUDE_LICENCES.md`.
+  Archive : branche `donnees/banc-graphes`, dossier `etudes_1512/`.
 
 ### F-17. Indications de sens de DBnary
 - **Date :** 15/12. **Auteur :** propriétaire. **État :** décidée.
