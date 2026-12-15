@@ -690,6 +690,17 @@ d'exhaustivité avant qualification.
   phase 1.
 - *Bloque.* Le niveau 5 (qualification empirique), donc tout statut `etabli` d'une règle de récupération.
 
+**F-25. La lecture fidèle Φ d'une notation inclut-elle les conditions de ses ancêtres ?**
+- *Résultats.* Le guide d'annotation v1 du banc est gelé le 15/12 (`compilation_A_1412/banc/guide/`, avec ses
+  empreintes). Il porte, à part de Φ, un champ `contexte_ancetres` : les conditions des ancêtres que le libellé ne
+  reprend pas. Les deux lectures restent donc calculables sans réannoter.
+- *Options.* (a) Φ du libellé seul : c'est la définition de TYPOLOGIE, retenue comme métrique principale. (b) Φ avec
+  `contexte_ancetres`. (c) Les deux, publiées côte à côte.
+- *Conséquences.* La lecture (b) est plus exigeante : une requête qui omet une condition d'un ancêtre devient un
+  affaiblissement. Elle pèse donc sur la métrique de sûreté et sur le compte des `compilee` fidèles.
+- *Recommandation.* (c). (a) reste la métrique principale, tant que le codage ne vérifie pas les conditions des
+  ancêtres d'une autre façon.
+
 #### III. Lexicalisation de K (chantier B)
 
 **F-14. L'ambiguïté de `pivot_polysemique` dans la règle d'attribution (§ 2).**
