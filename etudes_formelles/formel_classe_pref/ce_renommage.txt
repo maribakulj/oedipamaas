@@ -1,0 +1,13 @@
+historique : etablie (complet)
+   appuis [type(v(x),t1)-e1-couverture(w,sa,[[sa,t1],[sb,t1]]),nom(v(x),['AAA','BBB'])-n1-designation('BBB',i2,[[i2]]),nom(v(x),['CCC','DDD'])-n1-designation('BBB',i2,[[i2]])]
+   hypotheses []
+   verificateur accepte
+rang_traduction_cumule : etablie (complet)
+   appuis [type(v(x),t1)-e1-couverture(w,sb,[[sa,t1],[sb,t1]]),nom(v(x),['AAA','BBB'])-n1-designation('BBB',i2,[[i2]]),nom(v(x),['CCC','DDD'])-n1-designation('BBB',i2,[[i2]])]
+   hypotheses []
+   verificateur accepte
+prefere_n1 : etablie (complet)
+   appuis [type(v(x),t1)-e1-couverture(w,sa,[[sa,t1],[sb,t1]]),nom(v(x),['AAA','BBB'])-n1-designation('BBB',i2,[[i2]]),nom(v(x),['CCC','DDD'])-n1-designation('BBB',i2,[[i2]])]
+   hypotheses []
+   verificateur accepte
+L = 0 d'abord (simulé) : classe vraie, occurrences [e1,n1,n1] ; classe historique vraie
