@@ -642,9 +642,10 @@ plus étendu systématiquement quand l'erreur vient de la compilation ou de K. U
 séparés par abstention, correction des connaissances, compilation et sélection des preuves.
 
 **Constat de conservation (15/12, relecture).** Les fichiers de travail cités dans ce bilan sous
-`/home/user/donnees/etudes/compilation_A_1412/`, `/home/user/donnees/etudes/lexicalisation_fr_1412/` et
-`/home/user/donnees/bancs_phase1/v3/` ne sont présents ni dans l'environnement de travail actuel ni sur la branche de
-données `donnees/banc-graphes`. Les résultats chiffrés de ce bilan restent ceux qui ont été mesurés ; les fichiers qui
+`/home/user/donnees/etudes/compilation_A_1412/` et `/home/user/donnees/etudes/lexicalisation_fr_1412/`, ainsi que les
+sous-dossiers de mesures du 07 au 15/12 de `bancs_phase1/v3/` (`mesure_noyau04_*`, `mesure_preference_c5f8ca7`,
+`decision_q1_exhaustivite`, `precision_codage_libre`, `m1c`), ne sont présents ni dans l'environnement de travail actuel
+ni sur la branche de données `donnees/banc-graphes` ; le reste de `bancs_phase1/v3/` y est archivé. Les résultats chiffrés de ce bilan restent ceux qui ont été mesurés ; les fichiers qui
 les portent devront être retrouvés ou les mesures rejouées avant toute réutilisation (banc v0 de compilation, guide
 gelé, campagnes P1, P2a, P2b, X7.1, c5, M0 à M7). Les études du 15/12 (O3, licences) sont archivées sur la branche de
 données, dans `etudes_1512/`.

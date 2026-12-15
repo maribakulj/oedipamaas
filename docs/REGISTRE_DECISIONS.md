@@ -24,7 +24,8 @@ d'aucun outil : on le lit et on le modifie comme tout document du dépôt, et gi
 
 Les options et leurs conséquences détaillées sont dans `docs/BILAN_NOYAU_0_4.md`, § 4.F ; ce registre en donne le
 résumé et la décision. Décisions de la propriétaire du 15/12 : message du 15/12 sur le bilan #43 (sections I à IX),
-reproduites ci-dessous sans reformulation de leur portée.
+reproduites ci-dessous sans reformulation de leur portée. Les précisions ajoutées par l'orchestrateur sont
+marquées « *(glose de l'orchestrateur)* ».
 
 ---
 
@@ -45,7 +46,8 @@ reproduites ci-dessous sans reformulation de leur portée.
   seulement ; source (a) aucune, (b) relecteur humain nommé clé par clé, (c) règle par ressource qualifiée, (d) postulat
   du K nommé.
 - **Décision :** postulat **(a)**, avec B1 et l'affichage systématique des postulats nécessaires. Source : **(a)
-  maintenant, puis (b)** sur les clés prioritaires. **Pas de clôture générale conventionnelle** ((d) écartée).
+  maintenant, puis (b)** sur les clés prioritaires. **Pas de clôture générale conventionnelle**. *(Glose de l'orchestrateur : (d) est donc écartée ; (c) n'est ni
+  retenue ni écartée.)*
 - **Réserves :** une clôture postulée n'est pas une attestation empirique ; elle ne suffit jamais, à elle seule, à
   qualifier une donnée d'entraînement comme fiable.
 - **Suites :** dresser la liste des clés prioritaires (les plus fréquentes des bancs) et le protocole de relecture (b).
@@ -80,7 +82,7 @@ reproduites ci-dessous sans reformulation de leur portée.
 - **Décision :** **A3 (a)** (la rencontre), dans le périmètre restreint proposé {énumération, alternative,
   coprésence, paire}, et **(d3) (c)** (l'indice remplacé par la rencontre).
 - **Réserves :** la rencontre ne doit pas devenir une solution générale aux coordinations ambiguës ; **la
-  compatibilité avec toutes les lectures admissibles doit être établie** pour chaque usage.
+  compatibilité avec toutes les lectures admissibles doit être établie**. *(Glose de l'orchestrateur : pour chaque usage.)*
 
 ### F-7. A1 : formes positives des fonctions reconnues
 - **Date :** 15/12. **Auteur :** propriétaire. **État :** décidée.
@@ -109,7 +111,8 @@ reproduites ci-dessous sans reformulation de leur portée.
 ### F-11. Le § 6.2 : maintenir, restreindre ou adjuger
 - **Date :** 15/12. **Auteur :** propriétaire. **État :** décidée ; (c) à réaliser en priorité.
 - **Décision :** **maintenir (a)**, **réaliser (c)** (banc stratifié à deux juges), **puis envisager (b)** si la
-  restriction est effectivement qualifiée (les infidèles restent hors de `compilee`).
+  restriction est effectivement qualifiée. *(Glose de l'orchestrateur, d'après la recommandation et non la décision :
+  « qualifiée » s'entend d'une restriction qui garde les infidèles hors de `compilee`.)*
 - **Motif noté par la propriétaire :** 33 lignes fidèles sur 40 [0,68 ; 0,91] indiquent que le contrôle actuel peut
   être excessivement conservateur. **Étude à mener rapidement.**
 
@@ -207,7 +210,7 @@ reproduites ci-dessous sans reformulation de leur portée.
 ### F-17. Indications de sens de DBnary
 - **Date :** 15/12. **Auteur :** propriétaire. **État :** décidée.
 - **Décision :** **diagnostiques** tant que leur fiabilité n'est pas qualifiée ; elles peuvent être étudiées comme
-  **signal expérimental dans O3** (toujours rapportées en ablation).
+  **signal expérimental dans O3**. *(Glose de l'orchestrateur : toujours rapportées en ablation.)*
 
 ## IV. Désambiguïsation et pertinence iconographique (chantier C)
 
