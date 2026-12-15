@@ -568,6 +568,8 @@ choix ne change rien à la conclusion. Il fixe le témoin affiché et, par INC-1
   2. e est un lemme du synset S, en correspondance **exacte, casse comprise**, après remplacement de « _ » par une
      espace.
 - S'il n'y a aucun tel e, le rang est absent.
+- Les blancs de bord de la forme de traduction e (tout caractère Unicode White_Space, dont l'espace insécable U+00A0) sont rognés avant
+  l'appariement aux lemmes ; ses blancs intérieurs sont gardés, et une forme de blancs seuls n'apparie rien.
 - Exemple : « tombe » traduit par « tomb », lemme de 103455033 de numéro 1, donne le rang 1. « angel » ne correspond pas
   au lemme « Angel » de la chute d'eau, d'où un rang absent.
 
@@ -677,7 +679,8 @@ moteur reste en Prolog.
 **La provenance et la fraîcheur.**
 - **L'empreinte.** Le constructeur écrit `BASE/rangs_sens.code.empreinte` (`code_produit/7`, `empreinte_code.pl`) : le
   sha256 du produit, des sources du dépôt chargées et des entrées de la base. Les paramètres y sont : casse, `pos_dbnary`,
-  normalisation, version de la définition.
+  normalisation, version de la définition. La casse `exacte` porte sur la forme anglaise de la traduction dont les blancs de bord
+  (Unicode White_Space) ont été rognés avant l'appariement aux lemmes (§ 7.3).
 - **Les ressources.** Leur identité (nom, version ou date du dump, sha256 des fichiers lus) est dans l'en-tête et dans
   les paramètres de l'empreinte. Ces ressources sont hors de la base.
 - **Le contrôle au chargement.** `preparer_politique/3` appelle `empreinte_code:controler_produit/4` pour

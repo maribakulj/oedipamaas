@@ -54,7 +54,7 @@ convention_construite(wn30_pos_offset).
 pos_dbnary([n-[noun, properNoun], v-[verb], a-[adjective], r-[adverb]]).
 
 % les paramètres de la construction, écrits dans l'en-tête et dans l'empreinte du code
-parametres_de_construction([ casse(exacte),                                % fr : le lemme anglais d'une traduction est comparé tel quel
+parametres_de_construction([ casse(exacte),                                % fr : le lemme anglais d'une traduction est comparé tel quel (blancs de bord rognés)
                              correspondance_anglaise(minuscules),         % en : la clé de recherche (pliage de casse) du lemme
                              cle(cle_recherche),                          % la fonction de K : cles.pl
                              pos_dbnary(Pos),
@@ -211,7 +211,7 @@ calculer_(Lemmes, Sens, Traductions, Rangs, Comptes) :-
     % français : le plus petit numéro de sens d'un lemme anglais qui traduit le mot
     pos_dbnary(Corr),
     findall(x(Cat, Cle, Noeud, N, E),
-            ( member(trad(Lab, Lex, E), Traductions), member(Cat-Lexs, Corr), memberchk(Lex, Lexs),
+            ( member(trad(Lab, Lex, E0), Traductions), rogner_blancs(E0, E), member(Cat-Lexs, Corr), memberchk(Lex, Lexs),
               cle_de_l_entree(entree(dbnary_fr, v, Lab, Lab, prov, [categorie-Lex]), Cle),
               wn_exact(E, Cat, Noeud, N) ),
             Fr0),
@@ -223,12 +223,27 @@ calculer_(Lemmes, Sens, Traductions, Rangs, Comptes) :-
     % les comptes
     length(Lemmes, NLemmes), length(Sens, NSens), length(Traductions, NTrads),
     findall(x, ( member(trad(_, Lex, _), Traductions), pos_connue(Corr, Lex) ), Dans), length(Dans, NDans),
-    findall(Lab-Lex-E, ( member(trad(Lab, Lex, E), Traductions), pos_connue(Corr, Lex), \+ ( member(Cat-Ls, Corr), memberchk(Lex, Ls), wn_exact(E, Cat, _, _) ) ), Sans),
+    findall(Lab-Lex-E, ( member(trad(Lab, Lex, E0), Traductions), rogner_blancs(E0, E), pos_connue(Corr, Lex), \+ ( member(Cat-Ls, Corr), memberchk(Lex, Ls), wn_exact(E, Cat, _, _) ) ), Sans),
     length(Sans, NSans), length(RangsFr, NFr), length(RangsEn, NEn),
     Comptes = [wordnet_lemmes-NLemmes, wordnet_numeros_de_sens-NSens, traductions-NTrads, traductions_dans_les_categories-NDans,
                traductions_sans_lemme_wordnet_exact-NSans, rangs_fr-NFr, rangs_en-NEn].
 
 pos_connue(Corr, Lex) :- member(_-Ls, Corr), memberchk(Lex, Ls), !.
+
+% les blancs de bord d'une forme de traduction sont rognés avant l'appariement aux lemmes de WordNet (les lemmes n'en portent pas) :
+% tout caractère que code_type(C, space) reconnaît, c'est-à-dire la propriété Unicode White_Space (dont l'espace insécable U+00A0, U+2000
+% à U+200A, U+202F, U+3000), indépendamment de la locale. Les blancs intérieurs sont gardés ; U+200B et U+FEFF, qui ne sont pas des blancs
+% Unicode, ne sont pas rognés. Une forme de blancs seuls devient '' (le texte vide) : elle n'apparie aucun lemme, comme avant. Le type
+% (atome ou chaîne) est gardé.
+rogner_blancs(E0, E) :-
+    (   atom(E0) -> atom_codes(E0, Cs0), rogner_codes(Cs0, Cs), atom_codes(E, Cs)
+    ;   string(E0) -> string_codes(E0, Cs0), rogner_codes(Cs0, Cs), string_codes(E, Cs)
+    ;   type_error(text, E0)
+    ).
+rogner_codes(Cs0, Cs) :-
+    drop_blancs(Cs0, Cs1), reverse(Cs1, R1), drop_blancs(R1, R2), reverse(R2, Cs).
+drop_blancs([C|Cs], R) :- code_type(C, space), !, drop_blancs(Cs, R).
+drop_blancs(Cs, Cs).
 
 % le premier x/4 de chaque groupe (Pos, Cle, Noeud) d'une liste triée (le plus petit numéro de sens)
 groupes_en([], []).
