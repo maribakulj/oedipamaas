@@ -786,8 +786,52 @@ nouveau.
     identiques.
   - **Effet observé sur les témoins.** La part des premières preuves dont tous les sens sont plausibles (RG1) passe de
     9,1 % à 10,5 % en fr et de 18,9 % à 20,3 % en en. Sur tous les sens lexicaux, elle passe de 21,5 % à 29,8 % en en.
-    Il s'agit d'une plausibilité des témoins, **pas d'une précision des codes**. M1 (c), qui la mesure à l'aveugle,
-    est en annotation : 240 éléments, deux annotateurs par langue.
+    Il s'agit d'une plausibilité des témoins, **pas d'une précision des codes**.
+  - **M1 (c), la justesse à l'aveugle du sens témoin (15/12).**
+    - *Détail.* `…/mesure_preference_c5f8ca7/m1c/depouillement/RESULTATS_M1C.md`, avec ses empreintes.
+    - *Protocole.*
+      - 240 éléments tirés au sort : 40 par langue et par strate. Les strates sont H_seul, R_seul (témoin d'une seule
+        passe) et commun.
+      - Deux annotateurs isolés par langue. Les feuilles ne montrent ni la politique, ni la strate, ni la notation.
+      - La justesse est E2 = oui : le sens est celui du mot dans ce texte. Un E1 = non compte comme un échec.
+    - *Accord avant adjudication.*
+      - fr : κ E1 = 0,77 [0,67 ; 0,86] et κ E2 = 0,89 [0,75 ; 0,97].
+      - en : κ E1 = 1,0 et κ E2 = 0,88 [0,80 ; 0,96]. En E1 anglais, les réponses sont presque constantes et l'IC n'est
+        pas informatif.
+    - *Adjudication.* Elle a suivi le protocole F-22 (b) : un arbitre a jugé seul les éléments, en lecture première
+      scellée, avant de voir les avis.
+      - 36 éléments adjugés (29 fr, 7 en).
+      - 4 décisions révisées après lecture des avis, toutes en fr.
+      - 5 incertains persistants.
+
+    **Justesse du sens témoin, IC de Wilson à 95 %.** Lecture stricte : un incertain est un échec. Lecture indulgente :
+    c'est un succès.
+
+    | strate | fr stricte | fr indulgente | en stricte | en indulgente |
+    |---|---|---|---|---|
+    | H_seul | 12,5 % [5,5 ; 26,1] | 12,5 % | 10,0 % [4,0 ; 23,1] | 10,0 % |
+    | R_seul | 25,0 % [14,2 ; 40,2] | 32,5 % [20,1 ; 48,0] | 45,0 % [30,7 ; 60,2] | 47,5 % |
+    | commun | 10,0 % [4,0 ; 23,1] | 10,0 % | 20,0 % [10,5 ; 34,8] | 22,5 % |
+
+    - *H_seul − R_seul* (Newcombe) :
+      - fr : −12,5 pt [−29,2 ; +4,9] en stricte, −20,0 pt [−37,0 ; −1,6] en indulgente ;
+      - en : −35,0 pt [−51,3 ; −15,6].
+      
+      Là où les deux politiques divergent, les témoins de R sont plus souvent justes. L'écart est net en anglais, et
+      à la limite en français.
+    - *Estimation par politique, pondérée par la population.* La strate commune pèse plus de 90 % de chaque
+      estimation.
+      - fr : H 10,2 %, R 11,2 %, soit R − H = +1,0 pt [−0,3 ; +2,4] en stricte et +1,7 pt [+0,3 ; +3,1] en indulgente.
+      - en : H 19,3 %, R 22,0 %, soit R − H = +2,7 pt [+1,3 ; +4,0].
+    - *Recomptage indépendant* par l'orchestrateur, à partir du jeu adjugé et de la clé : identique.
+    - *Sensibilité.* L'annotateur A seul et l'annotateur B seul donnent les mêmes conclusions. Le seul mot outil
+      (fr, strate commune) ne change pas l'écart entre strates.
+    - *Constat le plus important.* Le gain de R est réel, mais petit. La justesse absolue des témoins reste très basse
+      sous les deux politiques : de 10 à 22 %. La politique de rang ne résout donc pas la sélection des sens ; c'est
+      l'objet du chantier C (F-18).
+    - *Limites.*
+      - n = 40 par strate ; un seul arbitre ; des annotateurs qui sont des modèles (F-21).
+      - La justesse d'un sens témoin n'est pas la précision des codes (M4 (ii)).
   - **Constat 1 confirmé (Q2).** Le total d'hypothèses |Hs| d'une solution change dans 59 solutions fr (19 hausses,
     40 baisses) et dans 12 solutions en (7 hausses, 5 baisses). Les natures diffèrent dans 59 et 13 cas en production.
     La garde de coût (Q2, option (b)) supprimerait ces écarts, au prix d'un second parcours.
@@ -799,8 +843,19 @@ nouveau.
     470 liens fr et 97 en, contre 15 543 et 3 283 sous H. La cause n'est pas vérifiée, peut-être le cumul local (Q4).
   - **Défaut opérationnel, indépendant de la politique.** La commande de production garde en mémoire toutes les lignes
     de sortie d'un lot et dépasse la pile de 3 Go à 600 documents. Il faut la corriger avant la campagne intégrale.
-- *Ce que la propriétaire peut fixer dès maintenant :* les seuils de surcoût de temps et de taux d'`incomplet`. Le
-  gain à l'aveugle attendra M1 (c).
+- *Décision à prendre par la propriétaire.*
+  - **Les options :**
+    - (a) adopter R comme défaut ;
+    - (b) garder H comme défaut, avec R en option documentée ;
+    - (c) attendre la mesure de la précision des codes (M4 (ii)).
+  - **Ce qui est acquis :** la condition dure est tenue, et le gain à l'aveugle est positif mais petit (de +1 à
+    +3 pt). Le surcoût est de 10 à 12 % du temps en fr.
+  - **Les conséquences :**
+    - (a) apporte un petit gain et ne change aucun statut, mais coûte du temps et laisse ouvert le constat 1 (Q2) ;
+    - (b) ne change rien ;
+    - (c) retarde la décision jusqu'à une mesure plus coûteuse.
+  - **Recommandation :** (a) si le surcoût est sous le seuil que fixe la propriétaire, sinon (b). Aucune des deux ne
+    dispense du chantier C.
 
 #### VI. Méthode
 
@@ -820,6 +875,11 @@ nouveau.
 - *Options.* (a) Le maintenir. (b) Un adjudicateur qui juge d'abord seul, avant de voir les deux réponses (aveugle
   total), en gardant les deux décisions. (c) Un adjudicateur humain.
 - *Recommandation.* (b) pour les prochaines campagnes (P3, G1). Son coût est faible, et elle sépare l'effet d'ancrage.
+- *Première application (M1 (c), 15/12).* L'arbitre a rendu 36 décisions. Il en a révisé 4 après avoir lu les avis
+  anonymisés (11 %), chaque fois sur un argument. Les deux lectures sont gardées
+  (`m1c/adjudication/arbitre/{lecture_premiere,decision_finale}/`). L'arbitre signale une frontière que les consignes
+  ne fixent pas. Faut-il juger une glose générale qui couvre l'emploi (shield, E2 oui), ou suivre les lemmes du synset
+  qui restreignent le référent (skin, E2 non) ? Le banc la garde comme une dépendance nommée de la consigne.
 
 **F-23. Le registre des décisions (beads ou autre).**
 - *Résultats.* L'étude factuelle de beads :
