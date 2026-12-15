@@ -312,6 +312,40 @@ Chaque tâche importante y est inscrite, avec :
 | 07/12 | revue ciblée des correctifs de performance de K | semantic-auditor | Opus (56) | high | oui : E1, défaut préexistant du lecteur (termes non clos), à décider | `/home/user/donnees/k/etude_chargeur_iconclass/REVUE_PERF_K.md` |
 | 07/12 | suites de la revue de performance de K et termes non clos | prolog-engineer | Sonnet (91) | high | — | worktree `/home/user/oedipamaas-perfk-wt` ; mesures `/tmp/claude-0/-home-user-oedipamaas/d0859811-5c3e-5c8f-a763-617b9258ee72/scratchpad/prolog-engineer_perf_k2/` |
 | 07/12 | journal des délégations du 07/12 | data-operator | Haiku (non compté : session en cours) | low | — | `docs/ORGANISATION_AGENTS.md` § 7 (worktree `/home/user/oedipamaas-n04-wt`) |
+| 07/12 | Requalification c1–c5 avec le code final | python-engineer | Sonnet (119) | high | — | — |
+| 14/12 | Tirage de l'échantillon de précision c5 | python-engineer | Sonnet (110) | high | — | — |
+| 14/12 | Corriger coupure tabulée SWI 11.0.3 | prolog-engineer | Sonnet (113) | high | — | — |
+| 14/12 | Implémenter les usages (protocole 1.2) | prolog-engineer | Sonnet (309) | high | — | — |
+| 14/12 | Tests des usages d'après la spécification | test-engineer | Sonnet (68) | high | — | — |
+| 14/12 | Concevoir la politique de préférence | formal-architect | Opus (118) | high | — | — |
+| 14/12 | CI à versions maîtrisées | researcher | Sonnet (224) | high | — | — |
+| 14/12 | Étude sélection contextuelle des sens | researcher | Sonnet (226) | high | — | — |
+| 14/12 | Tranche 2 : moteur et K | prolog-engineer | Sonnet (577) | high | — | — |
+| 14/12 | Tranche 2 : vérificateur et référence | prolog-engineer | Sonnet (93) | high | — | — |
+| 14/12 | Tranche 2 : oracle Python indépendant | python-engineer | Sonnet (217) | high | — | — |
+| 14/12 | Tranche 2 : tests tirés du contrat | test-engineer | Sonnet (160) | high | — | — |
+| 14/12 | Implémenter la politique de préférence | prolog-engineer | Sonnet (416) | high | — | — |
+| 14/12 | Tests T1-T11 de la politique | test-engineer | Sonnet (110) | high | — | — |
+| 14/12 | Annotation précision fr, annotateur A | semantic-annotator | Sonnet (5) | high | — | — |
+| 14/12 | Annotation précision fr, annotateur B | semantic-annotator | Sonnet (5) | high | — | — |
+| 14/12 | Annotation précision en, annotateur A | semantic-annotator | Sonnet (4) | high | — | — |
+| 14/12 | Annotation précision en, annotateur B | semantic-annotator | Sonnet (4) | high | — | — |
+| 14/12 | Adjudication à l'aveugle (précision c5) | semantic-auditor | Opus (5) | high | — | — |
+| 14/12 | Feuilles X7.1 : sens témoins des 200 codes | python-engineer | Sonnet (113) | high | — | — |
+| 14/12 | Annotation X7.1 fr, annotateur A | semantic-annotator | Sonnet (15) | high | — | — |
+| 14/12 | Annotation X7.1 fr, annotateur B | semantic-annotator | Sonnet (27) | high | — | — |
+| 14/12 | Annotation X7.1 en, annotateur A | semantic-annotator | Sonnet (17) | high | — | — |
+| 14/12 | Annotation X7.1 en, annotateur B | semantic-annotator | Sonnet (26) | high | — | — |
+| 14/12 | Adjudication à l'aveugle X7.1 | semantic-auditor | Opus (24) | high | — | — |
+| 14/12 | Étude : lexicalisation française de K (E1) | researcher | Sonnet (92) | high | — | — |
+| 14/12 | Revue Opus ciblée : préférence dans le noyau | semantic-auditor | Opus (124) | high | — | — |
+| 14/12 | Étude factuelle de beads et alternatives | researcher | Sonnet (48) | high | — | — |
+| 14/12 | Compléter le journal des délégations | data-operator | Haiku (17) | low | — | — |
+| 15/12 | Étude O3 : alignement au niveau du sens (F-16) | researcher | Sonnet (93) | high | — | `/home/user/donnees/etudes/o3_alignement_sens/ETUDE_O3.md` |
+| 15/12 | Étude des licences O5, O6, D7 (F-16, F-18) | researcher | Sonnet (80) | high | — | `/home/user/donnees/etudes/licences_o5_o6_d7/ETUDE_LICENCES.md` |
+
+Les délégations du 15/12 antérieures à ces deux lignes (revue de F-5 (a), adjudications aveugles, second arbitre, M1 (c)) ne sont
+pas reportées : leurs transcriptions ne sont pas disponibles dans l'environnement actuel. Elles sont citées au bilan, § D-9.
 | 15/12 | F-28 Q1 : implémentation (note, registre, plafond, validateur, comptes) | prolog-engineer | Sonnet 5.5 (rapport) | frontmatter | — | `docs/RENFORCEMENT_SUFFISANTE.md` ; un défaut de comptage R7 trouvé par les tests, corrigé par l'orchestrateur |
 | 15/12 | F-28 Q1 : tests d'après la spécification | test-engineer | Sonnet 5.5 (rapport) | frontmatter | — | `tests/plunit/test_renforcement.pl`, `test_renforcement_base.pl` (84 tests) |
 | 15/12 | F-28 Q1 : revue ciblée (codage, validateur, compilateur) | semantic-auditor | Opus 5.5 (rapport) | frontmatter | — | accepter avec corrections : plafond contourné dans deux outils de mesure (latent), 5 mutations vivantes |
