@@ -8,8 +8,9 @@
 **Décision préparée.** F-21 (b) : « contre-annotation humaine stratifiée de 10 à 15 % par campagne, incluant des
 éléments sur lesquels les agents étaient d'accord » ; préparer les feuilles, les consignes, le protocole et une
 estimation de la charge humaine (`docs/REGISTRE_DECISIONS.md`, F-21). **Liées :** F-18.D6 (b) (15 % d'humains pour le
-critère E3) ; F-24 (au moins 10 % par strate de phase 1 du banc de compilation ; qualification renforcée jusqu'à 300
-cas pour les familles destinées aux données d'entraînement) ; F-22 (b) (adjudication à lecture première) ; F-30 (guide
+critère E3) ; F-24 (décision (a) en deux phases (c), 60 `compilee` et 20 non `compilee` par strate × langue ; réserve : qualification
+renforcée jusqu'à 300 cas pour les familles destinées aux données d'entraînement ; le « au moins 10 % par strate de
+phase 1 » est la **recommandation du bilan** pour F-24, sur le scellé, non la décision) ; F-22 (b) (adjudication à lecture première) ; F-30 (guide
 v2.2) ; SEL.Q1 (question ouverte, § 9).
 
 **Sources lues :** `docs/REGISTRE_DECISIONS.md` ; `docs/BILAN_NOYAU_0_4.md` (D-4, D-5, D-6, D-ter, D-10, F-11, F-21,
@@ -18,7 +19,7 @@ F-22, F-24, F-30) ; `docs/QUALIFICATION_HUMAINE.md` (protocole du 25/11) ; `docs
 
 ## 0. Résumé
 
-- **Ce qui est mesuré :** le taux d'erreur des **étiquettes finales des agents** (après adjudication) contre une
+- **Ce qui sera mesuré (rien ne l'est encore) :** le taux d'erreur des **étiquettes finales des agents** (après adjudication) contre une
   référence humaine, avec un intervalle, séparément sur les éléments où les agents s'accordaient et sur ceux où ils se
   désaccordaient, puis ramené à la population de la campagne ; le κ humain–agents ; l'effet de plan.
 - **Ce que ça ne mesure pas :** le rappel (les éléments que les agents n'ont pas jugés), la qualité de K, la fidélité de
@@ -43,7 +44,7 @@ F-22, F-24, F-30) ; `docs/QUALIFICATION_HUMAINE.md` (protocole du 25/11) ; `docs
 | P2b | unité dont P2a final = oui : « ce synset est-il le sens traduit par w ? » | 613 (sur 701 possibles) | 550 | 63 (« en cours » au bilan) | fr (mots anglais) | D-5 |
 | G0 (E3) | sens seul, sans texte, 4 étiquettes (global, représentable, littéral, usuel) | 251 sens | 210 (déduit : 251 − 41) | 41 | fr, en | D-4 |
 | précision c5 (codage libre) | couple (texte, code) : « le code convient-il ? » | 200 (100 par langue) | à recalculer | 6 (par langue ou au total : à recalculer) | fr, en | § 2, point 1 du bilan |
-| X7.1 (sens témoins) | appui d'une preuve : E1, E2 (puis E3) | à recalculer ; ordre de grandeur **341**, déduit de 53 + 288 appuis cités en D-4 | à recalculer | 82 | fr, en | § 2 point 1, D-4 |
+| X7.1 (sens témoins) | appui d'une preuve : E1, E2 (puis E3) | à recalculer ; ordre de grandeur **341**, déduit de 53 + 288 appuis cités en D-4 (borne basse : D-4 cite 53 corrects sur 54 pour X7.1, soit au moins 54 + 288 = 342) | à recalculer | 82 | fr, en | § 2 point 1, D-4 |
 | banc de compilation, vague 0 | ligne Iconclass (notation, langue) : lecture Φ du libellé | 30 par strate × langue (20 `compilee`, 10 non `compilee`) ; **600** sur les 10 strates de phase 1, plus 30 lignes « voisinage seul » par langue (F-11), soit **660** | à recalculer | à recalculer | fr, en | F-24 |
 
 Notes sur la lecture du tableau.
@@ -54,17 +55,25 @@ Notes sur la lecture du tableau.
   Les poids de population de S1 et S2 sont absents : à recalculer.
 - **G0 :** le bilan annonce « ≈ 600 jugements » à l'ouverture et 251 sens jugés au résultat ; on prend 251 sens
   (chacun porte 4 étiquettes, dépendantes entre elles).
-- **X7.1 :** 341 est une borne de travail déduite, non un effectif publié. Le nombre d'appuis, de codes (200) et de textes
+- **X7.1 :** 341 est une borne de travail déduite, non un effectif publié ; elle est un peu basse (≥ 342 d'après les 54
+  corrects cités en D-4). Les tableaux gardent 341 : l'écart ne change aucun arrondi décisif. Le nombre d'appuis, de codes (200) et de textes
   est à recalculer.
 - **Banc :** la vague 0 compte 23 strates (S1 à S23) ; le tirage de développement est de 20 + 10 par strate × langue
-  (soit au plus 1 380 lignes, plus 60). La phase 1 (S3, S7, S8, S9, S10, S12, S13, S14, S16, S17) donne 600 lignes. Le
+  (soit 23 × 2 × 30 = 1 380 lignes, plus 60 lignes de « voisinage seul », soit 1 440). La phase 1 (S3, S7, S8, S9, S10, S12, S13, S14, S16, S17) donne 600 lignes. Le
   scellé n'est **pas tiré** : on n'y touche pas (F-24 : « ne pas tirer ni ouvrir le jeu scellé avant la fixation
   définitive du protocole »).
+- **Population du banc : écart avec F-21 (à soumettre à la propriétaire, CAH.Q12).** F-21 (b) demande 10 à 15 % **par
+  campagne**. La campagne de développement compte 1 440 lignes ; ce plan n'en contre-annote que 660 (phase 1 et
+  voisinage), soit 66 lignes à 10 % et 99 à 15 %, c'est-à-dire **4,6 % et 6,9 % de la campagne** (66/1 440 ; 99/1 440).
+  La restriction à la phase 1 peut se défendre (c'est la phase qui précède le scellé), mais c'est un choix de mise en
+  œuvre, non une décision : le banc n'est contre-annoté qu'à 4,6 %, pas à 10 %. Prendre N = 1 440 donnerait 144 et 216
+  éléments, soit environ 6 à 9 h de plus pour un lecteur (mode V, central).
 
 ### 1.2 Fichiers perdus et conséquences
 
-Les fichiers des campagnes P1, P2a, P2b, X7.1, c5, G0 et du banc de compilation (vague 0) ne sont pas dans
-l'environnement (D-10, « constat de conservation »). Conséquences :
+Les fichiers des campagnes P1, P2a, P2b, X7.1, c5 et du banc de compilation (vague 0) ne sont pas dans
+l'environnement (D-10, « constat de conservation »). Ceux de G0 (`critere_iconographique_1412/`) n'y sont pas non plus,
+mais G0 ne figure pas dans la liste de D-10 : absent, vérifié le 15/12. Conséquences :
 
 1. Le tirage exige la **liste de population** de chaque campagne (identifiants, étiquettes finales, statut accord ou
    désaccord, strates). Si elle est retrouvée (avec ses sommes de contrôle), on contre-annote la campagne telle quelle.
@@ -156,8 +165,9 @@ cellule non vide quand l'effectif le permet. Une cellule de moins de 6 élément
 (Pour P2a à 15 %, ⌈0,15 × 687⌉ = 104.) Les 15 % de c5 sont plafonnés par les 6 adjudiqués connus (par langue ou au
 total : à recalculer).
 
-**Cellules très petites.** À 10 %, le banc donne 3 lignes par strate × langue (30 × 10 %). F-24 demande « au moins 10 %
-par strate de phase 1 », donc 3 lignes par cellule dans la vague 0 et 8 dans le scellé (80 par cellule). On ne peut rien
+**Cellules très petites.** À 10 %, le banc donne 3 lignes par strate × langue (30 × 10 %). Le bilan recommandait pour F-24 « au moins 10 %
+par strate de phase 1 » (sur le scellé ; la décision F-24 retient 60 + 20 par strate × langue et ne reprend pas ce
+pourcentage) : 3 lignes par cellule dans la vague 0 et 8 dans le scellé (80 par cellule). On ne peut rien
 conclure par cellule : l'inférence se fait sur la phase 1 entière, et la cellule n'est qu'un contrôle de couverture. Le
 protocole le dit pour que personne ne lise un intervalle par strate.
 
@@ -193,6 +203,18 @@ protocole le dit pour que personne ne lise un intervalle par strate.
   par clé, et on garde au plus k = 3 éléments par grappe (sous-échantillon par clé). La probabilité d'inclusion exacte
   π_i = (g_h/G_h) × (min(k, m_g)/m_g) est calculée et écrite dans la clé de tirage (g_h grappes retenues sur G_h ; m_g
   taille de la grappe). Poids = 1/π_i.
+- **Cohérence du tirage à deux degrés et des cellules (revue de la PR #46, 15/12).** Le texte ci-dessus décrit deux
+  plans qui ne coïncident pas : le § 2.4 (4) prend, dans chaque cellule, le préfixe de longueur n_h(f) des **éléments**
+  rangés par clé ; le présent § 2.5 range des **grappes** et en garde k éléments au plus. De plus, une grappe (un lemme,
+  un texte) peut couvrir plusieurs cellules (accord et désaccord, classes). **Unité primaire retenue pour la mise en
+  œuvre : la « grappe ∩ cellule »** : G_h est le nombre de ces unités dans la cellule h, et m_g la taille de la grappe
+  restreinte à la cellule. Dans chaque cellule, les unités sont rangées par clé de grappe (SHA-256 de la graine effective,
+  de la cellule et de l'id de grappe), on en garde un préfixe g_h(f), et dans chaque unité les k éléments de plus petite
+  clé d'élément (ordre intérieur fixe, indépendant de f). **Emboîtement :** g_h(10 %) ≤ g_h(15 %) et l'ordre intérieur
+  est le même ; l'échantillon à 10 % est donc inclus dans celui à 15 %. **Point ouvert, non démontré ici :** si g_h(f) est
+  choisi pour atteindre l'effectif n_h(f) (arrêt dépendant des tailles m_g), l'effectif réalisé est aléatoire et la
+  probabilité π_i = (g_h/G_h) × min(k, m_g)/m_g n'est exacte que si g_h est fixé d'avance ; sinon elle est approchée. À
+  établir (calcul ou simulation, contrôlé contre un tirage exact) avant le tirage ; CAH.Q14.
 - **Un seul tirage par grappe-élément :** un élément est présent une seule fois dans l'échantillon d'une campagne.
 
 ### 2.6 Contrôles mécaniques avant la remise des feuilles
@@ -239,6 +261,26 @@ Quel que soit le dispositif :
   étiquette ; si H2 confirme H1, c'est celle de H1 ; si les trois diffèrent (rare à trois classes), l'élément passe
   à un troisième lecteur humain (ou à la propriétaire, § 8) qui juge **d'abord seul** (aveugle total), puis voit les
   avis, et **les deux lectures sont gardées** (F-22 (b)).
+- **Cas non couvert, et règle (revue de la PR #46, 15/12).** La règle précédente ne dit rien du cas « H1 = étiquette
+  des agents ≠ H2 », qui survient dans les 20 % de contrôles relus par H2. **Règle proposée, à confirmer (CAH.Q13) :**
+  l'élément passe à un **troisième lecteur humain, à l'aveugle** (de H1, de H2 et des agents), qui juge d'abord seul puis
+  voit les avis, les deux lectures étant gardées (F-22 (b)) ; la référence est sa lecture première. Faute de troisième
+  lecteur, la référence reste l'étiquette des agents et l'élément est marqué « non tranché » (jamais attribué à H2
+  d'office).
+- **Biais du dispositif A, déclaré.** La référence finale dépend de l'étiquette des agents : l'erreur mesurée s'écarte de
+  l'erreur réelle, le plus souvent vers le bas (une seule des six valeurs du tableau ci-dessous la dépasse). Calcul exact (étiquettes binaires, erreurs des lecteurs indépendantes, probabilité h d'erreur par humain,
+  e = erreur réelle des agents, 20 % de contrôles ; revue de la PR #46, recalculé à l'identique pour la règle du
+  troisième lecteur) :
+
+  | e (réel) | h | mesuré, cas non couvert aux agents | mesuré, cas non couvert à H2 | mesuré, cas non couvert à H3 (règle ci-dessus) |
+  |---|---|---|---|---|
+  | 0,30 | 0,10 | 0,250 | 0,268 | 0,256 |
+  | 0,10 | 0,15 | 0,0925 | 0,118 | 0,098 |
+
+  L'erreur mesurée vaut e(1−h)² + (1−e)h², plus la part du cas non couvert. Le troisième lecteur réduit l'écart sans le
+  supprimer : dans les deux exemples, la valeur reste en dessous de l'erreur réelle, du côté des agents. **On publie donc aussi l'erreur selon H1 seul** (taux de désaccord H1–agents sur
+  tout l'échantillon, avec l'erreur de H1 estimée par le test-retest), à côté de l'erreur selon la référence finale. Le
+  dispositif B n'a pas ce biais de dépendance aux agents.
 - **Humain contre accord des agents :** un désaccord humain–agents sur un accord complet **n'est pas** une réouverture du
   jugement des agents. Il est consigné comme une erreur mesurée. Si la propriétaire voulait corriger une référence
   d'après lui, F-30 s'applique : (a) et (c), second arbitre, versions précédentes conservées ; (b) pour les seuls cas qui
@@ -332,10 +374,10 @@ distinguer 5 % de 15 % d'erreur, pas 5 % de 8 %.
 - **Comparaison** κ humain–agents contre κ agent–agent de D-5. Un écart marqué (humain–agents nettement plus bas) dit que
   le consensus des agents a un biais partagé. Un accord semblable ne prouve pas la justesse : l'humain peut partager
   les mêmes lectures de la consigne.
-- **Prévalence** (c5 : ~4,5 % de justes ; P1 : 56,6 % de faux) : le κ est instable quand une classe domine. On rapporte
+- **Prévalence** (c5 : ~4,5 % de justes dans la population, alors que l'échantillon en compte 19 à 21 % ; P1 : 56,6 % de faux) : le κ est instable quand une classe domine. On rapporte
   toujours l'**accord observé**, la sensibilité et la spécificité par classe, et le κ.
 - **Entre humains** (dispositifs A et B) : κ de Cohen et α de Krippendorff (nominal) ; seuil 0,67 de
-  `QUALIFICATION_HUMAINE.md`. En dessous, la campagne n'est pas « qualifiée par humain » et on ne tire pas de conclusion de
+  `QUALIFICATION_HUMAINE.md` (il y est fixé pour l'α de Krippendorff ; l'appliquer aussi au κ est un choix de ce document). En dessous, la campagne n'est pas « qualifiée par humain » et on ne tire pas de conclusion de
   justesse ; on revoit la consigne **sur d'autres éléments**, jamais sur ceux-ci.
 - **Fiabilité de l'humain** : accord test-retest de H1.
 
@@ -578,7 +620,7 @@ lecteur (central, avec majoration), soit environ 19,5 h au total contre 2 à 3 h
 | poste | effectif | n à 10 % | n à 15 % | h central, 1 lecteur (10 % ; 15 %) |
 |---|---|---|---|---|
 | banc scellé phase 1 (10 strates × 2 langues × 80) : **non tiré, ne pas tirer** | 1 600 | 160 | 240 | 12,8 ; 19,2 |
-| banc de développement, toutes strates (23 × 2 × 30) | 1 440 | 144 | 216 | 11,5 ; 17,3 |
+| banc de développement, toutes strates (23 × 2 × 30 + 60 = 1 440) | 1 440 | 144 | 216 | 11,5 ; 17,3 |
 | une famille en qualification renforcée (300 cas) | 300 | 30 | 45 | 2,4 ; 3,6 par famille |
 | G1 (D4 (b), ≈ 3 000 jugements) | 3 000 | 300 | 450 | à calculer d'après le temps par jugement du pilote de G1 |
 | jeu indépendant de sélection (SEL.Q1, ≈ 11 000 jugements par annotateur) | 11 000 | 1 100 | 1 650 | non chiffré ; SEL.Q1 propose 25 % (≈ 2 750) |
@@ -642,6 +684,18 @@ borne haute de l'erreur sur les accords). À formuler avec elle ; ce document n'
 posent le plancher (10 à 15 % d'humains) ; la proposition de l'étude (un quart du jeu relu par un humain) est au-dessus de ce
 plancher. Les deux questions partagent probablement annotateurs et outil.
 
+**Q12 (CAH.Q12). Population du banc de compilation.** Le plan contre-annote 660 lignes (phase 1 et voisinage), soit 66 à
+10 % : **4,6 % de la campagne de développement** (1 440 lignes), non 10 à 15 % comme F-21 (b) le demande par campagne.
+(a) Garder 660 et le déclarer (la phase 1 précède le scellé) ; (b) prendre N = 1 440 (144 et 216 éléments ; environ 6 à
+9 h de plus pour un lecteur) ; (c) contre-annoter le banc seulement à la remise du scellé (Q6).
+
+**Q13 (CAH.Q13). Dispositif A : le cas « H1 = agents ≠ H2 » et le biais.** (a) Troisième lecteur à l'aveugle (règle du
+§ 3.2) ; (b) référence = étiquette des agents (biais de 0,250 contre 0,300 réel dans l'exemple du § 3.2) ; (c) référence =
+H2 (0,268). Dans tous les cas, publier l'erreur selon H1 seul ; ou choisir le dispositif B, sans ce biais.
+
+**Q14 (CAH.Q14). Unité du tirage à deux degrés.** Retenir la « grappe ∩ cellule » comme unité primaire (§ 2.5), et faire
+établir, avant le tirage, la probabilité d'inclusion quand l'arrêt du préfixe dépend des tailles de grappe.
+
 ## 9. Composants à écrire et limites de ce document
 
 **Composants (non écrits ; langage à justifier avant l'implémentation, `docs/ARCHITECTURE_LANGAGES.md` § 5) :**
@@ -659,6 +713,8 @@ fichiers de données s'exécutent avec `python3 -I`, hors du dossier des donnée
 **Limites.**
 - Les effectifs sont ceux du bilan ; les ventilations manquent (§ 1.1) ; X7.1 et le banc sont partiellement déduits ou à
   fixer.
+- Le banc n'est contre-annoté qu'à 4,6 % de sa campagne de développement (66 lignes sur 1 440) : écart avec F-21 (b), CAH.Q12.
+- Le dispositif A est biaisé vers les agents (§ 3.2) ; le tirage à deux degrés n'a pas d'unité primaire établie (§ 2.5).
 - Aucun temps unitaire n'est mesuré (§ 7.1).
 - La décision sur la contre-annotation du banc dépend d'un guide (v1) introuvable ici et d'un composant à construire.
 - Les consignes gelées doivent être retrouvées pour que les consignes humaines reprennent leur texte.

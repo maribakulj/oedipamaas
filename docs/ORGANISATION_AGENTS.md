@@ -346,5 +346,5 @@ Chaque tâche importante y est inscrite, avec :
 | 15/12 | F-12 et F-19 : révisions de FONDEMENTS § 3.2 et de la minimisation locale | formal-architect | Opus (50) | high | lecture de F-12 à confirmer (A3 distincte de l'union) | `docs/FONDEMENTS.md`, `docs/POLITIQUE_PREFERENCE.md` § 6.1 ter |
 | 15/12 | F-21 : protocole de contre-annotation humaine | researcher | Sonnet (28) | high | — | `docs/CONTRE_ANNOTATION_HUMAINE.md` |
 
-Les délégations du 15/12 antérieures à ces deux lignes (revue de F-5 (a), adjudications aveugles, second arbitre, M1 (c)) ne sont
+Les délégations du 15/12 antérieures aux deux lignes du 15/12 « Étude O3 » et « Étude des licences O5, O6, D7 » (revue de F-5 (a), adjudications aveugles, second arbitre, M1 (c)) ne sont
 pas reportées : leurs transcriptions ne sont pas disponibles dans l'environnement actuel. Elles sont citées au bilan, § D-9.

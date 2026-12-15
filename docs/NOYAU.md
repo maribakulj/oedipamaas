@@ -239,7 +239,12 @@ candidat, donc d'abord le moins d'hypothèses, qui a une complétion conjointe. 
 choix ne minimise ni le nombre total d'hypothèses de la preuve, ni la somme des coûts des appuis, ni leur vecteur. Ce
 total dépend donc des identifiants, et de la politique de préférence. La valeur et l'existence d'une certification ne
 dépendent pas de ce choix. En calcul complet, le statut ne change pas d'une politique à l'autre
-(`POLITIQUE_PREFERENCE.md`, propositions 1 à 3). La dépendance de la classe à l'ordre des noms (paragraphe précédent)
+**dans le domaine des propositions 2 et 3** de `POLITIQUE_PREFERENCE.md` : une politique qui garde L en clé primaire et
+range les candidats des atomes `nom` dans l'ordre historique, comme `rang_traduction_cumule`. Une politique qui range
+les noms peut changer le statut (proposition 2 bis : contre-exemple exécutable, `historique` rend
+`etablie_sous_hypotheses` là où `prefere_n2` rend `etablie`, toutes les preuves étant acceptées). La garantie
+structurelle G1 (F-26) interdirait ce cas, mais elle est dans la PR #45, non fusionnée : elle n'est pas supposée ici.
+Sur la branche principale, ce domaine n'est garanti que par les tests de G3. La dépendance de la classe à l'ordre des noms (paragraphe précédent)
 est une question distincte. L'énoncé exact, le contre-exemple et les variations mesurées (M3) sont dans
 `POLITIQUE_PREFERENCE.md`, § 6.1 ter. Aucun second parcours coûteux, qui viserait un minimum global, n'est introduit sans
 une démonstration de son intérêt (`docs/REGISTRE_DECISIONS.md`, F-19).

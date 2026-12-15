@@ -527,8 +527,11 @@ M3 ; et n'introduire **aucun second parcours coûteux** sans une démonstration 
 opérationnel. Cette sous-section fait la première, et enregistre la seconde.
 
 **L'énoncé exact.** On reprend les notations du § 6.1 : Cᵢ, les candidats de l'atome Aᵢ ; V, les combinaisons
-atteignables qui passent INC-6. ≺ᵢ est l'ordre de Cᵢ : (L, clé de la politique, H, Appui) quand l'interface demande une
-clé pour Aᵢ, et (L, H, Appui) sinon, ce qui est le cas de `historique`. Le parcours rend γ* = (c*₁, …, c*ₙ), défini
+atteignables qui passent INC-6. ≺ᵢ est l'ordre de Cᵢ : (L, clé de la politique, H, Appui-Atome de la clé) sous une
+politique autre que `historique`, pour tout atome Aᵢ (sur la branche principale : l'interface demande la clé même pour les
+atomes `nom` ; après G1 (F-26, PR #45, non fusionnée), pour tout atome hors `nom`), et (L, H, Appui) sinon, ce qui est le
+cas de `historique`. Le dernier départage est le couple `Appui-Atome` de la clé, non l'appui seul ; c'est sans effet hors
+des atomes `nom` à plusieurs clés. Le parcours rend γ* = (c*₁, …, c*ₙ), défini
 atome par atome dans l'ordre de la sélection :
 
 > c*ₖ est le plus petit candidat de Cₖ, pour ≺ₖ, tel qu'une combinaison de V prolonge (c*₁, …, c*ₖ₋₁, c*ₖ).
@@ -545,7 +548,10 @@ atome par atome dans l'ordre de la sélection :
   identifiants (renommage de kA en kB, § 1.1) et de la politique (proposition 4).
 - **Ce qui n'en dépend pas.** La valeur de Belnap, les réfutations et les contradictions n'appellent pas le choix des
   candidats. L'existence d'une certification ne dépend pas de l'ordre (proposition 1). En calcul complet, le statut et la
-  classe ne changent pas d'une politique à l'autre, dans le domaine des propositions 2 et 3. L'incomplétude de la
+  classe ne changent pas d'une politique à l'autre **dans le domaine des propositions 2 et 3** (L en clé primaire, et
+  candidats des atomes `nom` rangés dans l'ordre historique ; sur la branche principale, ce domaine n'est garanti que
+  par les tests de G3, et G1, après la fusion de la PR #45, le garantira structurellement). Hors de ce domaine, la
+  proposition 2 bis donne un contre-exemple. L'incomplétude de la
   classe sous `historique` (§ 6.1 bis) est une question distincte, tranchée à part (F-26 : critère A non implémenté,
   fréquence à mesurer d'abord). Le présent constat porte sur le nombre d'hypothèses d'une solution sous hypothèses.
 
@@ -558,12 +564,15 @@ locaux, ceux de `historique` (H) et de `rang_traduction_cumule` (R), solution pa
 | en | 12 | 7 | 5 | 13 |
 
 - Le bilan ne donne pas trois éléments : le nombre de solutions comparées, le régime (calcul complet ou production) des
-  comptes de |Hs|, et le sens explicite de la comparaison (la lecture attendue est une hausse sous R par rapport à H).
-  Ils ne sont pas disponibles dans le dépôt. Le détail est dans `…/mesure_preference_c5f8ca7/RESULTATS.md`, sous le
-  dossier de données `/home/user/donnees/bancs_phase1/v3/`.
+  comptes de |Hs|, et le sens explicite de la comparaison (la lecture attendue est une hausse sous R par rapport à H ; supposition non vérifiée).
+  Ils ne sont pas disponibles dans le dépôt. Les chiffres du tableau viennent du bilan (F-20), non du fichier
+  `…/mesure_preference_c5f8ca7/RESULTATS.md`, que le bilan cite sous `/home/user/donnees/bancs_phase1/v3/` : ce fichier
+  est absent de l'environnement et de la branche de données (perdu ; bilan, « Constat de conservation », et vérification
+  du 15/12), donc non relisible.
 - Ces écarts ne disent pas à quelle distance chaque politique est du minimum global : ni H ni R ne le calcule, et M3 ne
   le mesure pas.
-- Ils ne touchent aucun statut : en calcul complet, la condition dure est tenue (bilan, F-20 ; § 9, M2).
+- Ils ne touchent aucun statut : en calcul complet, la condition dure est tenue (bilan, F-20 ; § 9, M2) pour les deux
+  politiques comparées, qui sont dans le domaine des propositions 2 et 3.
 - Le bilan recommandait (a), et la garde de coût (b) « seulement si M3 montre des hausses de |Hs| ». M3 en montre
   (19 en fr, 7 en en). La propriétaire a retenu (a), à titre provisoire.
 

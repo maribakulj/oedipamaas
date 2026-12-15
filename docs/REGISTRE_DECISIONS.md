@@ -83,6 +83,9 @@ marquées « *(glose de l'orchestrateur)* ».
   coprésence, paire}, et **(d3) (c)** (l'indice remplacé par la rencontre).
 - **Réserves :** la rencontre ne doit pas devenir une solution générale aux coordinations ambiguës ; **la
   compatibilité avec toutes les lectures admissibles doit être établie**. *(Glose de l'orchestrateur : pour chaque usage.)*
+- **Écart au 15/12 :** la rencontre n'est pas implémentée et l'indice (d3) est encore actif dans le code (`fidelite.pl` :
+  208 unions qui ne tiennent qu'à lui, dont 41B2 « hearth and stove »). Condition de sûreté posée par le bilan : l'exclusion
+  du thème, de l'objet composé et de la possession doit être complète, et mesurée d'abord.
 
 ### F-7. A1 : formes positives des fonctions reconnues
 - **Date :** 15/12. **Auteur :** propriétaire. **État :** décidée.
@@ -117,12 +120,16 @@ marquées « *(glose de l'orchestrateur)* ».
   être excessivement conservateur. **Étude à mener rapidement.**
 
 ### F-12. « Sûr d'abord » contre FONDEMENTS § 3.2
-- **Date :** 15/12. **Auteur :** propriétaire. **État :** exécutée (`docs/FONDEMENTS.md` § 3.2, révision du 15/12).
-- **Lecture retenue par l'orchestrateur :** l'union est gardée pour les énumérations et alternatives reconnues par C1 ;
-  la rencontre A3 (F-6) produit une suffisante renforcée, distincte de l'union, et n'est pas encore implémentée.
+- **Date :** 15/12. **Auteur :** propriétaire. **État :** exécutée (PR #46 : `docs/FONDEMENTS.md` § 3.2, révision du
+  15/12).
+- **Lecture retenue par l'orchestrateur** *(glose de l'orchestrateur, à confirmer par la propriétaire : question
+  ouverte `F-12.lecture`)* : l'union est gardée pour les énumérations et alternatives reconnues par C1 (sans l'indice
+  (d3), que F-6 remplace par la rencontre) ; la rencontre A3 (F-6) produit une suffisante renforcée, distincte de
+  l'union, et n'est pas encore implémentée.
 - **Contradictions relevées, à traiter :** FONDEMENTS § 3.3 (« or », « and/or » sans condition, alors que C1 les
   soumet à son critère) ; date de « sûr d'abord » (24/11 ou 25/11) ; commentaire périmé en tête de
-  `oedipamaas/socle/definitions.pl` ; NOYAU § 4.3 omet la clé de politique et l'exception G1.
+  `oedipamaas/socle/definitions.pl` ; NOYAU § 4.3 omettait la clé de politique et l'exception G1 (la PR #46 y déclare le domaine des propositions 2 et 3 ;
+  G1 y est citée comme non fusionnée, PR #45).
 - **Décision :** **(a)** : réviser FONDEMENTS § 3.2 sans attendre (union seulement pour les énumérations reconnues, A3 ;
   ailleurs `partielle` ; pas de règle générale de conjonction ; renvoi à Q1-bis).
 
@@ -231,8 +238,8 @@ marquées « *(glose de l'orchestrateur)* ».
 ## V. Préférence entre preuves
 
 ### F-19. Le coût qui ne doit pas changer
-- **Date :** 15/12. **Auteur :** propriétaire. **État :** décidée.
-- **État :** documentée (`docs/POLITIQUE_PREFERENCE.md` § 6.1 ter, `docs/NOYAU.md` § 4.3).
+- **Date :** 15/12. **Auteur :** propriétaire. **État :** exécutée (PR #46 : `docs/POLITIQUE_PREFERENCE.md` § 6.1 ter,
+  `docs/NOYAU.md` § 4.3) ; la règle « pas de second parcours sans intérêt démontré » reste en vigueur.
 - **Décision :** **(a)** provisoirement. **Documenter que la minimisation actuelle est locale et non globale**, ainsi
   que les variations du nombre total d'hypothèses observées dans M3. **Pas de second parcours coûteux** sans
   démonstration de son intérêt scientifique ou opérationnel.
@@ -254,9 +261,10 @@ marquées « *(glose de l'orchestrateur)* ».
 ## VI. Méthode scientifique
 
 ### F-21. Justesse des annotations
-- **Date :** 15/12. **Auteur :** propriétaire. **État :** protocole, consignes, gabarits et charge préparés
-  (`docs/CONTRE_ANNOTATION_HUMAINE.md`) ; **contre-annotation non réalisée** ; décisions de mise en œuvre ouvertes
-  (`CAH.Q1` à `CAH.Q11`).
+- **Date :** 15/12. **Auteur :** propriétaire. **État :** en cours d'exécution (préparation : PR #46 ; **contre-annotation
+  non réalisée**).
+- **Détail de l'état :** protocole, consignes, gabarits et charge préparés (`docs/CONTRE_ANNOTATION_HUMAINE.md`) ;
+  décisions de mise en œuvre ouvertes (`CAH.Q1` à `CAH.Q14`).
 - **Décision :** **(b)** : contre-annotation humaine **stratifiée de 10 à 15 % par campagne**, incluant des éléments sur
   lesquels les agents étaient d'accord. Préparer les feuilles, les consignes, le protocole et une estimation de la
   charge humaine. **Ne pas présenter cette validation comme réalisée tant qu'elle ne l'est pas.**
@@ -326,4 +334,5 @@ décision existante est indiqué quand il y en a un ; il ne vaut pas décision.
 | SEL.Q10 | ordre et budget de X7.0 et X7.1 | idem | ouverte ; priorité VIII (3) |
 | O3.Q1 à O3.Q10 | « faux démontré » pour une règle automatique, statut K des classes, etc. | `/home/user/donnees/etudes/o3_alignement_sens/ETUDE_O3.md` § 6 | à regrouper avec les prochains arbitrages structurants |
 | LIC.Q1 à LIC.Q9 | contacts auteurs DBnary et WoNeF, couche SA dans K, preuves dans le jeu d'entraînement, etc. | `/home/user/donnees/etudes/licences_o5_o6_d7/ETUDE_LICENCES.md` | à regrouper avec les prochains arbitrages structurants |
-| CAH.Q1 à CAH.Q11 | qui annote, nombre d'humains, rémunération, outil, fraction, forme pour le banc, ordre des campagnes, campagnes perdues, seuil | `docs/CONTRE_ANNOTATION_HUMAINE.md` § 8 | mise en œuvre de F-21 (b) ; à regrouper avec les prochains arbitrages |
+| F-12.lecture | la rencontre A3 produit-elle une union ou une suffisante renforcée distincte de l'union ? (la décision F-12 dit « l'union seulement pour les énumérations reconnues, A3 », ce qui peut se lire « reconnues par A3 ») | `docs/FONDEMENTS.md` § 3.2 ; bilan, F-6 et F-12 | lecture de l'orchestrateur (suffisante renforcée, d'après le bilan, F-6, et F-28.Q1 (a)) ; **à confirmer par la propriétaire** |
+| CAH.Q1 à CAH.Q14 | qui annote, nombre d'humains, rémunération, outil, fraction, forme pour le banc (dont la population du banc : 660 lignes ou 1 440), ordre des campagnes, campagnes perdues, seuil, règle du cas H1 d'accord avec les agents et H2 en désaccord, unité du tirage à deux degrés | `docs/CONTRE_ANNOTATION_HUMAINE.md` § 8 | mise en œuvre de F-21 (b) ; à regrouper avec les prochains arbitrages |

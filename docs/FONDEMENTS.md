@@ -79,7 +79,7 @@ d'Iconclass) et par WordNet, et chaque type a une sémantique, écrite une fois 
 | Type | Reconnu par | Sémantique de la notation |
 |---|---|---|
 | **rubrique** | division et section (un ou deux caractères), titres en majuscules, termes collectifs du métalangage | aucune condition propre ; atteinte seulement par ses descendants |
-| **classe** | un groupe nominal (« lion », « hearth and stove », « courtesan, hetaera ») ; « : » après une catégorie dont le terme est l'hyponyme (« other birds: dove ») | un référent figuré dont le type est sous l'une des têtes (« , » et « and » font une union de classes ; le nombre est neutre) *[la parenthèse « « , » et « and » font une union de classes » est remplacée le 15/12 (F-12) : voir la révision sous le tableau]* |
+| **classe** | un groupe nominal (« lion », « hearth and stove », « courtesan, hetaera ») ; « : » après une catégorie dont le terme est l'hyponyme (« other birds: dove ») | un référent figuré dont le type est sous l'une des têtes (« , » et « and » font une union de classes ; le nombre est neutre) *[la parenthèse « « , » et « and » font une union de classes » est remplacée le 15/12 (F-12) : voir la révision sous le tableau ; « sous l'une des têtes » porte la même sémantique d'union et est remplacé de même]* |
 | **scène** | un prédicat avec ses participants (« David beheads Goliath with a sword », « bath of Venus ») | des référents et un événement ; voir désignation (§ 4.2) |
 | **individu** | une personne d'Iconclass (gabarits 11H(…), 11HH(…), 61B2(…), nom propre avec description biographique : « the apostle Peter, first bishop of Rome ») | **identité** : le nom (ou une variante) ; la description biographique n'est qu'une contrainte de compatibilité |
 | **attribut ou partie** | « attributes of X: Y », « parts of … : Y » (nom relationnel avant « : ») | une relation : Y figuré **et rattaché à** X |
@@ -88,8 +88,10 @@ d'Iconclass) et par WordNet, et chaque type a une sémantique, écrite une fois 
 
 **Révision du 15/12 : la coordination dans un libellé de classe (décision F-12 (a) de la propriétaire).** Registre :
 `docs/REGISTRE_DECISIONS.md`, F-12. Options et motifs : `docs/BILAN_NOYAU_0_4.md`, § 4.F, F-12. La parenthèse de la
-ligne **classe** disait que « , » et « and » font une union de classes. Le code ne le fait plus depuis le 14/12 : il suit
-l'amendement « sûr d'abord » (en tête de ce document ; commentaire de `definition/3` dans `oedipamaas/socle/definitions.pl`). Le texte
+ligne **classe** disait que « , » et « and » font une union de classes. Le code ne la rend plus exploitable depuis le 14/12 : il compile
+encore l'union (`definitions:segments_complets/3`), et C1 la déclare `partielle` quand la fonction n'est pas reconnue
+(`fidelite:union_non_resolue/4`). Il suit ainsi l'amendement « sûr d'abord » (en tête de ce document ; commentaire de
+`definition/3` dans `oedipamaas/socle/definitions.pl`). Le texte
 ci-dessous remplace cette parenthèse. L'ancien texte reste dans le tableau, marqué.
 
 - **Ce qui ne change pas.** Le type se reconnaît comme avant : « hearth and stove » et « courtesan, hetaera » restent des
@@ -97,10 +99,13 @@ ci-dessous remplace cette parenthèse. L'ancien texte reste dans le tableau, mar
   Le nombre reste neutre.
 - **L'union, seulement pour une énumération ou une alternative reconnue.** Une coordination de têtes (« , », « ; »,
   « and », « or », « et », « ou ») ne fait une union que si sa fonction d'énumération ou d'alternative est reconnue par un
-  critère écrit et déterministe. Ce critère est C1, avec ses révisions R3 (l'ellipse) et R4 (l'autre langue) :
-  `docs/COMPILATION_CORRECTIONS_CONSERVATRICES.md`, § 2 et § 6, et `oedipamaas/socle/fidelite.pl`. Pour un individu ou
+  critère écrit et déterministe. Ce critère est C1 **sans l'indice (d3)**, avec ses révisions R3 (l'ellipse) et R4 (l'autre langue) :
+  `docs/COMPILATION_CORRECTIONS_CONSERVATRICES.md`, § 2 et § 6, et `oedipamaas/socle/fidelite.pl`. F-6 (d3) (c) remplace
+  l'indice (d3) par la rencontre (A3, ci-dessous). **Écart déclaré (d3) :** tant que la rencontre n'est pas
+  implémentée, `fidelite.pl` garde (d3). Il admet encore 208 unions qui ne tiennent qu'à lui (bilan, F-6), dont le témoin
+  41B2 « hearth and stove », qui est l'exemple même de la ligne « classe » et que ce texte ne légitime pas. Pour un individu ou
   un récit, une union de noms n'est pas gardée quand le libellé désigne un groupe (C11).
-- **Ailleurs, la compilation est `partielle`.** Une coordination dont la fonction n'est pas reconnue donne une
+- **Ailleurs, la compilation est `partielle`** (sauf la rencontre, A3, ci-dessous, quand elle sera réalisée). Une coordination dont la fonction n'est pas reconnue donne une
   compilation `partielle`, jamais exploitable, avec la raison `coordination_non_resolue` (ou `groupe_lu_comme_union`
   pour C11). C'est le cas de la coprésence (« Scylla and Charybdis »), de l'objet composé (« flint and steel »), du thème
   (« Christ and prayer »), de la possession (« Mercury and his children »), d'une portée de « or » (« four or six
@@ -113,17 +118,30 @@ ci-dessous remplace cette parenthèse. L'ancien texte reste dans le tableau, mar
 - **A3, la rencontre (décision F-6 (a) du 15/12), à réaliser.** Le cas visé est une coordination ambiguë dont les lectures
   admissibles sont toutes dans le périmètre {énumération, alternative, coprésence, paire}. On peut alors compiler une
   suffisante renforcée, qui implique chacune de ces lectures (la rencontre, lemme L3 de l'étude de récupération du
-  chantier A). Elle remplace l'indice (d3) de C1, « l'autre langue énumère aussi » (F-6, (d3) (c)). C'est une requête
-  renforcée, pas une union (bilan, F-6 : la rencontre regagne une part de C1 « en requêtes renforcées »). Elle a quatre
-  conditions :
+  chantier A). Elle remplace l'indice (d3) de C1, « l'autre langue énumère aussi » (F-6, (d3) (c)). C'est en général une
+  requête renforcée, pas une union (bilan, F-6 : la rencontre regagne une part de C1 « en requêtes renforcées ») ; si
+  toutes les lectures admissibles sont des unions (énumération, alternative), la rencontre est l'union elle-même. Pour
+  la coprésence, elle a en pratique la forme d'une conjonction, restreinte et établie usage par usage : ce n'est pas la
+  « règle générale de conjonction » écartée ci-dessus. *(Lecture de l'orchestrateur, à confirmer par la propriétaire :
+  A3 est une suffisante renforcée distincte de l'union. Le texte de la décision F-12, « l'union seulement pour les
+  énumérations reconnues (A3) », peut aussi se lire « reconnues par A3 ». La lecture retenue s'appuie sur le bilan, F-6
+  (« en requêtes renforcées »), et sur F-28.Q1 (a) ; elle est inscrite aux questions ouvertes du registre, F-12.lecture.)*
+  Elle a cinq conditions :
   - elle ne devient pas une solution générale aux coordinations ambiguës (réserve de F-6) ;
   - pour chaque usage, son implication vers toutes les lectures admissibles est établie, documentée et revue (F-6,
     F-28.Q1 (a)) ;
   - c'est une règle de récupération, sous le cadre de F-4 (a) ;
   - elle porte la note `renforcee(Regle)` et reste au plus `etablissable` jusqu'à la qualification indépendante
-    (F-28.Q1).
+    (F-28.Q1) ;
+  - **condition de sûreté posée par le bilan (F-6) :** elle n'est sûre que si l'exclusion du thème, de l'objet composé et
+    de la possession est complète, ce que le banc doit mesurer en premier. C'est cette exclusion qui garantit que les
+    lectures admissibles sont bien dans le périmètre {énumération, alternative, coprésence, paire}.
 
-  Au 15/12, la rencontre n'est pas implémentée, et le critère (d3) est encore dans le code (`fidelite.pl`, C1 (d3)).
+  Au 15/12, la rencontre n'est pas implémentée, et le critère (d3) est encore dans le code (`fidelite.pl`, C1 (d3) : écart
+  déclaré ci-dessus, 208 unions dont 41B2).
+
+  **Renvoi.** La ligne « alternative » du § 3.3 (« or », « and/or », sans condition) reste en contradiction avec C1 : elle
+  n'est pas révisée par la décision F-12 et reste à traiter (registre, F-12, contradictions relevées).
 
 ### 3.3 Les parenthèses et les connecteurs se classent, ils ne se jettent pas
 
