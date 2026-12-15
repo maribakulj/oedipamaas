@@ -1,0 +1,169 @@
+{
+ "population_echantillonnable": 39520,
+ "taille_echantillon": 600,
+ "positifs_connus": 101,
+ "detecteurs": {
+  "D1_chiffres": {
+   "positifs_signales": 0,
+   "positifs_applicables": 0,
+   "rappel_sur_connus": 0.0,
+   "rappel_ic95": [
+    0,
+    0.037
+   ],
+   "echantillon_signales": 2,
+   "echantillon_applicables": 18,
+   "taux_signalement_echantillon": 0.003,
+   "taux_ic95": [
+    0.001,
+    0.012
+   ]
+  },
+  "D2_types": {
+   "positifs_signales": 27,
+   "positifs_applicables": 37,
+   "rappel_sur_connus": 0.267,
+   "rappel_ic95": [
+    0.191,
+    0.361
+   ],
+   "echantillon_signales": 0,
+   "echantillon_applicables": 137,
+   "taux_signalement_echantillon": 0.0,
+   "taux_ic95": [
+    0,
+    0.006
+   ]
+  },
+  "D3_noms": {
+   "positifs_signales": 77,
+   "positifs_applicables": 100,
+   "rappel_sur_connus": 0.762,
+   "rappel_ic95": [
+    0.671,
+    0.835
+   ],
+   "echantillon_signales": 109,
+   "echantillon_applicables": 400,
+   "taux_signalement_echantillon": 0.182,
+   "taux_ic95": [
+    0.153,
+    0.215
+   ]
+  },
+  "D4_lexique": {
+   "positifs_signales": 22,
+   "positifs_applicables": 47,
+   "rappel_sur_connus": 0.218,
+   "rappel_ic95": [
+    0.148,
+    0.308
+   ],
+   "echantillon_signales": 25,
+   "echantillon_applicables": 507,
+   "taux_signalement_echantillon": 0.042,
+   "taux_ic95": [
+    0.028,
+    0.061
+   ]
+  },
+  "D5_motscles": {
+   "positifs_signales": 74,
+   "positifs_applicables": 77,
+   "rappel_sur_connus": 0.733,
+   "rappel_ic95": [
+    0.639,
+    0.809
+   ],
+   "echantillon_signales": 42,
+   "echantillon_applicables": 500,
+   "taux_signalement_echantillon": 0.07,
+   "taux_ic95": [
+    0.052,
+    0.093
+   ]
+  },
+  "UNION": {
+   "positifs_signales": 99,
+   "positifs_applicables": 101,
+   "rappel_sur_connus": 0.98,
+   "rappel_ic95": [
+    0.931,
+    0.995
+   ],
+   "echantillon_signales": 162,
+   "echantillon_applicables": 593,
+   "taux_signalement_echantillon": 0.27,
+   "taux_ic95": [
+    0.236,
+    0.307
+   ]
+  },
+  "ET_D3_D5": {
+   "positifs_signales": 56,
+   "positifs_applicables": 101,
+   "rappel_sur_connus": 0.554,
+   "rappel_ic95": [
+    0.457,
+    0.648
+   ],
+   "echantillon_signales": 2,
+   "echantillon_applicables": 593,
+   "taux_signalement_echantillon": 0.003,
+   "taux_ic95": [
+    0.001,
+    0.012
+   ]
+  },
+  "VOTE2": {
+   "positifs_signales": 78,
+   "positifs_applicables": 101,
+   "rappel_sur_connus": 0.772,
+   "rappel_ic95": [
+    0.681,
+    0.843
+   ],
+   "echantillon_signales": 16,
+   "echantillon_applicables": 593,
+   "taux_signalement_echantillon": 0.027,
+   "taux_ic95": [
+    0.016,
+    0.043
+   ]
+  },
+  "VOTE3": {
+   "positifs_signales": 23,
+   "positifs_applicables": 101,
+   "rappel_sur_connus": 0.228,
+   "rappel_ic95": [
+    0.157,
+    0.319
+   ],
+   "echantillon_signales": 0,
+   "echantillon_applicables": 593,
+   "taux_signalement_echantillon": 0.0,
+   "taux_ic95": [
+    0,
+    0.006
+   ]
+  }
+ },
+ "rappel_par_famille": {
+  "F-DECALAGE-95B-RACINES": [
+   49,
+   49
+  ],
+  "F-DECALAGE-BLOC-FR": [
+   30,
+   30
+  ],
+  "F-LETTRE-DOUBLEE-FR-IDENTIQUE": [
+   17,
+   17
+  ],
+  "isole": [
+   3,
+   5
+  ]
+ }
+}

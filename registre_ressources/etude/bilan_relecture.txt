@@ -1,0 +1,34 @@
+signale 50 {'E': 43, 'N': 7, 'R': 0, '?': 0}
+non_signale 80 {'E': 72, 'N': 8, 'R': 0, '?': 0}
+
+PPV estimée = rappel*p / (rappel*p + taux_ech*(1-p)) ; p = prévalence supposée de défauts mécaniques de même type que les cas connus
+p = 0.001
+  D1_chiffres  rappel 0.000 taux 0.003 PPV 0.000
+  D2_types     rappel 0.267 taux 0.000 PPV 1.000
+  D3_noms      rappel 0.762 taux 0.182 PPV 0.004
+  D4_lexique   rappel 0.218 taux 0.042 PPV 0.005
+  D5_motscles  rappel 0.733 taux 0.070 PPV 0.010
+  UNION        rappel 0.980 taux 0.270 PPV 0.004
+  ET_D3_D5     rappel 0.554 taux 0.003 PPV 0.156
+  VOTE2        rappel 0.772 taux 0.027 PPV 0.028
+  VOTE3        rappel 0.228 taux 0.000 PPV 1.000
+p = 0.003
+  D1_chiffres  rappel 0.000 taux 0.003 PPV 0.000
+  D2_types     rappel 0.267 taux 0.000 PPV 1.000
+  D3_noms      rappel 0.762 taux 0.182 PPV 0.012
+  D4_lexique   rappel 0.218 taux 0.042 PPV 0.015
+  D5_motscles  rappel 0.733 taux 0.070 PPV 0.031
+  UNION        rappel 0.980 taux 0.270 PPV 0.011
+  ET_D3_D5     rappel 0.554 taux 0.003 PPV 0.357
+  VOTE2        rappel 0.772 taux 0.027 PPV 0.079
+  VOTE3        rappel 0.228 taux 0.000 PPV 1.000
+p = 0.01
+  D1_chiffres  rappel 0.000 taux 0.003 PPV 0.000
+  D2_types     rappel 0.267 taux 0.000 PPV 1.000
+  D3_noms      rappel 0.762 taux 0.182 PPV 0.041
+  D4_lexique   rappel 0.218 taux 0.042 PPV 0.050
+  D5_motscles  rappel 0.733 taux 0.070 PPV 0.096
+  UNION        rappel 0.980 taux 0.270 PPV 0.035
+  ET_D3_D5     rappel 0.554 taux 0.003 PPV 0.651
+  VOTE2        rappel 0.772 taux 0.027 PPV 0.224
+  VOTE3        rappel 0.228 taux 0.000 PPV 1.000

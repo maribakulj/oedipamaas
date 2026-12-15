@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "registre_ressources/schema.json",
+  "title": "Entrée du registre des errata et anomalies des ressources Iconclass (registre.jsonl, une entrée par ligne)",
+  "description": "Chaque entrée décrit une anomalie. Elle ne contient AUCUNE correction : les corrections proposées sont dans corrections_proposees.jsonl (schema_corrections.json), qui référence l'entrée par son id. Les textes originaux sont copiés des fichiers de la ressource, avec le fichier (relatif à /home/user/donnees/) et le numéro de ligne (1 = première ligne).",
+  "type": "object",
+  "required": ["id", "notation", "langues", "categorie", "textes_originaux", "constat", "critere_de_decision", "verification", "effet_traitements", "provenance", "correction_proposable", "version_introduite"],
+  "additionalProperties": false,
+  "properties": {
+    "id": {"type": "string", "pattern": "^RES-[0-9]{4}$", "description": "Identifiant stable ; jamais réutilisé, jamais renuméroté."},
+    "notation": {"type": "string", "minLength": 1, "description": "Notation Iconclass ou clé du fichier de libellés concernée (recopiée telle quelle)."},
+    "notations_liees": {"type": "array", "items": {"type": "string"}},
+    "langues": {"type": "array", "minItems": 1, "items": {"type": "string", "enum": ["cz", "de", "en", "es", "fi", "fr", "hu", "it", "jp", "nl", "pl", "pt", "zh"]}, "description": "Langues dont le libellé est défectueux ou divergent."},
+    "categorie": {"type": "string", "enum": ["erreur_confirmee", "anomalie_suspectee", "erreur_de_langue", "divergence_semantique", "erreur_de_traduction", "ambiguite_du_referentiel"]},
+    "famille": {"type": ["string", "null"], "description": "Famille d'anomalies partageant un mécanisme (F-...), ou null."},
+    "textes_originaux": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/texte"}},
+    "autres_langues": {"type": "object", "description": "Libellés des autres langues (même commit), à titre de comparaison ; non exhaustif.", "additionalProperties": {"type": "object", "required": ["texte", "fichier", "ligne"], "properties": {"texte": {"type": "string"}, "fichier": {"type": "string"}, "ligne": {"type": "integer", "minimum": 1}}, "additionalProperties": false}},
+    "mots_cles": {"type": "object", "description": "Mots-clés kw (fr : kw/fr de la ressource ; en : iconclass-data/kw/en, même commit) de la notation, 40 au plus par langue ; sert à voir si le défaut du libellé se propage aux mots-clés.", "additionalProperties": {"type": "array", "items": {"type": "object", "required": ["valeur", "fichier", "ligne"], "properties": {"valeur": {"type": "string"}, "fichier": {"type": "string"}, "ligne": {"type": "integer", "minimum": 1}}, "additionalProperties": false}}},
+    "constat": {"type": "string", "minLength": 1, "description": "Ce que montrent les textes (faits)."},
+    "critere_de_decision": {"type": "string", "minLength": 1, "description": "Pourquoi cette catégorie plutôt qu'une autre (voir LISEZMOI.md, arbre de décision)."},
+    "verification": {"$ref": "#/$defs/verification"},
+    "verification_anterieure": {"type": "object", "description": "Vérification ou signalement antérieur cité par les errata, distinct de la vérification du registre.", "required": ["par", "date", "ref"], "properties": {"par": {"type": "string"}, "date": {"type": "string"}, "ref": {"type": "string"}, "statut": {"type": "string"}}, "additionalProperties": false},
+    "effet_traitements": {"type": "string", "minLength": 1, "description": "Effet sur nos traitements (adjudication, chargeurs, indexation) ; distingue ce qui est décidé (errata) de ce qui est extrapolé."},
+    "provenance": {"type": "array", "minItems": 1, "items": {"type": "object", "required": ["type", "ref"], "properties": {"type": {"type": "string", "enum": ["erratum", "releve_chantier_B", "arbitre", "annotateur", "releve_chercheur"]}, "ref": {"type": "string"}, "chemin": {"type": "string"}}, "additionalProperties": false}},
+    "correction_proposable": {"type": "string", "enum": ["oui", "non", "a_etudier"], "description": "Indication seule ; la correction éventuelle est dans corrections_proposees.jsonl."},
+    "note_correction": {"type": "string", "description": "Pourquoi aucune correction n'est proposée, le cas échéant (ne contient pas de correction)."},
+    "version_introduite": {"type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"}
+  },
+  "$defs": {
+    "texte": {
+      "type": "object",
+      "required": ["langue", "notation", "texte", "fichier", "ligne", "role"],
+      "additionalProperties": false,
+      "properties": {
+        "langue": {"type": "string", "enum": ["cz", "de", "en", "es", "fi", "fr", "hu", "it", "jp", "nl", "pl", "pt", "zh"]},
+        "notation": {"type": "string"},
+        "texte": {"type": "string", "description": "Libellé exact (après le premier « | » de la ligne), sans fin de ligne."},
+        "fichier": {"type": "string", "description": "Chemin relatif à /home/user/donnees/."},
+        "ligne": {"type": "integer", "minimum": 1},
+        "role": {"type": "string", "enum": ["concerne", "reference", "contexte"], "description": "concerne = texte défectueux ou divergent ; reference = texte de comparaison ; contexte = texte d'appui à la preuve."}
+      }
+    },
+    "verification": {
+      "type": "object",
+      "required": ["statut", "par", "date", "methode", "resultat"],
+      "additionalProperties": false,
+      "properties": {
+        "statut": {"type": "string", "enum": ["verifiee", "non_verifiee"], "description": "verifiee : le constat a été contrôlé dans les textes par la personne ou l'agent indiqué ; non_verifiee : signalé seulement (détection automatique ou signalement non relu)."},
+        "par": {"type": "string"},
+        "date": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"},
+        "methode": {"type": "string"},
+        "resultat": {"type": "string"}
+      }
+    }
+  }
+}

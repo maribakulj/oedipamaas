@@ -1,0 +1,131 @@
+notation	statut_detection	D1_chiffres	D2_types	D3_noms	D4_lexique	D5_motscles
+71H1641	signale	None	None	False	False	True
+46E71	non_signale	None	None	None	False	False
+11H(ZENOBIUS)37	non_signale	None	False	False	False	False
+11H(LONGINUS)4	non_signale	None	None	False	False	None
+92LL412	non_signale	None	False	None	False	False
+73EE161	non_signale	None	None	False	False	False
+95A(ICARIUS)68	non_signale	None	None	False	False	False
+31AA262	signale	None	None	None	True	None
+11H(LEO THE GREAT)69	signale	None	None	True	False	False
+11HH(CATHERINE OF SIENA)	signale	None	False	True	False	False
+45A232	non_signale	None	None	False	False	False
+98B(CURIATII)9	non_signale	None	None	False	False	False
+11Q7321	non_signale	None	None	None	False	False
+11G181	signale	None	None	True	False	False
+11H(BARNABAS)6	non_signale	None	None	False	False	None
+95B(MYRRHA)212	non_signale	None	None	False	False	False
+73C9391	signale	None	None	True	False	False
+31AA458	non_signale	None	None	None	False	None
+48C62	non_signale	None	None	None	None	False
+92C152	signale	False	None	True	False	False
+98B(SCIPIO AFRICANUS MAJOR)41	signale	None	None	True	False	False
+11H(MAURICE)12	signale	None	False	True	False	False
+91E65	non_signale	None	False	False	False	None
+31B811	signale	None	None	None	False	True
+12B621	signale	None	None	True	False	False
+94B16	signale	None	None	True	False	None
+11D3	signale	None	None	True	None	False
+11HH(LUCY)82	signale	None	False	True	False	False
+95B(INO)7	non_signale	None	False	False	False	False
+96B184	non_signale	None	None	False	False	False
+11C16	signale	None	None	True	False	False
+71K2722	signale	None	None	True	False	False
+98B(TUBERTUS, A.P.)69	non_signale	None	False	False	False	False
+12L13(THOR)78	signale	None	False	True	False	False
+12H43	non_signale	None	None	False	False	False
+41C242	signale	None	None	None	None	True
+71D1811	signale	None	None	False	False	True
+92K139	non_signale	None	False	False	False	False
+31A27121	non_signale	None	None	None	None	False
+73F252141	signale	None	None	False	False	True
+11H(FRIDOLIN)83	non_signale	None	False	False	False	False
+11G18	signale	None	None	True	None	False
+98B(DUILIUS, C.)1	non_signale	None	False	False	False	False
+45B8	non_signale	None	None	None	False	None
+11H(ZENOBIUS)119	non_signale	None	False	False	False	False
+94I341	non_signale	False	None	False	False	False
+11HH(CHRISTINA)31	non_signale	None	False	False	False	False
+45I62	signale	None	None	None	True	True
+11HH(VERONICA)35	non_signale	None	None	False	False	False
+11HH(LIDWYNA)69	signale	None	None	True	False	False
+31D31	non_signale	False	None	None	None	None
+82AA(COSTANZA)	non_signale	None	None	None	None	False
+48C737(RUMBLING-POT)	signale	None	None	None	False	True
+98B(DIOGENES)9	non_signale	None	None	False	False	False
+11H(IVO)	signale	None	False	True	False	False
+12C13(...)7	signale	None	None	True	False	False
+92C251	non_signale	None	None	False	False	False
+42A421	signale	None	None	None	True	None
+25FF241	non_signale	None	None	None	None	False
+11HH(LIDWYNA)31	signale	None	False	True	False	False
+96A1878	non_signale	None	False	False	None	False
+11H(THOMAS OF VILLANUEVA)119	non_signale	None	False	False	False	False
+47I4242	non_signale	None	None	None	None	False
+23G612	signale	None	None	True	False	False
+71R3142	non_signale	None	None	None	False	False
+97F2	non_signale	False	None	False	False	False
+46C16822	non_signale	None	None	None	False	False
+71O7435	signale	None	None	True	False	False
+11H(DOMINIC)4	non_signale	None	None	False	False	None
+11H(REMIGIUS)13	non_signale	None	False	False	False	False
+11H(HERMAN JOSEPH)36	non_signale	None	None	False	False	False
+98B(MARIUS, C.)51	non_signale	None	None	False	False	False
+33CC53	signale	None	None	None	False	True
+43C21212	non_signale	None	None	None	None	False
+73C1334	non_signale	None	None	False	False	False
+98B(PAPINIANUS)9	non_signale	None	None	False	False	False
+46A3211	signale	None	None	True	False	False
+47I125	signale	None	None	None	False	True
+71C1211	non_signale	None	None	None	None	None
+12K212	signale	None	None	True	False	False
+11H(SIMON STOCK)119	non_signale	None	None	False	False	False
+23D613	signale	None	None	True	False	False
+98B(ARISTOTLE)2	signale	None	False	True	False	False
+11H(LOUIS IX)34	non_signale	None	False	False	False	False
+71A722	signale	None	None	False	False	True
+11H(ELOI)42	signale	None	None	False	False	True
+11H(ALOYSIUS GONZAGA)0	non_signale	None	False	False	False	False
+95B(CANACE)7	non_signale	None	False	False	False	False
+71Z52	non_signale	False	None	False	False	False
+12A44222	non_signale	None	None	False	False	False
+92C368	non_signale	None	None	False	False	False
+73G341	non_signale	None	None	None	False	False
+71O713	signale	None	None	True	False	False
+49MM321	non_signale	None	None	None	False	None
+56DD2	non_signale	None	None	False	False	False
+92B2123	signale	None	None	False	True	False
+51EE4	non_signale	None	None	None	None	False
+98B(DEMOSTHENES)68	non_signale	None	None	False	False	False
+41C7111	non_signale	None	None	None	None	False
+71R3244	non_signale	None	None	False	False	False
+11H(WILLIAM OF MALEVAL)12	non_signale	None	None	False	False	False
+11F111(STELLA MARIS)	non_signale	None	None	False	False	False
+25F37(PURPLE WATER-HEN)	signale	None	None	None	True	True
+71T551	non_signale	None	None	False	False	False
+71W721	non_signale	None	None	False	False	False
+45G122	non_signale	None	None	None	None	False
+98B(DEMOCRITUS)68	non_signale	None	None	False	False	False
+11H(EWALD)1	non_signale	None	None	False	False	None
+33A13	signale	None	None	None	None	True
+11H(HOLY INNOCENTS)5	non_signale	None	None	False	False	False
+11H(DOMINIC)8	signale	None	False	True	False	False
+98	non_signale	None	None	None	None	False
+12L13(ODIN)	non_signale	None	None	None	False	False
+11I62(ADAM)12	non_signale	None	None	None	False	False
+11I62(ABSALOM)1	signale	None	None	False	False	True
+42AA552	non_signale	None	None	None	False	None
+98B(DAMON)8	non_signale	None	None	False	False	False
+71T32	non_signale	None	None	False	False	False
+71T572	non_signale	None	None	False	False	False
+11HH(BRIDGET)35	signale	None	None	True	False	False
+12E91(...)	signale	None	None	True	False	None
+11FF4424	signale	None	None	True	False	True
+73F2223	signale	None	None	False	False	True
+11N32	signale	None	None	True	False	False
+31AA5334	non_signale	None	None	None	False	None
+94A333	non_signale	None	None	False	False	False
+11HH(CAPITAL VIRGINS, FOUR)	non_signale	None	None	False	False	False
+71C214	signale	None	None	True	False	False
+98C(CLOELIA)51	non_signale	None	None	False	False	False
+11HH(ROSALIA)5	non_signale	None	False	False	False	False
