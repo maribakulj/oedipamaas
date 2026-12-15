@@ -517,6 +517,10 @@ Pour une assertion niée N de mot W' (langue LT), qui touche l'atome A de type T
   interruption (un test interrompt puis recalcule et compare) ; (c) un calcul interrompu ne rend `etablie` que pour une
   solution sans hypothèse, entièrement certifiée, et jamais `etablie_sous_hypotheses` (D32) ; (d) le vérificateur n'est
   jamais interrompu par le délai doux.
+- **La condition nécessaire compilée** (INV-NEC, décision de la propriétaire du 15/12 ; `docs/FONDEMENTS_SEMANTIQUES.md`,
+  § 2.8 ; `docs/INTEGRATION_NOYAU.md`, § 8). Le noyau calcule Q_n comme toute requête, avec le même tableau de statuts.
+  Un statut `ecartee` de Q_n écarte des substitutions de Q_n, pour ces référents ; il ne dit rien de la notation. Aucun
+  statut de code n'est calculé à partir de Q_n, et sa non-satisfaction ne retire la notation ni de l'examen, ni des codes.
 
 ## 4. La preuve 0.4
 
@@ -691,6 +695,12 @@ convention reste identifiable). Exploitabilité inchangée : un `conditionnel` n
 Champ facultatif : `versions.reglages.index_perime` (chaîne non vide), présent seulement quand la commande a servi, par la dérogation
 `OEDIPAMAAS_INDEX_PERIME=accepter`, une chaîne de la base (libelles_lus, definitions_index, requetes_index) que le code chargé n'a pas produite (la chaîne dit quels maillons et pourquoi) ; absent
 sinon. Un client qui ne le connaît pas l'ignore (champ ajouté : version mineure). Voir `docs/INSTALLATION.md`.
+
+Champ facultatif, des versions 1.1 et suivantes du protocole (1.1 et 1.2) : `versions.preference` (`{politique, version, index}`), la politique de préférence entre preuves admissibles qui a
+rangé les candidats de même coût (option `--preference`, défaut `historique`) ; `index` est `null` sous `historique`, sinon l'identité
+de l'index des rangs de sens (fichier, sha256, définition, empreinte du code, convention de nœuds, ressources, paramètres, et
+`perime` sous la dérogation). Il n'entre pas dans la preuve (`preuve/6` garde ses quatre versions). Voir
+`docs/POLITIQUE_PREFERENCE.md`, § 5 et § 13.
 
 Version 1.2 : la sortie ajoute par code un classement de présentation, `usage` (certifié, à appui lexical direct, exploratoire, hors
 usage), et par preuve `appui_lexical`, sans changer aucun champ ci-dessus ; voir `docs/USAGES_SORTIE.md` et `docs/INTEGRATION_NOYAU.md`, § 3.

@@ -17,7 +17,8 @@
     n'a d'identifiant stable ; tous sont comptés et rapportés comme hors de l'extraction, avec leur raison.
 
     Les messages de syntaxe de la bibliothèque Turtle sont des erreurs rattachées au fichier (flux.pl).  */
-:- module(importer_dbnary, [ importer_dbnary/4 ]).    % +Cfg, +ClesCibles, +DossierIntermediaires, -Termes
+:- module(importer_dbnary, [ importer_dbnary/4,         % +Cfg, +ClesCibles, +DossierIntermediaires, -Termes
+                             traductions_fr_en/4 ]).    % +Cfg, +DossierIntermediaires, :Pred, -Version
 :- use_module(library(semweb/turtle)).
 :- use_module(library(lists)).
 :- use_module(library(apply)).
@@ -29,6 +30,7 @@
 :- use_module(format_k).
 
 :- dynamic cible/1, lime_val/2, tr_sens_trouve/2, toutes_les_entrees/0.
+:- meta_predicate traductions_fr_en(+, +, 4, -).
 
 iri(rdf_type,   'http://www.w3.org/1999/02/22-rdf-syntax-ns#type').
 iri(label,      'http://www.w3.org/2000/01/rdf-schema#label').
@@ -300,3 +302,49 @@ j_trad(_, Trads, Ents) :-
 j_sens(Tr, _, Sens) :-
     findall(S, member(tr_sens(S), Sens), Ss0), sort(Ss0, Ss),
     assertz(tr_sens_trouve(Tr, Ss)).
+
+% --- les traductions vers l'anglais, entrée par entrée (l'index des rangs de sens : docs/POLITIQUE_PREFERENCE.md, § 7.7) --------------------------
+%!  traductions_fr_en(+Cfg, +Interm, :Pred, -Version)
+%   Les mêmes lectures que importer_dbnary/4 (le fichier ontolex en flux, le fichier lime pour la version du dump, les mêmes motifs
+%   déclarés, la même jointure triée traduction -> entrée), pour TOUTES les entrées françaises (comme `config(dbnary_entrees, toutes)`), sans
+%   le lien de sens ni aucun terme de K. Pour chaque traduction vers l'anglais rattachée à une entrée d'étiquette Lab :
+%       call(Pred, Lab, Cat, DbCat, Forme)
+%   Cat : la partie du discours lexinfo de l'entrée (noun, properNoun, verb, adjective, adverb, inconnue…), DbCat : celle de DBnary
+%   (« -nom- »…), Forme : la forme anglaise écrite de la traduction, telle quelle ; l'ordre des appels est celui de la fusion triée.
+%   Une entrée à plusieurs étiquettes donne un appel par étiquette. Version : la version déclarée du dump, vérifiée contre le fichier lime.
+%   Interm : un dossier existant, pour les intermédiaires triés (effacés à la fin). Une forme blanche n'est jamais transmise (INV-E2 : comptée,
+%   dbnary_formes_vides). Les empreintes des fichiers lus sont dans fichiers_lus/1, les comptes dans comptes/1.
+traductions_fr_en(Cfg, Interm, Pred, Version) :-
+    cfg_typee(Cfg, dbnary_dossier, atom, Dossier),
+    cfg_typee(Cfg, dbnary_version, atom, Version),
+    cfg_typee(Cfg, dbnary_telechargement, atom, Date),
+    cfg_typee(Cfg, dbnary_ontolex, atom, FOnto),
+    cfg_typee(Cfg, dbnary_lime, atom, FLime),
+    must_be(atom, Interm),
+    retractall(cible(_)), retractall(lime_val(_, _)), retractall(tr_sens_trouve(_, _)), retractall(toutes_les_entrees),
+    assertz(toutes_les_entrees),
+    directory_file_path(Dossier, FOnto, POnto),
+    directory_file_path(Dossier, FLime, PLime),
+    directory_file_path(Interm, 'dbnary_ent.brut', IEnt), directory_file_path(Interm, 'dbnary_trad.brut', ITrad),
+    directory_file_path(Interm, 'dbnary_ent.trie', TEnt), directory_file_path(Interm, 'dbnary_trad.trie', TTrad),
+    open(IEnt, write, SEnt, [encoding(utf8)]), open(ITrad, write, STrad, [encoding(utf8)]),
+    nb_setval(db_ent, SEnt), nb_setval(db_trad, STrad),
+    call_cleanup(( lire_flux(bz2(POnto), [], turtle(ontolex, POnto)),
+                   lire_flux(bz2(PLime), [], turtle(lime, PLime)) ),
+                 ( close(SEnt), close(STrad) )),
+    motifs_declares(Version, _),
+    version_dump(Version, Date, _),
+    maplist(trier_intermediaire, [IEnt, ITrad], [TEnt, TTrad]),
+    joindre(TTrad, TEnt, interm-interm, importer_dbnary:j_etiquettes(Pred)),
+    retractall(toutes_les_entrees), retractall(lime_val(_, _)),
+    maplist(delete_file, [TEnt, TTrad]).
+
+% traductions (clé : entrée traduite) contre entrées (clé : l'IRI de l'entrée) : un appel par étiquette de l'entrée et par traduction
+:- meta_predicate j_etiquettes(4, +, +, +).
+j_etiquettes(Pred, _, Trads, Ents) :-
+    forall(( member(trad(_, _, F, _), Trads), member(E, Ents), etiquette_de_l_entree(E, Lab, Cat, DbCat) ),
+           (   forme_blanche(F) -> compter(dbnary_formes_vides)
+           ;   compter(dbnary_traductions_en_transmises), call(Pred, Lab, Cat, DbCat, F)
+           )).
+etiquette_de_l_entree(ent(_, Lab, Cat, DbCat, _), Lab, Cat, DbCat).
+etiquette_de_l_entree(ent(_, Lab, Cat, DbCat, _, _), Lab, Cat, DbCat).

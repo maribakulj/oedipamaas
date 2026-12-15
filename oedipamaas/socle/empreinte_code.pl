@@ -65,8 +65,11 @@
 % les maillons de la chaîne, dans l'ordre : chacun a pour entrées celles des précédents
 chaine_de_la_base([libelles_lus, definitions_index, requetes_index]).
 
+% rangs_sens (l'index des rangs de sens, outils/preference/construire_rangs.pl ; docs/POLITIQUE_PREFERENCE.md, § 7.7) porte la même
+% empreinte, mais il n'est PAS un maillon de la chaîne : il n'est contrôlé que par la politique qui le demande (preference.pl), jamais
+% par controler_chaine/3
 fichier_empreinte_produit(Base, Produit, F) :-
-    must_be(oneof([libelles_lus, definitions_index, requetes_index]), Produit),
+    must_be(oneof([libelles_lus, definitions_index, requetes_index, rangs_sens]), Produit),
     atom_concat(Produit, '.code.empreinte', N), directory_file_path(Base, N, F).
 
 fichier_du_produit(Base, Produit, F) :- atom_concat(Produit, '.pl', N), directory_file_path(Base, N, F).
