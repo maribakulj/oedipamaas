@@ -2,6 +2,10 @@
 
 Règles : voir LISEZMOI.md, § 10 (semver ; un id n'est jamais réutilisé ; tout changement de catégorie, de statut ou de texte est consigné ici).
 
+## 1.0.1 : 15/12/2026 : licence
+
+- Le registre est placé sous CC0 1.0 Universal, comme la ressource Iconclass (décision de la propriétaire du 15/12). Ajout du fichier `LICENSE`. Aucune entrée modifiée ; `registre.jsonl` et `corrections_proposees.jsonl` sont inchangés.
+
 ## 1.0.0 : 15/12/2026 : constitution
 
 - Création : 139 entrées (`registre.jsonl`), 87 corrections proposées non appliquées (`corrections_proposees.jsonl`), schémas, scripts, étude de faisabilité.
