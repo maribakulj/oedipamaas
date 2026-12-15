@@ -360,3 +360,146 @@ Les autres témoins du § 7 et du § 7.1 sont inchangés (écart connu : 11D3279
   des tests ne dépendait de l'échec silencieux (`outils/` : `construire.pl` et `lire_libelles.pl` chargent la morphologie après WordNet, `compiler_definitions.pl`, `sites_c3.pl`,
   `mesurer_moteur.pl` passent par `charger_base` ; `mesure.pl` ne lit que l'index). L'index n'est pas recompilé : sur 200 notations (une ligne sur 406 de l'index),
   `compiler/3` avant et après le retrait rend des sorties identiques (`scripts/echantillon200.pl`, `ech_avant.txt`, `ech_apres.txt`).
+
+## 8. C14 : défaut de la ressource (`defaut_de_ressource(Id)`, 15/12)
+
+Rôle : ingénieur Prolog. Numéro : C14, parce que C10 à C13 sont déjà pris par les raisons du § 6 (`possessif_non_lie`, etc.) ;
+la raison, elle, est nommée `defaut_de_ressource(Id)`. Application de la décision de la propriétaire : « signaler explicitement
+comme partielles les compilations dont une perte sémantique est démontrée » ; « ne supprime pas arbitrairement une ressource
+entière si le défaut peut être localisé » ; les données originales restent inchangées, aucune correction de libellé n'est appliquée.
+
+**Critère (écrit, déterministe).** Le registre des défauts de la ressource Iconclass (`/home/user/donnees/registre_ressources/`,
+`registre.jsonl`, version 1.0.1, CC0 1.0 comme Iconclass) donne des lignes (notation, langue) dont le libellé est un défaut établi :
+libellé d'une autre notation (décalage de deux rangs des 49 racines `95B(NOM)` et de quelques blocs), libellé écrit dans une autre
+langue, traduction fautive, clé écrite deux fois. Une compilation qui serait `compilee` pour une ligne (notation, langue) qui a un
+`defaut_ressource/4` devient `partielle`, avec une raison `defaut_de_ressource(Id)` par entrée du registre (`Id` : RES-0001…). Seules
+des `compilee` changent ; une compilation déjà `partielle`, non prise en charge ou invalide est inchangée (statut, requêtes, raisons) ;
+la requête, le type et la famille de la compilation changée ne bougent pas ; aucune requête n'est modifiée.
+
+**Entrée.** `outils/requetes/defauts_ressource.pl REGISTRE.jsonl BASE [--version=V]` (Prolog, `library(json)`, aucune dépendance
+nouvelle) écrit `BASE/defauts_ressource.pl` (module `defauts_ressource`) : `version_registre(Version, Sha256DuJsonl)`,
+`defaut_ressource(Notation, Langue, Id, Categorie)`, `defaut_ecarte(Id, Notation, Langue, Motif)`, `bilan_registre/1`. La version vient
+de l'option ou du fichier `VERSION` à côté du registre (sinon erreur). Sont retenues :
+- les catégories `erreur_confirmee`, `erreur_de_langue`, `erreur_de_traduction` ; les `anomalie_suspectee`, `ambiguite_du_referentiel`
+  et `divergence_semantique` ne sont pas des défauts établis : exclues et comptées (version 1.0.1 : 17 + 3 + 1 sur 139 entrées) ;
+- les langues de `langues` (code de l'énumération du schéma, en minuscules, sinon erreur) dont le texte original défectueux (textes_originaux
+  de rôle `concerne`, de la langue et de la notation de l'entrée) est le libellé (dossier `txt/`), pas un mot clé (`kw/`) ; si une entrée a
+  des textes `txt/` et `kw/` dans la même langue, seuls les `txt/` comptent. Sinon l'entrée n'est pas devinée : elle est écartée et listée avec
+  un motif (`doublon_identique`, `mot_cle_seulement`, `texte_absent`, `fichier_inconnu`) ;
+- **les clés écrites deux fois avec deux textes différents sont retenues** (RES-0119 25G3(ORANGE-TREE) fr, RES-0120 48A7211 fr, RES-0125
+  83(SHAKESPEARE, Othello, Act 4, scene 1) en) : le chargeur fusionne les deux libellés dans `libelles_lus.pl` (25G3(ORANGE-TREE) fr :
+  l. 100721 à 100724 ; 48A7211 fr : l. 112957 à 112960, dont la suffisante contient `spectacle`, `air`, `plein`). Le libellé lu est contaminé :
+  écarter ces entrées supposait le chargeur correct (décision de l'orchestrateur, option conservatrice). Seuls les doublons de texte identique
+  (RES-0121 49G359 fr, RES-0122 49G359(...) fr) restent écartés : le libellé n'est pas fautif ;
+- résultat (version 1.0.1) : 117 `defaut_ressource` (fr 116, de 1, en 1), 2 écartés. La langue `de` n'est pas compilée : sans effet sur l'index.
+Le fichier produit déclare `defaut_ressource/4` et `defaut_ecarte/4` dynamiques (un prédicat exporté sans clause se charge sans message). Un registre sans aucun défaut établi, une ligne JSON illisible ou suivie d'octets après l'objet, un champ manquant, une langue hors du
+schéma, un identifiant en double sont des erreurs. Le registre n'est pas copié dans le dépôt ; le fichier produit est déterministe
+(trié, sans date).
+
+**Point d'application.** `fidelite:corriger_defauts/2`, appelé APRÈS `fidelite:corriger_voisinage/2` : dans `compiler_tout.pl` sur
+l'ensemble, dans `compiler_avec_voisins/3` sur les compilations qu'il calcule. Jamais dans `compiler/3`, ni avant C8 et C9. Pourquoi :
+la décision de C14 ne dépend que de la ligne et du registre (une recherche par (notation, langue)) ; elle s'applique ligne par ligne,
+après que C8 (sœurs) et C9 (autre langue) ont décidé sur l'état d'avant C14, donc C14 ne change aucune ligne par C8 ou C9 : ni la jumelle de
+l'autre langue (C9), ni une sœur (C8). La seule extension à une ligne non désignée est S1 (ci-dessous), qui ne passe pas par C8 ni C9. Appliquée avant, la ligne défectueuse serait déjà `partielle` pour C8 et C9 (qui comparent
+`compilee` et `partielle`, § 6.2, et attribuent leur raison à chaque côté) : le résultat serait le même aujourd'hui, mais il dépendrait de
+la monotonie du § 6.2 ; après, il n'en dépend pas. Une ligne déjà `partielle` pour C8 ou C9 seulement (« voisinage ») qui a un défaut
+n'est pas changée : C14, comme C1 à C13, ne s'ajoute qu'à une compilation qui serait `compilee` (statut et raisons inchangés). Sur l'index
+mesuré, 4 des lignes désignées déjà `partielle` ne portent que des raisons de voisinage (`divergence_des_langues`, `collision_de_soeurs`) :
+92L7213 fr, 92L7214 fr, 92L7224 fr, 96A1913 fr. Elles n'ont pas la raison `defaut_de_ressource` ; leur statut est de toute façon
+`partielle`. Y ajouter la raison (sans changer le statut) est une variante, qui change les raisons de lignes non `compilee` : à décider.
+
+**Sans registre : aucun repli silencieux.**
+- `compiler_tout.pl` : si `BASE/defauts_ressource.pl` manque, la commande s'arrête avant toute charge (`existence_error(file, …)`, aucun index
+  écrit). L'absence se déclare par l'option `--sans-registre` (aussi `reconstruire_chaine.pl --sans-registre`) : l'index est compilé sans C14 et
+  le paramètre `sans_registre` est inscrit dans les paramètres de `requetes_index.code.empreinte` (liste d'information, comme `limite(N)` : elle
+  n'entre pas dans l'empreinte globale). **`--sans-registre` est refusé si `BASE/defauts_ressource.pl` existe** (`permission_error`) : une base
+  ne dit pas à la fois « registre » et « sans registre ». `reconstruire_chaine.pl` fait les mêmes vérifications avant de lancer la
+  reconstruction, quand `requetes_index` est à refaire (les maillons amont durent des heures).
+- Le fichier de défauts est une entrée de l'index : `entree('defauts_ressource.pl', Sha256)` de `requetes_index.code.empreinte`. Un registre
+  modifié rend l'index périmé (`differences(['base:defauts_ressource.pl'-modifie])`), un fichier supprimé aussi (`absent`). Un index qui n'a
+  pas lu le registre devient périmé si la base en a un : `controler_produit/4` rend `perime(registre_ajoute)` quand `BASE/defauts_ressource.pl`
+  existe et n'est pas parmi les entrées de l'index (`empreinte_code.pl`). Le test ne dépend pas du paramètre `sans_registre` (qui n'entre pas dans
+  l'empreinte globale) : il couvre l'index compilé sans registre, un paramètre retiré à la main, et un index d'avant C14.
+- **Chargement du registre.** Une seule fonction, `fidelite:charger_registre_fichier/1`, pour `compiler_tout.pl` et pour
+  `charger_registre_de_la_base/1` : elle décharge l'état précédent (registre d'une autre base ou de la même base avant modification,
+  `registre_absent_declare`), charge le fichier sous surveillance, et lève `error(registre_corrompu(…), _)` si la charge a émis la moindre erreur
+  ou le moindre avertissement (une clause sans point final, par exemple), ou si le nombre de clauses `defaut_ressource/4` et `defaut_ecarte/4`
+  chargées diffère de `bilan_registre/1`. Un registre partiellement lu n'est donc jamais appliqué ni empreint.
+- `compiler_avec_voisins/3` (l'API d'une notation) décide d'après la base, non d'après ce qui est chargé par hasard :
+  `fidelite:charger_registre_de_la_base(Base)` (à appeler après `oedipamaas:charger_base/1`) charge `BASE/defauts_ressource.pl` s'il existe ;
+  sinon exige `sans_registre` dans les paramètres de `BASE/requetes_index.code.empreinte` et pose `fidelite:registre_absent_declare` ; sinon
+  erreur (`existence_error(file, …)`). Sans l'un ni l'autre, `compiler_avec_voisins/3` lève `existence_error(ressource, registre_des_defauts)`.
+- La CI (`outils/ci/construire_base_ci.sh`) : le registre est CC0, mais son extrait restreint aux notations des extraits d'Iconclass de
+  `tests/donnees_ci/` est vide (aucune des 139 entrées n'y figure ; une CI avec registre non vide demanderait des défauts inventés). La CI
+  déclare donc `--sans-registre`, vérifie que l'empreinte le dit et qu'aucun `defauts_ressource.pl` n'est dans sa base. Le chemin avec
+  registre est couvert par des tests sur un registre synthétique.
+- Relevé : `compiler_tout.pl` écrit `BASE/requetes_index.defauts.tsv`, une ligne par ligne d'index : les lignes désignées avec leur statut avant
+  et après C14 (changées ou non ; 25G3(ORANGE-TREE) fr y figure deux fois, comme dans l'index), les lignes passées à `partielle` par S1
+  (`importe`), et les défauts en/fr qui ne désignent aucune ligne de l'index (`absent_de_l_index`, hors option LIMITE).
+
+**Clés importées (S1, décision de l'orchestrateur, 15/12).** Le critère ci-dessus localise le défaut à la ligne désignée ; il ne suffit pas
+quand la compilation d'une autre ligne LIT le libellé défectueux. Pour les types `individu` et `recit`, `definitions.pl` (`conditions/7`)
+fait la liste des noms d'une notation avec, en plus des siens (nom de la notation, premier segment du libellé, variantes, mots clés de
+sa langue), ceux de l'AUTRE langue (`autre_langue/3` : libellé de la jumelle ; mots clés de l'autre langue). Le libellé fautif d'une
+ligne désignée (95B(HELEN) fr : « Hypsipylé ») entre ainsi dans la suffisante de sa jumelle : 95B(HELEN) en est `nom(v(p), ['HELEN',
+'HYPSIPYLE'])`, établie par toute description d'Hypsipyle.
+- **Règle.** Une compilation `compilee`, de type `individu` ou `recit`, d'une ligne L' NON désignée (toute langue) dont la suffisante a un
+  atome `nom/2` avec au moins une clé importée du libellé d'une ligne désignée de la même notation (l'autre langue) devient `partielle`,
+  avec une raison `defaut_de_ressource_importe(Id)` par entrée du registre de cette ligne. Requête, type et famille inchangés, aucune clé
+  supprimée (C14 ne fait que retirer une conclusion) ; une compilation non `compilee` est inchangée. Les clés de la ligne désignée
+  comptent quel que soit son propre statut (`compilee`, `partielle`… : dès qu'elle a une suffisante), puisque c'est son libellé, et non
+  son statut, qui est fautif (précision du 15/12, après les tests indépendants).
+- **Clé importée.** Une clé est importée si elle est dans la suffisante de la ligne désignée et n'est pas une clé PROPRE de L' : celles que
+  `conditions/7` tire de la langue de L' seule (`fidelite:cles_propres/3` reproduit cette lecture sans `autre_langue/3` ni les mots clés
+  de l'autre langue : nom de la notation, noms du premier segment du libellé, variantes, mots clés de la langue). Une clé que les deux
+  libellés partagent (le nom propre de la notation) n'est donc pas importée : en cas de doute, la règle est prudente (la ligne reste `compilee`).
+- **Mesure.** 39 lignes en passent de `compilee` à `partielle` : les 39 `95B(NOM)` en de type `recit` dont la jumelle fr est désignée et
+  `compilee` avant C14 : AEDON (deux), ALCESTIS, AMAZONS, ANDROMACHE, ANTIOPE, ARIADNE, ATALANTE, BYBLIS, CANACE, CASSANDRA, CECROPS'
+  DAUGHTERS, CHIONE, COMAETHO, DANAE, DANAIDS, ERIGONE, HECUBA, HELEN, HYPSIPYLE, INO, IPHIGENIA, IPHIS, LAODAMIA, LEUCOTHEA, MARPESSA,
+  MEROPE, MINYAN WOMEN, MYRRHA, NIOBE, OCYROE, ORION'S DAUGHTERS, PANDAREUS' DAUGHTERS, PASIPHAE, PHAEDRA, PHYLLIS, PROETUS' DAUGHTERS,
+  SCYLLA, SEMELE ; chacune a la raison `defaut_de_ressource_importe` de la ligne fr (RES-0004, 0011 à 0013, 0015, 0016, 0018 à 0025, 0027 à
+  0035, 0037, 0038, 0040, 0042 à 0049, 0051, 0053 à 0056). Sur les 115 lignes de l'index jumelles d'une ligne désignée (notation
+  de la ligne désignée, autre langue, non désignée elle-même), 14 restent `compilee`, toutes en : 9 de type `gabarit` (25F72(SQUID),
+  25G3(ORANGE-TREE) et 7 `95B(NOM)` : ANTICLEA, CIRCE, JOCASTA, MANTO, MEDEA, PENELOPE, POLYXENA), 4 de type `individu` (98B(AUGUSTUS)9,
+  98B(CAESAR)9, 98B(VESPASIAN)9, 98C(LIVIA)9 : leur suffisante, `nom(v(p), [NOM])`, n'importe aucune clé du libellé fr désigné) et 1 `scene`
+  (73E162 en : la ligne fr est `invalide`, sans suffisante). Le type `gabarit` n'est pas dans le périmètre de S1 (hors `individu` et `recit`).
+- **Descendants.** Une notation qui prolonge celle d'une racine désignée (par préfixe) ne porte aucun nom étranger de sa racine : le contrôle
+  CE6 (descendants `compilee` d'une des 42 racines 95B désignées, avec un nom étranger de leur racine) en trouve 0. Les noms de l'ancêtre
+  (`heritage/4`) ne sont pas ceux du libellé de la racine fautive.
+- **Ce que S1 ne couvre pas :** les noms hérités d'un ancêtre dont le libellé est désigné ; les mots clés seuls (`kw`) d'une ligne désignée
+  quand la ligne jumelle les lit : ils ne sont pas dans la suffisante de la ligne désignée ; les types autres qu'`individu` et `recit`
+  (`scene`, `classe`, `gabarit`, `genre` : leur suffisante ne lit pas la langue jumelle) ; une clé propre mal reconstituée par
+  `cles_propres/3` (la copie de la lecture de `conditions/7` peut diverger si ce code change : le test de développement sur 95B(HELEN) en et
+  la mesure ci-dessus sont les gardes).
+
+**Effet mesuré** (base du 07/12 en copie, registre 1.0.1, `compiler_tout.pl` avec C14 contre `--sans-registre`, même code ; 81 394 lignes ;
+sans C14 : `compilee` 11 249, `partielle` 53 685, `non_prise_en_charge` 16 101, `invalide` 359, les comptes de la fin du § 7.2 ; avec :
+`compilee` 11 168, `partielle` 53 766, autres inchangés : 81 lignes passent de `compilee` à `partielle`, 42 désignées et 39 importées).
+Durée : 309 s sans (`compiler_tout.pl --sans-registre`), 447 s pour `requetes_index` avec dans la reconstruction de la chaîne (mesures non comparables à celles de la première version : 328 s et 242 s ; la mesure de S1 n'a pas isolé le coût de `cles_propres/3`, qui relit le libellé de chaque ligne `individu` ou `recit` non désignée dont la jumelle est désignée).
+
+Passages `compilee` vers `partielle`, lignes désignées : **42 lignes de l'index (41 notations : la clé 25G3(ORANGE-TREE) fr est deux fois dans
+l'index), toutes fr, toutes `erreur_confirmee`, une raison chacune** : 39 racines `95B(NOM)`, `25F72(SQUID)` et `25G3(ORANGE-TREE)`. Aucune
+ligne désignée en. Les 117 défauts (clés (notation, langue)) : 41 changent, 45 sont déjà `partielle` (46 lignes), 27 `non_prise_en_charge`,
+2 `invalide`, 2 hors index (la langue `de` de 25F72(SQUID) ; 83(SHAKESPEARE…) en, sans ligne dans l'index).
+
+| catégorie | défauts (clés) | `compilee` → `partielle` | déjà `partielle` | `non_prise_en_charge` | `invalide` | hors index |
+|---|---|---|---|---|---|---|
+| `erreur_confirmee` | 84 fr + 1 de + 1 en | 41 | 35 | 8 | 0 | 2 (de, en) |
+| `erreur_de_langue` | 13 fr | 0 | 9 | 2 | 2 | 0 |
+| `erreur_de_traduction` | 18 fr | 0 | 1 | 17 | 0 | 0 |
+
+**Invariant, contrôlé ligne à ligne sur les 81 394 lignes** (index avec contre index sans C14) : 81 238 lignes hors des lignes désignées et
+hors des lignes importées, toutes identiques (statut, requêtes, raisons) ; 42 `compilee` désignées devenues `partielle` et 39 `compilee`
+importées devenues `partielle`, avec la même requête suffisante, la même nécessaire, le même type et la même famille, et la seule raison
+ajoutée `defaut_de_ressource(Id)` (désignées) ou `defaut_de_ressource_importe(Id)` (importées) ; les 75 autres lignes désignées (non
+`compilee`) identiques ; zéro violation, zéro changement de requête, zéro transition vers `compilee`. Une ligne ne change donc que si elle est
+désignée, ou si sa compilation lit un libellé désigné (S1). Aucune sœur ni jumelle d'une ligne désignée ne change par C8 ou C9.
+
+**Accord avec la mesure indépendante** (« 42 `compilee` + 45 `partielle` parmi les lignes touchées ») : 42 lignes `compilee` et 45 clés
+`partielle` désignées, avec les clés à doublon contradictoire retenues ; les 39 lignes de S1 s'y ajoutent (décision de l'orchestrateur,
+après la contre-revue). Avant la décision D1, la première version de C14 écartait ces clés (40 et 44).
+
+**Ce que C14 ne couvre pas.** Les anomalies suspectées (dont deux lignes en `compilee` : 95B(THEONOE) en et 95B(TYRO) en), les divergences et
+les ambiguïtés ne sont pas des défauts établis ; les défauts hors des langues en et fr ; les libellés d'enfants qui s'appuieraient sur
+le libellé fautif d'un parent (aucune propagation ; S1 ne couvre que la jumelle d'une ligne désignée) ; les défauts non inventoriés par le registre (il n'est pas exhaustif). Les mots clés
+(`kw/fr`) fautifs ne sont pas lus par la compilation des libellés.
