@@ -26,6 +26,9 @@
       bruit_*                    propriété générale : ajouter à G_min des assertions sans rapport (mots hors des requêtes
                                  des cas) ne fait pas établir N ; ajouter ce bruit à un témoin ne lui fait pas perdre son
                                  code. Générateur à graine : OEDIPAMAAS_GRAINE (défaut 20261214), écrite sur la sortie d'erreur.
+      invariant_echantillon      le § 1 sur des échantillons de l'index d'AVANT : OEDIPAMAAS_INDEX_AVANT (chemin d'un requetes_index.pl produit
+                                 avant le chantier A, avec son .code.empreinte voisin ; voir le groupe). Sans la variable, le groupe est sauté
+                                 avec un message ; avec une entrée invalide, il échoue.
       rappel                     la mesure du rappel (les témoins positifs G_full de chaque CE) : un tableau sur la sortie
                                  d'erreur, JAMAIS un critère de réussite (§ 9 : « il mesure le rappel, n'est pas un critère »).
 
@@ -1096,9 +1099,46 @@ test(t_fin_c10_osiris_en) :- t_fin_revue_avec_bruit(c10_osiris_en).
 % § 5 : aucune ligne non `compilee` de cet index ne change ; ce contrôle ne reprend aucune sortie du code corrigé.
 % ================================================================================================================================
 
-index_ancien_disponible :-
-    getenv('OEDIPAMAAS_BASE', B), directory_file_path(B, 'requetes_index.pl', P), exists_file(P).
+% L'index « avant » du groupe invariant_echantillon : le fichier de la variable d'environnement OEDIPAMAAS_INDEX_AVANT (chemin d'un
+% requetes_index.pl produit AVANT le chantier A, par exemple la copie de la base d'avant c6745e4). Ce n'est PAS le requetes_index.pl de
+% OEDIPAMAAS_BASE : une base reconstruite avec le chantier A contient l'index d'APRÈS, et le test comparerait alors cet état à lui-même par
+% deux chemins. Sans la variable, le groupe est SAUTÉ, avec un message sur la sortie d'erreur (jamais de repli sur la base courante).
+% Avec la variable, une entrée invalide fait ÉCHOUER le groupe (message explicite), elle n'est jamais un saut silencieux :
+%   - le fichier n'existe pas ;
+%   - son empreinte de code (le fichier .code.empreinte voisin : même nom de base, extension .code.empreinte) est absente, ou liste
+%     fidelite.pl (index produit après le chantier A : fidelite.pl fait partie du code qui l'a produit).
+% Le chemin de la variable est aussi lu par le groupe index_monotone (comme index « avant » de la propriété de monotonie).
+index_avant_variable(P) :- getenv('OEDIPAMAAS_INDEX_AVANT', P0), P0 \== '', P = P0.
 
+index_ancien_disponible :-
+    (   index_avant_variable(_) -> true
+    ;   format(user_error, "SAUTÉ (groupe invariant_echantillon) : la variable OEDIPAMAAS_INDEX_AVANT (chemin d'un requetes_index.pl produit avant le chantier A) n'est pas définie ; l'index de OEDIPAMAAS_BASE n'est pas utilisé en repli (il peut être l'index d'après)~n", []),
+        fail
+    ).
+
+% le message est écrit dès le chargement (plunit ne montre pas la sortie d'une condition)
+:- (   getenv('OEDIPAMAAS_INDEX_AVANT', P0), P0 \== '' -> true
+   ;   format(user_error, "SAUTÉ (groupe invariant_echantillon) : la variable OEDIPAMAAS_INDEX_AVANT (chemin d'un requetes_index.pl produit avant le chantier A) n'est pas définie ; l'index de OEDIPAMAAS_BASE n'est pas utilisé en repli~n", [])
+   ).
+
+% le fichier .code.empreinte voisin de l'index : <chemin sans .pl>.code.empreinte
+empreinte_voisine(P, E) :-
+    (   file_name_extension(Base, pl, P) -> true ; Base = P ),
+    atom_concat(Base, '.code.empreinte', E).
+
+% valide l'entrée : réussit, ou lève une erreur au message explicite (le groupe échoue)
+index_avant_valide(P) :-
+    (   exists_file(P) -> true
+    ;   throw(error(existence_error(file, P), context(index_avant, 'OEDIPAMAAS_INDEX_AVANT : le fichier n\'existe pas'))) ),
+    empreinte_voisine(P, E),
+    (   exists_file(E) -> true
+    ;   throw(error(existence_error(file, E), context(index_avant, 'OEDIPAMAAS_INDEX_AVANT : empreinte de code voisine absente, impossible de vérifier que l\'index précède le chantier A'))) ),
+    read_file_to_string(E, Emp, [encoding(utf8)]),
+    (   sub_string(Emp, _, _, _, "fidelite.pl")
+    ->  throw(error(domain_error(index_avant_le_chantier_a, P), context(index_avant, 'OEDIPAMAAS_INDEX_AVANT : l\'empreinte de code de cet index mentionne fidelite.pl, c\'est un index produit APRÈS le chantier A, pas un index d\'avant')))
+    ;   true ).
+
+:- dynamic index_avant_erreur/1.                % l'erreur de validation de OEDIPAMAAS_INDEX_AVANT, levée par le test index_avant_valide
 :- dynamic echantillon_index/2.                 % echantillon_index(Classe, Ligne) ; Classe : compilee | autre | declencheur(Categorie)
 
 % les mots déclencheurs écrits par le § 6 (C12 : la liste fermée ; C10 : les possessifs ; C11 : numéral exclu, mots de groupe)
@@ -1123,10 +1163,17 @@ categorie_declencheur(Cat, N, L) :-
 
 charger_echantillon :-
     (   echantillon_index(_, _) -> true
-    ;   getenv('OEDIPAMAAS_BASE', B), directory_file_path(B, 'requetes_index.pl', P),
-        graine(S), set_random(seed(S)),
-        setup_call_cleanup(open(P, read, In, [encoding(utf8)]), lire_index(In, Cs, As), close(In)),
-        format(user_error, "invariant : graine ~d, ~d lignes compilee, ~d autres dans l'index d'avant~n", [S, Cs, As])
+    ;   catch(( ( index_avant_variable(P0) -> true ; throw(error(existence_error(variable_d_environnement, 'OEDIPAMAAS_INDEX_AVANT'), _)) ),
+                index_avant_valide(P0) ), E, true),
+        (   nonvar(E)
+        ->  % entrée invalide : l'échantillon reste vide (les tests du groupe échouent) et le test index_avant_valide lève l'erreur ; on
+            % ne fait pas échouer le setup, qui arrêterait toute la suite (plunit abandonne les groupes suivants)
+            retractall(index_avant_erreur(_)), assertz(index_avant_erreur(E)), print_message(error, E)
+        ;   P = P0,
+            graine(S), set_random(seed(S)),
+            setup_call_cleanup(open(P, read, In, [encoding(utf8)]), lire_index(In, Cs, As), close(In)),
+            format(user_error, "invariant : graine ~d, index d'avant ~w (OEDIPAMAAS_INDEX_AVANT), ~d lignes compilee, ~d autres~n", [S, P, Cs, As])
+        )
     ).
 % lit toutes les lignes (deux listes), tire les échantillons
 lire_index(In, NC, NA) :-
@@ -1204,7 +1251,12 @@ test(c_11I11_en_partielle_exclusion_conservee)        :- conservee_sur_golden(n3
 test(c7_71F2_en_non_prise_en_charge_reference)        :- inchangee_sur_golden(n1).      % C7 : la seule raison, aucune requête
 :- end_tests(invariant_des_corrections).
 
+% Le groupe invariant_echantillon demande OEDIPAMAAS_BASE (la base du code testé) ET OEDIPAMAAS_INDEX_AVANT (requetes_index.pl d'AVANT le
+% chantier A, avec son .code.empreinte voisin) : sans la seconde, il est sauté avec un message ; avec une entrée invalide (fichier absent,
+% empreinte absente ou mentionnant fidelite.pl), il échoue. Sans base (la CI), il est sauté comme avant.
 :- begin_tests(invariant_echantillon, [condition((base_disponible, index_ancien_disponible)), setup((charger_la_base, charger_echantillon))]).
+% l'entrée OEDIPAMAAS_INDEX_AVANT est valide (fichier présent, empreinte de code voisine sans fidelite.pl) : sinon ce test lève l'erreur
+test(index_avant_valide) :- ( index_avant_erreur(E) -> throw(E) ; true ).
 test(a_non_compilee_inchangee_echantillon) :-
     findall(R, echantillon_index(autre, R), Rs), Rs \== [],
     forall(member(R, Rs), ligne_inchangee(R)).
