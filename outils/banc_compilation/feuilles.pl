@@ -7,6 +7,12 @@
    Commande :
      swipl -q -g feuilles:main -t halt outils/banc_compilation/feuilles.pl -- \
          --echantillon=F --iconclass=F --sortie=DIR
+
+   Mode lots (partition de développement, sans les 48 unités du pilote) :
+     swipl -q -g feuilles:main -t halt outils/banc_compilation/feuilles.pl -- \
+         --mode=lots --echantillon=F --iconclass=F --pilote=F --sortie=DIR
+
+   Sans --mode, ou avec --mode=pilote, le comportement est celui du pilote.
 */
 
 :- module(feuilles, [main/0]).
@@ -32,6 +38,13 @@ main :-
     current_prolog_flag(argv, Argv0),
     (   Argv0 = [P|R], \+ sub_atom(P, 0, _, _, '--') -> Argv = R ; Argv = Argv0 ),
     argv_options(Argv, _, Opts),
+    (   memberchk(mode(M), Opts) -> true ; M = pilote ),
+    (   M == pilote -> main_pilote(Opts)
+    ;   M == lots -> main_lots(Opts)
+    ;   throw(error(domain_error(mode, M), context(main/0, 'mode inconnu')))
+    ).
+
+main_pilote(Opts) :-
     obligatoire(Opts, echantillon, Ech),
     obligatoire(Opts, iconclass, Ic),
     obligatoire(Opts, sortie, Sortie),
@@ -245,8 +258,12 @@ mots(N, L, Ms) :-
 tailles_fratries(Fiches, Tailles) :-
     findall(K, ( member(json(Ps), Fiches), memberchk(soeurs=So, Ps), length(So, K) ), Tailles).
 
-fiche(unite(N, L, _), json(Ps)) :-
+fiche(unite(N, L, _), F) :-
     id_unite(N, L, Id),
+    fiche_corps(N, L, Id, F).
+
+% fiche_corps(+N, +L, +Id, -json(Ps)) : contenu d'une fiche, commun aux modes pilote et lots
+fiche_corps(N, L, Id, json(Ps)) :-
     atom_string(N, NS),
     autre_langue(L, A),
     libelle_lang(N, L, T),
@@ -261,6 +278,193 @@ fiche(unite(N, L, _), json(Ps)) :-
     Ps = [id=Id, notation=NS, langue=L, libelle=T, libelle_autre_langue=TA,
           parent=Pa, soeurs=So, enfants=En,
           mots_cles=json([en=ME, fr=MF]), notes=Notes].
+
+/* ------------------------------------------------------------------------------------------------------------- */
+/* Mode lots : partition de développement                                                                         */
+
+taille_lot(100).
+nb_pilote_attendu(48).
+
+main_lots(Opts) :-
+    obligatoire(Opts, echantillon, Ech),
+    obligatoire(Opts, iconclass, Ic),
+    obligatoire(Opts, pilote, Cle),
+    obligatoire(Opts, sortie, Sortie),
+    retractall(anomalie(_, _)),
+    use_module(Ic, []),
+    lire_tsv(Ech, Lignes),
+    length(Lignes, NLignes),
+    dedoublonner(Lignes, Uniques),
+    length(Uniques, NDedup),
+    % clé pilote : 48 unités, identifiants recalculés
+    lire_tsv(Cle, LignesP),
+    findall(N-L-Id, ( member(R, LignesP), get(id, R, Id0), get(notation, R, N), get(langue, R, L),
+                      atom_string(Id0, Id) ), Pilote),
+    length(Pilote, NP),
+    nb_pilote_attendu(NPA),
+    (   NP =:= NPA -> true
+    ;   throw(error(domain_error(nombre_pilote, NP), context(main_lots/1, 'clé pilote inattendue')))
+    ),
+    forall(member(N-L-Id, Pilote),
+           ( id_unite(N, L, Id) -> true
+           ; throw(error(domain_error(id_pilote, N-L-Id), context(main_lots/1, 'identifiant pilote différent')))
+           )),
+    findall(N-L, member(N-L-_, Pilote), PPaires),
+    partition(hors_pilote(PPaires), Uniques, Dev, Retirees),
+    length(Retirees, NR),
+    (   NR =:= NPA -> true
+    ;   throw(error(domain_error(retirees_pilote, NR), context(main_lots/1, 'unités du pilote non trouvées')))
+    ),
+    length(Dev, NDev),
+    (   NDev =:= NDedup - NPA -> true
+    ;   throw(error(domain_error(unites_developpement, NDev), context(main_lots/1, _)))
+    ),
+    % collisions d'identifiants : entre unités de développement et avec le pilote
+    findall(Id, ( member(u(N, L, _, _), Dev), id_dev(N, L, Id) ), IdsD),
+    findall(Id, member(_-_-Id, Pilote), IdsP),
+    append(IdsD, IdsP, IdsT),
+    msort(IdsT, IdsS),
+    clumped(IdsS, ClIds),
+    aggregate_all(count, ( member(_-C, ClIds), C > 1 ), NColl),
+    (   NColl =:= 0 -> true
+    ;   throw(error(domain_error(collision_identifiant, NColl), context(main_lots/1, _)))
+    ),
+    % ordre des lots : sha256("lot-" + id), découpage en blocs de taille_lot, le dernier prend le reste
+    findall(K-u(N, L, S, Q, Id),
+            ( member(u(N, L, S, Q), Dev), id_dev(N, L, Id),
+              atomics_to_string(['lot-', Id], T), crypto_data_hash(T, K, [algorithm(sha256)]) ),
+            P2),
+    keysort(P2, P3),
+    pairs_values(P3, Ordre),
+    taille_lot(TL),
+    decouper(Ordre, TL, Lots),
+    length(Lots, NLots),
+    % fiches : une seule fois par unité
+    findall(Id-F, ( member(u(N, L, _, _, Id), Ordre), fiche_corps(N, L, Id, F) ), Carte),
+    seuil_fratrie(Seuil),
+    findall(K1, ( member(_-json(Ps), Carte), memberchk(soeurs=So, Ps), length(So, K1) ), Tailles),
+    (   Tailles == [] -> MaxSoeurs = 0 ; max_list(Tailles, MaxSoeurs) ),
+    forall(( member(_-json(Ps), Carte), memberchk(soeurs=So, Ps), length(So, K2), K2 > Seuil,
+             memberchk(notation=N, Ps) ),
+           ( format(atom(D2), '~w (~d soeurs)', [N, K2]), anomalie_add(fratrie_grande, D2) )),
+    % écriture refusée si le dossier cible contient déjà des fichiers
+    (   exists_directory(Sortie), directory_files(Sortie, Fs0), exclude(pointe, Fs0, Fs), Fs \== []
+    ->  throw(error(existence_error(dossier_vide, Sortie), context(main_lots/1, 'dossier cible non vide')))
+    ;   true
+    ),
+    preparer(Sortie),
+    findall(Info, ( nth1(I, Lots, Us), ecrire_lot(Sortie, I, Us, Carte, Info) ), InfosLots),
+    % clé des lots
+    findall(Id-(N-L-NN-S-Q),
+            ( nth1(I, Lots, Us), format(atom(NN), '~`0t~d~2|', [I]), member(u(N, L, S, Q, Id), Us) ),
+            CleP0),
+    keysort(CleP0, CleP),
+    chemin(Sortie, 'cle_lots.tsv', CCle),
+    ecrire_cle_lots(CCle, CleP),
+    % manifeste et sommes
+    source_file(feuilles:main, Script),
+    current_prolog_flag(os_argv, Os), atomic_list_concat(Os, ' ', Commande),
+    info_fichier(Ech, InfoEch),
+    info_fichier(Ic, InfoIc),
+    info_fichier(Cle, InfoCle),
+    info_fichier(Script, InfoScript),
+    info_sortie(Sortie, 'cle_lots.tsv', InfoCleS),
+    findall(Genre, anomalie(Genre, _), Genres0), sort(Genres0, Genres),
+    findall(Genre=C3, ( member(Genre, Genres), aggregate_all(count, anomalie(Genre, _), C3) ), Comptes),
+    findall(json([genre=Genre, detail=D]), anomalie(Genre, D), Anos),
+    length(Anos, NAnos),
+    Effectifs = json([lignes_echantillon=NLignes, unites_dedoublonnees=NDedup,
+                      retirees_pilote=NR, unites_developpement=NDev,
+                      lots=NLots, taille_lot=TL,
+                      soeurs_max=MaxSoeurs, collisions_identifiant=NColl,
+                      anomalies_total=NAnos, anomalies_par_genre=json(Comptes)]),
+    Manifeste = json([commande=Commande,
+                      entrees=[InfoEch, InfoIc, InfoCle],
+                      script=InfoScript,
+                      sorties=[InfoCleS],
+                      effectifs=Effectifs,
+                      lots=InfosLots,
+                      anomalies=Anos]),
+    chemin(Sortie, 'MANIFESTE.json', CMan),
+    ecrire_json_objet(CMan, Manifeste),
+    findall(Nom, ( nth1(I, Lots, _), format(atom(NN), '~`0t~d~2|', [I]),
+                   member(Nom0, ['feuille_1.json', 'feuille_2.json', 'feuille_1.md', 'feuille_2.md']),
+                   atomic_list_concat(['lot_', NN, '/', Nom0], Nom) ), NomsLots),
+    append(NomsLots, ['cle_lots.tsv', 'MANIFESTE.json'], Noms),
+    chemin(Sortie, 'SHA256SUMS.txt', CSums),
+    ecrire_sums(CSums, Noms, Sortie),
+    format('mode lots~n'),
+    format('lignes echantillon : ~d ; unites dedoublonnees : ~d ; retirees pilote : ~d~n', [NLignes, NDedup, NR]),
+    format('unites de developpement : ~d ; lots : ~d (taille ~d)~n', [NDev, NLots, TL]),
+    format('anomalies : ~d~n', [NAnos]),
+    forall(member(Genre=C4, Comptes), format('  ~w : ~d~n', [Genre, C4])).
+
+pointe('.').
+pointe('..').
+
+hors_pilote(PPaires, u(N, L, _, _)) :- \+ memberchk(N-L, PPaires).
+
+id_dev(N, L, Id) :-
+    atomics_to_string(['dev-', N, '-', L], Texte),
+    crypto_data_hash(Texte, H, [algorithm(sha256)]),
+    sub_atom(H, 0, 8, _, Id0),
+    atom_string(Id0, Id).
+
+% dedoublonner(+Lignes, -Uniques) : u(N, L, S, Q) par (notation, langue), ordre du fichier conservé ; anomalie si
+% doublon, erreur si les doublons diffèrent sur strate_tirage ou quota.
+dedoublonner(Lignes, Uniques) :-
+    findall((N-L)-(S-Q),
+            ( member(R, Lignes), get(notation, R, N), get(langue, R, L),
+              get(strate_tirage, R, S), get(quota, R, Q) ),
+            P0),
+    keysort(P0, P1),
+    group_pairs_by_key(P1, G),
+    forall(( member((N-L)-Vs, G), length(Vs, C), C > 1 ),
+           ( format(atom(D), '~w ~w (~d lignes)', [N, L, C]), anomalie_add(doublon_echantillon, D) )),
+    forall(member(_-Vs, G),
+           ( sort(Vs, [_]) -> true
+           ; throw(error(domain_error(doublon_incoherent, Vs), context(dedoublonner/2, _)))
+           )),
+    findall(u(N, L, S, Q), member((N-L)-[S-Q|_], G), Uniques).
+
+% decouper(+Liste, +Taille, -Blocs) : blocs de Taille ; le dernier bloc prend le reste
+decouper([], _, []) :- !.
+decouper(Liste, T, [Bloc|Reste]) :-
+    length(Liste, N),
+    (   N > T
+    ->  length(Bloc, T), append(Bloc, Suite, Liste), decouper(Suite, T, Reste)
+    ;   Bloc = Liste, Reste = []
+    ).
+
+% ecrire_lot(+Dir, +I, +Unites, +Carte, -Info) : feuilles 1 et 2 du lot I
+ecrire_lot(Dir, I, Us, Carte, json([lot=NN, unites=NU, feuilles=Hs])) :-
+    format(atom(NN), '~`0t~d~2|', [I]),
+    atomic_list_concat(['lot_', NN], Nom),
+    chemin(Dir, Nom, DirLot),
+    preparer(DirLot),
+    findall(F, ( member(u(_, _, _, _, Id), Us), memberchk(Id-F, Carte) ), Fiches),
+    ordonner('1', Fiches, F1),
+    ordonner('2', Fiches, F2),
+    chemin(DirLot, 'feuille_1.json', C1j),
+    chemin(DirLot, 'feuille_2.json', C2j),
+    chemin(DirLot, 'feuille_1.md', C1m),
+    chemin(DirLot, 'feuille_2.md', C2m),
+    ecrire_json_liste(C1j, F1),
+    ecrire_json_liste(C2j, F2),
+    ecrire_md(C1m, F1),
+    ecrire_md(C2m, F2),
+    length(Us, NU),
+    maplist(info_lot(DirLot), ['feuille_1.json', 'feuille_2.json', 'feuille_1.md', 'feuille_2.md'], Hs).
+
+info_lot(Dir, Nom, json([fichier=Nom, sha256=H])) :-
+    chemin(Dir, Nom, Chem),
+    crypto_file_hash(Chem, H, [algorithm(sha256), encoding(octet)]).
+
+ecrire_cle_lots(Fichier, CleP) :-
+    open(Fichier, write, St, [encoding(utf8)]),
+    format(St, "id\tnotation\tlangue\tlot\tstrate_tirage\tquota~n", []),
+    forall(member(Id-(N-L-NN-S-Q), CleP), format(St, "~w\t~w\t~w\t~w\t~w\t~w~n", [Id, N, L, NN, S, Q])),
+    close(St).
 
 /* ------------------------------------------------------------------------------------------------------------- */
 /* Écritures                                                                                                      */
