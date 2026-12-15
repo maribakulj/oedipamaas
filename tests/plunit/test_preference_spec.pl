@@ -15,6 +15,9 @@
       pf_t1_baseline     T1 : historique (défaut ou explicite) est identique, terme pour terme, à satisfaction.pl de main (6c9eadb)
       pf_t2_t3           T2, T3 : mêmes statuts, mêmes substitutions certifiées et même classe, sous toute politique (rang,
                          clé inversée, clés hachées à graines fixées, clé constante) ; constante = historique exactement
+                         (les T3 de ce groupe sont des RÉGRESSIONS sur les jeux cas72, gen, toy : ces politiques adverses varient
+                         aussi sur les candidats d'atomes nom, ce qui peut changer la classe (proposition 2 bis de la note formelle) ;
+                         la garantie sur la classe est testée dans test_preference_classe.pl : T3a, T3b, G3)
       pf_choix           T9 (le choix est le premier atteignable dans l'ordre (L, clé, H, Appui)), aucun candidat retiré,
                          L en clé primaire, T6 (le vérificateur accepte TOUTES les combinaisons compatibles)
       pf_t7_budget       T7 : proposition 5, la même suite d'appels comptés, sous budget(N) et sans échéance
@@ -774,6 +777,12 @@ test(sensibilite_t1_une_politique_inverse_differe_de_main) :-
 % =====================================================================================================================
 % T2, T3 : mêmes statuts, mêmes substitutions certifiées et même classe, sous toute politique
 % =====================================================================================================================
+% Les T3 ci-dessous (clé inversée, clés hachées, clé constante) sont des assertions de RÉGRESSION sur les jeux cas72, gen et toy.
+% Elles ne sont pas une conséquence de la proposition 2 de la note formelle (la classe ne dépend que de l'ordre des candidats des
+% atomes nom, théorème 1) : t_inverse et t_hache_* varient AUSSI sur les candidats d'atomes nom, et une telle clé peut changer la
+% classe (proposition 2 bis) ; ces jeux n'atteignent pas les cas où elle le fait (deux atomes nom couplés par INC-5 étendue ou
+% INC-6). t_constante rend l'ordre historique par construction. Les politiques à clé lexicale ou de rôle seulement, les cas sensibles
+% et la proposition 2 bis sont dans test_preference_classe.pl (T3a, T3b, G3).
 
 pf_t3_hachees(Src) :-
     forall(member(Pol, [t_hache_1, t_hache_2, t_hache_3, t_hache_4, t_hache_5]),

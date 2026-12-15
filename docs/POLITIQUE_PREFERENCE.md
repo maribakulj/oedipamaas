@@ -492,7 +492,14 @@ combinaison sans hypothèse existe.
 - **Rendre le parcours complet** (critère A, « deux phases » : la première combinaison sans hypothèse s'il en existe,
   sinon la première combinaison) changerait `historique` sur ces seuls cas, au prix d'au plus deux fois le parcours
   exhaustif actuel, et demanderait la même modification de la référence et de l'oracle. C'est un arbitrage de la
-  propriétaire, porté au bilan ; sa fréquence sur les bancs de développement est en cours de mesure.
+  propriétaire, porté au bilan.
+- **Fréquence mesurée (15/12).** 0 cas incomplet sur 13 415 cas exécutables sans K Iconclass (oracle de tranche 2, trois
+  graines, dont 1 404 certifications à au moins deux noms ; harnais ; générateur), avec la vérification exacte de
+  l'existence d'une combinaison sans hypothèse (contrôle positif : 1 cas sur `ce_incompletude`). La fréquence sur les
+  bancs de développement réels, qui demandent K Iconclass, n'est **pas** mesurée. Le générateur dédié des tests (T3a)
+  atteint le motif : 5 incomplétudes de `historique` sur 150 cas.
+- **Le test de la clé de rôle est vide** : un atome `role` n'a qu'un candidat par σ (lien `egal`) ; aucun cas réel n'en a
+  deux. La politique adverse à clé de rôle de T3a ne départage donc rien.
 
 **Proposition 4 (ce qui n'est pas invariant).** Les hypothèses `Hs` d'une solution sous hypothèses, ses témoins, ses
 appuis et son nombre total d'hypothèses dépendent de la politique, et, sous historique, des identifiants (constat 1).
