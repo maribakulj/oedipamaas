@@ -463,3 +463,87 @@ refactorisation, mais une décision, à prendre avec la normalisation de K, et n
 - **E7 :** accepter, en version 1.0, la perte de la raison d'un non-établissement.
 - **Le coût :** une médiane de 3 s par texte, au-dessus des cibles du cahier des charges. C'est un sujet de performance
   du noyau, distinct de cette intégration.
+
+## 8. La condition nécessaire compilée ne réfute pas (INV-NEC, décision du 15/12)
+
+**La décision de la propriétaire** (15/12, F-5, option (b) ; `docs/BILAN_NOYAU_0_4.md`) : « la condition nécessaire
+compilée dans le dispositif actuel ne constitue pas un fondement de réfutation d'une notation. Sa non-satisfaction ne doit
+pas permettre de conclure à l'exclusion de la notation. Il faut distinguer la non-satisfaction, l'absence de preuve, la
+négation explicite et la réfutation. Cet invariant doit être indépendant des évolutions ultérieures de la condition
+suffisante. » Et : « L'éventuelle utilisation future de conditions nécessaires à des fins de réfutation devra relever d'un
+arbitrage scientifique distinct et d'une qualification spécifique. »
+
+Les définitions et l'invariant sont dans `docs/FONDEMENTS_SEMANTIQUES.md`, § 2.8. Cette section dit ce que le contrat du
+moteur garantit. Q_n est la condition nécessaire compilée d'une notation, Q_s sa condition suffisante.
+
+**Ce que la sortie garantit.**
+- **`satisfaction.statut`** ne dépend que de Q_s (`codage.pl`, `statut/10`). Q_n n'y entre pas.
+- **`satisfaction.necessaire`** vaut `true`, `false` ou `null` (§ 3, cinquième précision). `false` est la
+  non-satisfaction de Q_n au terme d'un calcul complet. Ce n'est ni une réfutation de la notation, ni un signal
+  d'exclusion. Un client ne filtre et ne rejette aucun code parce que ce champ vaut `false`.
+- **`ecartes`** ne contient que des réfutations de Q_s, de portée `substitution`. Aucune réfutation de Q_n n'y entre.
+- **`exploitabilite`, `usage` et `raisons_non_etablissement`** ne lisent pas la valeur de Q_n.
+- **Un code `sans_suffisante`** (Q_s inconnue) ne va que dans `diagnostic.sans_suffisante` (E4). Il n'y figure que si
+  Q_n existe et n'est pas `inconnue`. Q_n ajoute donc une notation à ce diagnostic ; elle n'en retire aucune de `codes`.
+- **Le validateur** accepte `necessaire` à `true`, `false` ou `null` quel que soit le statut du code. Aucune règle de
+  conformité ne lie les deux.
+
+**Les voies par lesquelles Q_n agit aujourd'hui** (audit du 15/12, chemins d'appel du code). Aucune ne réfute ni
+n'exclut une notation à partir de la non-satisfaction de Q_n.
+1. **L'index.** `codage:indexer/0` range sous une clé chaque clause de Q_s et de Q_n. Les clés de Q_n ajoutent des
+   notations à examiner ; elles n'en retirent aucune. Le mode exhaustif ne lit pas l'index. L'index n'est complet que pour
+   les conclusions positives. En mode indexé (celui de la commande), une notation examinée grâce à une clé de Q_n peut
+   donc recevoir `suffisante_ecartee` et des entrées dans `ecartes`, qu'elle n'aurait pas sans Q_n. Ce sont des
+   réfutations de Q_s, de portée `substitution`, fondées sur les atomes de Q_s : INV-NEC tient. Mais la liste `ecartes`
+   d'un document dépend de Q_n en mode indexé ; elle n'en dépend pas en mode exhaustif.
+2. **L'annexe.** `codage:code/7` calcule le statut de Q_n à part (`satisfaire_lot/5`, après celui de Q_s). Il ne va que
+   dans `annexe(Complet, Necessaire)`, puis dans le champ `satisfaction.necessaire` (`sortie_noyau:necessaire/2`).
+3. **Le diagnostic.** La dernière condition de `codage:code/7` garde un code `sans_suffisante` si Q_n n'est ni absente
+   ni `inconnue`.
+4. **La complétude.** Un calcul de Q_n interrompu (budget ou délai) rend le code incomplet (`complet: false`). Le code
+   n'est alors pas exploitable (« code incomplet »), et le document est incomplet (`ecartes` et
+   `diagnostic.sans_suffisante` valent `null`). C'est une prudence, jamais une réfutation (D32).
+5. **La compilation.** Une Q_n mal formée rend la compilation `invalide`. Une Q_n impossible à construire
+   (`necessaire/2` échoue) la rend aussi `invalide` (`echec`). C'est un défaut de compilation, pas une conclusion sur
+   un document ; mais la notation n'est alors pas examinée, même si Q_s est bien formée.
+
+Les outils de mesure (`outils/croise/croiser.pl`, `outils/bancs/mesurer_moteur.pl`, `outils/vertical/coder.pl`,
+`outils/requetes/compiler_vertical.pl`) ne font que rapporter Q_n et son statut.
+
+**Hors de l'objet de l'invariant.** Deux autres « conditions nécessaires » existent ; elles ne sont pas Q_n.
+- La condition nécessaire d'une définition du langage de référence (`docs/LANGAGE_REFERENCE.md`, § 1.9) est écrite à la
+  main, avec un statut. Elle fonde des réfutations dans l'interpréteur de référence. Aucune Q_n n'y est traduite
+  (`docs/FONDEMENTS_SEMANTIQUES.md`, § 2.8).
+- Les noms exigés des hypothèses de sujet (`hypotheses.pl`, `necessaire/3`) filtrent les sujets proposés par l'outil
+  expérimental `outils/sujets/scenes.pl`. Ce chemin ne passe ni par le noyau, ni par la commande.
+
+**CE22 et INV-NEC ne testent pas la même chose.** Le test `ce22_necessaire`
+(`tests/plunit/test_compilation_fidelite.pl`) demande que Q_n n'exige pas un facultatif. C'est la propriété de la
+compilation séparée (option (a) de F-5) ; il reste rouge jusqu'à elle. INV-NEC demande que la non-satisfaction de Q_n ne
+réfute ni n'exclue la notation. D'après l'audit, il tient déjà sur CE22 : le statut du code y est celui que donne Q_s, et
+Q_n `ecartee` n'apparaît que dans l'annexe. Si Q_s exige aussi le facultatif, « pas de vertus » écarte des substitutions
+de Q_s (`suffisante_ecartee`, dans `ecartes`, portée `substitution`) : c'est une réfutation de Q_s, qui ne dit rien de la
+notation (D31), et non une réfutation par Q_n.
+
+**Les tests.** La décision demande des tests de régression (CE22 et les lignes de l'index à mots facultatifs) et des
+tests métamorphiques (renforcer Q_s ; affaiblir ou retirer Q_n ; mutations du code qui brancheraient Q_n sur un rejet).
+Ils viennent d'une spécification écrite avant leur implémentation, et non des sorties du moteur.
+
+**Questions ouvertes** (à trancher, sans effet sur INV-NEC tel qu'il est écrit) :
+- la voie 1 : faut-il que `ecartes` ne dépende pas de Q_n en mode indexé ? Retirer les clés de Q_n de l'index le
+  ferait, mais `diagnostic.sans_suffisante` perdrait des notations ;
+- la voie 4 : l'interruption de Q_n doit-elle rendre incomplet un code dont Q_s est établie, et le document entier ?
+- la voie 5 : une Q_n mal formée ou impossible doit-elle retirer de l'examen une notation dont Q_s est bien formée ? La
+  compilation séparée (option (a)) peut lever ce couplage.
+
+**Réponses de l'orchestrateur (15/12),** dans le cadre de la décision F-5 et sans toucher à INV-NEC :
+- voie 1 : acceptée telle quelle. Les entrées de `ecartes` sont des réfutations de Q_s, fondées sur les atomes de Q_s ;
+  Q_n ne fait qu'amener la notation à l'examen. En mode indexé, la liste `ecartes` n'est donc pas exhaustive, et son
+  contenu dépend des notations que les clés de l'index amènent (dont celles de Q_n). Les tests vérifient, en mode
+  exhaustif, que retirer Q_n ne change aucune entrée de `ecartes` ; en mode indexé, que toute entrée de `ecartes` est
+  fondée sur des atomes de Q_s seulement, et que les entrées du mode indexé sont incluses dans celles du mode exhaustif ;
+- voie 4 : gardée. Rendre incomplet un code dont le calcul n'est pas fini est une prudence, pas une réfutation ;
+- voie 5 : renvoyée à la compilation séparée (option (a) de F-5), avec sa mesure ;
+- les noms exigés de `hypotheses.pl` : si ce filtre entre un jour dans le moteur ou la commande, INV-NEC s'y applique ;
+- la non-interférence complète (Q_n ne change rien d'autre que l'annexe et le diagnostic) n'est pas érigée en invariant ;
+  elle est vérifiée par les tests, en mode exhaustif, comme une propriété mesurée.

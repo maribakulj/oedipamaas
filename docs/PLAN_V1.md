@@ -232,6 +232,8 @@ l'autre. La suffisance est donc une **prétention** du compilateur, que seule la
    - la décision : **établi** si Suff(N) a une substitution vraie et que sa suffisance est justifiée ; **écarté** si
      Néc(N) est fausse ; **candidat** si Néc(N) est vraie sans Suff(N) ; **abstention** sinon. Le principe « sûr
      d'abord » devient la propriété **visée** Suff(N) ⊨ N ⊨ Néc(N), dont la validation mesure la tenue ;
+     *(remplacé : « écarté si Néc(N) est fausse » ne vaut plus. Depuis D54 (27/11), une nécessaire fausse n'écarte pas
+     la notation ; depuis la décision du 15/12, c'est l'invariant INV-NEC, `docs/FONDEMENTS_SEMANTIQUES.md`, § 2.8)*
    - pour un épisode, une seconde condition suffisante candidate : le genre prochain et la différence spécifique
      (FONDEMENTS § 4.2), à mesurer avant d'établir quoi que ce soit.
 3. **Les dimensions du statut**, indépendantes :

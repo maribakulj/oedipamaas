@@ -517,6 +517,10 @@ Pour une assertion niée N de mot W' (langue LT), qui touche l'atome A de type T
   interruption (un test interrompt puis recalcule et compare) ; (c) un calcul interrompu ne rend `etablie` que pour une
   solution sans hypothèse, entièrement certifiée, et jamais `etablie_sous_hypotheses` (D32) ; (d) le vérificateur n'est
   jamais interrompu par le délai doux.
+- **La condition nécessaire compilée** (INV-NEC, décision de la propriétaire du 15/12 ; `docs/FONDEMENTS_SEMANTIQUES.md`,
+  § 2.8 ; `docs/INTEGRATION_NOYAU.md`, § 8). Le noyau calcule Q_n comme toute requête, avec le même tableau de statuts.
+  Un statut `ecartee` de Q_n écarte des substitutions de Q_n, pour ces référents ; il ne dit rien de la notation. Aucun
+  statut de code n'est calculé à partir de Q_n, et sa non-satisfaction ne retire la notation ni de l'examen, ni des codes.
 
 ## 4. La preuve 0.4
 
