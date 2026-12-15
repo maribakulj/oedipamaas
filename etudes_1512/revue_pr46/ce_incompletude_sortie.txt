@@ -1,0 +1,37 @@
+Warning: /tmp/wt-donnees/etudes_formelles/formel_classe_pref/scripts/ce_incompletude.pl:5:
+Warning:    /tmp/wt-donnees/etudes_formelles/formel_classe_pref/scripts/ce_incompletude.pl:5:31: Illegal multibyte Sequence
+Warning: /tmp/wt-donnees/etudes_formelles/formel_classe_pref/scripts/ce_incompletude.pl:11:
+Warning:    /tmp/wt-donnees/etudes_formelles/formel_classe_pref/scripts/ce_incompletude.pl:35:29: Illegal multibyte Sequence
+Warning: /tmp/wt-donnees/etudes_formelles/formel_classe_pref/scripts/ce_incompletude.pl:46:
+Warning:    /tmp/wt-donnees/etudes_formelles/formel_classe_pref/scripts/ce_incompletude.pl:48:122: Illegal multibyte Sequence
+Warning: /tmp/wt-donnees/etudes_formelles/formel_classe_pref/scripts/ce_incompletude.pl:49:
+Warning:    /tmp/wt-donnees/etudes_formelles/formel_classe_pref/scripts/ce_incompletude.pl:62:19: Illegal multibyte Sequence
+Warning: /tmp/wt-docs/oedipamaas/socle/satisfaction.pl:85:
+Warning:    /tmp/wt-docs/oedipamaas/socle/satisfaction.pl:87:89: Illegal multibyte Sequence
+Warning: /tmp/wt-docs/oedipamaas/socle/requetes.pl:9:
+Warning:    /tmp/wt-docs/oedipamaas/socle/requetes.pl:9:111: Illegal multibyte Sequence
+Warning: /tmp/wt-docs/oedipamaas/socle/assertions.pl:10:
+Warning:    /tmp/wt-docs/oedipamaas/socle/assertions.pl:14:26: Illegal multibyte Sequence
+Warning: /tmp/wt-docs/oedipamaas/socle/preference.pl:36:
+Warning:    /tmp/wt-docs/oedipamaas/socle/preference.pl:46:26: Illegal multibyte Sequence
+Warning: /tmp/wt-docs/oedipamaas/socle/empreinte_code.pl:42:
+Warning:    /tmp/wt-docs/oedipamaas/socle/empreinte_code.pl:55:30: Illegal multibyte Sequence
+Warning: /tmp/wt-docs/oedipamaas/socle/satisfaction_reference.pl:37:
+Warning:    /tmp/wt-docs/oedipamaas/socle/satisfaction_reference.pl:38:76: Illegal multibyte Sequence
+Warning: /tmp/wt-docs/oedipamaas/socle/verificateur.pl:29:
+Warning:    /tmp/wt-docs/oedipamaas/socle/verificateur.pl:29:98: Illegal multibyte Sequence
+historique : etablie_sous_hypotheses (complet)
+   appuis [type(v(x),t1)-e1-couverture(w,sa,[[sa,t1],[sb,t1]]),nom(v(x),['AAA','BBB'])-n1-designation('AAA',i1,[[i1]]),nom(v(x),['CCC','DDD'])-n4-designation_par_cle('DDD')]
+   hypotheses [hyp(designation,designation_supposee(n4,'DDD',['DDD']))]
+   verificateur accepte
+rang_traduction_cumule : etablie_sous_hypotheses (complet)
+   appuis [type(v(x),t1)-e1-couverture(w,sb,[[sa,t1],[sb,t1]]),nom(v(x),['AAA','BBB'])-n1-designation('AAA',i1,[[i1]]),nom(v(x),['CCC','DDD'])-n4-designation_par_cle('DDD')]
+   hypotheses [hyp(designation,designation_supposee(n4,'DDD',['DDD']))]
+   verificateur accepte
+prefere_n2 : etablie (complet)
+   appuis [type(v(x),t1)-e1-couverture(w,sa,[[sa,t1],[sb,t1]]),nom(v(x),['AAA','BBB'])-n2-designation('BBB',i2,[[i2]]),nom(v(x),['CCC','DDD'])-n2-designation('BBB',i2,[[i2]])]
+   hypotheses []
+   verificateur accepte
+vue du moteur (historique) == vue de la r\uFFFD\uFFFDf\uFFFD\uFFFDrence : oui
+r\uFFFD\uFFFDf\uFFFD\uFFFDrence : [cert(sous_hypotheses([hyp(designation,designation_supposee(n4,'DDD',['DDD']))]),[v(x)-e1],[[1]-type(v(x),t1),[2]-nom(v(x),['AAA','BBB']),[3]-nom(v(x),['CCC','DDD'])])]
+L = 0 d'abord (simul\uFFFD\uFFFD) : classe vraie, occurrences [e1,n2,n2] ; classe historique sous_hypotheses([hyp(designation,designation_supposee(n4,'DDD',['DDD']))])
