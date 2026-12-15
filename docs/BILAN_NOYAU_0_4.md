@@ -1,4 +1,4 @@
-# Bilan de NOYAU 0.4 (directive du 06/12 ; état au 08/12, complété le 14/12)
+# Bilan de NOYAU 0.4 (directive du 06/12 ; état au 08/12, complété les 14 et 15/12)
 
 Ce bilan répond à la directive du 06/12 : il dit ce qui fonctionne, ce qui reste bloqué, les prochaines étapes et les décisions à prendre.
 
@@ -471,7 +471,7 @@ Ces 27 ne changent pas la classe d'attribution. Les deux motifs mènent à P2b =
 | **Accord interannotateurs** | la consigne se lit de la même façon par deux agents isolés (κ, D-5) | que les étiquettes soient justes | P1 0,884 ; P2a 0,764 ; P2b 0,879 ; G0 (E3) 0,83 à 0,86 |
 | **Justesse des annotations** | les étiquettes finales sont celles d'un expert | — | **non mesurée**. Indices seulement : test-retest de G0 (100 %), adjudication aveugle, pilotes. Une contre-annotation humaine d'un sous-échantillon la mesurerait (arbitrage à poser au prochain bilan numéroté) |
 | **Qualité des connaissances lexicales** | part de couples faux de K, et part due aux ressources ou à nos transformations | ce que le moteur en fait | P1 : 56,6 % de couples faux. Attribution ressource ou transformation après le gel de P2b (`REGLE_ATTRIBUTION.md`) |
-| **Fidélité de la compilation** | une définition `compilee` ne perd pas de sens (Q_s ⊑ Φ) | que les sens lexicaux soient justes | chantier A : 32 perdues ou altérées sur 60 (un lecteur, population ciblée) ; C1–C9 : 18 253 → 13 578 `compilee` ; R1–R5 et C10–C13 en cours ; banc indépendant à faire |
+| **Fidélité de la compilation** | une définition `compilee` ne perd pas de sens (Q_s ⊑ Φ) | que les sens lexicaux soient justes | chantier A : 32 perdues ou altérées sur 60 (un lecteur, population ciblée) ; C1–C9 : 18 253 → 13 578 `compilee` ; puis R1–R5, C10–C13, § 6.2 et § 6.3 (fusionnés) : 11 249 ; banc indépendant à faire |
 | **Précision effective de l'indexation** | part des codes proposés qui conviennent à l'œuvre | la cause d'une erreur | indexation libre sur c5 : 4,5 % (fr) et 10 % (en), ligne de base ; à remesurer après les chantiers, abstention et capacité séparées |
 
 Une amélioration de l'une ne prouve rien sur les autres. En particulier, un κ élevé ne prouve pas la qualité de K, et la
@@ -511,6 +511,273 @@ pas mesurée.
 ### E. Questions déjà formulées, inchangées
 
 Elles sont dans les documents de décision et de qualification : D20 général, seuil d'exhaustivité (Q1), lacunes, plafond de preuves par code, 12 groupes de lacunes du guide, lettres Joconde / WoNeF, licence du banc d'origine, historique par K nommé, questions de l'étude de compilation, cadres verbaux dans la base.
+
+### F. Arbitrages scientifiques en attente : bilan numéroté (15/12)
+
+Ce bilan regroupe les questions qui reviennent à la propriétaire. Chacune est donnée avec les résultats disponibles, les
+options, leurs conséquences et la recommandation de l'orchestrateur. Les décisions déjà prises par l'orchestrateur, dans
+le cadre fixé par la propriétaire, sont rappelées à part (F-0) : elles restent révisables. Aucun de ces arbitrages ne
+bloque les corrections conservatrices, qui se poursuivent. La colonne « bloque » dit ce qui attend la réponse.
+
+**F-0. Ce que l'orchestrateur a tranché depuis le 14/12 (révisable).**
+- Tranche 2, B5, option (b') : dans INC-5, un couple de candidats n'est relié que s'il est dans une même composante
+  d'alias quelconques **et** si ses classes d'alias certains ne sont pas séparées par un `distincts` certain. La règle est
+  par couple : la lecture exacte, un chemin qui évite des couples interdits, est NP-complète. La limite du nœud
+  intermédiaire est déclarée (`docs/NOYAU_0_4.md`, § 6). B5 ne fait que retirer des preuves.
+- Tranche 2, précondition INV-X1 : une clôture `exhaustif(designe(L, Clé))` attestée, dont un membre visible n'est pas
+  attesté, rend K invalide. Le moteur lève `k_invalide(inv_x1(…))` et le vérificateur refuse.
+- Chantier A, § 6.2 (C8 et C9 monotones) et § 6.3 (C10 au possesseur, R3 sur les segments bruts, C11 étendue aux groupes,
+  R5 sans aucun repli silencieux, raisons propres et raisons de voisinage). Effet cumulé : `compilee` passe de 13 578 à
+  11 249. 2 329 lignes passent de `compilee` à `partielle` (en 840, fr 1 489). Aucune ligne ne devient `compilee`, et
+  aucune requête ne change.
+- Chantier B : la règle d'attribution est écrite avant les résultats et appliquée sans changement. Les ambiguïtés sont
+  rapportées en sensibilités (F-13, F-14), pas tranchées.
+- Préférence : Q1 (a) `historique` par défaut ; Q2 (a) ; Q3 à Q8 (a) ou (b), selon `docs/POLITIQUE_PREFERENCE.md`, § 12.
+
+#### I. Noyau (tranche 2)
+
+**F-1. Un postulat peut-il clore une désignation ? D'où vient la clôture en production ? (P-1)**
+- *Résultats.* Le code applique (a) du second volet : `qualification.postulats` liste tout postulat dont dépend une
+  contrainte (B1, fusionné). Aucune source de clôture n'est déclarée en production. Toute conclusion par nom y est donc
+  conditionnelle (`designation_supposee`). Les pertes du K vertical (HIERONYMUS, JEROME, PARIS, TOBIE) sont gardées
+  comme mesures défavorables.
+- *Options.* Clôture par postulat : (a) oui, comme fait certain affiché dans `postulats` ; (b) non, une clôture postulée
+  vaut absence ; (c) oui en `complet`, invisible en `attestees_seules`. Source de la clôture : (a) aucune ; (b) un
+  relecteur humain nommé, clé par clé ; (c) une règle par ressource et par périmètre, qualifiée par une mesure de
+  couverture ; (d) un postulat du K nommé.
+- *Conséquences.* Avec une clôture de type (b), les conclusions par nom des clés relues deviennent `etablie`, au prix
+  d'un travail humain. (d) ferme tout d'un coup, mais repose sur une convention, non sur une mesure.
+- *Recommandation.* (a) pour le postulat, avec B1. Pour la source : (a) maintenant, puis (b) sur les clés les plus
+  fréquentes des bancs.
+- *Bloque.* Toute conclusion `etablie` par nom propre.
+
+**F-2. Un alias non certain qui contredit un `distincts` certain : que fait K ? (option (c) de B5)**
+- *Résultats.* B5 traite le conflit dans le noyau, couple par couple. K garde les deux faits.
+- *Options.* (a) Rien de plus : le conflit reste dans K, et le noyau le neutralise pour INC-5 (état actuel). (b) K refuse
+  l'alias non certain : nouvel invariant de construction, avec un témoin. (c) K le reclasse en alias « contesté »,
+  visible et sans effet sur INC-5 ni sur INC-6.
+- *Conséquences.* (b) change la validation de K et peut faire tomber des K existants, qui seraient à reconstruire et à
+  mesurer. (c) étend le langage de K, et donc l'oracle et le vérificateur. (a) laisse l'excès de prudence de F-3.
+- *Recommandation.* (a), en mesurant la fréquence de ces conflits dans le K Iconclass avant de choisir (b) ou (c).
+- *Bloque.* Rien d'immédiat.
+
+**F-3. INC-6 sous B5 (option (b)).**
+- *Résultats.* INC-6 garde les alias quelconques. Une preuve peut donc être écartée à cause d'un alias que K réfute
+  (excès de prudence déclaré).
+- *Options.* (a) Maintenir. (b) Appliquer à INC-6 la même règle de couple que B5.
+- *Conséquences.* (b) rend des preuves. C'est un changement non monotone, qui demande une nouvelle revue de sûreté, la
+  mise à jour de l'oracle et un différentiel.
+- *Recommandation.* (a) tant que la mesure de F-2 n'a pas montré de cas réels.
+- *Bloque.* Rien.
+
+#### II. Compilation des définitions (chantier A)
+
+Résultats communs : la typologie compte 17 pertes. Les corrections C1 à C13 et les § 6.2 et 6.3 sont fusionnées (PR 38).
+Le plan de récupération compte 19 familles et 8 vagues (`compilation_A_1412/recuperation/PLAN_RECUPERATION.md`).
+
+**F-4. D-R0. Une règle qui *ajoute* des conclusions (une récupération) est-elle admise ? À quelles conditions ?**
+- *Options.* (a) Oui, règle par règle, à cinq conditions :
+  - sa preuve Q ⊑ Φ (ou sa sorte) est écrite et revue ;
+  - ses tests sont écrits avant ;
+  - elle passe les contrôles mécaniques ;
+  - elle est mesurée sur la partition de développement ;
+  - son statut reste au plus `etablissable` jusqu'au banc indépendant.
+
+  (b) Chaque règle est soumise à la propriétaire. (c) Aucune récupération avant le banc scellé.
+- *Conséquences.* (a) permet de lancer V1 et V2 et d'amorcer la récupération que la propriétaire a demandée le 14/12.
+  (b) est plus lente, avec la même sûreté. (c) n'apporte aucun gain avant le banc.
+- *Recommandation.* (a). La vague 0 (partition de développement adjugée, contrôles mécaniques) se fait avant la première
+  règle, quelle que soit la réponse.
+- *Bloque.* Toute la récupération (V1 à V7).
+
+**F-5. A7. La requête nécessaire Q_n.**
+- *Options.* (a) La compiler à part. (b) Lui interdire de réfuter, comme invariant.
+- *Conséquences.* Sans (b), tout renforcement de la suffisante (V2, V4) rend Q_n dangereuse. CE22 est le contre-exemple
+  laissé rouge à dessein.
+- *Recommandation.* (b) tout de suite, puis (a).
+- *Bloque.* V2, V4 ; CE22.
+
+**F-6. A3 et (d3). Libellés ambigus et l'indice « l'autre langue énumère aussi ».**
+- *Résultats.* 208 unions dépendent de l'indice (d3), dont « child and rain ». Le témoin est 41B2.
+- *Options.* A3 : (a) la rencontre (lemme L3) ; (b) l'abstention. (d3) : (a) suffisant pour l'union ; (b) retiré ;
+  (c) remplacé par la rencontre.
+- *Conséquences.* A3 (a) regagne une bonne part de C1, en requêtes renforcées. Elle n'est sûre que si l'exclusion du
+  thème, de l'objet composé et de la possession est complète, ce que le banc doit mesurer en premier. Avec (d3) (c),
+  41B2 est compilée de façon sûre, avec une perte de rappel.
+- *Recommandation.* A3 (a), limitée à {énumération, alternative, coprésence, paire}, et (d3) (c).
+- *Bloque.* V1 et V2.
+
+**F-7. A1. Les formes positives des fonctions reconnues** (possession, « as », coprésence, numéraux, ellipse).
+- *Options.* (a) Fonction par fonction. (b) Seulement les atomes déjà produits. (c) Rien.
+- *Forme liée.* La relation de possession doit être commune au lecteur (I04) et à la requête (décision 35).
+- *Recommandation.* (b), puis (a).
+- *Bloque.* V4, F7.
+
+**F-8. A2, A4, A5, A6 (qualification par règle, désignation par le nom, rubriques, sources de la lecture).**
+
+| | question | recommandation | effet |
+|---|---|---|---|
+| A2 | qualification par construction × règle | (a) note `recuperee(R)`, famille indexée par règle | évite qu'une justification obtenue sur une entrée de table s'étende à des aspects de même forme |
+| A4 | désignation par le nom (sorte (c)) | (a) admise après qualification sur S13 et S19 | V3 : subdivisions sans différence lisible, individus à nom seul |
+| A5 | rubriques thématiques et textuelles | (b) clôture par les descendants au codage, si l'héritage est typé | touche C7, le thème de C1 et les aspects, sans toucher le noyau |
+| A6 | sources de la lecture (autre langue, mots-clés, hiérarchie) | (a) admises, avec citation | sinon, plus de `partielle` dans C1, F12, F19 |
+
+**F-9. R-ctx. « X ~ Y » et « contexte : termes » : la coprésence vaut-elle le contexte ?**
+- *Options.* (a) Une règle déclarée de sorte (c), qualifiée par entrée. (b) Non : la ligne reste `partielle`.
+- *Conséquences.* (a) rend environ 1 250 lignes en et 1 700 fr, sans code nouveau, mais avec un risque empirique. Ces
+  sous-décomptes sont indicatifs (un lecteur, sans adjudication).
+- *Recommandation.* Mesurer d'abord la strate S23 sur la partition de développement, puis décider.
+
+**F-10. Défauts et sujets : E2b, « (in general) », E2a.**
+
+| | question | options | recommandation |
+|---|---|---|---|
+| E2b | exclusion, « (other) », « autres » comme hypothèses | (a) une nature `defaut` et INC-7, ce qui modifie le noyau et le vérificateur ; (b) la négation gardée du langage de référence, fidèle mais avec un rappel presque nul ; (c) `partielle` | (c) jusqu'à V7, puis (a) |
+| « (in general) » | permission ou défaut | (a) permission, récupérable en V1 ; (b) défaut, renvoyé à E2b | à trancher au banc (strate S15) |
+| E2a | un atome `sujet(X)` | (a) l'ajouter (langage, noyau, vérificateur, oracle), coût moyen à élevé ; (b) `partielle` | (b), à reprendre après V3 |
+
+E2b (a) et E2a (a) modifient le langage et le noyau : ce sont des décisions de fondement.
+
+**F-11. Le § 6.2 : maintenir, restreindre ou adjuger ?**
+- *Résultats.* Environ 1 834 lignes passent de `compilee` à `partielle` par le seul § 6.2, sur un total de 2 329. Un
+  échantillon de 40 a été jugé par un seul juge, sans adjudication :
+  - le côté `compilee` est fidèle dans 33 cas sur 40 [0,68 ; 0,91] ;
+  - il est infidèle dans 7 cas sur 40 [0,09 ; 0,32] ;
+  - la divergence s'explique par la raison de la jumelle dans 21 cas sur 40 [0,38 ; 0,67].
+
+  Le § 6.2 est donc très prudent : il écarte surtout des lignes fidèles.
+- *Options.*
+  - (a) Le maintenir, ce qui est l'état actuel. C'est la couverture « réduite mais maîtrisée » que la propriétaire a
+    préférée.
+  - (b) Le restreindre aux divergences que la raison propre de la jumelle n'explique pas. Une partie des 1 834 lignes
+    redevient `compilee`. C'est une transition vers `compilee`, à traiter comme une récupération (F-4) avec sa preuve
+    de non-régression.
+  - (c) Adjuger les lignes par un banc stratifié à deux juges, puis choisir.
+- *Conséquences.* (b) rend des conclusions, mais réintroduit les 7/40 infidèles sauf si la restriction les exclut. Rien ne
+  le montre encore.
+- *Recommandation.* (a) maintenant, (c) dans la vague 0, puis (b) seulement si le banc montre que la restriction garde
+  les infidèles hors de `compilee`.
+- *Bloque.* Rien. C'est le principal levier de récupération à court terme.
+
+**F-12. « Sûr d'abord » contre FONDEMENTS § 3.2.**
+- *Résultats.* La décision du 24/11, en tête de `definitions.pl`, s'abstient quand la lecture n'est pas sûre. La ligne
+  « classe » de FONDEMENTS § 3.2 fait de « , » et de « and » une union de classes. Le code suit désormais « sûr
+  d'abord » (C1, C11, R3, R4), conformément à Q1-bis.
+- *Options.* (a) Réviser FONDEMENTS § 3.2 : l'union seulement pour les énumérations reconnues (A3), et ailleurs
+  `partielle`, sans règle générale de conjonction. (b) Attendre la fin de l'étude des constructions coordonnées.
+- *Recommandation.* (a) dès maintenant, sous forme d'une révision courte qui renvoie à Q1-bis. Le document de fondement
+  dit aujourd'hui le contraire du code.
+
+**F-13. A8, le gel des familles.** Recommandation : le ratifier. Aucune justification de famille et aucune attestation
+d'exhaustivité avant qualification.
+
+#### III. Lexicalisation de K (chantier B)
+
+**F-14. L'ambiguïté de `pivot_polysemique` dans la règle d'attribution (§ 2).**
+- *Résultats.* La part due à nos transformations vaut 38,8 % [34,1 ; 43,9] sous la lecture large (principale). Sous la
+  lecture stricte, qui réserve `pivot_polysemique` au motif « autre sens du mot anglais », elle tombe à 25,5 %, et la
+  part « transformation non expliquée » passe de 0,5 % à 13,9 %.
+- *Options.* (a) La lecture large, principale. (b) La lecture stricte. (c) Garder les deux, l'écart étant rapporté comme
+  une incertitude de la règle.
+- *Conséquences.* Dans tous les cas, le pivot reste le premier mécanisme correctible chez nous. Le choix change la part
+  attribuée, pas l'ordre des corrections.
+- *Recommandation.* (c) pour ce bilan. Une règle v2 écrite avant toute nouvelle campagne.
+
+**F-15. Les 26 couples incohérents.** Ce sont des couples faux pour P1 dont une unité DBnary est pourtant correcte.
+Ils viennent de D pour 17 et de DW pour 9. Le motif P1 est `sens_voisin` pour 19 d'entre eux. Ils pèsent 2,3 % de K
+[1,4 ; 3,8]. Ils révèlent une tension entre les jugements P1 et P2, non un défaut identifié.
+- *Options.* (a) Les laisser hors classe, avec des bornes de 47,0 % à 51,1 % pour la part due aux ressources.
+  (b) Une réadjudication indépendante. (c) Les compter selon P1.
+- *Recommandation.* (a). Ils sont gardés et non réadjugés d'après le résultat.
+
+**F-16. Que faire de K français (O1 à O7) au vu de l'attribution ?**
+- *Résultats.* Sur les 284 appuis DBnary faux d'un couple faux, 212 viennent du pivot ou de la casse et 72 de la
+  traduction. Les liens faux de WOLF sont un défaut de la ressource (40,4 %). Aucun résultat ne justifie de retirer une
+  ressource entière.
+- *Options.*
+  - O1 : porter la classe de preuve dans K et l'exploiter par la préférence.
+  - O2 : la règle de WOLF (pivot monosémique), comme variante mesurée.
+  - O3 : un alignement traduction → sens source.
+  - O5/O6 : de nouvelles ressources (DBnary anglais, wordnets OMW), à décider avec leurs licences.
+  - O7 : verbes et adjectifs.
+- *Recommandation.* O1, avec O2 mesurée comme variante et non comme filtre définitif. O5/O6 : une étude de licences
+  d'abord, sans téléchargement en production.
+- *Bloque.* La correction du pivot (chantier B, étape suivante).
+
+**F-17. La lecture des défauts de consigne de P2a et P2b.**
+- *Résultats.*
+  - P2a : l'adjudicateur a retenu la lecture large (35 oui sur 44), avec une sensibilité calculée.
+  - P2b : la frontière entre l'indication de DBnary et le synset (l'indication vise un autre sens du mot français).
+    Lue strictement, elle fait passer 15 éléments P2b de oui à non. Un seul couple change alors de classe ; 10 couples
+    vrais cessent d'être « bons par accident ».
+- *Question.* L'indication de sens de DBnary doit-elle servir de signal d'alignement (vers O3), ou seulement de
+  diagnostic ?
+- *Recommandation.* Diagnostic seulement jusqu'à une étude de sa fiabilité. Sinon, elle entrerait dans K sans
+  qualification.
+
+#### IV. Désambiguïsation et critère E3 (chantier C)
+
+**F-18. D1 à D7** (§ D-4, résultats de G0 compris). Les recommandations sont inchangées après G0 :
+- D1 (b), puisque « usuel » suit X7.1 et que (c) serait un autre critère ;
+- D2 (a) puis (b) ;
+- D3 (b) ;
+- D4 (b) ;
+- D5 : ratifier C1 à C7 ;
+- D6 (b), 15 % d'humains ;
+- D7 : une étude de licences.
+
+I8 reste en vigueur : E3 ne sert que de clé d'ordre, jamais d'exclusion (3 appuis corrects sur 16 perdus en fr par un
+filtre).
+
+#### V. Préférence entre preuves
+
+**F-19. Le coût qui ne doit pas changer (Q2, constat 1).** Le critère historique n'est pas une minimisation globale : le
+total d'hypothèses d'une preuve dépend des identifiants, sous l'historique comme sous toute politique. C'est un fait
+nouveau.
+- *Options.* (a) Le coût par candidat, L en clé primaire (état actuel). (b) La même chose, avec une garde de coût
+  explicite (`preference: repli_cout`). Changer la minimisation elle-même est exclu.
+- *Recommandation.* (a). (b) seulement si M3 montre des hausses de |Hs|.
+- Résultats de M3 : voir F-20.
+
+**F-20. Q9. Les critères d'adoption de la politique de rang comme défaut.**
+- *Proposition.*
+  - Condition dure : 0 changement de statut en calcul complet.
+  - Le surcoût de temps et le taux d'`incomplet` sous des seuils fixés par la propriétaire.
+  - Un gain à l'aveugle en M1(c).
+- *Résultats M0 à M7.* En cours (base de préférence dédiée). Ils seront ajoutés ici, sans changer les critères
+  ci-dessus.
+
+#### VI. Méthode
+
+**F-21. La justesse des annotations : une contre-annotation humaine ?**
+- *Résultats.* Tous les annotateurs et adjudicateurs (P1, P2a, P2b, G0, précision c5, X7.1) sont des agents d'un même
+  modèle. Le κ mesure la reproductibilité de la consigne, pas la justesse (D-6).
+- *Options.* (a) Agents seuls, la limite étant déclarée. (b) Une contre-annotation humaine d'un sous-échantillon
+  stratifié (de l'ordre de 10 à 15 % par campagne), avec le taux d'erreur des étiquettes finales et son intervalle.
+  (c) Une adjudication humaine des seuls désaccords.
+- *Conséquences.* (b) est la seule qui mesure la justesse. (c) ne la mesure pas sur les accords, qui sont la majorité.
+- *Recommandation.* (b), au moins pour P1 et pour la précision c5, avant toute publication.
+
+**F-22. Le protocole d'adjudication.**
+- *Résultats.* L'adjudicateur voit l'élément et les deux avis, avec leurs justifications. Les avis sont anonymes et rangés
+  au hasard. Il ne voit ni les sorties du moteur ni la classe d'attribution. Il tient un journal des règles, une règle par
+  type d'ambiguïté. Il est du même fournisseur que les annotateurs.
+- *Options.* (a) Le maintenir. (b) Un adjudicateur qui juge d'abord seul, avant de voir les deux réponses (aveugle
+  total), en gardant les deux décisions. (c) Un adjudicateur humain.
+- *Recommandation.* (b) pour les prochaines campagnes (P3, G1). Son coût est faible, et elle sépare l'effet d'ancrage.
+
+**F-23. Le registre des décisions (beads ou autre).**
+- *Résultats.* L'étude factuelle de beads :
+  - un binaire Go, avec une base Dolt ;
+  - des effets sur git et les worktrees ;
+  - des tickets ouverts sur les worktrees partagés ;
+  - une compaction qui peut perdre de l'information.
+
+  C'est une nouvelle dépendance et un nouveau langage dans la chaîne de travail.
+- *Options.* (a) Ne rien ajouter : le bilan, la liste des tâches et le journal des délégations suffisent. (b) Adopter
+  beads, hors des branches de code. (c) Un registre de décisions en texte dans le dépôt (`docs/REGISTRE_DECISIONS.md` :
+  identifiant, date, question, options, décision, auteur, fichiers), sans dépendance.
+- *Recommandation.* (c). (b) seulement si le besoin de coordination entre agents concurrents dépasse ce que (c) permet.
 
 ## 5. Prochaines étapes
 
