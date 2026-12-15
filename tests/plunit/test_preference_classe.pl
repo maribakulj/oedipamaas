@@ -17,10 +17,12 @@
                 seulement sur les rôles, et rang_traduction_cumule, rendent statut, projection {(σ, classe)}, Cmin, NCmin, Fmin
                 identiques à historique, sur les cas du harnais (72), les cas tirés, les mondes jouets et un générateur qui atteint
                 les cas sensibles (deux atomes nom couplés par INC-5 étendue ou INC-6, candidat designation_par_cle) ; toute preuve
-                rendue est acceptée par verificateur:verifier/6. Contrôles de sensibilité : une politique à clé de nom, sur le même
-                générateur, est vue (changement de classe, témoin d'incomplétude de historique) ; le comparateur voit un écart.
+                rendue est acceptée par verificateur:verifier/6. Contrôles de sensibilité (F-26 (b) ; docs/POLITIQUE_PREFERENCE.md § 12.3) : sous le noyau
+                réel (G1), une politique à clé de nom ne change plus rien (jumeaux _sous_g1) ; la sensibilité (proposition 2 bis) reste
+                démontrée contre un noyau SANS G1 reconstitué en mémoire dans le test seulement (tests _sans_g1, cl_sans_g1/1).
       cl_t3b    T3b (documentation de la proposition 2 bis) : ce_incompletude (historique : etablie_sous_hypotheses ;
-                rang_traduction_cumule : même classe ; « préfère n2 » : etablie) et ce_renommage (l'échange des identifiants n1 et n2
+                rang_traduction_cumule : même classe ; « préfère n2 » : etablie sous le noyau sans G1 reconstitué en mémoire, comme
+                historique sous le noyau réel) et ce_renommage (l'échange des identifiants n1 et n2
                 change le statut de historique) ; toutes les preuves sont acceptées.
       cl_g3     G3 : la clé des politiques de production est constante sur des candidats d'atomes nom (générés, puis réels, tirés du
                 moteur) ; contrôle statique : la clé de rang_traduction_cumule ne dépend que de lien_lexical/3 ; contrôles négatifs
@@ -52,6 +54,7 @@
 :- use_module(library(yall)).
 :- use_module(library(filesex)).
 :- use_module(library(error)).
+:- use_module(library(aggregate)).
 
 :- dynamic cl_cas/6.            % cl_cas(Source, Id, K, G, Q, LQ)
 :- dynamic cl_pret/1.
@@ -378,19 +381,26 @@ cl_un_cas_sensible(I) :-
                (   catch(cl_pbs_contre(Pol, Ref, K, G, Q, LQ, Pbs), E, Pbs = [exception(Pol, E)]),
                    forall(member(Pb, Pbs), assertz(cl_gen_pb(sens, I, Pb))) ))
     ),
-    % les témoins : des politiques dont la clé varie sur les candidats d'atomes nom
-    (   Ref = ref(S0, P0)
-    ->  forall(member(Pol, [t_cl_nom_a, t_cl_nom_inv]),
+    % les témoins : des politiques dont la clé varie sur les candidats d'atomes nom (sous le noyau réel, donc sous G1)
+    (   Ref = ref(S0, P0) -> cl_temoins_du_cas(reel, I, K, G, Q, LQ, S0, P0) ; true ),
+    cl_compter_gen(cas).
+
+% les témoins de nom d'un cas, sous le noyau réel (Mode = reel : G1, les clés et les étiquettes d'origine) ou sous le noyau SANS G1
+% reconstitué en mémoire (Mode = sans_g1 : les clés et les étiquettes sont enveloppées de sans_g1(_), pour ne pas se mêler à celles du noyau réel)
+cl_etiq(reel, X, X).
+cl_etiq(sans_g1, X, sans_g1(X)).
+cl_temoins_du_cas(Mode, I, K, G, Q, LQ, S0, P0) :-
+    cl_etiq(Mode, temoin_verif, Tv), cl_etiq(Mode, temoin_exception, Te),
+    cl_etiq(Mode, temoin_change_la_classe_ou_le_statut, Cch), cl_etiq(Mode, historique_incomplet_observe, Cinc),
+    cl_etiq(Mode, temoin_degrade, Cdeg),
+    forall(member(Pol, [t_cl_nom_a, t_cl_nom_inv]),
            catch(( cl_run(Pol, K, G, Q, LQ, R1), cl_sig(R1, S1), cl_vue(Pol, K, G, Q, LQ, V1), cl_proj_vue(V1, P1),
                    cl_pbs_verif(K, G, Q, LQ, R1, Pbv),
-                   forall(member(Pb, Pbv), assertz(cl_gen_pb(temoin_verif, I, Pb))),
-                   (   ( S0 \== S1 ; P0 \== P1 ) -> cl_compter_gen(temoin_change_la_classe_ou_le_statut) ; true ),
-                   (   S0 = sig(etablie_sous_hypotheses, _, _), S1 = sig(etablie, _, _) -> cl_compter_gen(historique_incomplet_observe) ; true ),
-                   (   S0 = sig(etablie, _, _), S1 = sig(etablie_sous_hypotheses, _, _) -> cl_compter_gen(temoin_degrade) ; true ) ),
-                 E2, assertz(cl_gen_pb(temoin_exception, I, E2))))
-    ;   true
-    ),
-    cl_compter_gen(cas).
+                   forall(member(Pb, Pbv), assertz(cl_gen_pb(Tv, I, Pb))),
+                   (   ( S0 \== S1 ; P0 \== P1 ) -> cl_compter_gen(Cch) ; true ),
+                   (   S0 = sig(etablie_sous_hypotheses, _, _), S1 = sig(etablie, _, _) -> cl_compter_gen(Cinc) ; true ),
+                   (   S0 = sig(etablie, _, _), S1 = sig(etablie_sous_hypotheses, _, _) -> cl_compter_gen(Cdeg) ; true ) ),
+                 E2, assertz(cl_gen_pb(Te, I, E2)))).
 cl_compter_gen(Cle) :- ( retract(cl_gen_mes(Cle, N0)) -> N is N0 + 1 ; N = 1 ), assertz(cl_gen_mes(Cle, N)).
 cl_mes_gen(Cle, N) :- ( cl_gen_mes(Cle, N0) -> N = N0 ; N = 0 ).
 
@@ -405,6 +415,69 @@ cl_generateur :-
         forall(member(Cle, [cas, temoin_change_la_classe_ou_le_statut, historique_incomplet_observe, temoin_degrade]),
                ( cl_mes_gen(Cle, V), format(user_error, "MESURE (preference_classe) générateur sensible : ~w = ~w~n", [Cle, V]) ))
     ).
+
+% ---------------------------------------------------------------------------------------------------------------------
+% Le noyau SANS G1, reconstitué en mémoire, dans les tests seulement (décision F-26 (b) du 15/12 ; docs/POLITIQUE_PREFERENCE.md, § 4.1
+% point 6, § 6.1, § 12.3). Depuis G1, candidats_d_atome/5 ne consulte jamais la politique pour un atome nom : une politique à clé de nom ne
+% peut plus changer la classe, et la proposition 2 bis (la sensibilité de la classe à l'ordre des candidats de nom, qui JUSTIFIE G1) ne se
+% voit plus sous le noyau réel. Pour la garder démontrée, comme les contrôles « remplacés en mémoire » du § 6.1, le test remplace la
+% clause de satisfaction:candidats_d_atome/5 par celle d'avant G1 (la branche `Ai = nom(_, _) -> msort(Cs0, Cs)` retirée), puis la restaure.
+% Aucun fichier du dépôt n'est modifié. La reconstitution échoue bruyamment (exception) si la forme de la clause n'est plus celle attendue.
+% ---------------------------------------------------------------------------------------------------------------------
+
+:- dynamic cl_g1_sauvegarde/2.      % cl_g1_sauvegarde(Tete, Corps) : la clause d'origine, tant que le noyau est remplacé
+
+% retire, du corps, l'unique branche G1 `X = nom(_, _) -> msort(_, _) ;` d'une alternative (C -> T ; E) ; exactement une occurrence
+cl_sans_branche_g1(Corps0, Corps) :-
+    aggregate_all(count, cl_sans_sans_copie(Corps0), 1),      % exactement une occurrence (le comptage ne lie rien)
+    cl_sans_branche_g1_(Corps0, Corps), !.
+cl_sans_branche_g1(_, _) :-
+    throw(error(forme_inattendue(candidats_d_atome/5), context(cl_sans_branche_g1/2, 'la branche G1 (Ai = nom(_, _) -> msort) est absente, ou présente plusieurs fois'))).
+cl_sans_sans_copie(Corps0) :- cl_sans_branche_g1_(Corps0, _).
+cl_sans_branche_g1_((Si -> Alors ; Sinon0), (Si -> Alors ; Sinon)) :- nonvar(Sinon0), !, cl_enleve_g1(Sinon0, Sinon).
+cl_sans_branche_g1_((A, B0), (A, B)) :- !, cl_sans_branche_g1_(B0, B).
+cl_sans_branche_g1_((A ; B0), (A ; B)) :- !, cl_sans_branche_g1_(B0, B).
+cl_enleve_g1((X = nom(_, _) -> msort(_, _) ; Reste), Reste) :- var(X), !.
+cl_enleve_g1(Corps0, Corps) :- cl_sans_branche_g1_(Corps0, Corps).
+
+cl_poser_sans_g1 :-
+    (   cl_g1_sauvegarde(_, _) -> throw(error(permission_error(poser, sans_g1, deja_pose), _)) ; true ),
+    Tete = candidats_d_atome(_, _, _, _, _),
+    findall(Tete-Corps0, clause(satisfaction:Tete, Corps0), Clauses),
+    (   Clauses = [Tete1-Corps1] -> true ; throw(error(forme_inattendue(candidats_d_atome/5), context(cl_poser_sans_g1/0, 'une clause attendue'))) ),
+    cl_sans_branche_g1(Corps1, Corps2),
+    (   Corps1 =@= Corps2 -> throw(error(forme_inattendue(candidats_d_atome/5), context(cl_poser_sans_g1/0, 'le corps n''a pas changé'))) ; true ),
+    assertz(cl_g1_sauvegarde(Tete1, Corps1)),
+    abolish(satisfaction:candidats_d_atome/5),
+    assertz(satisfaction:(Tete1 :- Corps2)).
+cl_restaurer_g1 :-
+    (   retract(cl_g1_sauvegarde(Tete, Corps))
+    ->  abolish(satisfaction:candidats_d_atome/5),
+        assertz(satisfaction:(Tete :- Corps)),
+        compile_predicates([satisfaction:candidats_d_atome/5])    % de nouveau statique, comme au chargement
+    ;   true
+    ).
+% exécute un but une fois sous le noyau sans G1, puis restaure le noyau (même si le but échoue ou lève une exception)
+cl_sans_g1(But) :- setup_call_cleanup(cl_poser_sans_g1, once(But), cl_restaurer_g1).
+
+% les témoins de nom sur le même générateur, sous le noyau sans G1 : mêmes cas (mêmes graines, mêmes index), mesures étiquetées sans_g1(_)
+cl_generateur_sans_g1 :-
+    (   cl_pret(generateur_sans_g1) -> true
+    ;   cl_nombre_sensibles(N),
+        cl_sans_g1(( forall(member(R-V, [0-sb_sa, 1-egalite, 2-sc_sa]),
+                            (   cl_index(V),
+                                forall(( between(1, N, I), I mod 3 =:= R ), cl_un_cas_sensible_sans_g1(I)) )) )),
+        assertz(cl_pret(generateur_sans_g1)),
+        forall(member(Cle, [cas, temoin_change_la_classe_ou_le_statut, historique_incomplet_observe, temoin_degrade]),
+               ( cl_mes_gen(sans_g1(Cle), V), format(user_error, "MESURE (preference_classe) générateur sensible sans G1 : ~w = ~w~n", [Cle, V]) ))
+    ).
+cl_un_cas_sensible_sans_g1(I) :-
+    cl_cas_sensible(I, K, G, Q, _), LQ = en,
+    catch(cl_ref(K, G, Q, LQ, Ref), E0, Ref = erreur(E0)),
+    (   Ref = erreur(E1) -> assertz(cl_gen_pb(sens, I, exception_sans_g1(E1)))
+    ;   Ref = ref(S0, P0) -> cl_temoins_du_cas(sans_g1, I, K, G, Q, LQ, S0, P0)
+    ),
+    cl_compter_gen(sans_g1(cas)).
 
 % =====================================================================================================================
 % T3a : les politiques adverses dont la clé ne varie que sur les candidats lexicaux (ou les rôles) ne changent ni le statut, ni la
@@ -423,16 +496,45 @@ test(neutres_et_rang_sur_le_generateur_des_cas_sensibles) :-
 test(le_temoin_de_nom_rend_des_preuves_acceptees) :-
     cl_generateur, findall(I-Pb, ( cl_gen_pb(temoin_verif, I, Pb) ; cl_gen_pb(temoin_exception, I, Pb) ), Pbs), cl_pbs(t3a_temoin_preuves, Pbs).
 
-% la sensibilité : sans elle, tout ce qui précède pourrait être vide. Sur le même générateur, une politique dont la clé varie sur les
-% candidats d'atomes nom change la classe ou le statut de certains cas, et le comparateur le voit ; l'incomplétude de historique
-% (sous hypothèses alors qu'une combinaison sans hypothèse existe, proposition 2 bis) est observée : le témoin rend etablie, preuve acceptée
-test(le_generateur_atteint_des_cas_sensibles, [condition(cl_graine_par_defaut)]) :-
-    cl_generateur, cl_mes_gen(temoin_change_la_classe_ou_le_statut, N), cl_mes_gen(historique_incomplet_observe, M),
+% la sensibilité (proposition 2 bis, qui JUSTIFIE G1 ; F-26 (b), § 12.3) : sans elle, tout ce qui précède pourrait être vide. Sous le noyau réel,
+% G1 interdit à la politique de consulter un atome nom : les témoins ne peuvent plus changer la classe (les jumeaux _sous_g1). La sensibilité
+% reste démontrée contre un noyau SANS G1 reconstitué en mémoire dans le test seulement (cl_sans_g1/1) : sur le même générateur, une politique
+% dont la clé varie sur les candidats d'atomes nom change la classe ou le statut de certains cas, le comparateur le voit, et l'incomplétude de
+% historique (sous hypothèses alors qu'une combinaison sans hypothèse existe) est observée : le témoin rend etablie, preuve acceptée
+test(le_generateur_atteint_des_cas_sensibles_sans_g1, [condition(cl_graine_par_defaut)]) :-
+    cl_generateur_sans_g1,
+    cl_mes_gen(sans_g1(temoin_change_la_classe_ou_le_statut), N), cl_mes_gen(sans_g1(historique_incomplet_observe), M),
     assertion(N >= 1), assertion(M >= 1).
-test(le_comparateur_voit_un_ecart_de_classe_sous_une_cle_de_nom) :-
+% les preuves du témoin de nom sont aussi toutes acceptées sous le noyau sans G1 : un changement de classe n'est jamais une preuve fausse
+test(le_temoin_de_nom_sans_g1_rend_des_preuves_acceptees) :-
+    cl_generateur_sans_g1,
+    findall(I-Pb, ( cl_gen_pb(sans_g1(temoin_verif), I, Pb) ; cl_gen_pb(sans_g1(temoin_exception), I, Pb) ; cl_gen_pb(sens, I, Pb), Pb = exception_sans_g1(_) ), Pbs),
+    cl_pbs(t3a_temoin_preuves_sans_g1, Pbs).
+% le jumeau sous le noyau réel (G1) : sur le même générateur, aucun témoin de nom ne change ni la classe, ni le statut, et l'incomplétude de
+% historique n'est plus observée (et le témoin ne dégrade rien)
+test(le_generateur_sous_g1_les_temoins_de_nom_ne_changent_ni_la_classe_ni_le_statut) :-
+    cl_generateur,
+    cl_mes_gen(cas, Cas), cl_mes_gen(temoin_change_la_classe_ou_le_statut, N),
+    cl_mes_gen(historique_incomplet_observe, M), cl_mes_gen(temoin_degrade, D),
+    assertion(Cas >= 1), assertion(N == 0), assertion(M == 0), assertion(D == 0).
+test(le_comparateur_voit_un_ecart_de_classe_sous_une_cle_de_nom_sans_g1) :-
+    pf_scenario_incompletude(K, G, Q),
+    cl_sans_g1(cl_pbs_ecart(t_cl_prefere_n2, K, G, Q, en, Pbs)),
+    assertion(Pbs \== []), assertion(\+ memberchk(non_acceptee(_), Pbs)).
+% le jumeau sous G1 : la politique « préfère n2 » (clé de nom) ne change rien, le comparateur ne voit aucun écart
+test(le_comparateur_ne_voit_aucun_ecart_sous_une_cle_de_nom_sous_g1) :-
     pf_scenario_incompletude(K, G, Q),
     cl_pbs_ecart(t_cl_prefere_n2, K, G, Q, en, Pbs),
-    assertion(Pbs \== []), assertion(\+ memberchk(non_acceptee(_), Pbs)).
+    assertion(Pbs == []).
+% la reconstitution agit puis est restaurée : sous elle la clause n'a plus la branche G1, après elle la clause d'origine est rétablie, statique
+test(la_reconstitution_sans_g1_agit_puis_est_restauree) :-
+    Tete = candidats_d_atome(_, _, _, _, _),
+    clause(satisfaction:Tete, Avant),
+    cl_sans_g1(( clause(satisfaction:Tete, Pendant), assertion(Pendant \=@= Avant) )),
+    clause(satisfaction:Tete, Apres),
+    assertion(Apres =@= Avant),
+    assertion(\+ predicate_property(satisfaction:Tete, dynamic)),
+    assertion(\+ cl_g1_sauvegarde(_, _)).
 
 :- end_tests(cl_t3a).
 
@@ -489,12 +591,21 @@ test(incompletude_rang_traduction_cumule_meme_classe_que_historique) :-
     assertion(Hs == [hyp(designation, designation_supposee(n4, 'DDD', ['DDD']))]),
     assertion(Os == [e1, n1, n4]),
     cl_temoin_lexical(Liens, S0), assertion(S0 == sb).
-% une politique de test « préfère n2 » (clé variable sur un atome nom) : etablie, aucune hypothèse, preuve acceptée
-test(incompletude_politique_prefere_n2_etablie) :-
+% une politique de test « préfère n2 » (clé variable sur un atome nom), sous le noyau SANS G1 reconstitué en mémoire (F-26, § 12.3) : etablie,
+% aucune hypothèse, preuve acceptée : la proposition 2 bis, que G1 rend invisible sous le noyau réel
+test(incompletude_politique_prefere_n2_etablie_sans_g1) :-
     pf_scenario_incompletude(K, G, Q),
-    cl_un_resultat(t_cl_prefere_n2, K, G, Q, en, St, _, Hs, Os, Liens),
+    cl_sans_g1(cl_un_resultat(t_cl_prefere_n2, K, G, Q, en, St, _, Hs, Os, Liens)),
     assertion(St == etablie), assertion(Hs == []), assertion(Os == [e1, n2, n2]),
     cl_temoin_lexical(Liens, S0), assertion(S0 == sa).
+% le jumeau sous le noyau réel (G1) : la même politique ne change ni le statut, ni les hypothèses, ni les appuis de historique
+test(incompletude_politique_prefere_n2_sous_g1_comme_historique) :-
+    pf_scenario_incompletude(K, G, Q),
+    cl_un_resultat(t_cl_prefere_n2, K, G, Q, en, St, _, Hs, Os, Liens),
+    assertion(St == etablie_sous_hypotheses),
+    assertion(Hs == [hyp(designation, designation_supposee(n4, 'DDD', ['DDD']))]),
+    assertion(Os == [e1, n1, n4]),
+    assertion(Liens = [couverture(w, sa, _), designation('AAA', i1, _), designation_par_cle('DDD')]).
 % la même vue, historique et rang : la classe est la même ; la vue de historique est celle de la référence (pas de divergence du moteur)
 test(incompletude_les_vues_historique_et_rang_ont_la_meme_classe_et_historique_est_la_reference) :-
     pf_scenario_incompletude(K, G, Q),
@@ -503,10 +614,17 @@ test(incompletude_les_vues_historique_et_rang_ont_la_meme_classe_et_historique_e
     satisfaction:oublier_tables, satisfaction_reference:vue_reference(K, G, Q, [langue_requete(en)], Vr),
     assertion(Vr == V0),
     V0 = vue([cert(Cl, _, _)], _, _, _), assertion(Cl = sous_hypotheses(_)).
-% le contrôle : la politique de nom change bien la vue (une certification sans hypothèse), la classe n'est pas invariante sous elle
-test(incompletude_la_politique_de_nom_change_la_classe) :-
+% le contrôle, sous le noyau SANS G1 reconstitué en mémoire (F-26, § 12.3) : la politique de nom change bien la vue (une certification sans
+% hypothèse), la classe n'est pas invariante sous elle
+test(incompletude_la_politique_de_nom_change_la_classe_sans_g1) :-
     pf_scenario_incompletude(K, G, Q),
-    cl_vue(t_cl_prefere_n2, K, G, Q, en, V2), V2 = vue([cert(Cl, _, _)], _, _, _), assertion(Cl == vraie).
+    cl_sans_g1(cl_vue(t_cl_prefere_n2, K, G, Q, en, V2)), V2 = vue([cert(Cl, _, _)], _, _, _), assertion(Cl == vraie).
+% le jumeau sous le noyau réel (G1) : la politique de nom ne change ni la classe, ni la vue : sous hypothèses, comme historique
+test(incompletude_la_politique_de_nom_ne_change_pas_la_classe_sous_g1) :-
+    pf_scenario_incompletude(K, G, Q),
+    cl_vue(historique, K, G, Q, en, V0), cl_vue(t_cl_prefere_n2, K, G, Q, en, V2),
+    cl_proj_vue(V0, P0), cl_proj_vue(V2, P2), assertion(P2 == P0),
+    V2 = vue([cert(Cl, _, _)], _, _, _), assertion(Cl = sous_hypotheses(_)).
 % ce_renommage : le même document, les identifiants n1 et n2 échangés : le statut de historique devient etablie
 test(renommage_historique_etablie) :-
     cl_scenario_renommage(K, G, Q),

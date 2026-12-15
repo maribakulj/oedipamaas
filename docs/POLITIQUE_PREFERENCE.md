@@ -1174,8 +1174,15 @@ propriété, sans modifier les invariants de sûreté pour préserver la politiq
   close ou « préfère n2 » sur un candidat de nom n'est jamais appelée sur un nom, et ne change ni l'ordre, ni la classe, ni
   la vue ; hors nom, elle est toujours appelée.
 - **Les tests de sensibilité de `test_preference_classe.pl`** (une politique à clé de nom qui change la classe : § 6.1,
-  proposition 2 bis) décrivaient l'ancien contrat ; ils ne peuvent plus voir cet effet sous G1 (voir le rapport de la
-  livraison).
+  proposition 2 bis) décrivaient l'ancien contrat ; ils ne peuvent plus voir cet effet sous le noyau réel. Aucun n'est
+  supprimé ni désactivé (décision de l'orchestrateur, motif : changement de spécification décidé par la propriétaire). Chacun
+  est adapté en deux tests. Le test `_sans_g1` garde la sensibilité (proposition 2 bis, qui justifie G1) contre un noyau
+  sans G1 reconstitué en mémoire, dans le test seulement : `cl_sans_g1/1` remplace la clause de `candidats_d_atome/5`
+  par celle d'avant G1 (la branche `Ai = nom(_, _) -> msort` retirée ; une exception si la forme de la clause a changé),
+  puis la restaure (clause d'origine, de nouveau statique), aucun fichier du dépôt n'étant modifié. Le test jumeau `_sous_g1`,
+  sous le noyau réel, affirme le contraire : la politique « préfère n2 » (clé de nom) ne change ni la classe, ni le statut
+  (`ce_incompletude` reste `etablie_sous_hypotheses`, mêmes hypothèses et mêmes appuis que `historique`). Contrôle positif :
+  sans la reconstitution, les tests `_sans_g1` échouent (5 échecs sur 5, reconstitution neutralisée dans une copie jetable).
 
 ## 13. L'implémentation (14/12)
 
