@@ -5,9 +5,10 @@ Chaque ressource garde sa licence, ses droits et ses conditions. Les textes de l
 `licences/`. L'audit qui fonde cette notice a été fait le 28/11 (`audit_licences/RAPPORT.md` de l'espace de travail ;
 résumé ci-dessous).
 
-**La licence propre des contenus originaux de l'archive** (annotations, références adjugées, mesures, rapports) n'est
-pas encore décidée par la propriétaire du projet. En attendant, aucune licence n'est accordée sur eux au-delà de ce que
-permet la loi.
+**La licence propre des contenus originaux de l'archive** (annotations, références adjugées, mesures, rapports) hors
+du dossier `campagnes/` n'est pas encore décidée par la propriétaire du projet. En attendant, aucune licence n'est
+accordée sur eux au-delà de ce que permet la loi. Les contenus originaux de `campagnes/` sont versés au domaine public
+sous CC0 1.0 (décision de la propriétaire du 16/12 ; voir plus bas).
 
 | ressource | où dans l'archive | licence | ce que la licence demande |
 |---|---|---|---|
@@ -31,8 +32,13 @@ permet la loi.
   mesurées ; presque toutes sont des libellés Iconclass (CC0) repris par ces notices ; les 3 fichiers qui en gardent
   hors libellés Iconclass sont retenus ;
 - les textes intégraux d'articles tiers (9) et les PDF sont retenus.
-La licence propre des contenus originaux de `campagnes/` est, comme pour le reste de l'archive, non encore décidée :
-aucune licence n'est accordée en attendant.
+**Licence des contenus originaux de `campagnes/` : CC0 1.0 Universal** (décision de la propriétaire du 16/12 ; texte
+dans `licences/CC0-1.0.txt`, recopié de https://creativecommons.org/publicdomain/zero/1.0/legalcode.txt le 16/12).
+Elle couvre ce que le projet a lui-même produit : consignes, protocoles, feuilles d'annotation, annotations,
+adjudications, décisions, scripts, mesures et rapports. Elle ne couvre pas les éléments tiers qui y sont cités
+(libellés Iconclass, CC0 de leur côté ; gloses et identifiants WordNet ; noms de cadres FrameNet ; tout autre extrait
+d'une ressource du tableau ci-dessus) : ceux-ci gardent leur licence et les conditions dites ci-dessus. Les fichiers
+retenus hors branche (`campagnes/EXCLUSIONS.tsv`) ne sont pas publiés.
 
 **Les fichiers retirés du haut de la branche** pour une licence à vérifier sont listés, avec leurs empreintes, dans
 `audit_langages/RETIRES.tsv` et `inference/RETIRES.tsv`. Ils restent dans l'historique.
