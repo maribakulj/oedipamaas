@@ -33,7 +33,7 @@ avoir écrit la sortie : l'échec n'est jamais masqué.
 
 --brut : reprend une sortie du moteur déjà calculée (la sortie brute de mesurer_moteur.pl, ou un RESULTATS.json
 précédent), pour refaire les comptes (une représentabilité, une référence nouvelles) sans relancer le moteur."""
-import argparse, collections, datetime, hashlib, json, os, pathlib, subprocess, sys, tempfile
+import argparse, collections, datetime, hashlib, json, os, pathlib, re, subprocess, sys, tempfile
 
 ICI = pathlib.Path(__file__).resolve().parent
 DEPOT = ICI.parent.parent
@@ -42,6 +42,73 @@ BASE = "/home/user/donnees/base"
 SORTIE = "/home/user/donnees/bancs_phase1/v3/mesure_initiale/resultats.json"
 REFERENCE = "/home/user/donnees/bancs_phase1/v3/reference.json"
 JUGEMENTS = DEPOT / "docs" / "mesures" / "representabilite_dev.json"
+
+NOTE_RENFORCEE = "renforcee"      # le foncteur de la note renforcee(Regle), écrite « ~q » dans les raisons publiées (mesurer_moteur.pl)
+_NOM_DE_REGLE = re.compile(r"[a-z][a-z0-9_]*\Z")      # le nom d'une règle (§ 5 ter) : le même motif que renforcement:nom_de_regle/1
+
+
+def _regle_de_la_note(r):
+    """La règle d'une note « renforcee(R) » publiée (« ~q » du terme) ; None si la raison n'est pas de la famille renforcee ; ValueError si elle en est
+    (« renforcee » seul, ou qui commence par « renforcee( ») sans être exactement renforcee(R), R un nom [a-z][a-z0-9_]* écrit sans guillemets
+    (§ 5 ter, « Note mal formée ») : tout autre atome (+, !, 'r1' cité, 'a''b', majuscule…) est mal formé, comme en Prolog."""
+    if not (r == NOTE_RENFORCEE or r.startswith(NOTE_RENFORCEE + "(")):
+        return None
+    if not (r.startswith(NOTE_RENFORCEE + "(") and r.endswith(")")):
+        raise ValueError(f"note renforcee mal formée : {r!r}")
+    nom = r[len(NOTE_RENFORCEE) + 1:-1]
+    if not _NOM_DE_REGLE.match(nom):
+        raise ValueError(f"note renforcee mal formée (nom de règle hors [a-z][a-z0-9_]*) : {r!r}")
+    return nom
+
+
+def part_compilee(raisons):
+    """L2 (docs/RENFORCEMENT_SUFFISANTE.md, § 5 ter) : la part d'une compilation « compilee », d'après ses raisons publiées : la même règle que
+    renforcement:part_compilee/2 (une note renforcee(...) présente => part renforcée). Rend ("equivalente", []) ou ("renforcee", [règles triées,
+    sans doublon]). Des raisons qui ne sont pas une liste de chaînes (TypeError), ou une note mal formée (« renforcee(a,b) », « renforcee() »,
+    « renforcee(r1)x) », règle non atome… : ValueError) sont une erreur : aucune part par défaut."""
+    if not isinstance(raisons, list):
+        raise TypeError(f"les raisons de compilation ne sont pas une liste : {raisons!r}")
+    regles = set()
+    for r in raisons:
+        if not isinstance(r, str):
+            raise TypeError(f"une raison de compilation n'est pas une chaîne : {r!r}")
+        nom = _regle_de_la_note(r)
+        if nom is not None:
+            regles.add(nom)
+    return ("renforcee", sorted(regles)) if regles else ("equivalente", [])
+
+
+def comptes_de_compilee(compilations):
+    """Les compilations « compilee » d'une liste de sorties du banc (c["adaptateur"]) en deux parts, avec le total, et les renforcées par règle ;
+    la part renforcée est toujours écrite, nulle comprise. Une règle compte une fois par cas qui la porte."""
+    parts = [part_compilee(a["raisons"]) for a in compilations if a["statut_compilation"] == "compilee"]
+    par_regle = collections.Counter(r for p, rs in parts for r in rs)
+    return {"total": len(parts), "equivalentes": sum(p == "equivalente" for p, _ in parts),
+            "renforcees": sum(p == "renforcee" for p, _ in parts), "renforcees_par_regle": dict(sorted(par_regle.items()))}
+
+
+def compilee_en_deux_parts(sortie):
+    """La clé compilee_en_deux_parts : le total toutes langues, puis, pour chaque langue présente dans la sortie (jamais une langue absente), les quatre
+    comptes de « compilee » (total, par chemin réel, définitions déclarées compilées avec un mot perdu, par légitimité) en deux parts."""
+    def quatre(cs):
+        return {"total": comptes_de_compilee([c["adaptateur"] for c in cs]),
+                "par_chemin_reel": {k: comptes_de_compilee([c["adaptateur"] for c in cs if c["adaptateur"]["chemin_reel"] == k])
+                                    for k in sorted({c["adaptateur"]["chemin_reel"] for c in cs})},
+                "dont_declarees_compilees": comptes_de_compilee([c["adaptateur"] for c in cs
+                                                                 if c["defauts_de_la_requete"]["mots_non_controles_perdus"]]),
+                "par_legitimite": {k: comptes_de_compilee([c["adaptateur"] for c in cs
+                                                           if c["representabilite"] and c["representabilite"]["adaptateur"] == k])
+                                   for k in sorted({c["representabilite"]["adaptateur"] for c in cs if c["representabilite"]})}}
+    sans_langue = [c.get("id") for c in sortie if "langue_requete" not in c["adaptateur"]]
+    R = {"total": comptes_de_compilee([c["adaptateur"] for c in sortie])}
+    if sans_langue:     # une sortie brute plus ancienne (rejeu --brut) : jamais une langue inventée, jamais une erreur
+        R["par_langue"] = None
+        R["par_langue_raison"] = ("adaptateur.langue_requete absent de la sortie brute (cas : " + ", ".join(map(str, sans_langue)) + ") : le partage par langue n'est pas donné")
+        return R
+    langues = sorted({c["adaptateur"]["langue_requete"] for c in sortie})
+    R["par_langue"] = {l: quatre([c for c in sortie if c["adaptateur"]["langue_requete"] == l]) for l in langues}
+    return R
+
 
 STATUTS = ["etablie", "etablie_sous_hypotheses", "ecartee", "contradictoire", "non_certifiee", "inconnue",
            "incomplet", "erreur", "sans_requete"]
@@ -412,6 +479,9 @@ def resume(sortie):
         k = c["adaptateur"]["chemin_reel"]
         R["compilation_par_chemin_reel"].setdefault(k, collections.Counter())[c["adaptateur"]["statut_compilation"]] += 1
     R["compilation_par_chemin_reel"] = {k: dict(v) for k, v in R["compilation_par_chemin_reel"].items()}
+    # L2 : chaque compte de « compilee » ci-dessus (R["compilation"], par chemin réel, déclarées compilées, par légitimité) en deux parts, par langue de la
+    # requête compilée (le banc ne compile aujourd'hui qu'en `en`) ; les clés existantes gardent le total
+    R["compilee_en_deux_parts"] = compilee_en_deux_parts(sortie)
     dq = [c["defauts_de_la_requete"] for c in sortie]
     R["defauts_de_la_requete"] = {
         "definitions_avec_un_mot_non_controle_perdu": sum(bool(x["mots_non_controles_perdus"]) for x in dq),

@@ -356,3 +356,8 @@ Chaque tâche importante y est inscrite, avec :
 
 Les délégations du 15/12 antérieures aux deux lignes du 15/12 « Étude O3 » et « Étude des licences O5, O6, D7 » (revue de F-5 (a), adjudications aveugles, second arbitre, M1 (c)) ne sont
 pas reportées : leurs transcriptions ne sont pas disponibles dans l'environnement actuel. Elles sont citées au bilan, § D-9.
+| 15/12 | F-28 Q1 : implémentation (note, registre, plafond, validateur, comptes) | prolog-engineer | Sonnet 5.5 (rapport) | frontmatter | — | `docs/RENFORCEMENT_SUFFISANTE.md` ; un défaut de comptage R7 trouvé par les tests, corrigé par l'orchestrateur |
+| 15/12 | F-28 Q1 : tests d'après la spécification | test-engineer | Sonnet 5.5 (rapport) | frontmatter | — | `tests/plunit/test_renforcement.pl`, `test_renforcement_base.pl` (84 tests) |
+| 15/12 | F-28 Q1 : revue ciblée (codage, validateur, compilateur) | semantic-auditor | Opus 5.5 (rapport) | frontmatter | — | accepter avec corrections : plafond contourné dans deux outils de mesure (latent), 5 mutations vivantes |
+| 15/12 | F-28 Q1 : corrections de la revue (R3 bis, R4 bis) | prolog-engineer | Sonnet 5.5 (rapport) | frontmatter | — | `codage:statut_plafonne/11`, preuves sous la racine, arrêt du lot |
+| 15/12 | F-28 Q1 : tests de branchement et mutations | test-engineer | Sonnet 5.5 (rapport) | frontmatter | — | `tests/plunit/test_renforcement_branchements.pl` (80 tests) ; 30 mutations sur 30 tuées |
