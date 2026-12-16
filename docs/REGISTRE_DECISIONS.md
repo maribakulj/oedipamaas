@@ -170,8 +170,9 @@ marquées « *(glose de l'orchestrateur)* ».
     thématiques et narratives** ; **ne pas transformer automatiquement toute hiérarchie Iconclass en héritage logique.**
 
 ### F-28. Renforcer la suffisante (F-28.Q1, F-28.Q2, F-28.Q4)
-- **Date :** 15/12. **Auteur :** propriétaire. **État :** en cours d'exécution (fil dédié ; spécification
-  `docs/RENFORCEMENT_SUFFISANTE.md` à venir).
+- **Date :** 15/12. **Auteur :** propriétaire. **État :** en cours d'exécution : Q1 (a) implémentée et fusionnée
+  (PR #44, 16/12 ; spécification `docs/RENFORCEMENT_SUFFISANTE.md`, registre des règles de renforcement vide) ; Q2 (a)
+  est l'état du code ; Q4 (b) attend la fusion de F-5 (a).
 - **Décision :**
   - **F-28.Q1 (a)** : une suffisante renforcée peut être `compilee` si son implication vers **toutes** les lectures
     admissibles du libellé est établie, documentée et revue. La note `renforcee(Regle)` reste explicite ; **pas de
@@ -288,7 +289,14 @@ marquées « *(glose de l'orchestrateur)* ».
 ## VII. Nouveaux arbitrages
 
 ### F-27. Q_n et la complétude du document ; `necessaire: null`
-- **Date :** 15/12. **Auteur :** propriétaire. **État :** en cours d'exécution (fil dédié).
+- **Date :** 15/12. **Auteur :** propriétaire. **État :** en cours d'exécution : implémentation et mesure faites, PR #47
+  en revue (16/12).
+- **Exécution (16/12) :** protocole de sortie **1.3** : `complet` (décisionnel), `complet_diagnostic`,
+  `necessaire_etat` ∈ {`absente`, `calculee`, `interrompue`, `mal_formee`}, `interruption_diagnostique`. Mesure avant
+  la fusion de F-5 (a) : sans pression de temps, rien ne change ; sous un délai de 30 s, 8 documents incomplets avec main
+  contre 1 avec le découplage ; les 1 858 gains de complétude reproduisent exactement le calcul sans limite (0 écart),
+  aucune perte ; aucun code nouvellement exploitable sur ce corpus. Résultats : corps de la PR #47 et
+  `/mnt/project-files/f27/RESULTATS_F27.md`. F-27 ne bloque plus F-5 (a).
 - **Décision :** **option (2)** : découpler la condition nécessaire Q_n de la complétude décisionnelle du document.
   Distinguer **la complétude des calculs susceptibles de modifier une conclusion**, **la complétude des calculs
   diagnostiques** et **l'exploitabilité effective des codes**. L'interruption d'un calcul diagnostique ne rend pas
