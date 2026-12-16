@@ -343,12 +343,12 @@ Chaque tâche importante y est inscrite, avec :
 | 14/12 | Compléter le journal des délégations | data-operator | Haiku (17) | low | — | — |
 | 15/12 | Étude O3 : alignement au niveau du sens (F-16) | researcher | Sonnet (93) | high | — | `/home/user/donnees/etudes/o3_alignement_sens/ETUDE_O3.md` |
 | 15/12 | Étude des licences O5, O6, D7 (F-16, F-18) | researcher | Sonnet (80) | high | — | `/home/user/donnees/etudes/licences_o5_o6_d7/ETUDE_LICENCES.md` |
-
-Les délégations du 15/12 antérieures à ces deux lignes (revue de F-5 (a), adjudications aveugles, second arbitre, M1 (c)) ne sont
-pas reportées : leurs transcriptions ne sont pas disponibles dans l'environnement actuel. Elles sont citées au bilan, § D-9.
 | 15/12 | F-27 : implémentation du découplage Q_n / complétude décisionnelle, protocole 1.3 | prolog-engineer | Sonnet 5.5 (rapport de l'agent) | défaut de l'agent | — | `/home/user/scratch/prolog-engineer_f27/RAPPORT.md` (hors dépôt) |
 | 15/12 | F-27 : tests d'après la spécification, sans lire l'implémentation | test-engineer | Sonnet 5.5 (idem) | défaut de l'agent | 8 ambiguïtés remontées (A1–A8), tranchées par l'orchestrateur | `/home/user/scratch/test-engineer_f27/RAPPORT.md` |
 | 15/12 | F-27 : revue ciblée de la modification critique | semantic-auditor | Opus 5.5 (idem) | défaut de l'agent | 3 bloquants (B1–B3), corrigés ; B3 tranché par l'orchestrateur (avenant A-1) | `/home/user/scratch/semantic-auditor_f27/REVUE.md` |
 | 15/12 | F-27 : corrections de la revue | prolog-engineer | Sonnet 5.5 (idem) | défaut de l'agent | — | même rapport, « Corrections de revue » |
 | 15/12 | F-27 : régénération des références du flux | data-operator | Haiku 5.5 (idem) | défaut de l'agent | oui : conflit avec la règle « jamais d'après le code testé » ; tâche annulée, références gardées | — |
 | 15/12 | F-27 : projection 1.3 → 1.2 dans les tests du flux | test-engineer | Sonnet 5.5 (idem) | défaut de l'agent | — | `/home/user/scratch/test-engineer_flux/RAPPORT.md` |
+
+Les délégations du 15/12 antérieures à ces deux lignes (revue de F-5 (a), adjudications aveugles, second arbitre, M1 (c)) ne sont
+pas reportées : leurs transcriptions ne sont pas disponibles dans l'environnement actuel. Elles sont citées au bilan, § D-9.
