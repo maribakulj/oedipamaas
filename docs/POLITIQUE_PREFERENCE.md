@@ -558,6 +558,73 @@ par quatre départages adverses à L fixé : l'ordre inverse, et trois hachages.
 Le même remplacement, sur le contre-exemple, fait passer kA de 3 à 2 hypothèses et kB de 2 à 3
 (`controle_jouet.txt`) : le remplacement agit bien.
 
+#### 6.1 ter La minimisation est locale, non globale (15/12, décision F-19 (a), provisoire)
+
+**La décision.** Le 15/12, la propriétaire a retenu l'option (a) de Q2 (§ 10), **à titre provisoire** : le coût qui ne
+doit pas changer est le coût par candidat, L en clé primaire. Registre : `docs/REGISTRE_DECISIONS.md`, F-19. Options
+et motifs : `docs/BILAN_NOYAU_0_4.md`, § 4.F, F-19 et F-20. La décision demande deux choses : documenter que la
+minimisation actuelle est **locale et non globale**, avec les variations du nombre total d'hypothèses observées dans
+M3 ; et n'introduire **aucun second parcours coûteux** sans une démonstration de son intérêt scientifique ou
+opérationnel. Cette sous-section fait la première, et enregistre la seconde.
+
+**L'énoncé exact.** On reprend les notations du § 6.1 : Cᵢ, les candidats de l'atome Aᵢ ; V, les combinaisons
+atteignables qui passent INC-6. ≺ᵢ est l'ordre de Cᵢ : (L, clé de la politique, H, Appui-Atome de la clé) sous une
+politique autre que `historique`, pour tout atome Aᵢ hors `nom` (G1, F-26, PR #45, fusionnée le 16/12 ; avant elle,
+l'interface demandait la clé même pour les atomes `nom`), et (L, H, Appui) sinon, ce qui est le cas de `historique` et
+de tout atome `nom`. Le dernier départage est le couple `Appui-Atome` de la clé, non l'appui seul ; c'est sans effet hors
+des atomes `nom` à plusieurs clés. Le parcours rend γ* = (c*₁, …, c*ₙ), défini
+atome par atome dans l'ordre de la sélection :
+
+> c*ₖ est le plus petit candidat de Cₖ, pour ≺ₖ, tel qu'une combinaison de V prolonge (c*₁, …, c*ₖ₋₁, c*ₖ).
+
+γ* est donc le minimum lexicographique de V pour la suite des ordres ≺₁, …, ≺ₙ.
+
+- **Ce qui est minimisé, localement.** Le préfixe (c*₁, …, c*ₖ₋₁) une fois fixé, L(c*ₖ) est minimal parmi les candidats
+  de Aₖ qui ont une complétion. C'est le seul critère de coût que le noyau applique.
+- **Ce qui ne l'est pas.** Soit Hs = Hc ∪ ⋃ H(c*ᵢ), triées sans doublon. γ* ne minimise sur V ni |Hs|, ni la somme des
+  L, ni le vecteur (L(c₁), …, L(cₙ)) dans l'ordre lexicographique. Le contre-exemple du constat 1 (§ 1.1) le montre
+  pour les trois. Dans kA, γ* prend s1 pour les deux atomes : vecteur (1, 2), somme 3, |Hs| = 3. Or la combinaison qui
+  prend s2 pour les deux est dans V : vecteur (1, 1), somme 2, |Hs| = 2, et le vérificateur l'accepte.
+- **Ce qui en dépend.** |Hs|, les natures des hypothèses, les témoins et les appuis de la preuve rendue dépendent des
+  identifiants (renommage de kA en kB, § 1.1) et de la politique (proposition 4).
+- **Ce qui n'en dépend pas.** La valeur de Belnap, les réfutations et les contradictions n'appellent pas le choix des
+  candidats. L'existence d'une certification ne dépend pas de l'ordre (proposition 1). En calcul complet, le statut et la
+  classe ne changent pas d'une politique à l'autre **dans le domaine des propositions 2 et 3** (L en clé primaire, et
+  candidats des atomes `nom` rangés dans l'ordre historique ; sur la branche principale, ce domaine n'est garanti que
+  par les tests de G3, et G1, depuis la fusion de la PR #45 le 16/12, le garantit structurellement). Hors de ce domaine, la
+  proposition 2 bis donne un contre-exemple. L'incomplétude de la
+  classe sous `historique` (§ 6.1 bis) est une question distincte, tranchée à part (F-26 : critère A non implémenté,
+  fréquence à mesurer d'abord). Le présent constat porte sur le nombre d'hypothèses d'une solution sous hypothèses.
+
+**Les variations observées dans M3 (15/12).** Source : bilan, F-20, « Constat 1 confirmé ». M3 compare deux minima
+locaux, ceux de `historique` (H) et de `rang_traduction_cumule` (R), solution par solution :
+
+| langue | solutions dont \|Hs\| change | hausses | baisses | natures différentes (en production) |
+|---|---|---|---|---|
+| fr | 59 | 19 | 40 | 59 |
+| en | 12 | 7 | 5 | 13 |
+
+- Le bilan ne donne pas trois éléments : le nombre de solutions comparées, le régime (calcul complet ou production) des
+  comptes de |Hs|, et le sens explicite de la comparaison (la lecture attendue est une hausse sous R par rapport à H ; supposition non vérifiée).
+  Ils ne sont pas disponibles dans le dépôt. Les chiffres du tableau viennent du bilan (F-20), non du fichier
+  `…/mesure_preference_c5f8ca7/RESULTATS.md`, que le bilan cite sous `/home/user/donnees/bancs_phase1/v3/` : ce fichier
+  est absent de l'environnement et de la branche de données (perdu ; bilan, « Constat de conservation », et vérification
+  du 15/12), donc non relisible.
+- Ces écarts ne disent pas à quelle distance chaque politique est du minimum global : ni H ni R ne le calcule, et M3 ne
+  le mesure pas.
+- Ils ne touchent aucun statut : en calcul complet, la condition dure est tenue (bilan, F-20 ; § 9, M2) pour les deux
+  politiques comparées, qui sont dans le domaine des propositions 2 et 3.
+- Le bilan recommandait (a), et la garde de coût (b) « seulement si M3 montre des hausses de |Hs| ». M3 en montre
+  (19 en fr, 7 en en). La propriétaire a retenu (a), à titre provisoire.
+
+**Pas de second parcours coûteux sans intérêt démontré (F-19).** Trois dispositifs demandent un second parcours par
+solution, ou une énumération : la garde de coût de Q2 (b), la v2 « de combinaison » du cumul (§ 7.6, Q4) et le critère A
+du § 6.1 bis (au plus deux fois le parcours exhaustif actuel). Aucun n'est introduit sans une démonstration de son
+intérêt scientifique ou opérationnel. Le critère A relève en outre de F-26, qui dit de ne pas l'implémenter. Une
+minimisation globale (de |Hs|, de la somme ou du vecteur des L) demanderait de comparer les combinaisons de V au lieu
+de s'arrêter à la première. Elle changerait la minimisation elle-même, ce que la condition du 14/12 exclut (§ 10, Q2).
+L restant la clé primaire, la décision ne change ni le code, ni la référence, ni l'oracle.
+
 ### 6.2 L'équivalence sous budget (sans échéance)
 
 **Proposition 5.** Sous `budget(N)`, sans échéance, la suite des appels à `compter/1` est la même sous toute politique.
