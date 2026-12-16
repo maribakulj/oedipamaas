@@ -368,7 +368,8 @@ sens ; elle avait servi à juger fidèles 11 lignes F1 du lot 1.
 - **Décision :** **(b), complétée par (c) ligne à ligne quand une source décide ; Q_n en union dans tous les cas.**
 - **Condition :** suit F-5 (a) (Q_n compilée à part). C'est la première règle de renforcement nommée : les limites
   de #44 (§ 5 bis : raison d'exploitabilité d'un code renforcé d'une famille justifiée ; R7 appliqué seulement à
-  `compiler_tout.pl`) sont levées avant (consigne de la propriétaire du 16/12).
+  `compiler_tout.pl`) sont levées avant (consigne de la propriétaire du 16/12) ; c'est fait sur `main`
+  (`docs/RENFORCEMENT_SUFFISANTE.md`, § 5 ter, L1 et L2).
 
 ### F-35. Lignes du lot 1 dans les groupes scellés (L1-7)
 - **Date :** 16/12. **Auteur :** propriétaire. **État :** décidée.
