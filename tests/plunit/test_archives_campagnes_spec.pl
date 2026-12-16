@@ -4,8 +4,8 @@
     attendue ne vient du code ni de ses sorties : les empreintes sont calculées ici avec sha256sum, les contenus de tar.xz lus
     avec tar et xz.
 
-    Les campagnes sont synthétiques et vivent sous /home/user/scratch/test-engineer_archives/travail/<pid>/ (jamais sous
-    /home/user/donnees ni dans une branche de données). Le dossier est supprimé à la fin, sauf si ARCHIVES_SPEC_GARDER est défini.
+    Les campagnes sont synthétiques et vivent sous <ARCHIVES_SPEC_TRAVAIL ou le dossier temporaire du système>/
+    oedipamaas_archives_spec/<pid>/ (jamais sous /home/user/donnees ni dans une branche de données). Le dossier est supprimé à la fin, sauf si ARCHIVES_SPEC_GARDER est défini.
 
     Les propriétés générales (déterminisme, détection de toute altération) tirent des campagnes au hasard avec une graine fixée
     (20261216) ; une autre graine se donne par la variable d'environnement ARCHIVES_SPEC_GRAINE, et la graine employée est
@@ -34,8 +34,9 @@
 % ---------------------------------------------------------------------------------------------------------------------
 
 racine_travail(R) :-
+    (   getenv('ARCHIVES_SPEC_TRAVAIL', B) -> true ; current_prolog_flag(tmp_dir, B) ),
     current_prolog_flag(pid, P),
-    format(atom(R), '/home/user/scratch/test-engineer_archives/travail/~w', [P]).
+    format(atom(R), '~w/oedipamaas_archives_spec/~w', [B, P]).
 
 script(Nom, Chemin) :-
     dossier_tests(D),
