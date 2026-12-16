@@ -118,10 +118,25 @@
 
     Les unités déjà partielles, non prises en charge ou invalides ne changent pas (ni statut ni raisons) : l'index avant et après
     ne diffère que par des passages compilee -> partielle ou non_prise_en_charge, avec les raisons ajoutées.
+
+    LOT 1 DE RÉCUPÉRATION CONSTRUCTIVE (chantier A ; SPEC_LOT1.md, D-R0-éq) : deux gardes dont le critère écrit montre qu'elles ne signalent
+    aucune perte sont LEVÉES sur un sous-ensemble fermé. Q_s et Q_n ne changent sur aucune ligne ; seuls le statut et les raisons des lignes
+    visées changent. Une ligne dont la garde est levée repasse par TOUS les détecteurs (C1 à C13, R1 à R5, puis C8, C9 et C14 sur l'ensemble) :
+    elle ne devient compilee que si aucune raison ne reste. Elle porte alors la note recuperee(Regle) (analyse_corrigee:note/1 : une note ne
+    change pas le statut).
+      F1   renvoi_biblique_sans_verset/1   (par ligne ; requetes_iconclass:parentheses_non_lues/3) une parenthèse « Livre numéro(s) »,
+           sans verset, où Livre est de la liste fermée livres/1 (celle de C7, sans ajout), n'est pas une parenthese_non_lue : c'est un
+           renvoi, hors définition (FONDEMENTS § 3.3). Note recuperee(f1_renvoi).
+      L11s verbe_seul/3, lever_verbes_seuls/3   (sur l'ensemble, dans corriger_voisinage/2,3) la garde evenement_sans_participant(V)
+           n'est pas émise quand le libellé tout entier est un seul verbe au gérondif (en) ou à l'infinitif (fr), que la suffisante est
+           exactement evenement(v(V), Lemme) (B1 à B3, par ligne) et qu'aucune autre notation de même langue qui a une suffisante
+           (compilee ou partielle) n'a la même (B4, sur l'ensemble : un verbe nu prend son sens du contexte de la notation).
+           Note recuperee(l11_verbe_seul).
 */
 :- module(fidelite, [ union_non_resolue/4, contexte_coupe/3, marques_non_representees/3, reference_textuelle/2,
                       possessifs_non_lies/4, groupe_lu_comme_union/4, mot_restrictif/2,
-                      corriger_voisinage/2, corriger_defauts/2, registre_des_defauts_charge/0,
+                      corriger_voisinage/2, corriger_voisinage/3, corriger_defauts/2, registre_des_defauts_charge/0,
+                      renvoi_biblique_sans_verset/1, verbe_seul/3, candidats_l11s/2, lever_verbes_seuls/3, sans_recuperation/2, params_de_l_empreinte/2,
                       charger_registre_de_la_base/1, charger_registre_fichier/1, registre_absent_declare/0,
                       canon_requete/2, signature_requete/2, divergence/2 ]).
 :- encoding(utf8).
@@ -355,6 +370,20 @@ reference_textuelle(N, L) :-
         ;   member(facultatif(C), Ms), re_match("^[0-9]+(?:[-:,.][0-9]+)*$", C) )
     ), !.
 
+% --- F1 (lot 1) : un renvoi biblique sans verset ------------------------------------------------------------------------------
+
+% renvoi_biblique_sans_verset(+C) : C, espaces normalisés, est « Livre numéro(s) » en entier : un livre de la liste fermée livres/1 (celle
+% de C7, sans ajout), éventuellement précédé de 1 à 3, un point facultatif, puis des numéros de chapitre séparés par des traits
+% d'union (« Genesis 15 », « Nombres 13-14 », « 1 Samuel 24 »). Un contenu qui a « : », « , » ou « . » entre deux chiffres est déjà
+% un renvoi pour libelles_iconclass:classer/3 (il n'est pas touché) ; une forme composée avec espace (« Judges 6-8, 12 »), un nombre seul
+% et un livre hors liste ne sont pas visés.
+renvoi_biblique_sans_verset(C) :-
+    ( string(C) ; atom(C) ), !,
+    normalize_space(string(S), C),
+    livres(Ls), atomic_list_concat(Ls, '|', Alt),
+    atomic_list_concat(['^(?:[1-3] ?)?(?:', Alt, ')\\.? +[0-9]+(?:-[0-9]+)*$'], Re),
+    re_match(Re, S).
+
 % --- C10 ------------------------------------------------------------------------------------------------------------------
 
 % possessifs_non_lies(+N, +L, +Suffisante, -Mots) : les déterminants possessifs du libellé (partie propre et parties de gabarit) dont
@@ -522,7 +551,19 @@ non_synonymes(N1, N2, L) :-
 
 % corriger_voisinage(+Compilations0, -Compilations) : C8 et C9 sur la liste de compilation/8. Les deux se décident sur l'état
 % de l'ensemble avant C8 et C9 (l'ordre des deux est sans effet) ; une compilee devient partielle, une partielle reçoit la raison en plus.
-corriger_voisinage(Cs0, Cs) :-
+% Elle ne lève JAMAIS la garde L11s du lot 1 : B4 porte sur l'univers global, qu'une liste quelconque ne garantit pas (corriger_voisinage/3).
+corriger_voisinage(Cs0, Cs) :- c8_c9(Cs0, Cs).
+
+% corriger_voisinage(+Compilations0, +Univers, -Compilations) : la levée de la garde L11s (lever_verbes_seuls/3) AVANT C8 et C9, qui ne dépendent
+% que de la suffisante (inchangée), puis C8 et C9. Univers : [] quand Compilations0 est elle-même l'univers de B4, c'est-à-dire TOUTES les lignes de
+% l'index (compiler_tout.pl sans LIMITE : l'index en construction, avant la levée) ; la liste des lignes de l'index de la base chargé qui n'y
+% figurent pas (compiler_avec_voisins/3, qui ne compile que les voisines) ; indisponible quand l'univers n'est pas garanti (index non chargé, ou
+% partiel : LIMITE) : aucune levée, journalisée.
+corriger_voisinage(Cs00, Univers, Cs) :-
+    lever_verbes_seuls(Cs00, Univers, Cs0),
+    c8_c9(Cs0, Cs).
+
+c8_c9(Cs0, Cs) :-
     % § 6.2 : C8 et C9 sont monotones : toute compilation qui a une suffisante (compilee ou partielle) y prend part ; non_prise_en_charge
     % (aucune suffisante) et invalide n'y prennent pas part
     findall((N-L)-F, ( member(compilation(N, L, _, requete(_, F), _, St, _, _), Cs0), memberchk(St, [compilee, partielle]) ), Pleines0),
@@ -541,6 +582,65 @@ corriger_voisinage(Cs0, Cs) :-
     list_to_assoc(Ajouts, AjA),
     maplist(appliquer(AjA), Cs0, Cs).
 
+% --- L11s (lot 1) : le verbe seul -----------------------------------------------------------------------------------------------
+
+% verbe_seul(+N, +L, -Lemme) : B1 et B2 de SPEC_LOT1 § 1.2. (N, L) a exactement une partie lue, sans marque, d'une phrase et d'un seul mot, qui est
+% la racine, un VERBE écrit avec une minuscule initiale, sans trait Voice, et : en, un participe présent en « ing » (VerbForm=Part,
+% Tense=Pres) ; fr, un infinitif (VerbForm=Inf). Lemme est le lemme lu de ce mot.
+verbe_seul(N, L, Lemme) :-
+    findall(R, libelles_lus:partie(N, L, R, _, _, _, _), Rs0), sort(Rs0, [1]),
+    libelles_lus:partie(N, L, 1, propre, _, [], [phrase([M])]),
+    M = mot(1, F, Lemme, 'VERB', Traits, 0, root, _, _),
+    sub_atom(F, 0, 1, _, C0), char_type(C0, lower),
+    \+ memberchk('Voice'=_, Traits),
+    (   L == en -> memberchk('VerbForm'='Part', Traits), memberchk('Tense'='Pres', Traits), sub_atom(F, _, 3, 0, ing)
+    ;   L == fr -> memberchk('VerbForm'='Inf', Traits)
+    ), !.
+
+% lever_verbes_seuls(+Compilations0, +Autres, -Compilations) : la garde evenement_sans_participant(V) n'est pas émise pour une ligne partielle (N, L)
+% qui la porte, dont la suffisante est exactement requete(N, evenement(v(V), Lemme)) (B3) pour le verbe seul de B1 et B2 (verbe_seul/3), et dont la
+% suffisante n'est celle d'AUCUNE autre notation de la même langue qui a une suffisante, compilee ou partielle (B4, sur l'ensemble : Compilations0
+% et Autres, la liste des lignes de l'univers qui n'y figurent pas ; Autres = indisponible : aucune levée, journalisée). La ligne est recompilée sans la garde (requetes_iconclass:compiler_sans_garde_l11s/3 : elle repasse par tous les détecteurs) ;
+% sa requête, sa nécessaire, son type et sa famille ne changent pas, sinon erreur (aucun repli). Une ligne en collision garde exactement ses raisons.
+% candidats_l11s(+Compilations, -Candidates) : [L-Lemme-N] triées : les lignes partielles qui portent la garde et vérifient B1 à B3 (B4 non décidée)
+candidats_l11s(Cs0, Cands) :-
+    findall(L-Lemme-N, ( member(compilation(N, L, _, requete(N, evenement(v(V), Lemme)), _, partielle, Rs, _), Cs0),
+                         memberchk(evenement_sans_participant(V), Rs), verbe_seul(N, L, Lemme) ), Cands0),
+    sort(Cands0, Cands).
+
+lever_verbes_seuls(Cs0, Autres, Cs) :-
+    must_be(list, Cs0),
+    candidats_l11s(Cs0, Cands),
+    (   Cands == [] -> Cs = Cs0
+    ;   Autres == indisponible                                % pas d'univers : aucune levée sans B4 vérifié, et le cas est dit
+    ->  length(Cands, NC),
+        format(user_error, "lot 1, L11s : l'univers de B4 n'est pas garanti (index de la base non chargé, ou index partiel : LIMITE) : la garde evenement_sans_participant est conservée pour ~d ligne(s) ~q~n", [NC, Cands]),
+        Cs = Cs0
+    ;   must_be(list, Autres),
+        append(Cs0, Autres, Pool),
+        findall(L-Lemme-N2, ( member(compilation(N2, L, _, requete(_, evenement(v(_), Lemme)), _, St, _, _), Pool), memberchk(St, [compilee, partielle]) ), Ks0),
+        sort(Ks0, Ks),
+        findall((N-L)-C, ( member(L-Lemme-N, Cands), \+ ( member(L-Lemme-N2, Ks), N2 \== N ),
+                           requetes_iconclass:compiler_sans_garde_l11s(N, L, C) ), Levees0),
+        sort(1, @<, Levees0, Levees),
+        (   Levees == [] -> Cs = Cs0
+        ;   list_to_assoc(Levees, Assoc),
+            maplist(remplacer_levee(Assoc), Cs0, Cs)
+        )
+    ).
+
+remplacer_levee(Assoc, C0, C) :-
+    C0 = compilation(N, L, T, S, Ne, _, _, Fa),
+    (   get_assoc(N-L, Assoc, C1)
+    ->  (   C1 = compilation(N, L, T, S, Ne, _, _, Fa) -> C = C1
+        ;   throw(error(lot1_incoherence(N-L, avant(C0), apres(C1)), context(lever_verbes_seuls/3, 'la levée de L11s ne change ni la requête, ni la nécessaire, ni le type, ni la famille')))
+        )
+    ;   C = C0
+    ).
+
+% lot 1 (PRECISIONS_1612, A4) : la note recuperee(Regle) n'est portée que par une ligne qui est compilee à la fin (après C8, C9 et C14)
+sans_recuperation(Rs0, Rs) :- exclude([R]>>( R = recuperee(_) ), Rs0, Rs).
+
 % une seule ligne par clé (la première)
 remove_dups_cle([], []).
 remove_dups_cle([K-V|T], [K-V|R]) :- drop_cle(K, T, T1), remove_dups_cle(T1, R).
@@ -551,7 +651,8 @@ appliquer(AjA, compilation(N, L, T, S, Ne, St, Rs, Fa), C) :-
     memberchk(St, [compilee, partielle]),
     get_assoc(N-L, AjA, Rajoutes), !,
     sort(Rajoutes, Rs1), findall(R, ( member(R, Rs1), \+ memberchk(R, Rs) ), Rs2), append(Rs, Rs2, Rs3),
-    C = compilation(N, L, T, S, Ne, partielle, Rs3, Fa).
+    sans_recuperation(Rs3, Rs4),                                  % lot 1 : une ligne qui reste partielle ne porte aucune note recuperee(_)
+    C = compilation(N, L, T, S, Ne, partielle, Rs4, Fa).
 appliquer(_, C, C).
 
 % --- C14 : défaut de la ressource -------------------------------------------------------------------------------------------
@@ -657,7 +758,7 @@ corriger_defauts(Cs0, Cs) :-
 appliquer_defauts(Assoc, _, compilation(N, L, T, S, Ne, compilee, Rs, Fa), C) :-
     get_assoc(N-L, Assoc, Ids0), !,
     sort(Ids0, Ids), findall(defaut_de_ressource(Id), member(Id, Ids), Rn),
-    append(Rs, Rn, Rs1),
+    append(Rs, Rn, Rs0), sans_recuperation(Rs0, Rs1),             % lot 1 : une ligne qui reste partielle ne porte aucune note recuperee(_)
     C = compilation(N, L, T, S, Ne, partielle, Rs1, Fa).
 appliquer_defauts(Assoc, CleAssoc, compilation(N, L, T, S, Ne, compilee, Rs, Fa), C) :-
     memberchk(T, [individu, recit]), S = requete(_, F),
@@ -666,7 +767,7 @@ appliquer_defauts(Assoc, CleAssoc, compilation(N, L, T, S, Ne, compilee, Rs, Fa)
                   get_assoc(N-L2, CleAssoc, KsD), cle_importee(N, L, F, KsD) ), Ids0),
     Ids0 \== [], !,
     sort(Ids0, Ids), findall(defaut_de_ressource_importe(Id), member(Id, Ids), Rn),
-    append(Rs, Rn, Rs1),
+    append(Rs, Rn, Rs0), sans_recuperation(Rs0, Rs1),
     C = compilation(N, L, T, S, Ne, partielle, Rs1, Fa).
 appliquer_defauts(_, _, C, C).
 

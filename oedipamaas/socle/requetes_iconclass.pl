@@ -27,7 +27,7 @@
     non_couvert(Mot) (C2 : tout mot alphabétique hors classes fermées, quelle que soit son étiquette),
     sujet_du_genre_non_representable (C3), difference_non_lue (C4), contexte_coupe (C5), exclusion_non_representee et
     residuel_non_represente (C6), reference_textuelle (C7). C8 (collision_de_soeurs(N2)) et C9 (divergence_des_langues) portent sur
-    plusieurs compilations : fidelite:corriger_voisinage/2 (outils/requetes/compiler_tout.pl), ou compiler_avec_voisins/3. Les
+    plusieurs compilations : fidelite:corriger_voisinage/2,3 (outils/requetes/compiler_tout.pl), ou compiler_avec_voisins/3. Les
     raisons nouvelles ne s'ajoutent qu'à une compilation qui serait compilee : toute autre compilation est inchangée.
     C14 (defaut_de_ressource(Id), docs/COMPILATION_CORRECTIONS_CONSERVATRICES.md, § 8) vient après C8 et C9, ligne par ligne, sur le
     registre des défauts de la base (fidelite:corriger_defauts/2) : compiler_tout.pl l'applique sur l'ensemble, compiler_avec_voisins/3
@@ -57,8 +57,15 @@
     gérondif, ou la réécriture perdrait une condition : analyse_corrigee/4), l'analyse d'origine est lue et la trace
     gerondif_non_reecrit(patient_possible | perte(Liste)) est aussi une note.
 
+    Lot 1 de récupération constructive (SPEC_LOT1.md ; fidelite.pl, en-tête) : deux gardes sont LEVÉES sur un sous-ensemble fermé, Q_s et Q_n
+    inchangées. F1 : parentheses_non_lues/3 ne produit pas parenthese_non_lue(C) pour un renvoi biblique sans verset (« Genesis 15 »). L11s :
+    la garde evenement_sans_participant(V) n'est pas émise pour un libellé qui est un seul verbe (gérondif en, infinitif fr), si aucune autre
+    notation de la langue n'a la même suffisante (B4, décidée sur l'ensemble par fidelite:corriger_voisinage/2,3 : compiler/3 seul ne la lève JAMAIS ;
+    compiler_sans_garde_l11s/3 (interne) recompile la ligne sans elle). La ligne repasse par tous les détecteurs ; si elle devient compilee, elle porte la
+    note recuperee(f1_renvoi) ou recuperee(l11_verbe_seul) (analyse_corrigee:note/1) ; sinon la note est retirée (retirer_recuperations/3).
+
     La condition nécessaire (Nec) est compilée à part, après tout le reste (F-5 (a), necessaire_separee.pl ; docs/INTEGRATION_NOYAU.md, § 8) :
-    compiler/3 appelle compiler_sans_separation/3 (la compilation décrite ci-dessus, avec Nec = les seuls types, noms et genres de la
+    compiler/3 appelle compiler_sans_separation/4 (la compilation décrite ci-dessus, avec Nec = les seuls types, noms et genres de la
     suffisante), puis necessaire_separee:affiner_compilation/2, qui remplace par ⊤ les atomes que le libellé ne donne que sous un marqueur
     facultatif (« sometimes », « usually »…) ou comme un des termes d'une alternative (« (or X) », « A or B »). Elle ne change ni la
     suffisante, ni le statut, ni les raisons propres, ni le type, ni la famille : elle affaiblit Nec et ajoute à la fin des raisons des
@@ -79,15 +86,33 @@
 :- use_module(arbre).
 :- use_module(fidelite, []).
 :- use_module(necessaire_separee, []).
+:- use_module(empreinte_code, []).
 
 compiler(N, L, Compilation) :-
-    compiler_sans_separation(N, L, C0),
+    compiler_sans_separation(N, L, [], C0),
     necessaire_separee:affiner_compilation(C0, Compilation).         % F-5 (a) : seule Nec change, et des notes limite_necessaire(_)
 
-compiler_sans_separation(N, L, compilation(N, L, Type, Suff, Nec, Statut, Raisons, Famille)) :-
+% compiler_sans_garde_l11s(+N, +L, -Compilation) : INTERNE (non exporté ; appelé par fidelite:lever_verbes_seuls/3, qui décide B4 sur l'ensemble et ne
+% l'appelle que pour une ligne qui vérifie B1 à B3 et n'a aucune collision). compiler/3 SANS la garde evenement_sans_participant(V) (L11s, lot 1),
+% levée seulement si la suffisante est exactement evenement(v(V), Lemme) pour le verbe seul de la lecture (B3, fidelite:verbe_seul/3). Sans B4
+% vérifié, ne jamais l'appeler : il lève la garde sans collision.
+compiler_sans_garde_l11s(N, L, Compilation) :-
+    compiler_sans_separation(N, L, [l11s], C0),
+    necessaire_separee:affiner_compilation(C0, Compilation).
+
+% une récupération du lot 1 n'est tracée (note recuperee(_)) que sur une ligne qui devient compilee : toute autre garde les reste, sans trace
+retirer_recuperations(compilee, Rs, Rs) :- !.
+retirer_recuperations(_, Rs0, Rs) :- fidelite:sans_recuperation(Rs0, Rs).
+
+compiler_sans_separation(N, L, Levees, compilation(N, L, Type, Suff, Nec, Statut, Raisons, Famille)) :-
+    compiler_sans_separation_(N, L, Levees, compilation(N, L, Type, Suff, Nec, Statut, Raisons0, Famille)),
+    retirer_recuperations(Statut, Raisons0, Raisons).
+
+compiler_sans_separation_(N, L, Levees, compilation(N, L, Type, Suff, Nec, Statut, Raisons, Famille)) :-
     controler_morphologie,                                  % R5 : pas de lecture sans morphologie
     ( definitions:type_libelle(N, Type0) -> true ; Type0 = inconnu ),
     b_setval(definitions_langue, L),
+    b_setval(gardes_levees, Levees),                        % lot 1 : [] ou [l11s] (compiler_sans_garde_l11s/3)
     (   pas_pris_en_charge(N, Type0, R)
     ->  Type = Type0, Suff = aucune, Nec = aucune, Statut = non_prise_en_charge, Raisons = [R], Famille = Type0-aucune
     ;   catch(compiler_(N, L, Type0, Type, F, Fn, Rs00), E, ( Rs00 = [exception(E)], F = aucune, Type = Type0 ))
@@ -193,12 +218,14 @@ compiler_(N, L, genre, genre, F, F, Rs) :- !,
     garde(c3, ( member(un_de(As), Ex), member(A, As), member(U, A), \+ unite_de_genre(U) ), sujet_du_genre_non_representable, Rs).
 compiler_(N, L, scene, scene, F, Fn, Rs) :- !,
     partie(N, L, Net, Ph), graphe(N, L, Net, Ph, Fs),
-    graphe_requete(Fs, Ph, all, Cs0, Ra),
+    graphe_requete(Fs, Ph, all, Cs0, Ra0),
     heritage(N, L, Cs0, Cs1), liens_apres_heritage(Cs0, Cs1, Rh),
     aspects(N, L, Gs, Rg), append(Cs1, Gs, Cs),
     Cs \== [], et_ou_un(Cs, F), necessaire(Cs1, Fn), mots_non_couverts(L, Ph, Cs1, Rm),
     couverture_etendue(L, Ph, Cs1, etendu, Rx),
-    parentheses_non_lues(N, L, Rp), append([Ra, Rh, Rm, Rg, Rp, Rx], Rs).
+    parentheses_non_lues(N, L, Rp),
+    verbe_seul_leve(N, L, F, Ra0, Ra, Rv),
+    append([Ra, Rh, Rm, Rg, Rp, Rx, Rv], Rs).
 compiler_(N, L, classe, classe, F, Fn, Rs) :- !,
     partie(N, L, Net, Ph), graphe(N, L, Net, Ph, Fs),
     definitions:mots(Ph, Ws0), definitions:defini(Ws0, Ws), definitions:segments_complets(L, Ws, Ss),
@@ -209,7 +236,8 @@ compiler_(N, L, classe, classe, F, Fn, Rs) :- !,
     aspects(N, L, Gs, Rg), ( Gs == [] -> F = F0 ; append([F0], Gs, Fg), F = et(Fg) ),
     parentheses_non_lues(N, L, Rp),
     findall(Fn1, ( member(Cs-_-_, Alts), necessaire(Cs, Fn1) ), Fns), ou_ou_un(Fns, Fn),
-    findall(R, ( member(_-Ra-_, Alts), member(R, Ra) ), Rs0),
+    findall(R, ( member(_-Ra-_, Alts), member(R, Ra) ), Rs00),
+    verbe_seul_leve(N, L, F, Rs00, Rs0, Rv),                        % L11s (lot 1) : un libellé qui est un seul verbe se range aussi en classe
     findall(R, ( member(Cs-_-S, Alts), mots_non_couverts(L, [phrase(S)], Cs, Rm), member(R, Rm) ), Rs1),
     % C2 : la couverture de tout mot alphabétique, quelle que soit son étiquette ; un segment sans condition (écarté de l'union)
     % ne couvre aucun de ses mots
@@ -220,10 +248,10 @@ compiler_(N, L, classe, classe, F, Fn, Rs) :- !,
     (   F0 = ou(_) -> garde(c1, fidelite:union_non_resolue(N, L, SsTous, Termes), coordination_non_resolue(Termes), Rc1) ; Rc1 = [] ),
     % C5 : le contexte avant le dernier « : » n'est abandonné que si le terme défini en est un hyponyme
     garde(c5, fidelite:contexte_coupe(L, Ws0, SsTous), contexte_coupe, Rc5),
-    append([Rs0, Rs1, Rg, Rp, Rs3, Rs4, Rc1, Rc5], Rs2), sort(Rs2, Rs).
+    append([Rs0, Rs1, Rg, Rp, Rs3, Rs4, Rc1, Rc5, Rv], Rs2), sort(Rs2, Rs).
 
 % compiler_avec_voisins(+N, +L, -Compilation) : compiler/3, puis C8 (collision de sœurs) et C9 (divergence des deux langues), qui
-% demandent les compilations des sœurs et de l'autre langue (fidelite:corriger_voisinage/2, comme outils/requetes/compiler_tout.pl)
+% demandent les compilations des sœurs et de l'autre langue (fidelite:corriger_voisinage/3, comme outils/requetes/compiler_tout.pl)
 % R5 (§ 6.3) : la même garde que compiler/3, et aucun échec silencieux : la notation demandée est toujours compilée par compiler/3
 % (une notation sans libellé dans cette langue y a le statut qu'elle y reçoit : invalide, non_prise_en_charge), même si elle n'a pas de partie lue.
 compiler_avec_voisins(N, L, C) :-
@@ -234,13 +262,50 @@ compiler_avec_voisins(N, L, C) :-
     findall(M-Lg, ( member(M, Es), member(Lg, [en, fr]), libelles_lus:partie(M, Lg, 1, _, _, _, _) ), Ps0),
     sort([N-L|Ps0], Ps),
     findall(C0, ( member(M-Lg, Ps), compiler(M, Lg, C0) ), Cs0),
-    fidelite:corriger_voisinage(Cs0, Cs1),
+    univers_de_la_collision(Cs0, Univers),
+    fidelite:corriger_voisinage(Cs0, Univers, Cs1),
     % C14 (défaut de la ressource), APRÈS C8 et C9 : ne change que les lignes qui portent un défaut du registre. Le registre est celui de la
     % base (fidelite:charger_registre_de_la_base/1, à appeler après charger_base) : chargé, ou son absence déclarée (sans_registre dans
     % l'empreinte de l'index). Ni l'un ni l'autre : erreur explicite (corriger_defauts/2), jamais un repli silencieux.
     (   fidelite:registre_absent_declare -> Cs = Cs1 ; fidelite:corriger_defauts(Cs1, Cs) ),
     (   member(C, Cs), C = compilation(N, L, _, _, _, _, _, _) -> true
     ;   throw(error(existence_error(compilation, N-L), context(compiler_avec_voisins/3, 'la compilation demandée manque'))) ).
+
+% univers_de_la_collision(+Cs0, -Univers) : L11s, B4 (fidelite:lever_verbes_seuls/3) se décide sur un univers GLOBAL (PRECISIONS_1612, A1) : toutes les lignes
+% de l'index de la base CHARGÉ (requetes_index:requete_compilee/8), de même langue, de statut compilee ou partielle, quelle que soit leur place dans la
+% hiérarchie (47I131 en et 47I2122 ne sont pas sœurs), non les seules sœurs que compiler_avec_voisins/3 compile. Univers = [] quand aucune ligne de Cs0
+% n'est candidate (rien à décider : l'index n'est pas lu), la liste des lignes de l'index dont la suffisante est un seul événement (seules elles peuvent
+% entrer en collision), ou indisponible (index non chargé, ou vide) : la garde reste alors, et fidelite:lever_verbes_seuls/3 le journalise sur la
+% sortie d'erreur, jamais en silence. Quand l'index est chargé, sa fraîcheur est contrôlée par le contrôle du dépôt (empreinte_code:controler_produit/4) et sa
+% couverture par le paramètre limite(_) de son empreinte ; un index périmé ou partiel est journalisé sur la sortie d'erreur et sert d'univers (le
+% contrôle n'est pas refait ici). Limite : un index chargé sans fichier (clauses affirmées à la main) n'a pas d'empreinte : il est dit non contrôlable.
+univers_de_la_collision(Cs0, Univers) :-
+    (   fidelite:candidats_l11s(Cs0, []) -> Univers = []
+    ;   current_predicate(requetes_index:requete_compilee/8), requetes_index:requete_compilee(_, _, _, _, _, _, _, _)
+    ->  fraicheur_de_l_index_charge,
+        findall(compilation(N, L, T, S, Ne, St, Rs, Fa),
+                ( requetes_index:requete_compilee(N, L, T, S, Ne, St, Rs, Fa), S = requete(_, evenement(v(_), _)), memberchk(St, [compilee, partielle]) ),
+                Univers)
+    ;   Univers = indisponible
+    ).
+
+% fraicheur_de_l_index_charge : journalise sur la sortie d'erreur un index chargé périmé (empreinte_code:controler_produit/4, le contrôle du dépôt) ou
+% partiel (limite(_) dans son empreinte) ; ne refuse rien
+fraicheur_de_l_index_charge :-
+    (   module_property(requetes_index, file(F))
+    ->  file_directory_name(F, Base),
+        (   catch(( empreinte_code:racine_du_depot(Racine), empreinte_code:controler_produit(Base, Racine, requetes_index, V) ), E, V = erreur(E)),
+            V \== ok
+        ->  format(user_error, "lot 1, L11s : l'index chargé (~w) n'est pas à jour pour ce code : ~q ; il sert d'univers à B4 tel quel~n", [F, V])
+        ;   true
+        ),
+        empreinte_code:fichier_empreinte_produit(Base, requetes_index, Emp),
+        (   exists_file(Emp), catch(fidelite:params_de_l_empreinte(Emp, Ps), _, fail), memberchk(limite(Lim), Ps)
+        ->  format(user_error, "lot 1, L11s : l'index chargé (~w) est partiel (LIMITE ~w) : l'univers de B4 est incomplet~n", [F, Lim])
+        ;   true
+        )
+    ;   format(user_error, "lot 1, L11s : l'index chargé n'a pas de fichier (clauses affirmées) : sa fraîcheur et sa couverture ne sont pas contrôlables~n", [])
+    ).
 
 partie(N, L, Net, Ph) :- libelles_lus:partie(N, L, 1, _, Net, _, Ph0), !, analyse_corrigee(L, Net, Ph0, Ph).
 
@@ -504,9 +569,28 @@ debuts_du_segment(S, Ds) :- findall(X, member(mot(_, _, _, _, _, _, _, X, _), S)
 
 % une parenthèse en minuscules exigée par la grammaire des libellés (definitions.pl : « facultatif » au sens du
 % prétraitement, qui la garde pour l'exiger) : ses mots ne sont pas lus en graphe à ce jalon ; la requête est partielle
+%
+% F1 (lot 1, fidelite:renvoi_biblique_sans_verset/1) : une parenthèse « Livre numéro(s) » (« Genesis 15 », « Nombres 13-14 ») est un renvoi, hors
+% définition (FONDEMENTS § 3.3), comme « chapitre:verset » que libelles_iconclass:classer/3 range déjà en renvoi : elle ne produit pas
+% parenthese_non_lue(C). La lecture n'est pas reconstruite (la parenthèse en était déjà ôtée du libellé net). La note recuperee(f1_renvoi) trace
+% la levée ; compiler_sans_separation/4 ne la garde que si la ligne devient compilee.
 parentheses_non_lues(N, L, Rs) :-
     ( libelles_lus:partie(N, L, 1, _, _, Ms, _) -> true ; Ms = [] ),
-    findall(parenthese_non_lue(C), ( member(facultatif(C), Ms), definitions:mots_de_parenthese(L, C, [_|_]) ), Rs).
+    findall(C, ( member(facultatif(C), Ms), definitions:mots_de_parenthese(L, C, [_|_]) ), Cs),
+    partition(fidelite:renvoi_biblique_sans_verset, Cs, Renvois, Lues),
+    findall(parenthese_non_lue(C), member(C, Lues), Rs0),
+    (   Renvois == [] -> Rs = Rs0 ; append(Rs0, [recuperee(f1_renvoi)], Rs) ).
+
+% L11s (lot 1, fidelite:lever_verbes_seuls/3) : sous gardes_levees = [l11s] (compiler_sans_garde_l11s/3), la garde evenement_sans_participant(V)
+% n'est pas émise quand la suffisante est exactement evenement(v(V), Lemme) pour le verbe seul de la lecture (B1 à B3) ; la note
+% recuperee(l11_verbe_seul) trace la levée. Sinon rien ne change. B4 est décidée par l'appelant, sur l'ensemble.
+verbe_seul_leve(N, L, F, Ra0, Ra, Rv) :-
+    (   nb_current(gardes_levees, Levees), memberchk(l11s, Levees),
+        F = evenement(v(V), Lemme), fidelite:verbe_seul(N, L, Lemme),
+        select(evenement_sans_participant(V), Ra0, Ra1)
+    ->  Ra = Ra1, Rv = [recuperee(l11_verbe_seul)]
+    ;   Ra = Ra0, Rv = []
+    ).
 
 % une subdivision d'une notation de personne : du texte après la parenthèse du nom (11I62(ADAM)11, 11H(PETER)5)
 subdivision_de_personne(N) :- sub_atom(N, _, 1, A, ')'), A > 0, \+ sub_atom(N, _, _, _, '(+'), !.
