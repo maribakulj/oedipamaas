@@ -343,6 +343,11 @@ Chaque tâche importante y est inscrite, avec :
 | 14/12 | Compléter le journal des délégations | data-operator | Haiku (17) | low | — | — |
 | 15/12 | Étude O3 : alignement au niveau du sens (F-16) | researcher | Sonnet (93) | high | — | `/home/user/donnees/etudes/o3_alignement_sens/ETUDE_O3.md` |
 | 15/12 | Étude des licences O5, O6, D7 (F-16, F-18) | researcher | Sonnet (80) | high | — | `/home/user/donnees/etudes/licences_o5_o6_d7/ETUDE_LICENCES.md` |
+| 15/12 | G1 (F-26 b) : implémentation | prolog-engineer | Sonnet (32) | high | 4 tests de l'ancien contrat en échec, non modifiés | branche `claude/project-thread-fg1g4c` |
+| 15/12 | G1 : tests tirés de la spécification | test-engineer | Sonnet (34) | high | — | `tests/plunit/test_preference_g1_spec.pl` |
+| 15/12 | G1 : 4 tests de l'ancien contrat, contre un noyau sans G1 reconstitué, et jumeaux | test-engineer | Sonnet (16) | high | — | `tests/plunit/test_preference_classe.pl` |
+| 15/12 | Revue Opus ciblée : G1 | semantic-auditor | Opus (43) | high | — | accepter avec corrections ; archive `etudes_1512/revue_g1/` |
+| 15/12 | G1 : corrections documentaires C1 à C5 | prolog-engineer | Sonnet (10) | high | — | `docs/POLITIQUE_PREFERENCE.md` |
 | 15/12 | F-27 : implémentation du découplage Q_n / complétude décisionnelle, protocole 1.3 | prolog-engineer | Sonnet 5.5 (rapport de l'agent) | défaut de l'agent | — | `/home/user/scratch/prolog-engineer_f27/RAPPORT.md` (hors dépôt) |
 | 15/12 | F-27 : tests d'après la spécification, sans lire l'implémentation | test-engineer | Sonnet 5.5 (idem) | défaut de l'agent | 8 ambiguïtés remontées (A1–A8), tranchées par l'orchestrateur | `/home/user/scratch/test-engineer_f27/RAPPORT.md` |
 | 15/12 | F-27 : revue ciblée de la modification critique | semantic-auditor | Opus 5.5 (idem) | défaut de l'agent | 3 bloquants (B1–B3), corrigés ; B3 tranché par l'orchestrateur (avenant A-1) | `/home/user/scratch/semantic-auditor_f27/REVUE.md` |
