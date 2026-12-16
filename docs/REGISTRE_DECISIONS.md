@@ -129,7 +129,7 @@ marquées « *(glose de l'orchestrateur)* ».
 - **Contradictions relevées, à traiter :** FONDEMENTS § 3.3 (« or », « and/or » sans condition, alors que C1 les
   soumet à son critère) ; date de « sûr d'abord » (24/11 ou 25/11) ; commentaire périmé en tête de
   `oedipamaas/socle/definitions.pl` ; NOYAU § 4.3 omettait la clé de politique et l'exception G1 (la PR #46 y déclare le domaine des propositions 2 et 3 ;
-  G1 y est citée comme non fusionnée, PR #45).
+  G1 est fusionnée depuis le 16/12, PR #45).
 - **Décision :** **(a)** : réviser FONDEMENTS § 3.2 sans attendre (union seulement pour les énumérations reconnues, A3 ;
   ailleurs `partielle` ; pas de règle générale de conjonction ; renvoi à Q1-bis).
 
@@ -251,7 +251,8 @@ marquées « *(glose de l'orchestrateur)* ».
   (10 à 12 %), aucun gain démontré sur la précision des codes.
 
 ### F-26. Garantie G1 et critère A
-- **Date :** 15/12. **Auteur :** propriétaire. **État :** en cours d'exécution (G1).
+- **Date :** 15/12. **Auteur :** propriétaire. **État :** en cours d'exécution : G1 exécutée (PR #45, fusionnée le
+  16/12, revue Opus faite) ; mesure de l'incomplétude sur bancs réels à faire (K Iconclass non construit faute d'AAT).
 - **Décision :** **(b), garantie structurelle G1** : la politique de préférence ne peut pas modifier l'ordre des
   candidats des atomes `nom` ; la restriction est **inscrite dans le contrat de l'interface**, pas seulement garantie
   par G3 et des tests. **Revue ciblée** de la modification. **Critère A et parcours en deux phases : ne pas les

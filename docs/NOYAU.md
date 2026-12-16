@@ -243,7 +243,7 @@ dépendent pas de ce choix. En calcul complet, le statut ne change pas d'une pol
 range les candidats des atomes `nom` dans l'ordre historique, comme `rang_traduction_cumule`. Une politique qui range
 les noms peut changer le statut (proposition 2 bis : contre-exemple exécutable, `historique` rend
 `etablie_sous_hypotheses` là où `prefere_n2` rend `etablie`, toutes les preuves étant acceptées). La garantie
-structurelle G1 (F-26) interdirait ce cas, mais elle est dans la PR #45, non fusionnée : elle n'est pas supposée ici.
+structurelle G1 (F-26) interdit ce cas depuis la fusion de la PR #45 (16/12).
 Sur la branche principale, ce domaine n'est garanti que par les tests de G3. La dépendance de la classe à l'ordre des noms (paragraphe précédent)
 est une question distincte. L'énoncé exact, le contre-exemple et les variations mesurées (M3) sont dans
 `POLITIQUE_PREFERENCE.md`, § 6.1 ter. Aucun second parcours coûteux, qui viserait un minimum global, n'est introduit sans
