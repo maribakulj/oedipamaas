@@ -60,7 +60,11 @@ le document le dit.
 3. **La prémisse de SEL.Q9 est inexacte** (§ 3, C8).
 4. **La licence du fichier OMW dérivé du Wiktionnaire a été lue par LIC** : CC BY-SA 3.0 et GFDL, extraction de 2013.
    O3 l'écrivait « non vérifiée ». La divergence entre O3.Q5 et LIC est traitée en C5.
-5. **Options qui rouvriraient une décision** (signalées, non recommandées) :
+5. **Les prototypes O1, O2 et O3-A sont mesurés** (§ 1, A1).
+   - Le levier mesuré sur les couples est la provenance (O2), non O3-A tel qu'il est spécifié.
+   - Aucune règle mesurée n'atteint aujourd'hui une erreur démontrée ≤ 5 %.
+   - Ces résultats changent la recommandation de A1.
+6. **Options qui rouvriraient une décision** (signalées, non recommandées) :
    - LIC.Q1 (c) et LIC.Q4 (b) (renoncer aux ressources à partage à l'identique) rouvriraient F-16, parce que O3 repose
      sur DBnary et que DBnary français est déjà dans K ;
    - O3.Q3 (b) rouvrirait F-17.
@@ -114,47 +118,91 @@ rétrograder ?
 - Aucun signal isolé de la littérature n'atteint une précision qui mériterait le mot « démontré » : de 0,64 à 0,68 pour
   l'alignement par définition, de 74 à 90 % pour la triangulation (O3 § 2.4).
 - Pour borner l'erreur à 5 % sans aucune erreur observée, il faut au moins 59 unités (O3 § 3.5).
-- K actuel : 56,6 % de couples faux [53,5 ; 59,7] (P1).
-- En français, 54 des 81 codes faux de c5 n'ont que des preuves où le mot n'a pas le sens (E1) (§ 0.2). Ce sont
-  exactement les appuis qu'une réfutation viserait.
-- La précision des classes O3 n'est pas encore mesurée : les prototypes O1/O2/O3-A tournent, mesures M1 à M4.
+- En français, 54 des 81 codes faux de c5 n'ont que des preuves où le mot n'a pas le sens (E1) (§ 0.2).
+- **Prototypes O1, O2 et O3-A (16/12, résultat nouveau).** Les couples nominaux de K sont classés en Prolog, puis
+  évalués par un évaluateur Python indépendant, qui retrouve d'abord à l'identique les chiffres de P1 du bilan.
+  La moitié « évaluation » donne, en part de couples faux parmi les retenus (P1, intervalles par grappes sur le
+  lemme) :
+
+  | variante | couples faux | couples retenus | vrais perdus |
+  |---|---|---|---|
+  | K0 (K actuel, couples nominaux) | 63,5 % [58,0 ; 68,8] | 100 % | 0 |
+  | O3-A, rétention R2 (retire `couple_non_soutenu`) | 63,1 % | 98,8 % | 0 |
+  | **O2-r** (DBnary seulement par pivot monosémique) | **43,9 % [37,1 ; 50,9]** | 53 % | 21,9 % [14,8 ; 31,0] |
+  | O3-A, rétention R3 | 13,1 % | 4,1 % | 91 % |
+
+  Lecture :
+  - L'écart O2-r − K0 est de −19,6 points [−25,1 ; −14,2].
+  - O3-A tel qu'il est spécifié ne gagne presque rien en R2, et détruit la couverture en R3.
+  - Le levier mesuré est la **provenance** (strates de P1) :
+
+    | strate | couples faux |
+    |---|---|
+    | DBnary seul par casse repliée | 100 % [85,1 ; 100] |
+    | DBnary seul par pivot à 4 synsets ou plus | 89,6 % [77,7 ; 95,5] |
+    | DBnary seul par pivot à 2 ou 3 synsets | 64,8 % |
+    | couples attestés par DBnary et WOLF ensemble | 31,7 % |
+
+  - La classe `refute(casse)` a une précision de 93,9 % [80,4 ; 98,3] sur 33 unités P2b, puis de 27/27 [87,5 ; 100]
+    sur la seconde moitié.
+- **Conséquence chiffrée pour le seuil.** Avec le seuil proposé ci-dessous (erreur ≤ 5 % démontrée), **aucune** règle
+  mesurée ne peut aujourd'hui retirer quoi que ce soit :
+  - seule la casse repliée en approche, et il faut plus d'unités ;
+  - O2-r retire 99 couples faux contre 24 vrais : son erreur de retrait est d'environ 20 %.
+- Ces mesures portent sur les couples, non sur les codes. L'effet sur le codage libre (M5) se mesure dans la campagne c6.
 
 **Options.**
 - **(a)** « Démontré » est réservé à l'attestation humaine. `refute` ne fait que rétrograder (rang).
 - **(b)** Une règle versionnée dont la précision mesurée dépasse un seuil fixé par la propriétaire peut sortir un couple
   du calcul des hypothèses. Le retrait est inscrit au certificat.
 - **(c)** Aucun automatisme : les classes ne sont que des rangs.
+- **(d)** (ajoutée par l'orchestrateur après les mesures) **Qualifier sans retirer.**
+  - La classe d'un couple (provenance O2, classe O3) qualifie l'appui dans la preuve. C'est O3.Q2 (a) : aucune valeur
+    de statut nouvelle dans K, et le noyau n'est pas modifié.
+  - Rien n'est retiré du calcul. La présentation range « autres conclusions » les codes dont **toutes** les preuves
+    reposent sur un couple d'une classe faible déclarée, par exemple un pivot polysémique DBnary seul ou une casse
+    repliée.
+  - Les codes restent accessibles, et la qualification figure au certificat.
 
 **Conséquences.**
 - **Sous (a) et (c)**, O3 ne change pas les codes produits pour le choix des sens des noms. En effet, G1 (F-26) interdit
   qu'un rang modifie l'ordre des candidats des atomes `nom`. Le gain se limite alors aux vues de présentation et au
   classement. La seconde exigence de F-16 (ne pas garder indéfiniment une erreur connue) ne peut alors être tenue que par
   une relecture humaine, couple par couple.
-- **Sous (b)**, O3 peut faire baisser le nombre de codes faux en français. C'est le seul levier mesuré comme dominant
-  dans cette langue.
-- **Ce que (b) ne permet jamais**, au regard des garanties du 14/12 :
+- **Sous (b) avec un seuil strict**, presque rien ne qualifie aujourd'hui. Avec un seuil d'environ 80 %, O2-r
+  qualifierait, mais il retire 22 % des couples vrais du calcul. Les conclusions qui en dépendent sont alors perdues
+  pour tout le monde, et pas seulement présentées à part.
+- **Sous (d)**, le gain de précision porte sur les codes **proposés**, et il est mesurable dans c6 (abstention × K).
+  Aucune conclusion n'est perdue, aucune garantie n'est touchée et aucun seuil de démonstration n'est requis. En
+  revanche, F-16 (« ne pas conserver indéfiniment une erreur connue ») n'est tenue qu'en présentation : l'erreur reste
+  dans le calcul.
+- **Ce que (b) et (d) ne permettent jamais**, au regard des garanties du 14/12 :
   - retirer un appui ne fait que retirer des preuves (F-0, B5) ;
   - aucune conclusion ne devient plus forte ;
   - en monde ouvert, l'absence d'un couple n'est pas une négation ;
-  - le retrait ne tient pas au rang, mais à un certificat positif ;
-  - il n'est pas définitif, puisque le couple reste dans K.
+  - le retrait ou la qualification ne tient pas au rang, mais à une classe définie par une règle ;
+  - rien n'est définitif.
 
-**Recommandation : (b), avec le vocabulaire de (a).** Une règle n'est jamais dite « démontrer ». La classe s'appelle
-`refute_par_regle(R, Version)`. Elle ne sort un couple du calcul des hypothèses que si **toutes** ces conditions sont
-réunies :
-1. le seuil est fixé **avant** la mesure. Proposition : borne haute de Wilson à 95 % du taux d'erreur de la règle
-   ≤ 5 %, mesurée sur un échantillon tiré hors des unités qui ont servi à écrire la règle ;
-2. les unités `refute` reçoivent une contre-annotation humaine avant tout retrait effectif (O3.Q8 (a)), avec les moyens
-   de A2 ;
-3. le couple reste dans K, au statut `proposee`. Le retrait est inscrit au certificat, et la vue sans la règle reste
-   toujours calculable (ablation publiée) ;
-4. un test montre qu'aucune conclusion négative n'apparaît du fait d'un retrait ;
-5. la règle est retirée si une mesure ultérieure dépasse le seuil.
+**Recommandation : (d) maintenant, et (b) avec un seuil strict pour plus tard, avec le vocabulaire de (a).**
+- (d) donne le gain mesurable demandé le 16/12 sans rien retirer ni rien démontrer. Il entre dans c6 comme variante
+  de l'abstention. Le protocole de c6 passe alors en version 2 avant le tirage, la version 1 étant conservée.
+- (b) reste le cadre du retrait effectif. Une règle n'est jamais dite « démontrer » : la classe s'appelle
+  `refute_par_regle(R, Version)`. Elle ne sort un couple du calcul des hypothèses que si **toutes** ces conditions sont
+  réunies :
+  1. le seuil est fixé **avant** la mesure. Proposition : borne haute de Wilson à 95 % du taux d'erreur de la règle
+     ≤ 5 %, mesurée sur un échantillon tiré hors des unités qui ont servi à écrire la règle ;
+  2. les unités `refute` reçoivent une contre-annotation humaine avant tout retrait effectif (O3.Q8 (a)), avec les
+     moyens de A2 ;
+  3. le couple reste dans K, au statut `proposee`. Le retrait est inscrit au certificat, et la vue sans la règle reste
+     toujours calculable (ablation publiée) ;
+  4. un test montre qu'aucune conclusion négative n'apparaît du fait d'un retrait ;
+  5. la règle est retirée si une mesure ultérieure dépasse le seuil.
+
+  Première candidate : la casse repliée, quand l'effectif le permettra.
 
 **Bloque :**
-- le passage en production d'une politique de rétention qui retire (R2, R3) ;
-- le choix O3.Q7 ;
-- O3.Q9 (b).
+- (d) : la variante « qualification » de c6, et son passage en production ;
+- (b) : le passage en production d'une politique de rétention qui retire (R2, R3, O2), le choix O3.Q7 et O3.Q9 (b).
 
 **Ne bloque pas** les prototypes ni leurs mesures.
 
