@@ -322,6 +322,18 @@ marquées « *(glose de l'orchestrateur)* ».
 
 ---
 
+## X. Décisions du 16/12
+
+### CONS-1. Fichiers de travail perdus du 14 et 15/12
+- **Date :** 16/12. **Auteur :** propriétaire. **État :** décidée.
+- **Question :** les fichiers de `etudes/compilation_A_1412/`, `etudes/lexicalisation_fr_1412/` et les mesures du 07 au
+  15/12 de `bancs_phase1/v3/` sont absents de l'environnement et de la branche de données (bilan § D-10).
+- **Options :** rejouer ce qui est déterministe puis comparer ; repartir de campagnes neuves ; chercher d'abord une copie
+  ailleurs.
+- **Décision :** **repartir de campagnes neuves.** Les chiffres du 14 et 15/12 restent au bilan comme résultats
+  historiques ; la comparaison (priorité VIII) se fait contre une nouvelle baseline mesurée maintenant, avec le même
+  protocole, et archivée au fil de l'eau sur la branche de données.
+
 ## Questions ouvertes (non tranchées)
 
 Ces questions ont été formulées par des études ; **la propriétaire ne les a pas tranchées**. Le rattachement à une
