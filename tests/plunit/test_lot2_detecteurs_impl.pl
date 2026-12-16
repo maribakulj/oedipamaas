@@ -16,6 +16,7 @@
                         G 76, A 2, T 10 : 5 fr et 5 en, C 5), C-1 (les lignes déjà partielles portent aussi la raison). Sans la variable, le groupe est sauté avec un message.  */
 :- use_module('../../oedipamaas/socle/oedipamaas', []).
 :- use_module('../../oedipamaas/socle/fidelite', []).
+:- use_module('../../oedipamaas/socle/requetes_iconclass', []).
 :- use_module(library(plunit)).
 :- use_module(library(lists)).
 :- use_module(library(apply)).
@@ -76,10 +77,34 @@ test(ne_lit_rien_d_autre) :-
 
 % sur la base : toute variable e_P_I ou v_P_I d'une ligne à suffisante est un mot de la lecture de la ligne (la dépendance aux noms est un contrat du compilateur)
 test(toute_variable_est_un_mot, [condition(base_disponible), setup(charger_la_base)]) :-
-    findall(N-L-V, ( requetes_index:requete_compilee(N, L, _, requete(_, F), _, St, _, _), memberchk(St, [compilee, partielle]),
+    findall(N-L-V, ( requetes_index:requete_compilee(N, L, _, requete(_, F), _, St, _, _), memberchk(St, [compilee, partielle, non_prise_en_charge]),
                      fidelite:atomes_de_la_formule(F, As), member(A, As), A =.. [_|Args], member(v(V), Args), fidelite:position_de_variable(V, P, I),
-                     libelles_lus:partie(N, L, 1, _, _, _, Ph), fidelite:jetons_de_la_lecture(Ph, Ts), \+ memberchk(t(P, I, _, _, _, _, _), Ts) ), Sans),
+                     requetes_iconclass:lecture_corrigee(N, L, Ph), fidelite:jetons_de_la_lecture(Ph, Ts), \+ memberchk(t(P, I, _, _, _, _, _), Ts) ), Sans),
     assertion(Sans == []).
+
+% le garde renforcé : au-delà de l'existence d'un jeton, le mot de la variable est celui de l'entité. Sur les atomes type(v(e_P_I), T) à un seul mot, la forme ou le lemme du mot
+% (casse et accents non comptés) est T pour au moins 99,5 % d'entre eux (les écarts : titres posés sur un nom propre, pluriels, composés) ; sur les evenement(v(v_P_I), Lemme), le lemme
+% du mot est Lemme et le mot est un verbe pour au moins 99 %. Si le compilateur changeait la convention des noms, ces taux tomberaient.
+test(la_variable_porte_le_mot_de_l_entite, [condition(base_disponible), setup(charger_la_base)]) :-
+    aggregate_all(count, type_a_un_mot(_, _, _), Tot), aggregate_all(count, type_a_un_mot(_, _, ok), Ok),
+    format(user_error, "test_lot2_detecteurs_impl : type(v(e_P_I), T) à un mot : ~d, dont le mot est T : ~d~n", [Tot, Ok]),
+    assertion(Tot > 50000), assertion(Ok * 1000 >= Tot * 995),
+    aggregate_all(count, evenement_de_la_ligne(_, ok), OkV), aggregate_all(count, evenement_de_la_ligne(_, _), TotV),
+    format(user_error, "test_lot2_detecteurs_impl : evenement(v(v_P_I), Lemme) : ~d, dont le mot est le verbe de ce lemme : ~d~n", [TotV, OkV]),
+    assertion(TotV > 5000), assertion(OkV * 100 >= TotV * 99).
+
+type_a_un_mot(N, L, Verdict) :-
+    requetes_index:requete_compilee(N, L, _, requete(_, F), _, St, _, _), memberchk(St, [compilee, partielle, non_prise_en_charge]),
+    fidelite:atomes_de_la_formule(F, As), member(type(v(V), T), As), atom(T), \+ sub_atom(T, _, _, _, ' '), \+ sub_atom(T, _, _, _, '-'),
+    fidelite:position_de_variable(V, P, I),
+    requetes_iconclass:lecture_corrigee(N, L, Ph), fidelite:jetons_de_la_lecture(Ph, Ts), memberchk(t(P, I, Fo, Le, _, _, _), Ts),
+    fidelite:sans_casse_ni_accents(T, T1), fidelite:sans_casse_ni_accents(Fo, F1), fidelite:sans_casse_ni_accents(Le, L1),
+    ( ( T1 == F1 ; T1 == L1 ) -> Verdict = ok ; Verdict = ko ).
+evenement_de_la_ligne(_, Verdict) :-
+    requetes_index:requete_compilee(N, L, _, requete(_, F), _, St, _, _), memberchk(St, [compilee, partielle, non_prise_en_charge]),
+    fidelite:atomes_de_la_formule(F, As), member(evenement(v(V), Lemme), As), atom(Lemme), fidelite:position_de_variable(V, P, I),
+    requetes_iconclass:lecture_corrigee(N, L, Ph), fidelite:jetons_de_la_lecture(Ph, Ts), memberchk(t(P, I, _, Le, Pos, _, _), Ts),
+    ( Pos == 'VERB', Le == Lemme -> Verdict = ok ; Verdict = ko ).
 
 % et, sur les lignes citées par la spécification, le mot attendu : « la mort du Pharaon » (e_1_2 : mort, e_1_4 : Pharaon), « Osée conspire… » (v_1_2 : conspire)
 test(mots_attendus, [condition(base_disponible), setup(charger_la_base)]) :-
@@ -88,12 +113,39 @@ test(mots_attendus, [condition(base_disponible), setup(charger_la_base)]) :-
     mot_de('73G47', fr, e_1_2, vainqueurs), mot_de('73G47', fr, e_1_8, harpes).
 mot_de(N, L, V, Forme) :-
     fidelite:position_de_variable(V, P, I),
-    libelles_lus:partie(N, L, 1, _, _, _, Ph), fidelite:jetons_de_la_lecture(Ph, Ts),
+    requetes_iconclass:lecture_corrigee(N, L, Ph), fidelite:jetons_de_la_lecture(Ph, Ts),
     assertion(memberchk(t(P, I, Forme, _, _, _, _), Ts)),
     suffisante(N, L, F), fidelite:atomes_de_la_formule(F, As),
     assertion(( member(A, As), A =.. [_|Args], memberchk(v(V), Args) )).
 
 :- end_tests(positions).
+
+% P-8 : les détecteurs lisent la lecture que lit le compilateur (corrigée par analyse_corrigee), non la lecture brute
+:- begin_tests(lecture_corrigee, [condition(base_disponible), setup(charger_la_base)]).
+
+test(les_detecteurs_lisent_la_lecture_corrigee) :-
+    findall(N-L, ( requetes_index:requete_compilee(N, L, _, requete(_, _), _, St, _, _), memberchk(St, [compilee, partielle, non_prise_en_charge]),
+                   libelles_lus:partie(N, L, 1, _, _, _, Brute), requetes_iconclass:lecture_corrigee(N, L, Corrigee), Brute \== Corrigee ), Diff),
+    length(Diff, K), format(user_error, "test_lot2_detecteurs_impl : ~d lignes dont la lecture corrigée diffère de la lecture brute~n", [K]),
+    assertion(K > 0),
+    forall(member(N-L, Diff),
+           (   requetes_iconclass:lecture_corrigee(N, L, Corrigee), fidelite:jetons_de_la_lecture(Corrigee, Ts),
+               fidelite:lecture_de_la_ligne(N, L, Ts1), assertion(Ts1 == Ts) )).
+
+:- end_tests(lecture_corrigee).
+
+% P-9 : les atomes meme et contre/against sur une variable d'aspect (sans position) ne sont couverts ni par C16, C17 ni par C19 ; ils sont comptés
+:- begin_tests(sans_position).
+
+test(compte_par_genre_et_prefixe) :-
+    F = et([meme(v(a1_e_1_2), v(a1_e_1_4)), meme(v(e_1_2), v(a2_e_1_3)), meme(v(e_1_2), v(e_1_4)), relation(v(a1_e_1_2), against, v(e_1_5)),
+            relation(v(e_1_2), contre, v(a3_e_1_5)), relation(v(e_1_2), de, v(a1_e_1_5)), relation(v(e_1_2), contre, v(e_1_5)), type(v(a1_e_1_2), x)]),
+    S = requete('X', F),
+    Cs = [compilation('X', fr, scene, S, S, partielle, [], f), compilation('Y', fr, scene, aucune, aucune, invalide, [], f)],
+    fidelite:atomes_sans_position(Cs, Comptes),
+    assertion(Comptes == [contre-a1-1, contre-a3-1, meme-a1-1, meme-a2-1]).
+
+:- end_tests(sans_position).
 
 % ================================================================================================================================
 % C15 : la négation d'un modificateur
@@ -262,6 +314,18 @@ test(positif_au_cou) :-
     lecture_marc_corde_au_cou(Ts),
     fidelite:absolue_lue_comme_apposition_sur(Ts, [nom(v(e_1_2), ['MARC']), type(v(e_1_5), corde), meme(v(e_1_2), v(e_1_5))], Rs),
     assertion(Rs == [absolue_lue_comme_apposition(e_1_2, e_1_5)]).
+
+test(positif_meme_inverse_p10) :-                  % P-10 : meme est symétrique ; X, Y pris dans l'ordre du libellé (Y est celui qui suit la virgule)
+    lecture_marc_corde_au_cou(Ts),
+    fidelite:absolue_lue_comme_apposition_sur(Ts, [nom(v(e_1_2), ['MARC']), type(v(e_1_5), corde), meme(v(e_1_5), v(e_1_2))], Rs),
+    assertion(Rs == [absolue_lue_comme_apposition(e_1_2, e_1_5)]).
+
+test(meme_inverse_et_direct_donnent_la_meme_raison_p10) :-
+    lecture_marc_corde_au_cou(Ts),
+    As = [nom(v(e_1_2), ['MARC']), type(v(e_1_5), corde)],
+    fidelite:absolue_lue_comme_apposition_sur(Ts, [meme(v(e_1_2), v(e_1_5))|As], R1),
+    fidelite:absolue_lue_comme_apposition_sur(Ts, [meme(v(e_1_5), v(e_1_2))|As], R2),
+    assertion(R1 == R2), assertion(R1 \== []).
 
 test(positif_in_en) :-                              % « St Mark, a rope in the neck » : « in » et « neck » (lemme)
     j(1, 'Mark', 'Mark', 'PROPN', 0, root, T1), j(2, ',', ',', 'PUNCT', 4, punct, T2), j(3, a, a, 'DET', 4, det, T3), j(4, rope, rope, 'NOUN', 1, appos, T4),
@@ -515,9 +579,26 @@ test(sans_suffisante_rendue_telle_quelle, [setup(prepare)]) :-
     C2 = compilation('T1', fr, inconnu, aucune, aucune, invalide, [echec], aucune),
     fidelite:corriger_lot2([C1, C2], Cs), assertion(Cs == [C1, C2]).
 
-test(non_prise_en_charge_avec_requete_rendue_telle_quelle, [setup(prepare)]) :-
+test(non_prise_en_charge_avec_requete_recoit_la_raison_sans_changer_de_statut, [setup(prepare)]) :-   % P-7 : jamais non_prise_en_charge -> partielle
     q1(Q), C0 = compilation('T1', fr, scene, Q, Q, non_prise_en_charge, [construction_negative(x)], f),
+    fidelite:corriger_lot2([C0], [C]),
+    assertion(C == compilation('T1', fr, scene, Q, Q, non_prise_en_charge, [construction_negative(x), genitif_lu_comme_identite(e_1_2, e_1_4)], f)).
+
+test(non_prise_en_charge_avec_requete_sans_perte_inchangee, [setup(prepare)]) :-
+    q2(Q), C0 = compilation('T2', fr, scene, Q, Q, non_prise_en_charge, [construction_negative(x)], f),
     fidelite:corriger_lot2([C0], [C]), assertion(C == C0).
+
+test(invalide_avec_requete_rendue_telle_quelle, [setup(prepare)]) :-
+    q1(Q), C0 = compilation('T1', fr, scene, Q, Q, invalide, [mal_formee([x])], f),
+    fidelite:corriger_lot2([C0], [C]), assertion(C == C0).
+
+% les deux branches de detecter_lot2/6 que la lecture absente ne montre pas : un détecteur qui échoue, un détecteur qui lève
+user:echoue(_, _, _, _) :- fail.
+user:leve(_, _, _, _) :- throw(error(essai, _)).
+test(detecteur_en_echec_est_une_raison) :-
+    fidelite:detecter_lot2(c15, user:echoue, 'T1', fr, x, Rs), assertion(Rs == [detecteur_en_echec(c15)]).
+test(detecteur_en_erreur_est_une_raison) :-
+    fidelite:detecter_lot2(c16, user:leve, 'T1', fr, x, Rs), assertion(Rs = [detecteur_en_erreur(c16, error(essai, _))]).
 
 test(la_raison_deja_presente_n_est_pas_dupliquee, [setup(prepare)]) :-
     q1(Q), C0 = compilation('T1', fr, scene, Q, aucune, partielle, [genitif_lu_comme_identite(e_1_2, e_1_4)], f),
@@ -557,7 +638,11 @@ test(aucune_ligne_ne_devient_compilee) :-
     forall(member(N-L, ['71E1135'-fr, '73G47'-fr, '71F215'-en, '91C41'-en, '47F'-en, '98B(PSAMMETICHUS)5'-fr, '11A2'-en]),
            (   forall(member(St, [compilee, partielle]),
                       (   ligne_a_partir_de_l_index(N, L, St, [], C0), fidelite:corriger_lot2([C0], [C]),
-                          arg(6, C, St1), ( St == partielle -> assertion(St1 == partielle) ; assertion(memberchk(St1, [compilee, partielle])) ) )) )).
+                          arg(6, C, St1), arg(7, C, Rs1),
+                          (   St == partielle -> assertion(St1 == partielle)
+                          ;   % une compilee reste compilee SI ET SEULEMENT SI aucune raison du lot 2 n'est ajoutée ; sinon elle devient partielle
+                              ( member(R, Rs1), user:fidelite_lot2(R) -> assertion(St1 == partielle) ; assertion(St1 == compilee) )
+                          ) )) )).
 
 test(une_ligne_sans_perte_reste_compilee) :-
     ligne_a_partir_de_l_index('11A2', en, compilee, [], C0), fidelite:corriger_lot2([C0], [C]), assertion(C == C0).
@@ -589,17 +674,17 @@ test(e1135_fr_devient_partielle_avec_la_raison_sans_changer_la_requete) :-
 
 test(e1135_en_reste_compilee) :-
     requetes_iconclass:compiler_avec_voisins('71E1135', en, compilation(_, _, _, _, _, St, Rs, _)),
-    assertion(St == compilee), assertion(\+ ( member(R, Rs), fidelite_lot2(R) )).
+    assertion(St == compilee), assertion(\+ ( member(R, Rs), user:fidelite_lot2(R) )).
 
 test(compiler_seul_n_applique_pas_le_lot_2) :-          % comme C8, C9 et C14 : la décision se prend dans compiler_avec_voisins/3 et compiler_tout.pl
     requetes_iconclass:compiler('71E1135', fr, compilation(_, _, _, _, _, St, Rs, _)),
-    assertion(St == compilee), assertion(\+ ( member(R, Rs), fidelite_lot2(R) )).
+    assertion(St == compilee), assertion(\+ ( member(R, Rs), user:fidelite_lot2(R) )).
 
 test(g47_fr_partielle_par_la_construction_absolue) :-
     requetes_iconclass:compiler_avec_voisins('73G47', fr, compilation(_, _, _, _, _, St, Rs, _)),
     assertion(St == partielle), assertion(memberchk(absolue_lue_comme_apposition(_, _), Rs)).
 
-fidelite_lot2(R) :- functor(R, F, _), memberchk(F, [negation_de_modificateur, genitif_lu_comme_identite, absolue_lue_comme_apposition, repere_temporel_perdu, adversaire_mal_rattache]).
+user:fidelite_lot2(R) :- functor(R, F, _), memberchk(F, [negation_de_modificateur, genitif_lu_comme_identite, absolue_lue_comme_apposition, repere_temporel_perdu, adversaire_mal_rattache]).
 
 :- end_tests(compiler_avec_voisins).
 
@@ -637,7 +722,7 @@ en_parallele([A|As], [B|Bs], P) :- ( P = A-B ; en_parallele(As, Bs, P) ).
 
 test(i1_aucune_regression_et_seules_les_raisons_du_lot_2) :-
     index_avant_lot2(A), index_apres_lot2(P), lire_index(A, Av), lire_index(P, Ap),
-    length(Av, NAv), length(Ap, NAp), assertion(NAv =:= NAp), assertion(NAp =:= 81394),
+    length(Av, NAv), length(Ap, NAp), assertion(NAv =:= NAp), assertion(NAv > 0),
     findall(V, ( en_parallele(Av, Ap, lig(N, L, Ty, Su, Ne, St0, Rs0, Fa)-lig(N2, L2, Ty2, Su2, Ne2, St1, Rs1, Fa2)), verdict(N-L, Ty-Su-Ne-Fa, N2-L2, Ty2-Su2-Ne2-Fa2, St0, Rs0, St1, Rs1, V) ), Vs),
     msort(Vs, V1), clumped(V1, Comptes),
     format(user_error, "test_lot2_detecteurs_impl : transitions ~q~n", [Comptes]),

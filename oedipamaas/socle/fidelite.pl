@@ -120,9 +120,9 @@
 
     ----------------------------------------------------------------------------------------------------------------------
     LOT 2 -- C15 à C19 (SPEC_LOT2_DETECTEURS.md ; docs/COMPILATION_CORRECTIONS_CONSERVATRICES.md, § 10). Cinq détecteurs, une raison chacun, qui retiennent
-    des lignes dont la perte de sens est démontrée. Ils lisent Q_s (ses atomes) et la lecture du libellé (libelles_lus:partie/7, partie 1 : phrases, rang,
+    des lignes dont la perte de sens est démontrée. Ils lisent Q_s (ses atomes) et la lecture du libellé (celle que lit le compilateur : requetes_iconclass:lecture_corrigee/3, partie 1 de libelles_lus:partie/7 corrigée par analyse_corrigee, P-8 : phrases, rang,
     forme, lemme, étiquette, tête, dépendance) ; ils n'emploient pas K ; ils ne changent ni Q_s ni Q_n ; ils s'appliquent après C14, à toute ligne qui a une
-    suffisante (compilee ou partielle ; C-1 : une ligne déjà partielle reçoit aussi la raison). Positions : celles de la lecture ; le lien entre une variable de
+    suffisante (compilee ou partielle ; C-1 : une ligne déjà partielle reçoit aussi la raison ; P-7 : une non_prise_en_charge qui a une requête aussi, son statut ne change pas). Positions : celles de la lecture ; le lien entre une variable de
     Q_s et son mot est le NOM de la variable (e_P_I, v_P_I : phrase P, rang I), seule dépendance aux noms, déclarée et gardée par test (position_de_variable/3).
       C15 negation_de_modificateur(Mot)       « non » (ADV) ou « not » (PART) dont la tête a pour lemme Mot, lemme exigé positivement par un atome type(_, Mot) ou
                                               propriete(_, Mot) de Q_s : le langage n'a pas de négation, le sens est inversé.
@@ -131,7 +131,7 @@
                                               ou dans l'autre), et dont le mot de X (lemme ou forme) n'est pas dans la liste appositive fermée {ville, cité, île, mont,
                                               montagne, royaume, pays, terre, fleuve, rivière, nom, ordre, mois, city, island, mount, kingdom, land, river, name, order,
                                               month} : un complément en « de » lu comme une identité (« la mort du Pharaon »).
-      C17 absolue_lue_comme_apposition(X, Y)  un meme(X, Y) où Y suit une virgule (déterminants sautés) et a un dépendant nominal, introduit par à, au, aux ou in, dont le
+      C17 absolue_lue_comme_apposition(X, Y)  un meme(X, Y), X et Y pris dans l'ordre du libellé (P-10), où Y suit une virgule (déterminants sautés) et a un dépendant nominal, introduit par à, au, aux ou in, dont le
                                               lemme est dans {main, cou, tête, bras, épaule, pied, dos, hand, neck, head, arm, shoulder, foot, back} (« St Marc, une corde au cou »).
       C18 repere_temporel_perdu(Mot)          une préposition (ADP, SCONJ) du libellé, fr : après, avant, pendant, durant, lors, depuis, jusqu' (forme ou lemme jusque, P-5) ; en : after, during, while,
                                               since, until, sans forme ni lemme (casse et accents non comptés, P-1) parmi les relation(_, R, _) de Q_s ; en anglais « before » seulement si le libellé français de la même
@@ -163,7 +163,7 @@
                       canon_requete/2, signature_requete/2, divergence/2,
                       corriger_lot2/2, raisons_lot2/4, negation_de_modificateur/4, genitif_lu_comme_identite/4,
                       absolue_lue_comme_apposition/4, repere_temporel_perdu/4, adversaire_mal_rattache/4,
-                      position_de_variable/3 ]).
+                      position_de_variable/3, atomes_sans_position/2 ]).
 :- encoding(utf8).
 :- use_module(library(lists)).
 :- use_module(library(apply)).
@@ -825,7 +825,7 @@ chiffres(A) :- atom_codes(A, [C|Cs]), forall(member(X, [C|Cs]), code_type(X, dig
 % la lecture de la partie propre de la ligne : une liste de t(Phrase, Rang, Forme, Lemme, Etiquette, Tete, Dependance). Un libellé sans lecture, pour une ligne
 % qui a une suffisante, est une erreur (R5), non un repli.
 lecture_de_la_ligne(N, L, Ts) :-
-    (   libelles_lus:partie(N, L, 1, _, _, _, Ph) -> jetons_de_la_lecture(Ph, Ts)
+    (   requetes_iconclass:lecture_corrigee(N, L, Ph) -> jetons_de_la_lecture(Ph, Ts)
     ;   throw(error(existence_error(lecture, N-L), context(fidelite:lecture_de_la_ligne/3, 'une ligne qui a une suffisante doit avoir sa lecture')))
     ).
 jetons_de_la_lecture(Ph, Ts) :-
@@ -873,7 +873,7 @@ genitif_lu_comme_identite_sur(Ts, As, Rs) :-
     findall(genitif_lu_comme_identite(VA, VB), ( member(VX-VY, Ps), dans_l_ordre_du_libelle(VX, VY, VA, VB), genitif_comme_identite(Ts, As, VA, VB) ), Rs0),
     sort(Rs0, Rs).
 
-% P-3 (spécification, § 7) : X et Y sont pris dans l'ordre du libellé, quel que soit l'ordre des arguments de meme (l'identité est symétrique)
+% P-3 et P-10 (spécification, § 7) : pour C16 et pour C17, X et Y sont pris dans l'ordre du libellé, quel que soit l'ordre des arguments de meme (l'identité est symétrique)
 dans_l_ordre_du_libelle(VX, VY, VA, VB) :-
     (   position_de_variable(VX, P, I), position_de_variable(VY, P, J), J < I -> VA = VY, VB = VX ; VA = VX, VB = VY ).
 
@@ -908,7 +908,7 @@ absolue_lue_comme_apposition(N, L, F, Rs) :-
     ).
 absolue_lue_comme_apposition_sur(Ts, As, Rs) :-
     paires_meme(As, Ps),
-    findall(absolue_lue_comme_apposition(VX, VY), ( member(VX-VY, Ps), absolue_comme_apposition(Ts, VX, VY) ), Rs0),
+    findall(absolue_lue_comme_apposition(VA, VB), ( member(VX-VY, Ps), dans_l_ordre_du_libelle(VX, VY, VA, VB), absolue_comme_apposition(Ts, VA, VB) ), Rs0),
     sort(Rs0, Rs).
 
 absolue_comme_apposition(Ts, VX, VY) :-
@@ -952,7 +952,7 @@ preposition_temporelle(en, W, _) :- memberchk(W, [after, during, while, since, u
 
 % le libellé français de la même notation (son absence avérée n'est pas une erreur : « before » n'est alors pas retenu)
 avant_ou_apres_adp_en_francais(N) :-
-    libelles_lus:partie(N, fr, 1, _, _, _, Ph), jetons_de_la_lecture(Ph, Ts),
+    requetes_iconclass:lecture_corrigee(N, fr, Ph), jetons_de_la_lecture(Ph, Ts),
     member(t(_, _, Fo, _, 'ADP', _, _), Ts), lot2_minuscule(Fo, W), memberchk(W, [avant, après]), !.
 
 % C19 adversaire_mal_rattache(X, Y) : relation(X, against|contre, Y), X sans type ni evenement, X complément d'un génitif (relation(H, of|de|du|des|'s, X)) ou d'un
@@ -969,6 +969,8 @@ adversaire_mal_rattache_sur(Ts, As, Rs) :-
     findall(adversaire_mal_rattache(VX, VY), ( member(VX-VY, Ps), adversaire_rattache_a_la_tete(Ts, As, VX, VY) ), Rs0),
     sort(Rs0, Rs).
 
+% (L'alternative '\'s' de la spécification est conservée : en anglais le génitif saxon met la tête APRÈS son complément (« Pharaoh's army »), donc « H précède X » l'écarte toujours ;
+% elle est sans effet sur les données (le test negatif_genitif_saxon… le montre) et gardée par fidélité à la spécification.)
 adversaire_rattache_a_la_tete(Ts, As, VX, VY) :-
     \+ member(type(v(VX), _), As), \+ member(evenement(v(VX), _), As),
     (   member(relation(v(H), G, v(VX)), As), memberchk(G, [of, de, du, des, '\'s'])
@@ -992,18 +994,32 @@ detecter_lot2(Nom, Pred, N, L, F, Rs) :-
 
 % corriger_lot2(+Compilations0, -Compilations) : C15 à C19 sur la liste de compilation/8, APRÈS C14, ligne par ligne (la décision ne dépend que de la ligne et de sa
 % lecture : ni des sœurs ni de la jumelle, sauf « before » de C18, qui lit le libellé français de la même notation). Une ligne compilee ou partielle qui a une suffisante
-% porte les raisons en plus des siennes (C-1 : tous les détecteurs passent) et devient partielle ; requête, nécessaire, type et famille ne changent pas. Une ligne qui
-% n'a pas de suffisante (non_prise_en_charge sans requête, invalide) est rendue telle quelle.
+% porte les raisons en plus des siennes (C-1 : tous les détecteurs passent) et devient partielle ; requête, nécessaire, type et famille ne changent pas.
+% P-7 : une ligne non_prise_en_charge qui a une requête (construction négative ou modale) reçoit aussi les raisons, et son statut ne change pas (jamais
+% non_prise_en_charge -> partielle). Une ligne sans suffisante (non_prise_en_charge sans requête, invalide) est rendue telle quelle.
 corriger_lot2(Cs0, Cs) :-
     must_be(list, Cs0),
     maplist(lot2_ligne, Cs0, Cs).
 
 lot2_ligne(compilation(N, L, T, S, Ne, St, Rs, Fa), C) :-
-    memberchk(St, [compilee, partielle]), S = requete(_, F), !,
+    memberchk(St, [compilee, partielle, non_prise_en_charge]), S = requete(_, F), !,
     raisons_lot2(N, L, F, Rn),
-    (   Rn == [] -> C = compilation(N, L, T, S, Ne, St, Rs, Fa)
-    ;   findall(R, ( member(R, Rn), \+ memberchk(R, Rs) ), Rn1),
-        append(Rs, Rn1, Rs0), sans_recuperation(Rs0, Rs1),
-        C = compilation(N, L, T, S, Ne, partielle, Rs1, Fa)
+    findall(R, ( member(R, Rn), \+ memberchk(R, Rs) ), Rn1),
+    (   Rn1 == [] -> C = compilation(N, L, T, S, Ne, St, Rs, Fa)
+    ;   append(Rs, Rn1, Rs0),
+        (   St == non_prise_en_charge -> C = compilation(N, L, T, S, Ne, St, Rs0, Fa)
+        ;   sans_recuperation(Rs0, Rs1), C = compilation(N, L, T, S, Ne, partielle, Rs1, Fa)
+        )
     ).
 lot2_ligne(C, C).
+
+% atomes_sans_position(+Compilations, -Comptes) : P-9 et la trace comptée. Les atomes meme et relation(_, against|contre, _) d'une ligne à suffisante (compilee, partielle,
+% non_prise_en_charge) dont une variable n'a pas de position (variable d'aspect a1_, a2_, a3_… : le libellé d'un aspect n'est lu par aucun détecteur) ne sont pas couverts
+% par C16, C17 et C19 : Comptes = [meme-Prefixe-N, ...] et [contre-Prefixe-N, ...] (Prefixe : le début du nom de la première variable sans position, jusqu'au premier « _ »).
+atomes_sans_position(Cs, Comptes) :-
+    findall(K-P, ( member(compilation(_, _, _, requete(_, F), _, St, _, _), Cs), memberchk(St, [compilee, partielle, non_prise_en_charge]),
+                   atomes_de_la_formule(F, As), member(A, As), atome_a_couvrir(A, K, Vs), once(( member(V, Vs), \+ position_de_variable(V, _, _) )),
+                   atomic_list_concat([P|_], '_', V) ), Ks0),
+    msort(Ks0, Ks), clumped(Ks, Cl), findall(K-P-N, member((K-P)-N, Cl), Comptes).
+atome_a_couvrir(meme(v(X), v(Y)), meme, [X, Y]).
+atome_a_couvrir(relation(v(X), R, v(Y)), contre, [X, Y]) :- atomic(R), downcase_atom(R, W), memberchk(W, [against, contre]).

@@ -29,8 +29,8 @@
     toute modification de ces fichiers, reconstruire la chaîne (outils/base/reconstruire_chaine.pl ; docs/INSTALLATION.md).
 
     Lot 2 (C15 à C19 : négation de modificateur, génitif lu comme identité, absolue lue comme apposition, repère temporel perdu, adversaire mal rattaché ;
-    docs/COMPILATION_CORRECTIONS_CONSERVATRICES.md, § 10) : fidelite:corriger_lot2/2, après C14, sur l'ensemble des lignes à suffisante (compilee ou
-    partielle), avec ou sans registre. Les comptes par raison sont sur la sortie d'erreur.  */
+    docs/COMPILATION_CORRECTIONS_CONSERVATRICES.md, § 10) : fidelite:corriger_lot2/2, après C14, sur l'ensemble des lignes à suffisante (compilee,
+    partielle, ou non_prise_en_charge qui a une requête : P-7), avec ou sans registre. Les comptes par raison sont sur la sortie d'erreur.  */
 :- initialization(main, main).
 :- prolog_load_context(directory, D), atom_concat(D, '/../../oedipamaas/socle', S), asserta(user:file_search_path(socle, S)).
 :- use_module(socle(oedipamaas)).
@@ -84,8 +84,11 @@ main :-
     length(Ds, ND), length(Is, NI), format(user_error, "C14 : ~d lignes portent defaut_de_ressource, ~d defaut_de_ressource_importe~n", [ND, NI]),
     forall(member(D-Ar, [negation_de_modificateur-1, genitif_lu_comme_identite-2, absolue_lue_comme_apposition-2, repere_temporel_perdu-1, adversaire_mal_rattache-2]),
            ( functor(Motif, D, Ar),
-             aggregate_all(count, ( member(compilation(_, _, _, _, _, St, Rs, _), Cs), memberchk(St, [compilee, partielle]), memberchk(Motif, Rs) ), ND2),
+             aggregate_all(count, ( member(compilation(_, _, _, _, _, St, Rs, _), Cs), memberchk(St, [compilee, partielle, non_prise_en_charge]), memberchk(Motif, Rs) ), ND2),
              format(user_error, "lot 2 : ~d lignes portent ~w/~d~n", [ND2, D, Ar]) )),
+    % P-9 : la trace comptée des atomes meme et contre/against que C16, C17 et C19 ne couvrent pas (variable sans position : variable d'aspect)
+    fidelite:atomes_sans_position(Cs, SansPosition),
+    format(user_error, "lot 2 : atomes sans position, non couverts par C16, C17 et C19 (genre-prefixe-nombre) : ~q~n", [SansPosition]),
     (   Sans == true -> true ; releve_des_defauts(Base, Cs1, Cs14, Opt) ).
 
 % releve_des_defauts(+Base, +ApresVoisinage, +ApresC14, +Opt) : le relevé BASE/requetes_index.defauts.tsv, UNE LIGNE PAR LIGNE D'INDEX :

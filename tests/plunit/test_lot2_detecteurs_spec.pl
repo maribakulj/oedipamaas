@@ -308,13 +308,13 @@ orc_c17(Ph, As) :-
     member(mot(_, F, _, _, _, D, case, _, _), Ms), intro_absolue(F), !.
 
 % C18
-t_fr([après, avant, pendant, durant, lors, depuis, 'jusqu\'']).
+t_fr([après, avant, pendant, durant, lors, depuis, 'jusqu\'', jusque]).          % P-5 : « jusqu' » = lemme « jusque » ; liste lue par forme OU lemme
 t_en([after, during, while, since, until]).
 orc_c18(L, Ph, FrPh, As) :-
     member(phrase(Ms), Ph),
     member(mot(_, F0, Lm, U, _, _, _, _, _), Ms), memberchk(U, ['ADP', 'SCONJ']),
-    downcase_atom(F0, F),
-    (   L == fr -> t_fr(Fr), memberchk(F, Fr)
+    downcase_atom(F0, F), downcase_atom(Lm, LmB),
+    (   L == fr -> t_fr(Fr), ( memberchk(F, Fr) ; memberchk(LmB, Fr) )              % P-5 : forme OU lemme
     ;   L == en, ( t_en(En), memberchk(F, En) ; F == before, fr_a_avant_ou_apres(FrPh) )
     ),
     \+ ( member(relation(_, R, _), As), ( R == F ; R == Lm ) ), !.
@@ -335,8 +335,10 @@ orc_set(L, Ph, FrPh, As, Ds) :-
 
 % l'oracle sur une compilation donnée (Su = Q_s) et ses lectures dans la base chargée (partie 1 de la ligne)
 orc_ligne(N, L, Su, Ds) :-
-    (   libelles_lus:partie(N, L, 1, _, _, _, Ph) -> true ; Ph = [] ),
-    (   L == en, libelles_lus:partie(N, fr, 1, _, _, _, FrPh) -> true ; FrPh = [] ),
+    (   libelles_lus:partie(N, L, 1, _, _, _, Ph0) -> true ; Ph0 = [] ),
+    (   L == en, libelles_lus:partie(N, fr, 1, _, _, _, FrPh0) -> true ; FrPh0 = [] ),
+    analyse_corrigee:corriger_analyse(L, Ph0, Ph),                           % P-8 : la lecture corrigée, celle du compilateur
+    analyse_corrigee:corriger_analyse(fr, FrPh0, FrPh),
     atomes_de(Su, As),
     orc_set(L, Ph, FrPh, As, Ds).
 
@@ -528,6 +530,11 @@ test(c18_jusque_lemme_deja_en_relation, [forall(member(N, ['73B95', '73D7']))]) 
     voisins(N, fr, C), atomes_du(C, As), c_raisons(C, Rs),
     assertion(memberchk(relation(_, jusque, _), As)),                    % prémisse : Q_s garde le repère sous la forme du lemme
     assertion(\+ a_raison(c18, Rs)).
+% P-5 : 98B(JASON)61 fr (« jusque », ADP) est retenue si Q_s n'a pas de relation jusque (le repère n'est alors écrit nulle part)
+test(c18_98B_JASON_61_fr_jusque_adp) :-
+    voisins('98B(JASON)61', fr, C), atomes_du(C, As), c_raisons(C, Rs),
+    (   member(relation(_, R, _), As), memberchk(R, [jusque, 'jusqu\'']) -> assertion(\+ a_raison(c18, Rs))
+    ;   assertion(a_raison(c18, Rs)), assertion(c_statut(C, partielle)) ).
 % 71Z21 : X (Maccabees) n'a pas de type ; la raison désigne relation(Maccabees, against, Bacchides)
 test(adversaire_71Z21_arguments) :-
     voisins('71Z21', en, C), c_raisons(C, Rs), atomes_du(C, As),
@@ -844,6 +851,14 @@ test(c18_positif_jusqu) :-
     synth(fr, Ws, C), atomes_du(C, As),
     assertion(\+ memberchk(relation(_, 'jusqu\'', _), As)),
     assertion(partielle_avec(C, c18)).
+% positif (P-5) : « jusque » écrit en toutes lettres, ADP : la liste est lue par forme OU lemme ; retenu si Q_s n'a pas de relation jusque
+test(c18_positif_jusque_forme, [forall(member(Prep, [jusque, 'jusqu\'']))]) :-
+    repere_mots(fr, Prep, 'ADP', Ws), synth(fr, Ws, C), atomes_du(C, As),
+    (   memberchk(relation(_, R, _), As), memberchk(R, [jusque, 'jusqu\'']) -> c_raisons(C, Rs), assertion(\+ a_raison(c18, Rs))
+    ;   assertion(partielle_avec(C, c18)) ).
+% négatif (P-5) : « jusque » étiqueté ADV n'est pas retenu (P-2)
+test(c18_negatif_jusque_adv) :-
+    repere_mots(fr, jusque, 'ADV', Ws), synth(fr, Ws, C), c_raisons(C, Rs), assertion(\+ a_raison(c18, Rs)).
 % négatif : la même forme étiquetée ADV (§ 2 : ADP ou SCONJ) ; le jumeau ADP est retenu
 test(c18_negatif_etiquette_adv, [forall(member(L-Prep, [fr-après, fr-avant, en-after, en-during]))]) :-
     repere(L, Prep, 'ADV', C), c_raisons(C, Rs), assertion(\+ a_raison(c18, Rs)),
@@ -898,6 +913,23 @@ test(c19_positif_fr) :-
     adversaire_mots(fr, 'Maccabées', 'PROPN', contre, 'Bacchides', Ws), synth(fr, Ws, C), atomes_du(C, As),
     verif(memberchk(relation(X, contre, _), As)), assertion(\+ memberchk(type(X, _), As)),
     assertion(partielle_avec(C, c19)).
+% positif : le génitif écrit « du » ou « des » (G ∈ {of, de, du, des, 's}, § 2) : « bataille du Pharaon contre Bacchides », « bataille des Maccabées contre Bacchides »
+test(c19_positif_genitif_du_des, [forall(member(G-X, [du-'Pharaon', des-'Maccabées']))]) :-
+    Ws = [ w(bataille, bataille, 'NOUN', ['Gender'='Fem', 'Number'='Sing'], 0, root), w(G, G, 'ADP', [], 3, case),
+           w(X, X, 'PROPN', [], 1, nmod), w(contre, contre, 'ADP', [], 5, case), w('Bacchides', 'Bacchides', 'PROPN', [], 3, nmod) ],
+    synth(fr, Ws, C), atomes_du(C, As),
+    verif(memberchk(relation(H, G, Xv), As)),                                % prémisse : le génitif est dans Q_s sous la forme du ou des
+    verif(memberchk(relation(Xv, contre, Yv), As)), assertion(\+ memberchk(type(Xv, _), As)), assertion(\+ memberchk(evenement(Xv, _), As)),
+    assertion(precede(H, Xv)),
+    assertion(partielle_avec(C, c19)),
+    c_raisons(C, Rs), assertion(( raison_de(c19, Rs, R), R =.. [_, X1, Y1], meme_variable(Xv, X1), meme_variable(Yv, Y1) )).
+% négatif (jumeau) : « des » déterminant indéfini (lemme « un ») n'est pas un génitif : aucune relation de génitif vers X, la raison n'est pas ajoutée
+test(c19_negatif_des_determinant, [forall(member(L, [fr]))]) :-
+    Ws = [ w(bataille, bataille, 'NOUN', ['Gender'='Fem', 'Number'='Sing'], 0, root), w(des, un, 'DET', ['Definite'='Ind', 'Number'='Plur', 'PronType'='Art'], 3, det),
+           w('Maccabées', 'Maccabées', 'PROPN', [], 1, nmod), w(contre, contre, 'ADP', [], 5, case), w('Bacchides', 'Bacchides', 'PROPN', [], 3, nmod) ],
+    synth(L, Ws, C), atomes_du(C, As),
+    assertion(\+ ( member(relation(_, G, _), As), memberchk(G, [de, du, des, of]) )),
+    c_raisons(C, Rs), assertion(\+ a_raison(c19, Rs)).
 % négatif (jumeau métamorphique) : X est un nom COMMUN (il a un type : « battle of the armies against Bacchides ») : la raison disparaît
 test(c19_negatif_x_a_un_type, [forall(member(L-Rel-XForme, [en-against-armies, fr-contre-armées]))]) :-
     adversaire_mots(L, XForme, 'NOUN', Rel, 'Bacchides', Ws), synth(L, Ws, C), atomes_du(C, As),
@@ -1190,8 +1222,8 @@ transition_violations(A, P, Vs) :-
             ;   StA == partielle, StP \== partielle, V = v(partielle_changee, N-L, StP)
             ;   memberchk(StA, [non_prise_en_charge, invalide]), StA \== StP, V = v(statut_change, N-L, StA, StP)
             ;   StA == compilee, \+ memberchk(StP, [compilee, partielle]), V = v(compilee_devenue, N-L, StP)
-            ;   memberchk(StA, [compilee, partielle]), member(R, RA), \+ memberchk(R, RP), V = v(raison_perdue, N-L, R)
-            ;   memberchk(StA, [compilee, partielle]), member(R, RP), \+ memberchk(R, RA), \+ raison_du_lot_bien_formee(R), V = v(raison_ajoutee_inattendue, N-L, R)
+            ;   memberchk(StA, [compilee, partielle, non_prise_en_charge]), member(R, RA), \+ memberchk(R, RP), V = v(raison_perdue, N-L, R)       % P-7 : non_prise_en_charge aussi
+            ;   memberchk(StA, [compilee, partielle, non_prise_en_charge]), member(R, RP), \+ memberchk(R, RA), \+ raison_du_lot_bien_formee(R), V = v(raison_ajoutee_inattendue, N-L, R)
             ;   StA == compilee, StP == compilee, A \== P, V = v(compilee_inchangee_modifiee, N-L)
             ;   StA == compilee, StP == partielle, \+ ( member(R, RP), \+ memberchk(R, RA), raison_du_lot_bien_formee(R) ), V = v(partielle_sans_raison_du_lot, N-L)
             ;   StA == compilee, StP == compilee, member(R, RP), raison_au_nom_du_lot(R), V = v(compilee_avec_raison_du_lot, N-L, R)
@@ -1256,7 +1288,8 @@ test(ensembles_egaux_au_tsv_du_diagnostic, [forall(detecteur(D, _, _, _))]) :-
 ecarts_oracle(Es) :-
     (   memo_index(ecarts, Es0) -> Es = Es0
     ;   index_lu(apres, Ps),
-        findall(E, ( member(compilation(N, L, _, Su, _, St, Rs, _), Ps), memberchk(St, [compilee, partielle]),
+        findall(E, ( member(compilation(N, L, _, Su, _, St, Rs, _), Ps),
+                     (   memberchk(St, [compilee, partielle]) ; St == non_prise_en_charge, Su = requete(_, _) ),   % P-7
                      orc_ligne(N, L, Su, Ods), detecteurs_de(Rs, Eds),
                      (   member(D, Ods), \+ memberchk(D, Eds), E = ecart(D, manquante, N-L)
                      ;   member(D, Eds), \+ memberchk(D, Ods), E = ecart(D, surplus, N-L) ) ), Es),
@@ -1274,6 +1307,19 @@ test(c1_lignes_partielles_d_avant_recevant_une_raison_du_lot) :-
     findall(D, ( member(compilation(N, L, _, _, _, partielle, _, _), As), get_assoc(N-L, AssP, Cs), member(compilation(_, _, _, _, _, _, Rs, _), Cs), detecteur(D, _, _, _), a_raison(D, Rs) ), Ds),
     msort(Ds, S), clumped(S, Cl),
     format(user_error, "index_complet : lignes partielles d'avant recevant une raison du lot (detecteur-nombre) : ~q~n", [Cl]).
+% P-7 : les lignes non_prise_en_charge d'avant qui ont une requête reçoivent aussi les raisons (l'oracle ci-dessus l'exige) ; leur statut ne change jamais ;
+% le décompte (detecteur-nombre) va sur la sortie d'erreur ; les lignes sans requête (Su = aucune) n'ont jamais de raison du lot
+test(p7_non_prise_en_charge_avec_requete) :-
+    index_lu(avant, As), assoc_apres(AssP),
+    findall(N-L-St, ( member(compilation(N, L, _, _, _, non_prise_en_charge, _, _), As), get_assoc(N-L, AssP, Cs), member(compilation(_, _, _, _, _, St, _, _), Cs) ), Sts),
+    findall(St, member(_-_-St, Sts), St0), sort(St0, StSet), assertion(StSet \== [] -> StSet == [non_prise_en_charge] ; true),
+    findall(D, ( member(compilation(N, L, _, _, _, non_prise_en_charge, _, _), As), get_assoc(N-L, AssP, Cs), member(compilation(_, _, _, _, _, _, Rs, _), Cs),
+                 detecteur(D, _, _, _), a_raison(D, Rs) ), Ds),
+    msort(Ds, S), clumped(S, Cl),
+    format(user_error, "index_complet : lignes non_prise_en_charge d'avant recevant une raison du lot (detecteur-nombre) : ~q~n", [Cl]),
+    index_lu(apres, Ps),
+    findall(N-L, ( member(compilation(N, L, _, Su, _, non_prise_en_charge, Rs, _), Ps), \+ Su = requete(_, _), detecteur(D, _, _, _), a_raison(D, Rs) ), SansReq),
+    assertion(SansReq == []).
 % les arguments des raisons sont ceux d'un atome de Q_s (meme pour C16/C17, relation against/contre pour C19), et la partie de la condition lisible dans Q_s tient :
 % C16 : aucune relation ni role entre X et Y ; C19 : X sans type ni evenement
 test(arguments_des_raisons_sur_tout_l_index) :-

@@ -73,7 +73,7 @@
     suffisante, ni le statut, ni les raisons propres, ni le type, ni la famille : elle affaiblit Nec et ajoute à la fin des raisons des
     notes limite_necessaire(R) (analyse_corrigee:note/1) quand la portée d'un marqueur est incertaine.
 */
-:- module(requetes_iconclass, [ compiler/3, compiler_avec_voisins/3, controler_morphologie/0 ]).
+:- module(requetes_iconclass, [ compiler/3, compiler_avec_voisins/3, controler_morphologie/0, lecture_corrigee/3 ]).
 :- encoding(utf8).
 :- use_module(library(lists)).
 :- use_module(library(apply)).
@@ -312,6 +312,10 @@ fraicheur_de_l_index_charge :-
     ).
 
 partie(N, L, Net, Ph) :- libelles_lus:partie(N, L, 1, _, Net, _, Ph0), !, analyse_corrigee(L, Net, Ph0, Ph).
+
+% lecture_corrigee(+N, +L, -Phrases) : la lecture que le compilateur lit (partie 1 du libellé, corrigée par analyse_corrigee/4) ; échoue si (N, L) n'a pas de libellé.
+% Les détecteurs C15 à C19 de fidelite.pl la lisent (lot 2, P-8 : la même lecture que le compilateur, non la lecture brute).
+lecture_corrigee(N, L, Ph) :- partie(N, L, _, Ph).
 
 % l'analyse du libellé, corrigée avant d'être lue (analyse_corrigee.pl : gérondif étiqueté nom, lemme verbal). Une
 % réécriture de gérondif ne doit perdre aucune condition (C1) : chaque mot plein du libellé (nom, verbe, adjectif) et chaque
