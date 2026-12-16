@@ -320,6 +320,68 @@ marquées « *(glose de l'orchestrateur)* ».
 - Les travaux conformes aux décisions validées se poursuivent en autonomie. Les nouveaux arbitrages réellement
   structurants sont regroupés ; les chantiers indépendants ne sont pas suspendus dans l'attente des réponses.
 
+## X. Récupération constructive et conventions du moteur (16/12)
+
+Les quatre questions F-31 à F-34 viennent de l'analyse formelle des conventions du moteur et du guide (étude hors
+dépôt : `/home/user/donnees/etudes/compilation_A_1412/conventions_moteur_guide/ANALYSE.md`, § 8, avec ses
+contre-modèles exécutés). Le résultat qui les motive : l'équivalence supposée entre un génitif du moteur
+(`relation(N, de, X)`, « prophéties d'Ézéchiel ») et un rôle du guide (`role(E, agent, X)`) est fausse dans les deux
+sens ; elle avait servi à juger fidèles 11 lignes F1 du lot 1.
+
+### F-31. Le pont entre un complément prépositionnel et un rôle (Q-A)
+- **Date :** 16/12. **Auteur :** propriétaire. **État :** décidée.
+- **Options :** (a) l'équivalence génitif = rôle (démontrée non valide) ; (b) un pont dirigé dans K, rôle ⇒ sens de la
+  préposition, attesté par une ressource : la perte devient une perte de précision nommée (`affaiblie`, P5) ; (c) aucun
+  pont : `deformee`.
+- **Décision :** **(b) comme cible, (c) en attendant le pont.** L'équivalence (a) est écartée.
+- **Conséquences :** dans les deux cas, les lignes concernées sont non conformes. Pour les juges de fidélité, une
+  hypothèse de vocabulaire ne sert à accepter une ligne que si τ(Φ) ⊑ Φ. Le pont (b) est une entrée de K, avec
+  attestation, et demande une mise à jour des juges.
+- **Effet sur le lot 1 :** au plus 4 des 24 lignes F1 restent fidèles (au lieu de 15). La retenue de F1 est confirmée.
+
+### F-32. Les lignes à génitif d'un nom d'action (Q-B)
+- **Date :** 16/12. **Auteur :** propriétaire. **État :** décidée.
+- **Options :** (a) `partielle` ; (b) une règle déclarée de sorte (c) (TYPOLOGIE § 1.4) « le génitif d'un nom d'action
+  vaut le rôle du guide », qui suppose le pont de F-31 (b), une qualification empirique, le plafond `etablissable` et le
+  nom de la règle dans les raisons, jamais `equivalente` ; (c) changer la convention du moteur (un nom d'action devient
+  un événement avec ses rôles), qui touche le noyau et le lecteur.
+- **Décision :** **mesurer d'abord le nombre de lignes touchées ; puis (a) ; puis (b) comme étape suivante mesurée.**
+  (c) n'est ouverte que si la mesure de (b) montre un coût de rappel important.
+
+### F-33. Les prépositions de lieu (Q-C)
+- **Date :** 16/12. **Auteur :** propriétaire. **État :** décidée.
+- **Constat :** le lecteur range 14 prépositions sous le seul rôle `lieu`. Exécuté, « derrière » satisfait la requête
+  de « devant ». Le contrôle de perte de contribution (`remplace/2`, `requetes_iconclass.pl`) masque cette perte.
+- **Options :** (a) une traduction admise, seulement par règle qualifiée ; (b) une perte de précision (P7 par analogie,
+  ou une classe nouvelle « relation généralisée »), mesurée à part, avec un détecteur, et la suppression du masquage ;
+  (c) garder la préposition dans la requête (évolution du langage ou du lecteur).
+- **Décision :** **(b) maintenant ; (c) comme direction.** (a) seulement par règle qualifiée.
+
+### F-34. Les variantes séparées par une virgule et lues en identité (Q-D, M1b)
+- **Date :** 16/12. **Auteur :** propriétaire. **État :** décidée.
+- **Constat :** la suffisante est plus forte que le libellé (sûr pour la certification positive), mais la nécessaire,
+  tirée de la suffisante, n'est pas sûre. Le statu quo est contraire à F-28 R1 et n'est pas une option.
+- **Options :** (a) `partielle` ; (b) `compilee` avec la note `renforcee(variantes_virgule)` inscrite au registre
+  (F-28), la preuve de l'analyse (§ 6), un domaine restreint (génitif et apposition absolue exclus, condition de domaine
+  mesurée), Q_n compilée à part comme l'union des termes (F-5 (a)) et le plafond `etablissable` ; (c) l'union seulement
+  là où une source exclut l'apposition.
+- **Décision :** **(b), complétée par (c) ligne à ligne quand une source décide ; Q_n en union dans tous les cas.**
+- **Condition :** suit F-5 (a) (Q_n compilée à part). C'est la première règle de renforcement nommée : les limites
+  de #44 (§ 5 bis : raison d'exploitabilité d'un code renforcé d'une famille justifiée ; R7 appliqué seulement à
+  `compiler_tout.pl`) sont levées avant (consigne de la propriétaire du 16/12).
+
+### F-35. Lignes du lot 1 dans les groupes scellés (L1-7)
+- **Date :** 16/12. **Auteur :** propriétaire. **État :** décidée.
+- **Question :** 121 lignes candidates du lot 1 appartiennent aux groupes du banc scellé ; le développement ne peut pas
+  les adjuger.
+- **Décision :** **(a) : adjudication côté qualification**, dans la phase 1 du banc scellé.
+
+### F-36. Licence du contenu propre des campagnes
+- **Date :** 16/12. **Auteur :** propriétaire. **État :** exécutée (branche `donnees/banc-graphes`, `NOTICES.md`).
+- **Décision :** le contenu original de `campagnes/` est placé sous **CC0 1.0**. Les éléments de tiers gardent leur
+  licence ; les fichiers exclus ne sont pas publiés.
+- **Reste ouvert :** la licence du reste de l'archive de données.
+
 ---
 
 ## Questions ouvertes (non tranchées)
