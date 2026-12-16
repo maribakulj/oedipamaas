@@ -478,11 +478,13 @@ test(code_reclasse_par_verification_non_commencee_garde_sa_necessaire, [forall(m
 % un code dont la vérification n'a pas été commencée n'est jamais exploitable, même avec une nécessaire établie et un document sinon complet
 % (I-F27-1, « la vérification incomplète »)
 test(verification_non_commencee_jamais_exploitable_meme_si_le_reste_est_complet) :-
-    precondition_doc10, budget_10(B), lignes_doc10_q_n_seules(Ls), executer_doc10(Ls, [budget(B)], K, _, R0),
+    % les codes sont calculés et traduits sous la MÊME famille justifiée (avec_fj) : depuis F-28 (R4 bis), un code etablissable dont la
+    % famille est justifiée doit porter une note renforcee(_), et un calcul hors de avec_fj suivi d'une traduction dedans le contredirait
+    avec_fj(( precondition_doc10, budget_10(B), lignes_doc10_q_n_seules(Ls), executer_doc10(Ls, [budget(B)], K, _, R0),
     memberchk(code('K', _, [P], _), R0), variant_sha1(P, H),
     avec_statut(R0, 'K', rejete_par_le_verificateur, R1),
     verdicts_de(R0, Vs0), findall(H0-V0, ( member(H0-V0, Vs0), H0 \== H ), Vs1),
-    avec_fj(( traduire(K, "normal", R1, [H-"non_verifie"|Vs1], Res), champs(Res, Js, _, _, Co), jcode(Js, 'K', JK),
+              traduire(K, "normal", R1, [H-"non_verifie"|Vs1], Res), champs(Res, Js, _, _, Co), jcode(Js, 'K', JK),
               val(JK, [exploitabilite, exploitable], Ex), val(JK, [satisfaction, statut], St),
               assertion(St == "incomplet"), assertion(Ex == false), assertion(Co == false),
               % le document est alors incomplet : aucun autre code n'est exploitable (la vérification fait partie du décisionnel)

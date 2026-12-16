@@ -20,7 +20,9 @@
             etabli          la suffisante est établie, la compilation est « compilee », sa famille de constructions est
                             justifiée (familles_justifiees/1 : C3.3, invariant I3), et le vérificateur accepte chaque
                             preuve (Detail : les preuves)
-            etablissable    tout cela, sauf que la famille n'est pas encore justifiée : un candidat, jamais un code
+            etablissable    tout cela, sauf que la famille n'est pas encore justifiée, ou que la compilation porte une note
+                            renforcee(_) (F-28, R4 : une suffisante renforcée est au plus etablissable, même d'une famille
+                            justifiée, jusqu'à une qualification indépendante ; renforcement.pl) : un candidat, jamais un code
             candidat        la suffisante est établie, mais la compilation n'est que partielle
             conditionnel    la suffisante n'est établie que sous hypothèses (distinction, sens, négation possible).
                             NE PAS EXPLOITER AUTOMATIQUEMENT (décision du 27/11). Depuis le lot 4, une hypothèse de
@@ -101,6 +103,7 @@
 :- use_module(verificateur).
 :- use_module('../k/adaptateur_historique', []).
 :- use_module(normalisation, []).
+:- use_module(renforcement, []).
 :- use_module(connaissances_en, []).
 :- use_module(connaissances_fr, []).
 
@@ -249,13 +252,13 @@ lot_necessaires(K, G, Qs, Opts, Rs) :-
 
 % la suffisante d'une notation : son statut (avec la vérification de ses preuves) et la complétude de son calcul
 suffisante_du_code(K, G, L, N, Rs, Statut, Detail, Cs) :-
-    requetes_index:requete_compilee(N, L, _, Qs, _, St, _, Fa),
+    requetes_index:requete_compilee(N, L, _, Qs, _, St, Rc, Fa),
     ( Qs \== aucune, memberchk(N-Res0, Rs) -> true ; Res0 = resultat(inconnue, [], complet) ),
     % une requête mal formée est une erreur du compilateur : elle est dite, jamais perdue en silence (audit final)
     ( Res0 = mal_formee(Es) -> Res = resultat(mal_formee, Es, complet) ; Res = Res0 ),
     Res = resultat(Ss, Els, Cs),
     must_be(oneof([complet, incomplet]), Cs),
-    statut(K, G, L, Qs, St, Fa, Ss, Els, Statut, Detail).
+    statut_plafonne(K, G, L, Qs, St, Fa, Ss, Els, Rc, Statut, Detail).          % R4 bis (F-28) : la règle de statut, plafond compris
 
 % --- Les preuves trouvées avant une interruption (NOYAU 0.4, Q3) ------------------------------------------------------------
 
@@ -372,6 +375,30 @@ necessaire_annexe(_, resultat(S, _, incomplet), interrompue(S)) :- !,
     ;   domain_error(statut_de_la_necessaire_interrompue, S)
     ).
 necessaire_annexe(_, R, _) :- domain_error(resultat_de_la_necessaire, R).
+
+% R4 et R4 bis (F-28, docs/RENFORCEMENT_SUFFISANTE.md) : LA règle de statut d'un code est statut_plafonne/11, que tout outil qui calcule un statut
+% à partir d'une compilation appelle avec les raisons de celle-ci (code/7 ; outils/croise/croiser.pl, outils/bancs/mesurer_moteur.pl).
+% statut/10 est le statut avant le plafond : on ne l'appelle pas seul.
+% Raisons : la liste des raisons de la compilation, des termes (index) ou des chaînes (sorties JSON : COMPILEES.json, mesures) ;
+% ce n'est pas une liste : erreur de type (jamais un plafond qui s'abstient en silence).
+statut_plafonne(K, G, L, Q, St, Fa, Ss, Els, Raisons, Statut, Detail) :-
+    must_be(list, Raisons),
+    statut(K, G, L, Q, St, Fa, Ss, Els, Statut0, Detail),
+    plafond_de_renforcement(Raisons, Statut0, Statut).
+
+% plafond_de_renforcement(+Raisons, +Statut0, -Statut) : une compilation « compilee » dont les raisons portent une note renforcee(_) donne au
+% plus etablissable, même si sa famille est justifiée. Seul etabli est plafonné (statut/10 ne le rend que pour St == compilee) ;
+% tous les autres statuts suivent leurs règles, inchangées. Le passage à etabli demandera une qualification indépendante.
+% La note est lue par renforcement:part_compilee/2, comme les comptes et la raison d'exploitabilité : une note mal formée (§ 5 ter), en terme
+% comme en chaîne, lève domain_error(note_renforcee, _), quel que soit le statut : jamais un plafond qui s'abstient en silence.
+% Prédicat pur : les tests l'appellent sans base (codage:plafond_de_renforcement/3).
+plafond_de_renforcement(Raisons, Statut0, Statut) :-
+    must_be(list, Raisons),
+    renforcement:part_compilee(Raisons, Part),
+    (   Statut0 == etabli, Part = renforcee(_)
+    ->  Statut = etablissable
+    ;   Statut = Statut0
+    ).
 
 statut(K, G, L, Q, St, Fa, etablie, Ps, Statut, Ps) :- !,
     (   St == compilee, \+ forall(member(P, Ps), verifier(K, G, Q, L, P, accepte)) -> Statut = rejete_par_le_verificateur

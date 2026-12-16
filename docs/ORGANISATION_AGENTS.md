@@ -359,6 +359,12 @@ Chaque tâche importante y est inscrite, avec :
 | 15/12 | F-27 : corrections de la revue | prolog-engineer | Sonnet 5.5 (idem) | défaut de l'agent | — | même rapport, « Corrections de revue » |
 | 15/12 | F-27 : régénération des références du flux | data-operator | Haiku 5.5 (idem) | défaut de l'agent | oui : conflit avec la règle « jamais d'après le code testé » ; tâche annulée, références gardées | — |
 | 15/12 | F-27 : projection 1.3 → 1.2 dans les tests du flux | test-engineer | Sonnet 5.5 (idem) | défaut de l'agent | — | `/home/user/scratch/test-engineer_flux/RAPPORT.md` |
+| 16/12 | F-27 : fusion de main (F-28 Q1), alignement de deux tests F-28 sur la 1.3 | session principale | Opus 5.5 | — | — | conflits `codage.pl`, `sortie_noyau.pl` ; projection vérifiée des champs 1.3 dans `test_renforcement_limites_*` (modification mécanique, faite sans délégation) |
 
 Les délégations du 15/12 antérieures aux deux lignes du 15/12 « Étude O3 » et « Étude des licences O5, O6, D7 » (revue de F-5 (a), adjudications aveugles, second arbitre, M1 (c)) ne sont
 pas reportées : leurs transcriptions ne sont pas disponibles dans l'environnement actuel. Elles sont citées au bilan, § D-9.
+| 15/12 | F-28 Q1 : implémentation (note, registre, plafond, validateur, comptes) | prolog-engineer | Sonnet 5.5 (rapport) | frontmatter | — | `docs/RENFORCEMENT_SUFFISANTE.md` ; un défaut de comptage R7 trouvé par les tests, corrigé par l'orchestrateur |
+| 15/12 | F-28 Q1 : tests d'après la spécification | test-engineer | Sonnet 5.5 (rapport) | frontmatter | — | `tests/plunit/test_renforcement.pl`, `test_renforcement_base.pl` (84 tests) |
+| 15/12 | F-28 Q1 : revue ciblée (codage, validateur, compilateur) | semantic-auditor | Opus 5.5 (rapport) | frontmatter | — | accepter avec corrections : plafond contourné dans deux outils de mesure (latent), 5 mutations vivantes |
+| 15/12 | F-28 Q1 : corrections de la revue (R3 bis, R4 bis) | prolog-engineer | Sonnet 5.5 (rapport) | frontmatter | — | `codage:statut_plafonne/11`, preuves sous la racine, arrêt du lot |
+| 15/12 | F-28 Q1 : tests de branchement et mutations | test-engineer | Sonnet 5.5 (rapport) | frontmatter | — | `tests/plunit/test_renforcement_branchements.pl` (80 tests) ; 30 mutations sur 30 tuées |

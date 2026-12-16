@@ -5,7 +5,7 @@
           Suff, Nec   requete(N, Formule) | aucune   la condition suffisante, la condition nécessaire
           Statut      compilee | partielle | non_prise_en_charge | invalide
           Raisons     ce qui rend la compilation partielle, ou pourquoi elle n'est pas prise en charge ; et les notes
-                      (lemme_corrige/3), qui ne la rendent pas partielle
+                      (lemme_corrige/3, renforcee/1), qui ne la rendent pas partielle
           Famille     la famille de constructions (le type du libellé et la forme de la requête), unité de la mesure de
                       la suffisance (C3.3) : une famille se justifie par jugement, pas une définition
 
@@ -56,6 +56,12 @@
     compilation « compilee » peut donc porter des notes. Quand la règle s'abstient (le nom pourrait être le patient du
     gérondif, ou la réécriture perdrait une condition : analyse_corrigee/4), l'analyse d'origine est lue et la trace
     gerondif_non_reecrit(patient_possible | perte(Liste)) est aussi une note.
+
+    Une note de compilation (renforcement:note_de_compilation/1) est une note d'analyse (analyse_corrigee:note/1, liste fermée,
+    inchangée) ou une note de renforcement renforcee(Regle) (F-28, Q1 ; renforcement.pl ; docs/RENFORCEMENT_SUFFISANTE.md, R1) : elle
+    ne rend pas la compilation partielle. Aucune partie de ce module n'émet renforcee/1 (le registre des règles est vide) ; si une
+    raison finale en porte une dont la règle n'est pas au registre, compiler/3 lève error(renforcement(regle_hors_registre(R)), _)
+    (R3), il ne la rend ni compilee ni partielle en silence. Au codage une compilation renforcée est au plus etablissable (R4).
 */
 :- module(requetes_iconclass, [ compiler/3, compiler_avec_voisins/3, controler_morphologie/0 ]).
 :- encoding(utf8).
@@ -65,6 +71,7 @@
 :- use_module(library(yall)).
 :- use_module(requetes).
 :- use_module(analyse_corrigee, []).
+:- use_module(renforcement, []).
 :- use_module(definitions, []).
 :- use_module(libelles_iconclass, []).
 :- use_module(interpretation, []).
@@ -72,7 +79,12 @@
 :- use_module(arbre).
 :- use_module(fidelite, []).
 
-compiler(N, L, compilation(N, L, Type, Suff, Nec, Statut, Raisons, Famille)) :-
+compiler(N, L, Compilation) :-
+    compiler_brute(N, L, Compilation),
+    Compilation = compilation(_, _, _, _, _, _, Raisons, _),
+    renforcement:controler_raisons(Raisons).                % R3 : une note renforcee(R) hors registre est une erreur, jamais un repli
+
+compiler_brute(N, L, compilation(N, L, Type, Suff, Nec, Statut, Raisons, Famille)) :-
     controler_morphologie,                                  % R5 : pas de lecture sans morphologie
     ( definitions:type_libelle(N, Type0) -> true ; Type0 = inconnu ),
     b_setval(definitions_langue, L),
@@ -85,22 +97,44 @@ compiler(N, L, compilation(N, L, Type, Suff, Nec, Statut, Raisons, Famille)) :-
             requetes:bien_formee(S0, Es), requetes:bien_formee(N0, Esn),
             append([Es, Esn], Ef),
             Famille0 = Type,
-            (   Ef \== [] -> Statut = invalide, append(Rs0, [mal_formee(Ef)], Raisons), Suff = S0, Nec = N0
-            ;   member(R, Rs0), memberchk(R, [construction_negative(_), construction_modale(_)])
-            ->  Statut = non_prise_en_charge, Raisons = Rs0, Suff = S0, Nec = N0
-            ;   exclude(analyse_corrigee:note, Rs0, [])                     % compilee jusqu'ici : les corrections conservatrices
+            decision_de_statut(Ef, Rs0, Decision),
+            (   Decision == invalide -> Statut = invalide, append(Rs0, [mal_formee(Ef)], Raisons), Suff = S0, Nec = N0
+            ;   Decision == non_prise_en_charge -> Statut = non_prise_en_charge, Raisons = Rs0, Suff = S0, Nec = N0
+            ;   Decision == corriger                                         % compilee jusqu'ici : les corrections conservatrices
             ->  corrections_conservatrices(N, L, Type, F, Nv0, Nv),
-                (   memberchk(nouvelle(reference_textuelle), Nv)                % C7 : non prise en charge, jamais une requête
-                ->  Statut = non_prise_en_charge, Raisons = [reference_textuelle], Suff = aucune, Nec = aucune
-                ;   Nv == [] -> Statut = compilee, Raisons = Rs0, Suff = S0, Nec = N0
-                ;   Statut = partielle, Suff = S0, Nec = N0,
-                    findall(Rn, member(nouvelle(Rn), Nv), Rns0), sort(Rns0, Rns), append(Rs0, Rns, Raisons)
+                statut_apres_corrections(Nv, Rs0, Statut, Raisons),
+                (   Statut == non_prise_en_charge -> Suff = aucune, Nec = aucune        % C7 : jamais une requête
+                ;   Suff = S0, Nec = N0
                 )
             ;   Statut = partielle, Raisons = Rs0, Suff = S0, Nec = N0
             ),
             (   Suff == aucune -> Famille = Famille0-aucune ; famille(Type, F, Famille) )
         )
     ;   Type = Type0, Suff = aucune, Nec = aucune, Statut = invalide, Raisons = [echec], Famille = Type0-aucune
+    ).
+
+% decision_de_statut(+Mal_formees, +Raisons, -Decision) : la décision de statut de compiler/3 avant les corrections conservatrices, sur les
+% raisons (sans les « nouvelle(_) ») d'une requête qui existe. Prédicat pur (sans base), point d'injection des tests de branchement.
+%   invalide            la requête est mal formée (Mal_formees \== [])
+%   non_prise_en_charge une raison construction_negative(_) ou construction_modale(_)
+%   corriger            toutes les raisons sont des notes de compilation (renforcement:note_de_compilation/1, F-28 R1 : lemme_corrige/3,
+%                       renforcee/1…) : « compilee » jusqu'ici, les corrections conservatrices (C6, C7, C10, C11) restent à passer
+%   partielle           sinon : une raison n'est pas une note
+decision_de_statut(Ef, Rs0, Decision) :-
+    (   Ef \== [] -> Decision = invalide
+    ;   member(R, Rs0), memberchk(R, [construction_negative(_), construction_modale(_)]) -> Decision = non_prise_en_charge
+    ;   exclude(renforcement:note_de_compilation, Rs0, []) -> Decision = corriger
+    ;   Decision = partielle
+    ).
+
+% statut_apres_corrections(+Nouvelles, +Raisons, -Statut, -RaisonsFinales) : le statut d'une compilation « compilee » jusqu'ici, après les
+% corrections conservatrices (Nouvelles : les nouvelle(_) de compiler_/7 et des détecteurs). Pur. Les notes de Raisons sont gardées
+% (R6) : C7 (nouvelle(reference_textuelle)) rend non_prise_en_charge avec [reference_textuelle] seul, sans les notes.
+statut_apres_corrections(Nv, Rs0, Statut, Raisons) :-
+    (   memberchk(nouvelle(reference_textuelle), Nv) -> Statut = non_prise_en_charge, Raisons = [reference_textuelle]
+    ;   Nv == [] -> Statut = compilee, Raisons = Rs0
+    ;   Statut = partielle,
+        findall(Rn, member(nouvelle(Rn), Nv), Rns0), sort(Rns0, Rns), append(Rs0, Rns, Raisons)
     ).
 
 % R5 : la morphologie (lemmes de WordNet, morphologie.pl) est exigée. Chargée par oedipamaas:charger_base/1 ; sans elle (module

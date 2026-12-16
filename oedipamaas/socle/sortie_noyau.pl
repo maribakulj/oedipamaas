@@ -79,6 +79,7 @@
 :- use_module(library(apply)).
 :- use_module(library(yall)).
 :- use_module(protocole).
+:- use_module(renforcement, []).
 
 % la qualification du document (E9) : dite à chaque sortie, avec le nombre de familles justifiées que lit codage.pl
 qualification_du_noyau(Q) :-
@@ -171,7 +172,7 @@ avec_appui_lexical(P, PJ0, PJ) :-
 un_code_1_1(Langue, r(Budget, Delai, EnRetard, Verdicts), DocComplet, K, Kversion, Usage, code(N, St, Det, annexe(Co, Ne)), J) :-
     ( St \== conditionnel_par_derivation -> true ; domain_error(statut_du_protocole_1_1, St) ),
     format(string(Notation), "~w", [N]),
-    compilation(N, Langue, CompSt, CompRs, Famille),
+    compilation(N, Langue, CompSt, CompRs, Famille, CompRaw),
     famille_justifiee(Famille, FJ),
     preuves_du_detail(St, Det, Ps),
     maplist(preuve_json(Verdicts), Ps, PJs),
@@ -180,7 +181,7 @@ un_code_1_1(Langue, r(Budget, Delai, EnRetard, Verdicts), DocComplet, K, Kversio
     ( Co == complet -> CodeComplet = true ; Co == incomplet -> CodeComplet = false ; domain_error(complet_du_code, Co) ),
     necessaire(Ne, Nec, NecEtat),                         % la nécessaire, d'après son propre calcul
     ( Ne = interrompue(_) -> CodeCompletDiag = false ; CodeCompletDiag = true ),
-    exploitabilite(St, HJs, CompSt, CodeComplet, DocComplet, Usage, Expl),
+    exploitabilite(St, HJs, CompSt, CodeComplet, DocComplet, Usage, FJ, CompRaw, Expl),
     % l'interruption du code : le délai du document (le noyau l'a relevée, ou la vérification n'a pas été commencée) ou le budget
     (   ( memberchk(N, EnRetard) ; St == incomplet, Ps \== [] )
     ->  ( Ps \== [] -> Interrompu = _{delai_ms: Delai, phase: "verification"} ; Interrompu = _{delai_ms: Delai} )
@@ -368,11 +369,13 @@ necessaire(Ne, Nec, Etat) :-
     ).
 
 % le statut de compilation de la requête, et ses raisons : lus dans l'index compilé (jamais recalculés)
-compilation(N, L, St, Rs, Famille) :-
-    (   requetes_index:requete_compilee(N, L, _, _, _, St, Rs0, Famille) -> true
+% Rs : les raisons en texte (« ~q », ce que la sortie publie) ; Raw : les raisons de l'index telles quelles (termes, ou chaînes si l'index en porte : une
+% note bien formée en chaîne « renforcee(r) » équivaut partout au terme, § 5 ter), que lit la raison d'exploitabilité (renforcement:part_compilee/2)
+compilation(N, L, St, Rs, Famille, Raw) :-
+    (   requetes_index:requete_compilee(N, L, _, _, _, St, Raw, Famille) -> true
     ;   existence_error(requete_compilee, N-L)
     ),
-    maplist(terme_texte, Rs0, Rs).
+    maplist(terme_texte, Raw, Rs).
 
 % I3 : la famille de constructions de la requête est-elle justifiée ? codage.pl l'affirme (familles_justifiees/1), ou non
 famille_justifiee(Famille, Bool) :-
@@ -551,9 +554,23 @@ usage_sans_appui_lexical(Usage) :-
 % incomplet, un K d'essai (usage tests : ses jugements sont d'essai, non validés). « Incomplet » s'entend au sens DÉCISIONNEL (F-27) : la
 % complétude diagnostique (la nécessaire) n'y entre pas
 
-exploitabilite(St, Hs, CompSt, CodeComplet, DocComplet, Usage, _{exploitable: Exp, raison: Raison}) :-
+% exploitabilite/7 : l'ancienne interface (protocole 1.1), sans la famille ni les raisons de compilation. Elle ne peut pas dire la cause du plafond
+% d'un code etablissable : pour ce statut, elle lève une erreur (appeler exploitabilite/9) ; pour les autres, elle est exploitabilite/9, dont les deux
+% arguments en plus ne servent pas.
+exploitabilite(St, Hs, CompSt, CodeComplet, DocComplet, Usage, Expl) :-
+    (   St == etablissable
+    ->  throw(error(domain_error(statut_sans_cause_du_plafond, etablissable),
+                    context(sortie_noyau:exploitabilite/7, 'la cause du plafond d''un code etablissable demande la famille et les raisons de compilation : appeler exploitabilite/9')))
+    ;   exploitabilite(St, Hs, CompSt, CodeComplet, DocComplet, Usage, false, [], Expl)
+    ).
+
+% exploitabilite(+St, +Hs, +CompSt, +CodeComplet, +DocComplet, +Usage, +FJ, +CompRs, -Expl) : FJ (true | false), la famille de constructions du code
+% est-elle justifiée (famille_justifiee/2, d'après codage:famille_justifiee/1, comme le statut) ; CompRs, les raisons de compilation de la requête,
+% de l'index (termes, ou chaînes ; renforcement:part_compilee/2 lit les deux). Ils ne servent qu'à la raison d'un code etablissable
+% (L1, docs/RENFORCEMENT_SUFFISANTE.md, § 5 ter) ; `exploitable` ne dépend d'aucun des deux.
+exploitabilite(St, Hs, CompSt, CodeComplet, DocComplet, Usage, FJ, CompRs, _{exploitable: Exp, raison: Raison}) :-
     (   memberchk(St, [conditionnel, conditionnel_par_derivation]) -> Exp = false, Raison = "conditionnel"
-    ;   St == etablissable -> Exp = false, Raison = "etablissable : la famille de constructions n'est pas justifiée"
+    ;   St == etablissable -> Exp = false, raison_du_plafond(FJ, CompRs, Raison)
     ;   St \== etabli -> Exp = false, atom_string(St, Raison)
     ;   Usage == "tests" -> Exp = false, Raison = "K d'essai (usage tests) : jugements d'essai, non validés"
     ;   Hs \== [] -> Exp = false, Raison = "hypothèse non attestée"
@@ -562,6 +579,32 @@ exploitabilite(St, Hs, CompSt, CodeComplet, DocComplet, Usage, _{exploitable: Ex
     ;   DocComplet == false -> Exp = false, Raison = "document incomplet"
     ;   Exp = true, Raison = "etabli, complet, sans hypothèse, compilation complète"
     ).
+
+% raison_du_plafond(+FJ, +CompRs, -Raison) : L1. Les deux causes d'un statut etablissable, lues dans les données du statut (la famille ; la note
+% renforcee(_) des raisons de compilation, renforcement:part_compilee/2). Les quatre cas, et les seuls textes admis :
+%   famille non justifiée, sans note : « etablissable : la famille de constructions n'est pas justifiée »
+%   famille non justifiée, note R    : « etablissable : la famille de constructions n'est pas justifiée ; suffisante renforcée (R) »
+%   famille justifiée, note R        : « etablissable : suffisante renforcée (R), plafond F-28 »
+%   famille justifiée, sans note     : ne se produit pas (le statut serait etabli) : erreur levée, aucun texte
+% R : les règles des notes, triées, séparées par « , ».
+raison_du_plafond(FJ, CompRs, Raison) :-
+    must_be(boolean, FJ),
+    renforcement:part_compilee(CompRs, Part),
+    (   FJ == false, Part == equivalente
+    ->  Raison = "etablissable : la famille de constructions n'est pas justifiée"
+    ;   FJ == false, Part = renforcee(Regles)
+    ->  regles_texte(Regles, R),
+        format(string(Raison), "etablissable : la famille de constructions n'est pas justifiée ; suffisante renforcée (~s)", [R])
+    ;   FJ == true, Part = renforcee(Regles)
+    ->  regles_texte(Regles, R),
+        format(string(Raison), "etablissable : suffisante renforcée (~s), plafond F-28", [R])
+    ;   throw(error(domain_error(cause_du_plafond_etablissable, famille_justifiee_sans_note_renforcee),
+                    context(sortie_noyau:exploitabilite/9, 'un code etablissable dont la famille est justifiée doit porter une note renforcee(_) : sinon son statut serait etabli')))
+    ).
+
+regles_texte(Regles, Texte) :-
+    maplist([R, S]>>format(string(S), "~w", [R]), Regles, Ss),
+    atomic_list_concat(Ss, ', ', A), atom_string(A, Texte).
 
 % --- Les raisons de non-établissement ----------------------------------------------------------------------------------------
 % un code établi n'en a aucune. Sinon : celles que le noyau fournit, lues dans ses structures, puis celles de T1/T2 qu'il
