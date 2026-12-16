@@ -222,7 +222,13 @@ conjointes (§ 2). Elle est **vraie** si elle n'emploie aucune hypothèse, **vra
 liste de ses hypothèses).
 
 **Le choix des appuis** (lot 4). Les candidats d'un atome sont ses appuis certifiables, rangés par nombre
-d'hypothèses, puis dans l'ordre standard de (Hypothèses, Appui). Les appuis retenus d'une solution sont la première
+d'hypothèses (L, clé primaire posée par le noyau), puis dans l'ordre standard de (Hypothèses, Appui) sous la politique
+`historique`. Sous une autre politique de préférence (`POLITIQUE_PREFERENCE.md`, § 4.1), la clé de la politique
+départage à L égal, avant (Hypothèses, Appui) : l'ordre est (L, clé de la politique, Hypothèses, Appui-Atome de la
+clé). **Exception G1** (décision F-26 (b) de la propriétaire, PR #45, fusionnée le 16/12) : pour un atome `nom`, le
+noyau ne demande aucune clé ; ses candidats gardent l'ordre de `historique`, quelle que soit la politique. Le
+rangement est une permutation des candidats admissibles : la politique n'en ajoute ni n'en retire aucun.
+*(Révision du 16/12 : le texte antérieur omettait la clé de la politique et G1.)* Les appuis retenus d'une solution sont la première
 combinaison, dans l'ordre lexicographique des atomes de la sélection (dans l'ordre de leurs chemins), dont les lectures
 sont conjointes ; s'il n'y en a aucune, la solution n'est pas certifiable. Le moteur optimisé la trouve par un parcours
 en profondeur qui abandonne une combinaison partielle dès qu'elle n'a plus de lecture conjointe (une contrainte de plus
@@ -243,8 +249,8 @@ dépendent pas de ce choix. En calcul complet, le statut ne change pas d'une pol
 range les candidats des atomes `nom` dans l'ordre historique, comme `rang_traduction_cumule`. Une politique qui range
 les noms peut changer le statut (proposition 2 bis : contre-exemple exécutable, `historique` rend
 `etablie_sous_hypotheses` là où `prefere_n2` rend `etablie`, toutes les preuves étant acceptées). La garantie
-structurelle G1 (F-26) interdit ce cas depuis la fusion de la PR #45 (16/12).
-Sur la branche principale, ce domaine n'est garanti que par les tests de G3. La dépendance de la classe à l'ordre des noms (paragraphe précédent)
+structurelle G1 (F-26) interdit ce cas depuis la fusion de la PR #45 (16/12) : toute politique est désormais dans ce
+domaine par construction de l'interface, et les tests de G3 restent un contrôle supplémentaire. La dépendance de la classe à l'ordre des noms (paragraphe précédent)
 est une question distincte. L'énoncé exact, le contre-exemple et les variations mesurées (M3) sont dans
 `POLITIQUE_PREFERENCE.md`, § 6.1 ter. Aucun second parcours coûteux, qui viserait un minimum global, n'est introduit sans
 une démonstration de son intérêt (`docs/REGISTRE_DECISIONS.md`, F-19).

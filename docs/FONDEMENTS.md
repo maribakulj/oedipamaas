@@ -9,6 +9,13 @@ C2 (contextes, modalités, axiomes de disjonction explicites, exclusions et « (
 libellé dit est exigé, sauf ce que la grammaire d'Iconclass marque sûrement comme facultatif (alternatives, exemples,
 renvois, numéros, « possible attributes », biographie d'un individu) ; l'analyse syntaxique n'ajoute que des
 contraintes. Une erreur de lecture rend une définition trop forte, pas trop faible. Mesures : `docs/mesures/V2.md`.
+*(Note du 16/12, sur la date. Cet amendement est consigné le 24/11 par le commit 16240e8 ; la version 2 de ce
+document, datée « 25 novembre » elle aussi, l'est le même jour par le commit 373f869. Les autres documents disent
+« décision du 24/11 » (`oedipamaas/socle/definitions.pl`, `docs/BILAN_NOYAU_0_4.md`). La date attestée est donc le
+24/11 ; « 25 novembre » est la date portée par ce document, conservée telle quelle. Registre : F-12.)*
+*(Note du 16/12, sur la portée. Les alternatives ne sont facultatives qu'au sens où l'une suffit ; pour une
+coordination de têtes de classe, la fonction d'alternative ou d'énumération n'est retenue que si le critère C1 la
+reconnaît : § 3.2, révision du 15/12, et § 3.3, révision du 16/12.)*
 
 **Statut.** La version 1 de ce document (même jour) a été soumise à une contre-expertise indépendante. Verdict :
 « pas justes en l'état, réparables sans changer d'architecture, par des corrections de fond ». Les fautes relevées, et
@@ -141,7 +148,8 @@ ci-dessous remplace cette parenthèse. L'ancien texte reste dans le tableau, mar
   déclaré ci-dessus, 208 unions dont 41B2).
 
   **Renvoi.** La ligne « alternative » du § 3.3 (« or », « and/or », sans condition) reste en contradiction avec C1 : elle
-  n'est pas révisée par la décision F-12 et reste à traiter (registre, F-12, contradictions relevées).
+  n'est pas révisée par la décision F-12 et reste à traiter (registre, F-12, contradictions relevées). *(Traitée le
+  16/12 : § 3.3, révision du 16/12.)*
 
 ### 3.3 Les parenthèses et les connecteurs se classent, ils ne se jettent pas
 
@@ -151,13 +159,23 @@ ci-dessous remplace cette parenthèse. L'ancien texte reste dans le tableau, mar
 | désambiguïsation | « Venus (planet) », « Tigris (river) » | garde le type |
 | définition | « Madonna (i.e. Mary with the Christ-child) » | fait partie de la définition |
 | valeur symbolique | « hand (Father), lamb (Son), dove (Holy Ghost) » | signifié |
-| alternative | « or », « alternatively », « (or standing beside) », « and/or » | ensemble de graphes alternatifs |
+| alternative | « or », « alternatively », « (or standing beside) », « and/or » | ensemble de graphes alternatifs ; pour une coordination de têtes de classe, **seulement si C1 reconnaît l'alternative** (révision du 16/12, ci-dessous) |
 | exclusion | « (not in biblical context) », « (except the earth) » | condition négative (§ 4.4) |
 | classe résiduelle | « (other) … » | défaut en monde fermé (§ 4.4) |
 | modificateur | « (high) », « (open) », « (nude) », « (female) », « (doctrine on) » | **exigé** : il porte parfois toute la distinction de la notation (jugement 4 des définitions, `docs/mesures/V2.md`) ; quand il n'est qu'un détail, la définition n'est que trop forte |
 | renvoi, numéro | « (Ripa) », « (Exodus 20:3-17) », « (11) » | hors définition ; le numéro d'un cycle (« the Twelve Labours: (11) ») est une variante de désignation (« Eleventh Labor ») |
 | « possible attributes: … » | listes des individus | indices d'identification, jamais des conditions |
 | « ~ » | « temple ~ Egyptian religion » | une qualification de la branche : exigée si elle distingue la notation de ses sœurs (§ 4.2), sinon compatible |
+
+**Révision du 16/12 : « or » et « and/or » dans une coordination de têtes (suite de F-12 (a)).** La ligne
+« alternative » donnait « or » et « and/or » pour des alternatives sans condition, alors que le § 3.2 (révision du
+15/12) et le critère C1 (`fidelite:union_non_resolue/4`) les soumettent à une reconnaissance. Entre des têtes de
+classe, une coordination par « or », « ou », « and/or » ou « et/ou » relève de C1, comme une coordination par « , »,
+« and » ou « et » : elle n'est une union (énumération ou alternative) que si C1 la reconnaît. Sinon, la fonction est ambiguë (portée de « or »
+dans « four or six wings ») et la compilation est `partielle`, avec la raison `coordination_non_resolue`. Pour les
+autres places (parenthèse « (or standing beside) », alternative d'une scène lue par le lecteur des textes), cette
+révision ne change rien. Elle ne décide pas non plus si ce traitement est fidèle : il relève du chantier A. La ligne
+du tableau est complétée, non remplacée. Registre : `docs/REGISTRE_DECISIONS.md`, F-12.
 
 ### 3.4 L'héritage est typé
 

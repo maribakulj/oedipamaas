@@ -569,9 +569,9 @@ opérationnel. Cette sous-section fait la première, et enregistre la seconde.
 
 **L'énoncé exact.** On reprend les notations du § 6.1 : Cᵢ, les candidats de l'atome Aᵢ ; V, les combinaisons
 atteignables qui passent INC-6. ≺ᵢ est l'ordre de Cᵢ : (L, clé de la politique, H, Appui-Atome de la clé) sous une
-politique autre que `historique`, pour tout atome Aᵢ (sur la branche principale : l'interface demande la clé même pour les
-atomes `nom` ; après G1 (F-26, PR #45, fusionnée le 16/12), pour tout atome hors `nom`), et (L, H, Appui) sinon, ce qui est le
-cas de `historique`. Le dernier départage est le couple `Appui-Atome` de la clé, non l'appui seul ; c'est sans effet hors
+politique autre que `historique`, pour tout atome Aᵢ hors `nom` (G1, F-26, PR #45, fusionnée le 16/12 ; avant elle,
+l'interface demandait la clé même pour les atomes `nom`), et (L, H, Appui) sinon, ce qui est le cas de `historique` et
+de tout atome `nom`. Le dernier départage est le couple `Appui-Atome` de la clé, non l'appui seul ; c'est sans effet hors
 des atomes `nom` à plusieurs clés. Le parcours rend γ* = (c*₁, …, c*ₙ), défini
 atome par atome dans l'ordre de la sélection :
 

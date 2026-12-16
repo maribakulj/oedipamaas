@@ -30,6 +30,9 @@ F-22, F-24, F-30) ; `docs/QUALIFICATION_HUMAINE.md` (protocole du 25/11) ; `docs
 - **Ce qui manque :** les fichiers des campagnes sont perdus dans l'environnement actuel (constat de conservation,
   D-10). Les effectifs ci-dessous sont ceux du bilan ; les ventilations par strate sont « à recalculer ». Sans
   retrouver ces fichiers, les campagnes passées ne peuvent pas être contre-annotées telles quelles (§ 1.2).
+  *(Corrigé le 16/12 : les fichiers ne sont pas perdus. Ils sont retrouvés sous `/home/user/donnees/`, avec leurs
+  sommes de contrôle : `docs/CONSERVATION_CAMPAGNES_1412.md` (PR #49). Les campagnes passées peuvent être contre-annotées sur leurs populations d'origine ; les
+  effectifs se recalculent sur ces fichiers. Le texte ci-dessus est conservé.)*
 - **À décider par la propriétaire (§ 8) :** qui annote, combien d'humains, rémunération, outil, fraction (10 ou 15 %,
   plancher, couverture totale des petites campagnes), forme de la vérification du banc de compilation.
 
@@ -70,6 +73,11 @@ Notes sur la lecture du tableau.
   éléments, soit environ 6 à 9 h de plus pour un lecteur (mode V, central).
 
 ### 1.2 Fichiers perdus et conséquences
+
+> **Correction du 16/12.** Le constat ci-dessous est faux : les fichiers de P1, P2a, P2b, X7.1, c5, G0 et du banc de
+> compilation (vague 0 et partition de développement) sont retrouvés dans le conteneur de la session d'orchestration,
+> avec leurs sommes de contrôle (`docs/CONSERVATION_CAMPAGNES_1412.md` (PR #49), § 1 ; ils n'avaient pas été versés sur la branche de données). Le cas 1
+> s'applique donc à toutes ces campagnes ; le cas 2 ne s'applique à aucune. Le texte du 15/12 est conservé.
 
 Les fichiers des campagnes P1, P2a, P2b, X7.1, c5 et du banc de compilation (vague 0) ne sont pas dans
 l'environnement (D-10, « constat de conservation »). Ceux de G0 (`critere_iconographique_1412/`) n'y sont pas non plus,
@@ -369,7 +377,8 @@ distinguer 5 % de 15 % d'erreur, pas 5 % de 8 %.
 
 - **Cohen** sur la réponse à trois étiquettes, entre la **référence humaine** et l'**étiquette finale des agents**, avec
   poids de population (κ pondéré de plein effet) et intervalle bootstrap par grappes. Le κ non pondéré est donné aussi.
-- Avec la **même fonction** que D-5 (`kappa` de `scripts/04_estimateur.py`, perdue ; à retrouver ou réécrire et tester
+- Avec la **même fonction** que D-5 (`kappa` de `scripts/04_estimateur.py`, perdue ; à retrouver ou réécrire et tester *(retrouvée le 16/12 :
+  `/home/user/donnees/etudes/lexicalisation_fr_1412/qualification_couples/scripts/04_estimateur.py` ; le test reste à faire)*
   contre les valeurs du bilan : P1 0,884 ; P2a 0,764 ; P2b 0,879 ; G0 0,83 à 0,86).
 - **Comparaison** κ humain–agents contre κ agent–agent de D-5. Un écart marqué (humain–agents nettement plus bas) dit que
   le consensus des agents a un biais partagé. Un accord semblable ne prouve pas la justesse : l'humain peut partager
@@ -674,7 +683,8 @@ conditionne le niveau 5 (qualification empirique) ?
 **Q8. X7.1 : E3.** Ne pas le contre-annoter (G0 le couvre) ou le contre-annoter aussi (coût : environ + 30 % sur X7.1, hypothèse).
 
 **Q9. Campagnes dont les fichiers sont perdus.** Les retrouver (constat de conservation), ou contre-annoter à la place les
-prochaines campagnes comparables (c5 nouvelle, P3, G1) ? (§ 1.2)
+prochaines campagnes comparables (c5 nouvelle, P3, G1) ? (§ 1.2) *(Sans objet depuis le 16/12 : les fichiers sont
+retrouvés ; `docs/BILAN_QUESTIONS_OUVERTES_1612.md`, C12.)*
 
 **Q10. Que faire d'un taux d'erreur élevé ?** Cette mesure ne décide rien d'elle-même. La propriétaire pourrait vouloir fixer
 **avant** de voir les chiffres un seuil qui déclenche une réannotation ou une révision de la consigne (par exemple sur la

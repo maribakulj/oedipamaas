@@ -126,10 +126,16 @@ marquées « *(glose de l'orchestrateur)* ».
   ouverte `F-12.lecture`)* : l'union est gardée pour les énumérations et alternatives reconnues par C1 (sans l'indice
   (d3), que F-6 remplace par la rencontre) ; la rencontre A3 (F-6) produit une suffisante renforcée, distincte de
   l'union, et n'est pas encore implémentée.
-- **Contradictions relevées, à traiter :** FONDEMENTS § 3.3 (« or », « and/or » sans condition, alors que C1 les
-  soumet à son critère) ; date de « sûr d'abord » (24/11 ou 25/11) ; commentaire périmé en tête de
-  `oedipamaas/socle/definitions.pl` ; NOYAU § 4.3 omettait la clé de politique et l'exception G1 (la PR #46 y déclare le domaine des propositions 2 et 3 ;
-  G1 est fusionnée depuis le 16/12, PR #45).
+- **Contradictions relevées, traitées le 16/12 (PR #46, après la fusion de G1, PR #45) :**
+  - FONDEMENTS § 3.3 (« or », « and/or » sans condition, alors que C1 les soumet à son critère) : révision du 16/12 du
+    § 3.3 ; la ligne du tableau est complétée, non remplacée ;
+  - date de « sûr d'abord » (24/11 ou 25/11) : consignée le 24/11 (commit 16240e8) ; « 25 novembre » est la date portée
+    par FONDEMENTS, conservée, avec une note ;
+  - commentaire périmé en tête de `oedipamaas/socle/definitions.pl` (« classe : une union de têtes ») : corrigé
+    (commentaire seulement, aucun code) ;
+  - NOYAU § 4.3 omettait la clé de politique et l'exception G1 : le choix des appuis donne l'ordre sous une politique et
+    G1 ; la phrase « garanti que par les tests de G3 », devenue fausse avec G1, est corrigée, comme la phrase
+    correspondante de POLITIQUE_PREFERENCE § 6.1 ter.
 - **Décision :** **(a)** : réviser FONDEMENTS § 3.2 sans attendre (union seulement pour les énumérations reconnues, A3 ;
   ailleurs `partielle` ; pas de règle générale de conjonction ; renvoi à Q1-bis).
 
